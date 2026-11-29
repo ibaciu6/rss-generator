@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 00:41:50 +0000</lastBuildDate>
-    <pubDate>Sun, 29 Nov 2026 00:41:50 +0000</pubDate>
+    <lastBuildDate>Sun, 29 Nov 2026 08:50:19 +0000</lastBuildDate>
+    <pubDate>Sun, 29 Nov 2026 08:50:19 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Microsoft Fixes Azure API Management Classic Flaw as Actor Targets Customer Secrets (2026)</title>
@@ -2699,9 +2699,26 @@
 &lt;li&gt;The poller executes a database-stored command string&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Successful exploitation of the flaw can allow an attacker to compromise the Cacti server and provide a pivot point to the target network as it exposes sensitive data, or even suppress alerts by modifying the poller table.&lt;/p&gt;
-&lt;!--linkads--&gt;
 &lt;p&gt;"Because Cacti often stores credentials and connection details for routers, switches, servers, and other devices across a network, an attacker who reaches this level of command execution can gain a foothold reaching far beyond the monitoring server itself," watchTowr &lt;a href="https://watchtowr.com/intelligence/4http2root-cacti-zero-day-faq/" target="_blank"&gt;said&lt;/a&gt; in an advisory.&lt;/p&gt;
-&lt;p&gt;In the absence of a fix, users are advised to disable the guest account and restrict access to the Cacti web interface to mitigate potential risks. It's also essential to review poller configuration entries for unexpected command values and apply the fixes as soon as they become available.&lt;/p&gt;</description>
+&lt;!--linkads--&gt;
+&lt;p&gt;In the absence of a fix, users are advised to disable the guest account and restrict access to the Cacti web interface to mitigate potential risks. It's also essential to review poller configuration entries for unexpected command values and apply the fixes as soon as they become available.&lt;/p&gt;
+&lt;h3&gt;Fixes for 4HTTP2ROOT Released&lt;/h3&gt;
+&lt;p&gt;The maintainers of Cacti have released patches to address the Cacti 1.2.31 Vulnerability known as 4HTTP2ROOT. An official fix is expected to be included in the upcoming Cacti 1.2.32 release.&lt;/p&gt;
+&lt;p&gt;In the interim, users are advised to pull down this commit to have their systems patches -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;1.2.31 maintenance branch (Pull request &lt;a href="https://github.com/Cacti/cacti/pull/9013" target="_blank"&gt;#9013&lt;/a&gt;): &lt;a href="https://github.com/Cacti/cacti/commit/8910e2aa42bf30d313bdce91c562cb377f3442eb" target="_blank"&gt;https://github.com/Cacti/cacti/commit/8910e2aa42bf30d313bdce91c562cb377f3442eb&lt;/a&gt; (Direct patch: &lt;a href="https://github.com/Cacti/cacti/commit/8910e2aa42bf30d313bdce91c562cb377f3442eb.patch" target="_blank"&gt;https://github.com/Cacti/cacti/commit/8910e2aa42bf30d313bdce91c562cb377f3442eb.patch&lt;/a&gt; )&lt;/li&gt;
+&lt;li&gt;1.2.x branch (PR &lt;a href="https://github.com/Cacti/cacti/pull/9014" target="_blank"&gt;#9014&lt;/a&gt;): &lt;a href="https://github.com/Cacti/cacti/commit/49fd19b5eb81c550225a6a3475c6f10384be37dc" target="_blank"&gt;https://github.com/Cacti/cacti/commit/49fd19b5eb81c550225a6a3475c6f10384be37dc&lt;/a&gt; &lt;/li&gt;
+&lt;li&gt;develop / 1.3.0 branch (PR &lt;a href="https://github.com/Cacti/cacti/pull/9015" target="_blank"&gt;#9015&lt;/a&gt;): &lt;a href="https://github.com/Cacti/cacti/commit/e23470d817222387f3441139e014ad21135b171e" target="_blank"&gt;https://github.com/Cacti/cacti/commit/e23470d817222387f3441139e014ad21135b171e&lt;/a&gt; &lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;"The Cacti Group has merged fixes across all active branches (1.2.31, 1.2.x, and develop) addressing the publicly disclosed Cacti 1.2.31 vulnerability chain ('4HTTP2ROOT' / '4HTTP2SHELL')," Sean Mancini from the Cacti team told The Hacker News in a statement.&lt;/p&gt;
+&lt;p&gt;A Bangladesh-based DevOps engineer and security researcher named Md. Amdadul Bari Imad has also been credited for independently discovering and reporting the SQL injection flaw on November 19, 2026.  It has been issued the GitHub security advisory (GHSA) identifier "&lt;a href="https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53" target="_blank"&gt;GHSA-5x85-g4vc-gq53&lt;/a&gt;."&lt;/p&gt;
+&lt;p&gt;As immediate mitigations, the Cacti team has outlined the following mitigations -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Disable Guest access (&lt;em&gt;Console -&amp;gt; Configuration -&amp;gt; Settings -&amp;gt; Authentication -&amp;gt; Guest User -&amp;gt; No User&lt;/em&gt;). This immediately blocks unauthenticated exploitation.&lt;/li&gt;
+&lt;li&gt;Restrict network exposure behind a VPN, reverse-proxy auth, or IP allowlist, and limit untrusted accounts with Update Profile (realm 20) access until patched or upgraded to 1.2.32.&lt;/li&gt;
+&lt;li&gt;Review the settings_user table for any non-numeric values in numeric preferences (preview_graphs_per_page, treeview_graphs_per_page, realtime_interval, min_tree_width, max_tree_width, page_refresh).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;em&gt;(The story was updated after publication to include details of the fixes.)&lt;/em&gt;&lt;/p&gt;</description>
       <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgy4kFFGLYGbyvO7M_M1gKBjBUm5TF_eT6dIHtCmXKz_cGyC6orRw9XupBLbcQlJTQEEqjZ3q73Cv_Sn9ncPKxOJYU8Poi8Q54-bWKIro4Sp4JYi9hjUjYy71OR1LOV6B5nX8dHK0jYSRJ1p4O1pdMWomZGhCiTKE7MkvrC-gfeINrM-GOab64Bw_MzxA6Z/s1600/cacti.png" style="clear: left; display: block; float: left; padding: 1em 0px; text-align: center;"&gt;&lt;img alt="" border="0" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgy4kFFGLYGbyvO7M_M1gKBjBUm5TF_eT6dIHtCmXKz_cGyC6orRw9XupBLbcQlJTQEEqjZ3q73Cv_Sn9ncPKxOJYU8Poi8Q54-bWKIro4Sp4JYi9hjUjYy71OR1LOV6B5nX8dHK0jYSRJ1p4O1pdMWomZGhCiTKE7MkvrC-gfeINrM-GOab64Bw_MzxA6Z/s1600/cacti.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
 &lt;p&gt;Details have emerged about a new zero-day vulnerability in &lt;strong&gt;Cacti&lt;/strong&gt;, an open-source network monitoring tool, that could be exploited to achieve remote code execution.&lt;/p&gt;
 &lt;p&gt;The proof-of-concept (PoC) exploit, which has yet to be assigned a CVE identifier, has been tracked as &lt;strong&gt;4HTTP2SHELL&lt;/strong&gt; and &lt;strong&gt;4HTTP2ROOT&lt;/strong&gt;.&lt;/p&gt;
@@ -2720,9 +2737,26 @@
 &lt;li&gt;The poller executes a database-stored command string&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Successful exploitation of the flaw can allow an attacker to compromise the Cacti server and provide a pivot point to the target network as it exposes sensitive data, or even suppress alerts by modifying the poller table.&lt;/p&gt;
-&lt;!--linkads--&gt;
 &lt;p&gt;"Because Cacti often stores credentials and connection details for routers, switches, servers, and other devices across a network, an attacker who reaches this level of command execution can gain a foothold reaching far beyond the monitoring server itself," watchTowr &lt;a href="https://watchtowr.com/intelligence/4http2root-cacti-zero-day-faq/" target="_blank"&gt;said&lt;/a&gt; in an advisory.&lt;/p&gt;
-&lt;p&gt;In the absence of a fix, users are advised to disable the guest account and restrict access to the Cacti web interface to mitigate potential risks. It's also essential to review poller configuration entries for unexpected command values and apply the fixes as soon as they become available.&lt;/p&gt;</content:encoded>
+&lt;!--linkads--&gt;
+&lt;p&gt;In the absence of a fix, users are advised to disable the guest account and restrict access to the Cacti web interface to mitigate potential risks. It's also essential to review poller configuration entries for unexpected command values and apply the fixes as soon as they become available.&lt;/p&gt;
+&lt;h3&gt;Fixes for 4HTTP2ROOT Released&lt;/h3&gt;
+&lt;p&gt;The maintainers of Cacti have released patches to address the Cacti 1.2.31 Vulnerability known as 4HTTP2ROOT. An official fix is expected to be included in the upcoming Cacti 1.2.32 release.&lt;/p&gt;
+&lt;p&gt;In the interim, users are advised to pull down this commit to have their systems patches -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;1.2.31 maintenance branch (Pull request &lt;a href="https://github.com/Cacti/cacti/pull/9013" target="_blank"&gt;#9013&lt;/a&gt;): &lt;a href="https://github.com/Cacti/cacti/commit/8910e2aa42bf30d313bdce91c562cb377f3442eb" target="_blank"&gt;https://github.com/Cacti/cacti/commit/8910e2aa42bf30d313bdce91c562cb377f3442eb&lt;/a&gt; (Direct patch: &lt;a href="https://github.com/Cacti/cacti/commit/8910e2aa42bf30d313bdce91c562cb377f3442eb.patch" target="_blank"&gt;https://github.com/Cacti/cacti/commit/8910e2aa42bf30d313bdce91c562cb377f3442eb.patch&lt;/a&gt; )&lt;/li&gt;
+&lt;li&gt;1.2.x branch (PR &lt;a href="https://github.com/Cacti/cacti/pull/9014" target="_blank"&gt;#9014&lt;/a&gt;): &lt;a href="https://github.com/Cacti/cacti/commit/49fd19b5eb81c550225a6a3475c6f10384be37dc" target="_blank"&gt;https://github.com/Cacti/cacti/commit/49fd19b5eb81c550225a6a3475c6f10384be37dc&lt;/a&gt; &lt;/li&gt;
+&lt;li&gt;develop / 1.3.0 branch (PR &lt;a href="https://github.com/Cacti/cacti/pull/9015" target="_blank"&gt;#9015&lt;/a&gt;): &lt;a href="https://github.com/Cacti/cacti/commit/e23470d817222387f3441139e014ad21135b171e" target="_blank"&gt;https://github.com/Cacti/cacti/commit/e23470d817222387f3441139e014ad21135b171e&lt;/a&gt; &lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;"The Cacti Group has merged fixes across all active branches (1.2.31, 1.2.x, and develop) addressing the publicly disclosed Cacti 1.2.31 vulnerability chain ('4HTTP2ROOT' / '4HTTP2SHELL')," Sean Mancini from the Cacti team told The Hacker News in a statement.&lt;/p&gt;
+&lt;p&gt;A Bangladesh-based DevOps engineer and security researcher named Md. Amdadul Bari Imad has also been credited for independently discovering and reporting the SQL injection flaw on November 19, 2026.  It has been issued the GitHub security advisory (GHSA) identifier "&lt;a href="https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53" target="_blank"&gt;GHSA-5x85-g4vc-gq53&lt;/a&gt;."&lt;/p&gt;
+&lt;p&gt;As immediate mitigations, the Cacti team has outlined the following mitigations -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Disable Guest access (&lt;em&gt;Console -&amp;gt; Configuration -&amp;gt; Settings -&amp;gt; Authentication -&amp;gt; Guest User -&amp;gt; No User&lt;/em&gt;). This immediately blocks unauthenticated exploitation.&lt;/li&gt;
+&lt;li&gt;Restrict network exposure behind a VPN, reverse-proxy auth, or IP allowlist, and limit untrusted accounts with Update Profile (realm 20) access until patched or upgraded to 1.2.32.&lt;/li&gt;
+&lt;li&gt;Review the settings_user table for any non-numeric values in numeric preferences (preview_graphs_per_page, treeview_graphs_per_page, realtime_interval, min_tree_width, max_tree_width, page_refresh).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;em&gt;(The story was updated after publication to include details of the fixes.)&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html</guid>
       <category>cyber</category>
       <pubDate>Fri, 27 Nov 2026 11:18:20 +0530</pubDate>
