@@ -6,7 +6,7 @@ import re
 import xml.etree.ElementTree as ET
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlparse
@@ -361,6 +361,7 @@ class GenerationEngine:
         logger.info("site.start", site=site.name, url=site.url, method=site.method)
         try:
             items = await self._extract_items(site, fetcher)
+            items = self._drop_future_items(items, site)
             items = self._deduplicate_items(items)
             if site.max_items:
                 items = items[: site.max_items]
@@ -922,6 +923,43 @@ class GenerationEngine:
         if atom_path.exists():
             atom_path.unlink()
             logger.info("site.output_removed", path=str(atom_path))
+
+    def _drop_future_items(self, items: list[ParsedItem], site: SiteConfig) -> list[ParsedItem]:
+        """Drop items dated after today for sites that opt in.
+
+        TVmaze's followed-shows iCal lists upcoming episodes newest-first, so a
+        future airing otherwise occupies one of the ``max_items`` slots and an
+        already-aired episode falls out of the feed. Run before dedup and
+        truncation so the budget is spent on items that have actually aired.
+        Undated items are kept: there is no evidence they are in the future.
+        """
+        if not site.exclude_future_items:
+            return items
+        today = datetime.now(UTC).date()
+        kept: list[ParsedItem] = []
+        dropped = 0
+        for item in items:
+            published = item.pub_date
+            if published is not None:
+                if isinstance(published, datetime):
+                    if published.tzinfo is not None:
+                        published = published.astimezone(UTC)
+                    published_date: date = published.date()
+                else:
+                    # An all-day iCal DTSTART arrives as a bare date object.
+                    published_date = published
+                if published_date > today:
+                    dropped += 1
+                    continue
+            kept.append(item)
+        if dropped:
+            logger.info(
+                "item.filtered.future_date",
+                site=site.name,
+                dropped=dropped,
+                today=today.isoformat(),
+            )
+        return kept
 
     def _deduplicate_items(self, items: list[ParsedItem]) -> list[ParsedItem]:
         seen_links: set[str] = set()

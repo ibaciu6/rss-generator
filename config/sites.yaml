@@ -1276,6 +1276,10 @@ sites:
     category: series
     language: en
     max_items: 50
+    # The followed-shows iCal lists scheduled episodes months ahead. Hide
+    # anything dated after today so only aired episodes reach the feed, and
+    # future airings don't consume the 50-item budget.
+    exclude_future_items: true
     api_key_env: TVMAZE_TOKEN
     api_key_param: token
     json_parser: ical

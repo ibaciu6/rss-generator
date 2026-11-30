@@ -57,6 +57,11 @@ class SiteConfig:
     detail_title_selector: str | None = None
     detail_description_selector: str | None = None
     max_items: int | None = None
+    # Drop items dated after today (UTC). Calendar feeds such as TVmaze's
+    # followed-shows iCal list scheduled future episodes newest-first; without
+    # this they take the whole max_items budget and push aired episodes out.
+    # Applied before truncation; undated items are kept.
+    exclude_future_items: bool = False
     # If set, Playwright waits for this CSS selector before reading the DOM (helps JS-filled listings).
     playwright_wait_selector: str | None = None
     # If set, Playwright scrolls this selector into view step by step before reading DOM
@@ -530,6 +535,7 @@ def load_config(path: Path) -> Config:
                 detail_title_selector=cfg.get("detail_title_selector"),
                 detail_description_selector=cfg.get("detail_description_selector"),
                 max_items=cfg.get("max_items"),
+                exclude_future_items=bool(cfg.get("exclude_future_items", False)),
                 playwright_wait_selector=cfg.get("playwright_wait_selector"),
                 playwright_scroll_to=cfg.get("playwright_scroll_to"),
                 playwright_wait_until=cfg.get("playwright_wait_until", "load"),

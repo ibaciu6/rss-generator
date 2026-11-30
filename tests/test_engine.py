@@ -1,6 +1,6 @@
 import asyncio
 import xml.etree.ElementTree as ET
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -134,6 +134,132 @@ def test_deduplicate_items_by_link(tmp_path: Path) -> None:
     )
 
     assert [item.link for item in items] == ["https://example.com/a", "https://example.com/b"]
+
+
+def _future_item(title: str, published: date | datetime | None) -> ParsedItem:
+    return ParsedItem(
+        title=title,
+        link=f"https://example.com/{title.lower()}",
+        description=None,
+        pub_date=published,  # type: ignore[arg-type]  # bare dates come from all-day iCal events
+    )
+
+
+def _future_filter_site(tmp_path: Path, enabled: bool) -> tuple[GenerationEngine, SiteConfig]:
+    site = SiteConfig(
+        name="tvmaze-followed-ical",
+        url="https://api.tvmaze.com/ical/followed",
+        method="http",
+        item_selector="",
+        title_selector="",
+        link_selector="",
+        feed_file="tvmaze-followed-ical.xml",
+        json_parser="ical",
+        exclude_future_items=enabled,
+    )
+    return GenerationEngine(Config(sites=[site]), tmp_path / "cache.json", tmp_path / "feeds"), site
+
+
+def test_exclude_future_items_drops_future_dates_only(tmp_path: Path) -> None:
+    """Today counts as old enough; an undated item has no evidence of being future."""
+    engine, site = _future_filter_site(tmp_path, enabled=True)
+    today = datetime.now(UTC).date()
+    items = [
+        _future_item("Future", datetime.combine(today + timedelta(days=1), datetime.min.time(), UTC)),
+        _future_item("Today", datetime.combine(today, datetime.min.time(), UTC)),
+        _future_item("Older", datetime.combine(today - timedelta(days=1), datetime.min.time(), UTC)),
+        _future_item("Undated", None),
+    ]
+
+    assert [item.title for item in engine._drop_future_items(items, site)] == [
+        "Today",
+        "Older",
+        "Undated",
+    ]
+
+
+def test_exclude_future_items_is_opt_in(tmp_path: Path) -> None:
+    engine, site = _future_filter_site(tmp_path, enabled=False)
+    today = datetime.now(UTC).date()
+    items = [
+        _future_item("Future", datetime.combine(today + timedelta(days=1), datetime.min.time(), UTC)),
+        _future_item("Older", datetime.combine(today - timedelta(days=1), datetime.min.time(), UTC)),
+    ]
+
+    assert [item.title for item in engine._drop_future_items(items, site)] == ["Future", "Older"]
+
+
+def test_exclude_future_items_compares_in_utc(tmp_path: Path) -> None:
+    """A +12:00 timestamp on tomorrow's local date is still today in UTC."""
+    engine, site = _future_filter_site(tmp_path, enabled=True)
+    today = datetime.now(UTC).date()
+    items = [
+        _future_item(
+            "LocalTomorrowUtcToday",
+            datetime.combine(today + timedelta(days=1), datetime.min.time(), timezone(timedelta(hours=12))),
+        ),
+        _future_item(
+            "UtcTomorrow",
+            datetime.combine(today + timedelta(days=1), datetime.min.time(), UTC),
+        ),
+    ]
+
+    assert [item.title for item in engine._drop_future_items(items, site)] == [
+        "LocalTomorrowUtcToday"
+    ]
+
+
+def test_exclude_future_items_accepts_all_day_ical_dates(tmp_path: Path) -> None:
+    """An all-day iCal DTSTART is a bare ``date``, not a ``datetime``."""
+    engine, site = _future_filter_site(tmp_path, enabled=True)
+    today = datetime.now(UTC).date()
+    items = [
+        _future_item("FutureAllDay", today + timedelta(days=1)),
+        _future_item("TodayAllDay", today),
+    ]
+
+    assert [item.title for item in engine._drop_future_items(items, site)] == ["TodayAllDay"]
+
+
+def test_exclude_future_items_runs_before_max_items(tmp_path: Path) -> None:
+    """A future item must not consume the only ``max_items`` slot.
+
+    Calling the helper directly would not catch the call site moving below the
+    truncation, so drive ``_process_site`` and inspect the published feed.
+    """
+    today = datetime.now(UTC).date()
+    future = _future_item(
+        "Future", datetime.combine(today + timedelta(days=1), datetime.min.time(), UTC)
+    )
+    aired = _future_item(
+        "Aired", datetime.combine(today - timedelta(days=1), datetime.min.time(), UTC)
+    )
+
+    class _StubbedEngine(GenerationEngine):
+        async def _extract_items(self, site, fetcher):
+            return [future, aired]
+
+    feeds_dir = tmp_path / "feeds"
+    feeds_dir.mkdir()
+    site = SiteConfig(
+        name="tvmaze-followed-ical",
+        url="https://api.tvmaze.com/ical/followed",
+        method="http",
+        item_selector="",
+        title_selector="",
+        link_selector="",
+        feed_file="tvmaze-followed-ical.xml",
+        json_parser="ical",
+        exclude_future_items=True,
+        max_items=1,
+    )
+    engine = _StubbedEngine(Config(sites=[site]), tmp_path / "cache.json", feeds_dir)
+
+    result = asyncio.run(engine._process_site(site, None, _DummyDedup()))  # type: ignore[arg-type]
+
+    assert result.kind == "ok"
+    root = ET.parse(feeds_dir / site.feed_file).getroot()
+    assert [item.findtext("title") for item in root.findall(".//item")] == ["Aired"]
 
 
 def test_wordpress_fallback_skips_html_listing_markers_on_json(tmp_path: Path) -> None:

@@ -81,6 +81,26 @@ sites:
     assert load_config(cfg_path).sites[0].keep_titles is True
 
 
+def test_exclude_future_items_is_read_from_the_site_config(tmp_path: Path) -> None:
+    """The flag reaches SiteConfig via load_config's explicit kwargs, not its default."""
+    base = """
+sites:
+  tvmaze:
+    url: "https://api.tvmaze.com/ical/followed"
+    method: "http"
+    item_selector: ""
+    title_selector: ""
+    link_selector: ""
+    feed_file: "tvmaze.xml"
+    json_parser: "ical"
+"""
+    cfg_path = tmp_path / "sites.yaml"
+    cfg_path.write_text(base, encoding="utf-8")
+    assert load_config(cfg_path).sites[0].exclude_future_items is False
+    cfg_path.write_text(base + "    exclude_future_items: true\n", encoding="utf-8")
+    assert load_config(cfg_path).sites[0].exclude_future_items is True
+
+
 def test_load_config_required_content_marker_groups(tmp_path: Path) -> None:
     cfg_path = tmp_path / "sites.yaml"
     cfg_path.write_text(

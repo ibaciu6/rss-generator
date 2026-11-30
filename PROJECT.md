@@ -354,6 +354,7 @@ The fetcher chain: http → cloudscraper → playwright (automatic fallback).
 | `playwright_wait_selector` | None | CSS selector to wait for before reading DOM |
 | `required_content_marker_groups` | None | OR-of-ANDs: `[["a","b"], ["c"]]` means `(a AND b) OR c` |
 | `max_items` | None (all) | Max items per feed |
+| `exclude_future_items` | `false` | Drop items dated after today (UTC), applied before `max_items`; undated items are kept |
 | `feed_file` | `{name}.xml` | Output filename |
 | `category` | None | `movies`, `episodes`, `updates` |
 | `language` | `ro` | `ro` or `en` |

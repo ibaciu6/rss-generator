@@ -362,21 +362,30 @@ Marker relaxation only relaxes requirement (2), and logs
 Strictly ordered:
 
 1. extract items
-2. `_deduplicate_items` — **within-run**, by link
-3. truncate to `max_items`
-4. `_enrich_items` — only if `detail_title_selector` or
+2. `_drop_future_items` — only when `exclude_future_items: true` (below)
+3. `_deduplicate_items` — **within-run**, by link
+4. truncate to `max_items`
+5. `_enrich_items` — only if `detail_title_selector` or
    `detail_description_selector` is set; fetches each detail page with a random
    1–4 s delay between fetches
-5. `_filter_items` — quality filters (below)
-6. drop items missing title or link; error if nothing is left
-7. `dedup.filter_new(site, links)` — **records** seen URLs (the return value is
+6. `_filter_items` — quality filters (below)
+7. drop items missing title or link; error if nothing is left
+8. `dedup.filter_new(site, links)` — **records** seen URLs (the return value is
    deliberately discarded: the feed contains all items from this run)
-8. `generate_rss(...)`
+9. `generate_rss(...)`
 
 `_filter_items` drops: titles containing "coming soon", titles **or links**
 matching any `title_filter_patterns` regex, and items whose `category_selector`
 values intersect `blocked_categories`. This runs *before* enrichment so junk never
 reaches TMDb.
+
+A site with `exclude_future_items: true` (currently only the TVmaze followed-shows
+iCal) is filtered by `_drop_future_items()` immediately after extraction, before
+dedup and `max_items`: an item whose date is after today in UTC is dropped rather
+than published. It has to run before truncation because the iCal lists upcoming
+episodes newest-first — otherwise tomorrow's airing takes one of the 50 slots and
+an already-aired episode is pushed out. Undated items have no evidence of being
+future and are kept.
 
 ### 5.8 Dedup store (`core/dedup.py`)
 
