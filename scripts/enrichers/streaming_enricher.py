@@ -2282,7 +2282,7 @@ def process_feed(
         # carried "(2026)" (CinemaCity's RSS ships that shape) has just lost it:
         # the pre-replacement `has_year` flag says "already has a year" and the
         # year was never put back, leaving bare titles in the published feed.
-        current_title = title_el.text or ""
+        current_title = title_el.text if title_el is not None else ""
         has_year = bool(HAS_YEAR_RE.search(current_title))
         has_bare_year = bool(HAS_BARE_YEAR_RE.search(current_title))
         if not keep_titles and info.year and title_text and not has_year and not has_bare_year:

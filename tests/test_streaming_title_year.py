@@ -53,6 +53,34 @@ def _enrich(feed, info: MovieInfo):
     return changed, stats, search_movie
 
 
+class TestTitlelessItem:
+    def test_a_resolvable_item_without_a_title_does_not_abort_the_feed(self, tmp_path):
+        """A TMDb-id link resolves even with no <title>; enrichment must not crash."""
+        feed = tmp_path / "moviedb-movies.xml"
+        root = ET.Element("rss", version="2.0")
+        channel = ET.SubElement(root, "channel")
+        item = ET.SubElement(channel, "item")
+        ET.SubElement(item, "link").text = (
+            "https://www.themoviedb.org/movie/1299329-josephine"
+        )
+        ET.SubElement(item, "description").text = "<p>summary</p>"
+        ET.ElementTree(root).write(feed, encoding="UTF-8", xml_declaration=True)
+
+        with (
+            patch.object(se, "_lookup_link", return_value=_cinemacity_info()),
+            patch.object(se, "movie_lookup", return_value=None),
+            patch.object(se, "tv_lookup", return_value=None),
+            patch.object(se, "find_by_imdb", return_value=None),
+            patch.object(se, "_fallback_lookup", return_value=None),
+            patch.object(se, "search_movie", return_value=None),
+            patch.object(se, "search_tv", return_value=None),
+        ):
+            _, stats = se.process_feed(feed, epguides_mapping={}, is_series_feed=False)
+
+        assert stats["items"] == 1
+        assert ET.parse(feed).getroot().findtext("channel/item/link")
+
+
 class TestSourceYearSurvivesEnrichment:
     def test_year_kept_when_canonical_title_drops_it(self, tmp_path):
         """CinemaCity ships "Josephine (2026)"; TMDb's title is "Josephine"."""
