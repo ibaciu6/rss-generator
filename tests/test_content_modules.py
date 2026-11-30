@@ -31,6 +31,7 @@ def test_registry_order_is_the_default_layout() -> None:
     assert [m.name for m in CONTENT_MODULES] == [
         "air-date",
         "poster",
+        "synopsis",
         "play",
         "trailer",
         "imdb",
@@ -39,6 +40,7 @@ def test_registry_order_is_the_default_layout() -> None:
     ]
     assert MODULE_BY_NAME["air-date"].slot == "lead"
     assert MODULE_BY_NAME["poster"].slot == "poster"
+    assert MODULE_BY_NAME["synopsis"].slot == "body"
     assert all(
         MODULE_BY_NAME[name].slot == "tail"
         for name in ("play", "trailer", "imdb", "tmdb", "epguides")
@@ -56,6 +58,7 @@ def test_a_streaming_movie_feed_gets_the_posters_links_and_play_block() -> None:
     assert default_modules(category="movies") == (
         "air-date",
         "poster",
+        "synopsis",
         "play",
         "trailer",
         "imdb",

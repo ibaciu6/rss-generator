@@ -1,9 +1,10 @@
 """Independently enableable content modules for a feed item.
 
-Each module owns one bit of an item's body (the air date, the poster, the play
-link, the trailer, IMDb, TMDb, EpGuides) and declares where that bit belongs:
-a **lead** module goes above the poster, the **poster** is the item's anchor,
-and a **tail** module goes after the body with the other links.
+Each module owns one bit of an item's body (the air date, the poster, the plot
+synopsis, the play link, the trailer, IMDb, TMDb, EpGuides) and declares where
+that bit belongs: a **lead** module goes above the poster, the **poster** is the
+item's anchor, a **body** module sits in the prose between poster and links, and
+a **tail** module goes after the body with the other links.
 
 A feed lists the modules it wants in ``config/sites.yaml``::
 
@@ -29,7 +30,7 @@ from email.utils import parsedate_to_datetime
 from html import unescape
 from typing import Literal
 
-ModuleSlot = Literal["lead", "poster", "tail"]
+ModuleSlot = Literal["lead", "poster", "body", "tail"]
 
 # Categories whose feeds are enriched from TMDb and carry a poster/links block.
 STREAMING_CATEGORIES = frozenset(
@@ -89,6 +90,9 @@ CONTENT_MODULES: tuple[ContentModule, ...] = (
         default_streaming=True,
     ),
     ContentModule(name="poster", slot="poster", default_streaming=True),
+    # The synopsis is generated from TMDb's overview and written into the item's
+    # prose. It has no anchor to claim: the composer leaves it in the body.
+    ContentModule(name="synopsis", slot="body", default_streaming=True),
     ContentModule(
         name="play",
         slot="tail",
@@ -126,10 +130,10 @@ def default_modules(
     """The modules a feed gets when it does not configure ``content_modules``.
 
     The defaults follow the feed's identity rather than a per-feed list: series
-    and streaming feeds get the poster/links block and the air date, streaming
-    and download feeds also get the play link, and article feeds (news, blogs,
-    cyber, …) get nothing. A feed can always override the result with an
-    explicit list.
+    and streaming feeds get the poster/links block, the synopsis and the air
+    date, streaming and download feeds also get the play link, and article feeds
+    (news, blogs, cyber, …) get nothing. A feed can always override the result
+    with an explicit list.
     """
     if (enhance_mode or "").strip().lower() == "none":
         return ()
@@ -144,7 +148,7 @@ def default_modules(
     if streaming or kind == "series" or category in EPISODE_CATEGORIES:
         enabled.append("air-date")
     if streaming:
-        enabled.append("poster")
+        enabled.extend(("poster", "synopsis"))
 
     # An explicit list, including an empty one, wins over the category default.
     play = (

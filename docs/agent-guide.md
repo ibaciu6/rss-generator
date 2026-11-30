@@ -571,7 +571,8 @@ Per item, in order:
    `/title/tt…/`), skip the TMDb round-trip. Three exceptions keep it from
    skipping forever: an item still missing its ▶ Play link, an item whose only
    IMDb link is a `/find?` search link (upgraded in place to `/title/tt…/`), and
-   an item whose ▶ Play link is spelled the old way (see step 7). Each is false
+   an item whose ▶ Play link is spelled the old way (see step 7), and an item
+   with no synopsis yet (step 8). Each is false
    on the run after the one that fixes it — except the first, for an item whose
    id never resolves: nothing can fix it, so it stays in the set and is re-asked
    every run. That costs a cached lookup per candidate title, because a TMDb
@@ -604,7 +605,12 @@ Per item, in order:
    by-id form for a canonical title re-search and a last-resort OMDb poster),
    then Google (`_google_tmdb_id()`), and the id is accepted only if the
    resolved title still matches the item. A wrong id is worse than none.
-6. **Year append** — `f"{title} ({year})"` if the title has no year yet.
+6. **Year append** — `f"{title} ({year})"` if the title has no year yet. The
+   check reads the title *after* the canonical replacement in step 5, so a
+   source that already shipped `Josephine (2026)` keeps its year when TMDb's
+   bare name is written over it. The final title is compared with the original
+   before `changed` is set, so this round trip does not rewrite the feed again
+   on the next run (CinemaCity had bare titles before this was fixed).
 7. **Poster + links** — replaces the first `<img>` in both `<description>` and
    `<content:encoded>`, then inserts the generated links right after it in the
    order ▶ **Play**, **Trailer**, **IMDb**. The TMDb link is not part of that
@@ -646,6 +652,16 @@ Per item, in order:
    and because the builder re-quotes everything, decoding a published href
    cannot turn a percent-encoded `<` or `"` back into live markup in a
    description.
+8. **Synopsis** — TMDb's `overview` is published as
+   `<p class="feed-synopsis">…</p>` between the poster and the link block. For
+   an episode item this is the *series* overview: the enricher already resolves
+   the series, so no per-episode API call is spent. The overview is escaped
+   before it is interpolated into generated HTML. The `synopsis` content module
+   is on by default for every streaming feed (movies, episodes, series,
+   torrents, releases) and a site can opt out with `content_modules:` in
+   `config/sites.yaml`. Two guards keep it a no-op on re-runs: the generated
+   paragraph's class, and existing body prose — a source like CinemaCity that
+   already ships its plot is not given a second copy.
 
 Title cleanup is led by `parse-torrent-title` (PTN), the MIT-licensed release-name
 parser. Its rule engine reads the whole name in one pass and, unlike a blanket
@@ -707,7 +723,11 @@ where the TMDb anchor already sits on an enriched item, so the pass re-runs
 
 ### 6.5 TMDb client (`core/tmdb.py`)
 
-`MovieInfo` has exactly four fields: `poster_url`, `year`, `title`, `release_date`.
+`MovieInfo` carries `poster_url`, `year`, `title`, `release_date`, `tmdb_id`,
+`media_type`, `imdb_id` and `overview` (TMDb's plot summary, used by the
+`synopsis` module). `CACHE_SCHEMA` is bumped whenever a field is added, so an
+old on-disk entry without it is fetched again once instead of freezing a feed
+without the new data.
 
 Three cache tiers:
 1. `id_cache` / `search_cache` — in-memory, per process.

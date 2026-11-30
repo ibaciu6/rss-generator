@@ -957,12 +957,16 @@ class TestKeepTitles:
                         info_title="Crooked Miles", keep_titles=True)
         assert got == scraped
 
-    def test_without_the_flag_the_canonical_title_wins(self, tmp_path, monkeypatch):
-        """Documents why the flag exists: the default path is lossy."""
+    def test_without_the_flag_the_canonical_title_wins_but_year_survives(self, tmp_path, monkeypatch):
+        """The default path drops the release tags but keeps the year.
+
+        `keep_titles` still matters for the tags and the exact scraped name; what
+        it no longer buys is preserving the year, which every movie feed shows.
+        """
         got = self._run(tmp_path, monkeypatch,
                         title="Crooked Miles (2026) [720p] [WEBRip]",
                         info_title="Crooked Miles", keep_titles=False)
-        assert got == "Crooked Miles"
+        assert got == "Crooked Miles (2026)"
 
     def test_no_year_is_appended_to_a_scene_name(self, tmp_path, monkeypatch):
         scraped = "Georgie and Mandys First Marriage S03E01 720p HDTV x264-SYNCOPY"

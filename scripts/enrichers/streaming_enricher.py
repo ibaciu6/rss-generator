@@ -13,6 +13,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from datetime import date
+from html import escape
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
@@ -1077,6 +1078,41 @@ def _has_imdb_title_link(blob: str) -> bool:
     )
 
 
+# The synopsis paragraph is tagged so its own guard is exact on re-runs.
+_GENERATED_SYNOPSIS_RE = re.compile(r'<p\s+class="feed-synopsis"', re.IGNORECASE)
+_FEED_DAY_RE = re.compile(r'<p\s+id="feed-day".*?</p>', re.IGNORECASE | re.DOTALL)
+_DESC_ANCHOR_RE = re.compile(r"<a\b[^>]*>.*?</a>", re.IGNORECASE | re.DOTALL)
+
+
+def _has_synopsis(blob: str) -> bool:
+    """Whether the item already shows a plot synopsis.
+
+    Two forms count. The generated one is tagged, so the second run has an exact
+    guard. Prose the source already ships also counts (CinemaCity's RSS carries
+    the plot): publishing TMDb's overview beside it would show the same plot
+    twice. The body is stripped of the poster, the date and every link before it
+    is measured, so a release note or a short site label does not pass as a plot.
+    """
+    text = blob or ""
+    if _GENERATED_SYNOPSIS_RE.search(text):
+        return True
+    body = _DESC_ANCHOR_RE.sub("", text)
+    body = _FEED_DAY_RE.sub("", body)
+    body = IMG_TAG_RE.sub("", body)
+    body = re.sub(r"<[^>]+>", " ", body)
+    return len(re.findall(r"\b\w+\b", body)) >= 12
+
+
+def _synopsis_html(overview: str | None) -> str:
+    """TMDb's overview as an HTML paragraph, escaped before interpolation.
+
+    The overview comes from an external API and is written into generated HTML,
+    so quoting it is mandatory: markup in a plot summary must stay visible text.
+    """
+    text = (overview or "").strip()
+    return f'<p class="feed-synopsis">{escape(text)}</p>' if text else ""
+
+
 def _build_imdb_link(title: str, year: str | None) -> str:
     """Build an IMDb search link, matching the format used by site description selectors."""
     query = f"{title} ({year})" if year else title
@@ -1933,6 +1969,7 @@ def process_feed(
     """
     stats: dict = {"items": 0, "posters": 0, "years": 0, "future": 0, "errors": 0, "skipped": 0, "links": 0, "epguides": 0}
     poster_on = module_enabled(content_modules, "poster")
+    synopsis_on = module_enabled(content_modules, "synopsis")
     play_on = module_enabled(content_modules, "play")
     trailer_on = module_enabled(content_modules, "trailer")
     imdb_on = module_enabled(content_modules, "imdb")
@@ -2068,6 +2105,10 @@ def process_feed(
         # present, or a legacy item would gain a second anchor beside the one the
         # upgrade is already fixing.
         needs_player_link = play_on and not _has_player_anchor(existing_enriched)
+        # A synopsis missing from an already-enriched item is a one-time reason
+        # to spend the lookup: older feeds were published before this module
+        # existed. Once the tagged paragraph is there, the guard settles.
+        needs_synopsis = synopsis_on and not _has_synopsis(existing_enriched)
         # An item enriched when only the /find search link existed is upgraded
         # in place to a direct /title/tt…/ link once its IMDb id is known. Like
         # CineSrc, this is a one-time upgrade: the next run sees the title link
@@ -2102,6 +2143,16 @@ def process_feed(
             )
             != existing_enriched
         )
+        # A failed lookup is only a "skipped item" when it was needed for content
+        # the item is still missing. When a synopsis alone drove the lookup, the
+        # published description stays as it was and nothing was skipped.
+        miss_is_a_skip = (
+            not already_enriched
+            or not (has_year or has_bare_year)
+            or needs_player_link
+            or needs_imdb_title
+            or needs_player_upgrade
+        )
         # The link order is text surgery and needs no TMDb round-trip, so it is
         # repaired here -- ahead of the skip and of `_lookup_link()`. That is
         # what lets an item whose lookup misses, or whose resolved title fails
@@ -2116,6 +2167,7 @@ def process_feed(
             and not needs_player_link
             and not needs_imdb_title
             and not needs_player_upgrade
+            and not needs_synopsis
         ):
             continue
 
@@ -2172,10 +2224,12 @@ def process_feed(
                         "tv" if is_tv else "movie",
                     )
                 if not info or not info.poster_url:
-                    stats["skipped"] += 1
+                    if miss_is_a_skip:
+                        stats["skipped"] += 1
                     continue
             else:
-                stats["skipped"] += 1
+                if miss_is_a_skip:
+                    stats["skipped"] += 1
                 continue
 
         if info.title and title_text and not _title_matches(info.title, title_text):
@@ -2213,20 +2267,27 @@ def process_feed(
             if omdb and omdb[3] and _title_matches(omdb[0], title_text or ""):
                 info.poster_url = omdb[3]
 
-        has_year = bool(HAS_YEAR_RE.search(title_text))
-        has_bare_year = bool(HAS_BARE_YEAR_RE.search(title_text))
-
-        # Replace messy title with clean TMDb title when available
+        # Replace messy title with clean TMDb title when available. The final
+        # text is compared to the original below: a source title that already
+        # reads "Name (2026)" is rewritten to "Name" and given the year back on
+        # every lookup, so marking `changed` at each step would rewrite the feed
+        # forever even though the published title never changes.
+        original_title = title_el.text if title_el is not None else None
         if not keep_titles and info.title and title_text and _title_matches(info.title, title_text) is not False:
             # Use TMDb's canonical title
             title_el.text = info.title
-            changed = True
 
-        if not keep_titles and info.year and not has_year and not has_bare_year and title_text and not HAS_YEAR_RE.search(title_el.text or ""):
-            # Only add year if title doesn't already have it (after potential replacement)
-            title_el.text = f"{title_el.text} ({info.year})"
+        # Judge the year from the title *as it now stands*. The replacement above
+        # writes TMDb's bare canonical name, so a source title that already
+        # carried "(2026)" (CinemaCity's RSS ships that shape) has just lost it:
+        # the pre-replacement `has_year` flag says "already has a year" and the
+        # year was never put back, leaving bare titles in the published feed.
+        current_title = title_el.text or ""
+        has_year = bool(HAS_YEAR_RE.search(current_title))
+        has_bare_year = bool(HAS_BARE_YEAR_RE.search(current_title))
+        if not keep_titles and info.year and title_text and not has_year and not has_bare_year:
+            title_el.text = f"{current_title} ({info.year})"
             stats["years"] += 1
-            changed = True
 
         # Re-attach the episode marker the source carried ("Series - 4x3",
         # "Show 2024 S02E03"). The canonical-title replacement above rewrote the
@@ -2238,7 +2299,8 @@ def process_feed(
             marker = EPISODE_TITLE_RE.search(title_text)
             if marker and not EPISODE_TITLE_RE.search(title_el.text or ""):
                 title_el.text = f"{title_el.text} - {marker.group(0)}"
-                changed = True
+        if (title_el.text if title_el is not None else None) != original_title:
+            changed = True
 
         # Skip poster replacement if img already from TMDB (site-native thumbnails still get replaced)
         desc_el = item.find("description")
@@ -2467,6 +2529,24 @@ def process_feed(
                 if upgraded != el.text:
                     el.text = upgraded
                     changed = True
+
+        # Publish TMDb's plot summary as the item's synopsis. It goes in after
+        # the generated links so it lands between the poster and the link block
+        # (the stage-3 composer keeps body prose in that slot). For an episode
+        # item this is the series overview: no extra episode API call.
+        synopsis = _synopsis_html(getattr(info, "overview", None)) if synopsis_on else ""
+        if synopsis:
+            for el in targets:
+                if _has_synopsis(el.text or ""):
+                    continue
+                img_m = IMG_TAG_RE.search(el.text or "")
+                if img_m:
+                    el.text = el.text[: img_m.end()] + "<br>" + synopsis + el.text[img_m.end():]
+                elif el.text:
+                    el.text = synopsis + "<br>" + el.text
+                else:
+                    el.text = synopsis
+                changed = True
 
     if changed:
         tree.write(path, encoding="UTF-8", xml_declaration=True)

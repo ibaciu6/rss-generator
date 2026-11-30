@@ -39,7 +39,9 @@ MISS_TTL_SECONDS = 5 * 24 * 3600
 # response is a definitive negative; transport and all-keys-429 failures may be
 # transient, so they are never cached, and this tag throws the poisoned
 # entries away.
-CACHE_SCHEMA = 3
+# Bumped for the `overview` field: entries written before it existed carry no
+# synopsis, so a schema change makes the one-time backfill fetch it.
+CACHE_SCHEMA = 4
 
 _last_request = 0.0
 
@@ -52,6 +54,9 @@ class MovieInfo:
     release_date: str | None = None
     tmdb_id: int | None = None
     media_type: str | None = None  # "movie" or "tv"
+    # TMDb's plot summary. The enricher publishes it as the item's synopsis;
+    # for an episode item this is the *series* overview (no extra API call).
+    overview: str | None = None
     # IMDb id ("tt…"), so the enricher can write a direct /title/ link instead
     # of a /find search URL. Populated from TMDb details (movie) / external_ids
     # (tv) and from find_by_imdb().
@@ -65,6 +70,7 @@ class MovieInfo:
             "release_date": self.release_date,
             "tmdb_id": self.tmdb_id,
             "media_type": self.media_type,
+            "overview": self.overview,
             "imdb_id": self.imdb_id,
         }
 
@@ -77,6 +83,7 @@ class MovieInfo:
             release_date=raw.get("release_date"),
             tmdb_id=raw.get("tmdb_id"),
             media_type=raw.get("media_type"),
+            overview=raw.get("overview"),
             imdb_id=raw.get("imdb_id"),
         )
 
@@ -333,6 +340,7 @@ def _fetch(media_type: str, tmdb_id: int, imdb_id: str | None = None) -> MovieIn
             release_date=date_str if len(date_str) >= 4 else None,
             tmdb_id=tmdb_id,
             media_type=media_type,
+            overview=(data.get("overview") or "").strip() or None,
             imdb_id=imdb,
         )
     except Exception as exc:
@@ -444,6 +452,7 @@ def search_movie(title: str, year: str | None = None) -> MovieInfo:
             release_date=date_str if len(date_str) >= 4 else None,
             tmdb_id=tmdb_id,
             media_type="movie",
+            overview=(entry.get("overview") or "").strip() or None,
         )
         # Deliberately *not* stored under the id key. A search hit carries no
         # imdb_id (the endpoint does not return one), and the enricher's
@@ -498,6 +507,7 @@ def search_tv(title: str, year: str | None = None) -> MovieInfo:
             release_date=date_str if len(date_str) >= 4 else None,
             tmdb_id=tmdb_id,
             media_type="tv",
+            overview=(entry.get("overview") or "").strip() or None,
         )
         # Same reasoning as search_movie: a series' imdb_id lives under
         # /tv/{id}/external_ids, so the search hit must not shadow the details

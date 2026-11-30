@@ -1,3 +1,17 @@
+# [2026-11-25] - Every feed now carries the plot
+
+- **CinemaCity titles keep their release years.** The year check ran before the
+  canonical TMDb title replaced the source title, so a source that already
+  shipped `Josephine (2026)` lost the year and never got it back. The check now
+  reads the title as it stands after replacement, and the final title is
+  compared with the original so the rewrite stays a no-op on re-runs.
+- **A plot synopsis appears in every streaming feed, movies and episodes
+  alike.** TMDb's `overview` is published as an escaped paragraph between the
+  poster and the links; episode items use the *series* overview without a
+  second API call. The `synopsis` module is on by default for all streaming
+  feeds and a site can opt out with `content_modules:` in `config/sites.yaml`.
+  Sources that already ship a plot (CinemaCity) are not given a second copy.
+
 # [2026-11-15] - A TV episode steps to its neighbours
 
 - **`‹ Previous episode` and `Next episode ›` sit beside the player's status
