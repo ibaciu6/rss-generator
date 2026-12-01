@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 22:42:29 +0000</lastBuildDate>
-    <pubDate>Mon, 30 Nov 2026 22:42:29 +0000</pubDate>
+    <lastBuildDate>Tue, 01 Dec 2026 11:56:07 +0000</lastBuildDate>
+    <pubDate>Tue, 01 Dec 2026 11:56:07 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>France Is Blaming Iran for the Fridge Cyberattack (2026)</title>
@@ -333,7 +333,7 @@
 &lt;div class="article"&gt;
 &lt;h2 class="entry"&gt;Will AI Break Cryptography This Week?&lt;/h2&gt;
 &lt;p&gt;&lt;a href="https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos"&gt;Rumors&lt;/a&gt; &lt;a href="https://securityboulevard.com/2026/11/ai-cryptography-rumors-stir-security-concerns-as-experts-form-review-group/"&gt;are&lt;/a&gt; &lt;a href="https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/"&gt;swirling&lt;/a&gt; &lt;a href="https://science.slashdot.org/story/26/11/29/0446218/as-ai-solves-more-math-problems-experts-wonder-if-ai-labs-are-sitting-on-cryptography-related-findings"&gt;about&lt;/a&gt; some cryptanalytic breakthrough from one of the AI frontier models.&lt;/p&gt;
-&lt;p&gt;Meanwhile, the newly formed &lt;a href="https://cirg.org/"&gt;Cryptography Incident Review Group&lt;/a&gt; (CIRG) will &lt;a href="https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/"&gt;review&lt;/a&gt; any cryptanalytic results discovered by AI systems. The list of names implies that the sorts of results they are expecting are more related to public-key cryptography than to symmetric cryptography. I a&lt;/p&gt;
+&lt;p&gt;Meanwhile, the newly formed &lt;a href="https://cirg.org/"&gt;Cryptography Incident Review Group&lt;/a&gt; (CIRG) will &lt;a href="https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/"&gt;review&lt;/a&gt; any cryptanalytic results discovered by AI systems. The list of names implies that the sorts of results they are expecting are more related to public-key cryptography than to symmetric cryptography.&lt;/p&gt;
 &lt;p&gt;I have no inside knowledge—annoyingly!—but here are my thoughts:&lt;/p&gt;
 &lt;p&gt;One, there is a big difference between a publishable cryptanalytic result, even one that is a bombshell to the field, and a result that breaks operational traffic. Cryptographers are very conservative algorithm designers. We assume cryptanalytic breakthroughs when we design algorithms.&lt;/p&gt;
 &lt;p&gt;Two, public-key algorithms are more vulnerable than symmetric algorithms: block and stream ciphers, hash functions. Former Bletchly Park cryptanalyst Ian Cassells once said that “cryptography is a mixture of mathematics and muddle, and without the muddle the mathematics can be used against you.” Public-key cryptography has a much higher math-to-muddle ratio—making those algorithms easier targets for superhuman mathematical research techniques.&lt;/p&gt;
@@ -363,14 +363,14 @@
 &lt;p&gt;EDITED TO ADD: &lt;i&gt;The Guardian&lt;/i&gt; is &lt;a href="https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers"&gt;reporting&lt;/a&gt; that Anthropic has a cryptanalytic result against ML-KEM, a lattice-based algorithm that is a NIST post-quantum encryption standard. Also, that the attack requires a quantum computer. We don’t have one of those in anything but toy versions yet.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/11/will-ai-break-cryptography-this-week.html" rel="bookmark"&gt;Posted on November 30, 2026 at 12:45 PM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/11/will-ai-break-cryptography-this-week.html#comments"&gt;7 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/11/will-ai-break-cryptography-this-week.html#comments"&gt;16 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</description>
       <content:encoded>
 &lt;div class="article"&gt;
 &lt;h2 class="entry"&gt;Will AI Break Cryptography This Week?&lt;/h2&gt;
 &lt;p&gt;&lt;a href="https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos"&gt;Rumors&lt;/a&gt; &lt;a href="https://securityboulevard.com/2026/11/ai-cryptography-rumors-stir-security-concerns-as-experts-form-review-group/"&gt;are&lt;/a&gt; &lt;a href="https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/"&gt;swirling&lt;/a&gt; &lt;a href="https://science.slashdot.org/story/26/11/29/0446218/as-ai-solves-more-math-problems-experts-wonder-if-ai-labs-are-sitting-on-cryptography-related-findings"&gt;about&lt;/a&gt; some cryptanalytic breakthrough from one of the AI frontier models.&lt;/p&gt;
-&lt;p&gt;Meanwhile, the newly formed &lt;a href="https://cirg.org/"&gt;Cryptography Incident Review Group&lt;/a&gt; (CIRG) will &lt;a href="https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/"&gt;review&lt;/a&gt; any cryptanalytic results discovered by AI systems. The list of names implies that the sorts of results they are expecting are more related to public-key cryptography than to symmetric cryptography. I a&lt;/p&gt;
+&lt;p&gt;Meanwhile, the newly formed &lt;a href="https://cirg.org/"&gt;Cryptography Incident Review Group&lt;/a&gt; (CIRG) will &lt;a href="https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/"&gt;review&lt;/a&gt; any cryptanalytic results discovered by AI systems. The list of names implies that the sorts of results they are expecting are more related to public-key cryptography than to symmetric cryptography.&lt;/p&gt;
 &lt;p&gt;I have no inside knowledge—annoyingly!—but here are my thoughts:&lt;/p&gt;
 &lt;p&gt;One, there is a big difference between a publishable cryptanalytic result, even one that is a bombshell to the field, and a result that breaks operational traffic. Cryptographers are very conservative algorithm designers. We assume cryptanalytic breakthroughs when we design algorithms.&lt;/p&gt;
 &lt;p&gt;Two, public-key algorithms are more vulnerable than symmetric algorithms: block and stream ciphers, hash functions. Former Bletchly Park cryptanalyst Ian Cassells once said that “cryptography is a mixture of mathematics and muddle, and without the muddle the mathematics can be used against you.” Public-key cryptography has a much higher math-to-muddle ratio—making those algorithms easier targets for superhuman mathematical research techniques.&lt;/p&gt;
@@ -400,7 +400,7 @@
 &lt;p&gt;EDITED TO ADD: &lt;i&gt;The Guardian&lt;/i&gt; is &lt;a href="https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers"&gt;reporting&lt;/a&gt; that Anthropic has a cryptanalytic result against ML-KEM, a lattice-based algorithm that is a NIST post-quantum encryption standard. Also, that the attack requires a quantum computer. We don’t have one of those in anything but toy versions yet.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/11/will-ai-break-cryptography-this-week.html" rel="bookmark"&gt;Posted on November 30, 2026 at 12:45 PM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/11/will-ai-break-cryptography-this-week.html#comments"&gt;7 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/11/will-ai-break-cryptography-this-week.html#comments"&gt;16 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/11/will-ai-break-cryptography-this-week.html</guid>
