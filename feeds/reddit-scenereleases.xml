@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:ns0="http://www.w3.org/2005/Atom" xmlns:ns1="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
   <channel>
     <title>r/SceneReleases</title>
     <link>https://www.reddit.com/</link>
     <description>Feed generated for r/SceneReleases</description>
-    <ns0:link href="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/feeds/reddit-scenereleases.xml" rel="self" />
+    <atom:link href="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/feeds/reddit-scenereleases.xml" rel="self" />
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
@@ -185,6 +185,6 @@
       <guid isPermaLink="false">https://www.reddit.com/r/SceneReleases/comments/1xyj7g7/thebeast20262160pamznwebdlddp51hdr10h265kyogo/</guid>
       <category>releases</category>
       <pubDate>Tue, 17 Nov 2026 12:29:28 +0000</pubDate>
-    </item>
-  <ns1:updatePeriod>hourly</ns1:updatePeriod><ns1:updateFrequency>1</ns1:updateFrequency><ns0:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
+    <description>&lt;p id="feed-day"&gt;&lt;strong&gt;Air date:&lt;/strong&gt; 2026-11-17&lt;/p&gt;&lt;br&gt;&lt;img src="https://image.tmdb.org/t/p/w342/ocg5JfJP19fodcv5uQUApkmZMdI.jpg" style="width:300px;height:auto;max-height:450px;object-fit:contain;display:block;border-radius:4px;" width="300" loading="lazy"&gt;&lt;br&gt;&lt;p class="feed-synopsis"&gt;When a militia of unidentified hostiles coordinates a coup against the United States, the president must fight back by utilizing the highly classified offensive capabilities of his armored limousine, nicknamed The Beast.&lt;/p&gt;&lt;br&gt;&lt;a href="https://ibaciu6.github.io/rss-generator/player/?tmdb=1185344&amp;imdb=tt29256561&amp;type=movie&amp;title=The%20Beast%20%282026%29" target="_blank" rel="noopener noreferrer"&gt;&lt;b style="color:#007bff;"&gt;▶ Play&lt;/b&gt;&lt;/a&gt;&lt;br&gt;&lt;a href="https://www.youtube.com/results?search_query=The%20Beast%20%282026%29+preview%7Cpromo%7Ctrailer+-fake+-fan&amp;amp;sp=EgIYAQ%253D%253D" target="_blank" rel="noopener noreferrer"&gt;&lt;b style="color:#6600cc;"&gt;Trailer&lt;/b&gt;&lt;/a&gt;&lt;br&gt;&lt;a href="https://www.imdb.com/title/tt29256561/" target="_blank" rel="noopener noreferrer"&gt;&lt;b style="color:#6600cc;"&gt;IMDb&lt;/b&gt;&lt;/a&gt;&lt;br&gt;&lt;a href="https://www.themoviedb.org/movie/1185344" target="_blank" rel="noopener noreferrer"&gt;&lt;b style="color:#01b4e4;"&gt;TMDb&lt;/b&gt;&lt;/a&gt;</description></item>
+  <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
