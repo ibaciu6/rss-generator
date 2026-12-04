@@ -8,260 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 13:37:01 +0000</lastBuildDate>
-    <pubDate>Thu, 03 Dec 2026 13:37:01 +0000</pubDate>
+    <lastBuildDate>Fri, 04 Dec 2026 08:40:44 +0000</lastBuildDate>
+    <pubDate>Fri, 04 Dec 2026 08:40:44 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Cum se sortează gunoaiele pe zeci de milioane de euro: au câștigat contractul cu Primăria Sector 3, după ce l-au angajat pe fiul primarului Negoiță</title>
-      <link>https://snoop.ro/cum-se-sorteaza-gunoaiele-pe-zeci-de-milioane-de-euro-au-castigat-contractul-cu-primaria-sector-3-dupa-ce-l-au-angajat-pe-fiul-primarului-negoita/</link>
-      <description>&lt;img src="https://snoop.ro/wp-content/uploads/2026/10/sector-3-reciclare.jpg.avif" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;În două declarații de avere distincte din 2024, Robert Negoiță scria că fiul său este angajat la Greenpoint Management SRL. E una din firmele grupului Green, controlat de familia Lazăr, care se ocupă cu sortarea deșeurilor.&lt;/li&gt;
-&lt;li&gt;Greenpoint Management e deținută, în proporție de 96%, de altă firmă din grup, Green Pack. Aceasta din urmă a câștigat, tot în 2024, un acord-cadru cu Primăria Sectorului 3 în valoare de peste 100 milioane de lei (circa 20 milioane de euro). În cadrul licitației, Robert Negoiță apare ca „persoană cu funcție de decizie din cadrul autorității contractante”.&lt;/li&gt;
-&lt;li&gt;Întrebat de Snoop despre asta, Robert Negoiță a spus că nu cunoaște subiectul și nici unde lucrează fiul său. Firma recunoaște legătura și spune că Louis, 28 de ani, a lucrat la ei între 2023 și 2025.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p class="wp-block-paragraph"&gt;Trei autospeciale de gunoi prăfuite fac coadă pe strada Sinaia din Ștefăneștii de Jos, Ilfov. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Așteaptă să intre în curtea Green Pack, unde angajații le vor descărca deșeurile ce urmează să fie sortate. Înăuntru, baloturi de plastic și carton, presate în cuburi, se ridică pe toate părțile. La peste 35 de grade, în mijlocul lui august, mirosul de gunoi se lipește de aer. Câțiva pași înapoi, spre șosea, se amestecă cu cel de șaorma, de la bodega „La trei frați”.&lt;/p&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Green, firme controlate de soții Lazăr&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Stația de sortare din Ștefăneștii de Jos aparține grupului Green, din care fac parte mai multe companii: Green Pack, Green Corporation, Green Knowledge, Greenpoint Management, Greenbroker, Green Unit, Green Technology Solutions. Firmele se ocupă, printre altele, de colectare și sortare deșeuri, &lt;span aria-label="procesul complet de supraveghere a deșeurilor, de la generare până la eliminare sau reciclare" class="izbet-tooltip"&gt;waste management&lt;/span&gt;, reciclare, distrugere controlată deșeuri și servicii de curățenie. &lt;/p&gt;
-&lt;div id="gp-network"&gt;
-
-&lt;svg aria-label="Relațiile dintre Green Pack, Greenpoint Management și administratorii acestora" class="gp-chart" role="group" viewbox="0 0 760 490" xmlns="http://www.w3.org/2000/svg"&gt;
-&lt;defs&gt;
-&lt;marker id="gp-arrow-red" markerheight="9" markerwidth="9" orient="auto" refx="8" refy="4.5"&gt;
-&lt;path d="M0 0 L9 4.5 L0 9 Z" fill="#c7353c"&gt;&lt;/path&gt;
-&lt;/marker&gt;
-&lt;marker id="gp-arrow-blue" markerheight="9" markerwidth="9" orient="auto" refx="8" refy="4.5"&gt;
-&lt;path d="M0 0 L9 4.5 L0 9 Z" fill="#2877b9"&gt;&lt;/path&gt;
-&lt;/marker&gt;
-&lt;/defs&gt;
-&lt;!-- Companiile principale --&gt;
-&lt;g aria-label="Green Pack" class="gp-node" data-node="pack" role="button" tabindex="0"&gt;
-&lt;rect height="90" rx="24" width="275" x="30" y="75"&gt;&lt;/rect&gt;
-&lt;text x="167.5" y="127"&gt;Green Pack&lt;/text&gt;
-&lt;/g&gt;
-&lt;g aria-label="Greenpoint Management" class="gp-node" data-node="management" role="button" tabindex="0"&gt;
-&lt;rect height="90" rx="24" width="275" x="455" y="75"&gt;&lt;/rect&gt;
-&lt;text x="592.5" y="116"&gt;
-&lt;tspan x="592.5"&gt;Greenpoint&lt;/tspan&gt;
-&lt;tspan dy="22" x="592.5"&gt;Management&lt;/tspan&gt;
-&lt;/text&gt;
-&lt;/g&gt;
-&lt;!-- Săgeata acționar --&gt;
-&lt;path class="gp-link gp-red" d="M305 120 H445" marker-end="url(#gp-arrow-red)"&gt;&lt;/path&gt;
-&lt;text class="gp-label gp-label-red" x="380" y="105"&gt;
-      acționar (96%)
-    &lt;/text&gt;
-&lt;!-- Săgețile administrator --&gt;
-&lt;path class="gp-link gp-blue" d="M167.5 165 V340" marker-end="url(#gp-arrow-blue)"&gt;&lt;/path&gt;
-&lt;path class="gp-link gp-blue" d="M592.5 165 V340" marker-end="url(#gp-arrow-blue)"&gt;&lt;/path&gt;
-&lt;text class="gp-label gp-label-blue" x="167.5" y="260"&gt;
-      administrator
-    &lt;/text&gt;
-&lt;text class="gp-label gp-label-blue" x="592.5" y="260"&gt;
-      administrator
-    &lt;/text&gt;
-&lt;!-- Persoanele --&gt;
-&lt;g aria-label="Cristian Lazăr" class="gp-node" data-node="cristian" role="button" tabindex="0"&gt;
-&lt;rect height="90" rx="24" width="275" x="30" y="350"&gt;&lt;/rect&gt;
-&lt;text x="167.5" y="402"&gt;
-        Cristian Lazăr
-      &lt;/text&gt;
-&lt;/g&gt;
-&lt;g aria-label="Adela Lazăr" class="gp-node" data-node="adela" role="button" tabindex="0"&gt;
-&lt;rect height="90" rx="24" width="275" x="455" y="350"&gt;&lt;/rect&gt;
-&lt;text x="592.5" y="402"&gt;
-        Adela Lazăr
-      &lt;/text&gt;
-&lt;/g&gt;
-&lt;/svg&gt;
-&lt;/div&gt;
-&lt;p class="wp-block-paragraph"&gt;Companiile sunt controlate și administrate de soții Cristian și Adela Lazăr, ambii în vârstă de 40 ani.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Firma-etalon este &lt;span aria-label="deținută de Green Knowledge, unde familia Lazăr deține toate părțile sociale, și Greenbroker, controlat de o altă firmă unde Cristian și Adela sunt asociați" class="izbet-tooltip"&gt;Green Pack&lt;/span&gt;, fondată în 2018. În ultimul an, a avut o cifră de afaceri de 205 milioane de lei, adică în jur de 40 milioane de euro. Are 559 de angajați și un profit mic raportat la cifra de afaceri, doar 484.000 euro. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;În 2023, cifra de afaceri era aproape la jumătate. 105 milioane de lei, iar angajații – cu 170 mai puțini.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;2023 este și anul în care în companie apare un angajat-surpriză.&lt;/p&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;De la primărie la firma familiei, apoi la firma de deșeuri&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Îl cheamă Louis Rafael Negoiță și avea 25 de ani când a ajuns salariat la Greenpoint Management, din grupul Green.&lt;/p&gt;
-&lt;figure class="wp-block-image size-large"&gt;&lt;img alt="" class="wp-image-15261 not-transparent" data-dominant-color="787377" data-has-transparency="false" decoding="async" fetchpriority="high" height="647" sizes="(max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2026/10/louis-si-negoita-mare-edited-1024x647.avif" srcset="https://snoop.ro/wp-content/uploads/2026/10/louis-si-negoita-mare-edited-1024x647.avif 1024w, https://snoop.ro/wp-content/uploads/2026/10/louis-si-negoita-mare-edited-300x190.avif 300w, https://snoop.ro/wp-content/uploads/2026/10/louis-si-negoita-mare-edited-768x486.avif 768w, https://snoop.ro/wp-content/uploads/2026/10/louis-si-negoita-mare-edited.avif 1123w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption class="wp-element-caption"&gt;Louis Rafael (stânga) și Robert Negoiță în biroul primarului. Fotografie postată de cel din urmă pe Facebook&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p class="wp-block-paragraph"&gt;Tânărul este fiul primarului Sectorului 3, Robert Negoiță. El a intrat în atenția publicului la 21 ani, când se angajase chiar la primăria condusă de tatăl său.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;A plecat după ce informația a fost publicată de &lt;a href="https://newsweek.ro/politica/robert-negoita-si-a-angajat-copilul-la-compania-primariei-sectorului-3-care-planteaza-panselute" rel="noreferrer noopener" target="_blank"&gt;Newsweek&lt;/a&gt;, care o găsise tot în declarația de avere a tatălui său. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;În declarațiile de avere ale lui Negoiță senior apar locurile de muncă ale juniorului:&lt;/p&gt;
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;2019&lt;/strong&gt;: ADPB SA (Domeniul Public Sector 3, companie deținută de Consiliul Local Sector 3)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;2021&lt;/strong&gt;: Jacob Gardens SRL (firmă deținută de familia Negoiță)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;2022&lt;/strong&gt;: Jacob Gardens SRL și Morad Foods SRL (deținută de un dezvoltator imobiliar)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p class="wp-block-paragraph"&gt;În două declarații distincte din 2024, aferente veniturilor din anul 2023, Louis Rafael Negoiță apare angajat atât la Morad Foods, cât și la Greenpoint Management.&lt;/p&gt;
-&lt;figure class="wp-block-image size-large"&gt;&lt;img alt="" class="wp-image-15268 has-transparency" data-dominant-color="ebe5da" data-has-transparency="true" decoding="async" height="386" sizes="(max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2026/10/image-16-1024x386.avif" srcset="https://snoop.ro/wp-content/uploads/2026/10/image-16-1024x386.avif 1024w, https://snoop.ro/wp-content/uploads/2026/10/image-16-300x113.avif 300w, https://snoop.ro/wp-content/uploads/2026/10/image-16-766x289.avif 766w, https://snoop.ro/wp-content/uploads/2026/10/image-16.avif 1063w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption class="wp-element-caption"&gt;Louis Rafael Negoiță apare în declarațiile de avere ale tatălui din 2024 ca angajat la Greenpoint Management&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Prima licitație câștigată cu o autoritate locală&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;În 2023, cu dată limită în octombrie, Primăria S3 &lt;a href="https://www.e-licitatie.ro/pub/procedure/view/100233193/" rel="noreferrer noopener" target="_blank"&gt;a deschis procedura&lt;/a&gt; pentru sortarea deșeurilor din cel mai populat sector al Capitalei.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;S-au înscris două firme: Eco Sud și Green Pack, firma care deține în proporție de 96% compania la care lucra Negoiță jr., Greenpoint Management.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;span aria-label="stabilește termenii și condițiile, precum prețul, serviciile și cantitățile, pentru contractele subsecvente care urmează să fie atribuite și semnate ulterior, în funcție de nevoile care apar în timp; valoarea acordului-cadru este valoarea maximă în care trebuie să se încadreze prețurile contractelor" class="izbet-tooltip"&gt;Acordul-cadru&lt;/span&gt; de 105 milioane de lei, aproximativ 20 milioane de euro, a fost atribuit celor de la Green Pack pe 16 septembrie 2024 și este valabil patru ani, până în 2028.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Primul contract subsecvent, în valoare de 14,3 milioane de lei, e atribuit imediat după licitație, pe 11 octombrie 2024. În 2 iulie 2025, urmează un al doilea, în valoare de 28,15 milioane de lei.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Conform SEAP, a fost prima licitație câștigată de Green Pack. Până atunci, vânduse direct doar către Eco Vol, compania de salubrizare a orașului Voluntari.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;De-atunci a mai câștigat două licitații: cu Primăria Sectorului 1 și cu CN Aeroporturi București.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Primăria Sectorului 3 plătește către Green Pack pentru sortarea deșeurilor reciclabile 725,14 lei pe tonă (cu TVA). Prețul &lt;a href="https://hcl.usr.ro/ps3/2026/h91" rel="noreferrer noopener" target="_blank"&gt;a fost majorat&lt;/a&gt; în primăvară, anul acesta, cu 67,29 de lei pe tonă, la solicitarea firmei. Green Pack a motivat necesitatea creșterii prin faptul că a crescut &lt;span aria-label="stabilit de INS; arată cum s-au schimbat prețurile bunurilor și serviciilor cumpărate în mod obișnuit, precum alimente de bază, haine, chirie, electricitate etc.; cu cât e mai mare, cu atât înseamnă că prețurile sunt mai mari" class="izbet-tooltip"&gt;indicele &lt;/span&gt;prețurilor de consum total.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Contactată de Snoop, Green Pack spune, despre contractul cu Primăria Sectorului 3, că a fost atribuit transparent prin achiziție publică deschisă și că nu este primul contract încheiat cu o autoritate locală. Snoop a descoperit și &lt;span aria-label="2021-2022, achiziții de saci" class="izbet-tooltip"&gt;contractele &lt;/span&gt;cu Eco Vol, anterioare anului 2024, însă acestea au fost încredințări directe. Din 2025, Green Pack lucrează și cu Primăria Sectorului 1. &lt;/strong&gt;&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Firma precizează că 8,5% din veniturile societății vin din contractele cu instituțiile publice.&lt;/strong&gt;&lt;/p&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Ce spun firmele despre legătura cu Negoiță Jr.&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Green Pack afirmă că fiul primarului Robert Negoiță nu a avut nicio implicare în pregătirea ofertei pentru acordul-cadru sau în procedura de atribuire.&lt;/p&gt;
-&lt;blockquote class="wp-block-quote is-style-blockquote-2 is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;„Respingem sugestia că atribuirea acordului-cadru cu Sectorul 3 ar fi fost rezultatul unor relații sau intervenții politice. (…) Relațiile personale, profesionale sau de rudenie ale unor actuali ori foști angajați, administratori sau colaboratori nu reprezintă, prin ele însele, o afiliere politică a societății și nu demonstrează existența unei influențe asupra atribuirii contractelor”, a transmis Green Pack în punctul de vedere.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p class="wp-block-paragraph"&gt;Snoop a trimis e-mailul și întrebările și către soții Lazăr, însă răspunsurile au venit doar de la cele două firme.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Compania GreenPoint Management spune, la rândul ei, că Louis Negoiță a fost angajat acolo aproape doi ani, în perioada 13 iulie 2023 – 13 februarie 2025. Negoiță junior a lucrat în departamentul de vânzări ca analist servicii clienți. Firma spune că a fost angajat în urma unor interviuri în care „au fost evaluate competențele și aptitudinile pentru postul ocupat”.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;E-mailul folosit de Louis Rafael Negoiță la firma de deșeuri este, în continuare, funcțional. I-am trimis, în scris, câteva întrebări referitoare la legătura dintre contractele de peste 100 de milioane de lei câștigate de grupul Green și angajarea sa acolo cu doar câteva luni înainte de licitație. Nu a răspuns până la publicarea acestui text.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Pe LinkedIn, el susține că, în prezent, lucrează în grupul imobiliar HILS, deținut de familia Negoiță, și că a studiat administrația afacerilor și management la Universidad Europea Business School. &lt;/p&gt;
-&lt;figure class="wp-block-image size-large"&gt;&lt;img alt="" class="wp-image-15272 has-transparency" data-dominant-color="ede8e0" data-has-transparency="true" decoding="async" height="642" sizes="(max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2026/10/image-18-1024x642.avif" srcset="https://snoop.ro/wp-content/uploads/2026/10/image-18-1024x642.avif 1024w, https://snoop.ro/wp-content/uploads/2026/10/image-18-300x188.avif 300w, https://snoop.ro/wp-content/uploads/2026/10/image-18-768x481.avif 768w, https://snoop.ro/wp-content/uploads/2026/10/image-18.avif 1098w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption class="wp-element-caption"&gt;Robert Negoiță apare ca „persoană cu funcție de decizie din cadrul autorității contractante” în cadrul licitației câștigate cu Green Pack&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;„Nu știu unde lucrează fiul meu” &lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Pe tatăl său, primarul Robert Negoiță, l-am găsit miercuri seară, 14 octombrie, în fața Pieței Sălăjan, la o întâlnire cu locuitorii Sectorului 3, care a durat mai bine de o oră. Negoiță s-a fotografiat cu cetățenii, pe unii i-a chemat în audiență, iar altora le-a promis rezolvarea problemelor pe care le reclamă. Oamenii s-au plâns de betonarea spațiilor verzi, lipsa trotuarelor din unele zone, șantierele neterminate din sector și apariția gardurilor noi de fier în jurul grădinilor de bloc, care au afectat gardurile vii.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Am încercat să vorbim cu Negoiță despre acordul-cadru de peste 100 de milioane de lei oferit de primărie către grupul Green la licitație, după angajarea fiului său, dar a refuzat dialogul. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;A spus că „nu cunoaște situația asta” și a fugit de-a lungul Bulevardului Nicolae Grigorescu până la mașină, urmat de un alai de angajați din primărie și de cetățeni din sector. De la volanul mașinii, a repetat că „nu știu unde lucrează fiul meu”.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Numele lui Louis Rafael Negoiță apare, însă, în declarațiile de avere ale tatălui din 2024.&lt;/p&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Finul lui Ponta a fost angajat și el tot în Green&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Negoiță junior nu este singura rudă de politician ajunsă în grupul Green. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;De exemplu, din declarația de avere a Teodorei-Elena Preoteasa, fost consilier de stat în Guvernul &lt;span aria-label="2022-2023" class="izbet-tooltip"&gt;Ciucă&lt;/span&gt;, se arată că soțul acesteia, Claudiu Preoteasa, a luat salarii de la patru firme diferite din grup. În total, aproximativ 370.000 de lei, adică peste 6.000 de euro pe lună.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Preoteasa este finul lui Victor Ponta și a făcut parte din echipa fostului premier al României, conform &lt;a href="https://adevarul.ro/stiri-locale/targu-jiu/finul-lui-ponta-gorjeanul-claudiu-preoteasa-1132652.html" rel="noreferrer noopener" target="_blank"&gt;Adevărul&lt;/a&gt;. Apoi, în 2012, a ajuns vicepreședinte al Administrației pentru Fondul de Mediu. Pe &lt;a href="https://greenunit.ro/" rel="noreferrer noopener" target="_blank"&gt;site-ul Greenunit&lt;/a&gt; apare ca CEO. &lt;/p&gt;
-&lt;figure class="wp-block-image size-full"&gt;&lt;img alt="" class="wp-image-15270 has-transparency" data-dominant-color="eae3d5" data-has-transparency="true" decoding="async" height="438" sizes="auto, (max-width: 967px) 100vw, 967px" src="https://snoop.ro/wp-content/uploads/2026/10/image-17.avif" srcset="https://snoop.ro/wp-content/uploads/2026/10/image-17.avif 967w, https://snoop.ro/wp-content/uploads/2026/10/image-17-300x136.avif 300w, https://snoop.ro/wp-content/uploads/2026/10/image-17-766x347.avif 766w" width="967" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption class="wp-element-caption"&gt;Într-o declarație de avere a soției sale, Claudiu Preoteasa apare ca având salarii la patru firme din grup, inclusiv Green Pack și Greenpoint Management&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Legături și cu familia Videanu&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;În decembrie 2017, în firma Greenbroker – una dintre cele două care deține Green Pack – intra Andrei-Valentin Videanu, azi în vârstă de 36 ani, fiul cel mare al fostului primar al Capitalei, Adriean Videanu.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Acesta a fost asociat al companiei până în aprilie 2020, când a ieșit din firmă în timpul stării de urgență COVID-19.&lt;br/&gt;&lt;br/&gt;Între timp, în 2019, presa din Vâlcea anunța că Adriean Videanu va fi nașul copilului soților Lazăr.&lt;/p&gt;
-&lt;figure class="wp-block-image size-large is-resized"&gt;&lt;img alt="" class="wp-image-15253 has-transparency" data-dominant-color="eae9e9" data-has-transparency="true" decoding="async" height="786" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2026/10/image-13-1024x786.avif" srcset="https://snoop.ro/wp-content/uploads/2026/10/image-13-1024x786.avif 1024w, https://snoop.ro/wp-content/uploads/2026/10/image-13-300x230.avif 300w, https://snoop.ro/wp-content/uploads/2026/10/image-13-768x589.avif 768w, https://snoop.ro/wp-content/uploads/2026/10/image-13.avif 1436w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption class="wp-element-caption"&gt;Extras din presa din Vâlcea, în care se vorbește despre legăturile familiei Videanu cu familia Lazăr&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Fostul senator al Partidului Conservator, prieten cu Dan Voiculescu, a fost administrator în grup&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Grupul Green s-a asociat în mai multe rânduri cu firma &lt;span aria-label="companie specializată în gestionarea deșeurilor și lucrări de construcții, fondată imediat după Revoluție" class="izbet-tooltip"&gt;Iridex&lt;/span&gt;, deținută de fostul senator Corneliu Pascu. Acesta a fost ales în legislatura 2004-2008 din partea Partidului Conservator. &lt;a href="https://www.riseproject.ro/investigations/uncategorized/imperiul-de-gunoi/" rel="noreferrer noopener" target="_blank"&gt;RISE Project&lt;/a&gt; scria că milionarul a fost șef de companie pe vremea lui Ceaușescu, a fondat Iridex, imediat după Revoluție și era prieten cu Dan Voiculescu.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Pascu are, în prezent, 85 de ani. Snoop nu a reușit să îl contacteze pe acesta.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Snoop a descoperit că acesta a fost administrator la Greenpoint Management între 2020 și 2024, chiar în perioada în care s-a angajat fiul lui Robert Negoiță.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Mai mult, companiile din grupul Green au avut sediul în clădirea Iridex din șoseaua București-Ploiești până în 2026.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Editor&lt;/strong&gt;: Iulia Roșu&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Colaj deschidere&lt;/strong&gt;: Ion Mateș&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Fotografii colaj deschidere&lt;/strong&gt;: Facebook / Robert Negoiță și PS3&lt;/p&gt;</description>
-      <content:encoded>&lt;img src="https://snoop.ro/wp-content/uploads/2026/10/sector-3-reciclare.jpg.avif" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;În două declarații de avere distincte din 2024, Robert Negoiță scria că fiul său este angajat la Greenpoint Management SRL. E una din firmele grupului Green, controlat de familia Lazăr, care se ocupă cu sortarea deșeurilor.&lt;/li&gt;
-&lt;li&gt;Greenpoint Management e deținută, în proporție de 96%, de altă firmă din grup, Green Pack. Aceasta din urmă a câștigat, tot în 2024, un acord-cadru cu Primăria Sectorului 3 în valoare de peste 100 milioane de lei (circa 20 milioane de euro). În cadrul licitației, Robert Negoiță apare ca „persoană cu funcție de decizie din cadrul autorității contractante”.&lt;/li&gt;
-&lt;li&gt;Întrebat de Snoop despre asta, Robert Negoiță a spus că nu cunoaște subiectul și nici unde lucrează fiul său. Firma recunoaște legătura și spune că Louis, 28 de ani, a lucrat la ei între 2023 și 2025.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p class="wp-block-paragraph"&gt;Trei autospeciale de gunoi prăfuite fac coadă pe strada Sinaia din Ștefăneștii de Jos, Ilfov. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Așteaptă să intre în curtea Green Pack, unde angajații le vor descărca deșeurile ce urmează să fie sortate. Înăuntru, baloturi de plastic și carton, presate în cuburi, se ridică pe toate părțile. La peste 35 de grade, în mijlocul lui august, mirosul de gunoi se lipește de aer. Câțiva pași înapoi, spre șosea, se amestecă cu cel de șaorma, de la bodega „La trei frați”.&lt;/p&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Green, firme controlate de soții Lazăr&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Stația de sortare din Ștefăneștii de Jos aparține grupului Green, din care fac parte mai multe companii: Green Pack, Green Corporation, Green Knowledge, Greenpoint Management, Greenbroker, Green Unit, Green Technology Solutions. Firmele se ocupă, printre altele, de colectare și sortare deșeuri, &lt;span aria-label="procesul complet de supraveghere a deșeurilor, de la generare până la eliminare sau reciclare" class="izbet-tooltip"&gt;waste management&lt;/span&gt;, reciclare, distrugere controlată deșeuri și servicii de curățenie. &lt;/p&gt;
-&lt;div id="gp-network"&gt;
-
-&lt;svg aria-label="Relațiile dintre Green Pack, Greenpoint Management și administratorii acestora" class="gp-chart" role="group" viewbox="0 0 760 490" xmlns="http://www.w3.org/2000/svg"&gt;
-&lt;defs&gt;
-&lt;marker id="gp-arrow-red" markerheight="9" markerwidth="9" orient="auto" refx="8" refy="4.5"&gt;
-&lt;path d="M0 0 L9 4.5 L0 9 Z" fill="#c7353c"&gt;&lt;/path&gt;
-&lt;/marker&gt;
-&lt;marker id="gp-arrow-blue" markerheight="9" markerwidth="9" orient="auto" refx="8" refy="4.5"&gt;
-&lt;path d="M0 0 L9 4.5 L0 9 Z" fill="#2877b9"&gt;&lt;/path&gt;
-&lt;/marker&gt;
-&lt;/defs&gt;
-&lt;!-- Companiile principale --&gt;
-&lt;g aria-label="Green Pack" class="gp-node" data-node="pack" role="button" tabindex="0"&gt;
-&lt;rect height="90" rx="24" width="275" x="30" y="75"&gt;&lt;/rect&gt;
-&lt;text x="167.5" y="127"&gt;Green Pack&lt;/text&gt;
-&lt;/g&gt;
-&lt;g aria-label="Greenpoint Management" class="gp-node" data-node="management" role="button" tabindex="0"&gt;
-&lt;rect height="90" rx="24" width="275" x="455" y="75"&gt;&lt;/rect&gt;
-&lt;text x="592.5" y="116"&gt;
-&lt;tspan x="592.5"&gt;Greenpoint&lt;/tspan&gt;
-&lt;tspan dy="22" x="592.5"&gt;Management&lt;/tspan&gt;
-&lt;/text&gt;
-&lt;/g&gt;
-&lt;!-- Săgeata acționar --&gt;
-&lt;path class="gp-link gp-red" d="M305 120 H445" marker-end="url(#gp-arrow-red)"&gt;&lt;/path&gt;
-&lt;text class="gp-label gp-label-red" x="380" y="105"&gt;
-      acționar (96%)
-    &lt;/text&gt;
-&lt;!-- Săgețile administrator --&gt;
-&lt;path class="gp-link gp-blue" d="M167.5 165 V340" marker-end="url(#gp-arrow-blue)"&gt;&lt;/path&gt;
-&lt;path class="gp-link gp-blue" d="M592.5 165 V340" marker-end="url(#gp-arrow-blue)"&gt;&lt;/path&gt;
-&lt;text class="gp-label gp-label-blue" x="167.5" y="260"&gt;
-      administrator
-    &lt;/text&gt;
-&lt;text class="gp-label gp-label-blue" x="592.5" y="260"&gt;
-      administrator
-    &lt;/text&gt;
-&lt;!-- Persoanele --&gt;
-&lt;g aria-label="Cristian Lazăr" class="gp-node" data-node="cristian" role="button" tabindex="0"&gt;
-&lt;rect height="90" rx="24" width="275" x="30" y="350"&gt;&lt;/rect&gt;
-&lt;text x="167.5" y="402"&gt;
-        Cristian Lazăr
-      &lt;/text&gt;
-&lt;/g&gt;
-&lt;g aria-label="Adela Lazăr" class="gp-node" data-node="adela" role="button" tabindex="0"&gt;
-&lt;rect height="90" rx="24" width="275" x="455" y="350"&gt;&lt;/rect&gt;
-&lt;text x="592.5" y="402"&gt;
-        Adela Lazăr
-      &lt;/text&gt;
-&lt;/g&gt;
-&lt;/svg&gt;
-&lt;/div&gt;
-&lt;p class="wp-block-paragraph"&gt;Companiile sunt controlate și administrate de soții Cristian și Adela Lazăr, ambii în vârstă de 40 ani.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Firma-etalon este &lt;span aria-label="deținută de Green Knowledge, unde familia Lazăr deține toate părțile sociale, și Greenbroker, controlat de o altă firmă unde Cristian și Adela sunt asociați" class="izbet-tooltip"&gt;Green Pack&lt;/span&gt;, fondată în 2018. În ultimul an, a avut o cifră de afaceri de 205 milioane de lei, adică în jur de 40 milioane de euro. Are 559 de angajați și un profit mic raportat la cifra de afaceri, doar 484.000 euro. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;În 2023, cifra de afaceri era aproape la jumătate. 105 milioane de lei, iar angajații – cu 170 mai puțini.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;2023 este și anul în care în companie apare un angajat-surpriză.&lt;/p&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;De la primărie la firma familiei, apoi la firma de deșeuri&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Îl cheamă Louis Rafael Negoiță și avea 25 de ani când a ajuns salariat la Greenpoint Management, din grupul Green.&lt;/p&gt;
-&lt;figure class="wp-block-image size-large"&gt;&lt;img alt="" class="wp-image-15261 not-transparent" data-dominant-color="787377" data-has-transparency="false" decoding="async" fetchpriority="high" height="647" sizes="(max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2026/10/louis-si-negoita-mare-edited-1024x647.avif" srcset="https://snoop.ro/wp-content/uploads/2026/10/louis-si-negoita-mare-edited-1024x647.avif 1024w, https://snoop.ro/wp-content/uploads/2026/10/louis-si-negoita-mare-edited-300x190.avif 300w, https://snoop.ro/wp-content/uploads/2026/10/louis-si-negoita-mare-edited-768x486.avif 768w, https://snoop.ro/wp-content/uploads/2026/10/louis-si-negoita-mare-edited.avif 1123w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption class="wp-element-caption"&gt;Louis Rafael (stânga) și Robert Negoiță în biroul primarului. Fotografie postată de cel din urmă pe Facebook&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p class="wp-block-paragraph"&gt;Tânărul este fiul primarului Sectorului 3, Robert Negoiță. El a intrat în atenția publicului la 21 ani, când se angajase chiar la primăria condusă de tatăl său.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;A plecat după ce informația a fost publicată de &lt;a href="https://newsweek.ro/politica/robert-negoita-si-a-angajat-copilul-la-compania-primariei-sectorului-3-care-planteaza-panselute" rel="noreferrer noopener" target="_blank"&gt;Newsweek&lt;/a&gt;, care o găsise tot în declarația de avere a tatălui său. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;În declarațiile de avere ale lui Negoiță senior apar locurile de muncă ale juniorului:&lt;/p&gt;
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;2019&lt;/strong&gt;: ADPB SA (Domeniul Public Sector 3, companie deținută de Consiliul Local Sector 3)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;2021&lt;/strong&gt;: Jacob Gardens SRL (firmă deținută de familia Negoiță)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;2022&lt;/strong&gt;: Jacob Gardens SRL și Morad Foods SRL (deținută de un dezvoltator imobiliar)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p class="wp-block-paragraph"&gt;În două declarații distincte din 2024, aferente veniturilor din anul 2023, Louis Rafael Negoiță apare angajat atât la Morad Foods, cât și la Greenpoint Management.&lt;/p&gt;
-&lt;figure class="wp-block-image size-large"&gt;&lt;img alt="" class="wp-image-15268 has-transparency" data-dominant-color="ebe5da" data-has-transparency="true" decoding="async" height="386" sizes="(max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2026/10/image-16-1024x386.avif" srcset="https://snoop.ro/wp-content/uploads/2026/10/image-16-1024x386.avif 1024w, https://snoop.ro/wp-content/uploads/2026/10/image-16-300x113.avif 300w, https://snoop.ro/wp-content/uploads/2026/10/image-16-766x289.avif 766w, https://snoop.ro/wp-content/uploads/2026/10/image-16.avif 1063w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption class="wp-element-caption"&gt;Louis Rafael Negoiță apare în declarațiile de avere ale tatălui din 2024 ca angajat la Greenpoint Management&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Prima licitație câștigată cu o autoritate locală&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;În 2023, cu dată limită în octombrie, Primăria S3 &lt;a href="https://www.e-licitatie.ro/pub/procedure/view/100233193/" rel="noreferrer noopener" target="_blank"&gt;a deschis procedura&lt;/a&gt; pentru sortarea deșeurilor din cel mai populat sector al Capitalei.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;S-au înscris două firme: Eco Sud și Green Pack, firma care deține în proporție de 96% compania la care lucra Negoiță jr., Greenpoint Management.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;span aria-label="stabilește termenii și condițiile, precum prețul, serviciile și cantitățile, pentru contractele subsecvente care urmează să fie atribuite și semnate ulterior, în funcție de nevoile care apar în timp; valoarea acordului-cadru este valoarea maximă în care trebuie să se încadreze prețurile contractelor" class="izbet-tooltip"&gt;Acordul-cadru&lt;/span&gt; de 105 milioane de lei, aproximativ 20 milioane de euro, a fost atribuit celor de la Green Pack pe 16 septembrie 2024 și este valabil patru ani, până în 2028.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Primul contract subsecvent, în valoare de 14,3 milioane de lei, e atribuit imediat după licitație, pe 11 octombrie 2024. În 2 iulie 2025, urmează un al doilea, în valoare de 28,15 milioane de lei.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Conform SEAP, a fost prima licitație câștigată de Green Pack. Până atunci, vânduse direct doar către Eco Vol, compania de salubrizare a orașului Voluntari.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;De-atunci a mai câștigat două licitații: cu Primăria Sectorului 1 și cu CN Aeroporturi București.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Primăria Sectorului 3 plătește către Green Pack pentru sortarea deșeurilor reciclabile 725,14 lei pe tonă (cu TVA). Prețul &lt;a href="https://hcl.usr.ro/ps3/2026/h91" rel="noreferrer noopener" target="_blank"&gt;a fost majorat&lt;/a&gt; în primăvară, anul acesta, cu 67,29 de lei pe tonă, la solicitarea firmei. Green Pack a motivat necesitatea creșterii prin faptul că a crescut &lt;span aria-label="stabilit de INS; arată cum s-au schimbat prețurile bunurilor și serviciilor cumpărate în mod obișnuit, precum alimente de bază, haine, chirie, electricitate etc.; cu cât e mai mare, cu atât înseamnă că prețurile sunt mai mari" class="izbet-tooltip"&gt;indicele &lt;/span&gt;prețurilor de consum total.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Contactată de Snoop, Green Pack spune, despre contractul cu Primăria Sectorului 3, că a fost atribuit transparent prin achiziție publică deschisă și că nu este primul contract încheiat cu o autoritate locală. Snoop a descoperit și &lt;span aria-label="2021-2022, achiziții de saci" class="izbet-tooltip"&gt;contractele &lt;/span&gt;cu Eco Vol, anterioare anului 2024, însă acestea au fost încredințări directe. Din 2025, Green Pack lucrează și cu Primăria Sectorului 1. &lt;/strong&gt;&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Firma precizează că 8,5% din veniturile societății vin din contractele cu instituțiile publice.&lt;/strong&gt;&lt;/p&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Ce spun firmele despre legătura cu Negoiță Jr.&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Green Pack afirmă că fiul primarului Robert Negoiță nu a avut nicio implicare în pregătirea ofertei pentru acordul-cadru sau în procedura de atribuire.&lt;/p&gt;
-&lt;blockquote class="wp-block-quote is-style-blockquote-2 is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;„Respingem sugestia că atribuirea acordului-cadru cu Sectorul 3 ar fi fost rezultatul unor relații sau intervenții politice. (…) Relațiile personale, profesionale sau de rudenie ale unor actuali ori foști angajați, administratori sau colaboratori nu reprezintă, prin ele însele, o afiliere politică a societății și nu demonstrează existența unei influențe asupra atribuirii contractelor”, a transmis Green Pack în punctul de vedere.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p class="wp-block-paragraph"&gt;Snoop a trimis e-mailul și întrebările și către soții Lazăr, însă răspunsurile au venit doar de la cele două firme.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Compania GreenPoint Management spune, la rândul ei, că Louis Negoiță a fost angajat acolo aproape doi ani, în perioada 13 iulie 2023 – 13 februarie 2025. Negoiță junior a lucrat în departamentul de vânzări ca analist servicii clienți. Firma spune că a fost angajat în urma unor interviuri în care „au fost evaluate competențele și aptitudinile pentru postul ocupat”.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;E-mailul folosit de Louis Rafael Negoiță la firma de deșeuri este, în continuare, funcțional. I-am trimis, în scris, câteva întrebări referitoare la legătura dintre contractele de peste 100 de milioane de lei câștigate de grupul Green și angajarea sa acolo cu doar câteva luni înainte de licitație. Nu a răspuns până la publicarea acestui text.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Pe LinkedIn, el susține că, în prezent, lucrează în grupul imobiliar HILS, deținut de familia Negoiță, și că a studiat administrația afacerilor și management la Universidad Europea Business School. &lt;/p&gt;
-&lt;figure class="wp-block-image size-large"&gt;&lt;img alt="" class="wp-image-15272 has-transparency" data-dominant-color="ede8e0" data-has-transparency="true" decoding="async" height="642" sizes="(max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2026/10/image-18-1024x642.avif" srcset="https://snoop.ro/wp-content/uploads/2026/10/image-18-1024x642.avif 1024w, https://snoop.ro/wp-content/uploads/2026/10/image-18-300x188.avif 300w, https://snoop.ro/wp-content/uploads/2026/10/image-18-768x481.avif 768w, https://snoop.ro/wp-content/uploads/2026/10/image-18.avif 1098w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption class="wp-element-caption"&gt;Robert Negoiță apare ca „persoană cu funcție de decizie din cadrul autorității contractante” în cadrul licitației câștigate cu Green Pack&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;„Nu știu unde lucrează fiul meu” &lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Pe tatăl său, primarul Robert Negoiță, l-am găsit miercuri seară, 14 octombrie, în fața Pieței Sălăjan, la o întâlnire cu locuitorii Sectorului 3, care a durat mai bine de o oră. Negoiță s-a fotografiat cu cetățenii, pe unii i-a chemat în audiență, iar altora le-a promis rezolvarea problemelor pe care le reclamă. Oamenii s-au plâns de betonarea spațiilor verzi, lipsa trotuarelor din unele zone, șantierele neterminate din sector și apariția gardurilor noi de fier în jurul grădinilor de bloc, care au afectat gardurile vii.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Am încercat să vorbim cu Negoiță despre acordul-cadru de peste 100 de milioane de lei oferit de primărie către grupul Green la licitație, după angajarea fiului său, dar a refuzat dialogul. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;A spus că „nu cunoaște situația asta” și a fugit de-a lungul Bulevardului Nicolae Grigorescu până la mașină, urmat de un alai de angajați din primărie și de cetățeni din sector. De la volanul mașinii, a repetat că „nu știu unde lucrează fiul meu”.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Numele lui Louis Rafael Negoiță apare, însă, în declarațiile de avere ale tatălui din 2024.&lt;/p&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Finul lui Ponta a fost angajat și el tot în Green&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Negoiță junior nu este singura rudă de politician ajunsă în grupul Green. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;De exemplu, din declarația de avere a Teodorei-Elena Preoteasa, fost consilier de stat în Guvernul &lt;span aria-label="2022-2023" class="izbet-tooltip"&gt;Ciucă&lt;/span&gt;, se arată că soțul acesteia, Claudiu Preoteasa, a luat salarii de la patru firme diferite din grup. În total, aproximativ 370.000 de lei, adică peste 6.000 de euro pe lună.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Preoteasa este finul lui Victor Ponta și a făcut parte din echipa fostului premier al României, conform &lt;a href="https://adevarul.ro/stiri-locale/targu-jiu/finul-lui-ponta-gorjeanul-claudiu-preoteasa-1132652.html" rel="noreferrer noopener" target="_blank"&gt;Adevărul&lt;/a&gt;. Apoi, în 2012, a ajuns vicepreședinte al Administrației pentru Fondul de Mediu. Pe &lt;a href="https://greenunit.ro/" rel="noreferrer noopener" target="_blank"&gt;site-ul Greenunit&lt;/a&gt; apare ca CEO. &lt;/p&gt;
-&lt;figure class="wp-block-image size-full"&gt;&lt;img alt="" class="wp-image-15270 has-transparency" data-dominant-color="eae3d5" data-has-transparency="true" decoding="async" height="438" sizes="auto, (max-width: 967px) 100vw, 967px" src="https://snoop.ro/wp-content/uploads/2026/10/image-17.avif" srcset="https://snoop.ro/wp-content/uploads/2026/10/image-17.avif 967w, https://snoop.ro/wp-content/uploads/2026/10/image-17-300x136.avif 300w, https://snoop.ro/wp-content/uploads/2026/10/image-17-766x347.avif 766w" width="967" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption class="wp-element-caption"&gt;Într-o declarație de avere a soției sale, Claudiu Preoteasa apare ca având salarii la patru firme din grup, inclusiv Green Pack și Greenpoint Management&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Legături și cu familia Videanu&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;În decembrie 2017, în firma Greenbroker – una dintre cele două care deține Green Pack – intra Andrei-Valentin Videanu, azi în vârstă de 36 ani, fiul cel mare al fostului primar al Capitalei, Adriean Videanu.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Acesta a fost asociat al companiei până în aprilie 2020, când a ieșit din firmă în timpul stării de urgență COVID-19.&lt;br/&gt;&lt;br/&gt;Între timp, în 2019, presa din Vâlcea anunța că Adriean Videanu va fi nașul copilului soților Lazăr.&lt;/p&gt;
-&lt;figure class="wp-block-image size-large is-resized"&gt;&lt;img alt="" class="wp-image-15253 has-transparency" data-dominant-color="eae9e9" data-has-transparency="true" decoding="async" height="786" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2026/10/image-13-1024x786.avif" srcset="https://snoop.ro/wp-content/uploads/2026/10/image-13-1024x786.avif 1024w, https://snoop.ro/wp-content/uploads/2026/10/image-13-300x230.avif 300w, https://snoop.ro/wp-content/uploads/2026/10/image-13-768x589.avif 768w, https://snoop.ro/wp-content/uploads/2026/10/image-13.avif 1436w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption class="wp-element-caption"&gt;Extras din presa din Vâlcea, în care se vorbește despre legăturile familiei Videanu cu familia Lazăr&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Fostul senator al Partidului Conservator, prieten cu Dan Voiculescu, a fost administrator în grup&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Grupul Green s-a asociat în mai multe rânduri cu firma &lt;span aria-label="companie specializată în gestionarea deșeurilor și lucrări de construcții, fondată imediat după Revoluție" class="izbet-tooltip"&gt;Iridex&lt;/span&gt;, deținută de fostul senator Corneliu Pascu. Acesta a fost ales în legislatura 2004-2008 din partea Partidului Conservator. &lt;a href="https://www.riseproject.ro/investigations/uncategorized/imperiul-de-gunoi/" rel="noreferrer noopener" target="_blank"&gt;RISE Project&lt;/a&gt; scria că milionarul a fost șef de companie pe vremea lui Ceaușescu, a fondat Iridex, imediat după Revoluție și era prieten cu Dan Voiculescu.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Pascu are, în prezent, 85 de ani. Snoop nu a reușit să îl contacteze pe acesta.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Snoop a descoperit că acesta a fost administrator la Greenpoint Management între 2020 și 2024, chiar în perioada în care s-a angajat fiul lui Robert Negoiță.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Mai mult, companiile din grupul Green au avut sediul în clădirea Iridex din șoseaua București-Ploiești până în 2026.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Editor&lt;/strong&gt;: Iulia Roșu&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Colaj deschidere&lt;/strong&gt;: Ion Mateș&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Fotografii colaj deschidere&lt;/strong&gt;: Facebook / Robert Negoiță și PS3&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://snoop.ro/cum-se-sorteaza-gunoaiele-pe-zeci-de-milioane-de-euro-au-castigat-contractul-cu-primaria-sector-3-dupa-ce-l-au-angajat-pe-fiul-primarului-negoita/</guid>
-      <category>news</category>
-      <pubDate>Mon, 26 Oct 2026 04:26:04 +0000</pubDate>
-    </item>
     <item>
       <title>11 ani de la Colectiv. Justiția română a depășit termenul-limită setat tot de justiția română în dosarul cu 544 de volume și 0 suspecți</title>
       <link>https://snoop.ro/11-ani-de-la-colectiv-justitia-romana-a-depasit-termenul-limita-setat-tot-de-justitia-romana-in-dosarul-cu-544-de-volume-si-0-suspecti/</link>
@@ -1005,8 +754,7 @@
 &lt;p class="wp-block-paragraph"&gt;Spitalul Județean de Urgență Târgoviște a transmis pentru Snoop că a luat măsuri suplimentare după incident: a instalat „antivirus profesional” și a adăugat un &lt;span aria-label="filtru de securitate care blochează accesul neautorizat" class="izbet-tooltip"&gt;firewall&lt;/span&gt; „în rețeaua internă, pentru fiecare server” al sistemului informatic din spital. &lt;/p&gt;
 &lt;p class="wp-block-paragraph"&gt;Spitalele de urgență din Dâmbovița și Argeș, Institutul de Boli Cardiovasculare Timișoara și Institutul Regional de Oncologie Iași, afectate de atacul din 2024, au spus că au organizat traininguri pentru personal după incident.&lt;/p&gt;
 &lt;p class="wp-block-paragraph"&gt;Opt spitale județene au recunoscut că nu au organizat sesiuni de instruire în securitate cibernetică pentru angajați în ultimii cinci ani: cele de urgență din Ploiești, Tulcea, Mehedinți, Neamț, Galați, Teleorman, Călărași și Covasna.&lt;/p&gt;
-&lt;figure class="wp-block-table"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Pregătirea angajaților este importantă inclusiv pentru identificarea mesajelor înșelătoare. Prin &lt;strong&gt;phishing&lt;/strong&gt;, atacatorii încearcă să obțină informații confidențiale precum parole sau să determine oamenii să acceseze linkuri malițioase și să descarce fișiere infectate. &lt;br/&gt;&lt;br/&gt;Phishing-ul este folosit în aproximativ 60% dintre cazuri, arată &lt;a href="https://www.enisa.europa.eu/sites/default/files/2025-10/ENISA%20Threat%20Landscape%202025%20Booklet.pdf" rel="noreferrer noopener" target="_blank"&gt;Agenția Uniunii Europene pentru Securitate Cibernetică&lt;/a&gt; (ENISA). &lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
-&lt;p class="wp-block-paragraph"&gt;Problemele nu se limitează la pregătirea personalului. Într-un &lt;a href="https://rocch.ro/diseminare/livrabile" rel="noreferrer noopener" target="_blank"&gt;proiect al DNSC&lt;/a&gt; privind securitatea cibernetică în sănătate, specialiștii IT din spitale au semnalat utilizarea unor sisteme învechite și lipsa investițiilor. În general, spitalele nu au propriile echipe de securitate cibernetică. Se bazează pe departamentele IT sau apelează la companii specializate.&lt;/p&gt;</description>
+&lt;figure class="wp-block-table"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Pregătirea angajaților este importantă inclusiv pentru identificarea mesajelor înșelătoare. Prin &lt;strong&gt;phishing&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;</description>
       <content:encoded>&lt;img src="https://snoop.ro/wp-content/uploads/2026/11/binar_06_lacat-1024x576.gif" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 
 &lt;ul class="wp-block-list"&gt;
@@ -1149,8 +897,7 @@
 &lt;p class="wp-block-paragraph"&gt;Spitalul Județean de Urgență Târgoviște a transmis pentru Snoop că a luat măsuri suplimentare după incident: a instalat „antivirus profesional” și a adăugat un &lt;span aria-label="filtru de securitate care blochează accesul neautorizat" class="izbet-tooltip"&gt;firewall&lt;/span&gt; „în rețeaua internă, pentru fiecare server” al sistemului informatic din spital. &lt;/p&gt;
 &lt;p class="wp-block-paragraph"&gt;Spitalele de urgență din Dâmbovița și Argeș, Institutul de Boli Cardiovasculare Timișoara și Institutul Regional de Oncologie Iași, afectate de atacul din 2024, au spus că au organizat traininguri pentru personal după incident.&lt;/p&gt;
 &lt;p class="wp-block-paragraph"&gt;Opt spitale județene au recunoscut că nu au organizat sesiuni de instruire în securitate cibernetică pentru angajați în ultimii cinci ani: cele de urgență din Ploiești, Tulcea, Mehedinți, Neamț, Galați, Teleorman, Călărași și Covasna.&lt;/p&gt;
-&lt;figure class="wp-block-table"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Pregătirea angajaților este importantă inclusiv pentru identificarea mesajelor înșelătoare. Prin &lt;strong&gt;phishing&lt;/strong&gt;, atacatorii încearcă să obțină informații confidențiale precum parole sau să determine oamenii să acceseze linkuri malițioase și să descarce fișiere infectate. &lt;br/&gt;&lt;br/&gt;Phishing-ul este folosit în aproximativ 60% dintre cazuri, arată &lt;a href="https://www.enisa.europa.eu/sites/default/files/2025-10/ENISA%20Threat%20Landscape%202025%20Booklet.pdf" rel="noreferrer noopener" target="_blank"&gt;Agenția Uniunii Europene pentru Securitate Cibernetică&lt;/a&gt; (ENISA). &lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
-&lt;p class="wp-block-paragraph"&gt;Problemele nu se limitează la pregătirea personalului. Într-un &lt;a href="https://rocch.ro/diseminare/livrabile" rel="noreferrer noopener" target="_blank"&gt;proiect al DNSC&lt;/a&gt; privind securitatea cibernetică în sănătate, specialiștii IT din spitale au semnalat utilizarea unor sisteme învechite și lipsa investițiilor. În general, spitalele nu au propriile echipe de securitate cibernetică. Se bazează pe departamentele IT sau apelează la companii specializate.&lt;/p&gt;</content:encoded>
+&lt;figure class="wp-block-table"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Pregătirea angajaților este importantă inclusiv pentru identificarea mesajelor înșelătoare. Prin &lt;strong&gt;phishing&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;</content:encoded>
       <guid isPermaLink="false">https://snoop.ro/peste-50-de-institutii-inclusiv-marile-spitale-si-cadastrul-fara-controale-de-la-dnsc-in-mainile-cui-e-securitatea-cibernetica-a-romaniei/</guid>
       <category>news</category>
       <pubDate>Fri, 06 Nov 2026 04:45:08 +0000</pubDate>
@@ -1805,6 +1552,19 @@
             Altă sumă
           &lt;/button&gt;
 &lt;/div&gt;
+&lt;div class="relative"&gt;
+&lt;select aria-label="Cauza donației" class="w-full h-10 pl-3 pr-10 rounded-none border-primaryDarkest border-2 bg-primary text-primaryDarkest appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primaryDarkest js-df-cause"&gt;
+&lt;option value=""&gt;Opțional: alege o cauză&lt;/option&gt;
+&lt;option value="baniaveri-1"&gt;Bani publici și averile ascunse ale politicienilor&lt;/option&gt;
+&lt;option value="abuzuri-2"&gt;Abuzuri de putere, sexuale și violență de gen&lt;/option&gt;
+&lt;option value="sanatate-3"&gt;Nereguli din sistemul de sănătate&lt;/option&gt;
+&lt;option value="educatie-4"&gt;Educație și sănătate mintală&lt;/option&gt;
+&lt;option value="securitatefraude-5"&gt;Securitate cibernetică și mecanisme online frauduloase&lt;/option&gt;
+&lt;/select&gt;
+&lt;svg aria-hidden="true" class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 size-5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;
+&lt;path d="m19.5 8.25-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;/path&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
 &lt;div class="w-full flex gap-2"&gt;
 &lt;button class="w-full py-2 font-semibold text-xl uppercase border-2 border-primaryDarkest bg-primaryDarkest text-white !no-underline hover:!text-white flex items-center justify-center rounded-br-2xl js-df-button-payment"&gt;Susține&lt;/button&gt;
 &lt;/div&gt;
@@ -1946,12 +1706,7 @@
 &lt;p class="wp-block-paragraph"&gt;Autoritatea Naţională pentru Administrare şi Reglementare în Comunicaţii (ANCOM) are un rol strategic în reglementarea pieței de comunicații și are responsabilitatea de a asigura integritatea rețelelor. În iunie 2025, autoritatea a adoptat măsuri care să combată falsificarea identității apelantului (spoofing). Vizează însă doar apelurile internaționale care afișează numere fixe naționale. Decizia exclude numerele mobile și traficul intern &lt;span aria-label="Tehnologie care permite să vorbești la telefon prin intermediul internetului, înlocuind liniile telefonice clasice." class="izbet-tooltip"&gt;VoIP&lt;/span&gt;, deși atacatorii le folosesc cu precădere pe acestea. &lt;/p&gt;
 &lt;p class="has-slate-200-background-color has-background wp-block-paragraph"&gt;Nici în mediul online instrumentele de intervenție ale autorităților nu par să țină pasul cu evoluția amenințărilor. ANCOM admite că nu are nicio procedură tehnică pentru blocarea centralizată a domeniilor malițioase la nivelul furnizorilor de internet. &lt;br/&gt;&lt;br/&gt;Nu are nici vreo investigație deschisă privind tehnicile de cloaking folosite în publicitatea frauduloasă de pe marile platforme digitale. Deep fake-urile continuă să ruleze în feed-ul oricărui român.&lt;/p&gt;
 &lt;h2 class="wp-block-heading has-text-align-center"&gt;&lt;strong&gt;Autoritatea „Datelor Personale” nu vede furtul de date personale&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP) admite că nu deține o evidență privind investigațiile legate de comercializarea în masă de credențiale pe dark web și furtul de profile digitale utilizate, cu precădere, în fraudele bancare. &lt;/p&gt;
-&lt;blockquote class="wp-block-quote is-style-blockquote-1 is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;„Nu au fost identificate incidente de securitate notificate (…) care să aibă drept cauze sau consecințe cele indicate”, a răspuns instituția. &lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p class="wp-block-paragraph"&gt;Cu toate acestea, propriul raport de activitate pe 2025 consemnează 12.297 de plângeri, sesizări și notificări privind incidente de securitate și 488 de investigații finalizate. Incidentele notificate au vizat, în principal, tocmai accesul neautorizat la date și la sistemele IT ale operatorilor, inclusiv din sectorul bancar. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;În plus, Regulamentul General privind Protecția Datelor (&lt;span aria-label="articolul 32" class="izbet-tooltip"&gt;GDPR&lt;/span&gt;) obligă băncile și companiile să implementeze măsuri tehnice&lt;/p&gt;</description>
+&lt;p class="wp-block-paragraph"&gt;Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP) ad&lt;/p&gt;</description>
       <content:encoded>&lt;img src="https://snoop.ro/wp-content/uploads/2026/11/cover-fraude-banda.avif" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 
 &lt;ul class="wp-block-list"&gt;
@@ -2001,6 +1756,19 @@
             Altă sumă
           &lt;/button&gt;
 &lt;/div&gt;
+&lt;div class="relative"&gt;
+&lt;select aria-label="Cauza donației" class="w-full h-10 pl-3 pr-10 rounded-none border-primaryDarkest border-2 bg-primary text-primaryDarkest appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primaryDarkest js-df-cause"&gt;
+&lt;option value=""&gt;Opțional: alege o cauză&lt;/option&gt;
+&lt;option value="baniaveri-1"&gt;Bani publici și averile ascunse ale politicienilor&lt;/option&gt;
+&lt;option value="abuzuri-2"&gt;Abuzuri de putere, sexuale și violență de gen&lt;/option&gt;
+&lt;option value="sanatate-3"&gt;Nereguli din sistemul de sănătate&lt;/option&gt;
+&lt;option value="educatie-4"&gt;Educație și sănătate mintală&lt;/option&gt;
+&lt;option value="securitatefraude-5"&gt;Securitate cibernetică și mecanisme online frauduloase&lt;/option&gt;
+&lt;/select&gt;
+&lt;svg aria-hidden="true" class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 size-5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;
+&lt;path d="m19.5 8.25-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;/path&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
 &lt;div class="w-full flex gap-2"&gt;
 &lt;button class="w-full py-2 font-semibold text-xl uppercase border-2 border-primaryDarkest bg-primaryDarkest text-white !no-underline hover:!text-white flex items-center justify-center rounded-br-2xl js-df-button-payment"&gt;Susține&lt;/button&gt;
 &lt;/div&gt;
@@ -2142,12 +1910,7 @@
 &lt;p class="wp-block-paragraph"&gt;Autoritatea Naţională pentru Administrare şi Reglementare în Comunicaţii (ANCOM) are un rol strategic în reglementarea pieței de comunicații și are responsabilitatea de a asigura integritatea rețelelor. În iunie 2025, autoritatea a adoptat măsuri care să combată falsificarea identității apelantului (spoofing). Vizează însă doar apelurile internaționale care afișează numere fixe naționale. Decizia exclude numerele mobile și traficul intern &lt;span aria-label="Tehnologie care permite să vorbești la telefon prin intermediul internetului, înlocuind liniile telefonice clasice." class="izbet-tooltip"&gt;VoIP&lt;/span&gt;, deși atacatorii le folosesc cu precădere pe acestea. &lt;/p&gt;
 &lt;p class="has-slate-200-background-color has-background wp-block-paragraph"&gt;Nici în mediul online instrumentele de intervenție ale autorităților nu par să țină pasul cu evoluția amenințărilor. ANCOM admite că nu are nicio procedură tehnică pentru blocarea centralizată a domeniilor malițioase la nivelul furnizorilor de internet. &lt;br/&gt;&lt;br/&gt;Nu are nici vreo investigație deschisă privind tehnicile de cloaking folosite în publicitatea frauduloasă de pe marile platforme digitale. Deep fake-urile continuă să ruleze în feed-ul oricărui român.&lt;/p&gt;
 &lt;h2 class="wp-block-heading has-text-align-center"&gt;&lt;strong&gt;Autoritatea „Datelor Personale” nu vede furtul de date personale&lt;/strong&gt;&lt;/h2&gt;
-&lt;p class="wp-block-paragraph"&gt;Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP) admite că nu deține o evidență privind investigațiile legate de comercializarea în masă de credențiale pe dark web și furtul de profile digitale utilizate, cu precădere, în fraudele bancare. &lt;/p&gt;
-&lt;blockquote class="wp-block-quote is-style-blockquote-1 is-layout-flow wp-block-quote-is-layout-flow"&gt;
-&lt;p class="wp-block-paragraph"&gt;„Nu au fost identificate incidente de securitate notificate (…) care să aibă drept cauze sau consecințe cele indicate”, a răspuns instituția. &lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p class="wp-block-paragraph"&gt;Cu toate acestea, propriul raport de activitate pe 2025 consemnează 12.297 de plângeri, sesizări și notificări privind incidente de securitate și 488 de investigații finalizate. Incidentele notificate au vizat, în principal, tocmai accesul neautorizat la date și la sistemele IT ale operatorilor, inclusiv din sectorul bancar. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;În plus, Regulamentul General privind Protecția Datelor (&lt;span aria-label="articolul 32" class="izbet-tooltip"&gt;GDPR&lt;/span&gt;) obligă băncile și companiile să implementeze măsuri tehnice&lt;/p&gt;</content:encoded>
+&lt;p class="wp-block-paragraph"&gt;Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP) ad&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://snoop.ro/am-urmarit-banii-furati-de-la-romani-prin-fraude-cu-ai-si-am-ajuns-la-instrumentele-escrocilor/</guid>
       <category>news</category>
       <pubDate>Thu, 26 Nov 2026 05:29:13 +0000</pubDate>
@@ -2183,6 +1946,9 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Deși în PUG nu s-a modificat nimic, în decurs de doar un an, între octombrie 2024 și septembrie 2025, terenul s-a metamorfozat administrativ în acte, iar restricțiile pentru spațiul verde au dispărut, pentru ca în prezent să înceapă să devină cartier rezidențial. &lt;/strong&gt;&lt;/p&gt;
 &lt;p class="wp-block-paragraph"&gt;Mai mult, spune un avocat consultat de Snoop, prin încadrarea terenurilor într-o altă subzonă, adică în M3, deși ele sunt, de fapt, V1a, primăria a schimbat destinația unui spațiu verde, lucru &lt;a href="https://legislatie.just.ro/Public/DetaliiDocument/67634#:~:text=(1)%20Schimbarea,de%20nulitate%20absolut%C4%83." rel="noreferrer noopener" target="_blank"&gt;interzis prin lege&lt;/a&gt; și care face ca orice act să devină nul.&lt;/p&gt;
 &lt;p class="wp-block-paragraph"&gt;La Tribunalul București este pe rol un proces pentru anularea autorizațiilor de construire, început de un locuitor al sectorului. Și procurorii DNA investighează modul în care primăria a dat aceste autorizații, a confirmat instituția pentru Snoop, precizând că ancheta este, deocamdată, &lt;em&gt;in rem&lt;/em&gt;.&lt;/p&gt;
+&lt;details class="wp-block-details is-layout-flow wp-block-details-is-layout-flow"&gt;&lt;summary&gt;&lt;strong&gt;UPDATE: Tribunalul București a respins cererea de suspendare (click pentru detalii) &lt;/strong&gt;&lt;/summary&gt;
+&lt;p class="wp-block-paragraph"&gt;Instanța a respins cererea de suspendare a autorizațiilor de construire emise de Primăria Sectorului 3 pentru terenurile din Pallady, ca neîntemeiată. Decizia nu e definitivă și poate fi atacată cu recurs.&lt;/p&gt;
+&lt;/details&gt;
 &lt;figure class="wp-block-image size-large"&gt;&lt;img alt="" class="wp-image-15798 not-transparent" data-dominant-color="8e9091" data-has-transparency="false" decoding="async" height="768" sizes="(max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2026/12/pallady-1-1024x768.avif" srcset="https://snoop.ro/wp-content/uploads/2026/12/pallady-1-1024x768.avif 1024w, https://snoop.ro/wp-content/uploads/2026/12/pallady-1-300x225.avif 300w, https://snoop.ro/wp-content/uploads/2026/12/pallady-1-767x575.avif 767w, https://snoop.ro/wp-content/uploads/2026/12/pallady-1.avif 1239w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption class="wp-element-caption"&gt;Fundațiile blocurilor au apărut pe parcelele fostului teren de 5.000mp, inclusiv în spate, unde era zona preponderent V1a – spații verzi&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;h2 class="wp-block-heading has-text-align-center"&gt;&lt;strong&gt;Documente eliberate pe repede-nainte&lt;/strong&gt;&lt;/h2&gt;
 &lt;p class="wp-block-paragraph"&gt;Terenul a aparținut unor persoane private, cărora le-a fost retrocedat în 2002. În august 2025, Primăria Sectorului 3 a emis un certificat de urbanism pentru dezmembrarea lui – spargerea terenului în cinci suprafețe mai mici.&lt;/p&gt;
@@ -2409,8 +2175,7 @@
 &lt;/details&gt;
 &lt;h2 class="wp-block-heading has-text-align-center"&gt;&lt;strong&gt;Inspectoratul de Stat în Construcții confirmă o ilegalitate&lt;/strong&gt;&lt;/h2&gt;
 &lt;p class="wp-block-paragraph"&gt;În ședința de Consiliu Local Sector 3 din septembrie, nimeni din primărie nu a răspuns cetățenilor la intervențiile lor pe subiectul Pallady. Li s-a spus că vor primi răspuns în scris. Unul dintre ei s-a dus în instanță: Beniamin Gheorghiță a dat în judecată Primăria Sectorului 3 pentru anularea autorizațiilor de construire. Următorul termen este &lt;strong&gt;azi, 2 decembrie.&lt;/strong&gt;&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Inspectoratul de Stat în Construcții a spus, la solicitarea &lt;a href="https://www.facebook.com/story.php?story_fbid=1802498181875843&amp;amp;id=100063470359308&amp;amp;rdid=HQT0zHt7mxqifpLW#" rel="noreferrer noopener" target="_blank"&gt;consilierilor locali PNL&lt;/a&gt;, că toate cele patru autorizații încalcă Legea 50/1991 privind &lt;span aria-label="obligă autoritățile să emită autorizațiile de construire cu respectarea documentațiilor de urbanism aprobate, printre care și PUG." class="izbet-tooltip"&gt;autorizarea construcțiilor&lt;/span&gt;. ISC a sesizat Prefectura Capitalei. Întrebată de Snoop dacă va ataca în instanță autorizațiile, Prefectura nu a dat un răspuns clar, ci a precizat că oricine are acest drept.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Între timp, Garda Națională de Mediu &lt;/p&gt;</description>
+&lt;p class="wp-block-paragraph"&gt;Inspectoratul de Stat în Construcții a spus, la solicitarea &lt;a href="https://www.facebook.com/story.php?story_fbid=1802498181875843&amp;amp;id=100063470359308&amp;amp;rdid=HQT0zHt7mxqifpLW#" rel="noreferrer noopener" target="_blank"&gt;consilierilor locali PNL&lt;/a&gt;, că toate cele patru autorizații încalcă Legea 50/1991 privind &lt;/p&gt;</description>
       <content:encoded>&lt;img src="https://snoop.ro/wp-content/uploads/2026/12/negoita-colaj-deschidere-blocuri-pallady-scaled.avif" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 
 &lt;ul class="wp-block-list"&gt;
@@ -2439,6 +2204,9 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Deși în PUG nu s-a modificat nimic, în decurs de doar un an, între octombrie 2024 și septembrie 2025, terenul s-a metamorfozat administrativ în acte, iar restricțiile pentru spațiul verde au dispărut, pentru ca în prezent să înceapă să devină cartier rezidențial. &lt;/strong&gt;&lt;/p&gt;
 &lt;p class="wp-block-paragraph"&gt;Mai mult, spune un avocat consultat de Snoop, prin încadrarea terenurilor într-o altă subzonă, adică în M3, deși ele sunt, de fapt, V1a, primăria a schimbat destinația unui spațiu verde, lucru &lt;a href="https://legislatie.just.ro/Public/DetaliiDocument/67634#:~:text=(1)%20Schimbarea,de%20nulitate%20absolut%C4%83." rel="noreferrer noopener" target="_blank"&gt;interzis prin lege&lt;/a&gt; și care face ca orice act să devină nul.&lt;/p&gt;
 &lt;p class="wp-block-paragraph"&gt;La Tribunalul București este pe rol un proces pentru anularea autorizațiilor de construire, început de un locuitor al sectorului. Și procurorii DNA investighează modul în care primăria a dat aceste autorizații, a confirmat instituția pentru Snoop, precizând că ancheta este, deocamdată, &lt;em&gt;in rem&lt;/em&gt;.&lt;/p&gt;
+&lt;details class="wp-block-details is-layout-flow wp-block-details-is-layout-flow"&gt;&lt;summary&gt;&lt;strong&gt;UPDATE: Tribunalul București a respins cererea de suspendare (click pentru detalii) &lt;/strong&gt;&lt;/summary&gt;
+&lt;p class="wp-block-paragraph"&gt;Instanța a respins cererea de suspendare a autorizațiilor de construire emise de Primăria Sectorului 3 pentru terenurile din Pallady, ca neîntemeiată. Decizia nu e definitivă și poate fi atacată cu recurs.&lt;/p&gt;
+&lt;/details&gt;
 &lt;figure class="wp-block-image size-large"&gt;&lt;img alt="" class="wp-image-15798 not-transparent" data-dominant-color="8e9091" data-has-transparency="false" decoding="async" height="768" sizes="(max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2026/12/pallady-1-1024x768.avif" srcset="https://snoop.ro/wp-content/uploads/2026/12/pallady-1-1024x768.avif 1024w, https://snoop.ro/wp-content/uploads/2026/12/pallady-1-300x225.avif 300w, https://snoop.ro/wp-content/uploads/2026/12/pallady-1-767x575.avif 767w, https://snoop.ro/wp-content/uploads/2026/12/pallady-1.avif 1239w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption class="wp-element-caption"&gt;Fundațiile blocurilor au apărut pe parcelele fostului teren de 5.000mp, inclusiv în spate, unde era zona preponderent V1a – spații verzi&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;h2 class="wp-block-heading has-text-align-center"&gt;&lt;strong&gt;Documente eliberate pe repede-nainte&lt;/strong&gt;&lt;/h2&gt;
 &lt;p class="wp-block-paragraph"&gt;Terenul a aparținut unor persoane private, cărora le-a fost retrocedat în 2002. În august 2025, Primăria Sectorului 3 a emis un certificat de urbanism pentru dezmembrarea lui – spargerea terenului în cinci suprafețe mai mici.&lt;/p&gt;
@@ -2665,11 +2433,171 @@
 &lt;/details&gt;
 &lt;h2 class="wp-block-heading has-text-align-center"&gt;&lt;strong&gt;Inspectoratul de Stat în Construcții confirmă o ilegalitate&lt;/strong&gt;&lt;/h2&gt;
 &lt;p class="wp-block-paragraph"&gt;În ședința de Consiliu Local Sector 3 din septembrie, nimeni din primărie nu a răspuns cetățenilor la intervențiile lor pe subiectul Pallady. Li s-a spus că vor primi răspuns în scris. Unul dintre ei s-a dus în instanță: Beniamin Gheorghiță a dat în judecată Primăria Sectorului 3 pentru anularea autorizațiilor de construire. Următorul termen este &lt;strong&gt;azi, 2 decembrie.&lt;/strong&gt;&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Inspectoratul de Stat în Construcții a spus, la solicitarea &lt;a href="https://www.facebook.com/story.php?story_fbid=1802498181875843&amp;amp;id=100063470359308&amp;amp;rdid=HQT0zHt7mxqifpLW#" rel="noreferrer noopener" target="_blank"&gt;consilierilor locali PNL&lt;/a&gt;, că toate cele patru autorizații încalcă Legea 50/1991 privind &lt;span aria-label="obligă autoritățile să emită autorizațiile de construire cu respectarea documentațiilor de urbanism aprobate, printre care și PUG." class="izbet-tooltip"&gt;autorizarea construcțiilor&lt;/span&gt;. ISC a sesizat Prefectura Capitalei. Întrebată de Snoop dacă va ataca în instanță autorizațiile, Prefectura nu a dat un răspuns clar, ci a precizat că oricine are acest drept.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Între timp, Garda Națională de Mediu &lt;/p&gt;</content:encoded>
+&lt;p class="wp-block-paragraph"&gt;Inspectoratul de Stat în Construcții a spus, la solicitarea &lt;a href="https://www.facebook.com/story.php?story_fbid=1802498181875843&amp;amp;id=100063470359308&amp;amp;rdid=HQT0zHt7mxqifpLW#" rel="noreferrer noopener" target="_blank"&gt;consilierilor locali PNL&lt;/a&gt;, că toate cele patru autorizații încalcă Legea 50/1991 privind &lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://snoop.ro/documente-ascunse-pana-azi-blocuri-in-loc-de-parc-la-negoita-in-sector-in-zona-preponderent-spatii-verzi/</guid>
       <category>news</category>
       <pubDate>Wed, 02 Dec 2026 04:51:21 +0000</pubDate>
+    </item>
+    <item>
+      <title>Doi ani de la alegerile anulate: ce se întâmplă în cazul campaniei PNL ajunsă să-l susțină pe TikTok pe Călin Georgescu</title>
+      <link>https://snoop.ro/doi-ani-de-la-alegerile-anulate-ce-se-intampla-in-cazul-campaniei-pnl-ajunsa-sa-l-sustina-pe-tiktok-pe-calin-georgescu/</link>
+      <description>&lt;img src="https://snoop.ro/wp-content/uploads/2026/12/ID298565-INQUAM-PHOTOS-ANASTASIA-EHIM-scaled.avif" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p class="wp-block-paragraph"&gt;Pe 6 decembrie 2024, judecătorii Curții Constituționale din România (CCR) au decis, în unanimitate anularea primului tur de scrutin al alegerilor prezidențiale. În acest weekend se fac doi ani de la acel moment.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Votul a 9,5 milioane de români a fost considerat nul. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;CCR a invocat compromiterea integrității scrutinului, iar printre aspectele semnalate s-au numărat finanțarea nedeclarată a campaniei, publicitatea electorală nemarcată și utilizarea netransparentă a tehnologiilor digitale. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;La doi ani de la momentul deciziei istorice, președintele Nicușor Dan nu a prezentat vreun raport, deși l-a promis încă din campania electorală. Ieri, 3 decembrie, președintele a spus, într-o conferință de presă, că o să „avem un raport pe tema asta într-un interval rezonabil”.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Documentul ar arăta, între altele, conexiunile lui Călin Georgescu cu Federația Rusă și cum ar fi beneficiat fostul candidat la prezidențiale de o campanie de dezinformare desfășurată de Moscova.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;În acești doi ani, procurorii au deschis puține dosare. Cel al lui Bogdan Peșchir, acuzat că a finanțat nelegal campania lui Călin Georgescu, a fost trimis în instanță.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Parchetul General a mai deschis însă un dosar în decembrie 2024.&lt;/p&gt;
+
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Ce a scris Snoop în decembrie 2024&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;Asta după ce, pe 20 decembrie, Snoop a arătat faptul că &lt;a href="https://snoop.ro/anaf-a-descoperit-ca-pnl-a-platit-o-campanie-care-l-a-promovat-masiv-pe-calin-georgescu-pe-tiktok/" rel="noreferrer noopener" target="_blank"&gt;ANAF a ajuns la sursa banilor&lt;/a&gt; prin care 130 de influenceri au fost plătiți să-l promoveze pe Călin Georgescu pe TikTok. &lt;/p&gt;
+&lt;div class="articol-block border-t border-b border-gray-500 grid grid-cols-12 gap-4"&gt;
+&lt;div class="articol-thumbnail col-span-12 md:col-span-4"&gt;
+&lt;a href="https://snoop.ro/anaf-a-descoperit-ca-pnl-a-platit-o-campanie-care-l-a-promovat-masiv-pe-calin-georgescu-pe-tiktok/"&gt;
+&lt;img alt="" class="w-full h-auto object-cover not-transparent wp-post-image" data-dominant-color="999449" data-has-transparency="false" decoding="async" fetchpriority="high" height="682" sizes="(max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-1024x682.avif" srcset="https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-1024x682.avif 1024w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-300x200.avif 300w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-768x512.avif 768w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-1536x1023.avif 1536w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-490x327.avif 490w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-752x502.avif 752w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-360x240.avif 360w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-e1734722681558.avif 1621w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt; &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="articol-title col-span-12 md:col-span-8 flex items-center"&gt;
+&lt;h2 class="text-xl md:text-sm font-bold m-0 p-0"&gt;
+&lt;a class="text-black hover:text-gray-700" href="https://snoop.ro/anaf-a-descoperit-ca-pnl-a-platit-o-campanie-care-l-a-promovat-masiv-pe-calin-georgescu-pe-tiktok/"&gt;
+          ANAF a descoperit că PNL a plătit o campanie care l-a promovat masiv pe Călin Georgescu pe TikTok         &lt;/a&gt;
+&lt;/h2&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class="wp-block-paragraph"&gt;Sursa a fost PNL, via agenția Kensington Communication, angajată în repetate rânduri de liberali (inclusiv pentru &lt;a href="https://context.ro/crin-antonescu-ajutat-in-campanie-de-kensington-firma-acuzata-de-mai-ca-a-luat-parte-la-operatiunea-tiktok-pentru-calin-georgescu/?fbclid=IwY2xjawJ4oiRleHRuA2FlbQIxMABicmlkETBkRFRFUHZTdHJYNHM5dzFMAR6KI0u7IEtM1RyU0_9jd5jORMZTuREDdx92ohiOoxAJ-ETEy9aRx0rDKy21hA_aem_k_zhGh293uWv53Myi-nrdA" rel="noreferrer noopener" target="_blank"&gt;campania lui Crin Antonescu&lt;/a&gt;, la alegerile din 2025). Snoop arătat ce anume a rămas anonimizat în &lt;a href="https://www.presidency.ro/files/userfiles/Documente%20CSAT/Document%20CSAT%20MAI.pdf" rel="noreferrer noopener" target="_blank"&gt;documentele desecretizate&lt;/a&gt; ale MAI prezentate în Consiliul Suprem de Apărare a Țării (CSAT), baza anulării alegerilor prezidențiale. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Hashtagurile #echilibrusiverticalitate, #prezidentiale2024 și #unliderpotrivitpentrumine, invocate de serviciile secrete ca fiind atașate materialelor video prin care a fost promovat Călin Georgescu pe TikTok, au făcut parte dintr-o campanie a PNL comandată și plătită agenției Kensington și derulată prin platforma Fame Up.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Agenția Kensington a recunoscut campania derulată de PNL pe TikTok, dar a acuzat clonarea și deturnarea acesteia, anunțând că va face o plângere penală în acest sens.&lt;/p&gt;
+&lt;h2 class="wp-block-heading"&gt;1. &lt;strong&gt;Ce se întâmplă acum&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;La doi ani de atunci, asociații &lt;a href="https://www.news.ro/politic-intern/kensington-communication-asocierea-numelui-nostru-georgescu-imensa-manipulare-subcampania-fel-presedinte-iti-doresti-era-incheiata-explodat-echilibrusiverticalitate-tapii-ispasitori-mediatic-cei-1922403025002026110923009241" rel="noreferrer noopener" target="_blank"&gt;agenției Kensington Communication&lt;/a&gt; (Răzvan Săndulescu și Cătălin Dumitru) au ieșit public și s-au declarat victimele unei manipulări și „țapul ispășitor mediatic” în povestea alegerilor din 2024. Interviul a apărut la &lt;a href="http://news.ro" rel="noreferrer noopener" target="_blank"&gt;news.ro&lt;/a&gt;, nesemnat, după ce Snoop a cerut reacția companiei în legătură cu desfășurarea evenimentelor. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Oficial, reacția a venit după ce numele Kensington a apărut într-un raport prezentat de AUR că ar aduce dovezi despre anularea alegerilor.&lt;/p&gt;
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;2. Ce se știe despre dosarul penal deschis după plângerea Kensington&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;La solicitarea Snoop, Parchetul General a invocat caracterul nepublic al informațiilor în timpul cercetărilor penale. Au rămas doar acuzațiile Kensington, de „clonare sau deturnare” a campaniei PNL. &lt;/p&gt;
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;3. Cine a coordonat campania&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;În ianuarie 2025, Snoop a abordat mai mulți lideri ai PNL implicați în organizarea campaniei electorale. Parteneriatul PNL-Kensington-Fame Up a activat prima dată în septembrie 2024, pentru campania de &lt;a href="https://www.reddit.com/r/Romania/comments/1fmqhvs/influenceri_%C3%AEn_slujba_%C8%9B%C4%83rii/" rel="noreferrer noopener" target="_blank"&gt;promovare a cărții&lt;/a&gt; candidatului Nicolae Ciucă. &lt;/p&gt;
+&lt;div class="articol-block border-t border-b border-gray-500 grid grid-cols-12 gap-4"&gt;
+&lt;div class="articol-thumbnail col-span-12 md:col-span-4"&gt;
+&lt;a href="https://snoop.ro/campania-pnl-de-pe-tiktok-ajunsa-sa-l-sustina-pe-georgescu-a-fost-ideea-lui-rares-bogdan-am-stiut-dar-de-online-nu-m-am-ocupat-eu/"&gt;
+&lt;img alt="" class="w-full h-auto object-cover not-transparent wp-post-image" data-dominant-color="6d6e5b" data-has-transparency="false" decoding="async" height="682" sizes="(max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-1024x682.avif" srcset="https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-1024x682.avif 1024w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-300x200.avif 300w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-768x512.avif 768w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-1536x1024.avif 1536w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-490x327.avif 490w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-752x502.avif 752w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-360x240.avif 360w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2.avif 2000w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt; &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="articol-title col-span-12 md:col-span-8 flex items-center"&gt;
+&lt;h2 class="text-xl md:text-sm font-bold m-0 p-0"&gt;
+&lt;a class="text-black hover:text-gray-700" href="https://snoop.ro/campania-pnl-de-pe-tiktok-ajunsa-sa-l-sustina-pe-georgescu-a-fost-ideea-lui-rares-bogdan-am-stiut-dar-de-online-nu-m-am-ocupat-eu/"&gt;
+          Campania PNL de pe TikTok ajunsă să-l susțină pe Georgescu „a fost ideea lui Rareș Bogdan”: „Am știut, dar de online nu m-am ocupat eu”        &lt;/a&gt;
+&lt;/h2&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class="wp-block-paragraph"&gt;Cel indicat de liberali ca fiind persoana cu ideea campaniei pe TikTok a fost Rareș Bogdan. Acesta &lt;a href="https://snoop.ro/campania-pnl-de-pe-tiktok-ajunsa-sa-l-sustina-pe-georgescu-a-fost-ideea-lui-rares-bogdan-am-stiut-dar-de-online-nu-m-am-ocupat-eu/" rel="noreferrer noopener" target="_blank"&gt;a recunoscut că el a adus Fame Up&lt;/a&gt;, dar nu și-a asumat că ar fi avut atribuții în campaniile duse în online, numindu-i aici pe colegii lui, Dan Motreanu, Ciprian Ciucu și agenția Kensington.&lt;/p&gt;
+&lt;blockquote class="wp-block-quote is-style-blockquote-2 is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;„Cei de la FameUp au făcut o campanie pe TikTok, dar cum au reușit cei ai lui Georgescu să se lipească…nu știu. Pot să vă spun însă că PNL nu a avut niciun interes să plătească altceva (…). Campania de pe TikTok #echilibrușiseriozitate – ăia au schimbat-o și au deturnat-o (…) Au fost mii de conturi, zeci de mii de troli”, spunea Rareș Bogdan în ianuarie 2025, într-un interviu la Snoop. &lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;br/&gt;Snoop l-a sunat și pe Rareș Bogdan și înainte de apariția acestui articol. Europarlamentarul a citit mesajele redacției, dar nu a revenit.&lt;/p&gt;
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;4. Ce apărea, anonimizat, în documentele desecretizate din CSAT&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;Kensington Communication anunță, acum, că va da în judecată pe oricine mai asociază numele companiei de campania lui Călin Georgescu. Dar asocierea a fost făcută în documentele desecretizate din &lt;a href="https://www.presidency.ro/files/userfiles/Documente%20CSAT/Document%20CSAT%20MAI.pdf" rel="noreferrer noopener" target="_blank"&gt;CSAT&lt;/a&gt;. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;În acele note informative, SRI și MAI au scris în rapoartele lor că la baza promovării candidatului Călin Georgescu au stat clipuri urcate pe TikTok de 130 de influenceri prin folosirea a 3 hashtaguri. Hashtaguri recunoscute și asumate de Kensington ca fiind cele din campania PNL derulată pe TikTok prin Fame Up. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;În plus, documentul CSAT sublinia că:&lt;/p&gt;
+&lt;blockquote class="wp-block-quote is-style-blockquote-4 is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;„În concret, campania informațională Echilibru și Verticalitate este identică cu campania Frate pentru Frate derulată de Federația Rusă în Ucraina, ambele realizându-se prin manipularea unor micro-influenceri legitimi”.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;5. Ce nu spune Kensington&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;Unul dintre argumentele de acum ale reprezentanților Kensington, în interviul dat în news.ro, este că încheiase campania PNL înainte ca hashtag-ul #echilibrusiverticalitate să explodeze pe TikTok. Ce nu ne spune însă această cronologie?&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Kensington susține acum că raportul MAI prezentat în CSAT a fost întocmit în grabă și că nu a delimitat campania inițială de amplificarea ulterioară a lui Georgescu. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Însă nu explică de ce nu a luat măsuri atunci și de ce a reclamat situația abia după ce Snoop a publicat articolul.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Campania a adunat 2,4 milioane vizualizări, „unde influenceri îl descriu după un script copy-paste pe Călin Georgescu, fără a-l nominaliza, dar folosind caracterizările pe care și le face chiar el”, susținea și &lt;a href="https://expertforum.ro/wp-content/uploads/2024/11/Policy-Brief-190-Cum-a-crescut-Calin-Georgescu-in-sondaje-2.pdf" rel="noreferrer noopener" target="_blank"&gt;un raport&lt;/a&gt; Expert Forum.&lt;/p&gt;
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;6. Ce arătase analiza videoclipurilor și comentariile influencerilor plătiți din banii PNL&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;Snoop a descris în investigația publicată în decembrie 2024 cum s-a derulat campania de pe TikTok a PNL. Fiind interzisă campania electorală nemarcată, influencerii plătiți nu au pomenit niciun un nume în clipurile urcate pe platformă. Nici al lui Ciucă (pentru promovarea cărții „Un ostaș în slujba țării”), nici al lui Georgescu. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Au vorbit despre „profilul liderului în care se regăsesc”. Apoi, în comentarii, pomeneau numele liderului la care se refereau sau pe care îl susțineau: Călin Georgescu. &lt;/p&gt;
+&lt;figure class="wp-block-image size-full"&gt;&lt;img alt="" class="wp-image-4870 has-transparency" data-dominant-color="191919" data-has-transparency="true" decoding="async" height="318" sizes="auto, (max-width: 752px) 100vw, 752px" src="https://snoop.ro/wp-content/uploads/2024/12/comentariu-calin-georgescu-png.avif" srcset="https://snoop.ro/wp-content/uploads/2024/12/comentariu-calin-georgescu-png.avif 752w, https://snoop.ro/wp-content/uploads/2024/12/comentariu-calin-georgescu-300x127.avif 300w" width="752" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/figure&gt;
+&lt;p class="wp-block-paragraph"&gt;Mai mult, în decembrie 2024, Kensington a pus la dispoziția Snoop mai multe brief-uri, iar analiza a arătat că influencerii au respectat întocmai indicațiile lor.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Reprezentanții Kensington nu au vorbit, în interviul acordat news.ro, despre aceste brief-uri.&lt;/p&gt;
+
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;7. Întrebări fără răspuns și dovezi de la alte partide&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;Cât timp dosarul este încă în lucru, varianta celor de la Kensington, potrivit căreia campania a fost deturnată, nu e încă susținută sau infirmată.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Între timp, însă, au apărut dovezi că un alt partid considerat favorit să aibă candidat în turul doi, PSD, a redirecționat voturi către un alt candidat.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Constantin Toma, primarul din Buzău, a povestit că planul PSD pentru a ajunge la o finală Marcel Ciolacu – George Simion a fost transferarea voturilor social-democrate către Simion. El a spus, pentru &lt;a href="https://www.youtube.com/watch?v=D7sL4H8XwTc" rel="noreferrer noopener" target="_blank"&gt;Recorder&lt;/a&gt;, că „Ne-au chemat la Vila Lac și ni s-a spus: «Trebuie să aduceți voturi» pentru Simion”.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Mai mult, într-un clip postat pe TikTok, catalogat ulterior drept o glumă, Alfred Simionis i-a spus lui Marcel Ciolacu „Îți amintești când ne spuneai să nu îi dăm voturi lui Simion? Să știi că toți i-am dat”.&lt;/p&gt;
+&lt;figure class="wp-block-image size-full"&gt;&lt;img alt="" class="wp-image-6378" decoding="async" height="1080" src="https://snoop.ro/wp-content/uploads/2025/05/simonis.gif" width="1920" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/figure&gt;
+&lt;p class="wp-block-paragraph"&gt;Nicolae Ciucă &lt;a href="https://www.antena3.ro/politica/ciuca-da-vina-pe-psd-dupa-decizia-bec-de-a-elimina-materialele-postate-de-calin-georgescu-pe-internet-il-mai-ajuta-o-data-pe-simion-728394.html" rel="noreferrer noopener" target="_blank"&gt;a fost unul dintre puținii&lt;/a&gt; care au reacționat când Biroul Electoral Central (BEC) a decis eliminarea unor materiale de propagandă electorală ale lui Călin Georgescu, postând că „PSD îl mai ajută puțin pe Simion”.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Foto principal&lt;/strong&gt;: Inquam Photos / Anastasia Ehim&lt;/p&gt;</description>
+      <content:encoded>&lt;img src="https://snoop.ro/wp-content/uploads/2026/12/ID298565-INQUAM-PHOTOS-ANASTASIA-EHIM-scaled.avif" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p class="wp-block-paragraph"&gt;Pe 6 decembrie 2024, judecătorii Curții Constituționale din România (CCR) au decis, în unanimitate anularea primului tur de scrutin al alegerilor prezidențiale. În acest weekend se fac doi ani de la acel moment.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Votul a 9,5 milioane de români a fost considerat nul. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;CCR a invocat compromiterea integrității scrutinului, iar printre aspectele semnalate s-au numărat finanțarea nedeclarată a campaniei, publicitatea electorală nemarcată și utilizarea netransparentă a tehnologiilor digitale. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;La doi ani de la momentul deciziei istorice, președintele Nicușor Dan nu a prezentat vreun raport, deși l-a promis încă din campania electorală. Ieri, 3 decembrie, președintele a spus, într-o conferință de presă, că o să „avem un raport pe tema asta într-un interval rezonabil”.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Documentul ar arăta, între altele, conexiunile lui Călin Georgescu cu Federația Rusă și cum ar fi beneficiat fostul candidat la prezidențiale de o campanie de dezinformare desfășurată de Moscova.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;În acești doi ani, procurorii au deschis puține dosare. Cel al lui Bogdan Peșchir, acuzat că a finanțat nelegal campania lui Călin Georgescu, a fost trimis în instanță.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Parchetul General a mai deschis însă un dosar în decembrie 2024.&lt;/p&gt;
+
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;Ce a scris Snoop în decembrie 2024&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;Asta după ce, pe 20 decembrie, Snoop a arătat faptul că &lt;a href="https://snoop.ro/anaf-a-descoperit-ca-pnl-a-platit-o-campanie-care-l-a-promovat-masiv-pe-calin-georgescu-pe-tiktok/" rel="noreferrer noopener" target="_blank"&gt;ANAF a ajuns la sursa banilor&lt;/a&gt; prin care 130 de influenceri au fost plătiți să-l promoveze pe Călin Georgescu pe TikTok. &lt;/p&gt;
+&lt;div class="articol-block border-t border-b border-gray-500 grid grid-cols-12 gap-4"&gt;
+&lt;div class="articol-thumbnail col-span-12 md:col-span-4"&gt;
+&lt;a href="https://snoop.ro/anaf-a-descoperit-ca-pnl-a-platit-o-campanie-care-l-a-promovat-masiv-pe-calin-georgescu-pe-tiktok/"&gt;
+&lt;img alt="" class="w-full h-auto object-cover not-transparent wp-post-image" data-dominant-color="999449" data-has-transparency="false" decoding="async" fetchpriority="high" height="682" sizes="(max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-1024x682.avif" srcset="https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-1024x682.avif 1024w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-300x200.avif 300w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-768x512.avif 768w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-1536x1023.avif 1536w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-490x327.avif 490w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-752x502.avif 752w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-360x240.avif 360w, https://snoop.ro/wp-content/uploads/2024/12/pnl-echilibru-si-verticalitate-e1734722681558.avif 1621w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt; &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="articol-title col-span-12 md:col-span-8 flex items-center"&gt;
+&lt;h2 class="text-xl md:text-sm font-bold m-0 p-0"&gt;
+&lt;a class="text-black hover:text-gray-700" href="https://snoop.ro/anaf-a-descoperit-ca-pnl-a-platit-o-campanie-care-l-a-promovat-masiv-pe-calin-georgescu-pe-tiktok/"&gt;
+          ANAF a descoperit că PNL a plătit o campanie care l-a promovat masiv pe Călin Georgescu pe TikTok         &lt;/a&gt;
+&lt;/h2&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class="wp-block-paragraph"&gt;Sursa a fost PNL, via agenția Kensington Communication, angajată în repetate rânduri de liberali (inclusiv pentru &lt;a href="https://context.ro/crin-antonescu-ajutat-in-campanie-de-kensington-firma-acuzata-de-mai-ca-a-luat-parte-la-operatiunea-tiktok-pentru-calin-georgescu/?fbclid=IwY2xjawJ4oiRleHRuA2FlbQIxMABicmlkETBkRFRFUHZTdHJYNHM5dzFMAR6KI0u7IEtM1RyU0_9jd5jORMZTuREDdx92ohiOoxAJ-ETEy9aRx0rDKy21hA_aem_k_zhGh293uWv53Myi-nrdA" rel="noreferrer noopener" target="_blank"&gt;campania lui Crin Antonescu&lt;/a&gt;, la alegerile din 2025). Snoop arătat ce anume a rămas anonimizat în &lt;a href="https://www.presidency.ro/files/userfiles/Documente%20CSAT/Document%20CSAT%20MAI.pdf" rel="noreferrer noopener" target="_blank"&gt;documentele desecretizate&lt;/a&gt; ale MAI prezentate în Consiliul Suprem de Apărare a Țării (CSAT), baza anulării alegerilor prezidențiale. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Hashtagurile #echilibrusiverticalitate, #prezidentiale2024 și #unliderpotrivitpentrumine, invocate de serviciile secrete ca fiind atașate materialelor video prin care a fost promovat Călin Georgescu pe TikTok, au făcut parte dintr-o campanie a PNL comandată și plătită agenției Kensington și derulată prin platforma Fame Up.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Agenția Kensington a recunoscut campania derulată de PNL pe TikTok, dar a acuzat clonarea și deturnarea acesteia, anunțând că va face o plângere penală în acest sens.&lt;/p&gt;
+&lt;h2 class="wp-block-heading"&gt;1. &lt;strong&gt;Ce se întâmplă acum&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;La doi ani de atunci, asociații &lt;a href="https://www.news.ro/politic-intern/kensington-communication-asocierea-numelui-nostru-georgescu-imensa-manipulare-subcampania-fel-presedinte-iti-doresti-era-incheiata-explodat-echilibrusiverticalitate-tapii-ispasitori-mediatic-cei-1922403025002026110923009241" rel="noreferrer noopener" target="_blank"&gt;agenției Kensington Communication&lt;/a&gt; (Răzvan Săndulescu și Cătălin Dumitru) au ieșit public și s-au declarat victimele unei manipulări și „țapul ispășitor mediatic” în povestea alegerilor din 2024. Interviul a apărut la &lt;a href="http://news.ro" rel="noreferrer noopener" target="_blank"&gt;news.ro&lt;/a&gt;, nesemnat, după ce Snoop a cerut reacția companiei în legătură cu desfășurarea evenimentelor. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Oficial, reacția a venit după ce numele Kensington a apărut într-un raport prezentat de AUR că ar aduce dovezi despre anularea alegerilor.&lt;/p&gt;
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;2. Ce se știe despre dosarul penal deschis după plângerea Kensington&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;La solicitarea Snoop, Parchetul General a invocat caracterul nepublic al informațiilor în timpul cercetărilor penale. Au rămas doar acuzațiile Kensington, de „clonare sau deturnare” a campaniei PNL. &lt;/p&gt;
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;3. Cine a coordonat campania&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;În ianuarie 2025, Snoop a abordat mai mulți lideri ai PNL implicați în organizarea campaniei electorale. Parteneriatul PNL-Kensington-Fame Up a activat prima dată în septembrie 2024, pentru campania de &lt;a href="https://www.reddit.com/r/Romania/comments/1fmqhvs/influenceri_%C3%AEn_slujba_%C8%9B%C4%83rii/" rel="noreferrer noopener" target="_blank"&gt;promovare a cărții&lt;/a&gt; candidatului Nicolae Ciucă. &lt;/p&gt;
+&lt;div class="articol-block border-t border-b border-gray-500 grid grid-cols-12 gap-4"&gt;
+&lt;div class="articol-thumbnail col-span-12 md:col-span-4"&gt;
+&lt;a href="https://snoop.ro/campania-pnl-de-pe-tiktok-ajunsa-sa-l-sustina-pe-georgescu-a-fost-ideea-lui-rares-bogdan-am-stiut-dar-de-online-nu-m-am-ocupat-eu/"&gt;
+&lt;img alt="" class="w-full h-auto object-cover not-transparent wp-post-image" data-dominant-color="6d6e5b" data-has-transparency="false" decoding="async" height="682" sizes="(max-width: 1024px) 100vw, 1024px" src="https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-1024x682.avif" srcset="https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-1024x682.avif 1024w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-300x200.avif 300w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-768x512.avif 768w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-1536x1024.avif 1536w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-490x327.avif 490w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-752x502.avif 752w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2-360x240.avif 360w, https://snoop.ro/wp-content/uploads/2025/01/conducere-PNL-2.avif 2000w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt; &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="articol-title col-span-12 md:col-span-8 flex items-center"&gt;
+&lt;h2 class="text-xl md:text-sm font-bold m-0 p-0"&gt;
+&lt;a class="text-black hover:text-gray-700" href="https://snoop.ro/campania-pnl-de-pe-tiktok-ajunsa-sa-l-sustina-pe-georgescu-a-fost-ideea-lui-rares-bogdan-am-stiut-dar-de-online-nu-m-am-ocupat-eu/"&gt;
+          Campania PNL de pe TikTok ajunsă să-l susțină pe Georgescu „a fost ideea lui Rareș Bogdan”: „Am știut, dar de online nu m-am ocupat eu”        &lt;/a&gt;
+&lt;/h2&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class="wp-block-paragraph"&gt;Cel indicat de liberali ca fiind persoana cu ideea campaniei pe TikTok a fost Rareș Bogdan. Acesta &lt;a href="https://snoop.ro/campania-pnl-de-pe-tiktok-ajunsa-sa-l-sustina-pe-georgescu-a-fost-ideea-lui-rares-bogdan-am-stiut-dar-de-online-nu-m-am-ocupat-eu/" rel="noreferrer noopener" target="_blank"&gt;a recunoscut că el a adus Fame Up&lt;/a&gt;, dar nu și-a asumat că ar fi avut atribuții în campaniile duse în online, numindu-i aici pe colegii lui, Dan Motreanu, Ciprian Ciucu și agenția Kensington.&lt;/p&gt;
+&lt;blockquote class="wp-block-quote is-style-blockquote-2 is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;„Cei de la FameUp au făcut o campanie pe TikTok, dar cum au reușit cei ai lui Georgescu să se lipească…nu știu. Pot să vă spun însă că PNL nu a avut niciun interes să plătească altceva (…). Campania de pe TikTok #echilibrușiseriozitate – ăia au schimbat-o și au deturnat-o (…) Au fost mii de conturi, zeci de mii de troli”, spunea Rareș Bogdan în ianuarie 2025, într-un interviu la Snoop. &lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;br/&gt;Snoop l-a sunat și pe Rareș Bogdan și înainte de apariția acestui articol. Europarlamentarul a citit mesajele redacției, dar nu a revenit.&lt;/p&gt;
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;4. Ce apărea, anonimizat, în documentele desecretizate din CSAT&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;Kensington Communication anunță, acum, că va da în judecată pe oricine mai asociază numele companiei de campania lui Călin Georgescu. Dar asocierea a fost făcută în documentele desecretizate din &lt;a href="https://www.presidency.ro/files/userfiles/Documente%20CSAT/Document%20CSAT%20MAI.pdf" rel="noreferrer noopener" target="_blank"&gt;CSAT&lt;/a&gt;. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;În acele note informative, SRI și MAI au scris în rapoartele lor că la baza promovării candidatului Călin Georgescu au stat clipuri urcate pe TikTok de 130 de influenceri prin folosirea a 3 hashtaguri. Hashtaguri recunoscute și asumate de Kensington ca fiind cele din campania PNL derulată pe TikTok prin Fame Up. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;În plus, documentul CSAT sublinia că:&lt;/p&gt;
+&lt;blockquote class="wp-block-quote is-style-blockquote-4 is-layout-flow wp-block-quote-is-layout-flow"&gt;
+&lt;p class="wp-block-paragraph"&gt;„În concret, campania informațională Echilibru și Verticalitate este identică cu campania Frate pentru Frate derulată de Federația Rusă în Ucraina, ambele realizându-se prin manipularea unor micro-influenceri legitimi”.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;5. Ce nu spune Kensington&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;Unul dintre argumentele de acum ale reprezentanților Kensington, în interviul dat în news.ro, este că încheiase campania PNL înainte ca hashtag-ul #echilibrusiverticalitate să explodeze pe TikTok. Ce nu ne spune însă această cronologie?&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Kensington susține acum că raportul MAI prezentat în CSAT a fost întocmit în grabă și că nu a delimitat campania inițială de amplificarea ulterioară a lui Georgescu. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Însă nu explică de ce nu a luat măsuri atunci și de ce a reclamat situația abia după ce Snoop a publicat articolul.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Campania a adunat 2,4 milioane vizualizări, „unde influenceri îl descriu după un script copy-paste pe Călin Georgescu, fără a-l nominaliza, dar folosind caracterizările pe care și le face chiar el”, susținea și &lt;a href="https://expertforum.ro/wp-content/uploads/2024/11/Policy-Brief-190-Cum-a-crescut-Calin-Georgescu-in-sondaje-2.pdf" rel="noreferrer noopener" target="_blank"&gt;un raport&lt;/a&gt; Expert Forum.&lt;/p&gt;
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;6. Ce arătase analiza videoclipurilor și comentariile influencerilor plătiți din banii PNL&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;Snoop a descris în investigația publicată în decembrie 2024 cum s-a derulat campania de pe TikTok a PNL. Fiind interzisă campania electorală nemarcată, influencerii plătiți nu au pomenit niciun un nume în clipurile urcate pe platformă. Nici al lui Ciucă (pentru promovarea cărții „Un ostaș în slujba țării”), nici al lui Georgescu. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Au vorbit despre „profilul liderului în care se regăsesc”. Apoi, în comentarii, pomeneau numele liderului la care se refereau sau pe care îl susțineau: Călin Georgescu. &lt;/p&gt;
+&lt;figure class="wp-block-image size-full"&gt;&lt;img alt="" class="wp-image-4870 has-transparency" data-dominant-color="191919" data-has-transparency="true" decoding="async" height="318" sizes="auto, (max-width: 752px) 100vw, 752px" src="https://snoop.ro/wp-content/uploads/2024/12/comentariu-calin-georgescu-png.avif" srcset="https://snoop.ro/wp-content/uploads/2024/12/comentariu-calin-georgescu-png.avif 752w, https://snoop.ro/wp-content/uploads/2024/12/comentariu-calin-georgescu-300x127.avif 300w" width="752" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/figure&gt;
+&lt;p class="wp-block-paragraph"&gt;Mai mult, în decembrie 2024, Kensington a pus la dispoziția Snoop mai multe brief-uri, iar analiza a arătat că influencerii au respectat întocmai indicațiile lor.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Reprezentanții Kensington nu au vorbit, în interviul acordat news.ro, despre aceste brief-uri.&lt;/p&gt;
+
+&lt;h2 class="wp-block-heading"&gt;&lt;strong&gt;7. Întrebări fără răspuns și dovezi de la alte partide&lt;/strong&gt;&lt;/h2&gt;
+&lt;p class="wp-block-paragraph"&gt;Cât timp dosarul este încă în lucru, varianta celor de la Kensington, potrivit căreia campania a fost deturnată, nu e încă susținută sau infirmată.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Între timp, însă, au apărut dovezi că un alt partid considerat favorit să aibă candidat în turul doi, PSD, a redirecționat voturi către un alt candidat.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Constantin Toma, primarul din Buzău, a povestit că planul PSD pentru a ajunge la o finală Marcel Ciolacu – George Simion a fost transferarea voturilor social-democrate către Simion. El a spus, pentru &lt;a href="https://www.youtube.com/watch?v=D7sL4H8XwTc" rel="noreferrer noopener" target="_blank"&gt;Recorder&lt;/a&gt;, că „Ne-au chemat la Vila Lac și ni s-a spus: «Trebuie să aduceți voturi» pentru Simion”.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Mai mult, într-un clip postat pe TikTok, catalogat ulterior drept o glumă, Alfred Simionis i-a spus lui Marcel Ciolacu „Îți amintești când ne spuneai să nu îi dăm voturi lui Simion? Să știi că toți i-am dat”.&lt;/p&gt;
+&lt;figure class="wp-block-image size-full"&gt;&lt;img alt="" class="wp-image-6378" decoding="async" height="1080" src="https://snoop.ro/wp-content/uploads/2025/05/simonis.gif" width="1920" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/figure&gt;
+&lt;p class="wp-block-paragraph"&gt;Nicolae Ciucă &lt;a href="https://www.antena3.ro/politica/ciuca-da-vina-pe-psd-dupa-decizia-bec-de-a-elimina-materialele-postate-de-calin-georgescu-pe-internet-il-mai-ajuta-o-data-pe-simion-728394.html" rel="noreferrer noopener" target="_blank"&gt;a fost unul dintre puținii&lt;/a&gt; care au reacționat când Biroul Electoral Central (BEC) a decis eliminarea unor materiale de propagandă electorală ale lui Călin Georgescu, postând că „PSD îl mai ajută puțin pe Simion”.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Foto principal&lt;/strong&gt;: Inquam Photos / Anastasia Ehim&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://snoop.ro/doi-ani-de-la-alegerile-anulate-ce-se-intampla-in-cazul-campaniei-pnl-ajunsa-sa-l-sustina-pe-tiktok-pe-calin-georgescu/</guid>
+      <category>news</category>
+      <pubDate>Fri, 04 Dec 2026 04:49:00 +0000</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
