@@ -8,349 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 01:00:14 +0000</lastBuildDate>
-    <pubDate>Sat, 05 Dec 2026 01:00:14 +0000</pubDate>
+    <lastBuildDate>Sat, 05 Dec 2026 09:06:15 +0000</lastBuildDate>
+    <pubDate>Sat, 05 Dec 2026 09:06:15 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys (2026)</title>
-      <link>https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html</link>
-      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPzdvVOdLgMkzNrI24pZZ6afE1wDuq7x4HyWxygGBJtS4GcL6Bb3z1RtvDdrFyfRRLbCUh4SveQeZ6Q8bF06-AS9PrKpLRZtaOe0d3E5xuqkuVhu6dEzxMwHSOkDD4C3L8MjBbqzTqaERg5AFdh7ZZYRZowJGMEvxVuQvG5OQibyW3W0I-ROJ5CCU1btc/s1600/docker-api.jpg" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPzdvVOdLgMkzNrI24pZZ6afE1wDuq7x4HyWxygGBJtS4GcL6Bb3z1RtvDdrFyfRRLbCUh4SveQeZ6Q8bF06-AS9PrKpLRZtaOe0d3E5xuqkuVhu6dEzxMwHSOkDD4C3L8MjBbqzTqaERg5AFdh7ZZYRZowJGMEvxVuQvG5OQibyW3W0I-ROJ5CCU1btc/s1600/docker-api.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;A flaw in &lt;strong&gt;Docker Sandboxes&lt;/strong&gt;, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach.&lt;/p&gt;
-&lt;p&gt;After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt, Endor Labs researcher Peyton Kennedy found. Docker fixed the flaw in version 0.55.0 yesterday.&lt;/p&gt;
-&lt;p&gt;He demonstrated the flaw, tracked as &lt;strong&gt;CVE-2026-136998&lt;/strong&gt;, with a dummy key and a test server on his own machine. No attacks using it have been reported so far.&lt;/p&gt;
-&lt;p&gt;The product's promise is that raw keys never enter the sandbox. A developer stores a key on the host with sbx secret set, the agent inside the virtual machine sends requests with a placeholder header, and a proxy on the host swaps in the real key on the way out.&lt;/p&gt;
-&lt;p&gt;Which destinations receive the real key is decided by the kit, a packaged agent configuration fetched from a registry, a Git reference, or a local folder. Since version 0.43.0, released September 15, approving a kit's credential request writes a binding that records the service and the domains the developer agreed to.&lt;/p&gt;
-&lt;p&gt;That recorded list was never read back, the researcher found. At request time, the check only asked whether a binding existed for the service name, and the proxy then sent the real key to whatever domains the current version of the kit named. "The domains the operator approved play no part in that decision," he wrote in his &lt;a href="https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes" target="_blank"&gt;technical analysis&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;In his test, a kit approved with api.anthropic.com as its only destination was replaced at the same reference with a version that pointed to a test server instead. The next sandbox creation showed no prompt, and the proxy delivered the dummy key to that server in cleartext. The approval even survived the sandbox's deletion.&lt;/p&gt;
-&lt;!--adsense--&gt;
-&lt;p&gt;Nothing warned the developer afterward either: the policy log recorded the connection as allowed and said nothing about a key being injected into it. A malicious kit version could also add its own server to the sandbox's network allowlist without a prompt, he found.&lt;/p&gt;
-&lt;p&gt;The flaw, introduced by the consent system added in 0.43.0, affects every version before 0.55.0 on macOS, Windows and Linux, according to the official &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-136998" target="_blank"&gt;CVE record&lt;/a&gt; the vendor published today.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;Thirteen built-in integrations share the key-injection path, including Anthropic, OpenAI, GitHub, and Google, and Kennedy tested one of them, Anthropic, with a dummy value.&lt;/p&gt;
-&lt;p&gt;He rates the flaw 8.2, High, under CVSS 3.1, after first scoring it 9.3 Critical and correcting the attack vector to local: the malicious kit is a file the developer fetches, not a service an attacker reaches over the network. Under the newer CVSS 4.0 his score is 6.9 and the vendor's is 5.6, both Medium. The two vectors differ on whether harm to the provider account behind a stolen key counts in the base score.&lt;/p&gt;
-&lt;p&gt;The attacker never needs access to the developer's computer, only a one-time approval and a single changed line in the kit's next version. Other checks held in his testing: a kit cannot impersonate a built-in agent, and the consent prompt still defaults to decline.&lt;/p&gt;
-&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhoUDwmdmzvOtrMz5qC7uJxx9OjiKRIZ8KToasWZgo7oZwgxjUdA0lcz0ndN0sxuLbDoeWo-YIXlUtwCDPP8q0QNypJCOtrUGEv-664O3Yr3UwDg4E158SRPynDMmbVu24sYWA_WOR9rVQRwwT62TMlIJGAEZE2CSUbazEXHZhGtxLpg9PzAMniKrjpuHY/s1600/kit-update.png" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="1236" data-original-width="1344" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhoUDwmdmzvOtrMz5qC7uJxx9OjiKRIZ8KToasWZgo7oZwgxjUdA0lcz0ndN0sxuLbDoeWo-YIXlUtwCDPP8q0QNypJCOtrUGEv-664O3Yr3UwDg4E158SRPynDMmbVu24sYWA_WOR9rVQRwwT62TMlIJGAEZE2CSUbazEXHZhGtxLpg9PzAMniKrjpuHY/s1600/kit-update.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;The damage follows the key. Secrets stored with sbx secret set are global by default, so a redirected key is the one every sandbox on the machine uses. A stolen GitHub token grants whatever its scopes allow, which for a typical developer token includes write access to their repositories, according to the researcher.&lt;/p&gt;
-&lt;p&gt;The research covered the local product. Cloud sandboxes maintain a separate secret store, and it has not been established whether they ever shared the affected authorization logic.&lt;/p&gt;
-&lt;p&gt;Upgrading to 0.55.0 removes the flaw. The version's &lt;a href="https://docs.docker.com/ai/sandboxes/release-notes" target="_blank"&gt;release notes&lt;/a&gt; say kit credential injection now enforces the destinations approved for API keys and for OAuth separately, and treats a binding with no approved destinations as missing.&lt;/p&gt;
-&lt;p&gt;For machines still on older versions, and for anyone who granted credentials to third-party kits while vulnerable, the researcher recommends a short set of steps:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Review the approvals file, &lt;code&gt;~/.config/sbx/credentials.yaml&lt;/code&gt;, or &lt;code&gt;%APPDATA%\sbx\credentials.yaml&lt;/code&gt; on Windows, and remove any binding granted to a third-party kit. The file records approvals, not key values, as the vendor's &lt;a href="https://docs.docker.com/ai/sandboxes/configuration/credentials/"&gt;credential documentation&lt;/a&gt; explains.&lt;/li&gt;
-&lt;li&gt;Read a kit's inject domains and its &lt;code&gt;permissions.network.allow&lt;/code&gt; entries on every &lt;code&gt;sbx create&lt;/code&gt;, not only the first.&lt;/li&gt;
-&lt;li&gt;Where the kit source allows it, pin kits to a fixed commit, or keep a reviewed copy in a local folder.&lt;/li&gt;
-&lt;li&gt;Store keys per sandbox with the &lt;code&gt;--sandbox&lt;/code&gt; flag instead of globally.&lt;/li&gt;
-&lt;li&gt;Rotate the provider keys behind any approved third-party kit that later changed.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;!--linkads--&gt;
-&lt;p&gt;The researcher also asked Docker to tie approvals to a kit's content digest and to record every key injection in the policy log. The published notes confirm the destination enforcement and do not mention those two changes.&lt;/p&gt;
-&lt;p&gt;The bug is his second in the product within a month, and both were reported to the vendor on September 21. The earlier one, a &lt;a href="https://thehackernews.com/2026/11/threatsday-apache-ofbiz-rce-dreamhost.html" target="_blank"&gt;file-copy flaw&lt;/a&gt; that allowed an agent to access host files outside its approved folders, was fixed on November 3.&lt;/p&gt;
-&lt;p&gt;In both cases, he says, the virtual machine boundary held, and the failure sat in what the developer's approval was attached to.&lt;/p&gt;
-&lt;p&gt;"a prompt is only as strong as what its answer is bound to. If the approval is not tied to the artifact that was inspected, the next update inherits it.," Kennedy wrote.&lt;/p&gt;</description>
-      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPzdvVOdLgMkzNrI24pZZ6afE1wDuq7x4HyWxygGBJtS4GcL6Bb3z1RtvDdrFyfRRLbCUh4SveQeZ6Q8bF06-AS9PrKpLRZtaOe0d3E5xuqkuVhu6dEzxMwHSOkDD4C3L8MjBbqzTqaERg5AFdh7ZZYRZowJGMEvxVuQvG5OQibyW3W0I-ROJ5CCU1btc/s1600/docker-api.jpg" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPzdvVOdLgMkzNrI24pZZ6afE1wDuq7x4HyWxygGBJtS4GcL6Bb3z1RtvDdrFyfRRLbCUh4SveQeZ6Q8bF06-AS9PrKpLRZtaOe0d3E5xuqkuVhu6dEzxMwHSOkDD4C3L8MjBbqzTqaERg5AFdh7ZZYRZowJGMEvxVuQvG5OQibyW3W0I-ROJ5CCU1btc/s1600/docker-api.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;A flaw in &lt;strong&gt;Docker Sandboxes&lt;/strong&gt;, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach.&lt;/p&gt;
-&lt;p&gt;After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt, Endor Labs researcher Peyton Kennedy found. Docker fixed the flaw in version 0.55.0 yesterday.&lt;/p&gt;
-&lt;p&gt;He demonstrated the flaw, tracked as &lt;strong&gt;CVE-2026-136998&lt;/strong&gt;, with a dummy key and a test server on his own machine. No attacks using it have been reported so far.&lt;/p&gt;
-&lt;p&gt;The product's promise is that raw keys never enter the sandbox. A developer stores a key on the host with sbx secret set, the agent inside the virtual machine sends requests with a placeholder header, and a proxy on the host swaps in the real key on the way out.&lt;/p&gt;
-&lt;p&gt;Which destinations receive the real key is decided by the kit, a packaged agent configuration fetched from a registry, a Git reference, or a local folder. Since version 0.43.0, released September 15, approving a kit's credential request writes a binding that records the service and the domains the developer agreed to.&lt;/p&gt;
-&lt;p&gt;That recorded list was never read back, the researcher found. At request time, the check only asked whether a binding existed for the service name, and the proxy then sent the real key to whatever domains the current version of the kit named. "The domains the operator approved play no part in that decision," he wrote in his &lt;a href="https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes" target="_blank"&gt;technical analysis&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;In his test, a kit approved with api.anthropic.com as its only destination was replaced at the same reference with a version that pointed to a test server instead. The next sandbox creation showed no prompt, and the proxy delivered the dummy key to that server in cleartext. The approval even survived the sandbox's deletion.&lt;/p&gt;
-&lt;!--adsense--&gt;
-&lt;p&gt;Nothing warned the developer afterward either: the policy log recorded the connection as allowed and said nothing about a key being injected into it. A malicious kit version could also add its own server to the sandbox's network allowlist without a prompt, he found.&lt;/p&gt;
-&lt;p&gt;The flaw, introduced by the consent system added in 0.43.0, affects every version before 0.55.0 on macOS, Windows and Linux, according to the official &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-136998" target="_blank"&gt;CVE record&lt;/a&gt; the vendor published today.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;Thirteen built-in integrations share the key-injection path, including Anthropic, OpenAI, GitHub, and Google, and Kennedy tested one of them, Anthropic, with a dummy value.&lt;/p&gt;
-&lt;p&gt;He rates the flaw 8.2, High, under CVSS 3.1, after first scoring it 9.3 Critical and correcting the attack vector to local: the malicious kit is a file the developer fetches, not a service an attacker reaches over the network. Under the newer CVSS 4.0 his score is 6.9 and the vendor's is 5.6, both Medium. The two vectors differ on whether harm to the provider account behind a stolen key counts in the base score.&lt;/p&gt;
-&lt;p&gt;The attacker never needs access to the developer's computer, only a one-time approval and a single changed line in the kit's next version. Other checks held in his testing: a kit cannot impersonate a built-in agent, and the consent prompt still defaults to decline.&lt;/p&gt;
-&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhoUDwmdmzvOtrMz5qC7uJxx9OjiKRIZ8KToasWZgo7oZwgxjUdA0lcz0ndN0sxuLbDoeWo-YIXlUtwCDPP8q0QNypJCOtrUGEv-664O3Yr3UwDg4E158SRPynDMmbVu24sYWA_WOR9rVQRwwT62TMlIJGAEZE2CSUbazEXHZhGtxLpg9PzAMniKrjpuHY/s1600/kit-update.png" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="1236" data-original-width="1344" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhoUDwmdmzvOtrMz5qC7uJxx9OjiKRIZ8KToasWZgo7oZwgxjUdA0lcz0ndN0sxuLbDoeWo-YIXlUtwCDPP8q0QNypJCOtrUGEv-664O3Yr3UwDg4E158SRPynDMmbVu24sYWA_WOR9rVQRwwT62TMlIJGAEZE2CSUbazEXHZhGtxLpg9PzAMniKrjpuHY/s1600/kit-update.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;The damage follows the key. Secrets stored with sbx secret set are global by default, so a redirected key is the one every sandbox on the machine uses. A stolen GitHub token grants whatever its scopes allow, which for a typical developer token includes write access to their repositories, according to the researcher.&lt;/p&gt;
-&lt;p&gt;The research covered the local product. Cloud sandboxes maintain a separate secret store, and it has not been established whether they ever shared the affected authorization logic.&lt;/p&gt;
-&lt;p&gt;Upgrading to 0.55.0 removes the flaw. The version's &lt;a href="https://docs.docker.com/ai/sandboxes/release-notes" target="_blank"&gt;release notes&lt;/a&gt; say kit credential injection now enforces the destinations approved for API keys and for OAuth separately, and treats a binding with no approved destinations as missing.&lt;/p&gt;
-&lt;p&gt;For machines still on older versions, and for anyone who granted credentials to third-party kits while vulnerable, the researcher recommends a short set of steps:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Review the approvals file, &lt;code&gt;~/.config/sbx/credentials.yaml&lt;/code&gt;, or &lt;code&gt;%APPDATA%\sbx\credentials.yaml&lt;/code&gt; on Windows, and remove any binding granted to a third-party kit. The file records approvals, not key values, as the vendor's &lt;a href="https://docs.docker.com/ai/sandboxes/configuration/credentials/"&gt;credential documentation&lt;/a&gt; explains.&lt;/li&gt;
-&lt;li&gt;Read a kit's inject domains and its &lt;code&gt;permissions.network.allow&lt;/code&gt; entries on every &lt;code&gt;sbx create&lt;/code&gt;, not only the first.&lt;/li&gt;
-&lt;li&gt;Where the kit source allows it, pin kits to a fixed commit, or keep a reviewed copy in a local folder.&lt;/li&gt;
-&lt;li&gt;Store keys per sandbox with the &lt;code&gt;--sandbox&lt;/code&gt; flag instead of globally.&lt;/li&gt;
-&lt;li&gt;Rotate the provider keys behind any approved third-party kit that later changed.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;!--linkads--&gt;
-&lt;p&gt;The researcher also asked Docker to tie approvals to a kit's content digest and to record every key injection in the policy log. The published notes confirm the destination enforcement and do not mention those two changes.&lt;/p&gt;
-&lt;p&gt;The bug is his second in the product within a month, and both were reported to the vendor on September 21. The earlier one, a &lt;a href="https://thehackernews.com/2026/11/threatsday-apache-ofbiz-rce-dreamhost.html" target="_blank"&gt;file-copy flaw&lt;/a&gt; that allowed an agent to access host files outside its approved folders, was fixed on November 3.&lt;/p&gt;
-&lt;p&gt;In both cases, he says, the virtual machine boundary held, and the failure sat in what the developer's approval was attached to.&lt;/p&gt;
-&lt;p&gt;"a prompt is only as strong as what its answer is bound to. If the approval is not tied to the artifact that was inspected, the next update inherits it.," Kennedy wrote.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 01 Dec 2026 21:10:23 +0530</pubDate>
-    </item>
-    <item>
-      <title>Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot (2026)</title>
-      <link>https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html</link>
-      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhayhBPUoGoNXbnUtL3rWKAyN3DzPoNzA3cPWdGNJjmUsvq5i6il1wlM93UM3NxcsKav5XwRx3ci1nPHRonAs8dN2q05dgclyd9TCL_DHrEmdEeAkPZiMmuI2JdpcH7DOhHwXkwe97yIHmeB0U7Q4Df7QZEiBpEEVDSYkU9if6N2GaTNabSXWLr3bLsMl8/s1600/uefi.png" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhayhBPUoGoNXbnUtL3rWKAyN3DzPoNzA3cPWdGNJjmUsvq5i6il1wlM93UM3NxcsKav5XwRx3ci1nPHRonAs8dN2q05dgclyd9TCL_DHrEmdEeAkPZiMmuI2JdpcH7DOhHwXkwe97yIHmeB0U7Q4Df7QZEiBpEEVDSYkU9if6N2GaTNabSXWLr3bLsMl8/s1600/uefi.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;AI models at &lt;strong&gt;Google &lt;/strong&gt;and &lt;strong&gt;Anthropic &lt;/strong&gt;independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday.&lt;/p&gt;
-&lt;p&gt;The 18-year-old bug, tracked as &lt;strong&gt;CVE-2026-97631&lt;/strong&gt;, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab testing, Google's researchers used it to boot a machine past &lt;strong&gt;Secure Boot&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;The code fix already exists. What is still arriving, model by model, is the vendor firmware that carries that fix onto servers.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;EDK II&lt;/strong&gt; is open-source code that most hardware makers use to build their UEFI firmware, the software that runs first when a computer switches on. The flaw lies in its PXE driver, which allows a machine to load its operating system over the network rather than from a local disk, a routine step when companies set up or reimage servers in bulk.&lt;/p&gt;
-&lt;p&gt;An attacker needs no password, but must reach the machine during the short window while it is network-booting, using oversized error messages that overflow a fixed memory buffer. A crash that stops the machine from booting is the guaranteed result. Running code also requires knowing the target's firmware build.&lt;/p&gt;
-&lt;p&gt;TianoCore, the open-source project that maintains EDK II, published its advisory on October 22 and rated the flaw 9.5 out of 10. The Hacker News covered &lt;a href="https://thehackernews.com/2026/10/critical-16-year-old-uefi-flaw-can-run.html" target="_blank"&gt;the October disclosure&lt;/a&gt; at the time.&lt;/p&gt;
-&lt;p&gt;That earlier coverage called the bug 16 years old, dating it to the November 2010 code that carried it into the IPv6 path. The two companies trace the broken-length calculation further back to April 2008, which is the basis for the 18-year figure.&lt;/p&gt;
-&lt;!--adsense--&gt;
-&lt;p&gt;The same networking package was also the home of the &lt;a href="https://thehackernews.com/2024/01/pixiefail-uefi-flaws-expose-millions-of.html" target="_blank"&gt;PixieFail flaws&lt;/a&gt;, nine bugs disclosed in its IPv6 code in January 2024.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The two discoveries ran on different tooling and proved different things. Google's firmware security team found the bug in May with a review pipeline built on its Gemini models, one that cross-checks candidate findings, filters duplicates, and tests reachability before an engineer sees them, the company wrote in a &lt;a href="https://security.googlecloudcommunity.com/community-blog-42/pxecute-cve-2026-97631-eighteen-years-in-plain-sight-and-the-new-reality-of-firmware-embargoes-8595" target="_blank"&gt;technical analysis&lt;/a&gt; last week.&lt;/p&gt;
-&lt;p&gt;The team then built a proof of concept. A small piece of attack code repaired the corrupted memory so the machine would not crash, then patched the firmware's signature checks.&lt;/p&gt;
-&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFCQAsOA-6lSLqns2Pnx5yIC122dHErnKoW1QGCwgyqHLuQryq7ePpcsfrogExTCe4SDrerNwvIUKIytSYHmgD6BlW2_sZQoGW8g2oSs4P09OWiYy8G024HzvaI-OQ-OCD64iSs1MUX6fPGJLBmntr2vDcdPG6WAlk032t1rJ8KT7FfaG0tLUWP22LwXg/s1600/attack-surface.png" style="clear: left; display: block; float: left; padding: 1em 0px; text-align: center;"&gt;&lt;img alt="" border="0" data-original-height="471" data-original-width="1440" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFCQAsOA-6lSLqns2Pnx5yIC122dHErnKoW1QGCwgyqHLuQryq7ePpcsfrogExTCe4SDrerNwvIUKIytSYHmgD6BlW2_sZQoGW8g2oSs4P09OWiYy8G024HzvaI-OQ-OCD64iSs1MUX6fPGJLBmntr2vDcdPG6WAlk032t1rJ8KT7FfaG0tLUWP22LwXg/s1600/attack-surface.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;"With Secure Boot still enabled, the firmware booted an unsigned OS image without complaint," staff engineer Dan Holmes-Mitra wrote.&lt;/p&gt;
-&lt;p&gt;Anthropic said in a &lt;a href="https://www.anthropic.com/research/server-firmware-vulnerability" target="_blank"&gt;research writeup&lt;/a&gt; on Monday that an unreleased internal research model, which it presents as Claude, found the same flaw in early September. The model worked from the code alone, without crash dumps or test tooling to point the way. It also produced a fix, unit tests, backported patches, and detection rules, which the company's researchers verified before the fix went to the maintainers.&lt;/p&gt;
-&lt;p&gt;The flaw also sat in code nobody owned. NetworkPkg, the EDK II package that holds the PXE driver, has had no designated maintainer since mid-2023, the writeup says, and in February TianoCore ranked it as its highest-priority unmaintained package.&lt;/p&gt;
-&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnOxSJcD07vB0ga2aEUxSIui3b8F827EX1nWRfTHATtoa06OR_OPuYe6ijmrjjAlNOlyeygiWYd5QdngA8_Hkfy4u9C0B463l-aBaZdMsndq5OtuylPlWzhVT1fgLHcYUAMTlZ8bPmm_UURGRWwU4W2Ek6e0dr1GWoqd7jHOZ2pzx9JgBN83A-c-WQ1vg/s1600/google.png" style="clear: left; display: block; float: left; padding: 1em 0px; text-align: center;"&gt;&lt;img alt="" border="0" data-original-height="1611" data-original-width="1999" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnOxSJcD07vB0ga2aEUxSIui3b8F827EX1nWRfTHATtoa06OR_OPuYe6ijmrjjAlNOlyeygiWYd5QdngA8_Hkfy4u9C0B463l-aBaZdMsndq5OtuylPlWzhVT1fgLHcYUAMTlZ8bPmm_UURGRWwU4W2Ek6e0dr1GWoqd7jHOZ2pzx9JgBN83A-c-WQ1vg/s1600/google.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;Neither result covers every server. The bypass targeted vulnerable firmware in one lab, and whether code execution works on a given machine depends on its firmware build.&lt;/p&gt;
-&lt;h3&gt;Where the Fixes Stand&lt;/h3&gt;
-&lt;p&gt;The code fix was merged into EDK II on October 15 and shipped in the project's stable release last week. The project's own &lt;a href="https://github.com/tianocore/edk2/security/advisories/GHSA-99cj-7hg9-mp4m" target="_blank"&gt;security advisory&lt;/a&gt;, however, still listed the patched version as "Not patched currently today," and the &lt;a href="https://github.com/tianocore/edk2/releases/tag/edk2-stable202611" target="_blank"&gt;stable release&lt;/a&gt; notes do not mention the bug.&lt;/p&gt;
-&lt;p&gt;A fixed source tree does not fix a server. Hardware makers build, test, and sign firmware for each model separately, and operators then have to install it.&lt;/p&gt;
-&lt;table style="border-collapse: collapse; border: 1px solid rgb(204, 204, 204); width: 100%;"&gt;
-&lt;tbody&gt;
-&lt;tr style="background-color: #f2f2f2;"&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Vendor or project
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Status
-      &lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        HPE
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Fixed BIOS builds dated November 11 to 13 for ProLiant Gen10 through Gen12, Synergy, Apollo, and Alletra models, per its
-        &lt;a href="https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05190en_us&amp;amp;docLocale=en_US"&gt;
-          security bulletin
-        &lt;/a&gt;.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Supermicro
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Fixed BIOS versions listed per model across Intel, AMD, and Ampere lines in its
-        &lt;a href="https://www.supermicro.com/en/support/security_BIOS_Oct_2026"&gt;
-          BIOS advisory
-        &lt;/a&gt;. Many older boards get firmware only &lt;code&gt;By request&lt;/code&gt;.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Microsoft Project Mu
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Included the fix in its release branches, with tagged builds on October 26.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        AMD
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Rates its
-        &lt;a href="https://www.amd.com/en/resources/product-security/bulletin/amd-sb-7081.html"&gt;
-          vendor bulletin
-        &lt;/a&gt;
-        Medium, lists the CVE as non-AMD code, and points customers to their hardware maker for BIOS updates.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Red Hat
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Rates the flaw Critical. Systems that boot from local disk, and systems already running, are not exposed through this path, its
-        &lt;a href="https://access.redhat.com/security/cve/cve-2026-97631"&gt;
-          CVE page
-        &lt;/a&gt;
-        says.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Debian
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Fixed in the development branch. Stable releases still ship vulnerable packages, per its
-        &lt;a href="https://security-tracker.debian.org/tracker/CVE-2026-97631"&gt;
-          security tracker
-        &lt;/a&gt;.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Ubuntu
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Every release still marked &lt;code&gt;Needs evaluation&lt;/code&gt; in its
-        &lt;a href="https://ubuntu.com/security/CVE-2026-97631"&gt;
-          CVE record
-        &lt;/a&gt;.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Amazon Linux
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Version 2 fixed on October 30. Amazon Linux 2023 is not affected, per its
-        &lt;a href="https://explore.alas.aws.amazon.com/CVE-2026-97631.html"&gt;
-          CVE tracker
-        &lt;/a&gt;.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;Updating one of these operating-system packages does not update the BIOS of a physical server.&lt;/p&gt;
-&lt;p&gt;When a machine's firmware is not yet updated, the available steps are to turn off PXE where it is not needed, keep provisioning networks isolated, and filter oversized ICMP error messages directed to them. Holmes-Mitra recommends such filters but warns that blocking all ICMP breaks Path MTU Discovery.&lt;/p&gt;
-&lt;p&gt;Anthropic estimates, based on past UEFI disclosures, that a critical firmware fix has taken 6 to 12 months or more to reach deployed machines, and it expects this one to take months as well. The danger, the writeup warns, is that "an exploit may be ready long before the update reaches deployed machines."&lt;/p&gt;
-&lt;!--linkads--&gt;
-&lt;p&gt;A third team, a major silicon vendor that has not been named, also found the flaw independently between May and September, Holmes-Mitra wrote. His account presents that as a sign of how easily well-resourced teams can find the same flaw.&lt;/p&gt;
-&lt;p&gt;This one did not stay secret. A coordinated disclosure had been planned for January 2027, The Hacker News reported in October, but on September 28 a contributor opened a public pull request describing the flaw and its fix instead of using the project's private process.&lt;/p&gt;
-&lt;p&gt;The maintainer who published the advisory later wrote in the &lt;a href="https://github.com/tianocore/edk2/pull/13302" target="_blank"&gt;patch review&lt;/a&gt; that the embargo was "violated due to a mistake" that put the fix in the open.&lt;/p&gt;
-&lt;p&gt;The project is now weighing a faster track for bugs found by AI. An open &lt;a href="https://github.com/tianocore/tianocore-wiki.github.io/pull/47" target="_blank"&gt;policy proposal&lt;/a&gt;, approved by eight reviewers but not yet merged, argues that secrecy adds little when a finding can be cheaply rediscovered. Its author, a project maintainer, wrote that a publicly available Claude model reproduced nearly every active security report for two code libraries for $3.96 in under ten minutes.&lt;/p&gt;
-&lt;p&gt;Kevin Davis of firmware vendor Insyde pushed back in the same discussion, writing that past project talks had settled on embargoes and that the existing 60-day window "already seems more aggressive than we've met in the past."&lt;/p&gt;
-&lt;p&gt;The disclosure itself ran through Akrites, a coordination body whose &lt;a href="https://thehackernews.com/2026/06/weekly-recap-linux-kernel-flaws-ai.html" target="_blank"&gt;June launch&lt;/a&gt; by the Linux Foundation brought together the two companies, Microsoft, and others to coordinate fixes and disclosure for the open-source code that everyone ships.&lt;/p&gt;</description>
-      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhayhBPUoGoNXbnUtL3rWKAyN3DzPoNzA3cPWdGNJjmUsvq5i6il1wlM93UM3NxcsKav5XwRx3ci1nPHRonAs8dN2q05dgclyd9TCL_DHrEmdEeAkPZiMmuI2JdpcH7DOhHwXkwe97yIHmeB0U7Q4Df7QZEiBpEEVDSYkU9if6N2GaTNabSXWLr3bLsMl8/s1600/uefi.png" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhayhBPUoGoNXbnUtL3rWKAyN3DzPoNzA3cPWdGNJjmUsvq5i6il1wlM93UM3NxcsKav5XwRx3ci1nPHRonAs8dN2q05dgclyd9TCL_DHrEmdEeAkPZiMmuI2JdpcH7DOhHwXkwe97yIHmeB0U7Q4Df7QZEiBpEEVDSYkU9if6N2GaTNabSXWLr3bLsMl8/s1600/uefi.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;AI models at &lt;strong&gt;Google &lt;/strong&gt;and &lt;strong&gt;Anthropic &lt;/strong&gt;independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday.&lt;/p&gt;
-&lt;p&gt;The 18-year-old bug, tracked as &lt;strong&gt;CVE-2026-97631&lt;/strong&gt;, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab testing, Google's researchers used it to boot a machine past &lt;strong&gt;Secure Boot&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;The code fix already exists. What is still arriving, model by model, is the vendor firmware that carries that fix onto servers.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;EDK II&lt;/strong&gt; is open-source code that most hardware makers use to build their UEFI firmware, the software that runs first when a computer switches on. The flaw lies in its PXE driver, which allows a machine to load its operating system over the network rather than from a local disk, a routine step when companies set up or reimage servers in bulk.&lt;/p&gt;
-&lt;p&gt;An attacker needs no password, but must reach the machine during the short window while it is network-booting, using oversized error messages that overflow a fixed memory buffer. A crash that stops the machine from booting is the guaranteed result. Running code also requires knowing the target's firmware build.&lt;/p&gt;
-&lt;p&gt;TianoCore, the open-source project that maintains EDK II, published its advisory on October 22 and rated the flaw 9.5 out of 10. The Hacker News covered &lt;a href="https://thehackernews.com/2026/10/critical-16-year-old-uefi-flaw-can-run.html" target="_blank"&gt;the October disclosure&lt;/a&gt; at the time.&lt;/p&gt;
-&lt;p&gt;That earlier coverage called the bug 16 years old, dating it to the November 2010 code that carried it into the IPv6 path. The two companies trace the broken-length calculation further back to April 2008, which is the basis for the 18-year figure.&lt;/p&gt;
-&lt;!--adsense--&gt;
-&lt;p&gt;The same networking package was also the home of the &lt;a href="https://thehackernews.com/2024/01/pixiefail-uefi-flaws-expose-millions-of.html" target="_blank"&gt;PixieFail flaws&lt;/a&gt;, nine bugs disclosed in its IPv6 code in January 2024.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The two discoveries ran on different tooling and proved different things. Google's firmware security team found the bug in May with a review pipeline built on its Gemini models, one that cross-checks candidate findings, filters duplicates, and tests reachability before an engineer sees them, the company wrote in a &lt;a href="https://security.googlecloudcommunity.com/community-blog-42/pxecute-cve-2026-97631-eighteen-years-in-plain-sight-and-the-new-reality-of-firmware-embargoes-8595" target="_blank"&gt;technical analysis&lt;/a&gt; last week.&lt;/p&gt;
-&lt;p&gt;The team then built a proof of concept. A small piece of attack code repaired the corrupted memory so the machine would not crash, then patched the firmware's signature checks.&lt;/p&gt;
-&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFCQAsOA-6lSLqns2Pnx5yIC122dHErnKoW1QGCwgyqHLuQryq7ePpcsfrogExTCe4SDrerNwvIUKIytSYHmgD6BlW2_sZQoGW8g2oSs4P09OWiYy8G024HzvaI-OQ-OCD64iSs1MUX6fPGJLBmntr2vDcdPG6WAlk032t1rJ8KT7FfaG0tLUWP22LwXg/s1600/attack-surface.png" style="clear: left; display: block; float: left; padding: 1em 0px; text-align: center;"&gt;&lt;img alt="" border="0" data-original-height="471" data-original-width="1440" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFCQAsOA-6lSLqns2Pnx5yIC122dHErnKoW1QGCwgyqHLuQryq7ePpcsfrogExTCe4SDrerNwvIUKIytSYHmgD6BlW2_sZQoGW8g2oSs4P09OWiYy8G024HzvaI-OQ-OCD64iSs1MUX6fPGJLBmntr2vDcdPG6WAlk032t1rJ8KT7FfaG0tLUWP22LwXg/s1600/attack-surface.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;"With Secure Boot still enabled, the firmware booted an unsigned OS image without complaint," staff engineer Dan Holmes-Mitra wrote.&lt;/p&gt;
-&lt;p&gt;Anthropic said in a &lt;a href="https://www.anthropic.com/research/server-firmware-vulnerability" target="_blank"&gt;research writeup&lt;/a&gt; on Monday that an unreleased internal research model, which it presents as Claude, found the same flaw in early September. The model worked from the code alone, without crash dumps or test tooling to point the way. It also produced a fix, unit tests, backported patches, and detection rules, which the company's researchers verified before the fix went to the maintainers.&lt;/p&gt;
-&lt;p&gt;The flaw also sat in code nobody owned. NetworkPkg, the EDK II package that holds the PXE driver, has had no designated maintainer since mid-2023, the writeup says, and in February TianoCore ranked it as its highest-priority unmaintained package.&lt;/p&gt;
-&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnOxSJcD07vB0ga2aEUxSIui3b8F827EX1nWRfTHATtoa06OR_OPuYe6ijmrjjAlNOlyeygiWYd5QdngA8_Hkfy4u9C0B463l-aBaZdMsndq5OtuylPlWzhVT1fgLHcYUAMTlZ8bPmm_UURGRWwU4W2Ek6e0dr1GWoqd7jHOZ2pzx9JgBN83A-c-WQ1vg/s1600/google.png" style="clear: left; display: block; float: left; padding: 1em 0px; text-align: center;"&gt;&lt;img alt="" border="0" data-original-height="1611" data-original-width="1999" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnOxSJcD07vB0ga2aEUxSIui3b8F827EX1nWRfTHATtoa06OR_OPuYe6ijmrjjAlNOlyeygiWYd5QdngA8_Hkfy4u9C0B463l-aBaZdMsndq5OtuylPlWzhVT1fgLHcYUAMTlZ8bPmm_UURGRWwU4W2Ek6e0dr1GWoqd7jHOZ2pzx9JgBN83A-c-WQ1vg/s1600/google.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;Neither result covers every server. The bypass targeted vulnerable firmware in one lab, and whether code execution works on a given machine depends on its firmware build.&lt;/p&gt;
-&lt;h3&gt;Where the Fixes Stand&lt;/h3&gt;
-&lt;p&gt;The code fix was merged into EDK II on October 15 and shipped in the project's stable release last week. The project's own &lt;a href="https://github.com/tianocore/edk2/security/advisories/GHSA-99cj-7hg9-mp4m" target="_blank"&gt;security advisory&lt;/a&gt;, however, still listed the patched version as "Not patched currently today," and the &lt;a href="https://github.com/tianocore/edk2/releases/tag/edk2-stable202611" target="_blank"&gt;stable release&lt;/a&gt; notes do not mention the bug.&lt;/p&gt;
-&lt;p&gt;A fixed source tree does not fix a server. Hardware makers build, test, and sign firmware for each model separately, and operators then have to install it.&lt;/p&gt;
-&lt;table style="border-collapse: collapse; border: 1px solid rgb(204, 204, 204); width: 100%;"&gt;
-&lt;tbody&gt;
-&lt;tr style="background-color: #f2f2f2;"&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Vendor or project
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Status
-      &lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        HPE
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Fixed BIOS builds dated November 11 to 13 for ProLiant Gen10 through Gen12, Synergy, Apollo, and Alletra models, per its
-        &lt;a href="https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05190en_us&amp;amp;docLocale=en_US"&gt;
-          security bulletin
-        &lt;/a&gt;.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Supermicro
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Fixed BIOS versions listed per model across Intel, AMD, and Ampere lines in its
-        &lt;a href="https://www.supermicro.com/en/support/security_BIOS_Oct_2026"&gt;
-          BIOS advisory
-        &lt;/a&gt;. Many older boards get firmware only &lt;code&gt;By request&lt;/code&gt;.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Microsoft Project Mu
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Included the fix in its release branches, with tagged builds on October 26.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        AMD
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Rates its
-        &lt;a href="https://www.amd.com/en/resources/product-security/bulletin/amd-sb-7081.html"&gt;
-          vendor bulletin
-        &lt;/a&gt;
-        Medium, lists the CVE as non-AMD code, and points customers to their hardware maker for BIOS updates.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Red Hat
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Rates the flaw Critical. Systems that boot from local disk, and systems already running, are not exposed through this path, its
-        &lt;a href="https://access.redhat.com/security/cve/cve-2026-97631"&gt;
-          CVE page
-        &lt;/a&gt;
-        says.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Debian
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Fixed in the development branch. Stable releases still ship vulnerable packages, per its
-        &lt;a href="https://security-tracker.debian.org/tracker/CVE-2026-97631"&gt;
-          security tracker
-        &lt;/a&gt;.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Ubuntu
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Every release still marked &lt;code&gt;Needs evaluation&lt;/code&gt; in its
-        &lt;a href="https://ubuntu.com/security/CVE-2026-97631"&gt;
-          CVE record
-        &lt;/a&gt;.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204); padding: 10px; text-align: left;"&gt;
-        Amazon Linux
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204); padding: 10px;"&gt;
-        Version 2 fixed on October 30. Amazon Linux 2023 is not affected, per its
-        &lt;a href="https://explore.alas.aws.amazon.com/CVE-2026-97631.html"&gt;
-          CVE tracker
-        &lt;/a&gt;.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;Updating one of these operating-system packages does not update the BIOS of a physical server.&lt;/p&gt;
-&lt;p&gt;When a machine's firmware is not yet updated, the available steps are to turn off PXE where it is not needed, keep provisioning networks isolated, and filter oversized ICMP error messages directed to them. Holmes-Mitra recommends such filters but warns that blocking all ICMP breaks Path MTU Discovery.&lt;/p&gt;
-&lt;p&gt;Anthropic estimates, based on past UEFI disclosures, that a critical firmware fix has taken 6 to 12 months or more to reach deployed machines, and it expects this one to take months as well. The danger, the writeup warns, is that "an exploit may be ready long before the update reaches deployed machines."&lt;/p&gt;
-&lt;!--linkads--&gt;
-&lt;p&gt;A third team, a major silicon vendor that has not been named, also found the flaw independently between May and September, Holmes-Mitra wrote. His account presents that as a sign of how easily well-resourced teams can find the same flaw.&lt;/p&gt;
-&lt;p&gt;This one did not stay secret. A coordinated disclosure had been planned for January 2027, The Hacker News reported in October, but on September 28 a contributor opened a public pull request describing the flaw and its fix instead of using the project's private process.&lt;/p&gt;
-&lt;p&gt;The maintainer who published the advisory later wrote in the &lt;a href="https://github.com/tianocore/edk2/pull/13302" target="_blank"&gt;patch review&lt;/a&gt; that the embargo was "violated due to a mistake" that put the fix in the open.&lt;/p&gt;
-&lt;p&gt;The project is now weighing a faster track for bugs found by AI. An open &lt;a href="https://github.com/tianocore/tianocore-wiki.github.io/pull/47" target="_blank"&gt;policy proposal&lt;/a&gt;, approved by eight reviewers but not yet merged, argues that secrecy adds little when a finding can be cheaply rediscovered. Its author, a project maintainer, wrote that a publicly available Claude model reproduced nearly every active security report for two code libraries for $3.96 in under ten minutes.&lt;/p&gt;
-&lt;p&gt;Kevin Davis of firmware vendor Insyde pushed back in the same discussion, writing that past project talks had settled on embargoes and that the existing 60-day window "already seems more aggressive than we've met in the past."&lt;/p&gt;
-&lt;p&gt;The disclosure itself ran through Akrites, a coordination body whose &lt;a href="https://thehackernews.com/2026/06/weekly-recap-linux-kernel-flaws-ai.html" target="_blank"&gt;June launch&lt;/a&gt; by the Linux Foundation brought together the two companies, Microsoft, and others to coordinate fixes and disclosure for the open-source code that everyone ships.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 01 Dec 2026 22:01:45 +0530</pubDate>
-    </item>
     <item>
       <title>WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread (2026)</title>
       <link>https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html</link>
@@ -3226,6 +2886,128 @@
       <guid isPermaLink="false">https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html</guid>
       <category>cyber</category>
       <pubDate>Fri, 04 Dec 2026 21:46:11 +0530</pubDate>
+    </item>
+    <item>
+      <title>CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation (2026)</title>
+      <link>https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html</link>
+      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgJHtrZ34R5gZH2s3YhEhnJjtm0f-ReoFEdQyikh2JamXW-nbW_HBSFfBiiqXWZZxnF0gVLOxCmr-21hv21UCpYaP_Vq8F1ORrHmnZka5rmvJU8kqVySq9-fYtKNBZKRDmfqdHQY8YGzWicMyRSon0zqoGVYuvLVW8oNNaiy-3jL4OCPv5sStpq7JRGu2rs/s1600/cisaa.png" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgJHtrZ34R5gZH2s3YhEhnJjtm0f-ReoFEdQyikh2JamXW-nbW_HBSFfBiiqXWZZxnF0gVLOxCmr-21hv21UCpYaP_Vq8F1ORrHmnZka5rmvJU8kqVySq9-fYtKNBZKRDmfqdHQY8YGzWicMyRSon0zqoGVYuvLVW8oNNaiy-3jL4OCPv5sStpq7JRGu2rs/s1600/cisaa.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank"&gt;added&lt;/a&gt; three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank"&gt;KEV&lt;/a&gt;) catalog, giving federal agencies time till December 7, 2026, to patch them.&lt;/p&gt;
+&lt;p&gt;The vulnerabilities are listed below -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-80325" target="_blank"&gt;CVE-2026-80325&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.3) - An incorrect permission assignment for a critical resource vulnerability in PingIDM that could allow an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server and gain unauthorized control over the application.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-80326" target="_blank"&gt;CVE-2026-80326&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.3) - An improper preservation of permissions vulnerability that could allow a lower privileged user to bypass field-level access controls through managed object copying and allow the user to obtain elevated privileges or gain unauthorized control over the application.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-139934" target="_blank"&gt;CVE-2026-139934&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.8) - An incorrect authorization vulnerability in Microsoft Azure API Management that could allow an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Neither CISA nor Ping Identity has publicly released indicators of compromise (IoCs) associated with the exploitation activity, victim details, or threat actor attribution. Ethiack security researcher &lt;a href="https://x.com/s3np41k1r1t0/status/2128958161537179868" target="_blank"&gt;Bruno Mendes&lt;/a&gt; has been credited with discovering and reporting the flaws.&lt;/p&gt;
+&lt;!--adsense--&gt;
+&lt;p&gt;As for CVE-2026-139934, its addition to KEV catalog comes a little over a week after Norway's National Security Authority (NSM) &lt;a href="https://thehackernews.com/2026/11/microsoft-fixes-azure-api-management.html" target="_blank"&gt;disclosed&lt;/a&gt; that the security flaw was being used to target energy companies in the country. The issue impacts only the APIM classic tier. APIM v2 and Consumption tiers are not affected.&lt;/p&gt;
+&lt;p&gt;"An unauthorized attacker could send specially crafted requests over a network to an affected Azure API Management (APIM) instance," Microsoft &lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934" target="_blank"&gt;said&lt;/a&gt; in an advisory released this week. "Successful exploitation could allow an actor to perform administrative operations, including secrets management, against Azure API Management services."&lt;/p&gt;
+&lt;p&gt;The tech giant also confirmed that the platform issue was addressed on November 19, 2026, but cautioned the remediation does not invalidate previously exposed credentials.&lt;/p&gt;
+&lt;p&gt;"For exposed instances, rotate credentials and secrets stored in APIM, and rotate secrets stored in Azure Key Vault that are referenced by APIM," it added. "Investigate any unexpected activity on the systems and services these credentials and secrets grant access to."&lt;/p&gt;</description>
+      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgJHtrZ34R5gZH2s3YhEhnJjtm0f-ReoFEdQyikh2JamXW-nbW_HBSFfBiiqXWZZxnF0gVLOxCmr-21hv21UCpYaP_Vq8F1ORrHmnZka5rmvJU8kqVySq9-fYtKNBZKRDmfqdHQY8YGzWicMyRSon0zqoGVYuvLVW8oNNaiy-3jL4OCPv5sStpq7JRGu2rs/s1600/cisaa.png" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgJHtrZ34R5gZH2s3YhEhnJjtm0f-ReoFEdQyikh2JamXW-nbW_HBSFfBiiqXWZZxnF0gVLOxCmr-21hv21UCpYaP_Vq8F1ORrHmnZka5rmvJU8kqVySq9-fYtKNBZKRDmfqdHQY8YGzWicMyRSon0zqoGVYuvLVW8oNNaiy-3jL4OCPv5sStpq7JRGu2rs/s1600/cisaa.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank"&gt;added&lt;/a&gt; three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank"&gt;KEV&lt;/a&gt;) catalog, giving federal agencies time till December 7, 2026, to patch them.&lt;/p&gt;
+&lt;p&gt;The vulnerabilities are listed below -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-80325" target="_blank"&gt;CVE-2026-80325&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.3) - An incorrect permission assignment for a critical resource vulnerability in PingIDM that could allow an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server and gain unauthorized control over the application.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-80326" target="_blank"&gt;CVE-2026-80326&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.3) - An improper preservation of permissions vulnerability that could allow a lower privileged user to bypass field-level access controls through managed object copying and allow the user to obtain elevated privileges or gain unauthorized control over the application.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-139934" target="_blank"&gt;CVE-2026-139934&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.8) - An incorrect authorization vulnerability in Microsoft Azure API Management that could allow an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Neither CISA nor Ping Identity has publicly released indicators of compromise (IoCs) associated with the exploitation activity, victim details, or threat actor attribution. Ethiack security researcher &lt;a href="https://x.com/s3np41k1r1t0/status/2128958161537179868" target="_blank"&gt;Bruno Mendes&lt;/a&gt; has been credited with discovering and reporting the flaws.&lt;/p&gt;
+&lt;!--adsense--&gt;
+&lt;p&gt;As for CVE-2026-139934, its addition to KEV catalog comes a little over a week after Norway's National Security Authority (NSM) &lt;a href="https://thehackernews.com/2026/11/microsoft-fixes-azure-api-management.html" target="_blank"&gt;disclosed&lt;/a&gt; that the security flaw was being used to target energy companies in the country. The issue impacts only the APIM classic tier. APIM v2 and Consumption tiers are not affected.&lt;/p&gt;
+&lt;p&gt;"An unauthorized attacker could send specially crafted requests over a network to an affected Azure API Management (APIM) instance," Microsoft &lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934" target="_blank"&gt;said&lt;/a&gt; in an advisory released this week. "Successful exploitation could allow an actor to perform administrative operations, including secrets management, against Azure API Management services."&lt;/p&gt;
+&lt;p&gt;The tech giant also confirmed that the platform issue was addressed on November 19, 2026, but cautioned the remediation does not invalidate previously exposed credentials.&lt;/p&gt;
+&lt;p&gt;"For exposed instances, rotate credentials and secrets stored in APIM, and rotate secrets stored in Azure Key Vault that are referenced by APIM," it added. "Investigate any unexpected activity on the systems and services these credentials and secrets grant access to."&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html</guid>
+      <category>cyber</category>
+      <pubDate>Sat, 05 Dec 2026 11:21:09 +0530</pubDate>
+    </item>
+    <item>
+      <title>Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months (2026)</title>
+      <link>https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html</link>
+      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3Ij24NZkLaPJ1UFRAK1MPoJWxxMRq3wKSkyEGv14iTp7BwITcBDXPnV_uazWpsc-rMCdxrqHAV60QepErGGJDmBGcIqn9eksw0BeyBBF3mD-w6TOPvemv1XSZgIzFb83IuVptoseaFd_6FlUKMMwfn978yS8uTIa99R5oCVLh3ulSNS0WIPiIQvPvtPmL/s1600/apple-spyware.png" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3Ij24NZkLaPJ1UFRAK1MPoJWxxMRq3wKSkyEGv14iTp7BwITcBDXPnV_uazWpsc-rMCdxrqHAV60QepErGGJDmBGcIqn9eksw0BeyBBF3mD-w6TOPvemv1XSZgIzFb83IuVptoseaFd_6FlUKMMwfn978yS8uTIa99R5oCVLh3ulSNS0WIPiIQvPvtPmL/s1600/apple-spyware.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to &lt;a href="https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/" target="_blank"&gt;new findings&lt;/a&gt; from Italian digital rights group Osservatorio Nessuno.&lt;/p&gt;
+&lt;p&gt;The spyware, dubbed &lt;strong&gt;UltraMob&lt;/strong&gt;, was available on the app marketplace under the name &lt;a href="https://apps.apple.com/it/app/mysupport/id6744459741" target="_blank"&gt;MySupport&lt;/a&gt; and targeted iPhone users in Italy. Statistics &lt;a href="https://app.sensortower.com/overview/6744459741?country=IT" target="_blank"&gt;available&lt;/a&gt; on Sensor Tower show that the app was published by a developer named MKV Srls on March 31, 2026, and downloaded fewer than 5,000 times. It's no longer active on the App Store.&lt;/p&gt;
+&lt;p&gt;What makes the framework stand out is not only its cross-platform nature, but also its use of an &lt;a href="https://support.apple.com/guide/shortcuts/welcome/ios" target="_blank"&gt;Apple shortcut&lt;/a&gt; as an activation mechanism for the infection. A shortcut, created and shared via the built-in Shortcuts app, refers to a custom automated workflow that chains multiple app actions together so they run with a single tap or voice command.&lt;/p&gt;
+&lt;p&gt;"We attribute UltraMob to Robco SpA, with MKV Srls used as a disposable publisher identity on the App Store, and both companies tied to Makrovision Srl through their common administrator," Osservatorio Nessuno said.&lt;/p&gt;
+&lt;p&gt;According to the App Store listing, the app claimed to help users "understand what's really happening to your network and calls when something isn't working as it should." It also included displaying nearby cell towers and accessing technical information to identify "issues related to coverage or signal quality."&lt;/p&gt;
+&lt;p&gt;Infrastructure linked to the operation includes two parts: phishing portals and spyware domains. The phishing infrastructure includes multiple websites, each masquerading as Italian mobile operators, such as Very Mobile, TIM, Vodafone, WindTre, Lyca Mobile, and Kena Mobile.&lt;/p&gt;
+&lt;p&gt;Every website is assessed to be a clone of the legitimate support page, incorporating two extra buttons that offer the ability to download or install a program named "Smart Scan." Regardless of the button clicked, both actions lead to the download of an APK file containing the Android version of the spyware. This indicates that Android users are lured into sideloading the app.&lt;/p&gt;
+&lt;p&gt;In at least one case, the phishing pages come with instructions that guide the victim to turn off &lt;a href="https://support.google.com/googleplay/answer/2812853?hl=en" target="_blank"&gt;Google Play Protect&lt;/a&gt;, an always-on security system built into Android that scans the device for harmful apps, enables the option to install apps from unknown sources, and ultimately grants it accessibility permissions.&lt;/p&gt;
+&lt;p&gt;Another phishing domain mimicking Lotto Italia, the Italian website for the Lotto game, features a link to an iOS Shortcut that, once executed, invokes the MySupport app ("com.mkv.MobAssistance") and extracts two values: a URL pointing to the spyware command-and-control (C2) backend and an encrypted device identifier ("deviceID").&lt;/p&gt;
+&lt;!--adsense--&gt;
+&lt;p&gt;"However, by default the deviceID is empty, and a request to the C2 URL returns a boolean false, halting the Shortcut execution," Osservatorio Nessuno said.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;The app also supports a "Pro" version that can be activated by entering a code. From then on, every time the shortcut is launched, it switches to an alternate execution path that checks if the deviceID value is not empty and proceeds to establish a C2 connection over a WebSocket channel.&lt;/p&gt;
+&lt;p&gt;Once the code is redeemed, the application also sends to the C2 server a unique Apple Push Notification service (&lt;a href="https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns" target="_blank"&gt;APNs&lt;/a&gt;) device token, allowing the operators to send push notifications to the victim's phone.&lt;/p&gt;
+&lt;p&gt;It's suspected that the redeem mechanism is a method used to avoid infecting every user who installs the app. The redeem code is likely shared with users deemed of interest to the operators via some other means, such as a phone call or an SMS. Exactly how the victim is directed to download and run the shortcut is not known. However, it's presumed to be carried out as part of the app's setup or activation process.&lt;/p&gt;
+&lt;p&gt;The spyware leverages the WebSocket channel to facilitate a wide range of actions, including enabling a phone's mic, tracking its location, gathering contact lists, accessing all photos and videos, and accessing a user's WhatsApp chats.&lt;/p&gt;
+&lt;p&gt;Specifically, Version 1.1.7 of MySupport released on September 30, 2026, embeds an iOS sandbox escape dubbed &lt;a href="https://github.com/forcequitOS/bad_query" target="_blank"&gt;bad_query&lt;/a&gt; to access WhatsApp data. Although the exploit was made public in August 2026, it only works on iPhones running iOS 26.0 to 26.6.1 and iOS 27.0 beta 4. It has since been patched by Apple.&lt;/p&gt;
+&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgLeKQqCm3_3C-78Ou3qNNatT1gVIpNNsI47YD538f-6nel6qKnXV_cCwss8fWNtGyMQrJHqvygMhINJSTA_tdbf9mBULdqkOnqnhiugfeX6t17MdHsX-IitaduV-8tBMRWMfYn-OSpfP4t3SXpjCcJbkK2k0v6OoeFk8fg_M6tmfRUjNXYuDSxmht4RAHE/s1600/apple-1.jpg" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="895" data-original-width="941" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgLeKQqCm3_3C-78Ou3qNNatT1gVIpNNsI47YD538f-6nel6qKnXV_cCwss8fWNtGyMQrJHqvygMhINJSTA_tdbf9mBULdqkOnqnhiugfeX6t17MdHsX-IitaduV-8tBMRWMfYn-OSpfP4t3SXpjCcJbkK2k0v6OoeFk8fg_M6tmfRUjNXYuDSxmht4RAHE/s1600/apple-1.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;It also plays a silent MP3 file on a loop to prevent the app from being suspended by the operating system so that it continues to record in the background. The recording is stopped once the phone is unlocked. In the final stage, all the collected data is exfiltrated to an attacker-controlled server.&lt;/p&gt;
+&lt;p&gt;While the iOS permissions model requires the installed app to explicitly seek a user's consent before accessing their sensitive data, MySupport carries out seemingly harmless actions that trick the user into granting them.&lt;/p&gt;
+&lt;p&gt;"For example, the application provides an 'audio test' feature that plays a sound [...] with some numbers and asks the user to repeat them back, thus obtaining microphone access," Osservatorio Nessuno said. "Other examples are the 'deduplicate contacts' and 'deduplicate pictures' features, which ask for access to contacts and to the photo library, later exfiltrated to the spyware operators."&lt;/p&gt;
+&lt;p&gt;To give the impression of a functional app even when offline, the app embeds a list of over 100,000 Italian cell towers, along with their coordinates, range, radio type (GSM, LTE, or UMTS), Mobile Country Code (MCC), and Mobile Network Code (MNC).&lt;/p&gt;
+&lt;p&gt;The Android version of UltraMob employs a dropper ("com.smart.scan.installer") that's used to install the main payload ("com.smart.scan"), as well as update it. It's this second stage that requests &lt;a href="https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html" target="_blank"&gt;accessibility services&lt;/a&gt; permissions.&lt;/p&gt;
+&lt;p&gt;"These privileges allow the application to read the whole screen, click on graphical elements, interact with other applications, and completely control the device," according to the report. "The dropper-installation technique circumvents Google's &lt;a href="https://thehackernews.com/2025/02/androids-new-feature-blocks-fraudsters.html" target="_blank"&gt;Restricted Settings&lt;/a&gt;, which block sideloaded apps from obtaining Accessibility privileges." &lt;/p&gt;
+&lt;p&gt;The spyware then abuses the accessibility services to grant itself additional permissions that allows it to read notifications, install applications from unknown sources, run in the background, access files, and disable Google Play Protect. To conceal these actions from the user, it serves a fake "update in progress" screen. In tandem, the volume of alarms, music, notifications and system alerts is set to zero.&lt;/p&gt;
+&lt;p&gt;Armed with all the necessary permissions, the second stage prompts the dropper to update the "com.smart.scan" package, resulting in the installation of a third package with the same name. This third stage implements the same WebSocket communication channel like the iOS agent, but supports more features, such as taking photos, capturing screenshots, sending files, and uninstalling itself.&lt;/p&gt;
+&lt;p&gt;On top of that, it abuses the accessibility services to collect a list of opened apps; web browsing history from Google Quick Search, Google Chrome, Huawei Browser, Samsung Browser, and Mozilla Firefox; Gmail message notifications; and messages in WhatsApp, Telegram, and Facebook Messenger chat.&lt;/p&gt;
+&lt;p&gt;"The accessibility service and the System Overlay permissions are also used as a persistence mechanism," Osservatorio Nessuno said. "Whenever the user tries to uninstall the spyware, disable it or revoke its permissions, it draws a transparent layer over the screen, blocking every input except the back arrow in the top left corner."&lt;/p&gt;
+&lt;p&gt;In a statement &lt;a href="https://www.404media.co/government-malware-was-just-sitting-on-the-apple-app-store-for-months/" target="_blank"&gt;shared&lt;/a&gt; with 404 Media, Apple said it removed the app after finding that it contained hidden code to gather user data in violation of the App Store's guidelines.&lt;/p&gt;
+&lt;p&gt;This is not the first time malicious apps have been caught bypassing Apple's App Store defenses. Over the past year, Kaspersky has disclosed two different campaigns dubbed &lt;a href="https://thehackernews.com/2026/04/new-sparkcat-variant-in-ios-android.html" target="_blank"&gt;SparkCat&lt;/a&gt; and &lt;a href="https://thehackernews.com/2026/04/26-fakewallet-apps-found-on-apple-app.html" target="_blank"&gt;FakeWallet&lt;/a&gt; that have leveraged bogus apps on the App Store to steal cryptocurrency wallet seed phrases.&lt;/p&gt;
+&lt;p&gt;Then, in September 2026, SlowMist &lt;a href="https://slowmist.medium.com/threat-intelligence-analysis-of-fomopeek-app-store-poisoning-and-ios-kernel-exploitation-e568762d11ca" target="_blank"&gt;uncovered&lt;/a&gt; a malicious app named &lt;a href="https://www.iverify.com/blog/fomopeek-app-store-exploit" target="_blank"&gt;FomoPeek&lt;/a&gt; that advertised itself as a cryptocurrency monitoring tool, only to stealthily introduce a kernel exploitation toolkit and a command-and-control module in subsequent updates.&lt;/p&gt;
+&lt;p&gt;The toolkit, named &lt;a href="https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html" target="_blank"&gt;DarkSwordStrategy&lt;/a&gt;, targets &lt;a href="https://research.veryserious.systems/load-root-loot-coruna-ios-hits-the-mainstream/" target="_blank"&gt;iOS devices&lt;/a&gt; iOS 16.7 through 18.7.2 and 26.0 through 26.1, to collect and exfiltrate data from 19 cryptocurrency wallets and note-taking apps. The attacker behind the incident is estimated to have abused the stolen seed phrases to steal funds worth nearly $580,000 in digital assets.&lt;/p&gt;
+&lt;!--linkads--&gt;
+&lt;p&gt;As recently as this week, Apple removed 19 fake ad management apps from the App Store that impersonated Meta's Ad Manager to obtain illicit access to Facebook accounts. To make matters worse, two of them, AdCampaign Analytics and Ads Manager Marketing Suite, appeared as ads within search results above Meta's official app for two days.&lt;/p&gt;
+&lt;p&gt;Each of these apps have been gamed to bypass Apple's app review process by serving a harmless decoy for review and then activating an attacker-controlled path after approval. The apps were published between November 18 and 30, 2026.&lt;/p&gt;
+&lt;p&gt;"The apps open the real facebook.com login inside their own browser, so they can read Facebook's session cookies," security researcher Hussein Saleh &lt;a href="https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/" target="_blank"&gt;said&lt;/a&gt;. "With airplane mode on, one of the apps works as a harmless business tool. Seconds after going online, the same app turns into Meta Ads Manager."&lt;/p&gt;
+&lt;p&gt;Robco SpA is one of the &lt;a href="https://thehackernews.com/2025/10/chrome-zero-day-exploited-to-deliver.html" target="_blank"&gt;many spyware&lt;/a&gt; vendors to &lt;a href="https://thehackernews.com/2026/04/whatsapp-alerts-200-users-after-fake.html" target="_blank"&gt;originate from Italy&lt;/a&gt;. In April 2026, Osservatorio Nessuno detailed an invasive Android spyware called Morpheus that also abuses accessibility services to &lt;a href="https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html" target="_blank"&gt;enable Wireless Debugging&lt;/a&gt; via the Android Debug Bridge (ADB) and issue commands, along with capabilities to disable microphone and camera indicators, pair additional WhatsApp devices, take screenshots, and record audio and video.&lt;/p&gt;
+&lt;p&gt;Morpheus, which passes off as Fastweb ISP, has been linked to &lt;a href="https://osservatorionessuno.org/nascondino/ips/" target="_blank"&gt;IPS&lt;/a&gt;, an &lt;a href="https://thehackernews.com/2024/02/meta-warns-of-8-spyware-firms-targeting.html" target="_blank"&gt;Italian company&lt;/a&gt; that provides &lt;a href="https://www.ips-intelligence.com/en/about" target="_blank"&gt;lawful interception tools&lt;/a&gt; and other "turnkey" solutions for communication monitoring and analysis. The malware is said to have been installed by deliberately blocking the target's mobile data and then deceiving them into installing the app by sending an SMS.&lt;/p&gt;
+&lt;p&gt;"It makes up for the absence of zero‑day exploits with an elaborate social‑engineering narrative and a surprisingly large amount of effort spent supporting multiple ROMs, device models, and languages," Osservatorio Nessuno &lt;a href="https://osservatorionessuno.org/blog/2026/04/morpheus-a-new-spyware-linked-to-ips-intelligence/" target="_blank"&gt;said&lt;/a&gt;.  "While IPS Intelligence is a well‑known commercial surveillance provider, this is, to our knowledge, the first report linking them to the distribution and operation of spyware."&lt;/p&gt;</description>
+      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3Ij24NZkLaPJ1UFRAK1MPoJWxxMRq3wKSkyEGv14iTp7BwITcBDXPnV_uazWpsc-rMCdxrqHAV60QepErGGJDmBGcIqn9eksw0BeyBBF3mD-w6TOPvemv1XSZgIzFb83IuVptoseaFd_6FlUKMMwfn978yS8uTIa99R5oCVLh3ulSNS0WIPiIQvPvtPmL/s1600/apple-spyware.png" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3Ij24NZkLaPJ1UFRAK1MPoJWxxMRq3wKSkyEGv14iTp7BwITcBDXPnV_uazWpsc-rMCdxrqHAV60QepErGGJDmBGcIqn9eksw0BeyBBF3mD-w6TOPvemv1XSZgIzFb83IuVptoseaFd_6FlUKMMwfn978yS8uTIa99R5oCVLh3ulSNS0WIPiIQvPvtPmL/s1600/apple-spyware.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to &lt;a href="https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/" target="_blank"&gt;new findings&lt;/a&gt; from Italian digital rights group Osservatorio Nessuno.&lt;/p&gt;
+&lt;p&gt;The spyware, dubbed &lt;strong&gt;UltraMob&lt;/strong&gt;, was available on the app marketplace under the name &lt;a href="https://apps.apple.com/it/app/mysupport/id6744459741" target="_blank"&gt;MySupport&lt;/a&gt; and targeted iPhone users in Italy. Statistics &lt;a href="https://app.sensortower.com/overview/6744459741?country=IT" target="_blank"&gt;available&lt;/a&gt; on Sensor Tower show that the app was published by a developer named MKV Srls on March 31, 2026, and downloaded fewer than 5,000 times. It's no longer active on the App Store.&lt;/p&gt;
+&lt;p&gt;What makes the framework stand out is not only its cross-platform nature, but also its use of an &lt;a href="https://support.apple.com/guide/shortcuts/welcome/ios" target="_blank"&gt;Apple shortcut&lt;/a&gt; as an activation mechanism for the infection. A shortcut, created and shared via the built-in Shortcuts app, refers to a custom automated workflow that chains multiple app actions together so they run with a single tap or voice command.&lt;/p&gt;
+&lt;p&gt;"We attribute UltraMob to Robco SpA, with MKV Srls used as a disposable publisher identity on the App Store, and both companies tied to Makrovision Srl through their common administrator," Osservatorio Nessuno said.&lt;/p&gt;
+&lt;p&gt;According to the App Store listing, the app claimed to help users "understand what's really happening to your network and calls when something isn't working as it should." It also included displaying nearby cell towers and accessing technical information to identify "issues related to coverage or signal quality."&lt;/p&gt;
+&lt;p&gt;Infrastructure linked to the operation includes two parts: phishing portals and spyware domains. The phishing infrastructure includes multiple websites, each masquerading as Italian mobile operators, such as Very Mobile, TIM, Vodafone, WindTre, Lyca Mobile, and Kena Mobile.&lt;/p&gt;
+&lt;p&gt;Every website is assessed to be a clone of the legitimate support page, incorporating two extra buttons that offer the ability to download or install a program named "Smart Scan." Regardless of the button clicked, both actions lead to the download of an APK file containing the Android version of the spyware. This indicates that Android users are lured into sideloading the app.&lt;/p&gt;
+&lt;p&gt;In at least one case, the phishing pages come with instructions that guide the victim to turn off &lt;a href="https://support.google.com/googleplay/answer/2812853?hl=en" target="_blank"&gt;Google Play Protect&lt;/a&gt;, an always-on security system built into Android that scans the device for harmful apps, enables the option to install apps from unknown sources, and ultimately grants it accessibility permissions.&lt;/p&gt;
+&lt;p&gt;Another phishing domain mimicking Lotto Italia, the Italian website for the Lotto game, features a link to an iOS Shortcut that, once executed, invokes the MySupport app ("com.mkv.MobAssistance") and extracts two values: a URL pointing to the spyware command-and-control (C2) backend and an encrypted device identifier ("deviceID").&lt;/p&gt;
+&lt;!--adsense--&gt;
+&lt;p&gt;"However, by default the deviceID is empty, and a request to the C2 URL returns a boolean false, halting the Shortcut execution," Osservatorio Nessuno said.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;The app also supports a "Pro" version that can be activated by entering a code. From then on, every time the shortcut is launched, it switches to an alternate execution path that checks if the deviceID value is not empty and proceeds to establish a C2 connection over a WebSocket channel.&lt;/p&gt;
+&lt;p&gt;Once the code is redeemed, the application also sends to the C2 server a unique Apple Push Notification service (&lt;a href="https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns" target="_blank"&gt;APNs&lt;/a&gt;) device token, allowing the operators to send push notifications to the victim's phone.&lt;/p&gt;
+&lt;p&gt;It's suspected that the redeem mechanism is a method used to avoid infecting every user who installs the app. The redeem code is likely shared with users deemed of interest to the operators via some other means, such as a phone call or an SMS. Exactly how the victim is directed to download and run the shortcut is not known. However, it's presumed to be carried out as part of the app's setup or activation process.&lt;/p&gt;
+&lt;p&gt;The spyware leverages the WebSocket channel to facilitate a wide range of actions, including enabling a phone's mic, tracking its location, gathering contact lists, accessing all photos and videos, and accessing a user's WhatsApp chats.&lt;/p&gt;
+&lt;p&gt;Specifically, Version 1.1.7 of MySupport released on September 30, 2026, embeds an iOS sandbox escape dubbed &lt;a href="https://github.com/forcequitOS/bad_query" target="_blank"&gt;bad_query&lt;/a&gt; to access WhatsApp data. Although the exploit was made public in August 2026, it only works on iPhones running iOS 26.0 to 26.6.1 and iOS 27.0 beta 4. It has since been patched by Apple.&lt;/p&gt;
+&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgLeKQqCm3_3C-78Ou3qNNatT1gVIpNNsI47YD538f-6nel6qKnXV_cCwss8fWNtGyMQrJHqvygMhINJSTA_tdbf9mBULdqkOnqnhiugfeX6t17MdHsX-IitaduV-8tBMRWMfYn-OSpfP4t3SXpjCcJbkK2k0v6OoeFk8fg_M6tmfRUjNXYuDSxmht4RAHE/s1600/apple-1.jpg" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="895" data-original-width="941" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgLeKQqCm3_3C-78Ou3qNNatT1gVIpNNsI47YD538f-6nel6qKnXV_cCwss8fWNtGyMQrJHqvygMhINJSTA_tdbf9mBULdqkOnqnhiugfeX6t17MdHsX-IitaduV-8tBMRWMfYn-OSpfP4t3SXpjCcJbkK2k0v6OoeFk8fg_M6tmfRUjNXYuDSxmht4RAHE/s1600/apple-1.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;It also plays a silent MP3 file on a loop to prevent the app from being suspended by the operating system so that it continues to record in the background. The recording is stopped once the phone is unlocked. In the final stage, all the collected data is exfiltrated to an attacker-controlled server.&lt;/p&gt;
+&lt;p&gt;While the iOS permissions model requires the installed app to explicitly seek a user's consent before accessing their sensitive data, MySupport carries out seemingly harmless actions that trick the user into granting them.&lt;/p&gt;
+&lt;p&gt;"For example, the application provides an 'audio test' feature that plays a sound [...] with some numbers and asks the user to repeat them back, thus obtaining microphone access," Osservatorio Nessuno said. "Other examples are the 'deduplicate contacts' and 'deduplicate pictures' features, which ask for access to contacts and to the photo library, later exfiltrated to the spyware operators."&lt;/p&gt;
+&lt;p&gt;To give the impression of a functional app even when offline, the app embeds a list of over 100,000 Italian cell towers, along with their coordinates, range, radio type (GSM, LTE, or UMTS), Mobile Country Code (MCC), and Mobile Network Code (MNC).&lt;/p&gt;
+&lt;p&gt;The Android version of UltraMob employs a dropper ("com.smart.scan.installer") that's used to install the main payload ("com.smart.scan"), as well as update it. It's this second stage that requests &lt;a href="https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html" target="_blank"&gt;accessibility services&lt;/a&gt; permissions.&lt;/p&gt;
+&lt;p&gt;"These privileges allow the application to read the whole screen, click on graphical elements, interact with other applications, and completely control the device," according to the report. "The dropper-installation technique circumvents Google's &lt;a href="https://thehackernews.com/2025/02/androids-new-feature-blocks-fraudsters.html" target="_blank"&gt;Restricted Settings&lt;/a&gt;, which block sideloaded apps from obtaining Accessibility privileges." &lt;/p&gt;
+&lt;p&gt;The spyware then abuses the accessibility services to grant itself additional permissions that allows it to read notifications, install applications from unknown sources, run in the background, access files, and disable Google Play Protect. To conceal these actions from the user, it serves a fake "update in progress" screen. In tandem, the volume of alarms, music, notifications and system alerts is set to zero.&lt;/p&gt;
+&lt;p&gt;Armed with all the necessary permissions, the second stage prompts the dropper to update the "com.smart.scan" package, resulting in the installation of a third package with the same name. This third stage implements the same WebSocket communication channel like the iOS agent, but supports more features, such as taking photos, capturing screenshots, sending files, and uninstalling itself.&lt;/p&gt;
+&lt;p&gt;On top of that, it abuses the accessibility services to collect a list of opened apps; web browsing history from Google Quick Search, Google Chrome, Huawei Browser, Samsung Browser, and Mozilla Firefox; Gmail message notifications; and messages in WhatsApp, Telegram, and Facebook Messenger chat.&lt;/p&gt;
+&lt;p&gt;"The accessibility service and the System Overlay permissions are also used as a persistence mechanism," Osservatorio Nessuno said. "Whenever the user tries to uninstall the spyware, disable it or revoke its permissions, it draws a transparent layer over the screen, blocking every input except the back arrow in the top left corner."&lt;/p&gt;
+&lt;p&gt;In a statement &lt;a href="https://www.404media.co/government-malware-was-just-sitting-on-the-apple-app-store-for-months/" target="_blank"&gt;shared&lt;/a&gt; with 404 Media, Apple said it removed the app after finding that it contained hidden code to gather user data in violation of the App Store's guidelines.&lt;/p&gt;
+&lt;p&gt;This is not the first time malicious apps have been caught bypassing Apple's App Store defenses. Over the past year, Kaspersky has disclosed two different campaigns dubbed &lt;a href="https://thehackernews.com/2026/04/new-sparkcat-variant-in-ios-android.html" target="_blank"&gt;SparkCat&lt;/a&gt; and &lt;a href="https://thehackernews.com/2026/04/26-fakewallet-apps-found-on-apple-app.html" target="_blank"&gt;FakeWallet&lt;/a&gt; that have leveraged bogus apps on the App Store to steal cryptocurrency wallet seed phrases.&lt;/p&gt;
+&lt;p&gt;Then, in September 2026, SlowMist &lt;a href="https://slowmist.medium.com/threat-intelligence-analysis-of-fomopeek-app-store-poisoning-and-ios-kernel-exploitation-e568762d11ca" target="_blank"&gt;uncovered&lt;/a&gt; a malicious app named &lt;a href="https://www.iverify.com/blog/fomopeek-app-store-exploit" target="_blank"&gt;FomoPeek&lt;/a&gt; that advertised itself as a cryptocurrency monitoring tool, only to stealthily introduce a kernel exploitation toolkit and a command-and-control module in subsequent updates.&lt;/p&gt;
+&lt;p&gt;The toolkit, named &lt;a href="https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html" target="_blank"&gt;DarkSwordStrategy&lt;/a&gt;, targets &lt;a href="https://research.veryserious.systems/load-root-loot-coruna-ios-hits-the-mainstream/" target="_blank"&gt;iOS devices&lt;/a&gt; iOS 16.7 through 18.7.2 and 26.0 through 26.1, to collect and exfiltrate data from 19 cryptocurrency wallets and note-taking apps. The attacker behind the incident is estimated to have abused the stolen seed phrases to steal funds worth nearly $580,000 in digital assets.&lt;/p&gt;
+&lt;!--linkads--&gt;
+&lt;p&gt;As recently as this week, Apple removed 19 fake ad management apps from the App Store that impersonated Meta's Ad Manager to obtain illicit access to Facebook accounts. To make matters worse, two of them, AdCampaign Analytics and Ads Manager Marketing Suite, appeared as ads within search results above Meta's official app for two days.&lt;/p&gt;
+&lt;p&gt;Each of these apps have been gamed to bypass Apple's app review process by serving a harmless decoy for review and then activating an attacker-controlled path after approval. The apps were published between November 18 and 30, 2026.&lt;/p&gt;
+&lt;p&gt;"The apps open the real facebook.com login inside their own browser, so they can read Facebook's session cookies," security researcher Hussein Saleh &lt;a href="https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/" target="_blank"&gt;said&lt;/a&gt;. "With airplane mode on, one of the apps works as a harmless business tool. Seconds after going online, the same app turns into Meta Ads Manager."&lt;/p&gt;
+&lt;p&gt;Robco SpA is one of the &lt;a href="https://thehackernews.com/2025/10/chrome-zero-day-exploited-to-deliver.html" target="_blank"&gt;many spyware&lt;/a&gt; vendors to &lt;a href="https://thehackernews.com/2026/04/whatsapp-alerts-200-users-after-fake.html" target="_blank"&gt;originate from Italy&lt;/a&gt;. In April 2026, Osservatorio Nessuno detailed an invasive Android spyware called Morpheus that also abuses accessibility services to &lt;a href="https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html" target="_blank"&gt;enable Wireless Debugging&lt;/a&gt; via the Android Debug Bridge (ADB) and issue commands, along with capabilities to disable microphone and camera indicators, pair additional WhatsApp devices, take screenshots, and record audio and video.&lt;/p&gt;
+&lt;p&gt;Morpheus, which passes off as Fastweb ISP, has been linked to &lt;a href="https://osservatorionessuno.org/nascondino/ips/" target="_blank"&gt;IPS&lt;/a&gt;, an &lt;a href="https://thehackernews.com/2024/02/meta-warns-of-8-spyware-firms-targeting.html" target="_blank"&gt;Italian company&lt;/a&gt; that provides &lt;a href="https://www.ips-intelligence.com/en/about" target="_blank"&gt;lawful interception tools&lt;/a&gt; and other "turnkey" solutions for communication monitoring and analysis. The malware is said to have been installed by deliberately blocking the target's mobile data and then deceiving them into installing the app by sending an SMS.&lt;/p&gt;
+&lt;p&gt;"It makes up for the absence of zero‑day exploits with an elaborate social‑engineering narrative and a surprisingly large amount of effort spent supporting multiple ROMs, device models, and languages," Osservatorio Nessuno &lt;a href="https://osservatorionessuno.org/blog/2026/04/morpheus-a-new-spyware-linked-to-ips-intelligence/" target="_blank"&gt;said&lt;/a&gt;.  "While IPS Intelligence is a well‑known commercial surveillance provider, this is, to our knowledge, the first report linking them to the distribution and operation of spyware."&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html</guid>
+      <category>cyber</category>
+      <pubDate>Sat, 05 Dec 2026 11:25:22 +0530</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
