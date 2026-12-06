@@ -297,15 +297,16 @@
                 <label>Episode <input name="episode" inputmode="numeric" pattern="\d*"></label>
             </span>
             <button type="submit" class="server-btn">Load</button>
-            <span class="manual-page" hidden>
-                <label title="A page open inside the frame cannot be read from here — the same-origin policy hides a cross-origin frame's address — so this takes the URL pasted in, or the one you copied. With the TMDb frame reporter userscript installed, the button asks the frame itself instead. It is emptied whenever the frame moves, so a click never reads back the page you started on.">
-                    TMDb page <input name="pageurl" placeholder="paste URL or just press Get TMDb id (if script installed)" spellcheck="false">
+            <span class="manual-page">
+                <label title="Paste a TMDb movie/TV URL (or copy one to the clipboard) and convert it into player parameters. TMDb blocks iframe embedding, so the player cannot read a TMDb page from the frame.">
+                    TMDb page <input name="pageurl" placeholder="paste a TMDb URL, or copy one and press the button" spellcheck="false">
                 </label>
-                <button type="button" id="grabPage" class="server-btn" title="Clear the lookup fields, then read the id, type, season and episode out of the TMDb page open in the frame (with the reporter userscript installed), or out of the page URL above, or your clipboard when the box is empty.">Get the TMDb id</button>
+                <button type="button" id="grabPage" class="server-btn" title="Read the TMDb id, type, season and episode from the TMDb page URL above, or from your clipboard when the box is empty.">Get the TMDb id</button>
+                <span id="manualHint" class="manual-hint"></span>
                 <div class="setup-box">
                     <span class="setup-label">Setup:</span>
-                    <a class="manual-link" id="tampermonkeyLink" href="https://www.tampermonkey.net/" target="_blank" rel="noopener noreferrer" title="Tampermonkey is the userscript manager that runs the reporter script, and the one its install page is written for. Violentmonkey runs it too.">Tampermonkey &#8599;</a>
-                    <a class="manual-link" id="reporterLink" href="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-frame-reporter.user.js" target="_blank" rel="noopener noreferrer" title="Install the TMDb frame reporter userscript: with it running inside the frame, Get the TMDb id reads the page you are on instead of asking you to copy its address, and the tab names the title you are browsing.">Reporter script &#8599;</a>
+                    <a class="manual-link" id="tampermonkeyLink" href="https://www.tampermonkey.net/" target="_blank" rel="noopener noreferrer" title="Userscript manager needed to install the Open-in-player script. Tampermonkey or Violentmonkey works.">Tampermonkey &#8599;</a>
+                    <a class="manual-link" id="openInPlayerScriptLink" href="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-open-in-player.user.js" target="_blank" rel="noopener noreferrer" title="Install this userscript to add an 'Open in RSS Player' button on TMDb movie/TV pages.">Open-in-player script &#8599;</a>
                 </div>
             </span>
         </form>
@@ -585,197 +586,13 @@
             };
         }
 
-        // The page-URL row is only worth a line while the frame holds a TMDb page,
-        // because that is the only address "Get the TMDb id" parses parameters out of.
-        // Which page the viewer clicks on to *inside* the frame cannot be known
-        // here — the same-origin policy keeps a cross-origin frame's address from
-        // its embedder — so the row knows about the navigations the player makes
-        // itself, and `trackFrame` tells it when the viewer has made one.
         const TMDB_HOST_RE = /^(?:www\.)?themoviedb\.org$/i;
 
-        function framesTmdb(url) {
+        function isTmdbUrl(raw) {
             try {
-                return TMDB_HOST_RE.test(new URL(url).hostname);
+                return TMDB_HOST_RE.test(new URL((raw || '').trim()).hostname);
             } catch {
                 return false;
-            }
-        }
-
-        // The frame is a black box, and the address it shows is the one thing
-        // this page cannot read: a cross-origin page's `location` is write-only
-        // from its embedder and its document unreadable, and `src` goes on
-        // reporting whatever this page last assigned even after the viewer has
-        // clicked through to another title (measured 2026-11-01 against
-        // themoviedb.org: `contentWindow.location.href` throws SecurityError
-        // while the `src` attribute still named the landing page five clicks
-        // back). The one thing that does cross the boundary is the frame's
-        // `load` event: it fires for the viewer's own navigations too, carrying
-        // no address. That is still enough to retire the stale id — a load this
-        // page did not cause means the address it assigned is no longer the
-        // page on screen, so "Get the TMDb id" stops treating it as current.
-        function trackFrame(player) {
-            let assigned = null;
-            let pending = 0;
-            let moved = false;
-            const movedWatchers = [];
-            const assignWatchers = [];
-
-            player.addEventListener('load', () => {
-                if (pending > 0) {
-                    // The load of the address this page put there: one follows
-                    // an assignment, and nothing else in the page can tell it
-                    // from the viewer's own click.
-                    pending -= 1;
-                    return;
-                }
-                moved = true;
-                movedWatchers.forEach(fn => fn());
-            });
-
-            return {
-                // Armed before `src` is set, so its own load is counted and the
-                // next one is known to be the viewer's. At most one is ever
-                // outstanding: an assignment made while the previous document is
-                // still loading need not produce a load of its own — measured, an
-                // embed assigned during the page's own load fires none — and a
-                // counter that kept adding would swallow the viewer's next click
-                // for good, which is the stale id again.
-                assign(url) {
-                    assigned = url;
-                    pending = 1;
-                    moved = false;
-                    assignWatchers.forEach(fn => fn(url));
-                },
-                assignedAddress() {
-                    return assigned;
-                },
-                hasMoved() {
-                    return moved;
-                },
-                onMoved(fn) {
-                    movedWatchers.push(fn);
-                },
-                onAssign(fn) {
-                    assignWatchers.push(fn);
-                }
-            };
-        }
-
-        // Two addresses name the same TMDb page when they parse to the same
-        // ids: the slug and the trailing path are decoration, and `movie/550`
-        // and `movie/550-fight-club` are the page the frame was handed.
-        function sameTmdbPage(a, b) {
-            return Boolean(a && b)
-                && a.type === b.type
-                && a.tmdb === b.tmdb
-                && (a.season || '') === (b.season || '')
-                && (a.episode || '') === (b.episode || '');
-        }
-
-        // Reading the page the viewer has navigated to *inside* the frame. The
-        // same-origin policy hides a cross-origin frame's location from this page
-        // (`src` is only where the frame started, and `contentWindow.location`
-        // throws), so the one way to learn it is for code running *inside* the
-        // frame to say it. `tmdb-frame-reporter.user.js` beside this page is that
-        // code: a userscript the viewer installs, which answers
-        // `rss-player:locate` with `rss-player:location`, its own `location.href`
-        // and its `document.title`.
-        //
-        // Two ways to be told. A `locate` is a question, asked at click time, so
-        // the answer cannot be older than the click: that is what "Get the TMDb
-        // id" reads. A `follow` is standing permission — the reporter then also
-        // pushes `rss-player:location` whenever the address or the name changes,
-        // which is what lets the tab name a page the viewer is browsing without
-        // having clicked anything. Both forms carry the same fields; only a
-        // locate's answer has an `id`.
-        //
-        // The `targetOrigin` pins the question to TMDb: anywhere else the browser
-        // drops it, and the reporter answers only the origin that asked.
-        //
-        // None of this is required. With no reporter installed the button keeps
-        // the box and the clipboard, which `trackFrame` stops from replaying the
-        // page the frame started on, and the tab says what the parameters say.
-        const TMDB_FRAME_ORIGINS = ['https://www.themoviedb.org', 'https://themoviedb.org'];
-        const FRAME_LOCATE = 'rss-player:locate';
-        const FRAME_FOLLOW = 'rss-player:follow';
-        const FRAME_LOCATION = 'rss-player:location';
-        // Long enough for a userscript to answer, short enough that a viewer
-        // without one waits on nothing: an installed reporter answers in a few
-        // milliseconds.
-        const FRAME_ANSWER_MS = 500;
-        const pendingLocates = new Map();
-        let frameReporterSeen = false;
-        let locateSeq = 0;
-
-        window.addEventListener('message', (event) => {
-            const frame = document.getElementById('player');
-            // Three checks, none of them optional: it came from the frame, from a
-            // TMDb origin, and in the one shape asked for. A message from this
-            // page, or from any other tab, says nothing about the frame.
-            if (!frame || event.source !== frame.contentWindow) return;
-            if (!TMDB_FRAME_ORIGINS.includes(event.origin)) return;
-            const data = event.data;
-            if (!data || data.type !== FRAME_LOCATION) return;
-            if (typeof data.href !== 'string' || data.href.length > 2048) return;
-            // The name is text and only ever set with `textContent`, but it is
-            // still capped: a page cannot hand this one a novel.
-            if (data.title !== undefined && data.title !== null
-                    && (typeof data.title !== 'string' || data.title.length > 512)) return;
-            frameReporterSeen = true;
-            const settle = data.id === undefined || data.id === null
-                ? null
-                : pendingLocates.get(data.id);
-            if (settle) {
-                pendingLocates.delete(data.id);
-                settle({ href: data.href, title: data.title || '' });
-                return;
-            }
-            // No id: the reporter narrating, not answering. A reply whose question
-            // timed out has no one waiting and is dropped.
-            if (data.id === undefined || data.id === null) followFramePage(data);
-        });
-
-        // Resolves with `{href, title}` for the page the frame is on, or null when
-        // nothing in the frame answers within `timeoutMs`.
-        function askFrameLocation(timeoutMs) {
-            const frame = document.getElementById('player');
-            if (!frame || !frame.contentWindow) return Promise.resolve(null);
-            return new Promise((resolve) => {
-                const id = ++locateSeq;
-                const timer = setTimeout(() => {
-                    pendingLocates.delete(id);
-                    resolve(null);
-                }, timeoutMs);
-                pendingLocates.set(id, (page) => {
-                    clearTimeout(timer);
-                    resolve(page);
-                });
-                TMDB_FRAME_ORIGINS.forEach((origin) => {
-                    frame.contentWindow.postMessage({ type: FRAME_LOCATE, id }, origin);
-                });
-            });
-        }
-
-        // Asks the reporter to keep talking. Sent when a TMDb page is put in the
-        // frame and again on every load the frame completes, because each new
-        // document starts with a reporter that has not been introduced yet.
-        function followFrame() {
-            const frame = document.getElementById('player');
-            if (!frame || !frame.contentWindow) return;
-            TMDB_FRAME_ORIGINS.forEach((origin) => {
-                frame.contentWindow.postMessage({ type: FRAME_FOLLOW }, origin);
-            });
-        }
-
-        // The path of a page that carries no id, for the message that says so:
-        // the viewer needs to see *which* page the answer is about.
-        function tmdbPagePath(href) {
-            try {
-                const url = new URL(href);
-                const path = url.pathname + url.search;
-                return path.length > 60 ? path.slice(0, 57) + '\u2026' : path;
-            } catch {
-                return 'unreadable address';
             }
         }
 
@@ -857,41 +674,12 @@
         // from the current parameters and submits new ones, so the page stays
         // the single source of truth for what it is playing and the result is a
         // URL worth sharing. It never touches the iframe directly.
-        function initManual(params, frame) {
+        function initManual(params) {
             const form = document.getElementById('manual');
             if (!form) return;
             const fields = form.elements;
             const episodeFields = document.getElementById('manualEpisode');
             const hint = document.getElementById('manualHint');
-            const FRAME_MOVED = 'The frame moved - copy or paste the address of the page you are on.';
-
-            // The row follows the frame. An address it holds when the frame
-            // moves on names the page the viewer left, so it is dropped rather
-            // than kept: a kept address is what the button used to read back
-            // while the frame was already showing something else.
-            frame.onMoved(() => {
-                // The box named the page the frame has left, so it goes either way.
-                // The hint does not: with a reporter inside the frame the next click
-                // asks it and the answer replaces the box, so telling the viewer to
-                // go and copy an address would be noise.
-                fields.pageurl.value = '';
-                // Nor may a move overwrite an answer the viewer just asked for. A
-                // load can arrive after the click (the frame's own error page, a
-                // slow redirect), and it describes the state the click already
-                // reported on; a refusal read for half a second and then replaced
-                // by "the frame moved" is worse than saying nothing.
-                if (!frameReporterSeen
-                        && (!hint.textContent || hint.textContent === FRAME_MOVED)) {
-                    hint.textContent = FRAME_MOVED;
-                }
-            });
-            // The other direction: the player put a page in the frame itself, so
-            // the row starts empty instead of carrying the address of whatever
-            // the frame showed before.
-            frame.onAssign(() => {
-                fields.pageurl.value = '';
-                hint.textContent = '';
-            });
 
             fields.tmdb.value = params.tmdb || '';
             fields.imdb.value = params.imdb || '';
@@ -906,19 +694,13 @@
 
             form.addEventListener('submit', (event) => {
                 event.preventDefault();
-                // An address in the box is a lookup the box already answered, so it
-                // wins over the ids still in the fields: a click on Load, or Enter in
-                // the box, used to reload on the id from before the page was read.
+                // An address in the box is a lookup the box already holds, so it
+                // wins over stale ids in the fields.
                 if (parseTmdbPageUrl(fields.pageurl.value)) {
-                    grab(false);
+                    grab();
                     return;
                 }
                 const raw = (name) => fields[name].value.trim();
-                // The page's own allowlists decide what it can read back, so the
-                // form refuses anything they would reject. That is the real
-                // guarantee, not the `pattern` attributes: a control that is not
-                // rendered — season and episode after flipping back to Movie —
-                // is skipped by constraint validation and would submit anyway.
                 const tmdb = digits(raw('tmdb'));
                 const imdb = imdbId(raw('imdb'));
                 const season = digits(raw('season'));
@@ -933,8 +715,6 @@
                     return;
                 }
                 if (Boolean(season) !== Boolean(episode)) {
-                    // Half a marker is a series landing page, not an episode, and
-                    // the links the pipeline writes never carry one alone.
                     hint.textContent = 'Season and episode go together.';
                     return;
                 }
@@ -948,124 +728,51 @@
                 });
             });
 
-            // "Get the TMDb id" is the framed TMDb site made reachable as player
-            // parameters. The URL of a page open inside this iframe cannot be read
-            // from here — the same-origin policy keeps a cross-origin frame's
-            // address from its embedder — so the control takes the URL from the
-            // field on the row above, and from the clipboard when the field is
-            // empty. Whatever the clipboard held goes into that field, because an
-            // address that is never shown is a stale address that cannot be seen:
-            // the clipboard keeps the last thing copied long after the frame has
-            // moved on, and every click then reloads the title it already plays.
-            // `live` is a click on the button itself, which may ask the frame for
-            // the page it is on; the Load row's redirect into an address the box
-            // already holds (`grab(false)`) never does.
-            const grab = async (live) => {
-                // Getting the id owns the whole lookup, so it clears every field before it
-                // reads anything: the row can then never end up showing two
-                // titles — the id it loaded and one left over from the page the
-                // viewer moved on from. A refusal leaves the row empty, which is
-                // the honest state; the frame keeps playing until something
-                // parses.
+            // TMDb cannot be framed (cross-site iframe requests are blocked), so
+            // this reads a TMDb URL from the field, or from the clipboard when the
+            // field is empty, and converts it into player parameters.
+            const grab = async () => {
                 fields.tmdb.value = '';
                 fields.imdb.value = '';
                 fields.season.value = '';
                 fields.episode.value = '';
                 fields.type.value = 'movie';
                 syncEpisodeFields();
-                let raw;
-                let fromFrame = false;
+
+                let raw = fields.pageurl.value.trim();
                 let copied = false;
-                // The name the page reported about itself, when the answer came
-                // from the frame: it is in the viewer's language, where the slug
-                // is always the English address.
-                let pageTitle = '';
-                // A reporter that answered before is asked again, and its answer
-                // is final: it is the page on screen, where the box and the
-                // clipboard are only ever what was typed or copied. With none
-                // installed the click asks nobody and waits for nothing — the
-                // page load already asked once, and silence then is silence now.
-                const livePage = live && frameReporterSeen
-                    ? await askFrameLocation(FRAME_ANSWER_MS)
-                    : null;
-                if (livePage !== null) {
-                    raw = livePage.href.trim();
-                    pageTitle = livePage.title;
-                    fromFrame = true;
-                    fields.pageurl.value = raw;
-                } else if (live && frameReporterSeen) {
-                    // A reporter answered before and is silent now, so the frame
-                    // is on a page it cannot run on. Nothing older may stand in
-                    // for that page: no id is the honest answer.
-                    hint.textContent = 'The TMDb frame did not answer - let the page finish loading and try again, or paste its URL.';
-                    return;
-                } else {
-                    raw = fields.pageurl.value.trim();
-                    // The box is the viewer's own statement of which page they are
-                    // looking at, so it is taken as given. The clipboard is not: it
-                    // holds whatever was copied last, and the address copied before
-                    // the frame was moved is the page the frame *started* on.
-                    if (!raw) {
-                        if (!navigator.clipboard || !navigator.clipboard.readText) {
-                            hint.textContent = 'Paste the TMDb page URL into the field.';
-                            return;
-                        }
-                        try {
-                            raw = (await navigator.clipboard.readText()).trim();
-                        } catch {
-                            // Denied or empty: reading the clipboard needs a
-                            // permission the user can revoke at any time.
-                            hint.textContent = 'Clipboard unreadable - paste the TMDb page URL instead.';
-                            return;
-                        }
-                        fields.pageurl.value = raw;
-                        copied = true;
+                if (!raw) {
+                    if (!navigator.clipboard || !navigator.clipboard.readText) {
+                        hint.textContent = 'Paste the TMDb page URL into the field.';
+                        return;
                     }
+                    try {
+                        raw = (await navigator.clipboard.readText()).trim();
+                    } catch {
+                        hint.textContent = 'Clipboard unreadable - paste the TMDb page URL instead.';
+                        return;
+                    }
+                    fields.pageurl.value = raw;
+                    copied = true;
                 }
+
                 const found = parseTmdbPageUrl(raw);
                 if (!found || !found.tmdb) {
-                    // A TMDb address that carries no id is still an answer, and a
-                    // different one from "that is not TMDb": search, list, person
-                    // and the plain browse pages have no id to load, so the row
-                    // says exactly that, naming the page when the frame reported
-                    // it, instead of leaving the old id standing.
                     hint.textContent = !raw
                         ? 'Nothing to read — paste or copy a TMDb page URL first.'
-                        : fromFrame
-                            ? `No movie or TV id on this TMDb page (${tmdbPagePath(raw)}).`
-                            : framesTmdb(raw)
-                                ? 'That TMDb page has no movie or TV id.'
-                                : 'Not a TMDb movie or TV page URL.';
+                        : (isTmdbUrl(raw)
+                            ? 'That TMDb page has no movie or TV id.'
+                            : 'Not a TMDb movie or TV page URL.');
                     return;
                 }
-                // The frame has been moved by the viewer and this address is
-                // still the page the player handed it — the landing page, not the
-                // page on screen. That is the id this button kept returning, so
-                // it is refused rather than loaded a second time; the address
-                // stays in the box, because a stale address has to be visible to
-                // be corrected.
-                if (copied && frame.hasMoved()
-                        && sameTmdbPage(parseTmdbPageUrl(frame.assignedAddress() || ''), found)) {
-                    hint.textContent = 'That is the page the frame started on - copy the address of the page you are on now.';
-                    return;
-                }
-                // The page names its title, so the tab can say it now — before the
-                // reload that plays it — and the reloaded page reuses the name
-                // even when it has no TMDb key of its own.
-                rememberTitleFromPage(found, pageTitle, raw);
+                rememberTitleFromPage(found, '', raw);
                 const query = playerQuery(found);
-                // What is left is only what the address says, and the Load row
-                // shows it: the result is reviewable before the frame follows.
-                // The row is filled whether or not the address changes the page —
-                // it is what the fields say now.
                 fields.tmdb.value = found.tmdb;
                 fields.type.value = found.type;
                 fields.season.value = found.season || '';
                 fields.episode.value = found.episode || '';
                 syncEpisodeFields();
                 if (query === window.location.search.slice(1)) {
-                    // Nothing to reload, and the field says why: this is the
-                    // address the page is already playing.
                     hint.textContent = `Already loaded: ${found.type}/${found.tmdb}`;
                     return;
                 }
@@ -1074,7 +781,7 @@
             };
 
             const grabButton = document.getElementById('grabPage');
-            if (grabButton) grabButton.addEventListener('click', () => grab(true));
+            if (grabButton) grabButton.addEventListener('click', grab);
         }
 
         function init() {
@@ -1100,11 +807,7 @@
                 if (!params.imdb && server.needs_imdb) return false;
                 return isTv ? Boolean(server.tv_url || server.tv_series_url) : Boolean(server.movie_url);
             });
-            // Watches the frame from the outside: which address this page gave
-            // it, and whether it has since gone somewhere else without saying
-            // where. Nothing here can read that address — see `trackFrame`.
-            const frame = trackFrame(player);
-            initManual(params, frame);
+            initManual(params);
             initEpisodeNav(params);
             // An id is only what a media server needs to build an embed. Opened
             // with no parameters the page still has a job — browse TMDb and turn a
@@ -1138,11 +841,8 @@
             function loadUrl(url, isExternal) {
                 loading.style.display = 'block';
                 error.style.display = 'none';
-                // The row below the ids belongs to the frame: it comes back for a
-                // TMDb page, where there is a URL to read, and stays out for an
-                // embed, where there is not.
-                const pageRow = document.querySelector('.manual-page');
-                if (pageRow) pageRow.hidden = !framesTmdb(url);
+                // TMDb cannot be framed (cross-site iframe requests are blocked), so
+                // the manual TMDb URL row is only useful in browse/manual mode.
                 // A framed page that refuses to be framed is indistinguishable
                 // from a blank one, so the metadata buttons always offer the same
                 // destination in a new tab.
@@ -1153,23 +853,9 @@
                 } else {
                     fallback.style.display = 'none';
                 }
-                // Armed before `src`, so the load this assignment causes is
-                // known to be this page's own and the next one is the viewer's.
-                frame.assign(url);
                 player.src = url;
                 player.onload = () => {
                     loading.style.display = 'none';
-                    // A TMDb page in the frame, the viewer's own clicks included
-                    // (this handler stays bound), finds out whether a reporter is
-                    // inside it: its answer is what flips `frameReporterSeen`, so
-                    // the next click's silence can be read as "no reporter here"
-                    // rather than "not answered yet". The same moment asks it to
-                    // keep talking, because the document that just arrived starts
-                    // with a reporter that has not been introduced yet.
-                    if (framesTmdb(url)) {
-                        followFrame();
-                        askFrameLocation(FRAME_ANSWER_MS);
-                    }
                 };
             }
 
@@ -1190,18 +876,18 @@
             };
 
             // The row is grouped by what a frame can hold: the iframe entries
-            // first (EpGuides for a series, then TMDB), the new-tab ones after
-            // (IMDb, then Trailer), each marked with an arrow. Grouping is the
-            // point, so the order below is part of the layout.
+            // first (EpGuides for a series) and the new-tab ones after (TMDB,
+            // TMDb Trailer, IMDb, Trailer), each marked with an arrow. Grouping
+            // is the point, so the order below is part of the layout.
             //
-            // EpGuides and TMDB frame like any embed. Trailer and IMDb cannot:
+            // EpGuides still frames. TMDB, TMDb Trailer, IMDb and YouTube do not:
+            // TMDb returns "Request blocked" for cross-site iframe requests,
             // youtube.com sends `x-frame-options: SAMEORIGIN`, and IMDb's bot
             // challenge cannot complete inside a frame (see PLAYER_SERVERS). A
             // series whose slug the feed never resolved loses its place in the
             // iframe group — the EpGuides site search lives on google.com, which
             // refuses framing as well — and never the guessed
             // `epguides.com/<title with +>` URL, which is not a page.
-            let tmdbButton = null;
             if (externalLinks) {
                 const addFrameButton = (label, url) => {
                     if (!url) return null;
@@ -1216,6 +902,7 @@
                     return btn;
                 };
                 const addLink = (label, href) => {
+                    if (!href) return;
                     const a = document.createElement('a');
                     a.className = 'external-link';
                     a.href = href;
@@ -1231,27 +918,28 @@
                         addLink('EpGuides', epguidesSearchUrl(params.title));
                     }
                 }
-                // Always visible, whatever the URL carries: a known TMDb id frames
-                // that title, a title with no id frames TMDb's search for it, and
-                // nothing at all frames the browse list the page opened on.
-                tmdbButton = addFrameButton(
+                // Always visible, whatever the URL carries: a known TMDb id opens
+                // that title, a title with no id opens TMDb's search for it, and
+                // nothing at all opens the TMDb movie browse page.
+                addLink(
                     PLAYER_SERVERS.tmdb.label,
                     params.tmdb ? buildUrl('tmdb', params)
                         : (params.title ? tmdbSearchUrl(params.title) : TMDB_BROWSE_URL)
                 );
-                addFrameButton('TMDb Trailer', tmdbVideosUrl(params));
+                addLink('TMDb Trailer', tmdbVideosUrl(params));
                 const imdbUrl = buildUrl('imdb', params);
                 if (imdbUrl) addLink('IMDb', imdbUrl);
                 if (params.title) addLink('Trailer', trailerUrl(params.title, params.year));
             }
 
             if (!hasIds) {
-                // Browse mode: the frame is on TMDb and its button is the active
-                // one, so the page reads as what it is showing.
-                if (tmdbButton) {
-                    markActive(tmdbButton);
-                    loadUrl(TMDB_BROWSE_URL, true);
-                }
+                // Browse mode with no playable ids: nothing to embed. Keep the
+                // external links visible (TMDb browse/search) and leave the
+                // player empty instead of framing TMDb, which blocks cross-site
+                // iframe requests. The manual page-URL row stays available so a
+                // pasted TMDb URL can still be turned into player parameters.
+                loading.style.display = 'none';
+                player.style.display = 'none';
                 return;
             }
 
@@ -1373,22 +1061,6 @@
                 title + ' - Player - RSS Generator';
         }
 
-        // The reporter narrating: the frame moved, and this page has nothing
-        // loaded, so the tab can follow what the viewer is browsing. Once an id is
-        // in the address something *is* loaded, and its name outranks a page the
-        // viewer is only looking at. A page with no id — search, list, person —
-        // names nothing here: "Brad Pitt - Player" would say the wrong thing.
-        function followFramePage(page) {
-            const found = parseTmdbPageUrl(page.href);
-            if (!found || !found.tmdb) return;
-            const query = new URLSearchParams(window.location.search);
-            if (query.get('tmdb') || query.get('imdb')) return;
-            const title = pageName(found, page.title, page.href);
-            if (!title) return;
-            writeTitleCache(TMDB_SLUG_CACHE_KEY, titleCacheKey(found.tmdb, found.type), title);
-            document.getElementById('pageTitle').textContent =
-                title + ' - Player - RSS Generator';
-        }
 
         async function fetchTmdbTitle(tmdbId, tmdbType) {
             if (!tmdbId) return null;

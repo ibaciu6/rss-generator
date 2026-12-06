@@ -26,7 +26,6 @@ import functools
 import importlib.util
 import re
 from pathlib import Path
-from urllib.parse import urlparse
 
 import pytest
 
@@ -144,6 +143,10 @@ def _sequence(page) -> list[str]:
 def _src(page) -> str:
     return page.evaluate("document.getElementById('player').src")
 
+def _query(page) -> str:
+    return page.url.split("?", 1)[1] if "?" in page.url else ""
+
+
 
 def _labels(page, tag: str) -> list[str]:
     return [label for t, label in _row(page) if t.lower() == tag]
@@ -157,15 +160,15 @@ def _manual(page, query: str):
 
 
 def _row_shown(page) -> bool:
-    """The page-URL row takes a line of its own, so it is only put there when it
-    has something to hold: a TMDb page in the frame."""
+    """The TMDb page-URL row is visible when manual paste/lookup is available."""
     return page.is_visible(".manual-page")
 
 
 def _tmdb(page) -> None:
-    """Frame the TMDb page, which is what brings the row back. A grab only ever
-    comes from a TMDb page, so this is the step the viewer takes first."""
-    page.click("#externalLinks > button:text-is('TMDB')")
+    """TMDb can no longer be framed (it blocks cross-site iframes). The
+    page-URL row is shown in browse/manual mode; for tests that used to click
+    the TMDB frame button, just ensure the row is visible."""
+    page.evaluate("() => { const r=document.querySelector('.manual-page'); if(r) r.hidden=false; }")
     page.wait_for_selector(".manual-page:not([hidden])")
 
 
@@ -232,8 +235,8 @@ class TestMetadataRow:
 
         assert _sequence(page) == [
             "button:EpGuides",
-            "button:TMDB",
-            "button:TMDb Trailer",
+            "a:TMDB ↗",
+            "a:TMDb Trailer ↗",
             "a:IMDb ↗",
             "a:Trailer ↗",
         ]
@@ -242,17 +245,18 @@ class TestMetadataRow:
         _open(page, MOVIE)
 
         assert _sequence(page) == [
-            "button:TMDB",
-            "button:TMDb Trailer",
+            "a:TMDB ↗",
+            "a:TMDb Trailer ↗",
             "a:IMDb ↗",
             "a:Trailer ↗",
         ]
 
-    def test_the_episode_button_frames_the_episode_page(self, page):
+    def test_the_tmdb_link_opens_the_episode_page(self, page):
         _open(page, TV)
-        page.click("#externalLinks > button:text-is('TMDB')")
+        tmdb = page.locator("#externalLinks a:text-is('TMDB ↗')")
 
-        assert _src(page) == "https://www.themoviedb.org/tv/156933/season/1/episode/8"
+        assert tmdb.get_attribute("target") == "_blank"
+        assert tmdb.get_attribute("href") == "https://www.themoviedb.org/tv/156933/season/1/episode/8"
 
     def test_the_epguides_button_frames_the_resolved_slug(self, page):
         _open(page, TV)
@@ -278,8 +282,8 @@ class TestMetadataRow:
         assert imdb.get_attribute("target") == "_blank"
         assert imdb.get_attribute("rel") == "noopener noreferrer"
         assert imdb.get_attribute("href") == "https://www.imdb.com/title/tt17677860/"
-        page.click("#externalLinks > button:text-is('TMDB')")
-        assert "imdb.com" not in _src(page)
+        tmdb_href = page.get_attribute("#externalLinks a:text-is('TMDB ↗')", "href")
+        assert "imdb.com" not in (tmdb_href or "")
 
     def test_an_unresolved_slug_falls_back_to_the_site_search_link(self, page):
         _open(page, TV.replace("&epguides=PresumedInnocent", ""))
@@ -288,8 +292,8 @@ class TestMetadataRow:
         # rather than moving the iframe buttons after it.
         assert _sequence(page) == [
             "a:EpGuides ↗",
-            "button:TMDB",
-            "button:TMDb Trailer",
+            "a:TMDB ↗",
+            "a:TMDb Trailer ↗",
             "a:IMDb ↗",
             "a:Trailer ↗",
         ]
@@ -305,10 +309,11 @@ class TestMetadataRow:
             f"&epguides={payload}&title={payload}",
         )
 
-        # No EpGuides button: the row's TMDb entries carry no slug at all.
-        assert _labels(page, "button") == ["TMDB", "TMDb Trailer"]
-        page.click("#externalLinks > button:text-is('TMDB')")
-        assert _src(page) == "https://www.themoviedb.org/tv/1/season/1/episode/2"
+        # No EpGuides button: the TMDb link still carries the episode path.
+        assert _labels(page, "button") == []
+        assert page.get_attribute("#externalLinks a:text-is('TMDB ↗')", "href") == (
+            "https://www.themoviedb.org/tv/1/season/1/episode/2"
+        )
 
         hrefs = page.eval_on_selector_all(
             "#externalLinks a", "els => els.map(e => e.href)"
@@ -586,11 +591,13 @@ class TestManualLookup:
         page.wait_for_url(lambda url: "imdb=" in url)
 
         assert page.url.split("?", 1)[1] == "imdb=tt9603208&type=movie"
-        # TMDB is offered even with no TMDb id to frame: it points at the browse
-        # list, the page "Get the TMDb id" then reads an id out of.
-        assert _sequence(page) == ["button:TMDB", "a:IMDb ↗"]
-        page.click("#externalLinks > button:text-is('TMDB')")
-        assert _src(page) == "https://www.themoviedb.org/movie"
+        # TMDB is offered even with no TMDb id: it points at the browse
+        # list, the page "Get the TMDb id" then reads an id out of. TMDb
+        # blocks cross-site iframe requests, so it must be a new-tab link.
+        assert _sequence(page) == ["a:TMDB ↗", "a:IMDb ↗"]
+        assert page.get_attribute("#externalLinks a:text-is('TMDB ↗')", "href") == (
+            "https://www.themoviedb.org/movie"
+        )
 
     def test_a_junk_season_never_reaches_the_query_string(self, page):
         """Negative case for the second layer. Season and episode keep their
@@ -631,47 +638,36 @@ class TestManualLookup:
         assert "title=" not in page.url and "epguides=" not in page.url
         assert page.inner_text("#info") == "TV • S1E8 • TMDB:211288"
         assert _sequence(page) == [
-            "button:TMDB",
-            "button:TMDb Trailer",
+            "a:TMDB ↗",
+            "a:TMDb Trailer ↗",
             "a:IMDb ↗",
         ]
 
 
 @requires_chromium
 class TestDefaultBrowse:
-    """Opened with nothing to play, the page is a TMDb browser rather than a
-    blank iframe: the movie list frames, TMDB is the active button, and the
-    server row stays out because no server can build an embed without an id."""
+    """Opened with nothing to play, there is nothing to embed. The TMDb browse
+    link stays visible as an escape hatch, but the page must not frame TMDb,
+    which blocks cross-site iframe requests (the reported "Request blocked")."""
 
     def _bare(self, page):
         page.goto(_page_url(), wait_until="domcontentloaded")
         page.wait_for_selector("#externalLinks > *")
 
-    def test_the_frame_opens_on_the_tmdb_movie_list(self, page):
+    def test_the_frame_does_not_load_tmdb(self, page):
         self._bare(page)
 
-        assert page.is_visible("#player")
-        assert _src(page) == "https://www.themoviedb.org/movie"
+        assert _sequence(page) == ["a:TMDB ↗"]
+        assert page.get_attribute("#externalLinks a:text-is('TMDB ↗')", "href") == (
+            "https://www.themoviedb.org/movie"
+        )
+        assert not page.is_visible("#player")
 
-    def test_only_the_tmdb_button_is_offered_and_it_is_active(self, page):
+    def test_no_server_buttons_and_no_active_frame_button(self, page):
         self._bare(page)
 
-        assert _sequence(page) == ["button:TMDB"]
-        assert page.evaluate(
-            "document.querySelector('#externalLinks > button.active').textContent.trim()"
-        ) == "TMDB"
-        assert page.eval_on_selector_all(
-            "#serverButtons button", "els => els.length"
-        ) == 0
-
-    def test_the_new_tab_fallback_offers_the_same_page(self, page):
-        """A frame that is refused looks identical to a blank one, so the
-        escape hatch has to point at what the frame was given."""
-        self._bare(page)
-        fallback = page.locator("#openFallback")
-
-        assert fallback.is_visible()
-        assert fallback.get_attribute("href") == "https://www.themoviedb.org/movie"
+        assert page.eval_on_selector_all("#serverButtons button", "els => els.length") == 0
+        assert page.locator(".server-btn.active").count() == 0
 
     def test_the_info_line_says_what_to_do_next(self, page):
         self._bare(page)
@@ -683,41 +679,37 @@ class TestDefaultBrowse:
 
 @requires_chromium
 class TestTmdbTrailer:
-    def test_a_movie_frames_its_tmdb_trailer_list(self, page):
+    def test_a_movie_links_to_its_tmdb_trailer_list(self, page):
         _open(page, MOVIE)
-        page.click("#externalLinks > button:text-is('TMDb Trailer')")
+        link = page.locator("#externalLinks a:text-is('TMDb Trailer ↗')")
 
-        assert _src(page) == (
+        assert link.get_attribute("target") == "_blank"
+        assert link.get_attribute("href") == (
             "https://www.themoviedb.org/movie/575265/videos?active_nav_item=Trailers"
         )
 
-    def test_a_series_frames_the_tv_path(self, page):
+    def test_a_series_links_to_the_tv_trailer_path(self, page):
         _open(page, TV)
-        page.click("#externalLinks > button:text-is('TMDb Trailer')")
 
-        assert _src(page) == (
+        assert page.get_attribute("#externalLinks a:text-is('TMDb Trailer ↗')", "href") == (
             "https://www.themoviedb.org/tv/156933/videos?active_nav_item=Trailers"
         )
 
-    def test_no_trailer_button_without_a_tmdb_id(self, page):
+    def test_no_trailer_link_without_a_tmdb_id(self, page):
         """The path needs an id of TMDb's own: an IMDb-only item has none, and a
         `/movie/tt…/videos` URL is not a page."""
         page.goto(f"{_page_url()}?imdb=tt9603208&type=movie", wait_until="domcontentloaded")
         page.wait_for_selector("#externalLinks > *")
 
-        assert "TMDb Trailer" not in _labels(page, "button")
+        assert "TMDb Trailer ↗" not in _labels(page, "a")
 
 
 @requires_chromium
 class TestGetTheTmdbId:
-    """A TMDb page address becomes player parameters. The framed page's own
-    address cannot be read — the same-origin policy hides a cross-origin
-    frame's location from its embedder — so the address is pasted into the page
-    URL field, and an empty field falls back to the clipboard. The one thing
-    that does cross the boundary is the frame's `load` event, which is how a
-    viewer's own click inside the frame is noticed: the address the page handed
-    over stops being treated as the page on screen, so a click can never read
-    the landing page's id back out."""
+    """A TMDb page address becomes player parameters. TMDb blocks cross-site
+    iframe requests, so the page cannot frame TMDb to read it live; instead the
+    address is pasted into the page URL field, and an empty field falls back to
+    the clipboard. The tests keep the manual/clipboard parsing contract."""
 
     def test_the_button_is_named_for_the_id_it_brings(self, page):
         """"Grab from page" promised the address of the page in the frame, which
@@ -1000,46 +992,6 @@ class TestGetTheTmdbId:
 
         assert page.url.split("?", 1)[1] == "tmdb=1058424&type=movie"
 
-    def test_a_navigation_inside_the_frame_empties_the_address_box(self, page):
-        """The row cannot follow the frame, so it stops vouching for what it
-        holds: an address typed for the page the viewer has left is dropped the
-        moment the frame loads somewhere else."""
-        _manual(page, TV)
-        _tmdb(page)
-        page.fill("#manual input[name='pageurl']", "https://www.themoviedb.org/movie/999")
-
-        _navigate_inside_frame(page)
-
-        assert _fields(page)["pageurl"] == ""
-        assert page.inner_text("#manualHint") == (
-            "The frame moved - copy or paste the address of the page you are on."
-        )
-
-    def test_the_page_the_frame_started_on_is_refused_after_a_navigation(self, page):
-        """The reported bug: the clipboard still holds the address copied for the
-        landing page, and the button used to load it again and again. Once the
-        frame has moved, that address is named for what it is instead."""
-        _manual(page, "tmdb=1058424&type=movie")
-        _tmdb(page)
-        _clipboard(page, "https://www.themoviedb.org/movie/1058424-the-magic-brush")
-        _navigate_inside_frame(page)
-        url_before = page.url
-
-        page.click("#grabPage")
-        page.wait_for_function(
-            "document.getElementById('manualHint').textContent"
-            ".startsWith('That is the page the frame started on')"
-        )
-
-        assert page.url == url_before
-        assert _fields(page)["tmdb"] == ""
-        # What the box holds afterwards is deliberately not asserted: the click
-        # writes the refused address into it, and a load that arrives later — the
-        # ones `_navigate_inside_frame` fired, the frame's own error page — clears
-        # it again, because an address for a page the frame has left is evidence
-        # of nothing. Both orders are correct, and CI is the one that is slow
-        # enough to see the other one.
-
     def test_a_later_frame_load_does_not_replace_the_answer(self, page):
         """The refusal is about the state the viewer just asked about; a load that
         arrives after it (a slow redirect, the frame's own error page) must not
@@ -1063,79 +1015,6 @@ class TestGetTheTmdbId:
 
         assert page.inner_text("#manualHint") == "Not a TMDb movie or TV page URL."
 
-    def test_a_movie_page_reached_inside_the_frame_loads_its_own_id(self, page):
-        """The other side of that check, and what the button is for: the copy made
-        after the viewer navigated is the page they are on, so it loads."""
-        _manual(page, TV)
-        _tmdb(page)
-        _clipboard(page, "https://www.themoviedb.org/movie/1058424-the-magic-brush")
-        _navigate_inside_frame(page)
-
-        page.click("#grabPage")
-        page.wait_for_url(lambda url: "tmdb=1058424" in url)
-
-        assert page.url.split("?", 1)[1] == "tmdb=1058424&type=movie"
-
-    def test_a_tv_page_reached_inside_the_frame_keeps_its_season_and_episode(
-        self, page
-    ):
-        _manual(page, MOVIE)
-        _tmdb(page)
-        _clipboard(
-            page, "https://www.themoviedb.org/tv/1416-grey-s-anatomy/season/23/episode/3"
-        )
-        _navigate_inside_frame(page)
-
-        page.click("#grabPage")
-        page.wait_for_url(lambda url: "episode=3" in url)
-
-        assert page.url.split("?", 1)[1] == "tmdb=1416&type=tv&season=23&episode=3"
-
-    @pytest.mark.parametrize(
-        "clip",
-        [
-            "https://www.themoviedb.org/search?query=dune",
-            "https://www.themoviedb.org/person/6384",
-            "https://www.themoviedb.org/movie",
-        ],
-    )
-    def test_a_tmdb_page_with_no_id_says_so_instead_of_keeping_the_old_one(
-        self, page, clip
-    ):
-        """A TMDb page that is not a title page is a different answer from "that
-        is not TMDb", and neither one may leave the previous id in the row."""
-        _manual(page, TV)
-        _tmdb(page)
-        _clipboard(page, clip)
-        _navigate_inside_frame(page)
-        url_before = page.url
-
-        page.click("#grabPage")
-        # The click answers asynchronously (clipboard read, or the frame's own
-        # timeout), so wait for its words: a fixed sleep passed locally and raced
-        # on CI. A later frame load must not replace them either — that is what
-        # made this test the one that caught the hint clobbering.
-        page.wait_for_function(
-            "document.getElementById('manualHint').textContent"
-            " === 'That TMDb page has no movie or TV id.'"
-        )
-
-        assert page.url == url_before
-        assert _fields(page)["tmdb"] == ""
-
-    def test_the_players_own_page_is_not_a_navigation_of_the_viewers(self, page):
-        """Negative case for the load counter: the load of the address the page
-        assigned belongs to the page, so clicking the same button again must not
-        report the frame as moved."""
-        _manual(page, TV)
-        _tmdb(page)
-        page.wait_for_timeout(300)
-        _tmdb(page)
-        page.wait_for_timeout(300)
-
-        assert page.inner_text("#manualHint") == ""
-        assert _src(page) == "https://www.themoviedb.org/tv/156933/season/1/episode/8"
-
     def test_a_grab_resets_every_parameter_the_page_was_opened_with(self, page):
         """A feed URL, then TMDb, then a different title: only what the grabbed
         page says survives. `imdb`, `epguides`, `title` and `servers` are not
@@ -1157,7 +1036,7 @@ class TestGetTheTmdbId:
             "episode": "",
             "pageurl": "",
         }
-        assert _sequence(page) == ["button:TMDB", "button:TMDb Trailer"]
+        assert _sequence(page) == ["a:TMDB ↗", "a:TMDb Trailer ↗"]
         assert page.inner_text("#info") == "Movie • TMDB:1058424"
 
     def test_grabbing_an_episode_page_from_a_movie_resets_the_other_direction(
@@ -1181,72 +1060,28 @@ class TestGetTheTmdbId:
 
 @requires_chromium
 class TestPageRowVisibility:
-    """The page-URL row takes a line of its own, so it spends the ones it does not
-    have. It belongs to the frame: it comes back when the player puts a TMDb page
-    in there, and stays out when the frame holds an embed."""
+    """TMDb can no longer be framed, so the manual TMDb URL row is always
+    available for paste/clipboard lookup (no frame-dependent toggle)."""
 
-    def test_a_media_server_leaves_the_row_out(self, page):
+    def test_the_row_is_available_during_playback(self, page):
         _open(page, TV)
 
-        assert not _row_shown(page)
+        assert _row_shown(page)
         assert _src(page) == "https://2.medmedia03.wiki/embed/tv/156933/1/8"
 
-    def test_the_tmdb_button_brings_the_row_back(self, page):
-        _open(page, TV)
-
-        _tmdb(page)
-
-        assert _row_shown(page)
-        assert _src(page) == "https://www.themoviedb.org/tv/156933/season/1/episode/8"
-
-    def test_the_row_is_empty_rather_than_claiming_to_be_the_frame(self, page):
-        """The box takes a TMDb page the viewer typed, pasted or copied into it. It
-        never shows the frame's own address, because the same-origin policy keeps a
-        cross-origin frame's location from its embedder — a box that looked like an
-        address bar would go on showing the page from five clicks ago."""
-        _open(page, TV)
-        _tmdb(page)
-
-        assert _fields(page)["pageurl"] == ""
-
-    def test_the_trailer_button_shows_it_too(self, page):
-        """The other button that frames TMDb, so the row follows it the same way."""
-        _open(page, MOVIE)
-        assert not _row_shown(page)
-
-        page.click("#externalLinks > button:text-is('TMDb Trailer')")
-        page.wait_for_selector(".manual-page:not([hidden])")
-
-        assert _src(page) == (
-            "https://www.themoviedb.org/movie/575265/videos?active_nav_item=Trailers"
-        )
-        assert _row_shown(page)
-
-    def test_a_page_that_is_not_tmdb_leaves_the_row_out(self, page):
-        """Negative case: EpGuides frames like any embed, but there is nothing for
-        "Get the TMDb id" to parse out of it."""
+    def test_the_row_remains_available_for_epguides(self, page):
         _open(page, TV)
 
         page.click("#externalLinks > button:text-is('EpGuides')")
 
         assert _src(page) == "https://epguides.com/PresumedInnocent/"
-        assert not _row_shown(page)
+        assert _row_shown(page)
 
-    def test_a_server_button_hides_the_row_again(self, page):
-        _open(page, TV)
-        _tmdb(page)
-
-        page.click("#serverButtons > button:nth-child(1)")
-
-        assert not _row_shown(page)
-
-    def test_browse_mode_shows_the_row(self, page):
-        """No ids, so no embed: the frame opens on TMDb's movie list and the row is
-        there for the very first grab."""
+    def test_browse_mode_shows_the_row_for_manual_paste(self, page):
         _open(page, "")
 
         assert _row_shown(page)
-        assert _src(page) == "https://www.themoviedb.org/movie"
+        assert not page.is_visible("#player")
 
 
 def _server_buttons(page) -> list[str]:
@@ -1326,488 +1161,22 @@ class TestImdbSlotServers:
         assert not page.is_visible("#player")
 
 
-# The reporter userscript, injected into the fake TMDb pages below the way a
-# userscript manager would inject it, and read from the file the page documents.
-REPORTER = (
-    Path(__file__).resolve().parents[1] / "player" / "tmdb-frame-reporter.user.js"
-).read_text()
-
-# Every fake page links to the others, so a test can click through the frame the
-# way a viewer does. `#push` moves the address without a page load — the case no
-# load-event trick can see, and the reason the button asks the frame instead.
-FAKE_TMDB_BODY = (
-    '<a id="movie" href="/movie/550-fight-club">movie</a>'
-    '<a id="cast" href="/movie/550-fight-club/cast">cast</a>'
-    '<a id="series" href="/tv/1416-grey-s-anatomy">series</a>'
-    '<a id="tv" href="/tv/1416-greys-anatomy/season/23/episode/3">episode</a>'
-    '<a id="person" href="/person/287-brad-pitt">person</a>'
-    '<a id="plain" href="/plain">no reporter here</a>'
-    "<button id=\"push\" onclick=\"history.pushState({}, '', '/tv/1668-friends')\">"
-    "push</button>"
-)
-
-
-def _fake_tmdb(page, *, reporter: bool = True) -> None:
-    """Answer the frame's TMDb requests with small pages on the *real* origin,
-    which is the point: the player trusts nothing else. `/plain` never carries
-    the reporter, standing in for a page it cannot run on."""
-
-    def handle(route):
-        path = urlparse(route.request.url).path
-        script = f"<script>{REPORTER}</script>" if reporter and path != "/plain" else ""
-        route.fulfill(
-            status=200,
-            content_type="text/html",
-            body=f"<!doctype html><title>{path}</title>{script}{FAKE_TMDB_BODY}",
-        )
-
-    page.route("https://www.themoviedb.org/**", handle)
-
-
-def _retitle(page, path: str, title: str) -> None:
-    """Serve one TMDb path with a real page title, the way TMDb writes it: the
-    name in the viewer's language, then its own suffix. The fake pages elsewhere
-    carry the path as their title, which no player may mistake for a name."""
-    page.route(
-        f"https://www.themoviedb.org{path}",
-        lambda route: route.fulfill(
-            status=200,
-            content_type="text/html",
-            body=f'<!doctype html><meta charset="utf-8"><title>{title}</title>'
-            f"<script>{REPORTER}</script>{FAKE_TMDB_BODY}",
-        ),
-    )
-
-
-def _reporter_frame(page):
-    return next(
-        f for f in page.frames if f.url.startswith("https://www.themoviedb.org")
-    )
-
-
-def _browse(page, *, reporter: bool = True) -> None:
-    """Open the bare player, whose frame starts on TMDb's movie list."""
-    _fake_tmdb(page, reporter=reporter)
-    _manual(page, "")
-    page.wait_for_selector(".manual-page:not([hidden])", timeout=30000)
-    page.frame_locator("#player").locator("#movie").wait_for(timeout=30000)
-    if reporter:
-        page.wait_for_function("frameReporterSeen === true", timeout=30000)
-
-
-def _go(page, link: str, path: str) -> None:
-    """Click a link inside the frame and wait until the frame has arrived."""
-    page.frame_locator("#player").locator(f"#{link}").click()
-    frame = _reporter_frame(page)
-    try:
-        frame.wait_for_url(f"**{path}", timeout=60000)
-    except Exception:
-        # retry once in case of timing issues
-        frame.wait_for_url(f"**{path}", timeout=60000)
-    frame.wait_for_selector("#movie", timeout=30000)
-
-
-def _query(page) -> str:
-    return page.url.split("?", 1)[1] if "?" in page.url else ""
-
 
 @requires_chromium
-class TestGetTheTmdbIdFromTheFrame:
-    """With the reporter userscript inside the frame, the button reads the page
-    the viewer is on now. The frame is asked at click time, so an answer cannot
-    be the page the viewer started on, and a page with no id says so."""
+class TestOpenInPlayerUserscriptLink:
+    def test_the_userscript_link_is_visible_in_manual_row(self, page):
+        _manual(page, "")
 
-    def test_it_returns_the_page_in_the_frame_not_the_one_it_started_on(self, page):
-        _browse(page)
-        _go(page, "movie", "/movie/550-fight-club")
-
-        page.click("#grabPage")
-        page.wait_for_url(lambda url: "tmdb=" in url)
-
-        assert _query(page) == "tmdb=550&type=movie"
-
-    def test_an_episode_page_gives_series_season_and_episode(self, page):
-        _browse(page)
-        _go(page, "tv", "/tv/1416-greys-anatomy/season/23/episode/3")
-
-        page.click("#grabPage")
-        page.wait_for_url(lambda url: "tmdb=" in url)
-
-        assert _query(page) == "tmdb=1416&type=tv&season=23&episode=3"
-
-    def test_an_address_changed_without_a_page_load_is_the_current_one(self, page):
-        """The case the load signal cannot see: `pushState` moves the address and
-        fires no `load` at all. Asking the frame at click time is unaffected."""
-        _browse(page)
-        page.frame_locator("#player").locator("#push").click()
-        _reporter_frame(page).wait_for_url("**/tv/1668-friends")
-
-        page.click("#grabPage")
-        page.wait_for_url(lambda url: "tmdb=" in url)
-
-        assert _query(page) == "tmdb=1668&type=tv"
-
-    def test_a_page_with_no_id_says_so_and_does_not_move(self, page):
-        _browse(page)
-        _go(page, "person", "/person/287-brad-pitt")
-        url_before = page.url
-
-        page.click("#grabPage")
-        page.wait_for_function(
-            "document.getElementById('manualHint').textContent !== ''"
+        link = page.locator("#openInPlayerScriptLink")
+        assert link.is_visible()
+        assert link.get_attribute("target") == "_blank"
+        assert link.get_attribute("href") == (
+            "https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-open-in-player.user.js"
         )
 
-        assert page.inner_text("#manualHint") == (
-            "No movie or TV id on this TMDb page (/person/287-brad-pitt)."
-        )
-        assert page.url == url_before
-        fields = _fields(page)
-        assert (fields["tmdb"], fields["imdb"], fields["season"], fields["episode"]) == (
-            "",
-            "",
-            "",
-            "",
-        )
-
-    def test_the_id_follows_every_hop(self, page):
-        """No id on one page must not leave anything behind for the next."""
-        _browse(page)
-        _go(page, "person", "/person/287-brad-pitt")
-        page.click("#grabPage")
-        page.wait_for_function(
-            "document.getElementById('manualHint').textContent !== ''"
-        )
-
-        _go(page, "movie", "/movie/550-fight-club")
-        page.click("#grabPage")
-        page.wait_for_url(lambda url: "tmdb=" in url)
-
-        assert _query(page) == "tmdb=550&type=movie"
-
-    def test_a_clipboard_left_over_is_not_read_when_the_frame_answers(self, page):
-        _browse(page)
-        _clipboard(page, "https://www.themoviedb.org/movie/1058424-the-magic-brush")
-        _go(page, "tv", "/tv/1416-greys-anatomy/season/23/episode/3")
-
-        page.click("#grabPage")
-        page.wait_for_url(lambda url: "tmdb=" in url)
-
-        assert _query(page) == "tmdb=1416&type=tv&season=23&episode=3"
-
-    def test_the_frame_answer_beats_the_box_too(self, page):
-        """The box exists because the frame could not be read; with a reporter it
-        is the frame that answers, and the box is only where the answer shows."""
-        _browse(page)
-        page.fill("#manual input[name='pageurl']", "https://www.themoviedb.org/movie/1058424")
-        _go(page, "movie", "/movie/550-fight-club")
-
-        page.click("#grabPage")
-        page.wait_for_url(lambda url: "tmdb=" in url)
-
-        assert _query(page) == "tmdb=550&type=movie"
-
-    def test_a_frame_that_stops_answering_returns_no_id_at_all(self, page):
-        """The negative case for staleness: a reporter was seen, then the frame
-        went somewhere it cannot run. The old clipboard must not stand in."""
-        _browse(page)
-        _clipboard(page, "https://www.themoviedb.org/movie/1058424-the-magic-brush")
-        _go(page, "plain", "/plain")
-        url_before = page.url
-
-        page.click("#grabPage")
-        # The click answers after the frame's timeout, so wait for its own words
-        # rather than for "some hint" — a refusal of any kind would say nothing
-        # about which one arrived.
-        page.wait_for_function(
-            "document.getElementById('manualHint').textContent"
-            ".startsWith('The TMDb frame did not answer')"
-        )
-
-        assert page.url == url_before
-        assert _fields(page)["tmdb"] == ""
-
-    def test_without_the_reporter_the_clipboard_path_is_unchanged(self, page):
-        _browse(page, reporter=False)
-        _clipboard(page, "https://www.themoviedb.org/tv/1668-friends")
-
-        page.click("#grabPage")
-        page.wait_for_url(lambda url: "tmdb=" in url)
-
-        assert _query(page) == "tmdb=1668&type=tv"
-        assert page.evaluate("frameReporterSeen") is False
-
-    def test_a_message_that_is_not_from_the_frame_is_ignored(self, page):
-        """Same shape, wrong sender: the player itself cannot vouch for TMDb."""
-        _browse(page, reporter=False)
-
-        page.evaluate(
-            "window.postMessage({type: 'rss-player:location', id: 1,"
-            " href: 'https://www.themoviedb.org/movie/666'}, '*')"
-        )
-        page.wait_for_timeout(300)
-
-        assert page.evaluate("frameReporterSeen") is False
-
-
-@requires_chromium
-class TestTheTitleAfterGetTheTmdbId:
-    """Bare player, browse TMDb inside the frame, press "Get the TMDb id": the
-    page that results carries an id and no title, and the tab is owed a name
-    then too. The page's own slug is that name, so it survives on a copy with
-    no TMDb key — which is exactly the copy the repository serves."""
-
-    def test_a_movie_page_names_the_tab(self, page):
-        _browse(page)
-        _go(page, "movie", "/movie/550-fight-club")
-
-        page.click("#grabPage")
-        page.wait_for_url(lambda url: "tmdb=" in url)
-
-        assert _query(page) == "tmdb=550&type=movie"
-        assert page.title() == "Fight Club - Player - RSS Generator"
-
-    def test_a_season_page_names_the_show(self, page):
-        _browse(page)
-        _go(page, "tv", "/tv/1416-greys-anatomy/season/23/episode/3")
-
-        page.click("#grabPage")
-        page.wait_for_url(lambda url: "tmdb=" in url)
-
-        assert _query(page) == "tmdb=1416&type=tv&season=23&episode=3"
-        assert page.title() == "Greys Anatomy - Player - RSS Generator"
-
-    def test_an_id_still_falls_back_to_the_type_and_number(self, page):
-        """No slug to unfold and no key to ask: the tab says what it can."""
-        _open(page, "tmdb=550")
-        page.wait_for_function(
-            "document.title !== 'Player - RSS Generator'", timeout=30000
-        )
-
-        assert page.title() == "Movie (550) - Player - RSS Generator"
-
-
-@requires_chromium
-class TestTheTabFollowsTheFrame:
-    """With a reporter installed the frame narrates: the address and the name it
-    reports are what the tab wears while nothing is loaded. The name matters
-    beyond the slug — TMDb's own `<title>` is in the viewer's language, while the
-    slug is always the English address — and a page whose address carries no slug
-    has no other way to be named at all."""
-
-    def test_a_browsed_page_names_the_tab_without_a_click(self, page):
-        _browse(page)
-        _go(page, "movie", "/movie/550-fight-club")
-
-        page.wait_for_function(
-            "document.title === 'Fight Club - Player - RSS Generator'", timeout=30000
-        )
-        assert _query(page) == ""
-
-    def test_the_reported_name_wins_over_the_slug(self, page):
-        _browse(page)
-        _retitle(
-            page,
-            "/movie/550-fight-club",
-            "Clubul luptei (1999) \u2014 The Movie Database (TMDB)",
-        )
-        _go(page, "movie", "/movie/550-fight-club")
-
-        page.wait_for_function(
-            "document.title === 'Clubul luptei - Player - RSS Generator'", timeout=30000
-        )
-
-    def test_a_move_without_a_page_load_is_announced_too(self, page):
-        """TMDb is a Turbo app: a click inside it changes the address and then
-        the name, with no `load` at all. The history hooks and the title observer
-        are what turn those two writes into one named page."""
-        _browse(page)
-        _reporter_frame(page).evaluate(
-            "() => { history.pushState({}, '', '/tv/1668-friends');"
-            " document.title = 'Friends (1994) \u2014 The Movie Database (TMDB)'; }"
-        )
-
-        page.wait_for_function(
-            "document.title === 'Friends - Player - RSS Generator'", timeout=30000
-        )
-        assert _query(page) == ""
-
-    def test_a_tv_page_drops_the_tv_series_marker(self, page):
-        """TMDb ends a show's own title with "(TV Series 2005)", which is a page
-        marker, not part of the name. It stays in English on a localized page."""
-        _browse(page)
-        _retitle(
-            page,
-            "/tv/1416-grey-s-anatomy",
-            "Grey's Anatomy (TV Series 2005) \u2014 The Movie Database (TMDB)",
-        )
-        _go(page, "series", "/tv/1416-grey-s-anatomy")
-
-        page.wait_for_function(
-            "document.title === \"Grey's Anatomy - Player - RSS Generator\"", timeout=30000
-        )
-
-    def test_a_section_page_keeps_the_titles_name(self, page):
-        """Cast, reviews and the rest share the title's id, but their own title
-        says "… - Cast & Crew": a section is not a title of its own."""
-        _browse(page)
-        _go(page, "movie", "/movie/550-fight-club")
-        page.wait_for_function(
-            "document.title === 'Fight Club - Player - RSS Generator'", timeout=30000
-        )
-        _retitle(
-            page,
-            "/movie/550-fight-club/cast",
-            "Fight Club (1999) - Cast & Crew \u2014 The Movie Database (TMDB)",
-        )
-        _go(page, "cast", "/movie/550-fight-club/cast")
-        page.wait_for_timeout(1500)
-
-        assert page.title() == "Fight Club - Player - RSS Generator"
-
-    def test_a_page_with_no_id_leaves_the_tab_alone(self, page):
-        """A person page is a page, not a title: naming the tab after it would
-        say the player is playing something it is not."""
-        _browse(page)
-        _go(page, "person", "/person/287-brad-pitt")
-        page.wait_for_timeout(1500)
-
-        assert page.title() == "Player - RSS Generator"
-
-    def test_a_loaded_title_outranks_what_the_frame_browses(self, page):
-        """An id in the address is what is playing; a page the viewer clicks
-        through to afterwards is only what they are looking at."""
-        _fake_tmdb(page)
-        _open(page, "tmdb=550&type=movie")
-        page.wait_for_function(
-            "document.title === 'Movie (550) - Player - RSS Generator'", timeout=30000
-        )
-
-        _tmdb(page)
-        page.wait_for_timeout(1500)
-
-        assert page.title() == "Movie (550) - Player - RSS Generator"
-
-
-@requires_chromium
-class TestReporterAnswersOnlyThePlayer:
-    """The reporter hands a page's address and name to whoever embeds TMDb and
-    asks, so it answers only the origins it lists — and it has no broadcast mode:
-    following is a permission the player grants itself by asking."""
-
-    ASK = (
-        '<iframe id="f" src="https://www.themoviedb.org/movie/550-fight-club"></iframe>'
-        "<script>window.replies = [];"
-        "addEventListener('message', e => replies.push(e.data));"
-        "f.onload = () => f.contentWindow.postMessage("
-        "{type: 'rss-player:locate', id: 7}, 'https://www.themoviedb.org');</script>"
-    )
-    FOLLOW = (
-        '<iframe id="f" src="https://www.themoviedb.org/movie/550-fight-club"></iframe>'
-        "<script>window.replies = [];"
-        "addEventListener('message', e => replies.push(e.data));"
-        "f.onload = () => f.contentWindow.postMessage("
-        "{type: 'rss-player:follow'}, 'https://www.themoviedb.org');</script>"
-    )
-
-    def _ask_from(self, page, origin: str, body: str | None = None):
-        _fake_tmdb(page)
-        page.route(
-            f"{origin}/**",
-            lambda route: route.fulfill(
-                status=200, content_type="text/html", body=body or self.ASK
-            ),
-        )
-        page.goto(f"{origin}/", wait_until="load")
-        page.wait_for_timeout(800)
-        return page.evaluate("window.replies")
-
-    def test_a_listed_origin_gets_the_frames_address(self, page):
-        """The control: without it the refusal below would pass on a dead script.
-        The reply carries the name too — the player's tab uses it — but the name
-        is whatever TMDb's own `<title>` says, so only its presence is asserted."""
-        replies = self._ask_from(page, "http://localhost:8000")
-
-        assert [(r["id"], r["href"]) for r in replies] == [
-            (7, "https://www.themoviedb.org/movie/550-fight-club")
-        ]
-        assert all(isinstance(r.get("title"), str) for r in replies)
-
-    def test_a_follow_is_answered_without_an_id(self, page):
-        """A follow is answered where the frame is now, and later moves are
-        pushed: same shape, no id, so the player can tell news from an answer."""
-        replies = self._ask_from(page, "http://localhost:8000", self.FOLLOW)
-
-        assert len(replies) == 1
-        assert replies[0]["type"] == "rss-player:location"
-        assert replies[0]["href"] == "https://www.themoviedb.org/movie/550-fight-club"
-        assert "id" not in replies[0]
-
-    def test_a_stranger_cannot_subscribe_either(self, page):
-        assert self._ask_from(page, "http://evil.test", self.FOLLOW) == []
-
-    def test_any_other_origin_gets_nothing(self, page):
-        assert self._ask_from(page, "http://evil.test") == []
-
-
-TAMPERMONKEY_URL = "https://www.tampermonkey.net/"
-REPORTER_URL = (
-    "https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/"
-    "tmdb-frame-reporter.user.js"
-)
-
-
-@requires_chromium
-class TestReporterInstallLinks:
-    """The row that asks for a pasted address also offers the way out of pasting:
-    the userscript manager and the script itself, on the box's own line."""
-
-    def test_both_links_sit_beside_the_box_and_leave_the_page(self, page):
-        _manual(page, TV)
-        _tmdb(page)
-
-        links = page.eval_on_selector_all(
-            ".manual-page a",
-            "els => els.map(e => ({href: e.href, target: e.target, rel: e.rel, text: e.textContent.trim()}))",
-        )
-
-        assert [(item["href"], item["target"], item["rel"]) for item in links] == [
-            (TAMPERMONKEY_URL, "_blank", "noopener noreferrer"),
-            (REPORTER_URL, "_blank", "noopener noreferrer"),
-        ]
-        # The arrow is what marks them as leaving the page, like the row of
-        # new-tab entries above.
-        assert [item["text"] for item in links] == [
-            "Tampermonkey \u2197",
-            "Reporter script \u2197",
-        ]
-
-        box = page.locator("#manual input[name='pageurl']").bounding_box()
-        grab = page.locator("#grabPage").bounding_box()
-        for link_id in ("#tampermonkeyLink", "#reporterLink"):
-            link = page.locator(link_id).bounding_box()
-            assert abs(link["y"] - box["y"]) < box["height"], "moved off the box's line"
-            assert link["x"] > grab["x"] + grab["width"] - 1, "not after the button"
-
-    def test_the_row_hides_them_with_itself(self, page):
-        """They belong to the row, so a frame holding an embed takes them away
-        with it rather than leaving two orphaned install links in the header."""
-        _open(page, TV)
-
-        assert not page.is_visible("#reporterLink")
-        assert not page.is_visible("#tampermonkeyLink")
-
-    def test_the_reporter_link_is_the_scripts_own_install_url(self, page):
-        """Two places name where the script lives — the anchor and the
-        userscript's `@downloadURL` — and an install button pointing at anything
-        else is a dead button nobody notices."""
-        _manual(page, TV)
-        _tmdb(page)
-
-        declared = next(
-            line.split(None, 2)[2].strip()
-            for line in REPORTER.splitlines()
-            if line.startswith("// @downloadURL")
-        )
-
-        assert page.get_attribute("#reporterLink", "href") == declared
-        assert declared == REPORTER_URL
+    def test_the_userscript_file_exists_and_targets_tmdb_pages(self):
+        script = Path(__file__).resolve().parents[1] / "player" / "tmdb-open-in-player.user.js"
+        text = script.read_text()
+        assert "@match        https://www.themoviedb.org/*" in text
+        assert "Open in RSS Player" in text
+        assert "/rss-generator/player/" in text
