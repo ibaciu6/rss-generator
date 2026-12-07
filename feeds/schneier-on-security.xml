@@ -8,66 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 08:12:49 +0000</lastBuildDate>
-    <pubDate>Mon, 07 Dec 2026 08:12:49 +0000</pubDate>
+    <lastBuildDate>Mon, 07 Dec 2026 22:00:38 +0000</lastBuildDate>
+    <pubDate>Mon, 07 Dec 2026 22:00:38 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Recent Outages Have Economic Causes (2026)</title>
-      <link>https://www.schneier.com/blog/archives/2026/11/recent-outages-have-economic-causes.html</link>
-      <description>
-&lt;div class="article"&gt;
-&lt;h2 class="entry"&gt;Recent Outages Have Economic Causes&lt;/h2&gt;
-&lt;p&gt;&lt;em&gt;This essay originally appeared in &lt;a href="https://www.theguardian.com/commentisfree/2026/nov/20/cyber-attacks-outages-blame-economy"&gt;The Guardian&lt;/a&gt;. It’s an expanded version of the one I posted as “&lt;a href="https://www.schneier.com/blog/archives/2026/11/we-get-the-infrastructure-we-pay-for.html"&gt;We Get the Infrastructure We Pay For&lt;/a&gt;.”&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;It’s been a bad week for our computerized infrastructure. We’ve seen outages at &lt;a href="https://www.the-independent.com/tech/microsoft-outage-why-what-caused-global-outlook-down-b3085576.html"&gt;Microsoft&lt;/a&gt;, the &lt;a href="https://www.nytimes.com/2026/11/15/us/router-network-faa-airline-ground-stop.html"&gt;FAA&lt;/a&gt;, a handful of &lt;a href="https://apnews.com/article/bank-outage-chase-wells-fargo-truist-50fee2693c22f597fa6ca51a97ef2cda"&gt;banks&lt;/a&gt;, &lt;a href="https://www.nbcnews.com/news/us-news/united-airlines-system-outage-rcna609712"&gt;United Airlines&lt;/a&gt;, an unnamed classified &lt;a href="https://www.reuters.com/technology/highly-classified-us-national-security-communications-network-is-down-cnn-2026-11-17/"&gt;NSA network&lt;/a&gt;, and &lt;a href="https://www.digitaltrends.com/phones/apple-services-hit-by-widespread-outage-reports-users-flag-problems-with-icloud-app-store-and-apple-pay/"&gt;Apple&lt;/a&gt;. People should be forgiven for suspecting a coordinated cyberattack, a common cause, or at least a conspiracy. But there is none.&lt;/p&gt;
-&lt;p&gt;The incidents are unrelated. They’re not the result of any cyberattack, coordinated or not. And, even more surprising, they don’t seem to be the result of AI. (We can’t say anything about the NSA; we’ll probably never know the details of that one.) It’s really just a series of unfortunate coincidences.&lt;/p&gt;
-&lt;p&gt;None of them should surprise, though. Our computerized infrastructure is both vulnerable and fragile.&lt;/p&gt;
-&lt;p&gt;Much of it is old and has been incrementally patched and upgraded over the decades. A surprising amount of it is maintained by hobbyists, without any recompense. There often aren’t good backup systems. And more and more of it is centralized, meaning that individual failures have cascading consequences across many different aspects of our lives and society.&lt;/p&gt;
-&lt;p&gt;A lot of our tech infrastructure just barely works. And when it fails, it can fail badly. It’s the very opposite of resilience.&lt;/p&gt;
-&lt;p&gt;There are a lot of technological reasons why this is true, but they are all downstream from the economic ones. The technologies we rely on are built and maintained within our economic system—and that’s where the core problems lie.&lt;/p&gt;
-&lt;p&gt;Security, safety, resilience, redundancy and recoverability are all essential parts of reliable technology, but they are all costs. More importantly, they are costs that don’t generate near-term profits.&lt;/p&gt;
-&lt;p&gt;Modern shareholder capitalism, and private equity in particular, prioritizes near-term profits over everything else. This squeezes all apparent inefficiencies—and, additionally, all other positive intangibles—out of a company in pursuit of those profits.&lt;/p&gt;
-&lt;p&gt;Market competition, essential for the forces that nudge companies to provide better services, is another perceived inefficiency. Monopolization removes it in pursuit of near-term profits.&lt;/p&gt;
-&lt;p&gt;From the perspective of a quarterly budget, spending on reliability measures is an inefficiency. They’re expenses that don’t generate revenue. They feel wasteful  until something bad happens.&lt;/p&gt;
-&lt;p&gt;But, if you’re lucky, you can push the costs of failure on to society, further increasing profits. So, we get stranded in airports when planes don’t fly, or have to deal with the fallout when we can’t withdraw money from our bank accounts.&lt;/p&gt;
-&lt;p&gt;The effects of those economic pressures are brittle systems, with single points of failure and cascading failure modes. They’re more susceptible to cyberattack—both human and AI-fueled—and more susceptible to random mistakes.&lt;/p&gt;
-&lt;p&gt;The more we allow unregulated capitalism to privatize gains while socializing risks, the more we should expect these sorts of failures.&lt;/p&gt;
-&lt;p&gt;Upgrading our computerized systems, increasing their reliability, removing single points of failure, and making them more resilient are all technical problems. But they won’t happen until we fix the political and economic ones.&lt;/p&gt;
-&lt;p&gt;We need to change the economic incentives that make it profitable to operate these systems just at the edge of functionality, and to push the costs of failure on to all of us. Fixing that requires regulation—with enforcement and meaningful fines—and stringent antitrust enforcement.&lt;/p&gt;
-&lt;p&gt;But while that’s all easy to say, it’s much harder to &lt;a href="https://www.thenation.com/article/politics/make-america-function-again/"&gt;implement&lt;/a&gt;—especially in the US where monied interests have such a tight hold on the legislative agenda. Until this changes, we should expect lots more of these sorts of failures in the future.&lt;/p&gt;
-&lt;p class="posted"&gt;
-&lt;a href="https://www.schneier.com/blog/archives/2026/11/recent-outages-have-economic-causes.html" rel="bookmark"&gt;Posted on November 27, 2026 at 7:02 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/11/recent-outages-have-economic-causes.html#comments"&gt;18 Comments&lt;/a&gt; &lt;/p&gt;
-
-&lt;/div&gt;</description>
-      <content:encoded>
-&lt;div class="article"&gt;
-&lt;h2 class="entry"&gt;Recent Outages Have Economic Causes&lt;/h2&gt;
-&lt;p&gt;&lt;em&gt;This essay originally appeared in &lt;a href="https://www.theguardian.com/commentisfree/2026/nov/20/cyber-attacks-outages-blame-economy"&gt;The Guardian&lt;/a&gt;. It’s an expanded version of the one I posted as “&lt;a href="https://www.schneier.com/blog/archives/2026/11/we-get-the-infrastructure-we-pay-for.html"&gt;We Get the Infrastructure We Pay For&lt;/a&gt;.”&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;It’s been a bad week for our computerized infrastructure. We’ve seen outages at &lt;a href="https://www.the-independent.com/tech/microsoft-outage-why-what-caused-global-outlook-down-b3085576.html"&gt;Microsoft&lt;/a&gt;, the &lt;a href="https://www.nytimes.com/2026/11/15/us/router-network-faa-airline-ground-stop.html"&gt;FAA&lt;/a&gt;, a handful of &lt;a href="https://apnews.com/article/bank-outage-chase-wells-fargo-truist-50fee2693c22f597fa6ca51a97ef2cda"&gt;banks&lt;/a&gt;, &lt;a href="https://www.nbcnews.com/news/us-news/united-airlines-system-outage-rcna609712"&gt;United Airlines&lt;/a&gt;, an unnamed classified &lt;a href="https://www.reuters.com/technology/highly-classified-us-national-security-communications-network-is-down-cnn-2026-11-17/"&gt;NSA network&lt;/a&gt;, and &lt;a href="https://www.digitaltrends.com/phones/apple-services-hit-by-widespread-outage-reports-users-flag-problems-with-icloud-app-store-and-apple-pay/"&gt;Apple&lt;/a&gt;. People should be forgiven for suspecting a coordinated cyberattack, a common cause, or at least a conspiracy. But there is none.&lt;/p&gt;
-&lt;p&gt;The incidents are unrelated. They’re not the result of any cyberattack, coordinated or not. And, even more surprising, they don’t seem to be the result of AI. (We can’t say anything about the NSA; we’ll probably never know the details of that one.) It’s really just a series of unfortunate coincidences.&lt;/p&gt;
-&lt;p&gt;None of them should surprise, though. Our computerized infrastructure is both vulnerable and fragile.&lt;/p&gt;
-&lt;p&gt;Much of it is old and has been incrementally patched and upgraded over the decades. A surprising amount of it is maintained by hobbyists, without any recompense. There often aren’t good backup systems. And more and more of it is centralized, meaning that individual failures have cascading consequences across many different aspects of our lives and society.&lt;/p&gt;
-&lt;p&gt;A lot of our tech infrastructure just barely works. And when it fails, it can fail badly. It’s the very opposite of resilience.&lt;/p&gt;
-&lt;p&gt;There are a lot of technological reasons why this is true, but they are all downstream from the economic ones. The technologies we rely on are built and maintained within our economic system—and that’s where the core problems lie.&lt;/p&gt;
-&lt;p&gt;Security, safety, resilience, redundancy and recoverability are all essential parts of reliable technology, but they are all costs. More importantly, they are costs that don’t generate near-term profits.&lt;/p&gt;
-&lt;p&gt;Modern shareholder capitalism, and private equity in particular, prioritizes near-term profits over everything else. This squeezes all apparent inefficiencies—and, additionally, all other positive intangibles—out of a company in pursuit of those profits.&lt;/p&gt;
-&lt;p&gt;Market competition, essential for the forces that nudge companies to provide better services, is another perceived inefficiency. Monopolization removes it in pursuit of near-term profits.&lt;/p&gt;
-&lt;p&gt;From the perspective of a quarterly budget, spending on reliability measures is an inefficiency. They’re expenses that don’t generate revenue. They feel wasteful  until something bad happens.&lt;/p&gt;
-&lt;p&gt;But, if you’re lucky, you can push the costs of failure on to society, further increasing profits. So, we get stranded in airports when planes don’t fly, or have to deal with the fallout when we can’t withdraw money from our bank accounts.&lt;/p&gt;
-&lt;p&gt;The effects of those economic pressures are brittle systems, with single points of failure and cascading failure modes. They’re more susceptible to cyberattack—both human and AI-fueled—and more susceptible to random mistakes.&lt;/p&gt;
-&lt;p&gt;The more we allow unregulated capitalism to privatize gains while socializing risks, the more we should expect these sorts of failures.&lt;/p&gt;
-&lt;p&gt;Upgrading our computerized systems, increasing their reliability, removing single points of failure, and making them more resilient are all technical problems. But they won’t happen until we fix the political and economic ones.&lt;/p&gt;
-&lt;p&gt;We need to change the economic incentives that make it profitable to operate these systems just at the edge of functionality, and to push the costs of failure on to all of us. Fixing that requires regulation—with enforcement and meaningful fines—and stringent antitrust enforcement.&lt;/p&gt;
-&lt;p&gt;But while that’s all easy to say, it’s much harder to &lt;a href="https://www.thenation.com/article/politics/make-america-function-again/"&gt;implement&lt;/a&gt;—especially in the US where monied interests have such a tight hold on the legislative agenda. Until this changes, we should expect lots more of these sorts of failures in the future.&lt;/p&gt;
-&lt;p class="posted"&gt;
-&lt;a href="https://www.schneier.com/blog/archives/2026/11/recent-outages-have-economic-causes.html" rel="bookmark"&gt;Posted on November 27, 2026 at 7:02 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/11/recent-outages-have-economic-causes.html#comments"&gt;18 Comments&lt;/a&gt; &lt;/p&gt;
-
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/11/recent-outages-have-economic-causes.html</guid>
-      <category>cyber</category>
-      <pubDate>Fri, 27 Nov 2026 12:02:23 +0000</pubDate>
-    </item>
     <item>
       <title>Friday Squid Blogging: Giant Squid in Newfoundland (2026)</title>
       <link>https://www.schneier.com/blog/archives/2026/11/friday-squid-blogging-giant-squid-in-newfoundland.html</link>
@@ -414,7 +357,7 @@
 &lt;p&gt;EDITED TO ADD: I just heard from a reliable source that ECC P-256 was broken. (Remember that cryptographers have a different definition of “broken” than normal people do.) I don’t know the details (and they matter), but other things are safe (for now). So that matches the collective hunches of the cryptographers.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html" rel="bookmark"&gt;Posted on December 3, 2026 at 7:25 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html#comments"&gt;73 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html#comments"&gt;74 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</description>
       <content:encoded>
@@ -444,7 +387,7 @@
 &lt;p&gt;EDITED TO ADD: I just heard from a reliable source that ECC P-256 was broken. (Remember that cryptographers have a different definition of “broken” than normal people do.) I don’t know the details (and they matter), but other things are safe (for now). So that matches the collective hunches of the cryptographers.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html" rel="bookmark"&gt;Posted on December 3, 2026 at 7:25 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html#comments"&gt;73 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html#comments"&gt;74 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html</guid>
@@ -464,7 +407,7 @@
 &lt;p&gt;For spotting police cars, this could be a great companion to a radar detector. A modern police car is loaded with electronics: body cams, dash cams, in-car routers, laptops, fleet telematics, and all the docks and gateways that tie it together. Plenty of that gear is constantly announcing itself over Bluetooth and Wi-Fi so it can pair with everything else. An unmarked Charger can look like any other Charger, but it can’t easily hide that it’s broadcasting like a rolling IT closet.&lt;/p&gt;&lt;/blockquote&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/detecting-police-cars-using-wi-fi-and-bluetooth.html" rel="bookmark"&gt;Posted on December 4, 2026 at 7:02 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/detecting-police-cars-using-wi-fi-and-bluetooth.html#comments"&gt;7 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/detecting-police-cars-using-wi-fi-and-bluetooth.html#comments"&gt;9 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</description>
       <content:encoded>
@@ -477,7 +420,7 @@
 &lt;p&gt;For spotting police cars, this could be a great companion to a radar detector. A modern police car is loaded with electronics: body cams, dash cams, in-car routers, laptops, fleet telematics, and all the docks and gateways that tie it together. Plenty of that gear is constantly announcing itself over Bluetooth and Wi-Fi so it can pair with everything else. An unmarked Charger can look like any other Charger, but it can’t easily hide that it’s broadcasting like a rolling IT closet.&lt;/p&gt;&lt;/blockquote&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/detecting-police-cars-using-wi-fi-and-bluetooth.html" rel="bookmark"&gt;Posted on December 4, 2026 at 7:02 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/detecting-police-cars-using-wi-fi-and-bluetooth.html#comments"&gt;7 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/detecting-police-cars-using-wi-fi-and-bluetooth.html#comments"&gt;9 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/detecting-police-cars-using-wi-fi-and-bluetooth.html</guid>
@@ -495,7 +438,7 @@
 &lt;p&gt;&lt;a href="https://www.schneier.com/blog/archives/2024/06/new-blog-moderation-policy.html"&gt;Blog moderation policy.&lt;/a&gt;&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-in-newfoundland-2.html" rel="bookmark"&gt;Posted on December 4, 2026 at 5:03 PM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-in-newfoundland-2.html#comments"&gt;11 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-in-newfoundland-2.html#comments"&gt;13 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</description>
       <content:encoded>
@@ -506,12 +449,55 @@
 &lt;p&gt;&lt;a href="https://www.schneier.com/blog/archives/2024/06/new-blog-moderation-policy.html"&gt;Blog moderation policy.&lt;/a&gt;&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-in-newfoundland-2.html" rel="bookmark"&gt;Posted on December 4, 2026 at 5:03 PM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-in-newfoundland-2.html#comments"&gt;11 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-in-newfoundland-2.html#comments"&gt;13 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-in-newfoundland-2.html</guid>
       <category>cyber</category>
       <pubDate>Fri, 04 Dec 2026 22:03:12 +0000</pubDate>
+    </item>
+    <item>
+      <title>Privacy Violations in LLMs (2026)</title>
+      <link>https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html</link>
+      <description>
+&lt;div class="article"&gt;
+&lt;h2 class="entry"&gt;Privacy Violations in LLMs&lt;/h2&gt;
+&lt;p&gt;Turns out LLMs regularly &lt;a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens#how-do-canary-tokens-detect-prompt-leaks"&gt;violate privacy&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;We sent nearly two million AI prompts containing unique, trackable secrets to AI providers, then watched where those secrets surfaced. What we found revealed security breaches, prompt theft, and widespread failures to protect customer data.&lt;/p&gt;
+&lt;p&gt;Over a five-month period from July through November 2026, we submitted approximately two million prompts containing unique URLs and canary token credentials to widely used AI services and monitored what happened after inference. Our investigation uncovered three significant findings:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Evidence of provider compromises. We observed activity indicating that data from at least three AI providers was exposed. Our seeded test prompts were used in attempts to access our controlled test systems and canary AWS accounts.
+&lt;li&gt;Unauthorized access to customer prompts by inference marketplace providers. Multiple resellers operating through an AI inference marketplace were able to view and retain customer prompts using standard logging capabilities, without exploiting a vulnerability or bypassing platform controls.
+&lt;li&gt;Failures in privacy and data-handling practices. We observed multiple cases in which providers appeared not to honor customer privacy settings or published policies. Examples included prompts submitted to U.S.-based providers being transmitted to Chinese AI organizations, unique URLs being accessed months after a single inference request, and one seeded link ultimately appearing in an internal company chat in China.&lt;/li&gt;&lt;/li&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Details at the link.&lt;/p&gt;
+&lt;p&gt;News &lt;a href="https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/"&gt;article&lt;/a&gt;.&lt;/p&gt;
+&lt;p class="posted"&gt;
+&lt;a href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html" rel="bookmark"&gt;Posted on December 7, 2026 at 7:03 AM&lt;/a&gt;			•
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html#comments"&gt;9 Comments&lt;/a&gt; &lt;/p&gt;
+
+&lt;/div&gt;</description>
+      <content:encoded>
+&lt;div class="article"&gt;
+&lt;h2 class="entry"&gt;Privacy Violations in LLMs&lt;/h2&gt;
+&lt;p&gt;Turns out LLMs regularly &lt;a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens#how-do-canary-tokens-detect-prompt-leaks"&gt;violate privacy&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;We sent nearly two million AI prompts containing unique, trackable secrets to AI providers, then watched where those secrets surfaced. What we found revealed security breaches, prompt theft, and widespread failures to protect customer data.&lt;/p&gt;
+&lt;p&gt;Over a five-month period from July through November 2026, we submitted approximately two million prompts containing unique URLs and canary token credentials to widely used AI services and monitored what happened after inference. Our investigation uncovered three significant findings:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Evidence of provider compromises. We observed activity indicating that data from at least three AI providers was exposed. Our seeded test prompts were used in attempts to access our controlled test systems and canary AWS accounts.
+&lt;li&gt;Unauthorized access to customer prompts by inference marketplace providers. Multiple resellers operating through an AI inference marketplace were able to view and retain customer prompts using standard logging capabilities, without exploiting a vulnerability or bypassing platform controls.
+&lt;li&gt;Failures in privacy and data-handling practices. We observed multiple cases in which providers appeared not to honor customer privacy settings or published policies. Examples included prompts submitted to U.S.-based providers being transmitted to Chinese AI organizations, unique URLs being accessed months after a single inference request, and one seeded link ultimately appearing in an internal company chat in China.&lt;/li&gt;&lt;/li&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Details at the link.&lt;/p&gt;
+&lt;p&gt;News &lt;a href="https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/"&gt;article&lt;/a&gt;.&lt;/p&gt;
+&lt;p class="posted"&gt;
+&lt;a href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html" rel="bookmark"&gt;Posted on December 7, 2026 at 7:03 AM&lt;/a&gt;			•
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html#comments"&gt;9 Comments&lt;/a&gt; &lt;/p&gt;
+
+&lt;/div&gt;</content:encoded>
+      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html</guid>
+      <category>cyber</category>
+      <pubDate>Mon, 07 Dec 2026 12:03:20 +0000</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
