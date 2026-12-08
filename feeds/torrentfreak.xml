@@ -8,180 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 07:43:48 +0000</lastBuildDate>
-    <pubDate>Tue, 08 Dec 2026 07:43:48 +0000</pubDate>
+    <lastBuildDate>Tue, 08 Dec 2026 20:28:57 +0000</lastBuildDate>
+    <pubDate>Tue, 08 Dec 2026 20:28:57 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Pirate Site Movix’s Source Code Survives Four Rounds of GitHub Takedowns</title>
-      <link>https://torrentfreak.com/pirate-site-movixs-source-code-survives-four-rounds-of-github-takedowns/</link>
-      <description>&lt;img src="https://torrentfreak.com/images/movixfeat-scaled.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/piracy/" property="item" title="Go to the Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    Earlier this year, the source code of pirate streaming site Movix was shared openly on GitHub. This was a thorn in the side of the French rightsholder group ALPA, which has had several copies removed since, including another 38 forks last week, citing a Paris court order. Meanwhile, a fresh copy remains online, with recent updates linked to a user that ALPA repeatedly asked GitHub to ban.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;picture class="alignright size-full wp-image-282105" decoding="async"&gt;
-&lt;source sizes="(max-width: 300px) 100vw, 300px" srcset="https://torrentfreak.com/images/movixlogo.png.webp 417w" type="image/webp"/&gt;
-&lt;img alt="movix logo" decoding="async" height="160" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/movixlogo.png" srcset="https://torrentfreak.com/images/movixlogo.png 417w, https://torrentfreak.com/images/movixlogo-300x160.png 300w, https://torrentfreak.com/images/movixlogo-150x80.png 150w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-In March, a Paris court ordered French Internet providers Orange, SFR, Free and Bouygues Telecom to block Movix, together with 21 other pirate sites.&lt;/p&gt;
-&lt;p&gt;Like many pirate sites, the streaming portal simply moved on to &lt;a href="https://torrentfreak.com/pirate-sites-domain-hopping-habit-undermines-belgiums-new-blocking-order/"&gt;new domain names&lt;/a&gt;. However, Movix also stands out in another way. The code that powers the site is shared openly on &lt;a href="https://github.com/"&gt;GitHub&lt;/a&gt;, for anyone to copy and use.&lt;/p&gt;
-&lt;p&gt;The repository includes the site’s frontend and backend, as well as a browser extension and mobile apps. The README presents Movix as France’s first open source streaming site with an AI twist, adding that it was entirely vibe-coded.&lt;/p&gt;
-&lt;h2&gt;Takedown and Repeat&lt;/h2&gt;
-&lt;p&gt;The shared code didn’t go unnoticed, of course. &lt;a href="https://torrentfreak.com/?p=248283"&gt;ALPA&lt;/a&gt;, the French anti-piracy group whose members include the local arms of major Hollywood studios, the &lt;a href="https://www.motionpictures.org/"&gt;MPA&lt;/a&gt; and music rights group &lt;a href="https://www.sacem.fr/"&gt;SACEM&lt;/a&gt;, has been sending takedown notices to GitHub over the Movix code since March.&lt;/p&gt;
-&lt;p&gt;The first two notices were sent in March and April, targeting Movix repositories uploaded by the same GitHub account. GitHub blocked both repositories at the time. In the second notice ALPA also asked the platform to ban the uploader, but the account is still active today.&lt;/p&gt;
-&lt;p&gt;While the repositories were taken offline, the source code soon resurfaced. A new GitHub account was created two weeks after the April takedown, and archived copies show that it hosted a fresh copy of the code by early May. By late June, the repository had 94 stars and 21 forks.&lt;/p&gt;
-&lt;p&gt;ALPA eventually went after that repository too, sending a new takedown request in September, and GitHub blocked it the next day. That still left the forks online, however, which ALPA eventually targeted last week.&lt;/p&gt;
-&lt;p&gt;“We are now targeting forks which are exact copies,” ALPA writes in its notice, which lists 38 forks. The forks we checked were blocked by GitHub a day later.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;ALPA’s notice&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282108" decoding="async" fetchpriority="high"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/ban-this-user.png.webp 1059w" type="image/webp"/&gt;
-&lt;img alt="ban this user" decoding="async" fetchpriority="high" height="316" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/ban-this-user.png" srcset="https://torrentfreak.com/images/ban-this-user.png 1059w, https://torrentfreak.com/images/ban-this-user-300x158.png 300w, https://torrentfreak.com/images/ban-this-user-600x316.png 600w, https://torrentfreak.com/images/ban-this-user-150x79.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;The notice doesn’t mention any specific movies or TV shows either. ALPA writes that its members own the rights to the titles “listed below”, but there are none mentioned.&lt;/p&gt;
-&lt;p&gt;ALPA also repeats its request to ban the uploader of the September repository, linking it to the March and April copies. Its September notice made the same claim about that second GitHub account, using the exact same words.&lt;/p&gt;
-&lt;p&gt;“This is the third repost from this user […] please ban this user as well,” ALPA’s latest notice reads.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;ALPA’s Movix takedown notices&lt;/em&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;table style="font-size:90%;"&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;Notice&lt;/th&gt;
-&lt;th&gt;Target&lt;/th&gt;
-&lt;th&gt;Blocked by GitHub&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/03/2026-03-26-alpa-2.md"&gt;March 26&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;First Movix repository&lt;/td&gt;
-&lt;td&gt;March 26&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/04/2026-04-14-alpa.md"&gt;April 14&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;Second repository, same account (ban requested)&lt;/td&gt;
-&lt;td&gt;April 14&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/09/2026-09-22-alpa.md"&gt;September 22&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;New repository, second account&lt;/td&gt;
-&lt;td&gt;September 23&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-12-alpa.md"&gt;November 12&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;38 forks&lt;/td&gt;
-&lt;td&gt;November 13*&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;* Date for the forks we checked&lt;/em&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;h2&gt;A Paris Court Order&lt;/h2&gt;
-&lt;p&gt;ALPA’s recent notices point to the blocking order from the Paris Judicial Court. This was issued following a request from several French film industry groups, ordering Internet providers to block 22 pirate sites for 18 months.&lt;/p&gt;
-&lt;p&gt;This order also shows how popular Movix was. According to the evidence presented to the court, the site offered 7,236 movies and 2,956 series without permission.&lt;/p&gt;
-&lt;p&gt;The same evidence, provided by ALPA’s sworn agents, shows that Movix drew more than 387,000 unique French visitors in a single month. That’s more than any of the other 21 sites in that blocking order.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Movix in the court order (translated)&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282107" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/movixorder-translated.png.webp 1005w" type="image/webp"/&gt;
-&lt;img alt="movix order" decoding="async" height="217" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/movixorder-translated.png" srcset="https://torrentfreak.com/images/movixorder-translated.png 1005w, https://torrentfreak.com/images/movixorder-translated-300x108.png 300w, https://torrentfreak.com/images/movixorder-translated-600x217.png 600w, https://torrentfreak.com/images/movixorder-translated-150x54.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;h2&gt;The Code Lives On&lt;/h2&gt;
-&lt;p&gt;ALPA’s Github takedowns removed the targeted repositories, but now the code itself is leading a life of its own. A fresh copy is still online today, under yet another new GitHub account.&lt;/p&gt;
-&lt;p&gt;Data from GitHub shows that both the GitHub account and the repository were created on September 24, less than a day after GitHub blocked the previous version.&lt;/p&gt;
-&lt;p&gt;According to its commit messages, the repository mirrors the full Movix code excluding some private files. The most recent sync was on November 15, which is three days after ALPA’s latest notice. These updates are credited to the GitHub user that ALPA asked GitHub to ban in April.&lt;/p&gt;
-&lt;p&gt;In addition to the code, there is no shortage of full streaming sites using the Movix brand today. Whether ALPA will target these and the new GitHub copy, which already has 21 forks of its own, has yet to be seen.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;ALPA’s latest takedown notice is available on &lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-12-alpa.md"&gt;GitHub&lt;/a&gt;. The Paris court order can be found &lt;a href="https://justice.pappers.fr/decision/b22574e66441df094628658b4962a12dac4df9ce"&gt;here&lt;/a&gt; (in French).&lt;/p&gt;
-&lt;/div&gt;</description>
-      <content:encoded>&lt;img src="https://torrentfreak.com/images/movixfeat-scaled.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/piracy/" property="item" title="Go to the Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    Earlier this year, the source code of pirate streaming site Movix was shared openly on GitHub. This was a thorn in the side of the French rightsholder group ALPA, which has had several copies removed since, including another 38 forks last week, citing a Paris court order. Meanwhile, a fresh copy remains online, with recent updates linked to a user that ALPA repeatedly asked GitHub to ban.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;picture class="alignright size-full wp-image-282105" decoding="async"&gt;
-&lt;source sizes="(max-width: 300px) 100vw, 300px" srcset="https://torrentfreak.com/images/movixlogo.png.webp 417w" type="image/webp"/&gt;
-&lt;img alt="movix logo" decoding="async" height="160" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/movixlogo.png" srcset="https://torrentfreak.com/images/movixlogo.png 417w, https://torrentfreak.com/images/movixlogo-300x160.png 300w, https://torrentfreak.com/images/movixlogo-150x80.png 150w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-In March, a Paris court ordered French Internet providers Orange, SFR, Free and Bouygues Telecom to block Movix, together with 21 other pirate sites.&lt;/p&gt;
-&lt;p&gt;Like many pirate sites, the streaming portal simply moved on to &lt;a href="https://torrentfreak.com/pirate-sites-domain-hopping-habit-undermines-belgiums-new-blocking-order/"&gt;new domain names&lt;/a&gt;. However, Movix also stands out in another way. The code that powers the site is shared openly on &lt;a href="https://github.com/"&gt;GitHub&lt;/a&gt;, for anyone to copy and use.&lt;/p&gt;
-&lt;p&gt;The repository includes the site’s frontend and backend, as well as a browser extension and mobile apps. The README presents Movix as France’s first open source streaming site with an AI twist, adding that it was entirely vibe-coded.&lt;/p&gt;
-&lt;h2&gt;Takedown and Repeat&lt;/h2&gt;
-&lt;p&gt;The shared code didn’t go unnoticed, of course. &lt;a href="https://torrentfreak.com/?p=248283"&gt;ALPA&lt;/a&gt;, the French anti-piracy group whose members include the local arms of major Hollywood studios, the &lt;a href="https://www.motionpictures.org/"&gt;MPA&lt;/a&gt; and music rights group &lt;a href="https://www.sacem.fr/"&gt;SACEM&lt;/a&gt;, has been sending takedown notices to GitHub over the Movix code since March.&lt;/p&gt;
-&lt;p&gt;The first two notices were sent in March and April, targeting Movix repositories uploaded by the same GitHub account. GitHub blocked both repositories at the time. In the second notice ALPA also asked the platform to ban the uploader, but the account is still active today.&lt;/p&gt;
-&lt;p&gt;While the repositories were taken offline, the source code soon resurfaced. A new GitHub account was created two weeks after the April takedown, and archived copies show that it hosted a fresh copy of the code by early May. By late June, the repository had 94 stars and 21 forks.&lt;/p&gt;
-&lt;p&gt;ALPA eventually went after that repository too, sending a new takedown request in September, and GitHub blocked it the next day. That still left the forks online, however, which ALPA eventually targeted last week.&lt;/p&gt;
-&lt;p&gt;“We are now targeting forks which are exact copies,” ALPA writes in its notice, which lists 38 forks. The forks we checked were blocked by GitHub a day later.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;ALPA’s notice&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282108" decoding="async" fetchpriority="high"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/ban-this-user.png.webp 1059w" type="image/webp"/&gt;
-&lt;img alt="ban this user" decoding="async" fetchpriority="high" height="316" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/ban-this-user.png" srcset="https://torrentfreak.com/images/ban-this-user.png 1059w, https://torrentfreak.com/images/ban-this-user-300x158.png 300w, https://torrentfreak.com/images/ban-this-user-600x316.png 600w, https://torrentfreak.com/images/ban-this-user-150x79.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;The notice doesn’t mention any specific movies or TV shows either. ALPA writes that its members own the rights to the titles “listed below”, but there are none mentioned.&lt;/p&gt;
-&lt;p&gt;ALPA also repeats its request to ban the uploader of the September repository, linking it to the March and April copies. Its September notice made the same claim about that second GitHub account, using the exact same words.&lt;/p&gt;
-&lt;p&gt;“This is the third repost from this user […] please ban this user as well,” ALPA’s latest notice reads.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;ALPA’s Movix takedown notices&lt;/em&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;table style="font-size:90%;"&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;Notice&lt;/th&gt;
-&lt;th&gt;Target&lt;/th&gt;
-&lt;th&gt;Blocked by GitHub&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/03/2026-03-26-alpa-2.md"&gt;March 26&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;First Movix repository&lt;/td&gt;
-&lt;td&gt;March 26&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/04/2026-04-14-alpa.md"&gt;April 14&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;Second repository, same account (ban requested)&lt;/td&gt;
-&lt;td&gt;April 14&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/09/2026-09-22-alpa.md"&gt;September 22&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;New repository, second account&lt;/td&gt;
-&lt;td&gt;September 23&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-12-alpa.md"&gt;November 12&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;38 forks&lt;/td&gt;
-&lt;td&gt;November 13*&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;* Date for the forks we checked&lt;/em&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;h2&gt;A Paris Court Order&lt;/h2&gt;
-&lt;p&gt;ALPA’s recent notices point to the blocking order from the Paris Judicial Court. This was issued following a request from several French film industry groups, ordering Internet providers to block 22 pirate sites for 18 months.&lt;/p&gt;
-&lt;p&gt;This order also shows how popular Movix was. According to the evidence presented to the court, the site offered 7,236 movies and 2,956 series without permission.&lt;/p&gt;
-&lt;p&gt;The same evidence, provided by ALPA’s sworn agents, shows that Movix drew more than 387,000 unique French visitors in a single month. That’s more than any of the other 21 sites in that blocking order.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Movix in the court order (translated)&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282107" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/movixorder-translated.png.webp 1005w" type="image/webp"/&gt;
-&lt;img alt="movix order" decoding="async" height="217" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/movixorder-translated.png" srcset="https://torrentfreak.com/images/movixorder-translated.png 1005w, https://torrentfreak.com/images/movixorder-translated-300x108.png 300w, https://torrentfreak.com/images/movixorder-translated-600x217.png 600w, https://torrentfreak.com/images/movixorder-translated-150x54.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;h2&gt;The Code Lives On&lt;/h2&gt;
-&lt;p&gt;ALPA’s Github takedowns removed the targeted repositories, but now the code itself is leading a life of its own. A fresh copy is still online today, under yet another new GitHub account.&lt;/p&gt;
-&lt;p&gt;Data from GitHub shows that both the GitHub account and the repository were created on September 24, less than a day after GitHub blocked the previous version.&lt;/p&gt;
-&lt;p&gt;According to its commit messages, the repository mirrors the full Movix code excluding some private files. The most recent sync was on November 15, which is three days after ALPA’s latest notice. These updates are credited to the GitHub user that ALPA asked GitHub to ban in April.&lt;/p&gt;
-&lt;p&gt;In addition to the code, there is no shortage of full streaming sites using the Movix brand today. Whether ALPA will target these and the new GitHub copy, which already has 21 forks of its own, has yet to be seen.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;ALPA’s latest takedown notice is available on &lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-12-alpa.md"&gt;GitHub&lt;/a&gt;. The Paris court order can be found &lt;a href="https://justice.pappers.fr/decision/b22574e66441df094628658b4962a12dac4df9ce"&gt;here&lt;/a&gt; (in French).&lt;/p&gt;
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://torrentfreak.com/pirate-site-movixs-source-code-survives-four-rounds-of-github-takedowns/</guid>
-      <category>tech</category>
-      <pubDate>Wed, 18 Nov 2026 08:04:56 +0000</pubDate>
-    </item>
     <item>
       <title>Take-Two Targets Hundreds of GTA V Mobile Ports on GitHub Ahead of GTA VI Launch (Update)</title>
       <link>https://torrentfreak.com/take-two-targets-hundreds-of-gta-v-mobile-ports-on-github-ahead-of-gta-vi-launch/</link>
@@ -3363,6 +3192,119 @@ Hollywood studios and their anti-piracy partners do their best to keep pirated c
       <guid isPermaLink="false">https://torrentfreak.com/spains-constitutional-court-wont-hear-challenge-to-laligas-piracy-ip-blocks/</guid>
       <category>tech</category>
       <pubDate>Mon, 07 Dec 2026 08:04:50 +0000</pubDate>
+    </item>
+    <item>
+      <title>Ninth Circuit Temporarily Halts Order to Unmask Anime Recap YouTubers</title>
+      <link>https://torrentfreak.com/ninth-circuit-temporarily-halts-order-to-unmask-anime-recap-youtubers/</link>
+      <description>&lt;img src="https://torrentfreak.com/images/court2-featured.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/piracy/" property="item" title="Go to the Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    A federal appeals court has temporarily put on hold an order allowing KADOKAWA to unmask three South Korean anime recap YouTubers. The Ninth Circuit stepped in two days after a California federal judge refused to pause the unmasking pending appeal. Whether the creators' identities will stay under wraps for longer is now up to the panel that will decide the appeal itself.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;picture class="alignright size-full wp-image-282566" decoding="async" fetchpriority="high"&gt;
+&lt;source sizes="(max-width: 300px) 100vw, 300px" srcset="https://torrentfreak.com/images/kadokawa-logo.png.webp 324w" type="image/webp"/&gt;
+&lt;img alt="kadokawa" decoding="async" fetchpriority="high" height="241" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/kadokawa-logo.png" srcset="https://torrentfreak.com/images/kadokawa-logo.png 324w, https://torrentfreak.com/images/kadokawa-logo-300x241.png 300w, https://torrentfreak.com/images/kadokawa-logo-150x120.png 150w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+Japanese publishing giant &lt;a href="https://en.wikipedia.org/wiki/Kadokawa_Corporation"&gt;KADOKAWA&lt;/a&gt; has a reputation for going after alleged copyright infringers, including YouTubers who narrate recaps of its anime.&lt;/p&gt;
+&lt;p&gt;Earlier this year, the company obtained a DMCA subpoena that requires YouTube to hand over the personal details behind five channels. Three of these are popular recap channels run by South Korean creators, and they are not exactly small. When we checked this week, they had 524,000, 556,000, and 347,000 subscribers.&lt;/p&gt;
+&lt;p&gt;The creators, Bongseop Kim, Woohyuk Yang, and Youngyoon Ko, represent themselves. They argued that their videos are fair use. In July, however, the court &lt;a href="https://torrentfreak.com/court-rejects-fair-use-claim-orders-youtube-to-unmask-anime-recap-channels/"&gt;refused to quash&lt;/a&gt; the subpoena, finding that KADOKAWA had made a prima facie case of infringement.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Bongseop Kim’s channel&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282574" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/anime-kim.png.webp 630w" type="image/webp"/&gt;
+&lt;img alt="kim's channel" decoding="async" height="390" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/anime-kim.png" srcset="https://torrentfreak.com/images/anime-kim.png 630w, https://torrentfreak.com/images/anime-kim-300x195.png 300w, https://torrentfreak.com/images/anime-kim-600x390.png 600w, https://torrentfreak.com/images/anime-kim-150x98.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;The creators’ names are no secret, as they signed their court filings themselves. However, the subpoena goes much further. It asks YouTube for all addresses, email addresses, and phone numbers registered to the accounts, the names and billing addresses linked to their payment methods, and IP-address logs.&lt;/p&gt;
+&lt;p&gt;Interestingly, KADOKAWA does allow some anime clips to appear on YouTube. Last year, it &lt;a href="https://gamebiz.jp/news/409821"&gt;published guidelines&lt;/a&gt; that allow clips and commentary videos for four new shows. This is not a carte blanche, as creators still have to abide by several restrictions. Also, the anime titles in this case are not on that greenlist.&lt;/p&gt;
+&lt;h2&gt;Google Waits, Judge Won’t Pause&lt;/h2&gt;
+&lt;p&gt;The creators appealed and asked Judge Trina L. Thompson to pause the unmasking in the meantime. In response, Google told the creators it would wait for the court’s ruling before sharing any information or taking other action.&lt;/p&gt;
+&lt;p&gt;That ruling eventually took more than four months. On December 2, Judge Thompson denied the stay.&lt;/p&gt;
+&lt;p&gt;The creators’ main argument was that disclosure of their full identities can’t be undone. However, the judge noted that she had already weighed that concern in July. A late attempt to bolster their Korean-language evidence, which the court had refused to admit, didn’t help either, as the judge wrote that “now is not the time to submit new, compliant evidence.”&lt;/p&gt;
+&lt;h2&gt;Ninth Circuit Steps In&lt;/h2&gt;
+&lt;p&gt;With the district court ruling in, the creators feared that Google could hand over their details before the appeal was heard, so they didn’t waste any time and filed an emergency motion at the Ninth Circuit the same day.&lt;/p&gt;
+&lt;p&gt;One of their main arguments is that Judge Thompson didn’t adequately explain why KADOKAWA’s need for their names outweighs their First Amendment right to speak anonymously. The judge says her broader analysis covered this. The conclusion itself, however, is just one sentence.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;One sentence&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/kado-balance.png"&gt;&lt;picture class="alignnone size-full wp-image-282570" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/kado-balance.png.webp 1338w" type="image/webp"/&gt;
+&lt;img alt="One sentence" decoding="async" height="150" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/kado-balance.png" srcset="https://torrentfreak.com/images/kado-balance.png 1338w, https://torrentfreak.com/images/kado-balance-300x75.png 300w, https://torrentfreak.com/images/kado-balance-600x150.png 600w, https://torrentfreak.com/images/kado-balance-150x38.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;The stakes aren’t equal either, the creators argue. If KADOKAWA prevails later, it may still get the names. If the creators win after being unmasked, their anonymity is gone for good.&lt;/p&gt;
+&lt;p&gt;“Granting a stay would not establish a categorical rule that anonymous internet users may prevent copyright enforcement simply by filing an appeal,” the motion adds.&lt;/p&gt;
+&lt;p&gt;KADOKAWA sees things differently. In its August opposition to the earlier stay request, the company described the loss of anonymity as the routine consequence of a lawful identification subpoena.&lt;/p&gt;
+&lt;p&gt;“Movants have placed their identity at issue by uploading infringing content to a major social media platform,” KADOKAWA wrote.&lt;/p&gt;
+&lt;h2&gt;Temporarily Stayed&lt;/h2&gt;
+&lt;p&gt;On December 4, Ninth Circuit Judges Jay Bybee and Kenneth Lee granted the creators’ request for an administrative stay. The July order is now “temporarily stayed pending further order to preserve the status quo.”&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Temporarily stayed&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/ca9-kado-stay.png"&gt;&lt;picture class="alignnone size-full wp-image-282569" decoding="async" loading="lazy"&gt;
+&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/ca9-kado-stay.png.webp 1360w" type="image/webp"/&gt;
+&lt;img alt="Temporarily stayed" decoding="async" height="340" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/ca9-kado-stay.png" srcset="https://torrentfreak.com/images/ca9-kado-stay.png 1360w, https://torrentfreak.com/images/ca9-kado-stay-300x170.png 300w, https://torrentfreak.com/images/ca9-kado-stay-600x340.png 600w, https://torrentfreak.com/images/ca9-kado-stay-150x85.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;That doesn’t mean the creators have won. The administrative stay is just a delay, while the court decides whether a longer pause is needed in this case. &lt;/p&gt;
+&lt;p&gt;That decision will be made by the panel that will also rule on the appeal. KADOKAWA’s response to this stay request and the creators’ optional reply are due later this month. For now, the additional personal information on three YouTubers remains under wraps.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;A copy of the Ninth Circuit’s administrative stay order is available &lt;a href="https://torrentfreak.com/images/ca9-kado-staygranted.pdf"&gt;here (pdf)&lt;/a&gt;. Judge Thompson’s order denying the creators’ stay request can be found &lt;a href="https://torrentfreak.com/images/kado-staydenied.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</description>
+      <content:encoded>&lt;img src="https://torrentfreak.com/images/court2-featured.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/piracy/" property="item" title="Go to the Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    A federal appeals court has temporarily put on hold an order allowing KADOKAWA to unmask three South Korean anime recap YouTubers. The Ninth Circuit stepped in two days after a California federal judge refused to pause the unmasking pending appeal. Whether the creators' identities will stay under wraps for longer is now up to the panel that will decide the appeal itself.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;picture class="alignright size-full wp-image-282566" decoding="async" fetchpriority="high"&gt;
+&lt;source sizes="(max-width: 300px) 100vw, 300px" srcset="https://torrentfreak.com/images/kadokawa-logo.png.webp 324w" type="image/webp"/&gt;
+&lt;img alt="kadokawa" decoding="async" fetchpriority="high" height="241" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/kadokawa-logo.png" srcset="https://torrentfreak.com/images/kadokawa-logo.png 324w, https://torrentfreak.com/images/kadokawa-logo-300x241.png 300w, https://torrentfreak.com/images/kadokawa-logo-150x120.png 150w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+Japanese publishing giant &lt;a href="https://en.wikipedia.org/wiki/Kadokawa_Corporation"&gt;KADOKAWA&lt;/a&gt; has a reputation for going after alleged copyright infringers, including YouTubers who narrate recaps of its anime.&lt;/p&gt;
+&lt;p&gt;Earlier this year, the company obtained a DMCA subpoena that requires YouTube to hand over the personal details behind five channels. Three of these are popular recap channels run by South Korean creators, and they are not exactly small. When we checked this week, they had 524,000, 556,000, and 347,000 subscribers.&lt;/p&gt;
+&lt;p&gt;The creators, Bongseop Kim, Woohyuk Yang, and Youngyoon Ko, represent themselves. They argued that their videos are fair use. In July, however, the court &lt;a href="https://torrentfreak.com/court-rejects-fair-use-claim-orders-youtube-to-unmask-anime-recap-channels/"&gt;refused to quash&lt;/a&gt; the subpoena, finding that KADOKAWA had made a prima facie case of infringement.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Bongseop Kim’s channel&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282574" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/anime-kim.png.webp 630w" type="image/webp"/&gt;
+&lt;img alt="kim's channel" decoding="async" height="390" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/anime-kim.png" srcset="https://torrentfreak.com/images/anime-kim.png 630w, https://torrentfreak.com/images/anime-kim-300x195.png 300w, https://torrentfreak.com/images/anime-kim-600x390.png 600w, https://torrentfreak.com/images/anime-kim-150x98.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;The creators’ names are no secret, as they signed their court filings themselves. However, the subpoena goes much further. It asks YouTube for all addresses, email addresses, and phone numbers registered to the accounts, the names and billing addresses linked to their payment methods, and IP-address logs.&lt;/p&gt;
+&lt;p&gt;Interestingly, KADOKAWA does allow some anime clips to appear on YouTube. Last year, it &lt;a href="https://gamebiz.jp/news/409821"&gt;published guidelines&lt;/a&gt; that allow clips and commentary videos for four new shows. This is not a carte blanche, as creators still have to abide by several restrictions. Also, the anime titles in this case are not on that greenlist.&lt;/p&gt;
+&lt;h2&gt;Google Waits, Judge Won’t Pause&lt;/h2&gt;
+&lt;p&gt;The creators appealed and asked Judge Trina L. Thompson to pause the unmasking in the meantime. In response, Google told the creators it would wait for the court’s ruling before sharing any information or taking other action.&lt;/p&gt;
+&lt;p&gt;That ruling eventually took more than four months. On December 2, Judge Thompson denied the stay.&lt;/p&gt;
+&lt;p&gt;The creators’ main argument was that disclosure of their full identities can’t be undone. However, the judge noted that she had already weighed that concern in July. A late attempt to bolster their Korean-language evidence, which the court had refused to admit, didn’t help either, as the judge wrote that “now is not the time to submit new, compliant evidence.”&lt;/p&gt;
+&lt;h2&gt;Ninth Circuit Steps In&lt;/h2&gt;
+&lt;p&gt;With the district court ruling in, the creators feared that Google could hand over their details before the appeal was heard, so they didn’t waste any time and filed an emergency motion at the Ninth Circuit the same day.&lt;/p&gt;
+&lt;p&gt;One of their main arguments is that Judge Thompson didn’t adequately explain why KADOKAWA’s need for their names outweighs their First Amendment right to speak anonymously. The judge says her broader analysis covered this. The conclusion itself, however, is just one sentence.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;One sentence&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/kado-balance.png"&gt;&lt;picture class="alignnone size-full wp-image-282570" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/kado-balance.png.webp 1338w" type="image/webp"/&gt;
+&lt;img alt="One sentence" decoding="async" height="150" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/kado-balance.png" srcset="https://torrentfreak.com/images/kado-balance.png 1338w, https://torrentfreak.com/images/kado-balance-300x75.png 300w, https://torrentfreak.com/images/kado-balance-600x150.png 600w, https://torrentfreak.com/images/kado-balance-150x38.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;The stakes aren’t equal either, the creators argue. If KADOKAWA prevails later, it may still get the names. If the creators win after being unmasked, their anonymity is gone for good.&lt;/p&gt;
+&lt;p&gt;“Granting a stay would not establish a categorical rule that anonymous internet users may prevent copyright enforcement simply by filing an appeal,” the motion adds.&lt;/p&gt;
+&lt;p&gt;KADOKAWA sees things differently. In its August opposition to the earlier stay request, the company described the loss of anonymity as the routine consequence of a lawful identification subpoena.&lt;/p&gt;
+&lt;p&gt;“Movants have placed their identity at issue by uploading infringing content to a major social media platform,” KADOKAWA wrote.&lt;/p&gt;
+&lt;h2&gt;Temporarily Stayed&lt;/h2&gt;
+&lt;p&gt;On December 4, Ninth Circuit Judges Jay Bybee and Kenneth Lee granted the creators’ request for an administrative stay. The July order is now “temporarily stayed pending further order to preserve the status quo.”&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Temporarily stayed&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/ca9-kado-stay.png"&gt;&lt;picture class="alignnone size-full wp-image-282569" decoding="async" loading="lazy"&gt;
+&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/ca9-kado-stay.png.webp 1360w" type="image/webp"/&gt;
+&lt;img alt="Temporarily stayed" decoding="async" height="340" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/ca9-kado-stay.png" srcset="https://torrentfreak.com/images/ca9-kado-stay.png 1360w, https://torrentfreak.com/images/ca9-kado-stay-300x170.png 300w, https://torrentfreak.com/images/ca9-kado-stay-600x340.png 600w, https://torrentfreak.com/images/ca9-kado-stay-150x85.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;That doesn’t mean the creators have won. The administrative stay is just a delay, while the court decides whether a longer pause is needed in this case. &lt;/p&gt;
+&lt;p&gt;That decision will be made by the panel that will also rule on the appeal. KADOKAWA’s response to this stay request and the creators’ optional reply are due later this month. For now, the additional personal information on three YouTubers remains under wraps.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;A copy of the Ninth Circuit’s administrative stay order is available &lt;a href="https://torrentfreak.com/images/ca9-kado-staygranted.pdf"&gt;here (pdf)&lt;/a&gt;. Judge Thompson’s order denying the creators’ stay request can be found &lt;a href="https://torrentfreak.com/images/kado-staydenied.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <guid isPermaLink="false">https://torrentfreak.com/ninth-circuit-temporarily-halts-order-to-unmask-anime-recap-youtubers/</guid>
+      <category>tech</category>
+      <pubDate>Tue, 08 Dec 2026 09:55:51 +0000</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
