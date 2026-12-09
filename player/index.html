@@ -283,7 +283,6 @@
             </div>
         </div>
         <form class="manual" id="manual" method="get" autocomplete="off">
-            <span class="manual-hint" id="manualHint"></span>
             <label>TMDb <input name="tmdb" inputmode="numeric" pattern="\d*" placeholder="1038392"></label>
             <label>IMDb <input name="imdb" pattern="(tt)?\d+" placeholder="tt22898462"></label>
             <label>Type
@@ -732,13 +731,6 @@
             // this reads a TMDb URL from the field, or from the clipboard when the
             // field is empty, and converts it into player parameters.
             const grab = async () => {
-                fields.tmdb.value = '';
-                fields.imdb.value = '';
-                fields.season.value = '';
-                fields.episode.value = '';
-                fields.type.value = 'movie';
-                syncEpisodeFields();
-
                 let raw = fields.pageurl.value.trim();
                 let copied = false;
                 if (!raw) {
@@ -752,12 +744,21 @@
                         hint.textContent = 'Clipboard unreadable - paste the TMDb page URL instead.';
                         return;
                     }
+                    // Show what was read so the user can see/confirm it.
                     fields.pageurl.value = raw;
                     copied = true;
                 }
 
                 const found = parseTmdbPageUrl(raw);
                 if (!found || !found.tmdb) {
+                    // Keep the pasted/typed value visible, but clear stale ids so
+                    // the form doesn't show a mixed old/new state.
+                    fields.tmdb.value = '';
+                    fields.imdb.value = '';
+                    fields.season.value = '';
+                    fields.episode.value = '';
+                    fields.type.value = 'movie';
+                    syncEpisodeFields();
                     hint.textContent = !raw
                         ? 'Nothing to read — paste or copy a TMDb page URL first.'
                         : (isTmdbUrl(raw)
@@ -765,6 +766,15 @@
                             : 'Not a TMDb movie or TV page URL.');
                     return;
                 }
+
+                // Clear stale ids, then fill only what the URL carries.
+                fields.tmdb.value = '';
+                fields.imdb.value = '';
+                fields.season.value = '';
+                fields.episode.value = '';
+                fields.type.value = 'movie';
+                syncEpisodeFields();
+
                 rememberTitleFromPage(found, '', raw);
                 const query = playerQuery(found);
                 fields.tmdb.value = found.tmdb;
