@@ -8,200 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 10:25:52 +0000</lastBuildDate>
-    <pubDate>Wed, 09 Dec 2026 10:25:52 +0000</pubDate>
+    <lastBuildDate>Wed, 09 Dec 2026 20:59:52 +0000</lastBuildDate>
+    <pubDate>Wed, 09 Dec 2026 20:59:52 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Take-Two Targets Hundreds of GTA V Mobile Ports on GitHub Ahead of GTA VI Launch (Update)</title>
-      <link>https://torrentfreak.com/take-two-targets-hundreds-of-gta-v-mobile-ports-on-github-ahead-of-gta-vi-launch/</link>
-      <description>&lt;img src="https://torrentfreak.com/images/gta6f.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/piracy/" property="item" title="Go to the Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    Just hours ahead of the Grand Theft Auto VI launch, GitHub published four takedown notices from Take-Two, targeting unofficial GTA V ports for iPhone, Mac and Android. The notices also cover hundreds of forks, and the main repositories are now offline. Notably, only one of the four notices says that a repository actually hosted an infringing copy of the game.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="GTA 5 logo" class="alignright size-large wp-image-282168" decoding="async" fetchpriority="high" height="273" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/gta5-1-600x547.png" srcset="https://torrentfreak.com/images/gta5-1-600x547.png 600w, https://torrentfreak.com/images/gta5-1-300x273.png 300w, https://torrentfreak.com/images/gta5-1-150x137.png 150w, https://torrentfreak.com/images/gta5-1.png 746w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;After a series of delays, &lt;a href="https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026"&gt;Grand Theft Auto VI&lt;/a&gt; finally goes on sale today, more than thirteen years after its predecessor came out.&lt;/p&gt;
-&lt;p&gt;While fans count down the final hours, &lt;a href="https://en.wikipedia.org/wiki/Take-Two_Interactive"&gt;Take-Two Interactive&lt;/a&gt; is still busy with GTA V.&lt;/p&gt;
-&lt;p&gt;Yesterday, GitHub published four takedown notices from the company, targeting unofficial ports of the 2013 game that allow it to run on iPhones, Macs, Android phones and Windows PCs.&lt;/p&gt;
-&lt;p&gt;These ports trace back to early October, when GTA V suddenly became playable in a regular web browser. An unofficial port of the game at playgta5.com went viral on social media. That didn’t last, as the website disappeared within hours.&lt;/p&gt;
-&lt;p&gt;At the time, &lt;a href="https://beebom.com/rockstar-shuts-down-free-gta-5-browser-port/"&gt;press reports&lt;/a&gt; credited Rockstar and Take-Two with the removal, but &lt;a href="https://godisageek.com/2026/10/gta-v-browser-port-pulled/"&gt;neither company commented&lt;/a&gt; on it. &lt;a href="https://games.gg/news/rockstar-shuts-down-gta5-browser-port/"&gt;Reports&lt;/a&gt; that the port was built with help from leaked GTA V source code have not been confirmed either.&lt;/p&gt;
-&lt;p&gt;While the port was shot down in hours, the genie was out of the bottle and the WebAssembly build of the game lived on. Within days, developers turned this into native apps for Apple devices and Android phones, which were widely shared on GitHub.&lt;/p&gt;
-&lt;h2&gt;Four Notices, Hundreds of Forks&lt;/h2&gt;
-&lt;p&gt;The notices, sent by Rockstar’s parent company Take-Two, target four projects. These are the iOS and macOS port Muguet, the multi-platform runtime glue5, the Android port gta5mobile-android, and three repositories from the developer behind PlayGTA5.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;According to Take-Two’s DMCA notices&lt;/em&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;table style="font-size:90%;"&gt;
-&lt;tr&gt;
-&lt;th&gt;Project (links to notice)&lt;/th&gt;
-&lt;th&gt;Platforms&lt;/th&gt;
-&lt;th&gt;Forks (per Take-Two)&lt;/th&gt;
-&lt;th&gt;Alleged infringement&lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-18-take-two.md"&gt;Muguet&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;iOS, macOS&lt;/td&gt;
-&lt;td&gt;263&lt;/td&gt;
-&lt;td&gt;Infringes and facilitates infringement; “bring your own files” disclaimer&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-18-take-two-4.md"&gt;glue5&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;iOS, macOS, Android, Windows&lt;/td&gt;
-&lt;td&gt;349&lt;/td&gt;
-&lt;td&gt;Build workflow on GitHub; streaming of roughly 20 GB of game files&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-18-take-two-2.md"&gt;gta5mobile-android&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;Android&lt;/td&gt;
-&lt;td&gt;14 or 16 (18 repositories listed)&lt;/td&gt;
-&lt;td&gt;APK downloads and tools to load and run the game&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-18-take-two-3.md"&gt;PlayGTA5, gtav-mobile, playgta5-enhanced&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;Browser, Android, iOS&lt;/td&gt;
-&lt;td&gt;Not stated&lt;/td&gt;
-&lt;td&gt;Full game (21.2 GB) offered in a GitHub release&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/table&gt;
-&lt;p&gt;In the Muguet notice, Take-Two quotes the project’s own instructions, which tell users to supply their own game files.&lt;/p&gt;
-&lt;p&gt;“Because I care about me not getting sued, you will need your own copy,” the developer wrote, according to the notice. Take-Two reads this as a confirmation that the developer is aware of potential copyright concerns. “That statement expresses awareness of Take-Two’s rights and what they are facilitating,” the notice adds.&lt;/p&gt;
-&lt;p&gt;The PlayGTA5 notice goes further. According to Take-Two, a release published in the PlayGTA5 repository on October 9 offered the full game, which totals 21.2 GB.&lt;/p&gt;
-&lt;p&gt;Before the takedown, the repository’s README file also mentioned that the game data was included in its GitHub release downloads, explaining that some files were too large for regular commits. The developer archived the repository on October 15.&lt;/p&gt;
-&lt;p&gt;In addition to the main repositories, Take-Two also asks GitHub to disable all their forks, including 263 Muguet forks and 349 glue5 forks by its own count. GitHub’s published notices don’t say how many repositories it processed, but it’s likely several hundred.&lt;/p&gt;
-&lt;p&gt;When we checked this morning, the Muguet, glue5 and PlayGTA5 repositories, as well as the copies and forks we’ve seen, all showed a DMCA takedown “unavailable” message. The first gta5mobile-android repository listed in the notice now returns a ‘page not found’ error, which typically means that the developer took it offline of made it private.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Unavailable&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282162" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/muguet.png.webp 956w" type="image/webp"/&gt;
-&lt;img alt="unavailable" decoding="async" height="353" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/muguet.png" srcset="https://torrentfreak.com/images/muguet.png 956w, https://torrentfreak.com/images/muguet-300x176.png 300w, https://torrentfreak.com/images/muguet-600x353.png 600w, https://torrentfreak.com/images/muguet-150x88.png 150w, https://torrentfreak.com/images/muguet-220x130.png 220w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;“This repository is currently disabled due to a DMCA takedown notice,” the messages &lt;a href="https://github.com/c22dev/muguet"&gt;read&lt;/a&gt;, adding that developers “have the right to file a counter notice and have the repository reinstated.”&lt;/p&gt;
-&lt;h2&gt;‘Bring Your Own’ Disclaimers&lt;/h2&gt;
-&lt;p&gt;The Muguet, glue5 and gta5mobile-android projects all relied on users supplying the game files themselves. The ‘own copy’ in question is the data of the unofficial web port, not a regular PC or console installation.&lt;/p&gt;
-&lt;p&gt;The PlayGTA5 case aside, the notices don’t claim that the targeted repositories host Take-Two’s code or game files. Instead, they say that the projects infringe, and that they facilitate copyright infringement.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;GitHub Takedown&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;img alt="takedown" class="alignnone size-full wp-image-282175" decoding="async" height="280" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/mudtakedown.png" srcset="https://torrentfreak.com/images/mudtakedown.png 989w, https://torrentfreak.com/images/mudtakedown-300x140.png 300w, https://torrentfreak.com/images/mudtakedown-600x280.png 600w, https://torrentfreak.com/images/mudtakedown-150x70.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;Take-Two’s notice against glue5 is more detailed. It describes a GitHub build process that turns the web build users provide into apps, and a streaming option that can transfer roughly 20 GB of game files, including a “Download the whole game” feature.&lt;/p&gt;
-&lt;p&gt;According to Take-Two, the disclaimers aren’t enough. All four notices make this point, and two of them use the same words: “bring your own” disclaimers “do not automatically shield developers from secondary copyright liability where their conduct knowingly facilitates infringement.”&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Bring your own files&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;img alt="bring your own" class="alignnone size-full wp-image-282174" decoding="async" height="236" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/bto.png" srcset="https://torrentfreak.com/images/bto.png 1025w, https://torrentfreak.com/images/bto-300x118.png 300w, https://torrentfreak.com/images/bto-600x236.png 600w, https://torrentfreak.com/images/bto-150x59.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;h2&gt;One Port Survives&lt;/h2&gt;
-&lt;p&gt;Not all GTA V ports were targeted. The 5★ Port, which runs the same web build on iPhones and Macs, went offline in late October, according to &lt;a href="https://portedgames.com/gta-5-iphone/"&gt;PortedGames&lt;/a&gt;. It returned in early November and was still online this morning. However, the project no longer offers a way to build the app through GitHub’s workflow system.&lt;/p&gt;
-&lt;p&gt;The project’s README even invites rights holders to get in touch by email, promising that the repository will be removed promptly.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Not Affiliated&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282177" decoding="async" loading="lazy"&gt;
-&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/rightsholderg.png.webp 832w" type="image/webp"/&gt;
-&lt;img alt="rightsholders" decoding="async" height="102" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/rightsholderg.png" srcset="https://torrentfreak.com/images/rightsholderg.png 832w, https://torrentfreak.com/images/rightsholderg-300x51.png 300w, https://torrentfreak.com/images/rightsholderg-600x102.png 600w, https://torrentfreak.com/images/rightsholderg-150x26.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;For the targeted developers, not everything is lost. They can file a DMCA counter-notice, after which GitHub has to restore the code, unless Take-Two takes the matter to court.&lt;/p&gt;
-&lt;p&gt;That has worked before. When the developers of the GTA multiplayer mod Multi Theft Auto disputed a takedown notice reportedly sent by Take-Two last December, no lawsuit followed and &lt;a href="https://torrentfreak.com/github-restores-repo-of-gta-mod-multi-theft-auto-after-take-two-fails-to-sue/"&gt;GitHub restored the repository&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;However, a counter-notice also &lt;a href="https://torrentfreak.com/reverse-engineered-gta-code-back-online-after-dmca-counter-notice-210628/"&gt;brought the reverse-engineered GTA code re3 back&lt;/a&gt; in 2021. A few months later, Take-Two &lt;a href="https://torrentfreak.com/take-two-sues-enthusiasts-behind-gta-fan-projects-re3-revc-210903/"&gt;sued its developers&lt;/a&gt;, partly over the counter-notices themselves.&lt;/p&gt;
-&lt;p&gt;The notices, which GitHub published a day before the release of GTA VI, don’t explain the timing. Whether it’s a coincidence or not is unknown, but Take-Two clearly sees them a threat.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;Take-Two’s four DMCA notices are available on GitHub and linked in the table above.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Update December 2:&lt;/strong&gt; Take-Two has since turned its GitHub campaign to GTA VI itself. On November 24, GitHub processed a &lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md"&gt;takedown notice&lt;/a&gt; against Leonida, a project that described itself as a native PC recompilation of the Xbox version of the game. Because Take-Two also targeted its forks, the takedown applied to a network of 3,007 repositories.&lt;/p&gt;
-&lt;p&gt;According to Take-Two, stolen files from an Xbox Series build of GTA VI were publicly distributed on November 20, and Leonida launched a day later. The company once again rejects the ‘bring your own files’ defense. Given the timing and the project’s focus on GTA, the files users are told to supply can only be the leaked ones, Take-Two argues, calling the disclaimer “intentionally misleading.”&lt;/p&gt;
-&lt;p&gt;On December 1, GitHub published eleven more notices from the company. Ten of these target GTA VI port and recompilation projects, including several versions of VIctory, and together with their forks they cover roughly 7,850 repositories. The eleventh targets a recreation of ‘Street Trash 3 Dezombifier’, an arcade game that appears within GTA VI.&lt;/p&gt;
-&lt;p&gt;In the new notices, Take-Two says that both Xbox and PlayStation 5 builds of the game have been leaked since around November 20. It also claims that the projects facilitate the circumvention of technical protection measures, which is prohibited under Section 1201 of the DMCA.&lt;/p&gt;
-&lt;p&gt;GitHub wasn’t convinced by that last part. On nine of the ten notices, it adds that it “did not find sufficient information to determine a valid anti-circumvention claim.” The repositories were taken down nonetheless, as GitHub found that the notices contained other valid copyright claims.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;The eleven December 1 notices are available in &lt;a href="https://github.com/github/dmca/tree/master/2026/12"&gt;GitHub’s DMCA repository&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;
-&lt;/div&gt;</description>
-      <content:encoded>&lt;img src="https://torrentfreak.com/images/gta6f.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/piracy/" property="item" title="Go to the Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    Just hours ahead of the Grand Theft Auto VI launch, GitHub published four takedown notices from Take-Two, targeting unofficial GTA V ports for iPhone, Mac and Android. The notices also cover hundreds of forks, and the main repositories are now offline. Notably, only one of the four notices says that a repository actually hosted an infringing copy of the game.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="GTA 5 logo" class="alignright size-large wp-image-282168" decoding="async" fetchpriority="high" height="273" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/gta5-1-600x547.png" srcset="https://torrentfreak.com/images/gta5-1-600x547.png 600w, https://torrentfreak.com/images/gta5-1-300x273.png 300w, https://torrentfreak.com/images/gta5-1-150x137.png 150w, https://torrentfreak.com/images/gta5-1.png 746w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;After a series of delays, &lt;a href="https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026"&gt;Grand Theft Auto VI&lt;/a&gt; finally goes on sale today, more than thirteen years after its predecessor came out.&lt;/p&gt;
-&lt;p&gt;While fans count down the final hours, &lt;a href="https://en.wikipedia.org/wiki/Take-Two_Interactive"&gt;Take-Two Interactive&lt;/a&gt; is still busy with GTA V.&lt;/p&gt;
-&lt;p&gt;Yesterday, GitHub published four takedown notices from the company, targeting unofficial ports of the 2013 game that allow it to run on iPhones, Macs, Android phones and Windows PCs.&lt;/p&gt;
-&lt;p&gt;These ports trace back to early October, when GTA V suddenly became playable in a regular web browser. An unofficial port of the game at playgta5.com went viral on social media. That didn’t last, as the website disappeared within hours.&lt;/p&gt;
-&lt;p&gt;At the time, &lt;a href="https://beebom.com/rockstar-shuts-down-free-gta-5-browser-port/"&gt;press reports&lt;/a&gt; credited Rockstar and Take-Two with the removal, but &lt;a href="https://godisageek.com/2026/10/gta-v-browser-port-pulled/"&gt;neither company commented&lt;/a&gt; on it. &lt;a href="https://games.gg/news/rockstar-shuts-down-gta5-browser-port/"&gt;Reports&lt;/a&gt; that the port was built with help from leaked GTA V source code have not been confirmed either.&lt;/p&gt;
-&lt;p&gt;While the port was shot down in hours, the genie was out of the bottle and the WebAssembly build of the game lived on. Within days, developers turned this into native apps for Apple devices and Android phones, which were widely shared on GitHub.&lt;/p&gt;
-&lt;h2&gt;Four Notices, Hundreds of Forks&lt;/h2&gt;
-&lt;p&gt;The notices, sent by Rockstar’s parent company Take-Two, target four projects. These are the iOS and macOS port Muguet, the multi-platform runtime glue5, the Android port gta5mobile-android, and three repositories from the developer behind PlayGTA5.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;According to Take-Two’s DMCA notices&lt;/em&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;table style="font-size:90%;"&gt;
-&lt;tr&gt;
-&lt;th&gt;Project (links to notice)&lt;/th&gt;
-&lt;th&gt;Platforms&lt;/th&gt;
-&lt;th&gt;Forks (per Take-Two)&lt;/th&gt;
-&lt;th&gt;Alleged infringement&lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-18-take-two.md"&gt;Muguet&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;iOS, macOS&lt;/td&gt;
-&lt;td&gt;263&lt;/td&gt;
-&lt;td&gt;Infringes and facilitates infringement; “bring your own files” disclaimer&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-18-take-two-4.md"&gt;glue5&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;iOS, macOS, Android, Windows&lt;/td&gt;
-&lt;td&gt;349&lt;/td&gt;
-&lt;td&gt;Build workflow on GitHub; streaming of roughly 20 GB of game files&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-18-take-two-2.md"&gt;gta5mobile-android&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;Android&lt;/td&gt;
-&lt;td&gt;14 or 16 (18 repositories listed)&lt;/td&gt;
-&lt;td&gt;APK downloads and tools to load and run the game&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-18-take-two-3.md"&gt;PlayGTA5, gtav-mobile, playgta5-enhanced&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;Browser, Android, iOS&lt;/td&gt;
-&lt;td&gt;Not stated&lt;/td&gt;
-&lt;td&gt;Full game (21.2 GB) offered in a GitHub release&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/table&gt;
-&lt;p&gt;In the Muguet notice, Take-Two quotes the project’s own instructions, which tell users to supply their own game files.&lt;/p&gt;
-&lt;p&gt;“Because I care about me not getting sued, you will need your own copy,” the developer wrote, according to the notice. Take-Two reads this as a confirmation that the developer is aware of potential copyright concerns. “That statement expresses awareness of Take-Two’s rights and what they are facilitating,” the notice adds.&lt;/p&gt;
-&lt;p&gt;The PlayGTA5 notice goes further. According to Take-Two, a release published in the PlayGTA5 repository on October 9 offered the full game, which totals 21.2 GB.&lt;/p&gt;
-&lt;p&gt;Before the takedown, the repository’s README file also mentioned that the game data was included in its GitHub release downloads, explaining that some files were too large for regular commits. The developer archived the repository on October 15.&lt;/p&gt;
-&lt;p&gt;In addition to the main repositories, Take-Two also asks GitHub to disable all their forks, including 263 Muguet forks and 349 glue5 forks by its own count. GitHub’s published notices don’t say how many repositories it processed, but it’s likely several hundred.&lt;/p&gt;
-&lt;p&gt;When we checked this morning, the Muguet, glue5 and PlayGTA5 repositories, as well as the copies and forks we’ve seen, all showed a DMCA takedown “unavailable” message. The first gta5mobile-android repository listed in the notice now returns a ‘page not found’ error, which typically means that the developer took it offline of made it private.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Unavailable&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282162" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/muguet.png.webp 956w" type="image/webp"/&gt;
-&lt;img alt="unavailable" decoding="async" height="353" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/muguet.png" srcset="https://torrentfreak.com/images/muguet.png 956w, https://torrentfreak.com/images/muguet-300x176.png 300w, https://torrentfreak.com/images/muguet-600x353.png 600w, https://torrentfreak.com/images/muguet-150x88.png 150w, https://torrentfreak.com/images/muguet-220x130.png 220w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;“This repository is currently disabled due to a DMCA takedown notice,” the messages &lt;a href="https://github.com/c22dev/muguet"&gt;read&lt;/a&gt;, adding that developers “have the right to file a counter notice and have the repository reinstated.”&lt;/p&gt;
-&lt;h2&gt;‘Bring Your Own’ Disclaimers&lt;/h2&gt;
-&lt;p&gt;The Muguet, glue5 and gta5mobile-android projects all relied on users supplying the game files themselves. The ‘own copy’ in question is the data of the unofficial web port, not a regular PC or console installation.&lt;/p&gt;
-&lt;p&gt;The PlayGTA5 case aside, the notices don’t claim that the targeted repositories host Take-Two’s code or game files. Instead, they say that the projects infringe, and that they facilitate copyright infringement.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;GitHub Takedown&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;img alt="takedown" class="alignnone size-full wp-image-282175" decoding="async" height="280" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/mudtakedown.png" srcset="https://torrentfreak.com/images/mudtakedown.png 989w, https://torrentfreak.com/images/mudtakedown-300x140.png 300w, https://torrentfreak.com/images/mudtakedown-600x280.png 600w, https://torrentfreak.com/images/mudtakedown-150x70.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;Take-Two’s notice against glue5 is more detailed. It describes a GitHub build process that turns the web build users provide into apps, and a streaming option that can transfer roughly 20 GB of game files, including a “Download the whole game” feature.&lt;/p&gt;
-&lt;p&gt;According to Take-Two, the disclaimers aren’t enough. All four notices make this point, and two of them use the same words: “bring your own” disclaimers “do not automatically shield developers from secondary copyright liability where their conduct knowingly facilitates infringement.”&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Bring your own files&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;img alt="bring your own" class="alignnone size-full wp-image-282174" decoding="async" height="236" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/bto.png" srcset="https://torrentfreak.com/images/bto.png 1025w, https://torrentfreak.com/images/bto-300x118.png 300w, https://torrentfreak.com/images/bto-600x236.png 600w, https://torrentfreak.com/images/bto-150x59.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;h2&gt;One Port Survives&lt;/h2&gt;
-&lt;p&gt;Not all GTA V ports were targeted. The 5★ Port, which runs the same web build on iPhones and Macs, went offline in late October, according to &lt;a href="https://portedgames.com/gta-5-iphone/"&gt;PortedGames&lt;/a&gt;. It returned in early November and was still online this morning. However, the project no longer offers a way to build the app through GitHub’s workflow system.&lt;/p&gt;
-&lt;p&gt;The project’s README even invites rights holders to get in touch by email, promising that the repository will be removed promptly.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Not Affiliated&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282177" decoding="async" loading="lazy"&gt;
-&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/rightsholderg.png.webp 832w" type="image/webp"/&gt;
-&lt;img alt="rightsholders" decoding="async" height="102" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/rightsholderg.png" srcset="https://torrentfreak.com/images/rightsholderg.png 832w, https://torrentfreak.com/images/rightsholderg-300x51.png 300w, https://torrentfreak.com/images/rightsholderg-600x102.png 600w, https://torrentfreak.com/images/rightsholderg-150x26.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;For the targeted developers, not everything is lost. They can file a DMCA counter-notice, after which GitHub has to restore the code, unless Take-Two takes the matter to court.&lt;/p&gt;
-&lt;p&gt;That has worked before. When the developers of the GTA multiplayer mod Multi Theft Auto disputed a takedown notice reportedly sent by Take-Two last December, no lawsuit followed and &lt;a href="https://torrentfreak.com/github-restores-repo-of-gta-mod-multi-theft-auto-after-take-two-fails-to-sue/"&gt;GitHub restored the repository&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;However, a counter-notice also &lt;a href="https://torrentfreak.com/reverse-engineered-gta-code-back-online-after-dmca-counter-notice-210628/"&gt;brought the reverse-engineered GTA code re3 back&lt;/a&gt; in 2021. A few months later, Take-Two &lt;a href="https://torrentfreak.com/take-two-sues-enthusiasts-behind-gta-fan-projects-re3-revc-210903/"&gt;sued its developers&lt;/a&gt;, partly over the counter-notices themselves.&lt;/p&gt;
-&lt;p&gt;The notices, which GitHub published a day before the release of GTA VI, don’t explain the timing. Whether it’s a coincidence or not is unknown, but Take-Two clearly sees them a threat.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;Take-Two’s four DMCA notices are available on GitHub and linked in the table above.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Update December 2:&lt;/strong&gt; Take-Two has since turned its GitHub campaign to GTA VI itself. On November 24, GitHub processed a &lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md"&gt;takedown notice&lt;/a&gt; against Leonida, a project that described itself as a native PC recompilation of the Xbox version of the game. Because Take-Two also targeted its forks, the takedown applied to a network of 3,007 repositories.&lt;/p&gt;
-&lt;p&gt;According to Take-Two, stolen files from an Xbox Series build of GTA VI were publicly distributed on November 20, and Leonida launched a day later. The company once again rejects the ‘bring your own files’ defense. Given the timing and the project’s focus on GTA, the files users are told to supply can only be the leaked ones, Take-Two argues, calling the disclaimer “intentionally misleading.”&lt;/p&gt;
-&lt;p&gt;On December 1, GitHub published eleven more notices from the company. Ten of these target GTA VI port and recompilation projects, including several versions of VIctory, and together with their forks they cover roughly 7,850 repositories. The eleventh targets a recreation of ‘Street Trash 3 Dezombifier’, an arcade game that appears within GTA VI.&lt;/p&gt;
-&lt;p&gt;In the new notices, Take-Two says that both Xbox and PlayStation 5 builds of the game have been leaked since around November 20. It also claims that the projects facilitate the circumvention of technical protection measures, which is prohibited under Section 1201 of the DMCA.&lt;/p&gt;
-&lt;p&gt;GitHub wasn’t convinced by that last part. On nine of the ten notices, it adds that it “did not find sufficient information to determine a valid anti-circumvention claim.” The repositories were taken down nonetheless, as GitHub found that the notices contained other valid copyright claims.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;The eleven December 1 notices are available in &lt;a href="https://github.com/github/dmca/tree/master/2026/12"&gt;GitHub’s DMCA repository&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://torrentfreak.com/take-two-targets-hundreds-of-gta-v-mobile-ports-on-github-ahead-of-gta-vi-launch/</guid>
-      <category>tech</category>
-      <pubDate>Thu, 19 Nov 2026 09:53:54 +0000</pubDate>
-    </item>
     <item>
       <title>‘Absurd’: Private Torrent Trackers Still Don’t Know Who Sued Them as Plaintiff Skips Hearing</title>
       <link>https://torrentfreak.com/absurd-private-torrent-trackers-still-dont-know-who-sued-them-as-plaintiff-skips-hearing/</link>
@@ -3305,6 +3114,129 @@ Japanese publishing giant &lt;a href="https://en.wikipedia.org/wiki/Kadokawa_Cor
       <guid isPermaLink="false">https://torrentfreak.com/ninth-circuit-temporarily-halts-order-to-unmask-anime-recap-youtubers/</guid>
       <category>tech</category>
       <pubDate>Tue, 08 Dec 2026 09:55:51 +0000</pubDate>
+    </item>
+    <item>
+      <title>Anthropic CEO Admitted He Approved LibGen Torrenting, Music Publishers Say</title>
+      <link>https://torrentfreak.com/anthropic-ceo-admitted-approving-libgen-torrenting-music-publishers-say/</link>
+      <description>&lt;img src="https://torrentfreak.com/images/court-pixels.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/lawsuits/" property="item" title="Go to the Lawsuits category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Lawsuits&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/lawsuits/apps-and-sites/" property="item" title="Go to the Apps and Sites category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Apps and Sites&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Anthropic CEO Dario Amodei admitted in discovery that he approved the torrenting of pirate library LibGen, according to an amended complaint filed by music publishers. The publishers want to hold him directly liable, after a judge dismissed that claim in November. The complaint also cites Reddit posts in which users say Claude helped them pirate.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;img alt="pirate claude" class="alignright size-medium wp-image-282614" decoding="async" fetchpriority="high" height="222" sizes="(max-width: 299px) 100vw, 299px" src="https://torrentfreak.com/images/claude-pirate-mascotte-299x222.png" srcset="https://torrentfreak.com/images/claude-pirate-mascotte-299x222.png 299w, https://torrentfreak.com/images/claude-pirate-mascotte-600x445.png 600w, https://torrentfreak.com/images/claude-pirate-mascotte-150x111.png 150w, https://torrentfreak.com/images/claude-pirate-mascotte.png 745w" width="299" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;a href="https://www.anthropic.com/"&gt;Anthropic’s&lt;/a&gt; bulk torrenting of pirated books from LibGen and Pirate Library Mirror, a Z-Library mirror, has already cost the company dearly.&lt;/p&gt;
+&lt;p&gt;This includes a $1.5 billion settlement with book authors.&lt;/p&gt;
+&lt;p&gt;Music publishers are &lt;a href="https://torrentfreak.com/a-cute-little-libgen-babysitter-music-publishers-sue-anthropic-founders-over-torrenting-spree/"&gt;also looking for damages&lt;/a&gt;. In January, &lt;a href="https://www.umusicpub.com/"&gt;Universal Music Publishing Group&lt;/a&gt;, &lt;a href="https://concord.com/"&gt;Concord&lt;/a&gt; and &lt;a href="https://www.abkco.com/"&gt;ABKCO&lt;/a&gt; filed a second lawsuit against the AI company, naming CEO Dario Amodei and co-founder Benjamin Mann as defendants too.&lt;/p&gt;
+&lt;p&gt;Amodei pushed back. Among other things, his lawyers argued that the complaint didn’t allege that he copied anything himself, which is a requirement for a direct infringement claim. Anthropic’s CEO didn’t challenge the contributory infringement claim at this stage, which deals with helping others to infringe.&lt;/p&gt;
+&lt;p&gt;In November, Judge Eumi Lee granted Amodei’s motion and dismissed the direct infringement claim against him, while giving the publishers a chance to fix it.&lt;/p&gt;
+&lt;h2&gt;Amodei Approved LibGen Torrenting&lt;/h2&gt;
+&lt;p&gt;Last Friday, the publishers took that chance. In an amended complaint, they now cite an admission from Amodei himself. They also go back to his OpenAI days, when Mann allegedly discussed the LibGen files he was torrenting with Amodei “in real time.”&lt;/p&gt;
+&lt;p&gt;The admission came in response to the publishers’ requests for admission, a discovery tool where one side asks the other to confirm specific facts.&lt;/p&gt;
+&lt;p&gt;“In response to requests for admission in this case, Dr. Amodei and Mr. Mann both admitted that ‘[Dr. Amodei] had discussions with Benjamin Mann about obtaining LibGen by torrenting, in which Dr. Amodei approved obtaining LibGen by torrenting’,” the complaint reads.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Admission&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282621" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/anthropic-tac-amodei-admission.png.webp 1330w" type="image/webp"/&gt;
+&lt;img alt="Admission" decoding="async" height="318" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/anthropic-tac-amodei-admission.png" srcset="https://torrentfreak.com/images/anthropic-tac-amodei-admission.png 1330w, https://torrentfreak.com/images/anthropic-tac-amodei-admission-300x159.png 300w, https://torrentfreak.com/images/anthropic-tac-amodei-admission-600x318.png 600w, https://torrentfreak.com/images/anthropic-tac-amodei-admission-150x80.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Anthropic co-founder Mann had already admitted that Amodei “approved the acquisition” of LibGen data. The new admission, however, comes from the CEO himself, and it ties his approval directly to torrenting.&lt;/p&gt;
+&lt;p&gt;According to the publishers, this means that Amodei “directly caused the unlawful torrenting by planning and approving it; without his instruction and authorization, the torrenting would not have taken place.”&lt;/p&gt;
+&lt;p&gt;The stakes are high. The publishers seek statutory damages of up to $150,000 per work, and the complaint lists 714 works for the torrenting claims.&lt;/p&gt;
+&lt;p&gt;That adds up to a maximum of more than $107 million, for the torrenting claims alone.&lt;/p&gt;
+&lt;p&gt;There may be more to come, too. The complaint’s next paragraphs cover Mann’s deposition in the book authors’ case, which Anthropic kept under seal there and only handed over in this case four days before the filing. For now, those parts &lt;a href="https://torrentfreak.com/images/redact-1.png"&gt;are redacted&lt;/a&gt;.&lt;/p&gt;
+&lt;h2&gt;Back to OpenAI&lt;/h2&gt;
+&lt;p&gt;The publishers also revisit Amodei’s time as Vice President of Research at OpenAI. Citing a summary judgment filing from the &lt;a href="https://torrentfreak.com/openais-chatgpt-was-built-on-concealed-mass-piracy-authors-tell-court/"&gt;authors’ class action&lt;/a&gt; against OpenAI, they allege that Amodei worked closely with Mann as Mann torrented LibGen there.&lt;/p&gt;
+&lt;p&gt;“[W]hile Mr. Mann was in the process of torrenting this pirated content from LibGen, he reported on his progress to Dr. Amodei, and they discussed the specific files Mr. Mann was torrenting in real time,” the complaint reads.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Real time&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282617" decoding="async"&gt;
+&lt;source srcset="https://torrentfreak.com/images/anthropic-tac-amodei-openai.png.webp" type="image/webp"/&gt;
+&lt;img alt="Real time" decoding="async" height="239" src="https://torrentfreak.com/images/anthropic-tac-amodei-openai.png" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Amodei also allegedly committed code labeled “register libgen” to OpenAI’s GitHub repository. According to the publishers, that step further copied the torrented files.&lt;/p&gt;
+&lt;p&gt;Anthropic, Amodei and Mann have until January 11 to respond to the amended complaint.&lt;/p&gt;
+&lt;h2&gt;Users Say Claude Helped Them Pirate&lt;/h2&gt;
+&lt;p&gt;The amended complaint also responds to another concern that was raised by Judge Lee. In her November order, she noted that the publishers had “not alleged a single instance” of any of the 20,517 works at issue being reproduced as a Claude output.&lt;/p&gt;
+&lt;p&gt;The new complaint now adds examples. These include lyrics to the Sam Cooke song “Cupid,” which Claude produced in a 2023 chat, and “Sk8er Boi,” which an Anthropic employee generated with her personal Claude account in December 2024.&lt;/p&gt;
+&lt;p&gt;In addition, the publishers cite Reddit posts in which Claude users say the chatbot helped them pirate. One user describes how Claude helped to download what the complaint calls unreleased Taylor Swift songs, and then rewrote the ID3 tags so a Plex media server would show the tracks as one album.&lt;/p&gt;
+&lt;p&gt;Other posts mention so-called arr stacks, combinations of tools such as Sonarr and Radarr that automatically find and download new releases. The software has legitimate uses, but the complaint describes an arr stack as a “well-known piracy stack.”&lt;/p&gt;
+&lt;p&gt;One user writes that Claude “helped me with arr-stack set-up and ongoing issues,” and that it also “renamed all my AA [Anna’s Archive] books.”&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Arr stack&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282618" decoding="async" loading="lazy"&gt;
+&lt;source srcset="https://torrentfreak.com/images/anthropic-tac-arr-stack.png.webp" type="image/webp"/&gt;
+&lt;img alt="Arr stack" decoding="async" height="420" src="https://torrentfreak.com/images/anthropic-tac-arr-stack.png" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Another user went a step further: “Claude literally walked me through step by step on setting up my arr stack and locking it down so my ISP [internet service provider] won’t send letters.”&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;ISP letters&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;img alt="ISP letters" class="alignnone size-full wp-image-282627" decoding="async" height="165" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/rdd.webp" srcset="https://torrentfreak.com/images/rdd.webp 880w, https://torrentfreak.com/images/rdd-300x83.webp 300w, https://torrentfreak.com/images/rdd-600x165.webp 600w, https://torrentfreak.com/images/rdd-150x41.webp 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Most of these posts are about pirating media in general, rather than lyrics specifically. The publishers use them to argue that Anthropic’s guardrails don’t work.&lt;/p&gt;
+&lt;p&gt;Interestingly, the complaint also cites a post from the Anna’s Archive subreddit, in which a user describes downloading books with code that Claude Code wrote earlier. However, that same post &lt;a href="https://torrentfreak.com/images/claude-annas-archive.png"&gt;complains&lt;/a&gt; that Claude Code no longer writes such code, as “probably the stronger safeguards included in Opus 5.5 prevent me from doing so.”&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;A copy of the third amended complaint, filed at the U.S. District Court for the Northern District of California, is available &lt;a href="https://torrentfreak.com/images/concord-anthropic-tac.pdf"&gt;here (pdf)&lt;/a&gt;. Judge Lee’s November 6 order can be found &lt;a href="https://torrentfreak.com/images/concord-anthropic-order.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</description>
+      <content:encoded>&lt;img src="https://torrentfreak.com/images/court-pixels.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/lawsuits/" property="item" title="Go to the Lawsuits category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Lawsuits&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/lawsuits/apps-and-sites/" property="item" title="Go to the Apps and Sites category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Apps and Sites&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Anthropic CEO Dario Amodei admitted in discovery that he approved the torrenting of pirate library LibGen, according to an amended complaint filed by music publishers. The publishers want to hold him directly liable, after a judge dismissed that claim in November. The complaint also cites Reddit posts in which users say Claude helped them pirate.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;img alt="pirate claude" class="alignright size-medium wp-image-282614" decoding="async" fetchpriority="high" height="222" sizes="(max-width: 299px) 100vw, 299px" src="https://torrentfreak.com/images/claude-pirate-mascotte-299x222.png" srcset="https://torrentfreak.com/images/claude-pirate-mascotte-299x222.png 299w, https://torrentfreak.com/images/claude-pirate-mascotte-600x445.png 600w, https://torrentfreak.com/images/claude-pirate-mascotte-150x111.png 150w, https://torrentfreak.com/images/claude-pirate-mascotte.png 745w" width="299" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;a href="https://www.anthropic.com/"&gt;Anthropic’s&lt;/a&gt; bulk torrenting of pirated books from LibGen and Pirate Library Mirror, a Z-Library mirror, has already cost the company dearly.&lt;/p&gt;
+&lt;p&gt;This includes a $1.5 billion settlement with book authors.&lt;/p&gt;
+&lt;p&gt;Music publishers are &lt;a href="https://torrentfreak.com/a-cute-little-libgen-babysitter-music-publishers-sue-anthropic-founders-over-torrenting-spree/"&gt;also looking for damages&lt;/a&gt;. In January, &lt;a href="https://www.umusicpub.com/"&gt;Universal Music Publishing Group&lt;/a&gt;, &lt;a href="https://concord.com/"&gt;Concord&lt;/a&gt; and &lt;a href="https://www.abkco.com/"&gt;ABKCO&lt;/a&gt; filed a second lawsuit against the AI company, naming CEO Dario Amodei and co-founder Benjamin Mann as defendants too.&lt;/p&gt;
+&lt;p&gt;Amodei pushed back. Among other things, his lawyers argued that the complaint didn’t allege that he copied anything himself, which is a requirement for a direct infringement claim. Anthropic’s CEO didn’t challenge the contributory infringement claim at this stage, which deals with helping others to infringe.&lt;/p&gt;
+&lt;p&gt;In November, Judge Eumi Lee granted Amodei’s motion and dismissed the direct infringement claim against him, while giving the publishers a chance to fix it.&lt;/p&gt;
+&lt;h2&gt;Amodei Approved LibGen Torrenting&lt;/h2&gt;
+&lt;p&gt;Last Friday, the publishers took that chance. In an amended complaint, they now cite an admission from Amodei himself. They also go back to his OpenAI days, when Mann allegedly discussed the LibGen files he was torrenting with Amodei “in real time.”&lt;/p&gt;
+&lt;p&gt;The admission came in response to the publishers’ requests for admission, a discovery tool where one side asks the other to confirm specific facts.&lt;/p&gt;
+&lt;p&gt;“In response to requests for admission in this case, Dr. Amodei and Mr. Mann both admitted that ‘[Dr. Amodei] had discussions with Benjamin Mann about obtaining LibGen by torrenting, in which Dr. Amodei approved obtaining LibGen by torrenting’,” the complaint reads.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Admission&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282621" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/anthropic-tac-amodei-admission.png.webp 1330w" type="image/webp"/&gt;
+&lt;img alt="Admission" decoding="async" height="318" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/anthropic-tac-amodei-admission.png" srcset="https://torrentfreak.com/images/anthropic-tac-amodei-admission.png 1330w, https://torrentfreak.com/images/anthropic-tac-amodei-admission-300x159.png 300w, https://torrentfreak.com/images/anthropic-tac-amodei-admission-600x318.png 600w, https://torrentfreak.com/images/anthropic-tac-amodei-admission-150x80.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Anthropic co-founder Mann had already admitted that Amodei “approved the acquisition” of LibGen data. The new admission, however, comes from the CEO himself, and it ties his approval directly to torrenting.&lt;/p&gt;
+&lt;p&gt;According to the publishers, this means that Amodei “directly caused the unlawful torrenting by planning and approving it; without his instruction and authorization, the torrenting would not have taken place.”&lt;/p&gt;
+&lt;p&gt;The stakes are high. The publishers seek statutory damages of up to $150,000 per work, and the complaint lists 714 works for the torrenting claims.&lt;/p&gt;
+&lt;p&gt;That adds up to a maximum of more than $107 million, for the torrenting claims alone.&lt;/p&gt;
+&lt;p&gt;There may be more to come, too. The complaint’s next paragraphs cover Mann’s deposition in the book authors’ case, which Anthropic kept under seal there and only handed over in this case four days before the filing. For now, those parts &lt;a href="https://torrentfreak.com/images/redact-1.png"&gt;are redacted&lt;/a&gt;.&lt;/p&gt;
+&lt;h2&gt;Back to OpenAI&lt;/h2&gt;
+&lt;p&gt;The publishers also revisit Amodei’s time as Vice President of Research at OpenAI. Citing a summary judgment filing from the &lt;a href="https://torrentfreak.com/openais-chatgpt-was-built-on-concealed-mass-piracy-authors-tell-court/"&gt;authors’ class action&lt;/a&gt; against OpenAI, they allege that Amodei worked closely with Mann as Mann torrented LibGen there.&lt;/p&gt;
+&lt;p&gt;“[W]hile Mr. Mann was in the process of torrenting this pirated content from LibGen, he reported on his progress to Dr. Amodei, and they discussed the specific files Mr. Mann was torrenting in real time,” the complaint reads.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Real time&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282617" decoding="async"&gt;
+&lt;source srcset="https://torrentfreak.com/images/anthropic-tac-amodei-openai.png.webp" type="image/webp"/&gt;
+&lt;img alt="Real time" decoding="async" height="239" src="https://torrentfreak.com/images/anthropic-tac-amodei-openai.png" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Amodei also allegedly committed code labeled “register libgen” to OpenAI’s GitHub repository. According to the publishers, that step further copied the torrented files.&lt;/p&gt;
+&lt;p&gt;Anthropic, Amodei and Mann have until January 11 to respond to the amended complaint.&lt;/p&gt;
+&lt;h2&gt;Users Say Claude Helped Them Pirate&lt;/h2&gt;
+&lt;p&gt;The amended complaint also responds to another concern that was raised by Judge Lee. In her November order, she noted that the publishers had “not alleged a single instance” of any of the 20,517 works at issue being reproduced as a Claude output.&lt;/p&gt;
+&lt;p&gt;The new complaint now adds examples. These include lyrics to the Sam Cooke song “Cupid,” which Claude produced in a 2023 chat, and “Sk8er Boi,” which an Anthropic employee generated with her personal Claude account in December 2024.&lt;/p&gt;
+&lt;p&gt;In addition, the publishers cite Reddit posts in which Claude users say the chatbot helped them pirate. One user describes how Claude helped to download what the complaint calls unreleased Taylor Swift songs, and then rewrote the ID3 tags so a Plex media server would show the tracks as one album.&lt;/p&gt;
+&lt;p&gt;Other posts mention so-called arr stacks, combinations of tools such as Sonarr and Radarr that automatically find and download new releases. The software has legitimate uses, but the complaint describes an arr stack as a “well-known piracy stack.”&lt;/p&gt;
+&lt;p&gt;One user writes that Claude “helped me with arr-stack set-up and ongoing issues,” and that it also “renamed all my AA [Anna’s Archive] books.”&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Arr stack&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282618" decoding="async" loading="lazy"&gt;
+&lt;source srcset="https://torrentfreak.com/images/anthropic-tac-arr-stack.png.webp" type="image/webp"/&gt;
+&lt;img alt="Arr stack" decoding="async" height="420" src="https://torrentfreak.com/images/anthropic-tac-arr-stack.png" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Another user went a step further: “Claude literally walked me through step by step on setting up my arr stack and locking it down so my ISP [internet service provider] won’t send letters.”&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;ISP letters&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;img alt="ISP letters" class="alignnone size-full wp-image-282627" decoding="async" height="165" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/rdd.webp" srcset="https://torrentfreak.com/images/rdd.webp 880w, https://torrentfreak.com/images/rdd-300x83.webp 300w, https://torrentfreak.com/images/rdd-600x165.webp 600w, https://torrentfreak.com/images/rdd-150x41.webp 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Most of these posts are about pirating media in general, rather than lyrics specifically. The publishers use them to argue that Anthropic’s guardrails don’t work.&lt;/p&gt;
+&lt;p&gt;Interestingly, the complaint also cites a post from the Anna’s Archive subreddit, in which a user describes downloading books with code that Claude Code wrote earlier. However, that same post &lt;a href="https://torrentfreak.com/images/claude-annas-archive.png"&gt;complains&lt;/a&gt; that Claude Code no longer writes such code, as “probably the stronger safeguards included in Opus 5.5 prevent me from doing so.”&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;A copy of the third amended complaint, filed at the U.S. District Court for the Northern District of California, is available &lt;a href="https://torrentfreak.com/images/concord-anthropic-tac.pdf"&gt;here (pdf)&lt;/a&gt;. Judge Lee’s November 6 order can be found &lt;a href="https://torrentfreak.com/images/concord-anthropic-order.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <guid isPermaLink="false">https://torrentfreak.com/anthropic-ceo-admitted-approving-libgen-torrenting-music-publishers-say/</guid>
+      <category>tech</category>
+      <pubDate>Wed, 09 Dec 2026 09:25:33 +0000</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
