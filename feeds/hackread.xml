@@ -8,96 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 20:29:00 +0000</lastBuildDate>
-    <pubDate>Tue, 08 Dec 2026 20:29:00 +0000</pubDate>
+    <lastBuildDate>Wed, 09 Dec 2026 03:37:28 +0000</lastBuildDate>
+    <pubDate>Wed, 09 Dec 2026 03:37:28 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Kaspersky Links Chinese-Speaking Hackers to PhantomNet 2026 Attacks in Russia (2026)</title>
-      <link>https://hackread.com/kaspersky-chinese-hackers-phantomnet-2026-russia/</link>
-      <description>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-
-&lt;p class="wp-block-paragraph"&gt;Attackers used a new version of the &lt;a href="https://hackread.com/crimson-palace-chinese-hackers-steal-military-secrets/" target="_blank"&gt;PhantomNet backdoor&lt;/a&gt; against government agencies, research institutions and schools in Russia, Kaspersky reports. The researchers call the variant PhantomNet 2026. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;In some cases, researchers found two other backdoors, EAGERBEE and ShadowRelay, on the same systems after PhantomNet had been used. Kaspersky also observed EAGERBEE and ShadowRelay activity in Russia and Belarus.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;The company also found that attackers used the backdoors to retain access to compromised networks and reach computers with no direct internet connection.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;While examining dozens of infected computers in Russia and Belarus, Kaspersky researchers found HiveMind, a previously undocumented &lt;a href="https://hackread.com/crimson-palace-chinese-hackers-steal-military-secrets/" target="_blank"&gt;EAGERBEE&lt;/a&gt; plugin. It supports 52 commands, letting attackers move between computers, collect digital certificates, steal data, and run more malicious code. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;The &lt;a href="https://hackread.com/bad-to-the-bot-bone/" target="_blank"&gt;HiveMind&lt;/a&gt; sample was compiled in April 2022, and researchers believe attackers have used the plugin against Russian organisations since at least July 2024.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Kaspersky spotted ShadowRelay in about a third of the EAGERBEE cases it investigated. ShadowRelay passes traffic between infected computers, letting attackers reach machines that cannot connect directly to the servers they use to control the malware. Kaspersky identified two ShadowRelay plugins: one for running commands, the other for managing files.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;EAGERBEE and ShadowRelay affected dozens of organisations in Russia and Belarus, including government agencies, research and educational institutions, and private businesses. Kaspersky observed PhantomNet 2026 at fewer than ten organisations, all in Russia’s government, research or education sectors.&lt;/p&gt;
-&lt;h3 class="wp-block-heading" id="phantomnet-2026-adds-new-features"&gt;PhantomNet 2026 Adds New Features&lt;/h3&gt;
-&lt;p class="wp-block-paragraph"&gt;Kaspersky linked ShadowRelay to HelloNet, a campaign that abused components of the ViPNet software suite. In late May 2026, attackers used another backdoor, HelloBackdoor, to launch PhantomNet 2026. The original PhantomNet dates to 2017 and has also been tracked as SManager and DOWNTOWN.&lt;/p&gt;
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-large"&gt;&lt;a href="https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia.png" target="_blank"&gt;&lt;img alt="Kaspersky Links Chinese-Speaking Hackers to PhantomNet 2026 Attacks in Russia" class="wp-image-153229" decoding="async" height="469" sizes="(max-width: 1024px) 100vw, 1024px" src="https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-1024x469.png" srcset="https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-1024x469.png 1024w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-300x137.png 300w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-768x351.png 768w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-1536x703.png 1536w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-380x174.png 380w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-800x366.png 800w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-1160x531.png 1160w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia.png 2026w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;figcaption class="wp-element-caption"&gt;Kaspersky’s timeline traces the PhantomNet backdoor from samples dating to 2017 and shows where the names SManager and DOWNTOWN appear in the research. (Source: Kaspersky)&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-&lt;p class="wp-block-paragraph"&gt;In some HelloNet cases, EAGERBEE and ShadowRelay appeared on compromised systems after PhantomNet had been used. Kaspersky also found that attackers opened remote connections using renamed copies of Plink, a legitimate SSH tool. The researchers identified two new loaders used in the attacks, Typhoon Loader and WasmLoader.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;The updated backdoor can fetch new control server details from a webpage, so attackers can change where infected computers connect without replacing the malware. Kaspersky found two plugins in use: ExplorerManager, which lets attackers browse and transfer files, and RemoteShell, which gives them command-line access with 22 built-in commands.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Kaspersky found several other features in the code but did not observe them in attacks. Cascade can relay traffic between infected computers, HideNet can inject code into Windows command-line tools, and ScreenSpy is a third plugin.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Separately, Hackread.com previously covered Kaspersky’s research into &lt;a href="https://hackread.com/octlurk-silklurk-backdoors-target-6-countries/" target="_blank"&gt;OctLurk and SilkLurk&lt;/a&gt;, two backdoors used against government and public organisations in six countries.&lt;/p&gt;
-&lt;h3 class="wp-block-heading" id="who-is-behind-the-attacks"&gt;&lt;strong&gt;Who Is Behind the Attacks?&lt;/strong&gt;&lt;/h3&gt;
-&lt;p class="wp-block-paragraph"&gt;Kaspersky linked the use of EAGERBEE, ShadowRelay and PhantomNet in some incidents to CoughingDown, a Chinese-speaking hacking group. Researchers also found overlaps with activity associated with Worok, IronHusky, BlueTraveller and Obstinate Mogwai.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;In its &lt;a href="https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/" rel="noopener" target="_blank"&gt;report&lt;/a&gt;, Kaspersky said the evidence connects CoughingDown to specific incidents within HelloNet. Who ran the wider campaign remains unknown.&lt;/p&gt;
-&lt;div class="cnvs-block-author cnvs-block-author-1796648597128"&gt; &lt;div class="widget-body"&gt;
-&lt;div class="pk-widget-author"&gt;
-&lt;div class="pk-widget-author-container"&gt;
-&lt;h5 class="pk-author-title" id="deeba-ahmed"&gt;
-&lt;a href="https://hackread.com/author/deeba/" rel="author" target="_blank"&gt;
-							Deeba Ahmed						&lt;/a&gt;
-&lt;/h5&gt;
-&lt;div class="pk-author-avatar"&gt;
-&lt;a href="https://hackread.com/author/deeba/" rel="author" target="_blank"&gt;
-&lt;img alt="" class="avatar avatar-80 photo" height="80" src="https://secure.gravatar.com/avatar/9fefbe13a37a8aeb4620dfe89bb7feabd9433643ff382b6b882f27837a4cfb72?s=80&amp;amp;d=mm&amp;amp;r=g" srcset="https://secure.gravatar.com/avatar/9fefbe13a37a8aeb4620dfe89bb7feabd9433643ff382b6b882f27837a4cfb72?s=160&amp;amp;d=mm&amp;amp;r=g 2x" width="80" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt; &lt;/a&gt;
-&lt;/div&gt;
-&lt;div class="pk-author-data"&gt;
-&lt;div class="author-description pk-color-secondary"&gt;
-								Deeba is a veteran cybersecurity reporter at Hackread.com with over a decade of experience covering cybercrime, vulnerabilities, and security events. Her expertise and in-depth analysis make her a key contributor to the platform’s trusted coverage.							&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;!-- CONTENT END 1 --&gt;</description>
-      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-
-&lt;p class="wp-block-paragraph"&gt;Attackers used a new version of the &lt;a href="https://hackread.com/crimson-palace-chinese-hackers-steal-military-secrets/" target="_blank"&gt;PhantomNet backdoor&lt;/a&gt; against government agencies, research institutions and schools in Russia, Kaspersky reports. The researchers call the variant PhantomNet 2026. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;In some cases, researchers found two other backdoors, EAGERBEE and ShadowRelay, on the same systems after PhantomNet had been used. Kaspersky also observed EAGERBEE and ShadowRelay activity in Russia and Belarus.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;The company also found that attackers used the backdoors to retain access to compromised networks and reach computers with no direct internet connection.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;While examining dozens of infected computers in Russia and Belarus, Kaspersky researchers found HiveMind, a previously undocumented &lt;a href="https://hackread.com/crimson-palace-chinese-hackers-steal-military-secrets/" target="_blank"&gt;EAGERBEE&lt;/a&gt; plugin. It supports 52 commands, letting attackers move between computers, collect digital certificates, steal data, and run more malicious code. &lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;The &lt;a href="https://hackread.com/bad-to-the-bot-bone/" target="_blank"&gt;HiveMind&lt;/a&gt; sample was compiled in April 2022, and researchers believe attackers have used the plugin against Russian organisations since at least July 2024.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Kaspersky spotted ShadowRelay in about a third of the EAGERBEE cases it investigated. ShadowRelay passes traffic between infected computers, letting attackers reach machines that cannot connect directly to the servers they use to control the malware. Kaspersky identified two ShadowRelay plugins: one for running commands, the other for managing files.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;EAGERBEE and ShadowRelay affected dozens of organisations in Russia and Belarus, including government agencies, research and educational institutions, and private businesses. Kaspersky observed PhantomNet 2026 at fewer than ten organisations, all in Russia’s government, research or education sectors.&lt;/p&gt;
-&lt;h3 class="wp-block-heading" id="phantomnet-2026-adds-new-features"&gt;PhantomNet 2026 Adds New Features&lt;/h3&gt;
-&lt;p class="wp-block-paragraph"&gt;Kaspersky linked ShadowRelay to HelloNet, a campaign that abused components of the ViPNet software suite. In late May 2026, attackers used another backdoor, HelloBackdoor, to launch PhantomNet 2026. The original PhantomNet dates to 2017 and has also been tracked as SManager and DOWNTOWN.&lt;/p&gt;
-&lt;div class="wp-block-image"&gt;
-&lt;figure class="aligncenter size-large"&gt;&lt;a href="https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia.png" target="_blank"&gt;&lt;img alt="Kaspersky Links Chinese-Speaking Hackers to PhantomNet 2026 Attacks in Russia" class="wp-image-153229" decoding="async" height="469" sizes="(max-width: 1024px) 100vw, 1024px" src="https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-1024x469.png" srcset="https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-1024x469.png 1024w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-300x137.png 300w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-768x351.png 768w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-1536x703.png 1536w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-380x174.png 380w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-800x366.png 800w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia-1160x531.png 1160w, https://hackread.com/wp-content/uploads/2026/12/kaspersky-chinese-hackers-phantomnet-2026-russia.png 2026w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;figcaption class="wp-element-caption"&gt;Kaspersky’s timeline traces the PhantomNet backdoor from samples dating to 2017 and shows where the names SManager and DOWNTOWN appear in the research. (Source: Kaspersky)&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-&lt;p class="wp-block-paragraph"&gt;In some HelloNet cases, EAGERBEE and ShadowRelay appeared on compromised systems after PhantomNet had been used. Kaspersky also found that attackers opened remote connections using renamed copies of Plink, a legitimate SSH tool. The researchers identified two new loaders used in the attacks, Typhoon Loader and WasmLoader.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;The updated backdoor can fetch new control server details from a webpage, so attackers can change where infected computers connect without replacing the malware. Kaspersky found two plugins in use: ExplorerManager, which lets attackers browse and transfer files, and RemoteShell, which gives them command-line access with 22 built-in commands.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Kaspersky found several other features in the code but did not observe them in attacks. Cascade can relay traffic between infected computers, HideNet can inject code into Windows command-line tools, and ScreenSpy is a third plugin.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;Separately, Hackread.com previously covered Kaspersky’s research into &lt;a href="https://hackread.com/octlurk-silklurk-backdoors-target-6-countries/" target="_blank"&gt;OctLurk and SilkLurk&lt;/a&gt;, two backdoors used against government and public organisations in six countries.&lt;/p&gt;
-&lt;h3 class="wp-block-heading" id="who-is-behind-the-attacks"&gt;&lt;strong&gt;Who Is Behind the Attacks?&lt;/strong&gt;&lt;/h3&gt;
-&lt;p class="wp-block-paragraph"&gt;Kaspersky linked the use of EAGERBEE, ShadowRelay and PhantomNet in some incidents to CoughingDown, a Chinese-speaking hacking group. Researchers also found overlaps with activity associated with Worok, IronHusky, BlueTraveller and Obstinate Mogwai.&lt;/p&gt;
-&lt;p class="wp-block-paragraph"&gt;In its &lt;a href="https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/" rel="noopener" target="_blank"&gt;report&lt;/a&gt;, Kaspersky said the evidence connects CoughingDown to specific incidents within HelloNet. Who ran the wider campaign remains unknown.&lt;/p&gt;
-&lt;div class="cnvs-block-author cnvs-block-author-1796648597128"&gt; &lt;div class="widget-body"&gt;
-&lt;div class="pk-widget-author"&gt;
-&lt;div class="pk-widget-author-container"&gt;
-&lt;h5 class="pk-author-title" id="deeba-ahmed"&gt;
-&lt;a href="https://hackread.com/author/deeba/" rel="author" target="_blank"&gt;
-							Deeba Ahmed						&lt;/a&gt;
-&lt;/h5&gt;
-&lt;div class="pk-author-avatar"&gt;
-&lt;a href="https://hackread.com/author/deeba/" rel="author" target="_blank"&gt;
-&lt;img alt="" class="avatar avatar-80 photo" height="80" src="https://secure.gravatar.com/avatar/9fefbe13a37a8aeb4620dfe89bb7feabd9433643ff382b6b882f27837a4cfb72?s=80&amp;amp;d=mm&amp;amp;r=g" srcset="https://secure.gravatar.com/avatar/9fefbe13a37a8aeb4620dfe89bb7feabd9433643ff382b6b882f27837a4cfb72?s=160&amp;amp;d=mm&amp;amp;r=g 2x" width="80" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt; &lt;/a&gt;
-&lt;/div&gt;
-&lt;div class="pk-author-data"&gt;
-&lt;div class="author-description pk-color-secondary"&gt;
-								Deeba is a veteran cybersecurity reporter at Hackread.com with over a decade of experience covering cybercrime, vulnerabilities, and security events. Her expertise and in-depth analysis make her a key contributor to the platform’s trusted coverage.							&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;!-- CONTENT END 1 --&gt;</content:encoded>
-      <guid isPermaLink="false">https://hackread.com/kaspersky-chinese-hackers-phantomnet-2026-russia/</guid>
-      <category>cyber</category>
-      <pubDate>Mon, 07 Dec 2026 13:11:22 +0000</pubDate>
-    </item>
     <item>
       <title>AppViewX Strengthens Leadership Team Following Year of Growth and Product Expansion</title>
       <link>https://hackread.com/appviewx-strengthens-leadership-team-following-year-of-growth-and-product-expansion/</link>
@@ -119,7 +32,7 @@
 &lt;p&gt;AppViewX is the leading machine and agent identity security company built for the AI and quantum enterprise, bringing together discovery, automation, control, and intelligence. The&lt;a href="https://www.appviewx.com/avx-platform/" rel="nofollow noopener" target="_blank"&gt; AVX Platform&lt;/a&gt; helps enterprises reduce risk by providing complete visibility and governance over every machine and AI agent identity, automating their lifecycle, controlling their access, and ensuring compliance at the speed business demands. &lt;/p&gt;
 &lt;p&gt;Trusted by global enterprises across financial services, healthcare, and technology, AppViewX is recognized as a leader in the IDC MarketScape for Certificate Lifecycle Management and KuppingerCole’s Non-Human Identity Management Leadership Compass. For more information, visit&lt;a href="https://www.appviewx.com/" rel="nofollow noopener" target="_blank"&gt; appviewx.com&lt;/a&gt;. &lt;/p&gt;
 &lt;h5 id="contact"&gt;Contact&lt;/h5&gt;
-&lt;p&gt;&lt;span&gt;&lt;strong&gt;AppViewX&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a class="__cf_email__" data-cfemail="e08d85848981a08190909689859798ce838f8d" href="/cdn-cgi/l/email-protection"&gt;[email protected]&lt;/a&gt;&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span&gt;&lt;strong&gt;AppViewX&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a class="__cf_email__" data-cfemail="761b13121f1736170606001f13010e5815191b" href="/cdn-cgi/l/email-protection"&gt;[email protected]&lt;/a&gt;&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;/p&gt;
 &lt;!-- CONTENT END 1 --&gt;</description>
       <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/PR-DEC_1_1796498907pZAXT4MCQr.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 
@@ -139,7 +52,7 @@
 &lt;p&gt;AppViewX is the leading machine and agent identity security company built for the AI and quantum enterprise, bringing together discovery, automation, control, and intelligence. The&lt;a href="https://www.appviewx.com/avx-platform/" rel="nofollow noopener" target="_blank"&gt; AVX Platform&lt;/a&gt; helps enterprises reduce risk by providing complete visibility and governance over every machine and AI agent identity, automating their lifecycle, controlling their access, and ensuring compliance at the speed business demands. &lt;/p&gt;
 &lt;p&gt;Trusted by global enterprises across financial services, healthcare, and technology, AppViewX is recognized as a leader in the IDC MarketScape for Certificate Lifecycle Management and KuppingerCole’s Non-Human Identity Management Leadership Compass. For more information, visit&lt;a href="https://www.appviewx.com/" rel="nofollow noopener" target="_blank"&gt; appviewx.com&lt;/a&gt;. &lt;/p&gt;
 &lt;h5 id="contact"&gt;Contact&lt;/h5&gt;
-&lt;p&gt;&lt;span&gt;&lt;strong&gt;AppViewX&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a class="__cf_email__" data-cfemail="e08d85848981a08190909689859798ce838f8d" href="/cdn-cgi/l/email-protection"&gt;[email protected]&lt;/a&gt;&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span&gt;&lt;strong&gt;AppViewX&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a class="__cf_email__" data-cfemail="761b13121f1736170606001f13010e5815191b" href="/cdn-cgi/l/email-protection"&gt;[email protected]&lt;/a&gt;&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;/p&gt;
 &lt;!-- CONTENT END 1 --&gt;</content:encoded>
       <guid isPermaLink="false">https://hackread.com/appviewx-strengthens-leadership-team-following-year-of-growth-and-product-expansion/</guid>
       <category>cyber</category>
@@ -918,6 +831,97 @@
       <guid isPermaLink="false">https://hackread.com/south-africa-transnet-port-terminals-cyberattack/</guid>
       <category>cyber</category>
       <pubDate>Tue, 08 Dec 2026 19:14:06 +0000</pubDate>
+    </item>
+    <item>
+      <title>Microsoft’s December 2026 Patch Tuesday Addresses 100+ Critical Vulnerabilities (2026)</title>
+      <link>https://hackread.com/microsoft-december-2026-patch-tuesday-critical-flaws/</link>
+      <description>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/microsoft-december-2026-patch-tuesday-critical-flaws.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+
+&lt;p class="wp-block-paragraph"&gt;Microsoft released its December &lt;strong&gt;&lt;a data-id="27871" data-type="post_tag" href="https://hackread.com/tag/Patch-Tuesday/" target="_blank"&gt;Patch Tuesday&lt;/a&gt;&lt;/strong&gt; security updates on 8 December, addressing critical vulnerabilities in Exchange Server, SharePoint Server, Microsoft Defender and the .NET Framework. Several of these vulnerabilities could let attackers run code on affected systems without signing in. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;The release covers more than 1,300 fixes, with more than 100 vulnerabilities rated critical, according to a tally of the December updates. Microsoft lists the advisories and affected products in its &lt;a href="https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec" rel="noopener" target="_blank"&gt;&lt;strong&gt;Security Update Guide&lt;/strong&gt;&lt;/a&gt;.&lt;/p&gt;
+&lt;h3 class="wp-block-heading" id="exchange-sharepoint-and-defender-get-critical-fixes"&gt;&lt;strong&gt;Exchange, SharePoint and Defender get critical fixes&lt;/strong&gt;&lt;/h3&gt;
+&lt;p class="wp-block-paragraph"&gt;Organisations that run their own Exchange servers have several remote code execution vulnerabilities to address. They include &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-118158" rel="noopener" target="_blank"&gt;CVE-2026-118158&lt;/a&gt;&lt;/strong&gt; and &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132575" rel="noopener" target="_blank"&gt;CVE-2026-132575&lt;/a&gt;&lt;/strong&gt;, both rated 9.8 out of 10. Administrators also need to check a separate vulnerability, &lt;a href="https://msrc.microsoft.com/update-guide/en-US/advisory/CVE-2026-145693" rel="noopener" target="_blank"&gt;&lt;strong&gt;CVE-2026-145693&lt;/strong&gt;&lt;/a&gt;, which the company disclosed on 6 December after detecting attacks. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;That vulnerability affects Outlook on the web in Exchange Server Subscription Edition and can let an attacker read or send mail as the victim. However, Exchange Online is unaffected. Microsoft’s &lt;a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588" rel="noopener" target="_blank"&gt;&lt;strong&gt;Exchange team guidance&lt;/strong&gt;&lt;/a&gt; tells administrators to verify the emergency mitigation while the company prepares a permanent fix. &lt;/p&gt;
+&lt;figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"&gt;&lt;div class="wp-block-embed__wrapper"&gt;
+&lt;blockquote class="reddit-embed-bq" style="height:316px"&gt;&lt;a href="https://www.reddit.com/r/sysadmin/comments/1yfzd5s/patch_tuesday_megathread_december_08_2026/" rel="noopener" target="_blank"&gt;Patch Tuesday Megathread – (December 08, 2026)&lt;/a&gt;&lt;br/&gt; by&lt;a href="https://www.reddit.com/user/AutoModerator/" rel="noopener" target="_blank"&gt;u/AutoModerator&lt;/a&gt; in&lt;a href="https://www.reddit.com/r/sysadmin/" rel="noopener" target="_blank"&gt;sysadmin&lt;/a&gt;&lt;/blockquote&gt;
+&lt;/div&gt;&lt;/figure&gt;
+&lt;p class="wp-block-paragraph"&gt;SharePoint and ASP.NET administrators have their own 9.8-rated fixes to deploy. &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-130196" rel="noopener" target="_blank"&gt;CVE-2026-130196&lt;/a&gt;&lt;/strong&gt; affects SharePoint Server Subscription Edition and can allow remote code execution without authentication. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Another vulnerability, &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-142748" rel="noopener" target="_blank"&gt;CVE-2026-142748&lt;/a&gt;&lt;/strong&gt;, affects .NET Framework applications that compile code at runtime and could let an unauthenticated attacker run code with the application’s permissions. Internet-facing servers running affected software are a priority.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;On Windows devices, a critical Microsoft Defender vulnerability, &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-135332" rel="noopener" target="_blank"&gt;CVE-2026-135332&lt;/a&gt;&lt;/strong&gt;, can run attacker-controlled code when the antivirus scans a malicious file. The user does not need to open it. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;The release also addresses vulnerabilities in Hyper-V that can let an attacker with control of a virtual machine affect its host, plus remote code execution vulnerabilities in Windows DNS Server and Office applications, including Outlook.&lt;/p&gt;
+&lt;h3 class="wp-block-heading" id="two-vulnerabilities-were-public-before-the-updates"&gt;&lt;strong&gt;Two vulnerabilities were public before the updates&lt;/strong&gt;&lt;/h3&gt;
+&lt;p class="wp-block-paragraph"&gt;In its &lt;a href="https://www.action1.com/patch-tuesday/patch-tuesday-december-2026/" rel="nofollow noopener" target="_blank"&gt;&lt;strong&gt;December patch analysis&lt;/strong&gt;&lt;/a&gt;, patch management firm Action1 counted 1,329 fixes and 105 critical vulnerabilities. It also flagged two publicly disclosed vulnerabilities with no known active exploitation: &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20961" rel="noopener" target="_blank"&gt;CVE-2026-20961&lt;/a&gt;&lt;/strong&gt; in Entra Connect and &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135312" rel="noopener" target="_blank"&gt;CVE-2026-135312&lt;/a&gt;&lt;/strong&gt; in Windows Narrator. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;The Entra vulnerability could let someone with sufficient permissions in a local Active Directory take over a privileged cloud account. The Narrator vulnerability requires physical access to an affected device and can bypass Windows sign-in protections. Action1 recommends updating Entra Connect promptly and prioritising laptops and shared devices for the Narrator fix.&lt;/p&gt;
+&lt;h3 class="wp-block-heading" id="some-windows-servers-need-more-than-the-hotpatch"&gt;&lt;strong&gt;Some Windows servers need more than the hotpatch&lt;/strong&gt;&lt;/h3&gt;
+&lt;p class="wp-block-paragraph"&gt;Administrators who enabled the optional Windows Standards-Based Storage Management feature on Windows Server 2025 need the standard cumulative update, &lt;a href="https://support.microsoft.com/help/5134635" rel="noopener" target="_blank"&gt;&lt;strong&gt;KB5134635&lt;/strong&gt;&lt;/a&gt;. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Microsoft says the December hotpatch omits four fixes for that feature. The standard update requires a restart. It also published separate PowerShell security updates for eligible Windows 11 and Windows Server 2025 devices enrolled in hotpatching.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Windows 11 administrators should check their compliance reports after deploying &lt;a href="https://support.microsoft.com/help/5135566" rel="noopener" target="_blank"&gt;&lt;strong&gt;KB5135566&lt;/strong&gt;&lt;/a&gt;. The update uses five-digit build revisions on supported editions of Windows 11 24H2, 25H2 and 26H2. The tech and cybersecurity giant adds that any rule that treats &lt;code&gt;9999&lt;/code&gt; as the maximum can flag a fully updated device as noncompliant.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;If you manage your own Windows PC, open &lt;strong&gt;&lt;code&gt;Settings &amp;gt; Windows Update&lt;/code&gt;&lt;/strong&gt;, install the December security update and restart when prompted. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;At work, IT administrators should update internet-facing servers and systems that manage employee sign-ins first, then confirm that the fixes installed successfully. Organisations running their own Exchange servers should also verify that Microsoft’s emergency mitigation for the exploited webmail flaw is active.&lt;/p&gt;
+&lt;div class="cnvs-block-author cnvs-block-author-1796769002888"&gt; &lt;div class="widget-body"&gt;
+&lt;div class="pk-widget-author"&gt;
+&lt;div class="pk-widget-author-container"&gt;
+&lt;h5 class="pk-author-title" id="waqas"&gt;
+&lt;a href="https://hackread.com/author/hackread/" rel="author" target="_blank"&gt;
+							Waqas						&lt;/a&gt;
+&lt;/h5&gt;
+&lt;div class="pk-author-avatar"&gt;
+&lt;a href="https://hackread.com/author/hackread/" rel="author" target="_blank"&gt;
+&lt;img alt="" class="avatar avatar-80 photo" height="80" src="https://secure.gravatar.com/avatar/3c971597535b97dcf1c986f945aa98a632225995095afc68c2a7c0dff262d639?s=80&amp;amp;d=mm&amp;amp;r=g" srcset="https://secure.gravatar.com/avatar/3c971597535b97dcf1c986f945aa98a632225995095afc68c2a7c0dff262d639?s=160&amp;amp;d=mm&amp;amp;r=g 2x" width="80" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt; &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="pk-author-data"&gt;
+&lt;div class="author-description pk-color-secondary"&gt;
+								I am a UK-based cybersecurity journalist with a passion for covering the latest happenings in cybersecurity and tech world. I am also into gaming, reading and investigative journalism.							&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;!-- CONTENT END 1 --&gt;</description>
+      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/microsoft-december-2026-patch-tuesday-critical-flaws.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+
+&lt;p class="wp-block-paragraph"&gt;Microsoft released its December &lt;strong&gt;&lt;a data-id="27871" data-type="post_tag" href="https://hackread.com/tag/Patch-Tuesday/" target="_blank"&gt;Patch Tuesday&lt;/a&gt;&lt;/strong&gt; security updates on 8 December, addressing critical vulnerabilities in Exchange Server, SharePoint Server, Microsoft Defender and the .NET Framework. Several of these vulnerabilities could let attackers run code on affected systems without signing in. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;The release covers more than 1,300 fixes, with more than 100 vulnerabilities rated critical, according to a tally of the December updates. Microsoft lists the advisories and affected products in its &lt;a href="https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec" rel="noopener" target="_blank"&gt;&lt;strong&gt;Security Update Guide&lt;/strong&gt;&lt;/a&gt;.&lt;/p&gt;
+&lt;h3 class="wp-block-heading" id="exchange-sharepoint-and-defender-get-critical-fixes"&gt;&lt;strong&gt;Exchange, SharePoint and Defender get critical fixes&lt;/strong&gt;&lt;/h3&gt;
+&lt;p class="wp-block-paragraph"&gt;Organisations that run their own Exchange servers have several remote code execution vulnerabilities to address. They include &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-118158" rel="noopener" target="_blank"&gt;CVE-2026-118158&lt;/a&gt;&lt;/strong&gt; and &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132575" rel="noopener" target="_blank"&gt;CVE-2026-132575&lt;/a&gt;&lt;/strong&gt;, both rated 9.8 out of 10. Administrators also need to check a separate vulnerability, &lt;a href="https://msrc.microsoft.com/update-guide/en-US/advisory/CVE-2026-145693" rel="noopener" target="_blank"&gt;&lt;strong&gt;CVE-2026-145693&lt;/strong&gt;&lt;/a&gt;, which the company disclosed on 6 December after detecting attacks. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;That vulnerability affects Outlook on the web in Exchange Server Subscription Edition and can let an attacker read or send mail as the victim. However, Exchange Online is unaffected. Microsoft’s &lt;a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588" rel="noopener" target="_blank"&gt;&lt;strong&gt;Exchange team guidance&lt;/strong&gt;&lt;/a&gt; tells administrators to verify the emergency mitigation while the company prepares a permanent fix. &lt;/p&gt;
+&lt;figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"&gt;&lt;div class="wp-block-embed__wrapper"&gt;
+&lt;blockquote class="reddit-embed-bq" style="height:316px"&gt;&lt;a href="https://www.reddit.com/r/sysadmin/comments/1yfzd5s/patch_tuesday_megathread_december_08_2026/" rel="noopener" target="_blank"&gt;Patch Tuesday Megathread – (December 08, 2026)&lt;/a&gt;&lt;br/&gt; by&lt;a href="https://www.reddit.com/user/AutoModerator/" rel="noopener" target="_blank"&gt;u/AutoModerator&lt;/a&gt; in&lt;a href="https://www.reddit.com/r/sysadmin/" rel="noopener" target="_blank"&gt;sysadmin&lt;/a&gt;&lt;/blockquote&gt;
+&lt;/div&gt;&lt;/figure&gt;
+&lt;p class="wp-block-paragraph"&gt;SharePoint and ASP.NET administrators have their own 9.8-rated fixes to deploy. &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-130196" rel="noopener" target="_blank"&gt;CVE-2026-130196&lt;/a&gt;&lt;/strong&gt; affects SharePoint Server Subscription Edition and can allow remote code execution without authentication. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Another vulnerability, &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-142748" rel="noopener" target="_blank"&gt;CVE-2026-142748&lt;/a&gt;&lt;/strong&gt;, affects .NET Framework applications that compile code at runtime and could let an unauthenticated attacker run code with the application’s permissions. Internet-facing servers running affected software are a priority.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;On Windows devices, a critical Microsoft Defender vulnerability, &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-135332" rel="noopener" target="_blank"&gt;CVE-2026-135332&lt;/a&gt;&lt;/strong&gt;, can run attacker-controlled code when the antivirus scans a malicious file. The user does not need to open it. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;The release also addresses vulnerabilities in Hyper-V that can let an attacker with control of a virtual machine affect its host, plus remote code execution vulnerabilities in Windows DNS Server and Office applications, including Outlook.&lt;/p&gt;
+&lt;h3 class="wp-block-heading" id="two-vulnerabilities-were-public-before-the-updates"&gt;&lt;strong&gt;Two vulnerabilities were public before the updates&lt;/strong&gt;&lt;/h3&gt;
+&lt;p class="wp-block-paragraph"&gt;In its &lt;a href="https://www.action1.com/patch-tuesday/patch-tuesday-december-2026/" rel="nofollow noopener" target="_blank"&gt;&lt;strong&gt;December patch analysis&lt;/strong&gt;&lt;/a&gt;, patch management firm Action1 counted 1,329 fixes and 105 critical vulnerabilities. It also flagged two publicly disclosed vulnerabilities with no known active exploitation: &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20961" rel="noopener" target="_blank"&gt;CVE-2026-20961&lt;/a&gt;&lt;/strong&gt; in Entra Connect and &lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135312" rel="noopener" target="_blank"&gt;CVE-2026-135312&lt;/a&gt;&lt;/strong&gt; in Windows Narrator. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;The Entra vulnerability could let someone with sufficient permissions in a local Active Directory take over a privileged cloud account. The Narrator vulnerability requires physical access to an affected device and can bypass Windows sign-in protections. Action1 recommends updating Entra Connect promptly and prioritising laptops and shared devices for the Narrator fix.&lt;/p&gt;
+&lt;h3 class="wp-block-heading" id="some-windows-servers-need-more-than-the-hotpatch"&gt;&lt;strong&gt;Some Windows servers need more than the hotpatch&lt;/strong&gt;&lt;/h3&gt;
+&lt;p class="wp-block-paragraph"&gt;Administrators who enabled the optional Windows Standards-Based Storage Management feature on Windows Server 2025 need the standard cumulative update, &lt;a href="https://support.microsoft.com/help/5134635" rel="noopener" target="_blank"&gt;&lt;strong&gt;KB5134635&lt;/strong&gt;&lt;/a&gt;. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Microsoft says the December hotpatch omits four fixes for that feature. The standard update requires a restart. It also published separate PowerShell security updates for eligible Windows 11 and Windows Server 2025 devices enrolled in hotpatching.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Windows 11 administrators should check their compliance reports after deploying &lt;a href="https://support.microsoft.com/help/5135566" rel="noopener" target="_blank"&gt;&lt;strong&gt;KB5135566&lt;/strong&gt;&lt;/a&gt;. The update uses five-digit build revisions on supported editions of Windows 11 24H2, 25H2 and 26H2. The tech and cybersecurity giant adds that any rule that treats &lt;code&gt;9999&lt;/code&gt; as the maximum can flag a fully updated device as noncompliant.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;If you manage your own Windows PC, open &lt;strong&gt;&lt;code&gt;Settings &amp;gt; Windows Update&lt;/code&gt;&lt;/strong&gt;, install the December security update and restart when prompted. &lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;At work, IT administrators should update internet-facing servers and systems that manage employee sign-ins first, then confirm that the fixes installed successfully. Organisations running their own Exchange servers should also verify that Microsoft’s emergency mitigation for the exploited webmail flaw is active.&lt;/p&gt;
+&lt;div class="cnvs-block-author cnvs-block-author-1796769002888"&gt; &lt;div class="widget-body"&gt;
+&lt;div class="pk-widget-author"&gt;
+&lt;div class="pk-widget-author-container"&gt;
+&lt;h5 class="pk-author-title" id="waqas"&gt;
+&lt;a href="https://hackread.com/author/hackread/" rel="author" target="_blank"&gt;
+							Waqas						&lt;/a&gt;
+&lt;/h5&gt;
+&lt;div class="pk-author-avatar"&gt;
+&lt;a href="https://hackread.com/author/hackread/" rel="author" target="_blank"&gt;
+&lt;img alt="" class="avatar avatar-80 photo" height="80" src="https://secure.gravatar.com/avatar/3c971597535b97dcf1c986f945aa98a632225995095afc68c2a7c0dff262d639?s=80&amp;amp;d=mm&amp;amp;r=g" srcset="https://secure.gravatar.com/avatar/3c971597535b97dcf1c986f945aa98a632225995095afc68c2a7c0dff262d639?s=160&amp;amp;d=mm&amp;amp;r=g 2x" width="80" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt; &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="pk-author-data"&gt;
+&lt;div class="author-description pk-color-secondary"&gt;
+								I am a UK-based cybersecurity journalist with a passion for covering the latest happenings in cybersecurity and tech world. I am also into gaming, reading and investigative journalism.							&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;!-- CONTENT END 1 --&gt;</content:encoded>
+      <guid isPermaLink="false">https://hackread.com/microsoft-december-2026-patch-tuesday-critical-flaws/</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 08 Dec 2026 22:50:48 +0000</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

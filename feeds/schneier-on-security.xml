@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 20:29:31 +0000</lastBuildDate>
-    <pubDate>Tue, 08 Dec 2026 20:29:31 +0000</pubDate>
+    <lastBuildDate>Wed, 09 Dec 2026 03:38:51 +0000</lastBuildDate>
+    <pubDate>Wed, 09 Dec 2026 03:38:51 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Reclaiming AI for the Public Good (2026)</title>
@@ -328,7 +328,7 @@
 &lt;p&gt;EDITED TO ADD: I just heard from a reliable source that ECC P-256 was broken. (Remember that cryptographers have a different definition of “broken” than normal people do.) I don’t know the details (and they matter), but other things are safe (for now). So that matches the collective hunches of the cryptographers.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html" rel="bookmark"&gt;Posted on December 3, 2026 at 7:25 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html#comments"&gt;74 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html#comments"&gt;76 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</description>
       <content:encoded>
@@ -358,7 +358,7 @@
 &lt;p&gt;EDITED TO ADD: I just heard from a reliable source that ECC P-256 was broken. (Remember that cryptographers have a different definition of “broken” than normal people do.) I don’t know the details (and they matter), but other things are safe (for now). So that matches the collective hunches of the cryptographers.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html" rel="bookmark"&gt;Posted on December 3, 2026 at 7:25 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html#comments"&gt;74 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html#comments"&gt;76 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html</guid>
@@ -473,8 +473,30 @@
     <item>
       <title>What Apple Knows About Its Users (2026)</title>
       <link>https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html</link>
-      <description>Interesting : What if we told you that every Mac ships a pair of daemons whose only purpose in life is to build a graph about you and the people around you: who you are, whom you know, how those people are related to you and to each other, how you communicate with them, where you go, with whom, what you do and when. This graph is built on device by cross-referencing pretty much everything on the machine: Contacts, Calendar, Photos, Messages, Mail, location, Screen Time and a long tail of behavioral signals. And, more importantly, it is held as a queryable store that LLMs retrieve from (allegedly). Would you believe us? Well, that’s what is happening, and interestingly enough, there is little documentation of how this whole mechanism works on your Mac. As far as we know, all of this information stays on the computer and is not shared with Apple.</description>
-      <content:encoded>Interesting : What if we told you that every Mac ships a pair of daemons whose only purpose in life is to build a graph about you and the people around you: who you are, whom you know, how those people are related to you and to each other, how you communicate with them, where you go, with whom, what you do and when. This graph is built on device by cross-referencing pretty much everything on the machine: Contacts, Calendar, Photos, Messages, Mail, location, Screen Time and a long tail of behavioral signals. And, more importantly, it is held as a queryable store that LLMs retrieve from (allegedly). Would you believe us? Well, that’s what is happening, and interestingly enough, there is little documentation of how this whole mechanism works on your Mac. As far as we know, all of this information stays on the computer and is not shared with Apple.</content:encoded>
+      <description>
+&lt;div class="article"&gt;
+&lt;h2 class="entry"&gt;What Apple Knows About Its Users&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://8rank.ai/game/apple-intelligence-personal-knowledge-graph"&gt;Interesting&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;What if we told you that every Mac ships a pair of daemons whose only purpose in life is to build a graph about you and the people around you: who you are, whom you know, how those people are related to you and to each other, how you communicate with them, where you go, with whom, what you do and when. This graph is built on device by cross-referencing pretty much everything on the machine: Contacts, Calendar, Photos, Messages, Mail, location, Screen Time and a long tail of behavioral signals. And, more importantly, it is held as a queryable store that LLMs retrieve from (allegedly). Would you believe us?&lt;/p&gt;
+&lt;p&gt;Well, that’s what is happening, and interestingly enough, there is little documentation of how this whole mechanism works on your Mac. &lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;As far as we know, all of this information stays on the computer and is not shared with Apple.&lt;/p&gt;
+&lt;p class="posted"&gt;
+&lt;a href="https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html" rel="bookmark"&gt;Posted on December 8, 2026 at 7:07 AM&lt;/a&gt;			•
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html#comments"&gt;23 Comments&lt;/a&gt; &lt;/p&gt;
+
+&lt;/div&gt;</description>
+      <content:encoded>
+&lt;div class="article"&gt;
+&lt;h2 class="entry"&gt;What Apple Knows About Its Users&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://8rank.ai/game/apple-intelligence-personal-knowledge-graph"&gt;Interesting&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;What if we told you that every Mac ships a pair of daemons whose only purpose in life is to build a graph about you and the people around you: who you are, whom you know, how those people are related to you and to each other, how you communicate with them, where you go, with whom, what you do and when. This graph is built on device by cross-referencing pretty much everything on the machine: Contacts, Calendar, Photos, Messages, Mail, location, Screen Time and a long tail of behavioral signals. And, more importantly, it is held as a queryable store that LLMs retrieve from (allegedly). Would you believe us?&lt;/p&gt;
+&lt;p&gt;Well, that’s what is happening, and interestingly enough, there is little documentation of how this whole mechanism works on your Mac. &lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;As far as we know, all of this information stays on the computer and is not shared with Apple.&lt;/p&gt;
+&lt;p class="posted"&gt;
+&lt;a href="https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html" rel="bookmark"&gt;Posted on December 8, 2026 at 7:07 AM&lt;/a&gt;			•
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html#comments"&gt;23 Comments&lt;/a&gt; &lt;/p&gt;
+
+&lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html</guid>
       <category>cyber</category>
       <pubDate>Tue, 08 Dec 2026 12:07:27 +0000</pubDate>
