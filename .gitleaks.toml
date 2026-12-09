@@ -1,0 +1,7 @@
+title = "rss-generator gitleaks config"
+
+[allowlist]
+description = "Generated feed artifacts contain scraped third-party markup/IDs that trigger false-positive generic-api-key matches."
+paths = [
+  '''^feeds/''',
+]
