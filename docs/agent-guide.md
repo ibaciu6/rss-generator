@@ -1159,10 +1159,12 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   resolver emits `DoctorWho_2005`, so an underscore-free allowlist would demote
   every revival to the search link) and percent-encoded before they reach an
   iframe `src`.
-  The media row is ordered by how noisy a click is, then by what a TMDb id
-  alone can play: `medmedia03` leads — a real-browser sweep on 2026-11-11 found
-  it the only server whose embed opens no popups; every other embed in the row
-  carries ads and keeps its previous order behind it. `vidsrc` and `vidapi` —
+  The media row keeps its previous order, except that `vidfast` leads and
+  `medmedia03` takes the slot `vidfast` vacated: `cdnm.ink` follows `vidfast`,
+  popup-free like `medmedia03` (a real-browser sweep on 2026-11-11 found those
+  two the only servers whose embeds open no popups); every other embed in the
+  row carries ads and keeps its previous order behind them. `vidsrc` and
+  `vidapi` —
   the two whose path takes `{imdb}` — sit after the TMDb-playable servers and
   are marked `needs_imdb`, which drops them from the row entirely when the
   query string carries no IMDb id. `buildUrl` would otherwise fill their slot

@@ -774,7 +774,7 @@ class TestGetTheTmdbId:
             "episode": "3",
             "pageurl": "",
         }
-        assert _src(page) == "https://2.medmedia03.wiki/embed/tv/1416/23/3"
+        assert _src(page) == "https://vidfast.vc/tv/1416/23/3?autoPlay=true"
 
     def test_a_season_page_loads_without_an_episode(self, page):
         """Half a marker is deliberate here: TMDb has season landing pages, and
@@ -1067,7 +1067,7 @@ class TestPageRowVisibility:
         _open(page, TV)
 
         assert _row_shown(page)
-        assert _src(page) == "https://2.medmedia03.wiki/embed/tv/156933/1/8"
+        assert _src(page) == "https://vidfast.vc/tv/156933/1/8?autoPlay=true"
 
     def test_the_row_remains_available_for_epguides(self, page):
         _open(page, TV)
@@ -1110,16 +1110,18 @@ class TestImdbSlotServers:
         # restored as the row's last resort, sits behind them.
         assert _server_buttons(page)[-3:-1] == ["VidSrc", "VidAPI"]
 
-    def test_the_row_puts_the_popup_free_server_first(self, page):
-        """MedMedia03 and cdnm.ink are the two popup-free servers (2026-11-11).
-        On movie pages, both lead the row; on TV pages, cdnm.ink hides because
-        it serves movies only."""
+    def test_the_row_puts_vidfast_first(self, page):
+        """VidFast leads the row, ahead of the popup-free cdnm.ink (2026-11-11).
+        MedMedia03, the other popup-free server, keeps the slot VidFast vacated.
+        On TV pages, cdnm.ink hides because it serves movies only."""
         _open(page, MOVIE)
 
-        assert _server_buttons(page)[:2] == ["MedMedia03", "cdnm.ink"]
+        assert _server_buttons(page)[:2] == ["VidFast", "cdnm.ink"]
+        assert _server_buttons(page)[6] == "MedMedia03"
 
         _open(page, TV)
         assert "cdnm.ink" not in _server_buttons(page)
+        assert _server_buttons(page)[0] == "VidFast"
 
     def test_a_named_server_alone_renders_one_button_and_plays(self, page):
         """`?servers=vidlink` narrows the row to the one server — its button is
@@ -1142,8 +1144,8 @@ class TestImdbSlotServers:
         first entry, which is what the frame shows on arrival."""
         _open(page, MOVIE_NO_IMDB)
 
-        assert page.locator(".server-btn.active").all_text_contents() == ["MedMedia03"]
-        assert _src(page) == "https://1.medmedia03.wiki/embed/movie/575265"
+        assert page.locator(".server-btn.active").all_text_contents() == ["VidFast"]
+        assert _src(page) == "https://vidfast.vc/movie/575265?autoPlay=true"
 
     def test_an_imdb_id_brings_both_back(self, page):
         _open(page, f"{MOVIE_NO_IMDB}&imdb=tt9603208")

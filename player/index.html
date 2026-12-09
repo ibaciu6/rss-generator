@@ -451,14 +451,14 @@
         const EPGUIDES_CSE_URL = "https://www.google.com/cse";
         const EPGUIDES_CSE_CX = "006364566242780170875:hrcq-leun10";
 
-        // Ordered by how noisy a click is, then by what a TMDb id alone can play:
-        // the two popup-free servers lead — medmedia03, and cdnm.ink, the only
-        // others a real-browser sweep (2026-11-11) found opening no popups —
-        // then the ad-bearing embeds in their previous order (vidspark slots
-        // in there, one popup per play), then the two that read the id out of
-        // the IMDb slot (`needs_imdb`), with VidLink — popup-bearing like the
-        // rest, back in the row — as the final button.
-        const DEFAULT_SERVERS = ["medmedia03", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "vidnest", "vidfast", "2embed", "vidspark", "vidsrc", "vidapi", "vidlink"];
+        // The row's order: vidfast leads, then cdnm.ink — popup-free, like
+        // medmedia03, the other server a real-browser sweep (2026-11-11) found
+        // opening no popups, which keeps the slot vidfast vacated — then the
+        // ad-bearing embeds in their previous order (vidspark slots in there,
+        // one popup per play), then the two that read the id out of the IMDb
+        // slot (`needs_imdb`), with VidLink — popup-bearing like the rest,
+        // back in the row — as the final button.
+        const DEFAULT_SERVERS = ["vidfast", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "vidnest", "medmedia03", "2embed", "vidspark", "vidsrc", "vidapi", "vidlink"];
 
         // Everything below goes into an iframe src or an href, so a value from
         // the query string is accepted only in the shape the ids really have:
