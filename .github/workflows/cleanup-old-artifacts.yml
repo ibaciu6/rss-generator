@@ -1,0 +1,104 @@
+# Deletes old "feed-generation-<run_id>" artifacts so the hourly update run
+# does not re-accumulate Actions storage.
+#
+# Safety rules (deliberate, do not loosen without re-reading them):
+#   - ONLY artifacts whose name starts with "feed-generation-" are ever
+#     touched. Pages build artifacts and anything else are invisible to it.
+#   - ONLY artifacts older than the cutoff are eligible (the current run's
+#     artifact is therefore always young enough to survive).
+#   - At most 500 deletions per run: a bug or a date-format change can never
+#     nuke the whole backlog in one shot; the rest is caught by later runs.
+#   - Any API or jq failure aborts the job WITHOUT deleting (set -euo
+#     pipefail), so this workflow can only fail loudly, never fail silent.
+#   - A manual "dry run" (workflow_dispatch, dry_run=true) lists what would
+#     be deleted and deletes nothing.
+#
+# update.yml itself caps retention at 7 days via `retention-days: 7` on its
+# upload-artifact step; this cron is the backstop that also clears any
+# backlog GitHub's own expiry did not.
+name: Cleanup old artifacts
+
+on:
+  schedule:
+    # Daily at 04:37 UTC — offset from the :19 update run, quiet hours.
+    # (Free accounts: schedule granularity is fine at daily here.)
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list what would be deleted; delete nothing"
+        type: boolean
+        default: false
+      cutoff_days:
+        description: "Delete eligible artifacts older than N days"
+        type: choice
+        options: ["7", "14", "30"]
+        default: "7"
+
+permissions:
+  # Minimal scope: this job deletes nothing outside Actions artifacts.
+  actions: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      REPO: ${{ github.repository }}
+      CUTOFF_DAYS: ${{ inputs.cutoff_days || '7' }}
+      DRY_RUN: ${{ inputs.dry_run || false }}
+    steps:
+      - name: Delete old feed-generation artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          cutoff="$(date -u -d "${CUTOFF_DAYS} days ago" +%Y-%m-%dT%H:%M:%SZ)"
+          echo "cutoff: $cutoff   dry-run: $DRY_RUN   max-per-run: 500"
+
+          page=1; deleted=0; listed=0; failed=0
+          while :; do
+            json="$(curl -sf -H "Authorization: Bearer $GH_TOKEN" \
+                     "https://api.github.com/repos/$REPO/actions/artifacts?per_page=100&page=$page" \
+                     || { echo "::error::API fetch failed on page $page - aborting, nothing deleted" >&2; exit 1; })"
+
+            # jq fails -> non-zero -> set -e aborts before any deletion.
+            ids="$(printf '%s' "$json" | jq -r --arg c "$cutoff" \
+                  '[.artifacts[]? | select(.name | startswith("feed-generation-"))
+                              | select(.created_at < $c)] | .[].id')"
+
+            for id in $ids; do
+              listed=$((listed + 1))
+              if [ "$deleted" -ge 500 ]; then
+                echo "per-run cap (500) reached - remaining backlog goes to later runs"
+                break
+              fi
+              if [ "$DRY_RUN" = "true" ]; then
+                continue
+              fi
+              if curl -sf -X DELETE -H "Authorization: Bearer $GH_TOKEN" \
+                     "https://api.github.com/repos/$REPO/actions/artifacts/$id" >/dev/null; then
+                deleted=$((deleted + 1))
+              else
+                failed=$((failed + 1))
+                echo "::warning::delete failed for artifact $id (continuing)"
+              fi
+            done
+
+            count="$(printf '%s' "$json" | jq '.artifacts | length')"
+            if [ "$count" -lt 100 ]; then
+              break                       # last page
+            elif [ -z "$ids" ]; then
+              page=$((page + 1))          # nothing deleted here -> no page shift
+            else
+              :                           # deleted on this page -> refetch same page
+            fi
+          done
+
+          echo "### Cleanup result" >> "$GITHUB_STEP_SUMMARY"
+          echo "- eligible (name + age match): $listed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- deleted: $deleted" >> "$GITHUB_STEP_SUMMARY"
+          echo "- failed: $failed" >> "$GITHUB_STEP_SUMMARY"
+          [ "$DRY_RUN" = "true" ] && echo "DRY RUN: nothing was deleted" >> "$GITHUB_STEP_SUMMARY"
+          echo "cleanup: listed=$listed deleted=$deleted failed=$failed (dry-run=$DRY_RUN)"
