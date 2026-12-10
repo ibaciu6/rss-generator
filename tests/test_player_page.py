@@ -663,10 +663,28 @@ class TestDefaultBrowse:
         )
         assert not page.is_visible("#player")
 
-    def test_no_server_buttons_and_no_active_frame_button(self, page):
+    def test_the_server_row_stays_visible_but_disabled(self, page):
         self._bare(page)
 
-        assert page.eval_on_selector_all("#serverButtons button", "els => els.length") == 0
+        buttons = page.eval_on_selector_all(
+            "#serverButtons button",
+            "els => els.map(e => [e.textContent.trim(), e.disabled])",
+        )
+        assert buttons == [
+            ["VidFast", True],
+            ["cdnm.ink", True],
+            ["CineSrc", True],
+            ["VidSrc.buzz", True],
+            ["VEmbed", True],
+            ["VidNest", True],
+            ["MedMedia03", True],
+            ["2Embed", True],
+            ["VidSpark", True],
+            ["Embedo", True],
+            ["VidSrc", True],
+            ["VidAPI", True],
+            ["VidLink", True],
+        ]
         assert page.locator(".server-btn.active").count() == 0
 
     def test_the_info_line_says_what_to_do_next(self, page):
@@ -1137,7 +1155,7 @@ class TestImdbSlotServers:
         buttons = _server_buttons(page)
         assert "VidSrc" not in buttons
         assert "VidAPI" not in buttons
-        assert len(buttons) == 9
+        assert len(buttons) == 10
 
     def test_the_server_that_leads_the_row_still_plays(self, page):
         """The reordered row is not just reshuffled — it still loads its own
@@ -1151,7 +1169,7 @@ class TestImdbSlotServers:
         _open(page, f"{MOVIE_NO_IMDB}&imdb=tt9603208")
 
         assert _server_buttons(page)[-3:-1] == ["VidSrc", "VidAPI"]
-        assert len(_server_buttons(page)) == 12
+        assert len(_server_buttons(page)) == 13
 
     def test_asking_only_for_an_imdb_server_without_an_imdb_id_plays_nothing(self, page):
         """`?servers=` is the e2e override, and an override that survives no more
@@ -1166,9 +1184,12 @@ class TestImdbSlotServers:
 
 @requires_chromium
 class TestOpenInPlayerUserscriptLink:
-    def test_the_userscript_link_is_visible_in_manual_row(self, page):
+    def test_the_userscript_link_is_visible_in_setup_panel(self, page):
         _manual(page, "")
 
+        # The setup panel starts collapsed; expand it, then the userscript
+        # link inside is visible and carries the external-link attributes.
+        page.locator("#setupToggle").click()
         link = page.locator("#openInPlayerScriptLink")
         assert link.is_visible()
         assert link.get_attribute("target") == "_blank"
@@ -1182,3 +1203,23 @@ class TestOpenInPlayerUserscriptLink:
         assert "@match        https://www.themoviedb.org/*" in text
         assert "Open in RSS Player" in text
         assert "/rss-generator/player/" in text
+
+
+@requires_chromium
+class TestEmbedoServer:
+    """embedo.cc is the player StreameX's "Nova" source frames (measured
+    2026-12-10). TMDB ids sit in the path for both shapes, so it belongs with
+    the TMDb-playable servers rather than behind the IMDb slot."""
+
+    def test_the_movie_embed_uses_the_tmdb_path(self, page):
+        _open(page, MOVIE_NO_IMDB)
+
+        page.click("#serverButtons button:text-is('Embedo')")
+        assert _src(page) == "https://embedo.cc/embed/movie/575265"
+
+    def test_the_tv_embed_carries_season_and_episode(self, page):
+        _open(page, TV)
+
+        page.click("#serverButtons button:text-is('Embedo')")
+        assert _src(page) == "https://embedo.cc/embed/tv/156933/1/8"
+

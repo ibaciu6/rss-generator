@@ -233,17 +233,13 @@
            pasting. */
         .setup-box {
             display: flex;
+            flex-wrap: wrap;
             gap: 8px;
             align-items: center;
             background: #111;
             border: 1px solid #333;
             border-radius: 4px;
             padding: 4px 10px;
-        }
-        .setup-label {
-            color: #888;
-            font-size: 11px;
-            white-space: nowrap;
         }
         /* The two install entries: same shape as the controls beside them,
            at the row's own 12px, and the arrow is what says they leave the page. */
@@ -266,6 +262,15 @@
             color: #ff6b6b;
         }
         .manual-hint:empty {
+            display: none;
+        }
+        .setup-panel {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .setup-panel[hidden] {
             display: none;
         }
     </style>
@@ -303,9 +308,11 @@
                 <button type="button" id="grabPage" class="server-btn" title="Read the TMDb id, type, season and episode from the TMDb page URL above, or from your clipboard when the box is empty.">Get the TMDb id</button>
                 <span id="manualHint" class="manual-hint"></span>
                 <div class="setup-box">
-                    <span class="setup-label">Setup:</span>
-                    <a class="manual-link" id="tampermonkeyLink" href="https://www.tampermonkey.net/" target="_blank" rel="noopener noreferrer" title="Userscript manager needed to install the Open-in-player script. Tampermonkey or Violentmonkey works.">Tampermonkey &#8599;</a>
-                    <a class="manual-link" id="openInPlayerScriptLink" href="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-open-in-player.user.js" target="_blank" rel="noopener noreferrer" title="Install this userscript to add an 'Open in RSS Player' button on TMDb movie/TV pages.">Open-in-player script &#8599;</a>
+                    <button type="button" class="server-btn" id="setupToggle" aria-expanded="false" title="Show setup options">Setup</button>
+                    <div class="setup-panel" id="setupPanel" hidden>
+                        <a class="manual-link" href="https://www.greasemonkey.com/" target="_blank" rel="noopener noreferrer" title="Userscript manager (Firefox) needed to install the Open-in-player script.">Greasemonkey &#8599;</a>
+                        <a class="manual-link" id="openInPlayerScriptLink" href="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-open-in-player.user.js" target="_blank" rel="noopener noreferrer" title="Install this userscript to add an 'Open in RSS Player' button on TMDb movie/TV pages.">Userscript &#8599;</a>
+                    </div>
                 </div>
             </span>
         </form>
@@ -386,6 +393,17 @@
                 tv_url: "https://vidspark.to/tv/{tmdb}/{season}/{episode}",
                 id_type: "tmdb"
             },
+            // embedo.cc is the player StreameX's "Nova" source frames (measured
+            // 2026-12-10): TMDB ids in the path for both shapes, the series page
+            // carries the season/episode. Same URL family the site's own embed
+            // uses.
+            embedo: {
+                label: "Embedo",
+                movie_url: "https://embedo.cc/embed/movie/{tmdb}",
+                tv_url: "https://embedo.cc/embed/tv/{tmdb}/{season}/{episode}",
+                tv_series_url: "https://embedo.cc/embed/tv/{tmdb}",
+                id_type: "tmdb"
+            },
             "medmedia03": {
                 label: "MedMedia03",
                 movie_url: "https://1.medmedia03.wiki/embed/movie/{tmdb}",
@@ -457,7 +475,7 @@
         // one popup per play), then the two that read the id out of the IMDb
         // slot (`needs_imdb`), with VidLink — popup-bearing like the rest,
         // back in the row — as the final button.
-        const DEFAULT_SERVERS = ["vidfast", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "vidnest", "medmedia03", "2embed", "vidspark", "vidsrc", "vidapi", "vidlink"];
+        const DEFAULT_SERVERS = ["vidfast", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "vidnest", "medmedia03", "2embed", "vidspark", "embedo", "vidsrc", "vidapi", "vidlink"];
 
         // Everything below goes into an iframe src or an href, so a value from
         // the query string is accepted only in the shape the ids really have:
@@ -794,6 +812,19 @@
             if (grabButton) grabButton.addEventListener('click', grab);
         }
 
+        // The Setup button expands to reveal the userscript manager (Greasemonkey)
+        // and the Open-in-player userscript; clicking again folds it back.
+        function initSetupToggle() {
+            const toggle = document.getElementById('setupToggle');
+            const panel = document.getElementById('setupPanel');
+            if (!toggle || !panel) return;
+            toggle.addEventListener('click', () => {
+                const expanded = toggle.getAttribute('aria-expanded') === 'true';
+                panel.hidden = expanded;
+                toggle.setAttribute('aria-expanded', String(!expanded));
+            });
+        }
+
         function init() {
             const params = getParams();
             const serverButtons = document.getElementById('serverButtons');
@@ -818,11 +849,14 @@
                 return isTv ? Boolean(server.tv_url || server.tv_series_url) : Boolean(server.movie_url);
             });
             initManual(params);
+            initSetupToggle();
             initEpisodeNav(params);
             // An id is only what a media server needs to build an embed. Opened
             // with no parameters the page still has a job — browse TMDb and turn a
             // page into parameters with "Get the TMDb id" — so it loads TMDb's
-            // movie list instead of going blank, and shows no server row.
+            // movie list instead of going blank. The server row still names every
+            // server, disabled: a bare page must not look like the servers were
+            // removed.
             const hasIds = Boolean(params.tmdb || params.imdb);
             if (hasIds && servers.length === 0) {
                 error.style.display = 'none';
@@ -944,10 +978,20 @@
 
             if (!hasIds) {
                 // Browse mode with no playable ids: nothing to embed. Keep the
-                // external links visible (TMDb browse/search) and leave the
-                // player empty instead of framing TMDb, which blocks cross-site
-                // iframe requests. The manual page-URL row stays available so a
-                // pasted TMDb URL can still be turned into player parameters.
+                // external links visible (TMDb browse/search), leave the player
+                // empty instead of framing TMDb, which blocks cross-site iframe
+                // requests, and show every server disabled — the row is the map
+                // of what this page can play once an id is loaded. The manual
+                // page-URL row stays available so a pasted TMDb URL can still be
+                // turned into player parameters.
+                DEFAULT_SERVERS.forEach(serverId => {
+                    const btn = document.createElement('button');
+                    btn.className = 'server-btn';
+                    btn.textContent = PLAYER_SERVERS[serverId].label;
+                    btn.disabled = true;
+                    btn.title = 'Load a TMDb or IMDb id to use this server';
+                    serverButtons.appendChild(btn);
+                });
                 loading.style.display = 'none';
                 player.style.display = 'none';
                 return;
