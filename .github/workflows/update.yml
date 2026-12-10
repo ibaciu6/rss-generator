@@ -188,7 +188,6 @@ jobs:
       - name: Upload feed generation log
         if: always()
         uses: actions/upload-artifact@v7
-          retention-days: 7
         with:
           name: feed-generation-${{ github.run_id }}
           path: |
@@ -196,6 +195,7 @@ jobs:
             enrich.log
             logs/failed_feeds.txt
           if-no-files-found: warn
+          retention-days: 7
 
       # Generate + deploy the stats page on every run that produced ANY feed file,
       # so the page always reflects the latest run's results and is never stale.
