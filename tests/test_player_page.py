@@ -681,6 +681,8 @@ class TestDefaultBrowse:
             ["2Embed", True],
             ["VidSpark", True],
             ["Embedo", True],
+            ["YapGrid", True],
+            ["Nxsha", True],
             ["VidSrc", True],
             ["VidAPI", True],
             ["VidLink", True],
@@ -1155,7 +1157,7 @@ class TestImdbSlotServers:
         buttons = _server_buttons(page)
         assert "VidSrc" not in buttons
         assert "VidAPI" not in buttons
-        assert len(buttons) == 10
+        assert len(buttons) == 12
 
     def test_the_server_that_leads_the_row_still_plays(self, page):
         """The reordered row is not just reshuffled — it still loads its own
@@ -1169,7 +1171,7 @@ class TestImdbSlotServers:
         _open(page, f"{MOVIE_NO_IMDB}&imdb=tt9603208")
 
         assert _server_buttons(page)[-3:-1] == ["VidSrc", "VidAPI"]
-        assert len(_server_buttons(page)) == 13
+        assert len(_server_buttons(page)) == 15
 
     def test_asking_only_for_an_imdb_server_without_an_imdb_id_plays_nothing(self, page):
         """`?servers=` is the e2e override, and an override that survives no more
@@ -1222,4 +1224,56 @@ class TestEmbedoServer:
 
         page.click("#serverButtons button:text-is('Embedo')")
         assert _src(page) == "https://embedo.cc/embed/tv/156933/1/8"
+
+
+@requires_chromium
+class TestYapGridServer:
+    """yapgrid.com (measured 2026-12-10, playing films and episodes framed by
+    this page). TMDb ids in the path for both shapes; its series-level page
+    502s, so an episode-less TV link falls back to S01E01."""
+
+    def test_the_movie_embed_uses_the_tmdb_path(self, page):
+        _open(page, MOVIE_NO_IMDB)
+
+        page.click("#serverButtons button:text-is('YapGrid')")
+        assert _src(page) == "https://yapgrid.com/embed/movie/575265"
+
+    def test_the_tv_embed_carries_season_and_episode(self, page):
+        _open(page, TV)
+
+        page.click("#serverButtons button:text-is('YapGrid')")
+        assert _src(page) == "https://yapgrid.com/embed/tv/156933/1/8"
+
+    def test_a_series_without_an_episode_falls_back_to_the_first(self, page):
+        _open(page, "tmdb=156933&type=tv")
+
+        page.click("#serverButtons button:text-is('YapGrid')")
+        assert _src(page) == "https://yapgrid.com/embed/tv/156933/1/1"
+
+
+@requires_chromium
+class TestNxshaServer:
+    """web.nxsha.app is the player EmbedWave (embedwave.cc) frames (measured
+    2026-12-10: films and episodes play framed by this page). The bare host
+    nxsha.app 404s the embed path, so `web.` is part of the address; the
+    series-level page stalls on "Loading...", so an episode-less TV link falls
+    back to S01E01."""
+
+    def test_the_movie_embed_uses_the_tmdb_path(self, page):
+        _open(page, MOVIE_NO_IMDB)
+
+        page.click("#serverButtons button:text-is('Nxsha')")
+        assert _src(page) == "https://web.nxsha.app/embed/movie/575265"
+
+    def test_the_tv_embed_carries_season_and_episode(self, page):
+        _open(page, TV)
+
+        page.click("#serverButtons button:text-is('Nxsha')")
+        assert _src(page) == "https://web.nxsha.app/embed/tv/156933/1/8"
+
+    def test_a_series_without_an_episode_falls_back_to_the_first(self, page):
+        _open(page, "tmdb=156933&type=tv")
+
+        page.click("#serverButtons button:text-is('Nxsha')")
+        assert _src(page) == "https://web.nxsha.app/embed/tv/156933/1/1"
 

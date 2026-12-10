@@ -404,6 +404,30 @@
                 tv_series_url: "https://embedo.cc/embed/tv/{tmdb}",
                 id_type: "tmdb"
             },
+            // yapgrid.com (measured 2026-12-10, playing across Fight Club,
+            // Interstellar, Inception, Game of Thrones and Breaking Bad): TMDb
+            // ids in the path for movies and episodes. Its own series-level page
+            // 502s, so there is no tv_series_url and an episode-less TV link
+            // falls back to S01E01. The bundle loads a monetag ad script, so it
+            // sits with the ad-bearing servers.
+            yapgrid: {
+                label: "YapGrid",
+                movie_url: "https://yapgrid.com/embed/movie/{tmdb}",
+                tv_url: "https://yapgrid.com/embed/tv/{tmdb}/{season}/{episode}",
+                id_type: "tmdb"
+            },
+            // web.nxsha.app is the player EmbedWave (embedwave.cc) frames
+            // (measured 2026-12-10: Fight Club, Interstellar, Game of Thrones,
+            // Breaking Bad). The bare nxsha.app host 404s the embed path, so
+            // `web.` is part of the address. Its series-level page loads the
+            // player shell but stalls on "Loading...", while the S01E01 episode
+            // address plays, so there is no tv_series_url.
+            nxsha: {
+                label: "Nxsha",
+                movie_url: "https://web.nxsha.app/embed/movie/{tmdb}",
+                tv_url: "https://web.nxsha.app/embed/tv/{tmdb}/{season}/{episode}",
+                id_type: "tmdb"
+            },
             "medmedia03": {
                 label: "MedMedia03",
                 movie_url: "https://1.medmedia03.wiki/embed/movie/{tmdb}",
@@ -475,7 +499,7 @@
         // one popup per play), then the two that read the id out of the IMDb
         // slot (`needs_imdb`), with VidLink — popup-bearing like the rest,
         // back in the row — as the final button.
-        const DEFAULT_SERVERS = ["vidfast", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "vidnest", "medmedia03", "2embed", "vidspark", "embedo", "vidsrc", "vidapi", "vidlink"];
+        const DEFAULT_SERVERS = ["vidfast", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "vidnest", "medmedia03", "2embed", "vidspark", "embedo", "yapgrid", "nxsha", "vidsrc", "vidapi", "vidlink"];
 
         // Everything below goes into an iframe src or an href, so a value from
         // the query string is accepted only in the shape the ids really have:
