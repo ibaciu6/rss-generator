@@ -690,7 +690,7 @@ class TestDefaultBrowse:
             ["VidNest", True],
             ["MedMedia03", True],
             ["2Embed", True],
-            ["VidSpark", True],
+            ["Flicky", True],
             ["Embedo", True],
             ["YapGrid", True],
             ["Nxsha", True],

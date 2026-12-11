@@ -17,8 +17,10 @@ that per-feed toggling works independently.
 
 Supported / confirmed working (2026-10-24; extended 2026-10-26 via HAR
 analysis; popup sweep 2026-11-11 — every server but medmedia03 and cdnm.ink
-opens popups; vidspark and cdnm.ink added 2026-11-11 from a framed-by-player
-probe — only servers that play inside the player page's iframe qualify):
+opens popups; cdnm.ink added 2026-11-11, flicky 2026-12-11 — both from a
+framed-by-player probe (flicky popup-free in its own 2026-12-11 pass), and
+only servers that play inside the player page's iframe qualify; vidspark
+dropped 2026-12-11 after its domain stopped resolving):
   cinesrc       cinesrc.st        — TMDB only, SxxEyy as ?s=&e= query params  (ads)
   vidsrc        vidsrc.to         — IMDB preferred, TMDB fallback; S/E as path segments  (ads)
   vidsrc_buzz   vidsrc.buzz       — TMDB only; S/E as path segments  (ads, multi-sub)
@@ -27,7 +29,7 @@ probe — only servers that play inside the player page's iframe qualify):
   vidnest       vidnest.fun       — TMDB only; S/E as path segments  (ads) [NOTE: appears dead as of 2026-10, 404]
   vidfast       vidfast.vc        — TMDB only; S/E as path segments  (ads)
   2embed        2embed.cc         — TMDB only; S/E as path segments  (ads)
-  vidspark      vidspark.to       — TMDB only; S/E as path segments; episode-only TV, no series page  (ads — one popup per play)
+  flicky        flicky.host       — TMDB only; S/E as path segments; episode-only TV, no series page  (popup-free)
   medmedia03    medmedia03.wiki   — TMDB only; S/E as path segments  (popup-free; numbered subdomains 1./2.)
   cdnm          share.cdnm.ink    — IMDb only, and movies only: no TV embed exists  (popup-free)
   vidapi        vidapi.xyz        — IMDb only; S/E as path segments  (ads; HAR-verified 2026-10-26)
@@ -363,14 +365,16 @@ PLAYER_SERVERS: dict[str, PlayerServer] = {
         id_type="tmdb",
     ),
 
-    "vidspark": PlayerServer(
-        guard="VidSpark</b>",
-        label="VidSpark",
-        # The vidora family's own host (moviesapi.to and cdn.vidspark.to both
-        # land here). No series page: the TV route is episode-only. Opens one
-        # popup per play interaction (framed probe, 2026-11-11).
-        movie_url="https://vidspark.to/movie/{tmdb}",
-        tv_url="https://vidspark.to/tv/{tmdb}/{season}/{episode}",
+    "flicky": PlayerServer(
+        guard="Flicky</b>",
+        label="Flicky",
+        # flicky.host 301s to player.vidzee.wtf. No series page: the TV route
+        # is episode-only (a series-level URL 404s). Popup-free in a framed
+        # probe of a movie, a second movie and a TV episode (2026-12-11), each
+        # with currentTime advancing. Replaces VidSpark, whose domain stopped
+        # resolving on 2026-11-30.
+        movie_url="https://flicky.host/embed/movie/{tmdb}",
+        tv_url="https://flicky.host/embed/tv/{tmdb}/{season}/{episode}",
         id_type="tmdb",
     ),
 

@@ -1100,7 +1100,7 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   | `vidfast` | VidFast | TMDB | ads; path S/E | no |
   | `2embed` | 2Embed | TMDB | ads; path S/E | yes |
   | `medmedia03` | MedMedia03 | TMDB | popup-free; movie and TV embeds come off different hosts | yes |
-  | `vidspark` | VidSpark | TMDB | ads; path segments; same codebase as MoviesAPI | yes |
+  | `flicky` | Flicky | TMDB | popup-free; path segments; 301s to player.vidzee.wtf | no |
   | `cdnm` | cdnm.ink | IMDB | popup-free; movies only | no |
   | `vidapi` | VidAPI | IMDB | ads; path S/E | yes |
 
@@ -1111,9 +1111,9 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   `vidapi` — see `needs_imdb` below.
 
   "Series-level URL" is whether a TV item with no `SxxEyy` marker still gets a
-  link. Only `cinesrc`, `vidsrc`, `2embed`, `medmedia03`, `vidspark` and
-  `vidapi` have one; `cdnm` and `vidspark`'s movie-only counterpart are
-  excluded. The rest return `None` for such items and the enricher skips them,
+  link. Only `cinesrc`, `vidsrc`, `2embed`, `medmedia03` and `vidapi` have
+  one; `cdnm` (movies only) and `flicky` (episode route only, its series
+  URL 404s) are excluded. The rest return `None` for such items and the enricher skips them,
   so a season-pack torrent from a `vidlink`-only feed simply carries no player
   link rather than a broken one.
 

@@ -412,16 +412,18 @@
                 tv_series_url: "https://2embed.cc/embed/tv/{tmdb}",
                 id_type: "tmdb"
             },
-            // vidspark.to (the vidora family's own host; moviesapi.to and
-            // cdn.vidspark.to both land here too). TMDb ids in the path,
-            // /tv/:id/:season/:episode only — no series page. Plays movies and
-            // TV framed by this page (measured 2026-11-11), but each play
-            // interaction opens one popup ad, so it sits with the ad-bearing
-            // servers.
-            vidspark: {
-                label: "VidSpark",
-                movie_url: "https://vidspark.to/movie/{tmdb}",
-                tv_url: "https://vidspark.to/tv/{tmdb}/{season}/{episode}",
+            // flicky.host 301s to player.vidzee.wtf, which plays both shapes
+            // from TMDb ids in the path (measured 2026-12-11: Fight Club,
+            // Mission: Impossible — The Final Reckoning, Breaking Bad S1E1,
+            // each with currentTime advancing inside this page's frame, no
+            // popups). The host answers with X-Frame-Options: SAMEORIGIN *and*
+            // CSP frame-ancestors *, and browsers honour the CSP, so the frame
+            // loads; only the episode route exists — a series-level TV URL
+            // 404s, so no tv_series_url.
+            flicky: {
+                label: "Flicky",
+                movie_url: "https://flicky.host/embed/movie/{tmdb}",
+                tv_url: "https://flicky.host/embed/tv/{tmdb}/{season}/{episode}",
                 id_type: "tmdb"
             },
             // embedo.cc is the player StreameX's "Nova" source frames (measured
@@ -526,11 +528,12 @@
         // The row's order: vidfast leads, then cdnm.ink — popup-free, like
         // medmedia03, the other server a real-browser sweep (2026-11-11) found
         // opening no popups, which keeps the slot vidfast vacated — then the
-        // ad-bearing embeds in their previous order (vidspark slots in there,
-        // one popup per play), then the two that read the id out of the IMDb
-        // slot (`needs_imdb`), with VidLink — popup-bearing like the rest,
-        // back in the row — as the final button.
-        const DEFAULT_SERVERS = ["vidfast", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "vidnest", "medmedia03", "2embed", "vidspark", "embedo", "yapgrid", "nxsha", "vidsrc", "vidapi", "vidlink"];
+        // ad-bearing embeds in their previous order, with Flicky (popup-free in
+        // its 2026-12-11 framed probe) in the slot VidSpark's dead domain
+        // vacated, then the two that read the id out of the IMDb slot
+        // (`needs_imdb`), with VidLink — popup-bearing like the rest, back in
+        // the row — as the final button.
+        const DEFAULT_SERVERS = ["vidfast", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "vidnest", "medmedia03", "2embed", "flicky", "embedo", "yapgrid", "nxsha", "vidsrc", "vidapi", "vidlink"];
 
         // Everything below goes into an iframe src or an href, so a value from
         // the query string is accepted only in the shape the ids really have:
