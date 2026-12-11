@@ -356,11 +356,12 @@ EPISODE = (
 
 @requires_chromium
 class TestEpisodeStepper:
-    """A TV episode has neighbours, so the status line carries Previous/Next. A
-    step is a plain navigation of the player's own URL: it changes only the
-    season/episode pair and keeps every parameter that still names the same
-    title. A movie, or a series page with no episode marker, has no stepper at
-    all — a control that cannot move is worse than no control."""
+    """A TV episode has neighbours, so the header's last row carries
+    Previous/Next beside the page-URL controls. A step is a plain navigation of
+    the player's own URL: it changes only the season/episode pair and keeps
+    every parameter that still names the same title. A movie, or a series page
+    with no episode marker, has no stepper at all — a control that cannot move
+    is worse than no control."""
 
     def test_a_tv_episode_shows_both_buttons(self, page):
         _open(page, EPISODE)
@@ -371,15 +372,20 @@ class TestEpisodeStepper:
             "Next episode \u203a",
         ]
 
-    def test_the_stepper_sits_at_the_right_edge(self, page):
-        """The stepper is the row's last child: the info takes the rest of the
-        line, so the buttons land at the right edge rather than before the
-        title."""
+    def test_the_stepper_shares_the_last_line_under_load(self, page):
+        """The stepper left the status line for the header's last row: it follows
+        the page-URL controls and its right edge lines up under the Load button
+        that ends the ids row above."""
         _open(page, EPISODE)
 
-        assert page.evaluate(
-            "() => [...document.querySelector('.status').children].map(e => e.id)"
-        ) == ["info", "episodeNav"]
+        assert page.locator(".manual-page #episodeNav").count() == 1
+        load = page.locator("#manual button[type='submit']").bounding_box()
+        nav = page.locator("#episodeNav").bounding_box()
+        box = page.locator("#manual input[name='pageurl']").bounding_box()
+
+        assert nav["y"] > load["y"] + load["height"] - 1
+        assert nav["x"] > box["x"] + box["width"]
+        assert abs((nav["x"] + nav["width"]) - (load["x"] + load["width"])) < 2
 
     def test_next_steps_one_episode_forward(self, page):
         _open(page, EPISODE)

@@ -81,10 +81,9 @@
             color: #666;
             cursor: not-allowed;
         }
-        /* The status line: the title, its folded year and the episode on the
-           left, the episode stepper at the right edge. It takes a line of its
-           own so nothing here truncates, and `flex: 1` on the info is what
-           pushes the stepper to that edge. */
+        /* The status line: the title, its folded year and the episode. It takes a
+           line of its own so nothing here truncates. The episode stepper lives
+           on the last row of the header instead, beside the page-URL box. */
         .status {
             flex-basis: 100%;
             display: flex;
@@ -100,6 +99,7 @@
         .episode-nav {
             display: flex;
             gap: 6px;
+            margin-left: auto;
         }
         /* `display: flex` above would otherwise win over [hidden]. */
         .episode-nav[hidden] {
@@ -214,23 +214,26 @@
         .manual input[name="episode"] {
             width: 3.5em;
         }
-        /* The page-URL row is a line of its own: it carries a whole TMDb path, so
-           the box gets the room the id fields do not need, and the ids row stays
-           compact. `flex-basis: 100%` is what breaks it inside the wrapping form.
-           Its controls start at the left edge, button first, so the lookup button
-           and the box it reads line up with the page. It starts hidden and only
-           the frame's own address brings it back — and `[hidden]` has to win over
-           the `display: flex` above. */
+        /* The last line of the header: the page-URL lookup on the left and the
+           episode stepper on the right, under the Load button. `flex-basis:
+           100%` is what breaks it inside the wrapping form; `space-between`
+           pins the stepper to the row's right edge, so it sits under Load. */
         .manual-page {
             flex-basis: 100%;
             display: flex;
             gap: 10px;
             align-items: center;
-            justify-content: flex-start;
+            justify-content: space-between;
             flex-wrap: wrap;
         }
         .manual-page[hidden] {
             display: none;
+        }
+        .manual-page-fields {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
         }
         .manual input[name="pageurl"] {
             width: 26em;
@@ -308,10 +311,6 @@
         <div class="external-links" id="externalLinks"></div>
         <div class="status">
             <div class="info" id="info"></div>
-            <div class="episode-nav" id="episodeNav" hidden>
-                <button type="button" class="server-btn" id="prevEpisode">&#8249; Previous episode</button>
-                <button type="button" class="server-btn" id="nextEpisode">Next episode &#8250;</button>
-            </div>
         </div>
         <form class="manual" id="manual" method="get" autocomplete="off">
             <label>TMDb <input name="tmdb" inputmode="numeric" pattern="\d*" placeholder="1038392"></label>
@@ -327,13 +326,19 @@
                 <label>Episode <input name="episode" inputmode="numeric" pattern="\d*"></label>
             </span>
             <button type="submit" class="server-btn">Load</button>
-            <span class="manual-page">
-                <button type="button" id="grabPage" class="server-btn" title="Read the TMDb id, type, season and episode from the TMDb page URL above, or from your clipboard when the box is empty.">Get the TMDb id</button>
-                <label title="Paste a TMDb movie/TV URL (or copy one to the clipboard) and convert it into player parameters. TMDb blocks iframe embedding, so the player cannot read a TMDb page from the frame.">
-                    TMDb page <input name="pageurl" placeholder="paste a TMDb URL, or copy one and press the button" spellcheck="false">
-                </label>
-                <span id="manualHint" class="manual-hint"></span>
-            </span>
+            <div class="manual-page">
+                <span class="manual-page-fields">
+                    <button type="button" id="grabPage" class="server-btn" title="Read the TMDb id, type, season and episode from the TMDb page URL above, or from your clipboard when the box is empty.">Get the TMDb id</button>
+                    <label title="Paste a TMDb movie/TV URL (or copy one to the clipboard) and convert it into player parameters. TMDb blocks iframe embedding, so the player cannot read a TMDb page from the frame.">
+                        TMDb page <input name="pageurl" placeholder="paste a TMDb URL, or copy one and press the button" spellcheck="false">
+                    </label>
+                    <span id="manualHint" class="manual-hint"></span>
+                </span>
+                <div class="episode-nav" id="episodeNav" hidden>
+                    <button type="button" class="server-btn" id="prevEpisode">&#8249; Previous episode</button>
+                    <button type="button" class="server-btn" id="nextEpisode">Next episode &#8250;</button>
+                </div>
+            </div>
         </form>
     </header>
     <div class="player-container">

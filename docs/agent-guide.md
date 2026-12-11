@@ -1192,9 +1192,11 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   flipping the type back to Movie, with their old values still in them) is one the
   browser does not validate, so the `pattern` is a courtesy and the handler is the
   guarantee.
-  Under the id fields the form carries a **Get the TMDb id** button followed by
-  the **TMDb page** box on the same line at the page's left edge, so the control
-  comes before the field it reads. The **Setup** toggle (userscript manager and
+  Under the id fields the form's last row carries a **Get the TMDb id** button
+  followed by the **TMDb page** box at the page's left edge, so the control comes
+  before the field it reads, and the TV **‹ Previous episode** / **Next episode ›**
+  stepper at that row's right edge, under the **Load** button. The **Setup**
+  toggle (userscript manager and
   Open-in-player links) sits under the **Player** wordmark in the top-left and
   opens its links as a dropdown. The player cannot frame TMDb pages anymore:
   `themoviedb.org` blocks
