@@ -815,8 +815,8 @@ class TestGetTheTmdbId:
 
     def test_the_address_box_and_grab_are_a_row_of_their_own(self, page):
         """The box carries a whole TMDb path, so sharing the ids row pushed the
-        lookup off the header. Below the ids and beside its own button is the
-        layout; the widths are what the box needs to stay readable."""
+        lookup off the header. Below the ids, the lookup button comes first and
+        the box follows it, both starting at the page's left edge."""
         _manual(page, TV)
         _tmdb(page)
         box = page.locator("#manual input[name='pageurl']").bounding_box()
@@ -825,6 +825,8 @@ class TestGetTheTmdbId:
 
         assert box["y"] > load["y"] + load["height"] - 1
         assert abs(grab["y"] - box["y"]) < box["height"]
+        assert grab["x"] + grab["width"] <= box["x"]
+        assert grab["x"] < 40
         assert box["width"] > 200
 
     def test_a_grab_clears_every_field_the_page_was_opened_with(self, page):
@@ -1203,6 +1205,18 @@ class TestOpenInPlayerUserscriptLink:
         assert link.get_attribute("href") == (
             "https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-open-in-player.user.js"
         )
+
+    def test_the_setup_toggle_sits_under_the_wordmark_on_the_left(self, page):
+        """The setup entries moved out of the page-URL row: the toggle stacks
+        under the title at the page's left edge."""
+        _manual(page, "")
+
+        logo = page.locator(".logo").bounding_box()
+        toggle = page.locator("#setupToggle").bounding_box()
+
+        assert toggle["y"] > logo["y"] + logo["height"] - 1
+        assert abs(toggle["x"] - logo["x"]) < 2
+        assert toggle["x"] < 40
 
     def test_the_userscript_file_exists_and_targets_tmdb_pages(self):
         script = Path(__file__).resolve().parents[1] / "player" / "tmdb-open-in-player.user.js"

@@ -1192,8 +1192,12 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   flipping the type back to Movie, with their old values still in them) is one the
   browser does not validate, so the `pattern` is a courtesy and the handler is the
   guarantee.
-  Under the id fields the form carries a **TMDb page** box and a **Get the TMDb id**
-  button. The player cannot frame TMDb pages anymore: `themoviedb.org` blocks
+  Under the id fields the form carries a **Get the TMDb id** button followed by
+  the **TMDb page** box on the same line at the page's left edge, so the control
+  comes before the field it reads. The **Setup** toggle (userscript manager and
+  Open-in-player links) sits under the **Player** wordmark in the top-left and
+  opens its links as a dropdown. The player cannot frame TMDb pages anymore:
+  `themoviedb.org` blocks
   cross-site iframe navigations (returns a `403` "Request blocked" page when the
   request is made as a cross-site iframe; normal requests return `200`). Because
   of that, TMDB/TMDb Trailer are exposed as new-tab links (`↗`) rather than

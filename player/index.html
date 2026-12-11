@@ -35,6 +35,14 @@
             font-weight: 600;
             color: #fff;
             text-decoration: none;
+        }
+        /* The wordmark and the Setup control stack on the left edge, so the
+           setup links sit under the title instead of trailing the page-URL row. */
+        .brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
             margin-right: 8px;
         }
         .server-buttons {
@@ -209,14 +217,17 @@
         /* The page-URL row is a line of its own: it carries a whole TMDb path, so
            the box gets the room the id fields do not need, and the ids row stays
            compact. `flex-basis: 100%` is what breaks it inside the wrapping form.
-           It starts hidden and only the frame's own address brings it back — and
-           `[hidden]` has to win over the `display: flex` above. */
+           Its controls start at the left edge, button first, so the lookup button
+           and the box it reads line up with the page. It starts hidden and only
+           the frame's own address brings it back — and `[hidden]` has to win over
+           the `display: flex` above. */
         .manual-page {
             flex-basis: 100%;
             display: flex;
             gap: 10px;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-start;
+            flex-wrap: wrap;
         }
         .manual-page[hidden] {
             display: none;
@@ -227,19 +238,15 @@
         .manual button {
             padding: 4px 12px;
         }
-        /* Setup box for userscript installation — sits after the button
-           on the same line as the page URL field and the Get the TMDb id
-           button, so the row reads field, button, then the way out of
-           pasting. */
+        /* Setup box for userscript installation — lives under the wordmark on the
+           left edge, revealed by its own toggle. No chrome of its own, so the
+           toggle lines up with the title above it. */
         .setup-box {
+            position: relative;
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
             align-items: center;
-            background: #111;
-            border: 1px solid #333;
-            border-radius: 4px;
-            padding: 4px 10px;
         }
         /* The two install entries: same shape as the controls beside them,
            at the row's own 12px, and the arrow is what says they leave the page. */
@@ -264,11 +271,21 @@
         .manual-hint:empty {
             display: none;
         }
+        /* The install links drop below the toggle as a small panel, so opening
+           Setup never reflows the header or nudges the title. */
         .setup-panel {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
             display: flex;
             gap: 8px;
             align-items: center;
             flex-wrap: wrap;
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 6px 10px;
+            z-index: 200;
         }
         .setup-panel[hidden] {
             display: none;
@@ -277,7 +294,16 @@
 </head>
 <body>
     <header>
-        <div class="logo">Player</div>
+        <div class="brand">
+            <div class="logo">Player</div>
+            <div class="setup-box">
+                <button type="button" class="server-btn" id="setupToggle" aria-expanded="false" title="Show setup options">Setup</button>
+                <div class="setup-panel" id="setupPanel" hidden>
+                    <a class="manual-link" href="https://www.greasemonkey.com/" target="_blank" rel="noopener noreferrer" title="Userscript manager (Firefox) needed to install the Open-in-player script.">Greasemonkey &#8599;</a>
+                    <a class="manual-link" id="openInPlayerScriptLink" href="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-open-in-player.user.js" target="_blank" rel="noopener noreferrer" title="Install this userscript to add an 'Open in RSS Player' button on TMDb movie/TV pages.">Userscript &#8599;</a>
+                </div>
+            </div>
+        </div>
         <div class="server-buttons" id="serverButtons"></div>
         <div class="external-links" id="externalLinks"></div>
         <div class="status">
@@ -302,18 +328,11 @@
             </span>
             <button type="submit" class="server-btn">Load</button>
             <span class="manual-page">
+                <button type="button" id="grabPage" class="server-btn" title="Read the TMDb id, type, season and episode from the TMDb page URL above, or from your clipboard when the box is empty.">Get the TMDb id</button>
                 <label title="Paste a TMDb movie/TV URL (or copy one to the clipboard) and convert it into player parameters. TMDb blocks iframe embedding, so the player cannot read a TMDb page from the frame.">
                     TMDb page <input name="pageurl" placeholder="paste a TMDb URL, or copy one and press the button" spellcheck="false">
                 </label>
-                <button type="button" id="grabPage" class="server-btn" title="Read the TMDb id, type, season and episode from the TMDb page URL above, or from your clipboard when the box is empty.">Get the TMDb id</button>
                 <span id="manualHint" class="manual-hint"></span>
-                <div class="setup-box">
-                    <button type="button" class="server-btn" id="setupToggle" aria-expanded="false" title="Show setup options">Setup</button>
-                    <div class="setup-panel" id="setupPanel" hidden>
-                        <a class="manual-link" href="https://www.greasemonkey.com/" target="_blank" rel="noopener noreferrer" title="Userscript manager (Firefox) needed to install the Open-in-player script.">Greasemonkey &#8599;</a>
-                        <a class="manual-link" id="openInPlayerScriptLink" href="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-open-in-player.user.js" target="_blank" rel="noopener noreferrer" title="Install this userscript to add an 'Open in RSS Player' button on TMDb movie/TV pages.">Userscript &#8599;</a>
-                    </div>
-                </div>
             </span>
         </form>
     </header>
