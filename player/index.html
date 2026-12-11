@@ -81,18 +81,24 @@
             color: #666;
             cursor: not-allowed;
         }
-        /* The status line: the title, its folded year and the episode. It takes a
-           line of its own so nothing here truncates. The episode stepper lives
-           on the last row of the header instead, beside the page-URL box. */
+        /* The status line: the title, its folded year and the episode. The id
+           fields share this line, right-aligned, so the header does not carry a
+           half-empty row between the server buttons and the lookup. The stepper
+           lives on the last row of the header instead, beside the page-URL box. */
         .status {
             flex-basis: 100%;
             display: flex;
             align-items: center;
-            gap: 12px;
+            justify-content: flex-end;
+            gap: 10px;
             flex-wrap: wrap;
         }
+        /* `flex: 1` is what leaves the title at the left edge and pushes the id
+           fields to the right; `min-width: 0` lets a long title wrap instead of
+           forcing the fields onto their own line. */
         .info {
             flex: 1;
+            min-width: 0;
             font-size: 12px;
             color: #888;
         }
@@ -174,15 +180,16 @@
             background: #252525;
             border-color: #555;
         }
-        /* Manual lookup: its own line under the info, prefilled from the query
-           string so it doubles as an editable form of the current URL. */
+        /* Manual lookup: one form over the header's lower rows. The id fields
+           share the title's line (`.status`), and the page-URL row follows
+           below it, prefilled from the query string so the form doubles as an
+           editable form of the current URL. */
         .manual {
             flex-basis: 100%;
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             align-items: center;
-            justify-content: flex-end;
             font-size: 12px;
             color: #888;
         }
@@ -309,23 +316,23 @@
         </div>
         <div class="server-buttons" id="serverButtons"></div>
         <div class="external-links" id="externalLinks"></div>
-        <div class="status">
-            <div class="info" id="info"></div>
-        </div>
         <form class="manual" id="manual" method="get" autocomplete="off">
-            <label>TMDb <input name="tmdb" inputmode="numeric" pattern="\d*" placeholder="1038392"></label>
-            <label>IMDb <input name="imdb" pattern="(tt)?\d+" placeholder="tt22898462"></label>
-            <label>Type
-                <select name="type">
-                    <option value="movie">Movie</option>
-                    <option value="tv">TV</option>
-                </select>
-            </label>
-            <span id="manualEpisode" hidden>
-                <label>Season <input name="season" inputmode="numeric" pattern="\d*"></label>
-                <label>Episode <input name="episode" inputmode="numeric" pattern="\d*"></label>
-            </span>
-            <button type="submit" class="server-btn">Load</button>
+            <div class="status">
+                <div class="info" id="info"></div>
+                <label>TMDb <input name="tmdb" inputmode="numeric" pattern="\d*" placeholder="1038392"></label>
+                <label>IMDb <input name="imdb" pattern="(tt)?\d+" placeholder="tt22898462"></label>
+                <label>Type
+                    <select name="type">
+                        <option value="movie">Movie</option>
+                        <option value="tv">TV</option>
+                    </select>
+                </label>
+                <span id="manualEpisode" hidden>
+                    <label>Season <input name="season" inputmode="numeric" pattern="\d*"></label>
+                    <label>Episode <input name="episode" inputmode="numeric" pattern="\d*"></label>
+                </span>
+                <button type="submit" class="server-btn">Load</button>
+            </div>
             <div class="manual-page">
                 <span class="manual-page-fields">
                     <button type="button" id="grabPage" class="server-btn" title="Read the TMDb id, type, season and episode from the TMDb page URL above, or from your clipboard when the box is empty.">Get the TMDb id</button>

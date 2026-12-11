@@ -819,6 +819,20 @@ class TestGetTheTmdbId:
 
         assert page.url.split("?", 1)[1] == "tmdb=1416&type=tv&season=23"
 
+    def test_the_id_fields_fill_the_title_line(self, page):
+        """The ids are not a row of their own: the title takes the left of the
+        line and the fields fill the right, so the header carries no half-empty
+        row between the server buttons and the lookup."""
+        _manual(page, TV)
+
+        info = page.locator("#info").bounding_box()
+        tmdb = page.locator("#manual input[name='tmdb']").bounding_box()
+        load = page.locator("#manual button[type='submit']").bounding_box()
+
+        assert abs(tmdb["y"] - info["y"]) < info["height"]
+        assert tmdb["x"] > info["x"] + info["width"] - 1
+        assert load["x"] + load["width"] > tmdb["x"]
+
     def test_the_address_box_and_grab_are_a_row_of_their_own(self, page):
         """The box carries a whole TMDb path, so sharing the ids row pushed the
         lookup off the header. Below the ids, the lookup button comes first and

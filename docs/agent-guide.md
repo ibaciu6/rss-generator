@@ -1192,7 +1192,9 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   flipping the type back to Movie, with their old values still in them) is one the
   browser does not validate, so the `pattern` is a courtesy and the handler is the
   guarantee.
-  Under the id fields the form's last row carries a **Get the TMDb id** button
+  The id fields share the title's line, right-aligned, so the header carries no
+  half-empty row between the server buttons and the lookup. The form's last row
+  carries a **Get the TMDb id** button
   followed by the **TMDb page** box at the page's left edge, so the control comes
   before the field it reads, and the TV **‹ Previous episode** / **Next episode ›**
   stepper at that row's right edge, under the **Load** button. The **Setup**
