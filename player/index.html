@@ -1183,17 +1183,17 @@
         async function fetchTvSeasons(tmdbId) {
             if (!tmdbId) return null;
             const key = titleCacheKey(tmdbId, 'tv');
-            const cached = readTitleCache(TMDB_SEASONS_CACHE_KEY, key);
-            if (cached) return cached;
             // The repository copy carries the placeholder, so there is no key to
             // send and the stepper falls back to counting inside the season.
-            if (!TMDB_API_KEY || TMDB_API_KEY.startsWith('__')) return null;
+            if (!TMDB_API_KEY || TMDB_API_KEY.startsWith('__')) {
+                return readTitleCache(TMDB_SEASONS_CACHE_KEY, key);
+            }
             try {
                 const url = new URL(`https://api.themoviedb.org/3/tv/${tmdbId}`);
                 url.searchParams.set('api_key', TMDB_API_KEY);
                 url.searchParams.set('language', TMDB_LANGUAGE);
                 const resp = await fetch(url, { cache: 'no-store' });
-                if (!resp.ok) return null;
+                if (!resp.ok) throw new Error('tmdb seasons');
                 const json = await resp.json();
                 // Specials (season 0) sit outside the aired run: stepping into
                 // them from E1 of season 1 would be a detour, not a neighbour.
@@ -1203,12 +1203,13 @@
                         episodes: Number(s.episode_count)
                     }))
                     .filter(s => Number.isInteger(s.season) && s.season > 0 && s.episodes > 0);
-                if (!seasons.length) return null;
+                if (!seasons.length) return readTitleCache(TMDB_SEASONS_CACHE_KEY, key);
                 writeTitleCache(TMDB_SEASONS_CACHE_KEY, key, seasons);
                 return seasons;
             } catch {
-                // Network errors are silent — the fallback still steps.
-                return null;
+                // Network errors fall back to the last known season map so the
+                // buttons still widen across season boundaries.
+                return readTitleCache(TMDB_SEASONS_CACHE_KEY, key);
             }
         }
 
@@ -1240,6 +1241,10 @@
             } else {
                 next = target(season, episode + 1);
             }
+            // When TMDb says this is the last known episode but the show is still
+            // airing (or TMDb's count is stale), keep Next usable by stepping to
+            // the next episode number; the player will load it if it exists.
+            if (!next) next = target(season, episode + 1);
             return { previous, next };
         }
 

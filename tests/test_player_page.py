@@ -478,7 +478,12 @@ class TestEpisodeStepper:
                     {"season": 2, "episodes": 8},
                     {"season": 3, "episodes": 6},
                 ],
-                {"previous": {"season": "3", "episode": "5"}, "next": None},
+                # Last known episode, but TMDb counts can lag behind releases:
+                # keep Next usable so a real next episode can still be opened.
+                {
+                    "previous": {"season": "3", "episode": "5"},
+                    "next": {"season": "3", "episode": "7"},
+                },
             ),
             (
                 {"season": "1", "episode": "1"},
