@@ -1117,6 +1117,12 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   so a season-pack torrent from a `vidlink`-only feed simply carries no player
   link rather than a broken one.
 
+  `vidfast` is embedded without its `?autoPlay=true` (2026-12-12). The player
+  page assigns the first embed's `src` on load, so the frame has no user
+  activation; the browser then refuses an unmuted autoplay and VidFast falls
+  back to a muted start. Left to its own play button, that click is the gesture
+  that starts the video with sound.
+
   Each server's guard tag is its `<b>` label (e.g. `"VidLink</b>"`), so a re-run
   on an already-enriched feed adds only whatever is missing and never duplicates.
 

@@ -77,6 +77,32 @@ class TestTheTmdbKeyIsInjectedNotCommitted:
         assert ".site/player/index.html" in workflow
 
 
+class TestVidFastDoesNotForceAutoplay:
+    """VidFast starts the first embed on page load, before the reader has
+    clicked anything, so the frame has no user activation. `?autoPlay=true`
+    therefore makes its player call play() into a browser that refuses the
+    sound, and VidFast retries muted -- reported as "vidfast media server
+    playback is starting muted". Without the parameter the player waits for
+    its own play button, whose click is the gesture that lets the video start
+    with sound. The mode is not a preference this page can set from outside a
+    cross-origin frame, so the URL is the fix."""
+
+    def test_the_page_templates_carry_no_autoplay_parameter(self):
+        page = PLAYER_PAGE.read_text(encoding="utf-8")
+        entry = re.search(r"\bvidfast: \{(.*?)\},", page, re.S)
+        assert entry, "the vidfast server entry is missing from player/index.html"
+        assert "autoPlay" not in entry.group(1)
+        assert "vidfast.vc/movie/{tmdb}" in entry.group(1)
+        assert "vidfast.vc/tv/{tmdb}/{season}/{episode}" in entry.group(1)
+
+    def test_the_python_catalogue_agrees(self):
+        from scripts.enrichers.player_servers import PLAYER_SERVERS
+
+        server = PLAYER_SERVERS["vidfast"]
+        assert server.movie_url == "https://vidfast.vc/movie/{tmdb}"
+        assert server.tv_url == "https://vidfast.vc/tv/{tmdb}/{season}/{episode}"
+
+
 @requires_chromium
 class TestTheTitleWhenTheUrlHasNoTitle:
     """`?tmdb=<id>&type=movie` still owes the tab a title. The repo copy has no
@@ -805,7 +831,7 @@ class TestGetTheTmdbId:
             "episode": "3",
             "pageurl": "",
         }
-        assert _src(page) == "https://vidfast.vc/tv/1416/23/3?autoPlay=true"
+        assert _src(page) == "https://vidfast.vc/tv/1416/23/3"
 
     def test_a_season_page_loads_without_an_episode(self, page):
         """Half a marker is deliberate here: TMDb has season landing pages, and
@@ -1114,7 +1140,7 @@ class TestPageRowVisibility:
         _open(page, TV)
 
         assert _row_shown(page)
-        assert _src(page) == "https://vidfast.vc/tv/156933/1/8?autoPlay=true"
+        assert _src(page) == "https://vidfast.vc/tv/156933/1/8"
 
     def test_the_row_remains_available_for_epguides(self, page):
         _open(page, TV)
@@ -1192,7 +1218,7 @@ class TestImdbSlotServers:
         _open(page, MOVIE_NO_IMDB)
 
         assert page.locator(".server-btn.active").all_text_contents() == ["VidFast"]
-        assert _src(page) == "https://vidfast.vc/movie/575265?autoPlay=true"
+        assert _src(page) == "https://vidfast.vc/movie/575265"
 
     def test_an_imdb_id_brings_both_back(self, page):
         _open(page, f"{MOVIE_NO_IMDB}&imdb=tt9603208")

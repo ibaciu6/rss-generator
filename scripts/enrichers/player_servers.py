@@ -352,8 +352,11 @@ PLAYER_SERVERS: dict[str, PlayerServer] = {
     "vidfast": PlayerServer(
         guard="VidFast</b>",
         label="VidFast",
-        movie_url="https://vidfast.vc/movie/{tmdb}?autoPlay=true",
-        tv_url="https://vidfast.vc/tv/{tmdb}/{season}/{episode}?autoPlay=true",
+        # No `?autoPlay=true`: the player page loads this embed on page load,
+        # without the user activation an unmuted autoplay needs, so VidFast
+        # would fall back to a muted start. Its own play button is the gesture.
+        movie_url="https://vidfast.vc/movie/{tmdb}",
+        tv_url="https://vidfast.vc/tv/{tmdb}/{season}/{episode}",
         id_type="tmdb",
     ),
     "2embed": PlayerServer(

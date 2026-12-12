@@ -399,10 +399,16 @@
                 tv_url: "https://vidnest.fun/tv/{tmdb}/{season}/{episode}?autoplay=1",
                 id_type: "tmdb"
             },
+            // VidFast honours `?autoPlay=true` by calling play() as soon as the
+            // source is ready. This page sets the first server's `src` on load,
+            // so the frame has no user activation and the browser refuses the
+            // sound; VidFast then retries muted ("playback started muted").
+            // Without the parameter its own play button is the gesture that
+            // starts the video with sound.
             vidfast: {
                 label: "VidFast",
-                movie_url: "https://vidfast.vc/movie/{tmdb}?autoPlay=true",
-                tv_url: "https://vidfast.vc/tv/{tmdb}/{season}/{episode}?autoPlay=true",
+                movie_url: "https://vidfast.vc/movie/{tmdb}",
+                tv_url: "https://vidfast.vc/tv/{tmdb}/{season}/{episode}",
                 id_type: "tmdb"
             },
             "2embed": {
