@@ -8,70 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 06:00:22 +0000</lastBuildDate>
-    <pubDate>Sun, 13 Dec 2026 06:00:22 +0000</pubDate>
+    <lastBuildDate>Sun, 13 Dec 2026 21:46:42 +0000</lastBuildDate>
+    <pubDate>Sun, 13 Dec 2026 21:46:42 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root (2026)</title>
-      <link>https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html</link>
-      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjEIDqDM_F-ixzp2nhqoBKHKpT8rg5ZQKWtKlPoswDRnKRHj-TX4RC8sWSjQwSSowonNJ6M_G8hqFAxLxjrA2tQXC8-SJjEM7whzfT5GJSYGganDy7yX_KB6rg4GA6ccn1YFq1G2V-06rebTE3_aZZ0ky64GzP0aTXsW7z44nzTFER5xNGfTEDlMS0eZ8Y/s1600/gvisor.jpg" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjEIDqDM_F-ixzp2nhqoBKHKpT8rg5ZQKWtKlPoswDRnKRHj-TX4RC8sWSjQwSSowonNJ6M_G8hqFAxLxjrA2tQXC8-SJjEM7whzfT5GJSYGganDy7yX_KB6rg4GA6ccn1YFq1G2V-06rebTE3_aZZ0ky64GzP0aTXsW7z44nzTFER5xNGfTEDlMS0eZ8Y/s1600/gvisor.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;Four vulnerabilities in &lt;strong&gt;gVisor&lt;/strong&gt;, the open-source sandbox created by Google to run untrusted code, let a malicious container image break out and run code as root on the host machine, researchers at the vulnerability discovery platform &lt;strong&gt;Xint &lt;/strong&gt;said yesterday.&lt;/p&gt;
-&lt;p&gt;The escape worked in gVisor's default configuration, and the last fix was shipped last week.&lt;/p&gt;
-&lt;p&gt;Operators who run untrusted containers on gVisor should move to release-20261130.0 or later, the researchers say. They have also reported a way around one of the earlier fixes, and that second report was still under review as of yesterday.&lt;/p&gt;
-&lt;p&gt;Rather than let a container talk to the host's Linux kernel, gVisor puts its own application kernel, called the Sentry, in the way. The Sentry intercepts the container's system calls and handles them in userspace, never passing one through to the host. The design targets code an operator cannot trust, from customer workloads on shared infrastructure to code that AI agents write and run.&lt;/p&gt;
-&lt;p&gt;Three of the four bugs sit in systrap, the default component gVisor uses to intercept those system calls, and the fourth in DirectFS, a default feature that lets the sandbox work on host files directly, the team's &lt;a href="https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape" target="_blank"&gt;technical analysis&lt;/a&gt; says.&lt;/p&gt;
-&lt;p&gt;One bug leaves writable memory in place when the setup of a helper thread fails. Another trusts an unchecked result when the sandbox identifies a newly created helper process. A third lets two owners hold the same seccomp notification handle. The fourth opens a writable handle to a host file before checking what kind of file it points at.&lt;/p&gt;
-&lt;p&gt;In the team's test, the chained bugs gave the researchers' test image read and write access to the host's root disk. The attack needed, in the write-up's words, "No special flags or additional configuration."&lt;/p&gt;
-&lt;!--adsense--&gt;
-&lt;p&gt;The result comes from the researchers' own lab. No attacks using the bugs have been reported, and no CVE identifiers for them have appeared in public records as of today, although such escapes generally qualify for CVEs under the project's own policy.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The chain affects releases release-20261019.0 through release-20261109.0, according to the write-up. The fixes are recorded in the project's &lt;a href="https://github.com/gvisor/gvisor/releases" target="_blank"&gt;release notes&lt;/a&gt;:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Affected&lt;/strong&gt;: release-20261019.0 through release-20261109.0, published October 22 to November 11&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;First fix&lt;/strong&gt;: release-20261116.0, published November 17, patched the DirectFS bug&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Recommended&lt;/strong&gt;: release-20261130.0, published last week, patched the three systrap bugs and blocks the chain, the researchers say&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;An update has to carry the whole installation: the runsc binary, its containerd shim, and the sidecar binaries that ship alongside them. Updating is the only remedy the researchers offer. They give no interim workaround and no detection guidance.&lt;/p&gt;
-&lt;p&gt;Under the project's policy, a pinned release date receives backported fixes for security issues that cross the sandbox boundary. Pinning one exact build means the install never receives them.&lt;/p&gt;
-&lt;p&gt;The researchers also say the earliest fix is incomplete: they found a way around the DirectFS patch and filed a second report the same day the fixed release shipped last week.&lt;/p&gt;
-&lt;p&gt;What the new bug allows, which releases carry it, and whether it has been fixed are not established. The project has shipped two further releases since, the most recent today, and neither change list names the &lt;a href="https://github.com/gvisor/gvisor/pull/15597" target="_blank"&gt;pull request&lt;/a&gt; behind the DirectFS patch.&lt;/p&gt;
-&lt;p&gt;The findings extend beyond self-managed servers, as major cloud services build on the same technology. Google's GKE Sandbox uses gVisor to isolate untrusted workloads, according to its &lt;a href="https://docs.cloud.google.com/kubernetes-engine/docs/concepts/sandbox-pods" target="_blank"&gt;sandbox documentation&lt;/a&gt;, and the company identifies the first generation of Cloud Run's &lt;a href="https://docs.cloud.google.com/run/docs/configuring/execution-environments" target="_blank"&gt;execution environments&lt;/a&gt; as gVisor-based.&lt;/p&gt;
-&lt;!--linkads--&gt;
-&lt;p&gt;Whether any of those services ran affected builds is not established, and no Google Cloud security bulletin had referenced the research as of yesterday.&lt;/p&gt;
-&lt;p&gt;Taisic Yun, a researcher at Theori, found and reported the bugs using the company's Xint platform, which the company's website describes as AI-powered. How much of the work the platform did on its own is not disclosed.&lt;/p&gt;
-&lt;p&gt;The fourth bug was not new ground: Xint says a similar DirectFS issue had already been reported by Mohammed Hanan M T P and Parsa Babadi, and its own report of that bug was treated as a duplicate.&lt;/p&gt;
-&lt;p&gt;It is not the first host-root escape reported in gVisor this year. A separate flaw, CVE-2026-96812, disclosed on September 25 in a &lt;a href="https://github.com/advisories/ghsa-3chr-j932-q9pc" target="_blank"&gt;GitHub advisory&lt;/a&gt;, allowed an attacker who could deploy a container image to reach root on the host via a device node.&lt;/p&gt;</description>
-      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjEIDqDM_F-ixzp2nhqoBKHKpT8rg5ZQKWtKlPoswDRnKRHj-TX4RC8sWSjQwSSowonNJ6M_G8hqFAxLxjrA2tQXC8-SJjEM7whzfT5GJSYGganDy7yX_KB6rg4GA6ccn1YFq1G2V-06rebTE3_aZZ0ky64GzP0aTXsW7z44nzTFER5xNGfTEDlMS0eZ8Y/s1600/gvisor.jpg" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjEIDqDM_F-ixzp2nhqoBKHKpT8rg5ZQKWtKlPoswDRnKRHj-TX4RC8sWSjQwSSowonNJ6M_G8hqFAxLxjrA2tQXC8-SJjEM7whzfT5GJSYGganDy7yX_KB6rg4GA6ccn1YFq1G2V-06rebTE3_aZZ0ky64GzP0aTXsW7z44nzTFER5xNGfTEDlMS0eZ8Y/s1600/gvisor.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;Four vulnerabilities in &lt;strong&gt;gVisor&lt;/strong&gt;, the open-source sandbox created by Google to run untrusted code, let a malicious container image break out and run code as root on the host machine, researchers at the vulnerability discovery platform &lt;strong&gt;Xint &lt;/strong&gt;said yesterday.&lt;/p&gt;
-&lt;p&gt;The escape worked in gVisor's default configuration, and the last fix was shipped last week.&lt;/p&gt;
-&lt;p&gt;Operators who run untrusted containers on gVisor should move to release-20261130.0 or later, the researchers say. They have also reported a way around one of the earlier fixes, and that second report was still under review as of yesterday.&lt;/p&gt;
-&lt;p&gt;Rather than let a container talk to the host's Linux kernel, gVisor puts its own application kernel, called the Sentry, in the way. The Sentry intercepts the container's system calls and handles them in userspace, never passing one through to the host. The design targets code an operator cannot trust, from customer workloads on shared infrastructure to code that AI agents write and run.&lt;/p&gt;
-&lt;p&gt;Three of the four bugs sit in systrap, the default component gVisor uses to intercept those system calls, and the fourth in DirectFS, a default feature that lets the sandbox work on host files directly, the team's &lt;a href="https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape" target="_blank"&gt;technical analysis&lt;/a&gt; says.&lt;/p&gt;
-&lt;p&gt;One bug leaves writable memory in place when the setup of a helper thread fails. Another trusts an unchecked result when the sandbox identifies a newly created helper process. A third lets two owners hold the same seccomp notification handle. The fourth opens a writable handle to a host file before checking what kind of file it points at.&lt;/p&gt;
-&lt;p&gt;In the team's test, the chained bugs gave the researchers' test image read and write access to the host's root disk. The attack needed, in the write-up's words, "No special flags or additional configuration."&lt;/p&gt;
-&lt;!--adsense--&gt;
-&lt;p&gt;The result comes from the researchers' own lab. No attacks using the bugs have been reported, and no CVE identifiers for them have appeared in public records as of today, although such escapes generally qualify for CVEs under the project's own policy.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The chain affects releases release-20261019.0 through release-20261109.0, according to the write-up. The fixes are recorded in the project's &lt;a href="https://github.com/gvisor/gvisor/releases" target="_blank"&gt;release notes&lt;/a&gt;:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Affected&lt;/strong&gt;: release-20261019.0 through release-20261109.0, published October 22 to November 11&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;First fix&lt;/strong&gt;: release-20261116.0, published November 17, patched the DirectFS bug&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Recommended&lt;/strong&gt;: release-20261130.0, published last week, patched the three systrap bugs and blocks the chain, the researchers say&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;An update has to carry the whole installation: the runsc binary, its containerd shim, and the sidecar binaries that ship alongside them. Updating is the only remedy the researchers offer. They give no interim workaround and no detection guidance.&lt;/p&gt;
-&lt;p&gt;Under the project's policy, a pinned release date receives backported fixes for security issues that cross the sandbox boundary. Pinning one exact build means the install never receives them.&lt;/p&gt;
-&lt;p&gt;The researchers also say the earliest fix is incomplete: they found a way around the DirectFS patch and filed a second report the same day the fixed release shipped last week.&lt;/p&gt;
-&lt;p&gt;What the new bug allows, which releases carry it, and whether it has been fixed are not established. The project has shipped two further releases since, the most recent today, and neither change list names the &lt;a href="https://github.com/gvisor/gvisor/pull/15597" target="_blank"&gt;pull request&lt;/a&gt; behind the DirectFS patch.&lt;/p&gt;
-&lt;p&gt;The findings extend beyond self-managed servers, as major cloud services build on the same technology. Google's GKE Sandbox uses gVisor to isolate untrusted workloads, according to its &lt;a href="https://docs.cloud.google.com/kubernetes-engine/docs/concepts/sandbox-pods" target="_blank"&gt;sandbox documentation&lt;/a&gt;, and the company identifies the first generation of Cloud Run's &lt;a href="https://docs.cloud.google.com/run/docs/configuring/execution-environments" target="_blank"&gt;execution environments&lt;/a&gt; as gVisor-based.&lt;/p&gt;
-&lt;!--linkads--&gt;
-&lt;p&gt;Whether any of those services ran affected builds is not established, and no Google Cloud security bulletin had referenced the research as of yesterday.&lt;/p&gt;
-&lt;p&gt;Taisic Yun, a researcher at Theori, found and reported the bugs using the company's Xint platform, which the company's website describes as AI-powered. How much of the work the platform did on its own is not disclosed.&lt;/p&gt;
-&lt;p&gt;The fourth bug was not new ground: Xint says a similar DirectFS issue had already been reported by Mohammed Hanan M T P and Parsa Babadi, and its own report of that bug was treated as a duplicate.&lt;/p&gt;
-&lt;p&gt;It is not the first host-root escape reported in gVisor this year. A separate flaw, CVE-2026-96812, disclosed on September 25 in a &lt;a href="https://github.com/advisories/ghsa-3chr-j932-q9pc" target="_blank"&gt;GitHub advisory&lt;/a&gt;, allowed an attacker who could deploy a container image to reach root on the host via a device node.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html</guid>
-      <category>cyber</category>
-      <pubDate>Wed, 09 Dec 2026 18:10:00 +0530</pubDate>
-    </item>
     <item>
       <title>New TURNTAG Malware Alters Alarm and Safety Settings on Internet-Exposed Rockwell PLCs (2026)</title>
       <link>https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html</link>
@@ -2666,6 +2605,137 @@
       <guid isPermaLink="false">https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html</guid>
       <category>cyber</category>
       <pubDate>Sat, 12 Dec 2026 17:18:35 +0530</pubDate>
+    </item>
+    <item>
+      <title>China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200 (2026)</title>
+      <link>https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html</link>
+      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiPC6u4vOwsk9BhT2hvoh4709QHIc6_3io-JyRkAC2jgL2SgbXHGyzpOmmYV9e674P6GvMgKS5hY5bG3_j0TQkniuNxtSRUXvAMao0lLf_cYgRsVPU2Es62YgvqTdPO-F03UBXqmROOOHXo1XstJC5rznpR4U2B3Yg6gBGUWnJGakuu_8ExGgSOJczbMMdJ/s1600/chinese-nepal.jpg" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiPC6u4vOwsk9BhT2hvoh4709QHIc6_3io-JyRkAC2jgL2SgbXHGyzpOmmYV9e674P6GvMgKS5hY5bG3_j0TQkniuNxtSRUXvAMao0lLf_cYgRsVPU2Es62YgvqTdPO-F03UBXqmROOOHXo1XstJC5rznpR4U2B3Yg6gBGUWnJGakuu_8ExGgSOJczbMMdJ/s1600/chinese-nepal.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target  Tibetan organizations with an aim to deliver the &lt;a href="https://thehackernews.com/2023/01/threat-actors-turn-to-sliver-as-open.html" target="_blank"&gt;Sliver&lt;/a&gt; implant.&lt;/p&gt;
+&lt;p&gt;The targeted spear-phishing campaigns have been attributed to a cyber espionage group that Volexity &lt;a href="https://www.volexity.com/blog/2026/12/10/stormbamboo-exploits-a-disaster-in-nepal-for-targeted-spear-phishing/" target="_blank"&gt;tracks&lt;/a&gt; as &lt;strong&gt;&lt;a href="https://thehackernews.com/2024/08/china-linked-hackers-compromise-isp-to.html" target="_blank"&gt;StormBamboo&lt;/a&gt;&lt;/strong&gt; (formerly StormCloud), which &lt;a href="https://thehackernews.com/2025/12/china-linked-evasive-panda-ran-dns.html" target="_blank"&gt;overlaps with clusters&lt;/a&gt; known as Bronze Highland, Daggerfly, and Evasive Panda.&lt;/p&gt;
+&lt;p&gt;Although it was &lt;a href="https://vb2020.vblocalhost.com/conference/presentations/a-new-chinese-apt-evasive-panda-group-targets-india-and-hong-kong-using-a-new-variant-of-mgbot-malware/" target="_blank"&gt;first publicly documented&lt;/a&gt; in 2020, the threat actor is assessed to be operational since at least 2012, specifically focusing on individuals, government, and NGO entities in Asia, and Africa, including China, Tibet, Hong Kong, Macao, Myanmar, the Philippines, Taiwan, Vietnam, India, and Malaysia.&lt;/p&gt;
+&lt;p&gt;In one of the campaigns, StormBamboo is said to have sent the emails from a compromised email account belonging to the Bagmati Provincial Government in Nepal in an attempt to make the messages more convincing. In addition, the emails contained links to malicious files hosted on legitimate Indian websites also compromised by the attackers.&lt;/p&gt;
+&lt;p&gt;Some of the &lt;a href="https://github.com/volexity/threat-intel/blob/main/2026/2026-12-10%20StormBamboo/iocs.csv" target="_blank"&gt;websites&lt;/a&gt; appearing in the phishing emails are listed below -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Department of Consumer Affairs (doca.gov[.]in)&lt;/li&gt;
+&lt;li&gt;National Institute of Rural Development (nird.gov[.]in)&lt;/li&gt;
+&lt;li&gt;All India Institute of Medical Sciences, Raipur (www.aiimsraipur.edu[.]in)&lt;/li&gt;
+&lt;li&gt;BSNL Bharat Oorja (oorja.bsnl[.]in)&lt;/li&gt;
+&lt;li&gt;Visakhapatnam City Police (vizagcitypolice.gov[.]in), which is currently offline and has been &lt;a href="https://thecoastaltimes.in/dgp-launches-visakhapatnam-city-police-website-to-expand-citizen-services/" target="_blank"&gt;replaced by a new version&lt;/a&gt; of the city portal as of May 2026&lt;/li&gt;
+&lt;li&gt;Office of the Accountant General for Andhra Pradesh and Telangana (agaeapts.gov[.]in), which is no longer active&lt;/li&gt;
+&lt;li&gt;Jaze Networks (jazenetworks[.]com)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;"One week after the Nepal-Tibet floods on August 26, 2026, StormBamboo sent emails to Tibetan organizations urgently requesting help verifying casualties and missing persons," Volexity researchers Charlie Gardner and Paul Rascagneres said.&lt;/p&gt;
+&lt;!--adsense--&gt;
+&lt;p&gt;"StormBamboo sent these emails to more than 200 targets, primarily Tibetan and Nepalese organizations, but also international entities."&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;The email messages have been found to contain a link to a TAR.GZ archive ("Information%20on%20the%20deceased.tar.gz") hosted on "hr.aiimsraipur.edu[.]in," with the domain used in other phishing campaigns to distribute malware since at least March 27, 2026.&lt;/p&gt;
+&lt;p&gt;The archive, for its part, contains a ZIP archive that, once extracted, launches a DLL-based dropper and loader called HEADACHE (aka Roxwrapper), which then downloads the Sliver implant from "blog.tibetanmonasteries[.]com" and executes it on the compromised host. The backdoor uses the same domain for its command-and-control (C2).&lt;/p&gt;
+&lt;p&gt;The use of Roxwrapper has been &lt;a href="https://thehackernews.com/2023/05/chinese-hacker-group-earth-longzhi.html" target="_blank"&gt;previously attributed&lt;/a&gt; to another China-linked threat group called Earth Longzhi, which is a sub-cluster under the APT41 (aka Winnti) umbrella. This tooling overlap has raised the possibility that the dropper is being shared by multiple Chinese operators, a practice commonly observed among hacking crews aligned with China. &lt;/p&gt;
+&lt;p&gt;It's suspected that the threat actor deliberately distributed HEADACHE in a ZIP file contained within a TAR.GZ archive as Windows strips the Mark of the Web metadata (&lt;a href="https://en.wikipedia.org/wiki/Mark_of_the_Web" target="_blank"&gt;MoTW&lt;/a&gt;) metadata from files when they are unpacked using Windows Explorer, thereby preventing &lt;a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/" target="_blank"&gt;Microsoft Defender SmartScreen&lt;/a&gt; from warning the user before running the malicious payload.&lt;/p&gt;
+&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuOhW7LJ2lsA6YVCMwD60bLl19kTCJpYJJY4_G4Ef9WlTf5vkJGTWO4n1aFdBMca8jy_pq_lYdwD9DRQ45yzZBGZ1myBoMfCVLOZknq0ADc-EiRItD-qGQ3YO0z4ucwzAmnhQ1THk4JMJKqowjeANRw_5M7ROsETSVBLdygi2CCOknopm-lftJfly4M3P6/s1600/silver.png" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="590" data-original-width="904" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuOhW7LJ2lsA6YVCMwD60bLl19kTCJpYJJY4_G4Ef9WlTf5vkJGTWO4n1aFdBMca8jy_pq_lYdwD9DRQ45yzZBGZ1myBoMfCVLOZknq0ADc-EiRItD-qGQ3YO0z4ucwzAmnhQ1THk4JMJKqowjeANRw_5M7ROsETSVBLdygi2CCOknopm-lftJfly4M3P6/s1600/silver.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;Between March 26 and September 2, StormBamboo has been observed conducting no less than five phishing campaigns that employ HEADACHE to deliver Sliver, using compromised Indian government infrastructure and Taiwanese government email accounts.&lt;/p&gt;
+&lt;p&gt;In one case, the attackers leveraged a Microsoft Word attachment impersonating a CV of a Taiwanese individual employed at the Taipei City Hospital instead of embedding a malicious URL.&lt;/p&gt;
+&lt;p&gt;"Embedded in this document is a 1.74MB OLE object named oleObject1.bin," Volexity said. "If the victim clicks on the object in the document, the OLE object extracts Application Form.zip from the document. This step writes the HEADACHE loader to disk and executes it."&lt;/p&gt;
+&lt;p&gt;Some of the other attack vectors used by StormBamboo in its 2026 campaigns are as follows -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;June 2026&lt;/strong&gt; - A fake VPN website ("lantern.it[.]com") to distribute Shell, a Go-based backdoor shared by Chinese hacking groups, along with the legitimate Lantern VPN and Bitdefender GravityZone software, via DLL sideloading.&lt;/li&gt;
+&lt;li&gt;
+&lt;strong&gt;
+      July 2026
+    &lt;/strong&gt;
+    - The strategic web compromise of a Tibetan news website to fingerprint visitors and deliver
+    &lt;a href="https://www.trellix.com/blogs/research/the-silent-fileless-threat-of-vshell/" target="_blank"&gt;
+      VShell
+    &lt;/a&gt;
+    and NIMPLANT through two malicious files, video.zip and Dilemma.rar, respectively.
+    &lt;ul&gt;
+&lt;li&gt;Video.zip, which contains a DLL sideloading pair (a renamed version of "MpDlpService.exe" and "mpclient.dll") that's used to launch &lt;a href="https://www.nviso.eu/blog/nviso-analyzes-vshell-post-exploitation-tool" target="_blank"&gt;VShell&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Dilemma.rar, which also contains a DLL sideloading pair (a legitimate NVIDIA binary and "libcef.dll") that's used to launch a Rust variant of &lt;a href="https://github.com/chvancooten/nimplant" target="_blank"&gt;NIMPLANT&lt;/a&gt;, an open-source C2 implant.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;"The legitimate Lantern VPN installer was likely included in this infection chain to allay the victim's suspicions," Volexity said. "However, the presence of the GravityZone agent is less easily explained. Volexity assesses with low confidence that including this file was a mistake by the threat actor, potentially as the result of previous operations using GravityZone as a sideloading target."&lt;/p&gt;
+&lt;!--linkads--&gt;
+&lt;p&gt;Some of the tools in StormBamboo's arsenal are listed below -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;DARKDROP&lt;/strong&gt;, a Linux backdoor&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;DROIDMAIN&lt;/strong&gt;, an Android information theft malware&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;FORKSET&lt;/strong&gt;, a Windows loader malware&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://thehackernews.com/2024/08/china-linked-hackers-compromise-isp-to.html" target="_blank"&gt;MACMA&lt;/a&gt;&lt;/strong&gt; (aka kAgent and Gimmick), a macOS backdoor&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://thehackernews.com/2024/03/chinese-state-hackers-target-tibetans.html" target="_blank"&gt;Nightdoor&lt;/a&gt;&lt;/strong&gt; (aka NetMM and Suzafk), a Windows and Android backdoor&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://thehackernews.com/2024/07/chinese-hackers-target-taiwan-and-us.html" target="_blank"&gt;POCOSTICK&lt;/a&gt;&lt;/strong&gt; (aka MGBot), a Windows backdoor&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;PROTOSTAR&lt;/strong&gt;, a Windows backdoor written in Rust&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html" target="_blank"&gt;SManager&lt;/a&gt;&lt;/strong&gt; (aka DOWNTOWN, CoughingDown Core Module, and PhantomNet), a Windows backdoor&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WACLOADER&lt;/strong&gt;, a loader for MACMA and PROTOSTAR&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WACRELAY&lt;/strong&gt;, a passive/active Windows backdoor with network relay capabilities&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Volexity has assessed with medium confidence that StormBamboo is part of a larger organization that contains multiple, distinct working groups, resulting in consistent yet distinct tradecraft and intrusion sets.&lt;/p&gt;
+&lt;p&gt;"StormBamboo aims to run a consistently high number of phishing campaigns at once while dedicating extra effort to specific, targeted operations against hardened targets," the company said. "The HEADACHE and Sliver activity discussed in this blog falls into the former category."&lt;/p&gt;</description>
+      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiPC6u4vOwsk9BhT2hvoh4709QHIc6_3io-JyRkAC2jgL2SgbXHGyzpOmmYV9e674P6GvMgKS5hY5bG3_j0TQkniuNxtSRUXvAMao0lLf_cYgRsVPU2Es62YgvqTdPO-F03UBXqmROOOHXo1XstJC5rznpR4U2B3Yg6gBGUWnJGakuu_8ExGgSOJczbMMdJ/s1600/chinese-nepal.jpg" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiPC6u4vOwsk9BhT2hvoh4709QHIc6_3io-JyRkAC2jgL2SgbXHGyzpOmmYV9e674P6GvMgKS5hY5bG3_j0TQkniuNxtSRUXvAMao0lLf_cYgRsVPU2Es62YgvqTdPO-F03UBXqmROOOHXo1XstJC5rznpR4U2B3Yg6gBGUWnJGakuu_8ExGgSOJczbMMdJ/s1600/chinese-nepal.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target  Tibetan organizations with an aim to deliver the &lt;a href="https://thehackernews.com/2023/01/threat-actors-turn-to-sliver-as-open.html" target="_blank"&gt;Sliver&lt;/a&gt; implant.&lt;/p&gt;
+&lt;p&gt;The targeted spear-phishing campaigns have been attributed to a cyber espionage group that Volexity &lt;a href="https://www.volexity.com/blog/2026/12/10/stormbamboo-exploits-a-disaster-in-nepal-for-targeted-spear-phishing/" target="_blank"&gt;tracks&lt;/a&gt; as &lt;strong&gt;&lt;a href="https://thehackernews.com/2024/08/china-linked-hackers-compromise-isp-to.html" target="_blank"&gt;StormBamboo&lt;/a&gt;&lt;/strong&gt; (formerly StormCloud), which &lt;a href="https://thehackernews.com/2025/12/china-linked-evasive-panda-ran-dns.html" target="_blank"&gt;overlaps with clusters&lt;/a&gt; known as Bronze Highland, Daggerfly, and Evasive Panda.&lt;/p&gt;
+&lt;p&gt;Although it was &lt;a href="https://vb2020.vblocalhost.com/conference/presentations/a-new-chinese-apt-evasive-panda-group-targets-india-and-hong-kong-using-a-new-variant-of-mgbot-malware/" target="_blank"&gt;first publicly documented&lt;/a&gt; in 2020, the threat actor is assessed to be operational since at least 2012, specifically focusing on individuals, government, and NGO entities in Asia, and Africa, including China, Tibet, Hong Kong, Macao, Myanmar, the Philippines, Taiwan, Vietnam, India, and Malaysia.&lt;/p&gt;
+&lt;p&gt;In one of the campaigns, StormBamboo is said to have sent the emails from a compromised email account belonging to the Bagmati Provincial Government in Nepal in an attempt to make the messages more convincing. In addition, the emails contained links to malicious files hosted on legitimate Indian websites also compromised by the attackers.&lt;/p&gt;
+&lt;p&gt;Some of the &lt;a href="https://github.com/volexity/threat-intel/blob/main/2026/2026-12-10%20StormBamboo/iocs.csv" target="_blank"&gt;websites&lt;/a&gt; appearing in the phishing emails are listed below -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Department of Consumer Affairs (doca.gov[.]in)&lt;/li&gt;
+&lt;li&gt;National Institute of Rural Development (nird.gov[.]in)&lt;/li&gt;
+&lt;li&gt;All India Institute of Medical Sciences, Raipur (www.aiimsraipur.edu[.]in)&lt;/li&gt;
+&lt;li&gt;BSNL Bharat Oorja (oorja.bsnl[.]in)&lt;/li&gt;
+&lt;li&gt;Visakhapatnam City Police (vizagcitypolice.gov[.]in), which is currently offline and has been &lt;a href="https://thecoastaltimes.in/dgp-launches-visakhapatnam-city-police-website-to-expand-citizen-services/" target="_blank"&gt;replaced by a new version&lt;/a&gt; of the city portal as of May 2026&lt;/li&gt;
+&lt;li&gt;Office of the Accountant General for Andhra Pradesh and Telangana (agaeapts.gov[.]in), which is no longer active&lt;/li&gt;
+&lt;li&gt;Jaze Networks (jazenetworks[.]com)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;"One week after the Nepal-Tibet floods on August 26, 2026, StormBamboo sent emails to Tibetan organizations urgently requesting help verifying casualties and missing persons," Volexity researchers Charlie Gardner and Paul Rascagneres said.&lt;/p&gt;
+&lt;!--adsense--&gt;
+&lt;p&gt;"StormBamboo sent these emails to more than 200 targets, primarily Tibetan and Nepalese organizations, but also international entities."&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;The email messages have been found to contain a link to a TAR.GZ archive ("Information%20on%20the%20deceased.tar.gz") hosted on "hr.aiimsraipur.edu[.]in," with the domain used in other phishing campaigns to distribute malware since at least March 27, 2026.&lt;/p&gt;
+&lt;p&gt;The archive, for its part, contains a ZIP archive that, once extracted, launches a DLL-based dropper and loader called HEADACHE (aka Roxwrapper), which then downloads the Sliver implant from "blog.tibetanmonasteries[.]com" and executes it on the compromised host. The backdoor uses the same domain for its command-and-control (C2).&lt;/p&gt;
+&lt;p&gt;The use of Roxwrapper has been &lt;a href="https://thehackernews.com/2023/05/chinese-hacker-group-earth-longzhi.html" target="_blank"&gt;previously attributed&lt;/a&gt; to another China-linked threat group called Earth Longzhi, which is a sub-cluster under the APT41 (aka Winnti) umbrella. This tooling overlap has raised the possibility that the dropper is being shared by multiple Chinese operators, a practice commonly observed among hacking crews aligned with China. &lt;/p&gt;
+&lt;p&gt;It's suspected that the threat actor deliberately distributed HEADACHE in a ZIP file contained within a TAR.GZ archive as Windows strips the Mark of the Web metadata (&lt;a href="https://en.wikipedia.org/wiki/Mark_of_the_Web" target="_blank"&gt;MoTW&lt;/a&gt;) metadata from files when they are unpacked using Windows Explorer, thereby preventing &lt;a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/" target="_blank"&gt;Microsoft Defender SmartScreen&lt;/a&gt; from warning the user before running the malicious payload.&lt;/p&gt;
+&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuOhW7LJ2lsA6YVCMwD60bLl19kTCJpYJJY4_G4Ef9WlTf5vkJGTWO4n1aFdBMca8jy_pq_lYdwD9DRQ45yzZBGZ1myBoMfCVLOZknq0ADc-EiRItD-qGQ3YO0z4ucwzAmnhQ1THk4JMJKqowjeANRw_5M7ROsETSVBLdygi2CCOknopm-lftJfly4M3P6/s1600/silver.png" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"&gt;&lt;img alt="" border="0" data-original-height="590" data-original-width="904" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuOhW7LJ2lsA6YVCMwD60bLl19kTCJpYJJY4_G4Ef9WlTf5vkJGTWO4n1aFdBMca8jy_pq_lYdwD9DRQ45yzZBGZ1myBoMfCVLOZknq0ADc-EiRItD-qGQ3YO0z4ucwzAmnhQ1THk4JMJKqowjeANRw_5M7ROsETSVBLdygi2CCOknopm-lftJfly4M3P6/s1600/silver.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;Between March 26 and September 2, StormBamboo has been observed conducting no less than five phishing campaigns that employ HEADACHE to deliver Sliver, using compromised Indian government infrastructure and Taiwanese government email accounts.&lt;/p&gt;
+&lt;p&gt;In one case, the attackers leveraged a Microsoft Word attachment impersonating a CV of a Taiwanese individual employed at the Taipei City Hospital instead of embedding a malicious URL.&lt;/p&gt;
+&lt;p&gt;"Embedded in this document is a 1.74MB OLE object named oleObject1.bin," Volexity said. "If the victim clicks on the object in the document, the OLE object extracts Application Form.zip from the document. This step writes the HEADACHE loader to disk and executes it."&lt;/p&gt;
+&lt;p&gt;Some of the other attack vectors used by StormBamboo in its 2026 campaigns are as follows -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;June 2026&lt;/strong&gt; - A fake VPN website ("lantern.it[.]com") to distribute Shell, a Go-based backdoor shared by Chinese hacking groups, along with the legitimate Lantern VPN and Bitdefender GravityZone software, via DLL sideloading.&lt;/li&gt;
+&lt;li&gt;
+&lt;strong&gt;
+      July 2026
+    &lt;/strong&gt;
+    - The strategic web compromise of a Tibetan news website to fingerprint visitors and deliver
+    &lt;a href="https://www.trellix.com/blogs/research/the-silent-fileless-threat-of-vshell/" target="_blank"&gt;
+      VShell
+    &lt;/a&gt;
+    and NIMPLANT through two malicious files, video.zip and Dilemma.rar, respectively.
+    &lt;ul&gt;
+&lt;li&gt;Video.zip, which contains a DLL sideloading pair (a renamed version of "MpDlpService.exe" and "mpclient.dll") that's used to launch &lt;a href="https://www.nviso.eu/blog/nviso-analyzes-vshell-post-exploitation-tool" target="_blank"&gt;VShell&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Dilemma.rar, which also contains a DLL sideloading pair (a legitimate NVIDIA binary and "libcef.dll") that's used to launch a Rust variant of &lt;a href="https://github.com/chvancooten/nimplant" target="_blank"&gt;NIMPLANT&lt;/a&gt;, an open-source C2 implant.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;"The legitimate Lantern VPN installer was likely included in this infection chain to allay the victim's suspicions," Volexity said. "However, the presence of the GravityZone agent is less easily explained. Volexity assesses with low confidence that including this file was a mistake by the threat actor, potentially as the result of previous operations using GravityZone as a sideloading target."&lt;/p&gt;
+&lt;!--linkads--&gt;
+&lt;p&gt;Some of the tools in StormBamboo's arsenal are listed below -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;DARKDROP&lt;/strong&gt;, a Linux backdoor&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;DROIDMAIN&lt;/strong&gt;, an Android information theft malware&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;FORKSET&lt;/strong&gt;, a Windows loader malware&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://thehackernews.com/2024/08/china-linked-hackers-compromise-isp-to.html" target="_blank"&gt;MACMA&lt;/a&gt;&lt;/strong&gt; (aka kAgent and Gimmick), a macOS backdoor&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://thehackernews.com/2024/03/chinese-state-hackers-target-tibetans.html" target="_blank"&gt;Nightdoor&lt;/a&gt;&lt;/strong&gt; (aka NetMM and Suzafk), a Windows and Android backdoor&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://thehackernews.com/2024/07/chinese-hackers-target-taiwan-and-us.html" target="_blank"&gt;POCOSTICK&lt;/a&gt;&lt;/strong&gt; (aka MGBot), a Windows backdoor&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;PROTOSTAR&lt;/strong&gt;, a Windows backdoor written in Rust&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html" target="_blank"&gt;SManager&lt;/a&gt;&lt;/strong&gt; (aka DOWNTOWN, CoughingDown Core Module, and PhantomNet), a Windows backdoor&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WACLOADER&lt;/strong&gt;, a loader for MACMA and PROTOSTAR&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WACRELAY&lt;/strong&gt;, a passive/active Windows backdoor with network relay capabilities&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Volexity has assessed with medium confidence that StormBamboo is part of a larger organization that contains multiple, distinct working groups, resulting in consistent yet distinct tradecraft and intrusion sets.&lt;/p&gt;
+&lt;p&gt;"StormBamboo aims to run a consistently high number of phishing campaigns at once while dedicating extra effort to specific, targeted operations against hardened targets," the company said. "The HEADACHE and Sliver activity discussed in this blog falls into the former category."&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html</guid>
+      <category>cyber</category>
+      <pubDate>Sun, 13 Dec 2026 11:44:43 +0530</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

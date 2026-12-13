@@ -8,258 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 06:00:08 +0000</lastBuildDate>
-    <pubDate>Sun, 13 Dec 2026 06:00:08 +0000</pubDate>
+    <lastBuildDate>Sun, 13 Dec 2026 21:49:27 +0000</lastBuildDate>
+    <pubDate>Sun, 13 Dec 2026 21:49:27 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Quad9 Exits France as Expired Piracy Order Lingers at Google and ISPs</title>
-      <link>https://torrentfreak.com/quad9-exits-france-as-expired-piracy-order-lingers-at-google-and-isps/</link>
-      <description>&lt;img src="https://torrentfreak.com/images/franceflagfea.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/law-politics/" property="item" title="Go to the Law and Politics category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Law and Politics&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    As of this morning, DNS resolver Quad9 no longer serves users in France. The exit comes after a Paris court ordered it to block pirate tennis streams, which it refused to do. The blocking order behind that ruling expired when the WTA season ended ten days ago. Most of the blocks have since been lifted, but not all of them.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="frexit" class="alignright size-large wp-image-282243" decoding="async" fetchpriority="high" height="280" sizes="(max-width: 280px) 100vw, 280px" src="https://torrentfreak.com/images/french-announcement-image-600x600.png" srcset="https://torrentfreak.com/images/french-announcement-image-600x600.png 600w, https://torrentfreak.com/images/french-announcement-image-300x300.png 300w, https://torrentfreak.com/images/french-announcement-image-150x150.png 150w, https://torrentfreak.com/images/french-announcement-image.png 1080w" width="280" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;Last month, DNS resolver &lt;a href="https://quad9.net/"&gt;Quad9&lt;/a&gt; &lt;a href="https://torrentfreak.com/dns-resolver-quad9-will-leave-france-after-court-orders-piracy-blocking-penalty/"&gt;announced&lt;/a&gt; that it would leave France, after losing a legal battle against beIN Sports.&lt;/p&gt;
-&lt;p&gt;The Paris court imposed a penalty of €1,000 a day, which ran until November 14, when the blocking order expired at the end of the WTA tennis season. Quad9’s exit, however, went ahead as planned.&lt;/p&gt;
-&lt;h2&gt;Service Unavailable&lt;/h2&gt;
-&lt;p&gt;From this morning, Paris time, French users of the Swiss foundation’s DNS resolver no longer get answers. We confirmed this through probes in France shortly after 09:00.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Service unavailable due to French legal constraints&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282274" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/refused.png.webp 1059w" type="image/webp"/&gt;
-&lt;img alt="refused" decoding="async" height="343" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/refused.png" srcset="https://torrentfreak.com/images/refused.png 1059w, https://torrentfreak.com/images/refused-300x171.png 300w, https://torrentfreak.com/images/refused-600x343.png 600w, https://torrentfreak.com/images/refused-150x86.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;Quad9 told us that it answers queries from France with a refusal. The response includes extended DNS error code 18, which is labeled “Prohibited” under DNS standards, as well as a short note pointing to the legal situation in France.&lt;/p&gt;
-&lt;p&gt;Most people will never see these details, as web browsers don’t display them. For regular users, DNS lookups through Quad9 simply stop working.&lt;/p&gt;
-&lt;p&gt;The Internet doesn’t have physical borders, so Quad9 relies on a GeoIP database to decide who is in France. The foundation believes that data is good, but notes that it will be imperfect. Some users outside France will be refused, and some French users will slip through.&lt;/p&gt;
-&lt;p&gt;VPN use will also impact its blocking. A French user connected to a VPN server in Helsinki will still get answers, while a user in Kenya who connects through a French VPN server is refused. People who believe they are blocked by mistake can contact Quad9’s support team, which will then adjust its list.&lt;/p&gt;
-&lt;p&gt;The foundation has also posted a notice on its &lt;a href="https://uptime.quad9.net/maintenance/1131466"&gt;status page&lt;/a&gt;, titled “Quad9 No Longer Serving French Users as of November 24, 2026.” &lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Maintenance&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/quad9-maintenance.png"&gt;&lt;picture class="alignnone size-full wp-image-282249" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/quad9-maintenance.png.webp 1118w" type="image/webp"/&gt;
-&lt;img alt="Quad9 status page" decoding="async" height="415" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/quad9-maintenance.png" srcset="https://torrentfreak.com/images/quad9-maintenance.png 1118w, https://torrentfreak.com/images/quad9-maintenance-300x207.png 300w, https://torrentfreak.com/images/quad9-maintenance-600x415.png 600w, https://torrentfreak.com/images/quad9-maintenance-150x104.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;While the tennis order may have expired, beIN’s case was never Quad9’s only concern. The foundation &lt;a href="https://quad9.net/news/blog/au-revoir-france/"&gt;previously said&lt;/a&gt; that it can’t survive the penalties that may follow from roughly 20 other pending blocking cases in France.&lt;/p&gt;
-&lt;p&gt;Quad9 sees leaving France as the least bad option it had.&lt;/p&gt;
-&lt;h2&gt;No Censorship Tool&lt;/h2&gt;
-&lt;p&gt;The exit means that French users who never watched a pirated match lose their resolver, while an imperfect block of the listed domains would have hit far fewer people. We asked why the foundation prefers this option nonetheless, which touches on the core values of its operation.&lt;/p&gt;
-&lt;p&gt;“Because Quad9’s mission is to protect users from harm, not to guard private companies from outcomes they do not want,” Todd says. “We do not wish to be complicit in building the tools of censorship.” &lt;/p&gt;
-&lt;p&gt;Quad9 sees DNS filtering as a distraction in any case, as it does nothing to stop the source of the pirate streams. &lt;/p&gt;
-&lt;p&gt;Quad9 calculates that the penalty could reach €24,000. There is no official demand for payment yet, the foundation told us, and court delays mean it may be some time before one arrives.&lt;/p&gt;
-&lt;h2&gt;Partly Unblocked&lt;/h2&gt;
-&lt;p&gt;Earlier this month, we &lt;a href="https://torrentfreak.com/inside-a-french-piracy-blocklist-expired-domains-a-seized-site-and-hong-kong-servers/"&gt;took a closer look&lt;/a&gt; at the blocklist behind beIN’s order, which had grown to 118 domains. After the order expired, we checked all of them again on Monday, through a French VPN server.&lt;/p&gt;
-&lt;p&gt;Most of the blocks are gone, which shows that blocks do get lifted after an order expires, at least at Google and NordVPN&lt;/p&gt;
-&lt;p&gt;Google’s DNS resolver now blocks 22 of the 118 domains, down from 91 on October 28. NordVPN’s resolver blocks 20, down from 89, while Cloudflare’s 1.1.1.1 still blocks none.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Blocked by Google DNS in France, by batch&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;table style="font-size:90%;"&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;Reported to Lumen&lt;/th&gt;
-&lt;th&gt;Domains&lt;/th&gt;
-&lt;th&gt;Blocked (Oct 28)&lt;/th&gt;
-&lt;th&gt;Blocked (Nov 23)&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;May 13 (court order)&lt;/td&gt;
-&lt;td&gt;6&lt;/td&gt;
-&lt;td&gt;6&lt;/td&gt;
-&lt;td&gt;6&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;June 15&lt;/td&gt;
-&lt;td&gt;22&lt;/td&gt;
-&lt;td&gt;22&lt;/td&gt;
-&lt;td&gt;8&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;September 21&lt;/td&gt;
-&lt;td&gt;30&lt;/td&gt;
-&lt;td&gt;30&lt;/td&gt;
-&lt;td&gt;3&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;October 16&lt;/td&gt;
-&lt;td&gt;30&lt;/td&gt;
-&lt;td&gt;30&lt;/td&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;October 26&lt;/td&gt;
-&lt;td&gt;30&lt;/td&gt;
-&lt;td&gt;3&lt;/td&gt;
-&lt;td&gt;3&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;Total&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;118&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;91&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;22&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;The six domains in the original (now expired) court order are all still blocked. Google’s error message links to a notice that was filed on behalf of beIN Sports in June, under the case number of the tennis order (RG 26/02207).&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;beIN’s notice&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/lumennotice.png"&gt;&lt;picture class="alignnone size-full wp-image-282248" decoding="async" loading="lazy"&gt;
-&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/lumennotice.png.webp 1324w" type="image/webp"/&gt;
-&lt;img alt="beIN's notice" decoding="async" height="491" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/lumennotice.png" srcset="https://torrentfreak.com/images/lumennotice.png 1324w, https://torrentfreak.com/images/lumennotice-300x245.png 300w, https://torrentfreak.com/images/lumennotice-600x491.png 600w, https://torrentfreak.com/images/lumennotice-150x123.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;None of the remaining Google blocks refer to the Arcom notices that added the later batches to the tennis order. The other 16 domains point to different notices. The two we checked were filed on behalf of Arcom under other court orders, one of them on November 13, the day before the tennis order expired.&lt;/p&gt;
-&lt;p&gt;Our two research domains clearly show the split. Google now resolves rktv.top, which was added in the June batch. ap-live.top, one of the six domains in the court order, is still refused.&lt;/p&gt;
-&lt;p&gt;“The requested domain is subject to a judicial injunction or other governmental blocking order for FR,” Google’s response reads.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Blocked and unblocked&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/shot-google-dns-pair.png"&gt;&lt;picture class="alignnone size-full wp-image-282250" decoding="async" loading="lazy"&gt;
-&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/shot-google-dns-pair.png.webp 1060w" type="image/webp"/&gt;
-&lt;img alt="Blocked and unblocked" decoding="async" height="327" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/shot-google-dns-pair.png" srcset="https://torrentfreak.com/images/shot-google-dns-pair.png 1060w, https://torrentfreak.com/images/shot-google-dns-pair-300x163.png 300w, https://torrentfreak.com/images/shot-google-dns-pair-600x327.png 600w, https://torrentfreak.com/images/shot-google-dns-pair-150x82.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;Why Google still applies beIN’s notice to the six domains in the original order is unclear. &lt;/p&gt;
-&lt;h2&gt;ISPs Go Their Own Way&lt;/h2&gt;
-&lt;p&gt;French ISPs don’t follow the same schedule. Earlier this month, Bouygues Telecom and Free redirected rktv.top to &lt;a href="https://www.offrelegalesports.fr/"&gt;offrelegalesports.fr&lt;/a&gt;, a page that links visitors to licensed sports broadcasts. SFR’s business provider Completel did the same. &lt;/p&gt;
-&lt;p&gt;When we tested the ISP resolvers on Monday, these redirects were gone.&lt;/p&gt;
-&lt;p&gt;Orange, however, blocks ap-live.top on most of the resolvers we tested, answering with 127.0.0.1 or reporting that the domain doesn’t exist. One Orange resolver also still blocks rktv.top. &lt;/p&gt;
-&lt;p&gt;The other ISP resolvers we tested are inconsistent. Most answer normally for both domains, but some still block ap-live.top, and one gave no answer at all.&lt;/p&gt;
-&lt;p&gt;For now, our research domain ap-live.top remains blocked by Google and several French ISP resolvers, a month after we registered it. Arcom did not respond when we asked whether a new owner can get a listed domain removed.&lt;/p&gt;
-&lt;h2&gt;A Comeback?&lt;/h2&gt;
-&lt;p&gt;The pirate domains that made up most of the list, meanwhile, haven’t gone anywhere. The 74 domains that pointed to two Hong Kong IP addresses last month now point to two addresses in a different range, with the exact same split of 13 and 61 domains. &lt;/p&gt;
-&lt;p&gt;This suggests that, aside from a move to a new server, little has changed for most of the domains.&lt;/p&gt;
-&lt;p&gt;Quad9 also wants to make a comeback in France, but only if it doesn’t have to filter the DNS on behalf of rightsholders.&lt;/p&gt;
-&lt;p&gt;“Yes, Quad9 hopes to return to France. That is our highest wish in this case,” Todd says, pointing to the demand it still sees for its service in the country.&lt;/p&gt;
-&lt;p&gt;That potential return depends on the French court, and potentially policymakers, accepting that recursive DNS is the wrong place to intervene, the foundation notes. &lt;/p&gt;
-&lt;p&gt;“We hope to re-activate the services available to French users as soon as the risk of doing so does not compromise the integrity of Quad9’s mission, the risk to Quad9 as a law-abiding organization, or present a threat to the rest of the world,” Todd concludes.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;A copy of the Paris Judicial Court’s October 21 ruling (RG 26/11882) is available &lt;a href="https://torrentfreak.com/images/20261021-Jugement-selon-la-PAF.pdf"&gt;here&lt;/a&gt; (pdf).&lt;/p&gt;
-&lt;/div&gt;</description>
-      <content:encoded>&lt;img src="https://torrentfreak.com/images/franceflagfea.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/law-politics/" property="item" title="Go to the Law and Politics category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Law and Politics&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    As of this morning, DNS resolver Quad9 no longer serves users in France. The exit comes after a Paris court ordered it to block pirate tennis streams, which it refused to do. The blocking order behind that ruling expired when the WTA season ended ten days ago. Most of the blocks have since been lifted, but not all of them.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="frexit" class="alignright size-large wp-image-282243" decoding="async" fetchpriority="high" height="280" sizes="(max-width: 280px) 100vw, 280px" src="https://torrentfreak.com/images/french-announcement-image-600x600.png" srcset="https://torrentfreak.com/images/french-announcement-image-600x600.png 600w, https://torrentfreak.com/images/french-announcement-image-300x300.png 300w, https://torrentfreak.com/images/french-announcement-image-150x150.png 150w, https://torrentfreak.com/images/french-announcement-image.png 1080w" width="280" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;Last month, DNS resolver &lt;a href="https://quad9.net/"&gt;Quad9&lt;/a&gt; &lt;a href="https://torrentfreak.com/dns-resolver-quad9-will-leave-france-after-court-orders-piracy-blocking-penalty/"&gt;announced&lt;/a&gt; that it would leave France, after losing a legal battle against beIN Sports.&lt;/p&gt;
-&lt;p&gt;The Paris court imposed a penalty of €1,000 a day, which ran until November 14, when the blocking order expired at the end of the WTA tennis season. Quad9’s exit, however, went ahead as planned.&lt;/p&gt;
-&lt;h2&gt;Service Unavailable&lt;/h2&gt;
-&lt;p&gt;From this morning, Paris time, French users of the Swiss foundation’s DNS resolver no longer get answers. We confirmed this through probes in France shortly after 09:00.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Service unavailable due to French legal constraints&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282274" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/refused.png.webp 1059w" type="image/webp"/&gt;
-&lt;img alt="refused" decoding="async" height="343" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/refused.png" srcset="https://torrentfreak.com/images/refused.png 1059w, https://torrentfreak.com/images/refused-300x171.png 300w, https://torrentfreak.com/images/refused-600x343.png 600w, https://torrentfreak.com/images/refused-150x86.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;Quad9 told us that it answers queries from France with a refusal. The response includes extended DNS error code 18, which is labeled “Prohibited” under DNS standards, as well as a short note pointing to the legal situation in France.&lt;/p&gt;
-&lt;p&gt;Most people will never see these details, as web browsers don’t display them. For regular users, DNS lookups through Quad9 simply stop working.&lt;/p&gt;
-&lt;p&gt;The Internet doesn’t have physical borders, so Quad9 relies on a GeoIP database to decide who is in France. The foundation believes that data is good, but notes that it will be imperfect. Some users outside France will be refused, and some French users will slip through.&lt;/p&gt;
-&lt;p&gt;VPN use will also impact its blocking. A French user connected to a VPN server in Helsinki will still get answers, while a user in Kenya who connects through a French VPN server is refused. People who believe they are blocked by mistake can contact Quad9’s support team, which will then adjust its list.&lt;/p&gt;
-&lt;p&gt;The foundation has also posted a notice on its &lt;a href="https://uptime.quad9.net/maintenance/1131466"&gt;status page&lt;/a&gt;, titled “Quad9 No Longer Serving French Users as of November 24, 2026.” &lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Maintenance&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/quad9-maintenance.png"&gt;&lt;picture class="alignnone size-full wp-image-282249" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/quad9-maintenance.png.webp 1118w" type="image/webp"/&gt;
-&lt;img alt="Quad9 status page" decoding="async" height="415" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/quad9-maintenance.png" srcset="https://torrentfreak.com/images/quad9-maintenance.png 1118w, https://torrentfreak.com/images/quad9-maintenance-300x207.png 300w, https://torrentfreak.com/images/quad9-maintenance-600x415.png 600w, https://torrentfreak.com/images/quad9-maintenance-150x104.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;While the tennis order may have expired, beIN’s case was never Quad9’s only concern. The foundation &lt;a href="https://quad9.net/news/blog/au-revoir-france/"&gt;previously said&lt;/a&gt; that it can’t survive the penalties that may follow from roughly 20 other pending blocking cases in France.&lt;/p&gt;
-&lt;p&gt;Quad9 sees leaving France as the least bad option it had.&lt;/p&gt;
-&lt;h2&gt;No Censorship Tool&lt;/h2&gt;
-&lt;p&gt;The exit means that French users who never watched a pirated match lose their resolver, while an imperfect block of the listed domains would have hit far fewer people. We asked why the foundation prefers this option nonetheless, which touches on the core values of its operation.&lt;/p&gt;
-&lt;p&gt;“Because Quad9’s mission is to protect users from harm, not to guard private companies from outcomes they do not want,” Todd says. “We do not wish to be complicit in building the tools of censorship.” &lt;/p&gt;
-&lt;p&gt;Quad9 sees DNS filtering as a distraction in any case, as it does nothing to stop the source of the pirate streams. &lt;/p&gt;
-&lt;p&gt;Quad9 calculates that the penalty could reach €24,000. There is no official demand for payment yet, the foundation told us, and court delays mean it may be some time before one arrives.&lt;/p&gt;
-&lt;h2&gt;Partly Unblocked&lt;/h2&gt;
-&lt;p&gt;Earlier this month, we &lt;a href="https://torrentfreak.com/inside-a-french-piracy-blocklist-expired-domains-a-seized-site-and-hong-kong-servers/"&gt;took a closer look&lt;/a&gt; at the blocklist behind beIN’s order, which had grown to 118 domains. After the order expired, we checked all of them again on Monday, through a French VPN server.&lt;/p&gt;
-&lt;p&gt;Most of the blocks are gone, which shows that blocks do get lifted after an order expires, at least at Google and NordVPN&lt;/p&gt;
-&lt;p&gt;Google’s DNS resolver now blocks 22 of the 118 domains, down from 91 on October 28. NordVPN’s resolver blocks 20, down from 89, while Cloudflare’s 1.1.1.1 still blocks none.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Blocked by Google DNS in France, by batch&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;table style="font-size:90%;"&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;Reported to Lumen&lt;/th&gt;
-&lt;th&gt;Domains&lt;/th&gt;
-&lt;th&gt;Blocked (Oct 28)&lt;/th&gt;
-&lt;th&gt;Blocked (Nov 23)&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;May 13 (court order)&lt;/td&gt;
-&lt;td&gt;6&lt;/td&gt;
-&lt;td&gt;6&lt;/td&gt;
-&lt;td&gt;6&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;June 15&lt;/td&gt;
-&lt;td&gt;22&lt;/td&gt;
-&lt;td&gt;22&lt;/td&gt;
-&lt;td&gt;8&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;September 21&lt;/td&gt;
-&lt;td&gt;30&lt;/td&gt;
-&lt;td&gt;30&lt;/td&gt;
-&lt;td&gt;3&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;October 16&lt;/td&gt;
-&lt;td&gt;30&lt;/td&gt;
-&lt;td&gt;30&lt;/td&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;October 26&lt;/td&gt;
-&lt;td&gt;30&lt;/td&gt;
-&lt;td&gt;3&lt;/td&gt;
-&lt;td&gt;3&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;Total&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;118&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;91&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;22&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;The six domains in the original (now expired) court order are all still blocked. Google’s error message links to a notice that was filed on behalf of beIN Sports in June, under the case number of the tennis order (RG 26/02207).&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;beIN’s notice&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/lumennotice.png"&gt;&lt;picture class="alignnone size-full wp-image-282248" decoding="async" loading="lazy"&gt;
-&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/lumennotice.png.webp 1324w" type="image/webp"/&gt;
-&lt;img alt="beIN's notice" decoding="async" height="491" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/lumennotice.png" srcset="https://torrentfreak.com/images/lumennotice.png 1324w, https://torrentfreak.com/images/lumennotice-300x245.png 300w, https://torrentfreak.com/images/lumennotice-600x491.png 600w, https://torrentfreak.com/images/lumennotice-150x123.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;None of the remaining Google blocks refer to the Arcom notices that added the later batches to the tennis order. The other 16 domains point to different notices. The two we checked were filed on behalf of Arcom under other court orders, one of them on November 13, the day before the tennis order expired.&lt;/p&gt;
-&lt;p&gt;Our two research domains clearly show the split. Google now resolves rktv.top, which was added in the June batch. ap-live.top, one of the six domains in the court order, is still refused.&lt;/p&gt;
-&lt;p&gt;“The requested domain is subject to a judicial injunction or other governmental blocking order for FR,” Google’s response reads.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Blocked and unblocked&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/shot-google-dns-pair.png"&gt;&lt;picture class="alignnone size-full wp-image-282250" decoding="async" loading="lazy"&gt;
-&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/shot-google-dns-pair.png.webp 1060w" type="image/webp"/&gt;
-&lt;img alt="Blocked and unblocked" decoding="async" height="327" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/shot-google-dns-pair.png" srcset="https://torrentfreak.com/images/shot-google-dns-pair.png 1060w, https://torrentfreak.com/images/shot-google-dns-pair-300x163.png 300w, https://torrentfreak.com/images/shot-google-dns-pair-600x327.png 600w, https://torrentfreak.com/images/shot-google-dns-pair-150x82.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;Why Google still applies beIN’s notice to the six domains in the original order is unclear. &lt;/p&gt;
-&lt;h2&gt;ISPs Go Their Own Way&lt;/h2&gt;
-&lt;p&gt;French ISPs don’t follow the same schedule. Earlier this month, Bouygues Telecom and Free redirected rktv.top to &lt;a href="https://www.offrelegalesports.fr/"&gt;offrelegalesports.fr&lt;/a&gt;, a page that links visitors to licensed sports broadcasts. SFR’s business provider Completel did the same. &lt;/p&gt;
-&lt;p&gt;When we tested the ISP resolvers on Monday, these redirects were gone.&lt;/p&gt;
-&lt;p&gt;Orange, however, blocks ap-live.top on most of the resolvers we tested, answering with 127.0.0.1 or reporting that the domain doesn’t exist. One Orange resolver also still blocks rktv.top. &lt;/p&gt;
-&lt;p&gt;The other ISP resolvers we tested are inconsistent. Most answer normally for both domains, but some still block ap-live.top, and one gave no answer at all.&lt;/p&gt;
-&lt;p&gt;For now, our research domain ap-live.top remains blocked by Google and several French ISP resolvers, a month after we registered it. Arcom did not respond when we asked whether a new owner can get a listed domain removed.&lt;/p&gt;
-&lt;h2&gt;A Comeback?&lt;/h2&gt;
-&lt;p&gt;The pirate domains that made up most of the list, meanwhile, haven’t gone anywhere. The 74 domains that pointed to two Hong Kong IP addresses last month now point to two addresses in a different range, with the exact same split of 13 and 61 domains. &lt;/p&gt;
-&lt;p&gt;This suggests that, aside from a move to a new server, little has changed for most of the domains.&lt;/p&gt;
-&lt;p&gt;Quad9 also wants to make a comeback in France, but only if it doesn’t have to filter the DNS on behalf of rightsholders.&lt;/p&gt;
-&lt;p&gt;“Yes, Quad9 hopes to return to France. That is our highest wish in this case,” Todd says, pointing to the demand it still sees for its service in the country.&lt;/p&gt;
-&lt;p&gt;That potential return depends on the French court, and potentially policymakers, accepting that recursive DNS is the wrong place to intervene, the foundation notes. &lt;/p&gt;
-&lt;p&gt;“We hope to re-activate the services available to French users as soon as the risk of doing so does not compromise the integrity of Quad9’s mission, the risk to Quad9 as a law-abiding organization, or present a threat to the rest of the world,” Todd concludes.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;A copy of the Paris Judicial Court’s October 21 ruling (RG 26/11882) is available &lt;a href="https://torrentfreak.com/images/20261021-Jugement-selon-la-PAF.pdf"&gt;here&lt;/a&gt; (pdf).&lt;/p&gt;
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://torrentfreak.com/quad9-exits-france-as-expired-piracy-order-lingers-at-google-and-isps/</guid>
-      <category>tech</category>
-      <pubDate>Tue, 24 Nov 2026 08:10:52 +0000</pubDate>
-    </item>
     <item>
       <title>NVIDIA Seeded Pirated Books and Shared Them With Adobe, Authors Allege</title>
       <link>https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/</link>
@@ -3277,6 +3028,149 @@ Japanese publishing giant &lt;a href="https://en.wikipedia.org/wiki/Kadokawa_Cor
       <guid isPermaLink="false">https://torrentfreak.com/proton-vpn-says-it-has-never-blocked-a-site-on-laligas-piracy-blocklists/</guid>
       <category>tech</category>
       <pubDate>Fri, 11 Dec 2026 08:17:44 +0000</pubDate>
+    </item>
+    <item>
+      <title>Pirate Bay IP Profiling Study Relies on Third-Party Child Abuse Labels</title>
+      <link>https://torrentfreak.com/pirate-bay-ip-profiling-study-relies-on-third-party-child-abuse-labels/</link>
+      <description>&lt;img src="https://torrentfreak.com/images/world-1.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/research/" property="item" title="Go to the Piracy Research category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Piracy Research&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Researchers at Tilburg University examined 60,369 IP addresses from popular Pirate Bay torrents to test whether public torrent data can help profile high-risk users. To flag IPs linked to child exploitation material, the study relied on labels from a third-party torrent lookup site. While the research shows that torrent data can be useful for investigators, the CEM labels and flagged IP addresses in this study warrant some nuance.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;img alt="tpb research" class="alignright size-medium wp-image-282586" decoding="async" fetchpriority="high" height="242" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/tpb-research-300x242.jpeg" srcset="https://torrentfreak.com/images/tpb-research-300x242.jpeg 300w, https://torrentfreak.com/images/tpb-research-600x484.jpeg 600w, https://torrentfreak.com/images/tpb-research-150x121.jpeg 150w, https://torrentfreak.com/images/tpb-research-1536x1239.jpeg 1536w, https://torrentfreak.com/images/tpb-research-2048x1652.jpeg 2048w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;File-sharers who join a swarm reveal their IP address to everyone else who is downloading or sharing the same file.&lt;/p&gt;
+&lt;p&gt;This openness is part of the protocol’s design. Copyright holders have used it for years to track alleged pirates, and some services make the data searchable for everyone.&lt;/p&gt;
+&lt;p&gt;One of these is &lt;a href="https://iknowwhatyoudownload.com/"&gt;I Know What You Download&lt;/a&gt; (I Know), which lets visitors look up the torrent history of an IP address. The site says it cooperates with rightsholders, ISPs and “National Police,” and its data is now also used in academic research that aims to help investigators.&lt;/p&gt;
+&lt;p&gt;In a &lt;a href="https://doi.org/10.1016/j.fsidi.2026.302239"&gt;paper&lt;/a&gt; published in &lt;em&gt;Forensic Science International: Digital Investigation&lt;/em&gt;, Tilburg University researchers Annelies de Jong, Giuseppe Cascavilla and Jessica De Pascale present a proof of concept of how torrent data can be used. &lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;The paper&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282600" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/paper.png.webp 889w" type="image/webp"/&gt;
+&lt;img alt="paper" decoding="async" height="336" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/paper.png" srcset="https://torrentfreak.com/images/paper.png 889w, https://torrentfreak.com/images/paper-300x168.png 300w, https://torrentfreak.com/images/paper-600x336.png 600w, https://torrentfreak.com/images/paper-150x84.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;The main goal of the research is to see whether public torrent data can help to spot users who show signs of ‘high-risk’ behavior.&lt;/p&gt;
+&lt;h2&gt;60,369 IP Addresses&lt;/h2&gt;
+&lt;p&gt;The researchers started by scraping The Pirate Bay’s Top 100 list every day between February 8 and March 4, 2024. This resulted in 206 popular torrents, mostly TV shows, movies and porn. They then pinged public trackers to see which peers were active in these swarms. Peers that only connect &lt;a href="https://torrentfreak.com/bittorrents-dht-and-how-customers-of-major-isps-help-keep-it-vibrant-alive-250927/"&gt;through DHT&lt;/a&gt; weren’t included.&lt;/p&gt;
+&lt;p&gt;The researchers used publicly available databases to link each IP address with location, ISP and VPN or proxy data. They also cross-referenced the addresses with I Know, which flags some IPs for being linked to child pornography. The paper refers to this as child exploitation material (CEM).&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;The label (source: de Jong et al., 2026)&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282598" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/ikwyd-flag-label.png.webp 715w" type="image/webp"/&gt;
+&lt;img alt="The label" decoding="async" height="69" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/ikwyd-flag-label.png" srcset="https://torrentfreak.com/images/ikwyd-flag-label.png 715w, https://torrentfreak.com/images/ikwyd-flag-label-300x34.png 300w, https://torrentfreak.com/images/ikwyd-flag-label-600x69.png 600w, https://torrentfreak.com/images/ikwyd-flag-label-150x17.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;h2&gt;Shared VPN and Proxy Addresses&lt;/h2&gt;
+&lt;p&gt;In total, the torrent trackers returned 60,369 unique IP addresses from 213 countries. A fifth of these (20.53%) were likely VPN or proxy users, and 940 addresses (1.56%) had a CEM flag. Of these flagged IPs, 75.85% used privacy tools such as VPNs or proxies.&lt;/p&gt;
+&lt;p&gt;VPNs were quite prevalent overall. Of the ten most common ISPs in the data, six had more than 95% of their IPs marked as VPN or proxy addresses. This includes Datacamp Limited, which the paper describes as a major infrastructure provider for VPN services such as Surfshark and NordVPN.&lt;/p&gt;
+&lt;p&gt;As these VPN IP addresses are typically shared, there might be downloads from many different people connecting to a single IP address.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Top ISPs&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282588" decoding="async" loading="lazy"&gt;
+&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/tilburg-top-isps.png.webp 725w" type="image/webp"/&gt;
+&lt;img alt="Top ISPs" decoding="async" height="331" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/tilburg-top-isps.png" srcset="https://torrentfreak.com/images/tilburg-top-isps.png 725w, https://torrentfreak.com/images/tilburg-top-isps-300x166.png 300w, https://torrentfreak.com/images/tilburg-top-isps-600x331.png 600w, https://torrentfreak.com/images/tilburg-top-isps-150x83.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;h2&gt;An ‘Escalation Risk’&lt;/h2&gt;
+&lt;p&gt;The researchers also zoomed in on a smaller set of more sensitive content. They found that searches for terms such as “explosives”, “IED” and “bomb” kept returning uploads from the same Pirate Bay user, crwildman, who shared 59 books in January 2013.&lt;/p&gt;
+&lt;p&gt;These include manuals on homemade explosives, weapons, drugs and survival techniques. When the researchers checked the swarms in November 2024, they found 42 unique IP addresses.&lt;/p&gt;
+&lt;p&gt;One IP address in Mumbai stood out. According to the paper, it downloaded nine books on improvised explosives but didn’t access any of the popular torrents. The researchers see this as a deliberate interest in risky material, not just casual file sharing.&lt;/p&gt;
+&lt;p&gt;“Their activity, combined with residential ISP affiliation (Space Vision Digital Network Pvt. Ltd.) and geographic specificity, indicates heightened escalation risk that warrants further scrutiny,” the paper reads.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Sensitive book downloads&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282589" decoding="async" loading="lazy"&gt;
+&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/tilburg-books-map.png.webp 952w" type="image/webp"/&gt;
+&lt;img alt="Sensitive book downloads" decoding="async" height="404" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/tilburg-books-map.png" srcset="https://torrentfreak.com/images/tilburg-books-map.png 952w, https://torrentfreak.com/images/tilburg-books-map-300x202.png 300w, https://torrentfreak.com/images/tilburg-books-map-600x404.png 600w, https://torrentfreak.com/images/tilburg-books-map-150x101.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;While these links are intriguing and potentially revealing, it should be stressed that they’re not conclusive in any way.&lt;/p&gt;
+&lt;h2&gt;An Unverified CEM Label&lt;/h2&gt;
+&lt;p&gt;The CEM flags used in the study all come from I Know. Notably, the paper doesn’t explain how the site assigns these labels, so we asked the researchers whether they checked the site’s method or contacted its operator beforehand. &lt;/p&gt;
+&lt;p&gt;“We used the site’s flags to decide which IP addresses to review,” says Cascavilla, who supervised the research. “We didn’t contact the operator or check how it assigns the label, and a flag doesn’t establish what any individual did.” &lt;/p&gt;
+&lt;p&gt;He adds that the label is based on the history of a specific IP address, which can be reassigned.&lt;/p&gt;
+&lt;p&gt;To find out more, we contacted I Know owner Andrey Rogov, who filled in the blanks for us. He explained that torrents are first labeled based on special keywords. The site then uses “item-based collaborative filtering” to find other torrents with an overlapping audience. In practice, this means looking for torrents that were downloaded by the same IP addresses on the same day.&lt;/p&gt;
+&lt;p&gt;Rogov uses the terms CSAM and CP for this material, not CEM, but for the purpose of this study they all relate to the same data. These flags start with a keyword match.&lt;/p&gt;
+&lt;p&gt;“In the context of screening for child sexual abuse material (CSAM), a keyword match in a torrent title can provide a starting point. The recommendations can then help prioritize related infohashes for review, including those whose titles did not trigger a keyword match. So, if it looks like CP after prioritization for review – we mark them as CP (we don’t watch it, just by title and list of files),” Rogov says.&lt;/p&gt;
+&lt;p&gt;The site doesn’t view the content itself. Instead, the labels are based on titles and file lists from the torrents. This, together with the shared IP address angle, is an important nuance. &lt;/p&gt;
+&lt;h2&gt;More Research Planned&lt;/h2&gt;
+&lt;p&gt;According to Rogov, a label stays on an IP address for 12 days after the activity is observed. While these labels eventually disappear, many other users may be associated with a flagged IP in the meantime. This is particularly true for those using commercial VPN providers, as these route large groups of users through the same shared exit IP addresses.&lt;/p&gt;
+&lt;p&gt;The paper doesn’t say when the IP addresses were checked against I Know’s flags. That said, it rightfully notes that a flag doesn’t prove that the current holder of an IP address intentionally downloaded, viewed, or shared CEM.&lt;/p&gt;
+&lt;p&gt;Despite these limitations, Cascavilla still sees potential in the OSINT approach, including for people who use a VPN to hide their IP address.&lt;/p&gt;
+&lt;p&gt;“Even behind a VPN, it might be possible to build a behavioral profile of an IP endpoint. Linking that to a real person is a different matter, and it would require additional lawful evidence such as ISP records,” he adds.&lt;/p&gt;
+&lt;p&gt;The researchers explain that combining multiple sources may narrow things down to a recurring endpoint. However, it can’t reliably identify a person without additional evidence, typically the subscriber data from the Internet provider.&lt;/p&gt;
+&lt;p&gt;The researchers are now working on the next phase of the project, which involves extracting keywords. The paper mentions plans to search the dark web, forums, Telegram channels and chats for terms related to illegal content. Cascavilla says that’s not easy, as the sources are hard to find.&lt;/p&gt;
+&lt;p&gt;He also stresses that the current research is only a proof of concept, built without any specific technical help from police or other organizations. For a more complete and precise investigation platform, the researchers should involve police officers and providers, he adds.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;A copy of the paper “Breadcrumbs in the digital forest: Tracing criminals through torrent metadata with OSINT” is available &lt;a href="https://torrentfreak.com/images/tilburg-torrent-osint-paper.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</description>
+      <content:encoded>&lt;img src="https://torrentfreak.com/images/world-1.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/research/" property="item" title="Go to the Piracy Research category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Piracy Research&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Researchers at Tilburg University examined 60,369 IP addresses from popular Pirate Bay torrents to test whether public torrent data can help profile high-risk users. To flag IPs linked to child exploitation material, the study relied on labels from a third-party torrent lookup site. While the research shows that torrent data can be useful for investigators, the CEM labels and flagged IP addresses in this study warrant some nuance.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;img alt="tpb research" class="alignright size-medium wp-image-282586" decoding="async" fetchpriority="high" height="242" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/tpb-research-300x242.jpeg" srcset="https://torrentfreak.com/images/tpb-research-300x242.jpeg 300w, https://torrentfreak.com/images/tpb-research-600x484.jpeg 600w, https://torrentfreak.com/images/tpb-research-150x121.jpeg 150w, https://torrentfreak.com/images/tpb-research-1536x1239.jpeg 1536w, https://torrentfreak.com/images/tpb-research-2048x1652.jpeg 2048w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;File-sharers who join a swarm reveal their IP address to everyone else who is downloading or sharing the same file.&lt;/p&gt;
+&lt;p&gt;This openness is part of the protocol’s design. Copyright holders have used it for years to track alleged pirates, and some services make the data searchable for everyone.&lt;/p&gt;
+&lt;p&gt;One of these is &lt;a href="https://iknowwhatyoudownload.com/"&gt;I Know What You Download&lt;/a&gt; (I Know), which lets visitors look up the torrent history of an IP address. The site says it cooperates with rightsholders, ISPs and “National Police,” and its data is now also used in academic research that aims to help investigators.&lt;/p&gt;
+&lt;p&gt;In a &lt;a href="https://doi.org/10.1016/j.fsidi.2026.302239"&gt;paper&lt;/a&gt; published in &lt;em&gt;Forensic Science International: Digital Investigation&lt;/em&gt;, Tilburg University researchers Annelies de Jong, Giuseppe Cascavilla and Jessica De Pascale present a proof of concept of how torrent data can be used. &lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;The paper&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282600" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/paper.png.webp 889w" type="image/webp"/&gt;
+&lt;img alt="paper" decoding="async" height="336" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/paper.png" srcset="https://torrentfreak.com/images/paper.png 889w, https://torrentfreak.com/images/paper-300x168.png 300w, https://torrentfreak.com/images/paper-600x336.png 600w, https://torrentfreak.com/images/paper-150x84.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;The main goal of the research is to see whether public torrent data can help to spot users who show signs of ‘high-risk’ behavior.&lt;/p&gt;
+&lt;h2&gt;60,369 IP Addresses&lt;/h2&gt;
+&lt;p&gt;The researchers started by scraping The Pirate Bay’s Top 100 list every day between February 8 and March 4, 2024. This resulted in 206 popular torrents, mostly TV shows, movies and porn. They then pinged public trackers to see which peers were active in these swarms. Peers that only connect &lt;a href="https://torrentfreak.com/bittorrents-dht-and-how-customers-of-major-isps-help-keep-it-vibrant-alive-250927/"&gt;through DHT&lt;/a&gt; weren’t included.&lt;/p&gt;
+&lt;p&gt;The researchers used publicly available databases to link each IP address with location, ISP and VPN or proxy data. They also cross-referenced the addresses with I Know, which flags some IPs for being linked to child pornography. The paper refers to this as child exploitation material (CEM).&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;The label (source: de Jong et al., 2026)&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282598" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/ikwyd-flag-label.png.webp 715w" type="image/webp"/&gt;
+&lt;img alt="The label" decoding="async" height="69" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/ikwyd-flag-label.png" srcset="https://torrentfreak.com/images/ikwyd-flag-label.png 715w, https://torrentfreak.com/images/ikwyd-flag-label-300x34.png 300w, https://torrentfreak.com/images/ikwyd-flag-label-600x69.png 600w, https://torrentfreak.com/images/ikwyd-flag-label-150x17.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;h2&gt;Shared VPN and Proxy Addresses&lt;/h2&gt;
+&lt;p&gt;In total, the torrent trackers returned 60,369 unique IP addresses from 213 countries. A fifth of these (20.53%) were likely VPN or proxy users, and 940 addresses (1.56%) had a CEM flag. Of these flagged IPs, 75.85% used privacy tools such as VPNs or proxies.&lt;/p&gt;
+&lt;p&gt;VPNs were quite prevalent overall. Of the ten most common ISPs in the data, six had more than 95% of their IPs marked as VPN or proxy addresses. This includes Datacamp Limited, which the paper describes as a major infrastructure provider for VPN services such as Surfshark and NordVPN.&lt;/p&gt;
+&lt;p&gt;As these VPN IP addresses are typically shared, there might be downloads from many different people connecting to a single IP address.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Top ISPs&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282588" decoding="async" loading="lazy"&gt;
+&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/tilburg-top-isps.png.webp 725w" type="image/webp"/&gt;
+&lt;img alt="Top ISPs" decoding="async" height="331" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/tilburg-top-isps.png" srcset="https://torrentfreak.com/images/tilburg-top-isps.png 725w, https://torrentfreak.com/images/tilburg-top-isps-300x166.png 300w, https://torrentfreak.com/images/tilburg-top-isps-600x331.png 600w, https://torrentfreak.com/images/tilburg-top-isps-150x83.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;h2&gt;An ‘Escalation Risk’&lt;/h2&gt;
+&lt;p&gt;The researchers also zoomed in on a smaller set of more sensitive content. They found that searches for terms such as “explosives”, “IED” and “bomb” kept returning uploads from the same Pirate Bay user, crwildman, who shared 59 books in January 2013.&lt;/p&gt;
+&lt;p&gt;These include manuals on homemade explosives, weapons, drugs and survival techniques. When the researchers checked the swarms in November 2024, they found 42 unique IP addresses.&lt;/p&gt;
+&lt;p&gt;One IP address in Mumbai stood out. According to the paper, it downloaded nine books on improvised explosives but didn’t access any of the popular torrents. The researchers see this as a deliberate interest in risky material, not just casual file sharing.&lt;/p&gt;
+&lt;p&gt;“Their activity, combined with residential ISP affiliation (Space Vision Digital Network Pvt. Ltd.) and geographic specificity, indicates heightened escalation risk that warrants further scrutiny,” the paper reads.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Sensitive book downloads&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282589" decoding="async" loading="lazy"&gt;
+&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/tilburg-books-map.png.webp 952w" type="image/webp"/&gt;
+&lt;img alt="Sensitive book downloads" decoding="async" height="404" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/tilburg-books-map.png" srcset="https://torrentfreak.com/images/tilburg-books-map.png 952w, https://torrentfreak.com/images/tilburg-books-map-300x202.png 300w, https://torrentfreak.com/images/tilburg-books-map-600x404.png 600w, https://torrentfreak.com/images/tilburg-books-map-150x101.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;While these links are intriguing and potentially revealing, it should be stressed that they’re not conclusive in any way.&lt;/p&gt;
+&lt;h2&gt;An Unverified CEM Label&lt;/h2&gt;
+&lt;p&gt;The CEM flags used in the study all come from I Know. Notably, the paper doesn’t explain how the site assigns these labels, so we asked the researchers whether they checked the site’s method or contacted its operator beforehand. &lt;/p&gt;
+&lt;p&gt;“We used the site’s flags to decide which IP addresses to review,” says Cascavilla, who supervised the research. “We didn’t contact the operator or check how it assigns the label, and a flag doesn’t establish what any individual did.” &lt;/p&gt;
+&lt;p&gt;He adds that the label is based on the history of a specific IP address, which can be reassigned.&lt;/p&gt;
+&lt;p&gt;To find out more, we contacted I Know owner Andrey Rogov, who filled in the blanks for us. He explained that torrents are first labeled based on special keywords. The site then uses “item-based collaborative filtering” to find other torrents with an overlapping audience. In practice, this means looking for torrents that were downloaded by the same IP addresses on the same day.&lt;/p&gt;
+&lt;p&gt;Rogov uses the terms CSAM and CP for this material, not CEM, but for the purpose of this study they all relate to the same data. These flags start with a keyword match.&lt;/p&gt;
+&lt;p&gt;“In the context of screening for child sexual abuse material (CSAM), a keyword match in a torrent title can provide a starting point. The recommendations can then help prioritize related infohashes for review, including those whose titles did not trigger a keyword match. So, if it looks like CP after prioritization for review – we mark them as CP (we don’t watch it, just by title and list of files),” Rogov says.&lt;/p&gt;
+&lt;p&gt;The site doesn’t view the content itself. Instead, the labels are based on titles and file lists from the torrents. This, together with the shared IP address angle, is an important nuance. &lt;/p&gt;
+&lt;h2&gt;More Research Planned&lt;/h2&gt;
+&lt;p&gt;According to Rogov, a label stays on an IP address for 12 days after the activity is observed. While these labels eventually disappear, many other users may be associated with a flagged IP in the meantime. This is particularly true for those using commercial VPN providers, as these route large groups of users through the same shared exit IP addresses.&lt;/p&gt;
+&lt;p&gt;The paper doesn’t say when the IP addresses were checked against I Know’s flags. That said, it rightfully notes that a flag doesn’t prove that the current holder of an IP address intentionally downloaded, viewed, or shared CEM.&lt;/p&gt;
+&lt;p&gt;Despite these limitations, Cascavilla still sees potential in the OSINT approach, including for people who use a VPN to hide their IP address.&lt;/p&gt;
+&lt;p&gt;“Even behind a VPN, it might be possible to build a behavioral profile of an IP endpoint. Linking that to a real person is a different matter, and it would require additional lawful evidence such as ISP records,” he adds.&lt;/p&gt;
+&lt;p&gt;The researchers explain that combining multiple sources may narrow things down to a recurring endpoint. However, it can’t reliably identify a person without additional evidence, typically the subscriber data from the Internet provider.&lt;/p&gt;
+&lt;p&gt;The researchers are now working on the next phase of the project, which involves extracting keywords. The paper mentions plans to search the dark web, forums, Telegram channels and chats for terms related to illegal content. Cascavilla says that’s not easy, as the sources are hard to find.&lt;/p&gt;
+&lt;p&gt;He also stresses that the current research is only a proof of concept, built without any specific technical help from police or other organizations. For a more complete and precise investigation platform, the researchers should involve police officers and providers, he adds.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;A copy of the paper “Breadcrumbs in the digital forest: Tracing criminals through torrent metadata with OSINT” is available &lt;a href="https://torrentfreak.com/images/tilburg-torrent-osint-paper.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <guid isPermaLink="false">https://torrentfreak.com/pirate-bay-ip-profiling-study-relies-on-third-party-child-abuse-labels/</guid>
+      <category>tech</category>
+      <pubDate>Sun, 13 Dec 2026 16:45:17 +0000</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
