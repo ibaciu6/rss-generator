@@ -8,120 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 10:02:03 +0000</lastBuildDate>
-    <pubDate>Mon, 14 Dec 2026 10:02:03 +0000</pubDate>
+    <lastBuildDate>Tue, 15 Dec 2026 07:46:03 +0000</lastBuildDate>
+    <pubDate>Tue, 15 Dec 2026 07:46:03 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>NVIDIA Seeded Pirated Books and Shared Them With Adobe, Authors Allege</title>
-      <link>https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/</link>
-      <description>&lt;img src="https://torrentfreak.com/images/matrix-fea.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/ai/" property="item" title="Go to the AI category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;AI&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-                    Several book authors have filed an amended complaint accusing NVIDIA of seeding pirated books via BitTorrent, after downloading them from shadow libraries including Anna's Archive and LibGen. The chip giant allegedly also shared pirated books with business partners, including Adobe. According to the authors, NVIDIA took some steps to limit seeding, but didn't completely prevent it.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="nvdia logo" class="alignright size-large wp-image-282298" decoding="async" fetchpriority="high" height="204" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/nivdia-logo-600x408.png" srcset="https://torrentfreak.com/images/nivdia-logo-600x408.png 600w, https://torrentfreak.com/images/nivdia-logo-300x204.png 300w, https://torrentfreak.com/images/nivdia-logo-150x102.png 150w, https://torrentfreak.com/images/nivdia-logo.png 864w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;In a class action lawsuit, several authors, including Abdi Nazemian and Susan Orlean, accuse NVIDIA of &lt;a href="https://torrentfreak.com/authors-sue-nvidia-for-training-ai-on-pirated-books-240311/"&gt;training its AI models on pirated books&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Earlier this year, NVIDIA asked the California federal court to dismiss all BitTorrent allegations from the case.&lt;/p&gt;
-&lt;p&gt;The request &lt;a href="https://torrentfreak.com/nvidias-shadow-library-scripts-have-no-other-purpose-than-infringement-judge-rules/"&gt;didn’t get very far&lt;/a&gt;. Judge Jon Tigar denied it, noting that the complaint mentioned BitTorrent only once, in a description of the pirate site Bibliotik, while describing the file-sharing protocol as “merely a tool, not a library or dataset.”&lt;/p&gt;
-&lt;p&gt;That tool is now front and center in the case. Based on NVIDIA’s own torrenting code, the authors allege that the company didn’t disable uploading. In a second amended complaint, they now accuse NVIDIA of sharing pirated books with others.&lt;/p&gt;
-&lt;h2&gt;Authors Amend Complaint&lt;/h2&gt;
-&lt;p&gt;On Monday, Judge Tigar granted the authors permission to amend, based on documents NVIDIA produced between April and July.&lt;/p&gt;
-&lt;p&gt;A day later, the authors filed the new complaint. Unlike the proposed version they filed in July, it no longer redacts the names of the torrent tools and business partners, and it also shows several quotes from internal NVIDIA documents.&lt;/p&gt;
-&lt;h2&gt;‘Did Not Prevent Seeding’&lt;/h2&gt;
-&lt;p&gt;According to the amended complaint, NVIDIA downloaded pirated books from &lt;a href="https://torrentfreak.com/nvidia-contacted-annas-archive-to-secure-access-to-millions-of-pirated-books/"&gt;Anna’s Archive&lt;/a&gt;, &lt;a href="https://en.wikipedia.org/wiki/Library_Genesis"&gt;LibGen&lt;/a&gt;, and other shadow libraries using &lt;a href="https://aria2.github.io/"&gt;aria2c&lt;/a&gt; and &lt;a href="https://put.io/"&gt;put.io&lt;/a&gt;. The first is a command line download tool, the second is a &lt;a href="https://torrentfreak.com/download-or-stream-your-torrents-with-put-io-091208/"&gt;long-running cloud service&lt;/a&gt; that downloads torrents for its users.&lt;/p&gt;
-&lt;p&gt;These tools can download files via BitTorrent, and the authors and NVIDIA both agree that whether they also upload data to others depends on the settings used. According to the authors, NVIDIA didn’t prevent seeding altogether.&lt;/p&gt;
-&lt;p&gt;“When NVIDIA ran the BitTorrent client, NVIDIA uploaded pieces of pirated book files to third parties during the downloading process (i.e., before the download was complete). NVIDIA also ‘seeded’ pirated books (i.e., made available and uploaded parts of a completely downloaded file). While NVIDIA took some steps to limit seeding, it did not prevent seeding altogether,” the complaint reads.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Seeding&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282303" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/nvidia-seeding.png.webp 1352w" type="image/webp"/&gt;
-&lt;img alt="Seeding" decoding="async" height="163" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/nvidia-seeding.png" srcset="https://torrentfreak.com/images/nvidia-seeding.png 1352w, https://torrentfreak.com/images/nvidia-seeding-300x82.png 300w, https://torrentfreak.com/images/nvidia-seeding-600x163.png 600w, https://torrentfreak.com/images/nvidia-seeding-150x41.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;The authors say they found out in June, when NVIDIA handed over the code it used for torrenting. Based on that code, they were “able to determine that NVIDIA did not disable uploading,” the authors told the court.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Uploading&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282302" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/nvidia-uploading.png.webp 1362w" type="image/webp"/&gt;
-&lt;img alt="Uploading" decoding="async" height="227" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/nvidia-uploading.png" srcset="https://torrentfreak.com/images/nvidia-uploading.png 1362w, https://torrentfreak.com/images/nvidia-uploading-300x113.png 300w, https://torrentfreak.com/images/nvidia-uploading-600x227.png 600w, https://torrentfreak.com/images/nvidia-uploading-150x57.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;The complaint states that the authors’ own books were among those NVIDIA downloaded. However, the claim that they were also uploaded to others is made “on information and belief,” which essentially means the authors don’t have direct knowledge of it.&lt;/p&gt;
-&lt;h2&gt;Pirated Books for Adobe&lt;/h2&gt;
-&lt;p&gt;In addition to the seeding claims, the authors also allege that NVIDIA shared the pirated books with business partners, including &lt;a href="https://www.adobe.com/"&gt;Adobe&lt;/a&gt;, through a “PDF Extraction Project” involving 250 million pages. These pages were acquired in part from shadow libraries such as Anna’s Archive and LibGen.&lt;/p&gt;
-&lt;p&gt;According to the complaint, NVIDIA shared its pirated books with Adobe because it wanted to “get tokens out of PDFs to create differentiated models” and “include PDF extraction into our NeMo pipeline so that customers can leverage their PDF content”.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;The Adobe project&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282301" decoding="async" loading="lazy"&gt;
-&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/nvidia-adobe.png.webp 1352w" type="image/webp"/&gt;
-&lt;img alt="The Adobe project" decoding="async" height="304" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/nvidia-adobe.png" srcset="https://torrentfreak.com/images/nvidia-adobe.png 1352w, https://torrentfreak.com/images/nvidia-adobe-300x152.png 300w, https://torrentfreak.com/images/nvidia-adobe-600x304.png 600w, https://torrentfreak.com/images/nvidia-adobe-150x76.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;In return, the complaint says, Adobe committed to using NVIDIA’s language models in some of its products. That made the deal a big opportunity for NVIDIA, with its NeMo AI models potentially “powering every one of Adobe PDFs,” the authors write.&lt;/p&gt;
-&lt;p&gt;Adobe wasn’t the only partner. The complaint also mentions partnerships with &lt;a href="https://cohere.com/"&gt;Cohere&lt;/a&gt; and &lt;a href="https://imbue.com/"&gt;Imbue&lt;/a&gt; that involved sharing NVIDIA’s base training data and offering books acquired from shadow libraries. The authors believe their own books were shared with all three companies, but this is alleged &lt;em&gt;on information and belief&lt;/em&gt;.&lt;/p&gt;
-&lt;p&gt;With these allegations, the amended complaint now accuses NVIDIA of distributing the books itself and of helping others to infringe, which falls under its existing direct and contributory infringement claims.&lt;/p&gt;
-&lt;h2&gt;Meta’s Seeding Fight&lt;/h2&gt;
-&lt;p&gt;NVIDIA isn’t the first AI company to face these seeding claims. In the authors’ lawsuit against Meta, Judge Vince Chhabria previously ruled that Meta’s AI training &lt;a href="https://torrentfreak.com/meta-secures-bittersweet-fair-use-victory-in-ai-piracy-case-250626/"&gt;was fair use&lt;/a&gt;, but the BitTorrent claims outlived that ruling.&lt;/p&gt;
-&lt;p&gt;Evidence in that case also &lt;a href="https://torrentfreak.com/rightsholders-cant-use-openai-and-anthropic-to-dismantle-metas-seeding-defense/"&gt;showed&lt;/a&gt; that a Meta engineer wrote a script to prevent seeding, but apparently not leeching, the downloading phase during which uploads also take place.&lt;/p&gt;
-&lt;p&gt;That could matter here too. Citing an earlier ruling, Judge Tigar noted that distributing the works for commercial purposes could affect NVIDIA’s fair use defense.&lt;/p&gt;
-&lt;p&gt;Whether NVIDIA’s seeding claims take the same path has yet to be seen, but its response to the amended complaint is already due in December.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;A copy of the second amended complaint, filed at the U.S. District Court for the Northern District of California, is available &lt;a href="https://torrentfreak.com/images/nazemian-nvidia-sac.pdf"&gt;here (pdf)&lt;/a&gt;. Judge Tigar’s order granting leave to amend can be found &lt;a href="https://torrentfreak.com/images/nazemian-nvidia-leave.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
-&lt;/div&gt;</description>
-      <content:encoded>&lt;img src="https://torrentfreak.com/images/matrix-fea.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/ai/" property="item" title="Go to the AI category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;AI&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-                    Several book authors have filed an amended complaint accusing NVIDIA of seeding pirated books via BitTorrent, after downloading them from shadow libraries including Anna's Archive and LibGen. The chip giant allegedly also shared pirated books with business partners, including Adobe. According to the authors, NVIDIA took some steps to limit seeding, but didn't completely prevent it.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="nvdia logo" class="alignright size-large wp-image-282298" decoding="async" fetchpriority="high" height="204" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/nivdia-logo-600x408.png" srcset="https://torrentfreak.com/images/nivdia-logo-600x408.png 600w, https://torrentfreak.com/images/nivdia-logo-300x204.png 300w, https://torrentfreak.com/images/nivdia-logo-150x102.png 150w, https://torrentfreak.com/images/nivdia-logo.png 864w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;In a class action lawsuit, several authors, including Abdi Nazemian and Susan Orlean, accuse NVIDIA of &lt;a href="https://torrentfreak.com/authors-sue-nvidia-for-training-ai-on-pirated-books-240311/"&gt;training its AI models on pirated books&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Earlier this year, NVIDIA asked the California federal court to dismiss all BitTorrent allegations from the case.&lt;/p&gt;
-&lt;p&gt;The request &lt;a href="https://torrentfreak.com/nvidias-shadow-library-scripts-have-no-other-purpose-than-infringement-judge-rules/"&gt;didn’t get very far&lt;/a&gt;. Judge Jon Tigar denied it, noting that the complaint mentioned BitTorrent only once, in a description of the pirate site Bibliotik, while describing the file-sharing protocol as “merely a tool, not a library or dataset.”&lt;/p&gt;
-&lt;p&gt;That tool is now front and center in the case. Based on NVIDIA’s own torrenting code, the authors allege that the company didn’t disable uploading. In a second amended complaint, they now accuse NVIDIA of sharing pirated books with others.&lt;/p&gt;
-&lt;h2&gt;Authors Amend Complaint&lt;/h2&gt;
-&lt;p&gt;On Monday, Judge Tigar granted the authors permission to amend, based on documents NVIDIA produced between April and July.&lt;/p&gt;
-&lt;p&gt;A day later, the authors filed the new complaint. Unlike the proposed version they filed in July, it no longer redacts the names of the torrent tools and business partners, and it also shows several quotes from internal NVIDIA documents.&lt;/p&gt;
-&lt;h2&gt;‘Did Not Prevent Seeding’&lt;/h2&gt;
-&lt;p&gt;According to the amended complaint, NVIDIA downloaded pirated books from &lt;a href="https://torrentfreak.com/nvidia-contacted-annas-archive-to-secure-access-to-millions-of-pirated-books/"&gt;Anna’s Archive&lt;/a&gt;, &lt;a href="https://en.wikipedia.org/wiki/Library_Genesis"&gt;LibGen&lt;/a&gt;, and other shadow libraries using &lt;a href="https://aria2.github.io/"&gt;aria2c&lt;/a&gt; and &lt;a href="https://put.io/"&gt;put.io&lt;/a&gt;. The first is a command line download tool, the second is a &lt;a href="https://torrentfreak.com/download-or-stream-your-torrents-with-put-io-091208/"&gt;long-running cloud service&lt;/a&gt; that downloads torrents for its users.&lt;/p&gt;
-&lt;p&gt;These tools can download files via BitTorrent, and the authors and NVIDIA both agree that whether they also upload data to others depends on the settings used. According to the authors, NVIDIA didn’t prevent seeding altogether.&lt;/p&gt;
-&lt;p&gt;“When NVIDIA ran the BitTorrent client, NVIDIA uploaded pieces of pirated book files to third parties during the downloading process (i.e., before the download was complete). NVIDIA also ‘seeded’ pirated books (i.e., made available and uploaded parts of a completely downloaded file). While NVIDIA took some steps to limit seeding, it did not prevent seeding altogether,” the complaint reads.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Seeding&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282303" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/nvidia-seeding.png.webp 1352w" type="image/webp"/&gt;
-&lt;img alt="Seeding" decoding="async" height="163" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/nvidia-seeding.png" srcset="https://torrentfreak.com/images/nvidia-seeding.png 1352w, https://torrentfreak.com/images/nvidia-seeding-300x82.png 300w, https://torrentfreak.com/images/nvidia-seeding-600x163.png 600w, https://torrentfreak.com/images/nvidia-seeding-150x41.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;The authors say they found out in June, when NVIDIA handed over the code it used for torrenting. Based on that code, they were “able to determine that NVIDIA did not disable uploading,” the authors told the court.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Uploading&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282302" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/nvidia-uploading.png.webp 1362w" type="image/webp"/&gt;
-&lt;img alt="Uploading" decoding="async" height="227" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/nvidia-uploading.png" srcset="https://torrentfreak.com/images/nvidia-uploading.png 1362w, https://torrentfreak.com/images/nvidia-uploading-300x113.png 300w, https://torrentfreak.com/images/nvidia-uploading-600x227.png 600w, https://torrentfreak.com/images/nvidia-uploading-150x57.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;The complaint states that the authors’ own books were among those NVIDIA downloaded. However, the claim that they were also uploaded to others is made “on information and belief,” which essentially means the authors don’t have direct knowledge of it.&lt;/p&gt;
-&lt;h2&gt;Pirated Books for Adobe&lt;/h2&gt;
-&lt;p&gt;In addition to the seeding claims, the authors also allege that NVIDIA shared the pirated books with business partners, including &lt;a href="https://www.adobe.com/"&gt;Adobe&lt;/a&gt;, through a “PDF Extraction Project” involving 250 million pages. These pages were acquired in part from shadow libraries such as Anna’s Archive and LibGen.&lt;/p&gt;
-&lt;p&gt;According to the complaint, NVIDIA shared its pirated books with Adobe because it wanted to “get tokens out of PDFs to create differentiated models” and “include PDF extraction into our NeMo pipeline so that customers can leverage their PDF content”.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;The Adobe project&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282301" decoding="async" loading="lazy"&gt;
-&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/nvidia-adobe.png.webp 1352w" type="image/webp"/&gt;
-&lt;img alt="The Adobe project" decoding="async" height="304" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/nvidia-adobe.png" srcset="https://torrentfreak.com/images/nvidia-adobe.png 1352w, https://torrentfreak.com/images/nvidia-adobe-300x152.png 300w, https://torrentfreak.com/images/nvidia-adobe-600x304.png 600w, https://torrentfreak.com/images/nvidia-adobe-150x76.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;In return, the complaint says, Adobe committed to using NVIDIA’s language models in some of its products. That made the deal a big opportunity for NVIDIA, with its NeMo AI models potentially “powering every one of Adobe PDFs,” the authors write.&lt;/p&gt;
-&lt;p&gt;Adobe wasn’t the only partner. The complaint also mentions partnerships with &lt;a href="https://cohere.com/"&gt;Cohere&lt;/a&gt; and &lt;a href="https://imbue.com/"&gt;Imbue&lt;/a&gt; that involved sharing NVIDIA’s base training data and offering books acquired from shadow libraries. The authors believe their own books were shared with all three companies, but this is alleged &lt;em&gt;on information and belief&lt;/em&gt;.&lt;/p&gt;
-&lt;p&gt;With these allegations, the amended complaint now accuses NVIDIA of distributing the books itself and of helping others to infringe, which falls under its existing direct and contributory infringement claims.&lt;/p&gt;
-&lt;h2&gt;Meta’s Seeding Fight&lt;/h2&gt;
-&lt;p&gt;NVIDIA isn’t the first AI company to face these seeding claims. In the authors’ lawsuit against Meta, Judge Vince Chhabria previously ruled that Meta’s AI training &lt;a href="https://torrentfreak.com/meta-secures-bittersweet-fair-use-victory-in-ai-piracy-case-250626/"&gt;was fair use&lt;/a&gt;, but the BitTorrent claims outlived that ruling.&lt;/p&gt;
-&lt;p&gt;Evidence in that case also &lt;a href="https://torrentfreak.com/rightsholders-cant-use-openai-and-anthropic-to-dismantle-metas-seeding-defense/"&gt;showed&lt;/a&gt; that a Meta engineer wrote a script to prevent seeding, but apparently not leeching, the downloading phase during which uploads also take place.&lt;/p&gt;
-&lt;p&gt;That could matter here too. Citing an earlier ruling, Judge Tigar noted that distributing the works for commercial purposes could affect NVIDIA’s fair use defense.&lt;/p&gt;
-&lt;p&gt;Whether NVIDIA’s seeding claims take the same path has yet to be seen, but its response to the amended complaint is already due in December.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;A copy of the second amended complaint, filed at the U.S. District Court for the Northern District of California, is available &lt;a href="https://torrentfreak.com/images/nazemian-nvidia-sac.pdf"&gt;here (pdf)&lt;/a&gt;. Judge Tigar’s order granting leave to amend can be found &lt;a href="https://torrentfreak.com/images/nazemian-nvidia-leave.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/</guid>
-      <category>tech</category>
-      <pubDate>Wed, 25 Nov 2026 08:57:04 +0000</pubDate>
-    </item>
     <item>
       <title>Takedown Notice Hits 102,000 Wand-Enhancer Repositories on GitHub</title>
       <link>https://torrentfreak.com/takedown-notice-hits-102000-wand-enhancer-repositories-on-github/</link>
@@ -2117,197 +2006,6 @@ Hollywood studios and their anti-piracy partners do their best to keep pirated c
       <pubDate>Sun, 06 Dec 2026 20:28:13 +0000</pubDate>
     </item>
     <item>
-      <title>Top 10 Most Pirated Movies of The Week – 12/07/(2026)</title>
-      <link>https://torrentfreak.com/top-10-most-torrented-pirated-movies/</link>
-      <description>&lt;img src="https://torrentfreak.com/images/moviecinematheater.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/dvdrip/" property="item" title="Go to the DVDrip category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;DVDrip&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    Every week we take a close look at the most pirated movies on torrent sites. What are pirates downloading? 'The Odyssey' tops the chart, followed by 'Street Fighter.' 'Spider-Man: Brand New Day' completes the top three.
-
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="horse" class="alignright size-medium wp-image-282084" decoding="async" fetchpriority="high" height="199" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/hosrse-300x199.png" srcset="https://torrentfreak.com/images/hosrse-300x199.png 300w, https://torrentfreak.com/images/hosrse-150x99.png 150w, https://torrentfreak.com/images/hosrse.png 596w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;The data for our weekly download chart is estimated by TorrentFreak, and is for informational and educational reference only.&lt;/p&gt;
-&lt;p&gt;Downloading content without permission is copyright infringement. These torrent download statistics are only meant to provide further insight into piracy trends. All data are gathered from public resources. &lt;/p&gt;
-&lt;p&gt;This week we have three newcomers on the list. &lt;/p&gt;
-&lt;p&gt;“The Odyssey” is the most shared title.&lt;/p&gt;
-&lt;h2&gt;The most torrented movies for the week ending on December 7 are:&lt;/h2&gt;
-&lt;table class="css hover"&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th width="12%"&gt;&lt;strong&gt;Movie Rank&lt;/strong&gt;&lt;/th&gt;
-&lt;th width="15%"&gt;&lt;strong&gt;Rank last week&lt;/strong&gt;&lt;/th&gt;
-&lt;th&gt;&lt;strong&gt;Movie name&lt;/strong&gt;&lt;/th&gt;
-&lt;th width="18%"&gt;&lt;strong&gt;IMDb Rating / Trailer&lt;/strong&gt;&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tfoot&gt;
-&lt;tr&gt;
-&lt;td colspan="4"&gt;Most downloaded movies via torrent sites&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tfoot&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;1&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(1)&lt;/td&gt;
-&lt;td&gt;The Odyssey&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt33764258/"&gt;8.3&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=f_bKjZeJBBI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;2&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(2)&lt;/td&gt;
-&lt;td&gt;Street Fighter&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt27419420/"&gt;5.9&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Xt4X4FvXk2A"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;3&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(4)&lt;/td&gt;
-&lt;td&gt;Spider-Man: Brand New Day&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt22084616/"&gt;7.8&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=62bIsvRcPv0"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;4&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(…)&lt;/td&gt;
-&lt;td&gt;Clayface&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt34890576/"&gt;7.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=OGO4Mqvo3jI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;5&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(…)&lt;/td&gt;
-&lt;td&gt;Whalefall&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt28535715/"&gt;6.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Dw-5ZGapGTQ"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;6&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(3)&lt;/td&gt;
-&lt;td&gt;You Can See Everything&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt45368240/"&gt;8.7&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=HvW_N5p1q44"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;7&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(…)&lt;/td&gt;
-&lt;td&gt;The Man with the Bag&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt16995302/"&gt;5.7&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=PEVkJHLq4rQ"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;8&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(5)&lt;/td&gt;
-&lt;td&gt;Resident Evil&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt35538033/"&gt;7.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=mNd1gb19A-c"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;9&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(6)&lt;/td&gt;
-&lt;td&gt;Heart of the Beast&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt7526136/"&gt;7.1&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=JFQcDFhNh4o"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;10&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(9)&lt;/td&gt;
-&lt;td&gt;Project Hail Mary&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt12042730/"&gt;8.2&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=m08TxIsFTRI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/table&gt;&lt;/div&gt;</description>
-      <content:encoded>&lt;img src="https://torrentfreak.com/images/moviecinematheater.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/dvdrip/" property="item" title="Go to the DVDrip category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;DVDrip&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    Every week we take a close look at the most pirated movies on torrent sites. What are pirates downloading? 'The Odyssey' tops the chart, followed by 'Street Fighter.' 'Spider-Man: Brand New Day' completes the top three.
-
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="horse" class="alignright size-medium wp-image-282084" decoding="async" fetchpriority="high" height="199" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/hosrse-300x199.png" srcset="https://torrentfreak.com/images/hosrse-300x199.png 300w, https://torrentfreak.com/images/hosrse-150x99.png 150w, https://torrentfreak.com/images/hosrse.png 596w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;The data for our weekly download chart is estimated by TorrentFreak, and is for informational and educational reference only.&lt;/p&gt;
-&lt;p&gt;Downloading content without permission is copyright infringement. These torrent download statistics are only meant to provide further insight into piracy trends. All data are gathered from public resources. &lt;/p&gt;
-&lt;p&gt;This week we have three newcomers on the list. &lt;/p&gt;
-&lt;p&gt;“The Odyssey” is the most shared title.&lt;/p&gt;
-&lt;h2&gt;The most torrented movies for the week ending on December 7 are:&lt;/h2&gt;
-&lt;table class="css hover"&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th width="12%"&gt;&lt;strong&gt;Movie Rank&lt;/strong&gt;&lt;/th&gt;
-&lt;th width="15%"&gt;&lt;strong&gt;Rank last week&lt;/strong&gt;&lt;/th&gt;
-&lt;th&gt;&lt;strong&gt;Movie name&lt;/strong&gt;&lt;/th&gt;
-&lt;th width="18%"&gt;&lt;strong&gt;IMDb Rating / Trailer&lt;/strong&gt;&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tfoot&gt;
-&lt;tr&gt;
-&lt;td colspan="4"&gt;Most downloaded movies via torrent sites&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tfoot&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;1&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(1)&lt;/td&gt;
-&lt;td&gt;The Odyssey&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt33764258/"&gt;8.3&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=f_bKjZeJBBI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;2&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(2)&lt;/td&gt;
-&lt;td&gt;Street Fighter&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt27419420/"&gt;5.9&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Xt4X4FvXk2A"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;3&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(4)&lt;/td&gt;
-&lt;td&gt;Spider-Man: Brand New Day&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt22084616/"&gt;7.8&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=62bIsvRcPv0"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;4&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(…)&lt;/td&gt;
-&lt;td&gt;Clayface&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt34890576/"&gt;7.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=OGO4Mqvo3jI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;5&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(…)&lt;/td&gt;
-&lt;td&gt;Whalefall&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt28535715/"&gt;6.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Dw-5ZGapGTQ"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;6&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(3)&lt;/td&gt;
-&lt;td&gt;You Can See Everything&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt45368240/"&gt;8.7&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=HvW_N5p1q44"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;7&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(…)&lt;/td&gt;
-&lt;td&gt;The Man with the Bag&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt16995302/"&gt;5.7&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=PEVkJHLq4rQ"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;8&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(5)&lt;/td&gt;
-&lt;td&gt;Resident Evil&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt35538033/"&gt;7.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=mNd1gb19A-c"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;9&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(6)&lt;/td&gt;
-&lt;td&gt;Heart of the Beast&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt7526136/"&gt;7.1&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=JFQcDFhNh4o"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;10&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(9)&lt;/td&gt;
-&lt;td&gt;Project Hail Mary&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt12042730/"&gt;8.2&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=m08TxIsFTRI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/table&gt;&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://torrentfreak.com/top-10-most-torrented-pirated-movies/</guid>
-      <category>tech</category>
-      <pubDate>Sun, 06 Dec 2026 23:09:40 +0000</pubDate>
-    </item>
-    <item>
       <title>Spain’s Constitutional Court Won’t Hear Challenge to LaLiga’s Piracy IP Blocks</title>
       <link>https://torrentfreak.com/spains-constitutional-court-wont-hear-challenge-to-laligas-piracy-ip-blocks/</link>
       <description>&lt;img src="https://torrentfreak.com/images/darkclouds.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
@@ -3171,6 +2869,312 @@ Japanese publishing giant &lt;a href="https://en.wikipedia.org/wiki/Kadokawa_Cor
       <guid isPermaLink="false">https://torrentfreak.com/pirate-bay-ip-profiling-study-relies-on-third-party-child-abuse-labels/</guid>
       <category>tech</category>
       <pubDate>Sun, 13 Dec 2026 16:45:17 +0000</pubDate>
+    </item>
+    <item>
+      <title>Top 10 Most Pirated Movies of The Week – 12/14/(2026)</title>
+      <link>https://torrentfreak.com/top-10-most-torrented-pirated-movies/</link>
+      <description>&lt;img src="https://torrentfreak.com/images/moviecinematheater.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/dvdrip/" property="item" title="Go to the DVDrip category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;DVDrip&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Every week we take a close look at the most pirated movies on torrent sites. What are pirates downloading? 'The Odyssey' tops the chart, followed by 'Street Fighter.' 'Spider-Man: Brand New Day' completes the top three.
+
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;img alt="horse" class="alignright size-medium wp-image-282084" decoding="async" fetchpriority="high" height="199" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/hosrse-300x199.png" srcset="https://torrentfreak.com/images/hosrse-300x199.png 300w, https://torrentfreak.com/images/hosrse-150x99.png 150w, https://torrentfreak.com/images/hosrse.png 596w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;The data for our weekly download chart is estimated by TorrentFreak, and is for informational and educational reference only.&lt;/p&gt;
+&lt;p&gt;Downloading content without permission is copyright infringement. These torrent download statistics are only meant to provide further insight into piracy trends. All data are gathered from public resources. &lt;/p&gt;
+&lt;p&gt;This week we have three newcomers on the list. &lt;/p&gt;
+&lt;p&gt;“The Odyssey” is the most shared title.&lt;/p&gt;
+&lt;h2&gt;The most torrented movies for the week ending on December 7 are:&lt;/h2&gt;
+&lt;table class="css hover"&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th width="12%"&gt;&lt;strong&gt;Movie Rank&lt;/strong&gt;&lt;/th&gt;
+&lt;th width="15%"&gt;&lt;strong&gt;Rank last week&lt;/strong&gt;&lt;/th&gt;
+&lt;th&gt;&lt;strong&gt;Movie name&lt;/strong&gt;&lt;/th&gt;
+&lt;th width="18%"&gt;&lt;strong&gt;IMDb Rating / Trailer&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tfoot&gt;
+&lt;tr&gt;
+&lt;td colspan="4"&gt;Most downloaded movies via torrent sites&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tfoot&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;1&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(1)&lt;/td&gt;
+&lt;td&gt;The Odyssey&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt33764258/"&gt;8.3&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=f_bKjZeJBBI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;2&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(2)&lt;/td&gt;
+&lt;td&gt;Street Fighter&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt27419420/"&gt;5.9&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Xt4X4FvXk2A"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;3&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(4)&lt;/td&gt;
+&lt;td&gt;Spider-Man: Brand New Day&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt22084616/"&gt;7.8&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=62bIsvRcPv0"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;4&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;Clayface&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt34890576/"&gt;7.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=OGO4Mqvo3jI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;5&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;Whalefall&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt28535715/"&gt;6.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Dw-5ZGapGTQ"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;6&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(3)&lt;/td&gt;
+&lt;td&gt;You Can See Everything&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt45368240/"&gt;8.7&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=HvW_N5p1q44"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;7&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;The Man with the Bag&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt16995302/"&gt;5.7&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=PEVkJHLq4rQ"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;8&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(5)&lt;/td&gt;
+&lt;td&gt;Resident Evil&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt35538033/"&gt;7.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=mNd1gb19A-c"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;9&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(6)&lt;/td&gt;
+&lt;td&gt;Heart of the Beast&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt7526136/"&gt;7.1&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=JFQcDFhNh4o"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;10&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(9)&lt;/td&gt;
+&lt;td&gt;Project Hail Mary&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt12042730/"&gt;8.2&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=m08TxIsFTRI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;</description>
+      <content:encoded>&lt;img src="https://torrentfreak.com/images/moviecinematheater.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/dvdrip/" property="item" title="Go to the DVDrip category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;DVDrip&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Every week we take a close look at the most pirated movies on torrent sites. What are pirates downloading? 'The Odyssey' tops the chart, followed by 'Street Fighter.' 'Spider-Man: Brand New Day' completes the top three.
+
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;img alt="horse" class="alignright size-medium wp-image-282084" decoding="async" fetchpriority="high" height="199" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/hosrse-300x199.png" srcset="https://torrentfreak.com/images/hosrse-300x199.png 300w, https://torrentfreak.com/images/hosrse-150x99.png 150w, https://torrentfreak.com/images/hosrse.png 596w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;The data for our weekly download chart is estimated by TorrentFreak, and is for informational and educational reference only.&lt;/p&gt;
+&lt;p&gt;Downloading content without permission is copyright infringement. These torrent download statistics are only meant to provide further insight into piracy trends. All data are gathered from public resources. &lt;/p&gt;
+&lt;p&gt;This week we have three newcomers on the list. &lt;/p&gt;
+&lt;p&gt;“The Odyssey” is the most shared title.&lt;/p&gt;
+&lt;h2&gt;The most torrented movies for the week ending on December 7 are:&lt;/h2&gt;
+&lt;table class="css hover"&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th width="12%"&gt;&lt;strong&gt;Movie Rank&lt;/strong&gt;&lt;/th&gt;
+&lt;th width="15%"&gt;&lt;strong&gt;Rank last week&lt;/strong&gt;&lt;/th&gt;
+&lt;th&gt;&lt;strong&gt;Movie name&lt;/strong&gt;&lt;/th&gt;
+&lt;th width="18%"&gt;&lt;strong&gt;IMDb Rating / Trailer&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tfoot&gt;
+&lt;tr&gt;
+&lt;td colspan="4"&gt;Most downloaded movies via torrent sites&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tfoot&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;1&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(1)&lt;/td&gt;
+&lt;td&gt;The Odyssey&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt33764258/"&gt;8.3&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=f_bKjZeJBBI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;2&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(2)&lt;/td&gt;
+&lt;td&gt;Street Fighter&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt27419420/"&gt;5.9&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Xt4X4FvXk2A"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;3&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(4)&lt;/td&gt;
+&lt;td&gt;Spider-Man: Brand New Day&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt22084616/"&gt;7.8&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=62bIsvRcPv0"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;4&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;Clayface&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt34890576/"&gt;7.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=OGO4Mqvo3jI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;5&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;Whalefall&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt28535715/"&gt;6.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Dw-5ZGapGTQ"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;6&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(3)&lt;/td&gt;
+&lt;td&gt;You Can See Everything&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt45368240/"&gt;8.7&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=HvW_N5p1q44"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;7&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;The Man with the Bag&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt16995302/"&gt;5.7&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=PEVkJHLq4rQ"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;8&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(5)&lt;/td&gt;
+&lt;td&gt;Resident Evil&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt35538033/"&gt;7.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=mNd1gb19A-c"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;9&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(6)&lt;/td&gt;
+&lt;td&gt;Heart of the Beast&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt7526136/"&gt;7.1&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=JFQcDFhNh4o"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;10&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(9)&lt;/td&gt;
+&lt;td&gt;Project Hail Mary&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt12042730/"&gt;8.2&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=m08TxIsFTRI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;</content:encoded>
+      <guid isPermaLink="false">https://torrentfreak.com/top-10-most-torrented-pirated-movies/</guid>
+      <category>tech</category>
+      <pubDate>Sun, 13 Dec 2026 23:09:40 +0000</pubDate>
+    </item>
+    <item>
+      <title>Bato.to Domains Now Redirect Pirates to Legal Manga, Courtesy of CODA</title>
+      <link>https://torrentfreak.com/bato-to-domains-now-redirect-pirates-to-legal-manga-courtesy-of-coda/</link>
+      <description>&lt;img src="https://torrentfreak.com/images/stoppiracy.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/" property="item" title="Go to the Anti-Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Anti-Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/takedowns-and-seizures/" property="item" title="Go to the Takedowns and Seizures category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Takedowns and Seizures&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Japanese anti-piracy group CODA has taken over 22 domain names that were previously used by manga piracy giant Bato.to. The domains were transferred after direct negotiations between the operator and CODA's Beijing office, and at least nine former Bato.to domains now send visitors to a CODA page that lists legal manga services. Meanwhile, CODA tells TorrentFreak that the operator has been indicted in China.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;picture class="alignright size-full wp-image-276468" decoding="async"&gt;
+&lt;source sizes="(max-width: 300px) 100vw, 300px" srcset="https://torrentfreak.com/images/codalogo.png.webp 521w, https://torrentfreak.com/images/codalogo-300x116.png.webp 300w" type="image/webp"/&gt;
+&lt;img alt="coda logo" decoding="async" height="116" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/codalogo.png" srcset="https://torrentfreak.com/images/codalogo.png 521w, https://torrentfreak.com/images/codalogo-300x116.png 300w, https://torrentfreak.com/images/codalogo-150x58.png 150w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+Early this year, manga piracy giant Bato.to went dark after its alleged operator was &lt;a href="https://torrentfreak.com/manga-piracy-giant-bato-to-china-coda-complaint/"&gt;detained in China&lt;/a&gt;, following a criminal complaint from &lt;a href="https://coda-cj.jp/"&gt;CODA&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The shutdown didn’t just take one site offline. According to the Japanese anti-piracy group, the same operator ran roughly 60 manga piracy sites, including several Bato.to backup domains and mangapark.io.&lt;/p&gt;
+&lt;p&gt;CODA confirmed that all of these sites were closed and they remained unresponsive in the months that followed. More recently, however, several key domains started to show activity again.&lt;/p&gt;
+&lt;h2&gt;Negotiated in Beijing&lt;/h2&gt;
+&lt;p&gt;Twenty-two of the domains, including the flagship Bato.to, are now in the hands of anti-piracy outfit CODA. No public announcement explained how the group obtained them, but when we asked, CODA said that its Beijing office negotiated the handover directly with the operator, after which they were transferred to CODA.&lt;/p&gt;
+&lt;p&gt;Domain registration records confirm the change. The records for bato.to, xbato.com and batotwo.com were all updated on September 25, and the latter two now list CODA as registrant, with the group’s representative director Takero Goto (後藤健郎) &lt;a href="https://torrentfreak.com/images/listed.png"&gt;listed&lt;/a&gt; as the registrant contact.&lt;/p&gt;
+&lt;h2&gt;From Bato.to to MANGA Plus&lt;/h2&gt;
+&lt;p&gt;Last Friday, Japan’s &lt;a href="https://www.meti.go.jp/english/"&gt;Ministry of Economy, Trade and Industry&lt;/a&gt; (METI) announced that the URLs of the closed site were being put to a new use.&lt;/p&gt;
+&lt;p&gt;“We have started using the URLs of the world’s largest manga piracy site, closed through criminal enforcement, to guide people to official versions!” METI &lt;a href="https://x.com/metiIP360/status/2131253094466117955"&gt;wrote&lt;/a&gt; on X (translated).&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;METI’s announcement&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/metix.png"&gt;&lt;picture class="alignnone size-full wp-image-282694" decoding="async" fetchpriority="high"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/metix.png.webp 964w" type="image/webp"/&gt;
+&lt;img alt="METI's announcement" decoding="async" fetchpriority="high" height="186" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/metix.png" srcset="https://torrentfreak.com/images/metix.png 964w, https://torrentfreak.com/images/metix-300x93.png 300w, https://torrentfreak.com/images/metix-600x186.png 600w, https://torrentfreak.com/images/metix-150x47.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Visitors who try to access bato.to, or one of the other converted domains, now land on a CODA page with a clear message: “THIS WEBSITE HAS BEEN CLOSED DUE TO COPYRIGHT INFRINGEMENT.” &lt;/p&gt;
+&lt;p&gt;Below this message, the page points to four legal services: &lt;a href="https://kmanga.kodansha.com/"&gt;K MANGA&lt;/a&gt;, &lt;a href="https://mangaplaza.com/"&gt;MangaPlaza&lt;/a&gt;, &lt;a href="https://mangaplus.shueisha.co.jp/"&gt;MANGA Plus by SHUEISHA&lt;/a&gt;, and &lt;a href="https://global.manga-up.com/"&gt;Manga UP!&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Closed&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282695" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/codaclosed.png.webp 1729w" type="image/webp"/&gt;
+&lt;img alt="Closed" decoding="async" height="446" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/codaclosed.png" srcset="https://torrentfreak.com/images/codaclosed.png 1729w, https://torrentfreak.com/images/codaclosed-300x223.png 300w, https://torrentfreak.com/images/codaclosed-600x446.png 600w, https://torrentfreak.com/images/codaclosed-150x112.png 150w, https://torrentfreak.com/images/codaclosed-1536x1142.png 1536w, https://torrentfreak.com/images/codaclosed-200x150.png 200w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;The domain takeover also offers some content. The page hosts 16 “STOP! PIRACY” manga by popular artists, including Keroro Gunso creator Mine Yoshizaki. These are available in Japanese, English and Chinese.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;STOP! PIRACY&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282696" decoding="async" loading="lazy"&gt;
+&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/stop-piracy-manga.png.webp 1613w" type="image/webp"/&gt;
+&lt;img alt="STOP! PIRACY" decoding="async" height="404" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/stop-piracy-manga.png" srcset="https://torrentfreak.com/images/stop-piracy-manga.png 1613w, https://torrentfreak.com/images/stop-piracy-manga-300x202.png 300w, https://torrentfreak.com/images/stop-piracy-manga-600x404.png 600w, https://torrentfreak.com/images/stop-piracy-manga-150x101.png 150w, https://torrentfreak.com/images/stop-piracy-manga-1536x1033.png 1536w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;h2&gt;Not Every Domain Makes the Cut&lt;/h2&gt;
+&lt;p&gt;Thus far, we have confirmed that nine former Bato.to domains redirect to the CODA page: bato.to, xbato.com, batotwo.com, battwo.com, wto.to, mto.to, dto.to, hto.to and bato.si.&lt;/p&gt;
+&lt;p&gt;Each redirect adds the original domain name to the URL, which makes it possible to track how much traffic each of the old pirate domains still draws.&lt;/p&gt;
+&lt;p&gt;CODA didn’t take over all domains, however. The anti-piracy group informed us that it examined the cost of transferring and maintaining each domain name, as well as the number of visits it received.&lt;/p&gt;
+&lt;p&gt;As a result, mangapark.io, zbato.com and batocomic.com are not among the 22. Zbato.com and batocomic.com currently show a generic “Redirecting…” notice, while mangapark.io didn’t load during our checks.&lt;/p&gt;
+&lt;h2&gt;Operator Indicted&lt;/h2&gt;
+&lt;p&gt;The domain transfer is not the only development in the case. When CODA announced the criminal investigation in January, the alleged operator was out on bail after admitting that he ran the popular sites. At the time, he had not been formally indicted.&lt;/p&gt;
+&lt;p&gt;That has now happened. CODA tells TorrentFreak that the operator has since been indicted and that the proceedings are ongoing.&lt;/p&gt;
+&lt;p&gt;Meanwhile, visitors to the 22 domains will continue to be redirected. CODA says it can share the traffic figures with us in the future, but only after it has shared them with its stakeholders.&lt;/p&gt;
+&lt;p&gt;—&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Update December 15:&lt;/strong&gt; CODA informs us that the redirects have received more than 4 million accesses since they went live, roughly three and a half months ago.&lt;/p&gt;
+&lt;/div&gt;</description>
+      <content:encoded>&lt;img src="https://torrentfreak.com/images/stoppiracy.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/" property="item" title="Go to the Anti-Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Anti-Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/takedowns-and-seizures/" property="item" title="Go to the Takedowns and Seizures category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Takedowns and Seizures&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Japanese anti-piracy group CODA has taken over 22 domain names that were previously used by manga piracy giant Bato.to. The domains were transferred after direct negotiations between the operator and CODA's Beijing office, and at least nine former Bato.to domains now send visitors to a CODA page that lists legal manga services. Meanwhile, CODA tells TorrentFreak that the operator has been indicted in China.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;picture class="alignright size-full wp-image-276468" decoding="async"&gt;
+&lt;source sizes="(max-width: 300px) 100vw, 300px" srcset="https://torrentfreak.com/images/codalogo.png.webp 521w, https://torrentfreak.com/images/codalogo-300x116.png.webp 300w" type="image/webp"/&gt;
+&lt;img alt="coda logo" decoding="async" height="116" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/codalogo.png" srcset="https://torrentfreak.com/images/codalogo.png 521w, https://torrentfreak.com/images/codalogo-300x116.png 300w, https://torrentfreak.com/images/codalogo-150x58.png 150w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+Early this year, manga piracy giant Bato.to went dark after its alleged operator was &lt;a href="https://torrentfreak.com/manga-piracy-giant-bato-to-china-coda-complaint/"&gt;detained in China&lt;/a&gt;, following a criminal complaint from &lt;a href="https://coda-cj.jp/"&gt;CODA&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The shutdown didn’t just take one site offline. According to the Japanese anti-piracy group, the same operator ran roughly 60 manga piracy sites, including several Bato.to backup domains and mangapark.io.&lt;/p&gt;
+&lt;p&gt;CODA confirmed that all of these sites were closed and they remained unresponsive in the months that followed. More recently, however, several key domains started to show activity again.&lt;/p&gt;
+&lt;h2&gt;Negotiated in Beijing&lt;/h2&gt;
+&lt;p&gt;Twenty-two of the domains, including the flagship Bato.to, are now in the hands of anti-piracy outfit CODA. No public announcement explained how the group obtained them, but when we asked, CODA said that its Beijing office negotiated the handover directly with the operator, after which they were transferred to CODA.&lt;/p&gt;
+&lt;p&gt;Domain registration records confirm the change. The records for bato.to, xbato.com and batotwo.com were all updated on September 25, and the latter two now list CODA as registrant, with the group’s representative director Takero Goto (後藤健郎) &lt;a href="https://torrentfreak.com/images/listed.png"&gt;listed&lt;/a&gt; as the registrant contact.&lt;/p&gt;
+&lt;h2&gt;From Bato.to to MANGA Plus&lt;/h2&gt;
+&lt;p&gt;Last Friday, Japan’s &lt;a href="https://www.meti.go.jp/english/"&gt;Ministry of Economy, Trade and Industry&lt;/a&gt; (METI) announced that the URLs of the closed site were being put to a new use.&lt;/p&gt;
+&lt;p&gt;“We have started using the URLs of the world’s largest manga piracy site, closed through criminal enforcement, to guide people to official versions!” METI &lt;a href="https://x.com/metiIP360/status/2131253094466117955"&gt;wrote&lt;/a&gt; on X (translated).&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;METI’s announcement&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/metix.png"&gt;&lt;picture class="alignnone size-full wp-image-282694" decoding="async" fetchpriority="high"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/metix.png.webp 964w" type="image/webp"/&gt;
+&lt;img alt="METI's announcement" decoding="async" fetchpriority="high" height="186" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/metix.png" srcset="https://torrentfreak.com/images/metix.png 964w, https://torrentfreak.com/images/metix-300x93.png 300w, https://torrentfreak.com/images/metix-600x186.png 600w, https://torrentfreak.com/images/metix-150x47.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Visitors who try to access bato.to, or one of the other converted domains, now land on a CODA page with a clear message: “THIS WEBSITE HAS BEEN CLOSED DUE TO COPYRIGHT INFRINGEMENT.” &lt;/p&gt;
+&lt;p&gt;Below this message, the page points to four legal services: &lt;a href="https://kmanga.kodansha.com/"&gt;K MANGA&lt;/a&gt;, &lt;a href="https://mangaplaza.com/"&gt;MangaPlaza&lt;/a&gt;, &lt;a href="https://mangaplus.shueisha.co.jp/"&gt;MANGA Plus by SHUEISHA&lt;/a&gt;, and &lt;a href="https://global.manga-up.com/"&gt;Manga UP!&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Closed&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282695" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/codaclosed.png.webp 1729w" type="image/webp"/&gt;
+&lt;img alt="Closed" decoding="async" height="446" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/codaclosed.png" srcset="https://torrentfreak.com/images/codaclosed.png 1729w, https://torrentfreak.com/images/codaclosed-300x223.png 300w, https://torrentfreak.com/images/codaclosed-600x446.png 600w, https://torrentfreak.com/images/codaclosed-150x112.png 150w, https://torrentfreak.com/images/codaclosed-1536x1142.png 1536w, https://torrentfreak.com/images/codaclosed-200x150.png 200w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;The domain takeover also offers some content. The page hosts 16 “STOP! PIRACY” manga by popular artists, including Keroro Gunso creator Mine Yoshizaki. These are available in Japanese, English and Chinese.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;STOP! PIRACY&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282696" decoding="async" loading="lazy"&gt;
+&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/stop-piracy-manga.png.webp 1613w" type="image/webp"/&gt;
+&lt;img alt="STOP! PIRACY" decoding="async" height="404" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/stop-piracy-manga.png" srcset="https://torrentfreak.com/images/stop-piracy-manga.png 1613w, https://torrentfreak.com/images/stop-piracy-manga-300x202.png 300w, https://torrentfreak.com/images/stop-piracy-manga-600x404.png 600w, https://torrentfreak.com/images/stop-piracy-manga-150x101.png 150w, https://torrentfreak.com/images/stop-piracy-manga-1536x1033.png 1536w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;h2&gt;Not Every Domain Makes the Cut&lt;/h2&gt;
+&lt;p&gt;Thus far, we have confirmed that nine former Bato.to domains redirect to the CODA page: bato.to, xbato.com, batotwo.com, battwo.com, wto.to, mto.to, dto.to, hto.to and bato.si.&lt;/p&gt;
+&lt;p&gt;Each redirect adds the original domain name to the URL, which makes it possible to track how much traffic each of the old pirate domains still draws.&lt;/p&gt;
+&lt;p&gt;CODA didn’t take over all domains, however. The anti-piracy group informed us that it examined the cost of transferring and maintaining each domain name, as well as the number of visits it received.&lt;/p&gt;
+&lt;p&gt;As a result, mangapark.io, zbato.com and batocomic.com are not among the 22. Zbato.com and batocomic.com currently show a generic “Redirecting…” notice, while mangapark.io didn’t load during our checks.&lt;/p&gt;
+&lt;h2&gt;Operator Indicted&lt;/h2&gt;
+&lt;p&gt;The domain transfer is not the only development in the case. When CODA announced the criminal investigation in January, the alleged operator was out on bail after admitting that he ran the popular sites. At the time, he had not been formally indicted.&lt;/p&gt;
+&lt;p&gt;That has now happened. CODA tells TorrentFreak that the operator has since been indicted and that the proceedings are ongoing.&lt;/p&gt;
+&lt;p&gt;Meanwhile, visitors to the 22 domains will continue to be redirected. CODA says it can share the traffic figures with us in the future, but only after it has shared them with its stakeholders.&lt;/p&gt;
+&lt;p&gt;—&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Update December 15:&lt;/strong&gt; CODA informs us that the redirects have received more than 4 million accesses since they went live, roughly three and a half months ago.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <guid isPermaLink="false">https://torrentfreak.com/bato-to-domains-now-redirect-pirates-to-legal-manga-courtesy-of-coda/</guid>
+      <category>tech</category>
+      <pubDate>Mon, 14 Dec 2026 09:15:24 +0000</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
