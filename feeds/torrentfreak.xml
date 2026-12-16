@@ -8,370 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 07:46:03 +0000</lastBuildDate>
-    <pubDate>Tue, 15 Dec 2026 07:46:03 +0000</pubDate>
+    <lastBuildDate>Wed, 16 Dec 2026 21:12:47 +0000</lastBuildDate>
+    <pubDate>Wed, 16 Dec 2026 21:12:47 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Takedown Notice Hits 102,000 Wand-Enhancer Repositories on GitHub</title>
-      <link>https://torrentfreak.com/takedown-notice-hits-102000-wand-enhancer-repositories-on-github/</link>
-      <description>&lt;img src="https://torrentfreak.com/images/targetsfea.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/" property="item" title="Go to the Anti-Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Anti-Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/takedowns-and-seizures/" property="item" title="Go to the Takedowns and Seizures category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Takedowns and Seizures&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    A takedown notice that targeted four files of Wand-Enhancer, a popular patcher that unlocks Pro features in the game trainer app Wand, affected more than 100,000 GitHub repositories. GitHub processed the notice, sent by Web Sheriff, against the project's entire fork network. The original repo is still online, minus the four files, but the developer has since retired it and now points users to an alternative trainer client.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;picture class="alignright size-full wp-image-282277" decoding="async" fetchpriority="high"&gt;
-&lt;source sizes="(max-width: 300px) 100vw, 300px" srcset="https://torrentfreak.com/images/wandenhancerlogo.png.webp 549w" type="image/webp"/&gt;
-&lt;img alt="game trainer wandenhancer" decoding="async" fetchpriority="high" height="202" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/wandenhancerlogo.png" srcset="https://torrentfreak.com/images/wandenhancerlogo.png 549w, https://torrentfreak.com/images/wandenhancerlogo-300x202.png 300w, https://torrentfreak.com/images/wandenhancerlogo-150x101.png 150w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;a href="https://en.wikipedia.org/wiki/Trainer_(games)"&gt;Game trainers&lt;/a&gt; are handy tools that allow players to give themselves infinite health, extra money, or other perks in single-player games.&lt;/p&gt;
-&lt;p&gt;One of the best-known trainer apps is WeMod, which says that more than 40 million gamers have used its software. &lt;/p&gt;
-&lt;p&gt;The tool rebranded as &lt;a href="https://wand.com/"&gt;Wand&lt;/a&gt; late last year and a basic version is free to use. However, some features are missing and Wand also &lt;a href="https://wand.com/en/news/changes-to-wands-free-plan"&gt;brought back&lt;/a&gt; a two-hour daily limit on mods for free users.&lt;/p&gt;
-&lt;p&gt;These limitations are removed by the paid Pro version but not everyone is willing to pay, of course. This is where the open-source Wand-Enhancer project comes in, which built up more than 33,000 stars on GitHub.&lt;/p&gt;
-&lt;p&gt;The tool patches a local Wand installation and according to an older README it offered troubleshooting tips for when “Pro or mods stop working.” Wand is not at all pleased with this. The company sees it as a pirate tool that people use to avoid paying and it recently took action.&lt;/p&gt;
-&lt;h2&gt;Four Files, 102K Repos&lt;/h2&gt;
-&lt;p&gt;Earlier this month, anti-piracy outfit &lt;a href="https://torrentfreak.com/web-sheriff-targets-ubuntu-com-urls-with-overbroad-takedown-notices-210613/"&gt;Web Sheriff&lt;/a&gt; filed a DMCA notice with GitHub on behalf of WeMod LLC.&lt;/p&gt;
-&lt;p&gt;The notice lists four specific files from the Wand-Enhancer repository. It alleges copyright infringement and claims that the patcher circumvents Wand’s technological protection measures.&lt;/p&gt;
-&lt;p&gt;“Wand Enhancer changes the ASAR integrity fuse and rewrites account-handling code; the rewritten code supplies a subscription object that causes specific Wand client gates to evaluate as Pro,” the notice reads.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Wand’s protection measures&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;img alt="protection wand" class="alignnone size-full wp-image-282285" decoding="async" height="348" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/wandprotect.png" srcset="https://torrentfreak.com/images/wandprotect.png 1045w, https://torrentfreak.com/images/wandprotect-300x174.png 300w, https://torrentfreak.com/images/wandprotect-600x348.png 600w, https://torrentfreak.com/images/wandprotect-150x87.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;Put simply, &lt;a href="https://www.electronjs.org/docs/latest/tutorial/asar-integrity"&gt;ASAR integrity&lt;/a&gt; is a feature that checks whether an app’s packaged code was modified. According to the notice, the patcher changes that safeguard and rewrites code so specific features treat the user as Pro.&lt;/p&gt;
-&lt;p&gt;While only four files were listed, Web Sheriff also stated that, after reviewing several of the repository’s copies, it believes “all or most” of these forks are also copyright infringing.&lt;/p&gt;
-&lt;p&gt;On GitHub, the original repository and all its forks (copies made by other users) form a “network,” and Wand-Enhancer’s was massive. The project didn’t publish ready-made executables. Instead, it told users to build their own copy in a fork.&lt;/p&gt;
-&lt;p&gt;“The project publishes no prebuilt executables. You build your own in your fork with GitHub Actions,” the README previously read.&lt;/p&gt;
-&lt;p&gt;This likely explains why the network grew so large. With more than 100 repositories in the network, combined with Web Sheriff’s “all or most” claim, GitHub’s policy for large fork networks kicked in.&lt;/p&gt;
-&lt;p&gt;“Because the reported network that contained the allegedly infringing content was larger than one hundred (100) repositories, and the submitter alleged that all or most of the forks were infringing to the same extent as the parent repository, GitHub processed the takedown notice against the entire network of 102K repositories, inclusive of the parent repository,” GitHub notes.&lt;/p&gt;
-&lt;p&gt;On top of the DMCA, GitHub says that one or more of the repositories were processed under its Acceptable Use Policies, which prohibit sharing software that bypasses checks for product licensing keys.&lt;/p&gt;
-&lt;h2&gt;Largest Takedown We’ve Seen&lt;/h2&gt;
-&lt;p&gt;GitHub has published network sizes with its fork takedowns since 2021, and as far as we know, this is the largest so far. The previous record holder we could find, &lt;a href="https://github.com/github/dmca/blob/master/2025/08/2025-08-13-n8n.md"&gt;from August 2025&lt;/a&gt;, covered 9,225 repositories.&lt;/p&gt;
-&lt;p&gt;The Wand notice even exceeds the 47,228 repositories that GitHub’s takedowns &lt;a href="https://torrentfreak.com/github-reports-dmca-takedown-record-and-surging-anti-circumvention-claims/"&gt;affected&lt;/a&gt; in all of 2025.&lt;/p&gt;
-&lt;p&gt;This is not WeMod’s first attempt to remove a Pro unlocker from GitHub either. In 2024, the company &lt;a href="https://github.com/github/dmca/blob/master/2024/06/2024-06-25-wemod.md"&gt;targeted&lt;/a&gt; the “wemod-pro-unlocker” repository and 47 forks.&lt;/p&gt;
-&lt;p&gt;At the time, GitHub wrote that it “did not find sufficient information to determine a valid anti-circumvention claim,” but that the notice contained other valid copyright claims. This time, GitHub’s note doesn’t mention the anti-circumvention claim at all.&lt;/p&gt;
-&lt;h2&gt;Patcher Retired&lt;/h2&gt;
-&lt;p&gt;Before disabling anything, GitHub says it contacted the owners of some or all of the affected repositories to give them an opportunity to make changes. It also provided information on how to file a counter-notice.&lt;/p&gt;
-&lt;p&gt;The Wand-Enhancer developer responded quickly, too. On November 11, a warning was added to the README, stating that the files named in the notice were removed from the repository and its history. The file links in the notice now &lt;a href="https://github.com/k1tbyte/Wand-Enhancer/blob/c6ae7a3ad49388ab9ad0ef6e06d235b59cc573cb/WandEnhancer/Core/EnhancerConfig.cs"&gt;return a 404 error&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;When we checked today, the main repository was online with about 1,100 forks.&lt;/p&gt;
-&lt;p&gt;The live forks we checked all carry the updated README, which suggests that they were made after the cleanup. At least some older forks remain disabled, though. The fork of a user who complained in the issue tracker, for example, still shows GitHub’s DMCA notice.&lt;/p&gt;
-&lt;p&gt;On November 20, the developer also announced that Wand-Enhancer will no longer be maintained. The README now points to a “continuation” of the project, an alternative trainer client that uses the player’s own Wand account. That project doesn’t advertise any Pro unlocking features.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Wand-Enhancer’s README&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282280" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/wand-enhancer-readme-dmca.png.webp 944w" type="image/webp"/&gt;
-&lt;img alt="Wand-Enhancer's README" decoding="async" height="287" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/wand-enhancer-readme-dmca.png" srcset="https://torrentfreak.com/images/wand-enhancer-readme-dmca.png 944w, https://torrentfreak.com/images/wand-enhancer-readme-dmca-300x143.png 300w, https://torrentfreak.com/images/wand-enhancer-readme-dmca-600x287.png 600w, https://torrentfreak.com/images/wand-enhancer-readme-dmca-150x72.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;Whether that’s enough to satisfy WeMod has yet to be seen. So far, we haven’t seen any lawsuit in U.S. federal court.&lt;/p&gt;
-&lt;p&gt;However, the November notice, and an &lt;a href="https://github.com/github/dmca/blob/master/2026/10/2026-10-16-wand.md"&gt;October notice&lt;/a&gt; that targeted two other Wand-Enhancer repositories, both warn that an evidence dossier has been prepared for legal proceedings against “THE ‘PIRATES’ CONCERNED” and everyone who facilitates them, “INCLUDING, BUT NOT LIMITED TO, GITHUB.”&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Web Sheriff’s warning&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/wand-notice-dossier.png"&gt;&lt;picture class="alignnone size-full wp-image-282279" decoding="async" loading="lazy"&gt;
-&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/wand-notice-dossier.png.webp 1335w" type="image/webp"/&gt;
-&lt;img alt="Web Sheriff's warning" decoding="async" height="356" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/wand-notice-dossier.png" srcset="https://torrentfreak.com/images/wand-notice-dossier.png 1335w, https://torrentfreak.com/images/wand-notice-dossier-300x178.png 300w, https://torrentfreak.com/images/wand-notice-dossier-600x356.png 600w, https://torrentfreak.com/images/wand-notice-dossier-150x89.png 150w, https://torrentfreak.com/images/wand-notice-dossier-220x130.png 220w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;The 2026 DMCA notice is available &lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-10-wand.md"&gt;here&lt;/a&gt;. The 2024 WeMod notice can be found &lt;a href="https://github.com/github/dmca/blob/master/2024/06/2024-06-25-wemod.md"&gt;here&lt;/a&gt;. We reached out to GitHub for comment, but the company did not respond before publication.&lt;/p&gt;
-&lt;/div&gt;</description>
-      <content:encoded>&lt;img src="https://torrentfreak.com/images/targetsfea.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/" property="item" title="Go to the Anti-Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Anti-Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/takedowns-and-seizures/" property="item" title="Go to the Takedowns and Seizures category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Takedowns and Seizures&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    A takedown notice that targeted four files of Wand-Enhancer, a popular patcher that unlocks Pro features in the game trainer app Wand, affected more than 100,000 GitHub repositories. GitHub processed the notice, sent by Web Sheriff, against the project's entire fork network. The original repo is still online, minus the four files, but the developer has since retired it and now points users to an alternative trainer client.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;picture class="alignright size-full wp-image-282277" decoding="async" fetchpriority="high"&gt;
-&lt;source sizes="(max-width: 300px) 100vw, 300px" srcset="https://torrentfreak.com/images/wandenhancerlogo.png.webp 549w" type="image/webp"/&gt;
-&lt;img alt="game trainer wandenhancer" decoding="async" fetchpriority="high" height="202" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/wandenhancerlogo.png" srcset="https://torrentfreak.com/images/wandenhancerlogo.png 549w, https://torrentfreak.com/images/wandenhancerlogo-300x202.png 300w, https://torrentfreak.com/images/wandenhancerlogo-150x101.png 150w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;a href="https://en.wikipedia.org/wiki/Trainer_(games)"&gt;Game trainers&lt;/a&gt; are handy tools that allow players to give themselves infinite health, extra money, or other perks in single-player games.&lt;/p&gt;
-&lt;p&gt;One of the best-known trainer apps is WeMod, which says that more than 40 million gamers have used its software. &lt;/p&gt;
-&lt;p&gt;The tool rebranded as &lt;a href="https://wand.com/"&gt;Wand&lt;/a&gt; late last year and a basic version is free to use. However, some features are missing and Wand also &lt;a href="https://wand.com/en/news/changes-to-wands-free-plan"&gt;brought back&lt;/a&gt; a two-hour daily limit on mods for free users.&lt;/p&gt;
-&lt;p&gt;These limitations are removed by the paid Pro version but not everyone is willing to pay, of course. This is where the open-source Wand-Enhancer project comes in, which built up more than 33,000 stars on GitHub.&lt;/p&gt;
-&lt;p&gt;The tool patches a local Wand installation and according to an older README it offered troubleshooting tips for when “Pro or mods stop working.” Wand is not at all pleased with this. The company sees it as a pirate tool that people use to avoid paying and it recently took action.&lt;/p&gt;
-&lt;h2&gt;Four Files, 102K Repos&lt;/h2&gt;
-&lt;p&gt;Earlier this month, anti-piracy outfit &lt;a href="https://torrentfreak.com/web-sheriff-targets-ubuntu-com-urls-with-overbroad-takedown-notices-210613/"&gt;Web Sheriff&lt;/a&gt; filed a DMCA notice with GitHub on behalf of WeMod LLC.&lt;/p&gt;
-&lt;p&gt;The notice lists four specific files from the Wand-Enhancer repository. It alleges copyright infringement and claims that the patcher circumvents Wand’s technological protection measures.&lt;/p&gt;
-&lt;p&gt;“Wand Enhancer changes the ASAR integrity fuse and rewrites account-handling code; the rewritten code supplies a subscription object that causes specific Wand client gates to evaluate as Pro,” the notice reads.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Wand’s protection measures&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;img alt="protection wand" class="alignnone size-full wp-image-282285" decoding="async" height="348" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/wandprotect.png" srcset="https://torrentfreak.com/images/wandprotect.png 1045w, https://torrentfreak.com/images/wandprotect-300x174.png 300w, https://torrentfreak.com/images/wandprotect-600x348.png 600w, https://torrentfreak.com/images/wandprotect-150x87.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;Put simply, &lt;a href="https://www.electronjs.org/docs/latest/tutorial/asar-integrity"&gt;ASAR integrity&lt;/a&gt; is a feature that checks whether an app’s packaged code was modified. According to the notice, the patcher changes that safeguard and rewrites code so specific features treat the user as Pro.&lt;/p&gt;
-&lt;p&gt;While only four files were listed, Web Sheriff also stated that, after reviewing several of the repository’s copies, it believes “all or most” of these forks are also copyright infringing.&lt;/p&gt;
-&lt;p&gt;On GitHub, the original repository and all its forks (copies made by other users) form a “network,” and Wand-Enhancer’s was massive. The project didn’t publish ready-made executables. Instead, it told users to build their own copy in a fork.&lt;/p&gt;
-&lt;p&gt;“The project publishes no prebuilt executables. You build your own in your fork with GitHub Actions,” the README previously read.&lt;/p&gt;
-&lt;p&gt;This likely explains why the network grew so large. With more than 100 repositories in the network, combined with Web Sheriff’s “all or most” claim, GitHub’s policy for large fork networks kicked in.&lt;/p&gt;
-&lt;p&gt;“Because the reported network that contained the allegedly infringing content was larger than one hundred (100) repositories, and the submitter alleged that all or most of the forks were infringing to the same extent as the parent repository, GitHub processed the takedown notice against the entire network of 102K repositories, inclusive of the parent repository,” GitHub notes.&lt;/p&gt;
-&lt;p&gt;On top of the DMCA, GitHub says that one or more of the repositories were processed under its Acceptable Use Policies, which prohibit sharing software that bypasses checks for product licensing keys.&lt;/p&gt;
-&lt;h2&gt;Largest Takedown We’ve Seen&lt;/h2&gt;
-&lt;p&gt;GitHub has published network sizes with its fork takedowns since 2021, and as far as we know, this is the largest so far. The previous record holder we could find, &lt;a href="https://github.com/github/dmca/blob/master/2025/08/2025-08-13-n8n.md"&gt;from August 2025&lt;/a&gt;, covered 9,225 repositories.&lt;/p&gt;
-&lt;p&gt;The Wand notice even exceeds the 47,228 repositories that GitHub’s takedowns &lt;a href="https://torrentfreak.com/github-reports-dmca-takedown-record-and-surging-anti-circumvention-claims/"&gt;affected&lt;/a&gt; in all of 2025.&lt;/p&gt;
-&lt;p&gt;This is not WeMod’s first attempt to remove a Pro unlocker from GitHub either. In 2024, the company &lt;a href="https://github.com/github/dmca/blob/master/2024/06/2024-06-25-wemod.md"&gt;targeted&lt;/a&gt; the “wemod-pro-unlocker” repository and 47 forks.&lt;/p&gt;
-&lt;p&gt;At the time, GitHub wrote that it “did not find sufficient information to determine a valid anti-circumvention claim,” but that the notice contained other valid copyright claims. This time, GitHub’s note doesn’t mention the anti-circumvention claim at all.&lt;/p&gt;
-&lt;h2&gt;Patcher Retired&lt;/h2&gt;
-&lt;p&gt;Before disabling anything, GitHub says it contacted the owners of some or all of the affected repositories to give them an opportunity to make changes. It also provided information on how to file a counter-notice.&lt;/p&gt;
-&lt;p&gt;The Wand-Enhancer developer responded quickly, too. On November 11, a warning was added to the README, stating that the files named in the notice were removed from the repository and its history. The file links in the notice now &lt;a href="https://github.com/k1tbyte/Wand-Enhancer/blob/c6ae7a3ad49388ab9ad0ef6e06d235b59cc573cb/WandEnhancer/Core/EnhancerConfig.cs"&gt;return a 404 error&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;When we checked today, the main repository was online with about 1,100 forks.&lt;/p&gt;
-&lt;p&gt;The live forks we checked all carry the updated README, which suggests that they were made after the cleanup. At least some older forks remain disabled, though. The fork of a user who complained in the issue tracker, for example, still shows GitHub’s DMCA notice.&lt;/p&gt;
-&lt;p&gt;On November 20, the developer also announced that Wand-Enhancer will no longer be maintained. The README now points to a “continuation” of the project, an alternative trainer client that uses the player’s own Wand account. That project doesn’t advertise any Pro unlocking features.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Wand-Enhancer’s README&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282280" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/wand-enhancer-readme-dmca.png.webp 944w" type="image/webp"/&gt;
-&lt;img alt="Wand-Enhancer's README" decoding="async" height="287" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/wand-enhancer-readme-dmca.png" srcset="https://torrentfreak.com/images/wand-enhancer-readme-dmca.png 944w, https://torrentfreak.com/images/wand-enhancer-readme-dmca-300x143.png 300w, https://torrentfreak.com/images/wand-enhancer-readme-dmca-600x287.png 600w, https://torrentfreak.com/images/wand-enhancer-readme-dmca-150x72.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;Whether that’s enough to satisfy WeMod has yet to be seen. So far, we haven’t seen any lawsuit in U.S. federal court.&lt;/p&gt;
-&lt;p&gt;However, the November notice, and an &lt;a href="https://github.com/github/dmca/blob/master/2026/10/2026-10-16-wand.md"&gt;October notice&lt;/a&gt; that targeted two other Wand-Enhancer repositories, both warn that an evidence dossier has been prepared for legal proceedings against “THE ‘PIRATES’ CONCERNED” and everyone who facilitates them, “INCLUDING, BUT NOT LIMITED TO, GITHUB.”&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Web Sheriff’s warning&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/wand-notice-dossier.png"&gt;&lt;picture class="alignnone size-full wp-image-282279" decoding="async" loading="lazy"&gt;
-&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/wand-notice-dossier.png.webp 1335w" type="image/webp"/&gt;
-&lt;img alt="Web Sheriff's warning" decoding="async" height="356" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/wand-notice-dossier.png" srcset="https://torrentfreak.com/images/wand-notice-dossier.png 1335w, https://torrentfreak.com/images/wand-notice-dossier-300x178.png 300w, https://torrentfreak.com/images/wand-notice-dossier-600x356.png 600w, https://torrentfreak.com/images/wand-notice-dossier-150x89.png 150w, https://torrentfreak.com/images/wand-notice-dossier-220x130.png 220w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;The 2026 DMCA notice is available &lt;a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-10-wand.md"&gt;here&lt;/a&gt;. The 2024 WeMod notice can be found &lt;a href="https://github.com/github/dmca/blob/master/2024/06/2024-06-25-wemod.md"&gt;here&lt;/a&gt;. We reached out to GitHub for comment, but the company did not respond before publication.&lt;/p&gt;
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://torrentfreak.com/takedown-notice-hits-102000-wand-enhancer-repositories-on-github/</guid>
-      <category>tech</category>
-      <pubDate>Thu, 26 Nov 2026 07:51:58 +0000</pubDate>
-    </item>
-    <item>
-      <title>Denuvo Fails to Unmask Game Cracker ‘voices38’, Eyes Private Tracker and Crypto</title>
-      <link>https://torrentfreak.com/denuvo-fails-to-unmask-game-cracker-voices38-eyes-private-tracker-and-crypto/</link>
-      <description>&lt;img src="https://torrentfreak.com/images/computerkeyboardfeat.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/lawsuits/" property="item" title="Go to the Lawsuits category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Lawsuits&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    Denuvo's legal effort to reveal the identity of anonymous game cracker 'voices38' by subpoenaing Discord, Reddit and Valve has failed. According to Denuvo, one of the Steam accounts it links to the cracker was deleted on the same day the court approved the subpoenas. Denuvo now asks the court for 90 more days, as it shifts its focus to email providers, ISPs, a private tracker, and crypto addresses.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="voices38" class="alignright size-large wp-image-282341" decoding="async" fetchpriority="high" height="210" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/voicesnov-600x420.png" srcset="https://torrentfreak.com/images/voicesnov-600x420.png 600w, https://torrentfreak.com/images/voicesnov-300x210.png 300w, https://torrentfreak.com/images/voicesnov-150x105.png 150w, https://torrentfreak.com/images/voicesnov.png 1273w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;Last month, &lt;a href="https://en.wikipedia.org/wiki/Denuvo"&gt;Denuvo&lt;/a&gt; &lt;a href="https://torrentfreak.com/court-approves-voices38-subpoenas-after-denuvo-drops-payment-and-login-data-requests/"&gt;obtained permission&lt;/a&gt; to subpoena &lt;a href="https://en.wikipedia.org/wiki/Discord"&gt;Discord&lt;/a&gt;, &lt;a href="https://en.wikipedia.org/wiki/Valve_Corporation"&gt;Valve&lt;/a&gt; and &lt;a href="https://en.wikipedia.org/wiki/Reddit"&gt;Reddit&lt;/a&gt;, hoping to unmask the anonymous game cracker ‘voices38’.&lt;/p&gt;
-&lt;p&gt;The anti-piracy company &lt;a href="https://torrentfreak.com/denuvo-sues-game-cracker-voices38-for-bypassing-its-anti-tamper-drm/"&gt;filed a DMCA anti-circumvention lawsuit&lt;/a&gt; against the cracker in September, accusing ‘voices38’ of bypassing its anti-tamper technology on more than two dozen games. Before the lawsuit can move forward, however, Denuvo has to find out who is behind the popular handle.&lt;/p&gt;
-&lt;p&gt;To do so, Denuvo focused on the cracker’s public Reddit profile, several Steam accounts and a Discord account, and the court allowed it to subpoena all three platforms.&lt;/p&gt;
-&lt;p&gt;The platforms had until November 3 to hand over names, email addresses, IP addresses and other contact details. This week, Denuvo informed the court that these efforts didn’t lead to a name or an address. The company therefore asks for more time to serve the lawsuit.&lt;/p&gt;
-&lt;h2&gt;Discord, Reddit and Valve Come Up Empty&lt;/h2&gt;
-&lt;p&gt;In a filing submitted on Wednesday, Denuvo summarizes the responses. Discord replied first, on October 23, with a one-page record that lists the username as “deleted_user_6ea778fffa59#0”.&lt;/p&gt;
-&lt;p&gt;The email address, phone number, and IP address fields all say “Not found”. According to Discord, it “generally does not possess legal names or other personal information” as users don’t have to provide these when they sign up.&lt;/p&gt;
-&lt;p&gt;Reddit didn’t hand over anything. On October 30, the company served eleven objections, citing the First Amendment, the Stored Communications Act, overbreadth and burden, among other things. Reddit also informed Denuvo that it “will not produce documents responsive to this request as drafted.”&lt;/p&gt;
-&lt;p&gt;Valve did share information. On October 28, the company produced records for all seven Steam accounts listed in the subpoena. However, none of the public profiles list a name or location, and the accounts use seven different email addresses, five hosted by U.S. companies and two by Russian email services.&lt;/p&gt;
-&lt;p&gt;The billing names on these accounts differ too, while the billing and login data point to countries including Germany, Brazil, India, Kazakhstan, and the United States.&lt;/p&gt;
-&lt;h2&gt;Steam Account Marked ‘[deleted]’&lt;/h2&gt;
-&lt;p&gt;One of the Steam accounts stands out according to Denuvo. This was created on October 13, 2025, the same day the Discord account was registered, and most of its logins through September came from IP addresses that Valve associates with Germany.&lt;/p&gt;
-&lt;p&gt;Valve handed over two reports for this account. The second, dated October 28, shows that the account’s email address was changed to “Terminated” and its player name to “[deleted]” on October 16, at 17:39 UTC.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;‘Terminated’&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282334" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/voices38-terminated.png.webp 1410w" type="image/webp"/&gt;
-&lt;img alt="Terminated" decoding="async" height="254" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/voices38-terminated.png" srcset="https://torrentfreak.com/images/voices38-terminated.png 1410w, https://torrentfreak.com/images/voices38-terminated-300x127.png 300w, https://torrentfreak.com/images/voices38-terminated-600x254.png 600w, https://torrentfreak.com/images/voices38-terminated-150x63.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;That’s the same day the court authorized the subpoenas. The filing doesn’t mention who made the change, but Denuvo describes it as a deletion and says it suggests that ‘voices38’ is aware of the lawsuit. The company adds that denying its request would reward the cracker for avoiding identification.&lt;/p&gt;
-&lt;h2&gt;Tracker, Crypto and Email Providers&lt;/h2&gt;
-&lt;p&gt;Denuvo isn’t giving up. The requested extension would give it 90 more days to identify and serve the cracker. In that time, it will look into follow-up subpoenas for the email addresses in Valve’s data and the Internet providers behind the IP addresses. The current order only covers Discord, Valve and Reddit.&lt;/p&gt;
-&lt;p&gt;The anti-piracy company also hopes to resolve Reddit’s objections, either through an agreement or, if that fails, through the court.&lt;/p&gt;
-&lt;p&gt;Denuvo’s search for additional information continues as well. Its attorney writes that the company is evaluating other sources of identifying information, “including a private tracker and forum on which Defendant distributes releases, and analysis of the cryptocurrency addresses Defendant publishes in its NFO files.”&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Other sources&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282335" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/voices38-other-sources.png.webp 1410w" type="image/webp"/&gt;
-&lt;img alt="Other sources" decoding="async" height="480" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/voices38-other-sources.png" srcset="https://torrentfreak.com/images/voices38-other-sources.png 1410w, https://torrentfreak.com/images/voices38-other-sources-300x240.png 300w, https://torrentfreak.com/images/voices38-other-sources-600x480.png 600w, https://torrentfreak.com/images/voices38-other-sources-150x120.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;The filing doesn’t name the tracker or forum, and Denuvo notes that each of these options would require further permission from the court or legal process abroad. Crypto came up before as well. In October, Denuvo &lt;a href="https://torrentfreak.com/denuvo-asks-court-to-unmask-game-cracker-voices38-reveals-crypto-transactions/"&gt;said it had found&lt;/a&gt; cryptocurrency transactions by the cracker on the exchange FixedFloat, without explaining how it made that link.&lt;/p&gt;
-&lt;p&gt;Shortly after the lawsuit was filed, ‘voices38’ &lt;a href="https://www.reddit.com/r/CrackWatch/comments/1whseof/comment/pa51i9k/"&gt;responded to our coverage&lt;/a&gt; on Reddit, writing that “All is fine. Everything will continue as normal.”&lt;/p&gt;
-&lt;p&gt;The cracker has indeed continued to release new cracks since, starting with Atomfall in October. The most recent one, Phantom Blade Zero, was posted on Reddit a few days ago.&lt;/p&gt;
-&lt;p&gt;That post came from a new account, ‘v0ices38’, spelled with a zero. The original ‘voices38’ Reddit account, which Denuvo cited in its complaint and targeted with its subpoena, was deleted after the lawsuit was filed.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Latest release&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="aligncenter size-full wp-image-282344" decoding="async" loading="lazy"&gt;
-&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/voiceslatest.png.webp 1502w" type="image/webp"/&gt;
-&lt;img alt="voices latest" decoding="async" height="400" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/voiceslatest.png" srcset="https://torrentfreak.com/images/voiceslatest.png 1502w, https://torrentfreak.com/images/voiceslatest-300x200.png 300w, https://torrentfreak.com/images/voiceslatest-600x400.png 600w, https://torrentfreak.com/images/voiceslatest-150x100.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;A copy of Denuvo’s ex parte motion, the memorandum and the Morris declaration is available &lt;a href="https://torrentfreak.com/images/denuvo-voices38-extension.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
-&lt;/div&gt;</description>
-      <content:encoded>&lt;img src="https://torrentfreak.com/images/computerkeyboardfeat.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/lawsuits/" property="item" title="Go to the Lawsuits category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Lawsuits&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    Denuvo's legal effort to reveal the identity of anonymous game cracker 'voices38' by subpoenaing Discord, Reddit and Valve has failed. According to Denuvo, one of the Steam accounts it links to the cracker was deleted on the same day the court approved the subpoenas. Denuvo now asks the court for 90 more days, as it shifts its focus to email providers, ISPs, a private tracker, and crypto addresses.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="voices38" class="alignright size-large wp-image-282341" decoding="async" fetchpriority="high" height="210" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/voicesnov-600x420.png" srcset="https://torrentfreak.com/images/voicesnov-600x420.png 600w, https://torrentfreak.com/images/voicesnov-300x210.png 300w, https://torrentfreak.com/images/voicesnov-150x105.png 150w, https://torrentfreak.com/images/voicesnov.png 1273w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;Last month, &lt;a href="https://en.wikipedia.org/wiki/Denuvo"&gt;Denuvo&lt;/a&gt; &lt;a href="https://torrentfreak.com/court-approves-voices38-subpoenas-after-denuvo-drops-payment-and-login-data-requests/"&gt;obtained permission&lt;/a&gt; to subpoena &lt;a href="https://en.wikipedia.org/wiki/Discord"&gt;Discord&lt;/a&gt;, &lt;a href="https://en.wikipedia.org/wiki/Valve_Corporation"&gt;Valve&lt;/a&gt; and &lt;a href="https://en.wikipedia.org/wiki/Reddit"&gt;Reddit&lt;/a&gt;, hoping to unmask the anonymous game cracker ‘voices38’.&lt;/p&gt;
-&lt;p&gt;The anti-piracy company &lt;a href="https://torrentfreak.com/denuvo-sues-game-cracker-voices38-for-bypassing-its-anti-tamper-drm/"&gt;filed a DMCA anti-circumvention lawsuit&lt;/a&gt; against the cracker in September, accusing ‘voices38’ of bypassing its anti-tamper technology on more than two dozen games. Before the lawsuit can move forward, however, Denuvo has to find out who is behind the popular handle.&lt;/p&gt;
-&lt;p&gt;To do so, Denuvo focused on the cracker’s public Reddit profile, several Steam accounts and a Discord account, and the court allowed it to subpoena all three platforms.&lt;/p&gt;
-&lt;p&gt;The platforms had until November 3 to hand over names, email addresses, IP addresses and other contact details. This week, Denuvo informed the court that these efforts didn’t lead to a name or an address. The company therefore asks for more time to serve the lawsuit.&lt;/p&gt;
-&lt;h2&gt;Discord, Reddit and Valve Come Up Empty&lt;/h2&gt;
-&lt;p&gt;In a filing submitted on Wednesday, Denuvo summarizes the responses. Discord replied first, on October 23, with a one-page record that lists the username as “deleted_user_6ea778fffa59#0”.&lt;/p&gt;
-&lt;p&gt;The email address, phone number, and IP address fields all say “Not found”. According to Discord, it “generally does not possess legal names or other personal information” as users don’t have to provide these when they sign up.&lt;/p&gt;
-&lt;p&gt;Reddit didn’t hand over anything. On October 30, the company served eleven objections, citing the First Amendment, the Stored Communications Act, overbreadth and burden, among other things. Reddit also informed Denuvo that it “will not produce documents responsive to this request as drafted.”&lt;/p&gt;
-&lt;p&gt;Valve did share information. On October 28, the company produced records for all seven Steam accounts listed in the subpoena. However, none of the public profiles list a name or location, and the accounts use seven different email addresses, five hosted by U.S. companies and two by Russian email services.&lt;/p&gt;
-&lt;p&gt;The billing names on these accounts differ too, while the billing and login data point to countries including Germany, Brazil, India, Kazakhstan, and the United States.&lt;/p&gt;
-&lt;h2&gt;Steam Account Marked ‘[deleted]’&lt;/h2&gt;
-&lt;p&gt;One of the Steam accounts stands out according to Denuvo. This was created on October 13, 2025, the same day the Discord account was registered, and most of its logins through September came from IP addresses that Valve associates with Germany.&lt;/p&gt;
-&lt;p&gt;Valve handed over two reports for this account. The second, dated October 28, shows that the account’s email address was changed to “Terminated” and its player name to “[deleted]” on October 16, at 17:39 UTC.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;‘Terminated’&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282334" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/voices38-terminated.png.webp 1410w" type="image/webp"/&gt;
-&lt;img alt="Terminated" decoding="async" height="254" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/voices38-terminated.png" srcset="https://torrentfreak.com/images/voices38-terminated.png 1410w, https://torrentfreak.com/images/voices38-terminated-300x127.png 300w, https://torrentfreak.com/images/voices38-terminated-600x254.png 600w, https://torrentfreak.com/images/voices38-terminated-150x63.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;That’s the same day the court authorized the subpoenas. The filing doesn’t mention who made the change, but Denuvo describes it as a deletion and says it suggests that ‘voices38’ is aware of the lawsuit. The company adds that denying its request would reward the cracker for avoiding identification.&lt;/p&gt;
-&lt;h2&gt;Tracker, Crypto and Email Providers&lt;/h2&gt;
-&lt;p&gt;Denuvo isn’t giving up. The requested extension would give it 90 more days to identify and serve the cracker. In that time, it will look into follow-up subpoenas for the email addresses in Valve’s data and the Internet providers behind the IP addresses. The current order only covers Discord, Valve and Reddit.&lt;/p&gt;
-&lt;p&gt;The anti-piracy company also hopes to resolve Reddit’s objections, either through an agreement or, if that fails, through the court.&lt;/p&gt;
-&lt;p&gt;Denuvo’s search for additional information continues as well. Its attorney writes that the company is evaluating other sources of identifying information, “including a private tracker and forum on which Defendant distributes releases, and analysis of the cryptocurrency addresses Defendant publishes in its NFO files.”&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Other sources&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282335" decoding="async"&gt;
-&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/voices38-other-sources.png.webp 1410w" type="image/webp"/&gt;
-&lt;img alt="Other sources" decoding="async" height="480" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/voices38-other-sources.png" srcset="https://torrentfreak.com/images/voices38-other-sources.png 1410w, https://torrentfreak.com/images/voices38-other-sources-300x240.png 300w, https://torrentfreak.com/images/voices38-other-sources-600x480.png 600w, https://torrentfreak.com/images/voices38-other-sources-150x120.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;The filing doesn’t name the tracker or forum, and Denuvo notes that each of these options would require further permission from the court or legal process abroad. Crypto came up before as well. In October, Denuvo &lt;a href="https://torrentfreak.com/denuvo-asks-court-to-unmask-game-cracker-voices38-reveals-crypto-transactions/"&gt;said it had found&lt;/a&gt; cryptocurrency transactions by the cracker on the exchange FixedFloat, without explaining how it made that link.&lt;/p&gt;
-&lt;p&gt;Shortly after the lawsuit was filed, ‘voices38’ &lt;a href="https://www.reddit.com/r/CrackWatch/comments/1whseof/comment/pa51i9k/"&gt;responded to our coverage&lt;/a&gt; on Reddit, writing that “All is fine. Everything will continue as normal.”&lt;/p&gt;
-&lt;p&gt;The cracker has indeed continued to release new cracks since, starting with Atomfall in October. The most recent one, Phantom Blade Zero, was posted on Reddit a few days ago.&lt;/p&gt;
-&lt;p&gt;That post came from a new account, ‘v0ices38’, spelled with a zero. The original ‘voices38’ Reddit account, which Denuvo cited in its complaint and targeted with its subpoena, was deleted after the lawsuit was filed.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Latest release&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="aligncenter size-full wp-image-282344" decoding="async" loading="lazy"&gt;
-&lt;source sizes="auto, (max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/voiceslatest.png.webp 1502w" type="image/webp"/&gt;
-&lt;img alt="voices latest" decoding="async" height="400" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/voiceslatest.png" srcset="https://torrentfreak.com/images/voiceslatest.png 1502w, https://torrentfreak.com/images/voiceslatest-300x200.png 300w, https://torrentfreak.com/images/voiceslatest-600x400.png 600w, https://torrentfreak.com/images/voiceslatest-150x100.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;A copy of Denuvo’s ex parte motion, the memorandum and the Morris declaration is available &lt;a href="https://torrentfreak.com/images/denuvo-voices38-extension.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://torrentfreak.com/denuvo-fails-to-unmask-game-cracker-voices38-eyes-private-tracker-and-crypto/</guid>
-      <category>tech</category>
-      <pubDate>Fri, 27 Nov 2026 08:03:29 +0000</pubDate>
-    </item>
-    <item>
-      <title>Study: Growing IP Address Sharing Raises Collateral Damage Risks for Pirate Site Blocking</title>
-      <link>https://torrentfreak.com/study-growing-ip-address-sharing-raises-collateral-damage-risks-for-pirate-site-blocking/</link>
-      <description>&lt;img src="https://torrentfreak.com/images/servers-featured.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/research/" property="item" title="Go to the Piracy Research category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Piracy Research&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    Rightsholders frequently request domain and IP address blockades to curb piracy, but academic research warns that the latter can cause significant collateral damage through overblocking. With U.S. lawmakers weighing new site-blocking bills, Stanford and Cloudflare researchers present data showing that almost no domain name has its own IP address, while some addresses serve millions of domains.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="stop danger" class="alignright size-large wp-image-205303" decoding="async" fetchpriority="high" height="220" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/stop-danger-600x439.jpg" srcset="https://torrentfreak.com/images/stop-danger-600x439.jpg 600w, https://torrentfreak.com/images/stop-danger-300x220.jpg 300w, https://torrentfreak.com/images/stop-danger-150x110.jpg 150w, https://torrentfreak.com/images/stop-danger.jpg 1075w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;In the summer of 2022, Austrian Internet providers were &lt;a href="https://torrentfreak.com/austrian-isps-had-no-choice-but-to-block-pirate-sites-and-cloudflare-220829/"&gt;ordered to block&lt;/a&gt; a list of pirate site domains, as well as several IP addresses that belonged to Cloudflare.&lt;/p&gt;
-&lt;p&gt;These IP address blocks didn’t just target pirate sites. Through shared addresses, thousands of unrelated websites became inaccessible as well.&lt;/p&gt;
-&lt;p&gt;That incident is highlighted as a key example in a paper presented at an &lt;a href="https://www.tprcweb.com/"&gt;Internet policy research conference&lt;/a&gt; in Washington DC this September. In the paper, researchers from Stanford University and Cloudflare examine whether IP addresses are a good tool to identify the websites and people behind them. &lt;/p&gt;
-&lt;p&gt;Their answer is negative. As an example, they point out that the Austrian ISPs had effectively been ordered to block Cloudflare addresses that hosted both pirate sites and legitimate ones. &lt;/p&gt;
-&lt;p&gt;“Unfortunately, the IP addresses belonged to Cloudflare, a large content distribution network, and the policy resulted in citizens losing access to thousands of unrelated websites,” the researchers write.&lt;/p&gt;
-&lt;p&gt;Cloudflare’s own operations were affected by these blocks, and the research has a link to the company as well. The paper discloses that one of the four authors works for Cloudflare and another worked there previously. The data for the research is also partly from Cloudflare’s traffic logs.&lt;/p&gt;
-&lt;h2&gt;Millions of Domains, One Address&lt;/h2&gt;
-&lt;p&gt;To see how common IP sharing has become, the researchers analyzed a decade of DNS records for .com, .net and .org domain names. In addition, they ran their own DNS queries for the most popular domains on the web.&lt;/p&gt;
-&lt;p&gt;The researchers found that, as of February 2025, only 0.2% of the .com, .net and .org domains had a unique IP address. Even among the top million most popular domains, only 9% used an IP address exclusively.&lt;/p&gt;
-&lt;p&gt;At the other end of the spectrum, a handful of IP addresses serve millions of domains. The ten IP addresses that host the most live domain names, operated by Squarespace, Amazon, Google Cloud and Wix, serve more than 80 million domains combined.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Millions of domains per address&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture decoding="async"&gt;
-&lt;source srcset="https://torrentfreak.com/images/ip-sharing-table1.png.webp" type="image/webp"/&gt;
-&lt;img alt="Millions of domains per address" decoding="async" height="228" src="https://torrentfreak.com/images/ip-sharing-table1.png" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;Large CDN services, Cloudflare included, distribute their customers over more IPs, but these addresses are still heavily shared.&lt;/p&gt;
-&lt;p&gt;“In contrast, Amazon, Cloudflare, and Google Cloud (all of which provide CDN services) consistently host thousands of domains under a single IP address,” the researchers note, adding that their calculations do not even take subdomains into account.&lt;/p&gt;
-&lt;p&gt;The researchers found that, over the past decade, IP sharing has only become more prevalent. In 2015, 0.9% of the IP addresses in the dataset accounted for 80% of domains. By 2024, the same share of domains was concentrated on just 0.2% of the addresses.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;A decade of IP sharing&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/ip-sharing-fig3.png"&gt;&lt;picture decoding="async"&gt;
-&lt;source srcset="https://torrentfreak.com/images/ip-sharing-fig3.png.webp" type="image/webp"/&gt;
-&lt;img alt="A decade of IP sharing" decoding="async" height="243" src="https://torrentfreak.com/images/ip-sharing-fig3.png" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;“If history is a predictor of the future, we can expect IP addresses to continue to lose their role as a service identifier,” the paper reads.&lt;/p&gt;
-&lt;h2&gt;An IP Address Is Not a Person&lt;/h2&gt;
-&lt;p&gt;All websites on the web need an IP address, but one server can host many sites on a single address. When a browser connects, it tells the server which site it wants through a field called the Server Name Indication (SNI). An IP address is therefore not a unique identifier.&lt;/p&gt;
-&lt;p&gt;The paper compares an IP address to a street address, which also says little about a single person.&lt;/p&gt;
-&lt;p&gt;“Grounded in our analysis, we argue that IP addresses should be regarded as the online equivalents of street addresses. They are necessarily public so that they can be found, but little else is known about them. Looking at a street address does not reveal the number of suites, business, or people who use it, nor its purpose; IP addresses share the same form,” they write.&lt;/p&gt;
-&lt;p&gt;According to the researchers, this means that blocking implementations at the IP address level can often block much more than intended.&lt;/p&gt;
-&lt;h2&gt;Collateral Damage in Europe&lt;/h2&gt;
-&lt;p&gt;Overblocking incidents have surfaced regularly over the past years. In Spain, for example, football league LaLiga obtained a court order that requires ISPs to block IP addresses used by pirate streams. Since early last year, the blocks applied during matches have regularly included &lt;a href="https://torrentfreak.com/judge-confirms-laligas-right-to-block-cloudflare-in-pursuit-of-iptv-pirates-250328/"&gt;Cloudflare addresses&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Earlier this month, these blocks even made Movistar’s own &lt;a href="https://torrentfreak.com/movistar-blocks-its-own-support-forum-under-laliga-anti-piracy-order/"&gt;support forum&lt;/a&gt; unreachable.&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://ooni.org/post/2026-laliga-collateral/"&gt;Research&lt;/a&gt; from the Open Observatory of Network Interference (&lt;a href="https://ooni.org/"&gt;OONI&lt;/a&gt;), which the paper cites, found that more than 550,000 of the 9.2 million domains it tested were blocked at some point during LaLiga broadcasts between January and June this year. That research was partly sponsored by Cloudflare.&lt;/p&gt;
-&lt;p&gt;LaLiga has &lt;a href="https://bandaancha.eu/articulos/rectificacion-laliga-11892"&gt;questioned&lt;/a&gt; OONI’s methodology. Last year, the league told TorrentFreak that its blocking is “&lt;a href="https://torrentfreak.com/laliga-says-blocking-cut-piracy-by-40-60-focused-precise-without-collateral-impact-250528/"&gt;focused, precise, and without collateral impact on legitimate services&lt;/a&gt;.”&lt;/p&gt;
-&lt;p&gt;According to the paper, the collateral damage of IP blocking is real and it has triggered a shift toward blocking by domain name instead. However, this isn’t perfect either as technologies such as Encrypted Client Hello (ECH) hide that name from Internet providers. LaLiga’s own court case &lt;a href="https://torrentfreak.com/cloudflare-asks-court-to-end-laligas-illegal-blocking-response-to-encrypted-client-hello-250220/"&gt;cited ECH&lt;/a&gt; as a hurdle for domain blocking.&lt;/p&gt;
-&lt;p&gt;Whether ECH will keep blocking efforts at the IP level relevant remains an open question, the researchers note, but their paper shows that blocking is not always straightforward.&lt;/p&gt;
-&lt;h2&gt;U.S. Bills Leave the Method Open&lt;/h2&gt;
-&lt;p&gt;The same questions are now relevant in the United States too. In September, two competing bills were introduced in Congress that would allow rightsholders to obtain court orders requiring Internet providers to block foreign pirate sites.&lt;/p&gt;
-&lt;p&gt;These bills don’t rule out IP blocking. The &lt;a href="https://torrentfreak.com/unified-u-s-site-blocking-bill-targets-isps-and-dns-resolvers-but-spares-vpns/"&gt;DEFEND IP Act&lt;/a&gt; leaves the technical measures to providers, but judges must weigh whether blocking “would not interfere with access to material at other online locations” that doesn’t infringe.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;DEFEND IP Act&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture decoding="async" loading="lazy"&gt;
-&lt;source srcset="https://torrentfreak.com/images/defend-ip-factorss.png.webp" type="image/webp"/&gt;
-&lt;img alt="DEFEND IP Act" decoding="async" height="500" src="https://torrentfreak.com/images/defend-ip-factorss.png" width="500" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;If legitimate sites are blocked anyway, their operators can ask the court to modify the order. The bill doesn’t offer them any compensation, however. Rep. Issa’s competing &lt;a href="https://torrentfreak.com/two-u-s-site-blocking-bills-compete-over-vpn-rules-and-isp-liability/"&gt;American Copyright Protection Act&lt;/a&gt; offers up to $250,000 if the rightsholder caused the error.&lt;/p&gt;
-&lt;p&gt;The paper doesn’t mention the U.S. site blocking proposals. However, it does conclude that blocking policies involve a difficult balancing act.&lt;/p&gt;
-&lt;p&gt;“Overall, we argue that the community needs to deliberate on how we balance the need for privacy, and the legal mandates to take down services, while at the same time preventing collateral damage,” the researchers write.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;A copy of the paper, “On IP Addresses as Identifiers of Internet Users and Services,” is available on &lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7537766"&gt;SSRN&lt;/a&gt; and &lt;a href="https://torrentfreak.com/images/168-On_IP_Addresses_as_Identifiers_of_Internet_Users_and_Services.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;
-&lt;/div&gt;</description>
-      <content:encoded>&lt;img src="https://torrentfreak.com/images/servers-featured.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;header class="article__header"&gt;
-&lt;p class="bread_cr"&gt;
-&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/research/" property="item" title="Go to the Piracy Research category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Piracy Research&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="article__excerpt"&gt;
-&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    Rightsholders frequently request domain and IP address blockades to curb piracy, but academic research warns that the latter can cause significant collateral damage through overblocking. With U.S. lawmakers weighing new site-blocking bills, Stanford and Cloudflare researchers present data showing that almost no domain name has its own IP address, while some addresses serve millions of domains.
-        &lt;/p&gt;
-&lt;/header&gt;
-&lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="stop danger" class="alignright size-large wp-image-205303" decoding="async" fetchpriority="high" height="220" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/stop-danger-600x439.jpg" srcset="https://torrentfreak.com/images/stop-danger-600x439.jpg 600w, https://torrentfreak.com/images/stop-danger-300x220.jpg 300w, https://torrentfreak.com/images/stop-danger-150x110.jpg 150w, https://torrentfreak.com/images/stop-danger.jpg 1075w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;In the summer of 2022, Austrian Internet providers were &lt;a href="https://torrentfreak.com/austrian-isps-had-no-choice-but-to-block-pirate-sites-and-cloudflare-220829/"&gt;ordered to block&lt;/a&gt; a list of pirate site domains, as well as several IP addresses that belonged to Cloudflare.&lt;/p&gt;
-&lt;p&gt;These IP address blocks didn’t just target pirate sites. Through shared addresses, thousands of unrelated websites became inaccessible as well.&lt;/p&gt;
-&lt;p&gt;That incident is highlighted as a key example in a paper presented at an &lt;a href="https://www.tprcweb.com/"&gt;Internet policy research conference&lt;/a&gt; in Washington DC this September. In the paper, researchers from Stanford University and Cloudflare examine whether IP addresses are a good tool to identify the websites and people behind them. &lt;/p&gt;
-&lt;p&gt;Their answer is negative. As an example, they point out that the Austrian ISPs had effectively been ordered to block Cloudflare addresses that hosted both pirate sites and legitimate ones. &lt;/p&gt;
-&lt;p&gt;“Unfortunately, the IP addresses belonged to Cloudflare, a large content distribution network, and the policy resulted in citizens losing access to thousands of unrelated websites,” the researchers write.&lt;/p&gt;
-&lt;p&gt;Cloudflare’s own operations were affected by these blocks, and the research has a link to the company as well. The paper discloses that one of the four authors works for Cloudflare and another worked there previously. The data for the research is also partly from Cloudflare’s traffic logs.&lt;/p&gt;
-&lt;h2&gt;Millions of Domains, One Address&lt;/h2&gt;
-&lt;p&gt;To see how common IP sharing has become, the researchers analyzed a decade of DNS records for .com, .net and .org domain names. In addition, they ran their own DNS queries for the most popular domains on the web.&lt;/p&gt;
-&lt;p&gt;The researchers found that, as of February 2025, only 0.2% of the .com, .net and .org domains had a unique IP address. Even among the top million most popular domains, only 9% used an IP address exclusively.&lt;/p&gt;
-&lt;p&gt;At the other end of the spectrum, a handful of IP addresses serve millions of domains. The ten IP addresses that host the most live domain names, operated by Squarespace, Amazon, Google Cloud and Wix, serve more than 80 million domains combined.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Millions of domains per address&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture decoding="async"&gt;
-&lt;source srcset="https://torrentfreak.com/images/ip-sharing-table1.png.webp" type="image/webp"/&gt;
-&lt;img alt="Millions of domains per address" decoding="async" height="228" src="https://torrentfreak.com/images/ip-sharing-table1.png" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;Large CDN services, Cloudflare included, distribute their customers over more IPs, but these addresses are still heavily shared.&lt;/p&gt;
-&lt;p&gt;“In contrast, Amazon, Cloudflare, and Google Cloud (all of which provide CDN services) consistently host thousands of domains under a single IP address,” the researchers note, adding that their calculations do not even take subdomains into account.&lt;/p&gt;
-&lt;p&gt;The researchers found that, over the past decade, IP sharing has only become more prevalent. In 2015, 0.9% of the IP addresses in the dataset accounted for 80% of domains. By 2024, the same share of domains was concentrated on just 0.2% of the addresses.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;A decade of IP sharing&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/ip-sharing-fig3.png"&gt;&lt;picture decoding="async"&gt;
-&lt;source srcset="https://torrentfreak.com/images/ip-sharing-fig3.png.webp" type="image/webp"/&gt;
-&lt;img alt="A decade of IP sharing" decoding="async" height="243" src="https://torrentfreak.com/images/ip-sharing-fig3.png" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;“If history is a predictor of the future, we can expect IP addresses to continue to lose their role as a service identifier,” the paper reads.&lt;/p&gt;
-&lt;h2&gt;An IP Address Is Not a Person&lt;/h2&gt;
-&lt;p&gt;All websites on the web need an IP address, but one server can host many sites on a single address. When a browser connects, it tells the server which site it wants through a field called the Server Name Indication (SNI). An IP address is therefore not a unique identifier.&lt;/p&gt;
-&lt;p&gt;The paper compares an IP address to a street address, which also says little about a single person.&lt;/p&gt;
-&lt;p&gt;“Grounded in our analysis, we argue that IP addresses should be regarded as the online equivalents of street addresses. They are necessarily public so that they can be found, but little else is known about them. Looking at a street address does not reveal the number of suites, business, or people who use it, nor its purpose; IP addresses share the same form,” they write.&lt;/p&gt;
-&lt;p&gt;According to the researchers, this means that blocking implementations at the IP address level can often block much more than intended.&lt;/p&gt;
-&lt;h2&gt;Collateral Damage in Europe&lt;/h2&gt;
-&lt;p&gt;Overblocking incidents have surfaced regularly over the past years. In Spain, for example, football league LaLiga obtained a court order that requires ISPs to block IP addresses used by pirate streams. Since early last year, the blocks applied during matches have regularly included &lt;a href="https://torrentfreak.com/judge-confirms-laligas-right-to-block-cloudflare-in-pursuit-of-iptv-pirates-250328/"&gt;Cloudflare addresses&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Earlier this month, these blocks even made Movistar’s own &lt;a href="https://torrentfreak.com/movistar-blocks-its-own-support-forum-under-laliga-anti-piracy-order/"&gt;support forum&lt;/a&gt; unreachable.&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://ooni.org/post/2026-laliga-collateral/"&gt;Research&lt;/a&gt; from the Open Observatory of Network Interference (&lt;a href="https://ooni.org/"&gt;OONI&lt;/a&gt;), which the paper cites, found that more than 550,000 of the 9.2 million domains it tested were blocked at some point during LaLiga broadcasts between January and June this year. That research was partly sponsored by Cloudflare.&lt;/p&gt;
-&lt;p&gt;LaLiga has &lt;a href="https://bandaancha.eu/articulos/rectificacion-laliga-11892"&gt;questioned&lt;/a&gt; OONI’s methodology. Last year, the league told TorrentFreak that its blocking is “&lt;a href="https://torrentfreak.com/laliga-says-blocking-cut-piracy-by-40-60-focused-precise-without-collateral-impact-250528/"&gt;focused, precise, and without collateral impact on legitimate services&lt;/a&gt;.”&lt;/p&gt;
-&lt;p&gt;According to the paper, the collateral damage of IP blocking is real and it has triggered a shift toward blocking by domain name instead. However, this isn’t perfect either as technologies such as Encrypted Client Hello (ECH) hide that name from Internet providers. LaLiga’s own court case &lt;a href="https://torrentfreak.com/cloudflare-asks-court-to-end-laligas-illegal-blocking-response-to-encrypted-client-hello-250220/"&gt;cited ECH&lt;/a&gt; as a hurdle for domain blocking.&lt;/p&gt;
-&lt;p&gt;Whether ECH will keep blocking efforts at the IP level relevant remains an open question, the researchers note, but their paper shows that blocking is not always straightforward.&lt;/p&gt;
-&lt;h2&gt;U.S. Bills Leave the Method Open&lt;/h2&gt;
-&lt;p&gt;The same questions are now relevant in the United States too. In September, two competing bills were introduced in Congress that would allow rightsholders to obtain court orders requiring Internet providers to block foreign pirate sites.&lt;/p&gt;
-&lt;p&gt;These bills don’t rule out IP blocking. The &lt;a href="https://torrentfreak.com/unified-u-s-site-blocking-bill-targets-isps-and-dns-resolvers-but-spares-vpns/"&gt;DEFEND IP Act&lt;/a&gt; leaves the technical measures to providers, but judges must weigh whether blocking “would not interfere with access to material at other online locations” that doesn’t infringe.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;DEFEND IP Act&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture decoding="async" loading="lazy"&gt;
-&lt;source srcset="https://torrentfreak.com/images/defend-ip-factorss.png.webp" type="image/webp"/&gt;
-&lt;img alt="DEFEND IP Act" decoding="async" height="500" src="https://torrentfreak.com/images/defend-ip-factorss.png" width="500" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;/picture&gt;
-&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;If legitimate sites are blocked anyway, their operators can ask the court to modify the order. The bill doesn’t offer them any compensation, however. Rep. Issa’s competing &lt;a href="https://torrentfreak.com/two-u-s-site-blocking-bills-compete-over-vpn-rules-and-isp-liability/"&gt;American Copyright Protection Act&lt;/a&gt; offers up to $250,000 if the rightsholder caused the error.&lt;/p&gt;
-&lt;p&gt;The paper doesn’t mention the U.S. site blocking proposals. However, it does conclude that blocking policies involve a difficult balancing act.&lt;/p&gt;
-&lt;p&gt;“Overall, we argue that the community needs to deliberate on how we balance the need for privacy, and the legal mandates to take down services, while at the same time preventing collateral damage,” the researchers write.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;A copy of the paper, “On IP Addresses as Identifiers of Internet Users and Services,” is available on &lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7537766"&gt;SSRN&lt;/a&gt; and &lt;a href="https://torrentfreak.com/images/168-On_IP_Addresses_as_Identifiers_of_Internet_Users_and_Services.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://torrentfreak.com/study-growing-ip-address-sharing-raises-collateral-damage-risks-for-pirate-site-blocking/</guid>
-      <category>tech</category>
-      <pubDate>Sat, 28 Nov 2026 13:42:31 +0000</pubDate>
-    </item>
     <item>
       <title>1Shows and StreamEX Shut Down as ACE Seeks Their Operators’ Identities</title>
       <link>https://torrentfreak.com/1shows-and-streamex-shut-down-as-ace-seeks-their-operators-identities/</link>
@@ -2589,7 +2228,7 @@ Japanese publishing giant &lt;a href="https://en.wikipedia.org/wiki/Kadokawa_Cor
       <pubDate>Thu, 10 Dec 2026 13:44:13 +0000</pubDate>
     </item>
     <item>
-      <title>Proton VPN Says It Has Never Blocked a Site on LaLiga’s Piracy Blocklists</title>
+      <title>Proton VPN Says It Has Never Blocked a Site on LaLiga’s Piracy Blocklists (Update)</title>
       <link>https://torrentfreak.com/proton-vpn-says-it-has-never-blocked-a-site-on-laligas-piracy-blocklists/</link>
       <description>&lt;img src="https://torrentfreak.com/images/fearout.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;header class="article__header"&gt;
@@ -2648,12 +2287,21 @@ Japanese publishing giant &lt;a href="https://en.wikipedia.org/wiki/Kadokawa_Cor
 &lt;p&gt;For now, the lists keep coming. According to Proton, a new one still arrives most weekends, often during or after the matches.&lt;/p&gt;
 &lt;p&gt;—&lt;/p&gt;
 &lt;h2 id="update"&gt;Update&lt;/h2&gt;
-&lt;p&gt;&lt;em&gt;After publication, LaLiga responded to Proton’s statements. The league says that, to date, it hasn’t required Proton to apply the blocking measures within a specific timeframe.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;“However, the company itself acknowledges that it has not implemented any of the requested measures at any point in time, hiding behind technical and operational issues to evade its obligations,” LaLiga adds.&lt;/p&gt;
-&lt;p&gt;The league also points to a recent ruling by the Córdoba court, which it says considers the information provided by LaLiga to be “sufficiently precise and adequate.” According to LaLiga, the ruling requires Proton to “comply effectively and immediately” with the interim measures, “warning of a possible referral to the Public Prosecutor’s Office in the event of unjustified non-compliance.”&lt;/p&gt;
-&lt;p&gt;LaLiga doesn’t address the logo and flag entries directly. It does note that pirates increasingly use sophisticated techniques, such as “disguising illegal broadcasts as seemingly harmless files (.ICO or .PNG).”&lt;br/&gt;
-&lt;br/&gt;
-&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;After publication, LaLiga responded to Proton’s claims. The league says that a recent ruling by the Córdoba court requires Proton to comply “effectively and immediately” with the blocking measures, warning of a possible referral to the Public Prosecutor’s Office if it doesn’t. LaLiga further notes that it hasn’t required Proton to apply the measures within a specific timeframe, and accuses the VPN provider of hiding behind technical and operational issues to evade its obligations.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The full statement is included below.&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;In response to the statements made by Proton, LALIGA reiterates that the fight against piracy is a shared responsibility. To date, LALIGA has not required Proton to apply the measures within a specific timeframe. However, the company itself acknowledges that it has not implemented any of the requested measures at any point in time, hiding behind technical and operational issues to evade its obligations.&lt;/p&gt;
+&lt;p&gt;A recent ruling by the Commercial Section of the Court of First Instance of Córdoba considers the information provided by LALIGA to be sufficiently precise and adequate and requires Proton to comply effectively and immediately with the interim measures ordered against it, warning of a possible referral to the Public Prosecutor’s Office in the event of unjustified non-compliance.&lt;/p&gt;
+&lt;p&gt;The shared responsibility of VPN providers is being reinforced in countries such as France and Italy, where judicial and regulatory authorities have extended anti-piracy measures to VPN providers. Technological neutrality does not exempt these intermediaries from complying with the legally established measures to protect sports broadcasting rights.&lt;/p&gt;
+&lt;p&gt;Likewise, LALIGA reiterates that organisations engaged in piracy resort to increasingly sophisticated techniques, such as disguising illegal broadcasts as seemingly harmless files (.ICO or .PNG). Combating these practices requires technological innovation and cooperation between intermediaries and rights holders.&lt;/p&gt;
+&lt;p&gt;The protection of intellectual property, privacy and internet freedom are fully compatible objectives, and LALIGA reiterates its willingness to cooperate with companies committed to defending them.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;h2 id="update2"&gt;Update December 15&lt;/h2&gt;
+&lt;p&gt;&lt;em&gt;Proton has published the Córdoba court’s December 9 order and says it is appealing it. In a &lt;a href="https://proton.me/blog/laliga-appeal"&gt;blog post&lt;/a&gt;, the VPN provider describes it as a “kafkaesque ruling which defies logic” and says it faces fines and criminal proceedings if it doesn’t comply.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The order, in Proton’s unofficial English translation, requires Proton to proceed with “effective and immediate compliance.” Unjustified non-compliance will lead to “appropriate measures” and, where applicable, a referral to the Public Prosecutor’s Office. Proton isn’t liable for blocking anything on LaLiga’s lists.&lt;/p&gt;
+&lt;p&gt;The judge also acknowledges that “it appears that those lists may contain errors.” He checked one entry himself, which led to a beIN Sports logo, and notes that others show DAZN logos or flags.&lt;/p&gt;
+&lt;p&gt;That said, the order doesn’t require Proton to check the lists. “[I]f PROTON decides not to block a given request, it must do so by substantiating why it does not,” the judge writes. LaLiga and Telefónica, in turn, are responsible for any incorrect requests that Proton acts on.&lt;/p&gt;
+&lt;p&gt;The judge’s call for immediate compliance also rests on Proton’s own words. According to the order, Proton’s submission gave November 16 as the date its technical blocking measures would be ready.&lt;/p&gt;
+&lt;p&gt;The order can be challenged with a request for reconsideration before the same court, which doesn’t suspend it. Proton’s translation of the order is available &lt;a href="https://torrentfreak.com/images/proton-order.pdf"&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;A copy of Proton’s response to the European Commission is available &lt;a href="https://torrentfreak.com/images/Proton-Response-to-Piracy-Watch-List_Redacted.pdf"&gt;here (pdf)&lt;/a&gt;. The letter mentions 217,081 entries for the October 17 list; Proton told us that the correct number is 217,080. Quotes from LaLiga’s rectification were translated by TorrentFreak.&lt;/p&gt;
 &lt;p&gt;Disclosure: TorrentFreak uses VPN affiliate links, but not in a circumvention context.&lt;/p&gt;
 &lt;/div&gt;</description>
@@ -2714,12 +2362,21 @@ Japanese publishing giant &lt;a href="https://en.wikipedia.org/wiki/Kadokawa_Cor
 &lt;p&gt;For now, the lists keep coming. According to Proton, a new one still arrives most weekends, often during or after the matches.&lt;/p&gt;
 &lt;p&gt;—&lt;/p&gt;
 &lt;h2 id="update"&gt;Update&lt;/h2&gt;
-&lt;p&gt;&lt;em&gt;After publication, LaLiga responded to Proton’s statements. The league says that, to date, it hasn’t required Proton to apply the blocking measures within a specific timeframe.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;“However, the company itself acknowledges that it has not implemented any of the requested measures at any point in time, hiding behind technical and operational issues to evade its obligations,” LaLiga adds.&lt;/p&gt;
-&lt;p&gt;The league also points to a recent ruling by the Córdoba court, which it says considers the information provided by LaLiga to be “sufficiently precise and adequate.” According to LaLiga, the ruling requires Proton to “comply effectively and immediately” with the interim measures, “warning of a possible referral to the Public Prosecutor’s Office in the event of unjustified non-compliance.”&lt;/p&gt;
-&lt;p&gt;LaLiga doesn’t address the logo and flag entries directly. It does note that pirates increasingly use sophisticated techniques, such as “disguising illegal broadcasts as seemingly harmless files (.ICO or .PNG).”&lt;br/&gt;
-&lt;br/&gt;
-&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;After publication, LaLiga responded to Proton’s claims. The league says that a recent ruling by the Córdoba court requires Proton to comply “effectively and immediately” with the blocking measures, warning of a possible referral to the Public Prosecutor’s Office if it doesn’t. LaLiga further notes that it hasn’t required Proton to apply the measures within a specific timeframe, and accuses the VPN provider of hiding behind technical and operational issues to evade its obligations.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The full statement is included below.&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;In response to the statements made by Proton, LALIGA reiterates that the fight against piracy is a shared responsibility. To date, LALIGA has not required Proton to apply the measures within a specific timeframe. However, the company itself acknowledges that it has not implemented any of the requested measures at any point in time, hiding behind technical and operational issues to evade its obligations.&lt;/p&gt;
+&lt;p&gt;A recent ruling by the Commercial Section of the Court of First Instance of Córdoba considers the information provided by LALIGA to be sufficiently precise and adequate and requires Proton to comply effectively and immediately with the interim measures ordered against it, warning of a possible referral to the Public Prosecutor’s Office in the event of unjustified non-compliance.&lt;/p&gt;
+&lt;p&gt;The shared responsibility of VPN providers is being reinforced in countries such as France and Italy, where judicial and regulatory authorities have extended anti-piracy measures to VPN providers. Technological neutrality does not exempt these intermediaries from complying with the legally established measures to protect sports broadcasting rights.&lt;/p&gt;
+&lt;p&gt;Likewise, LALIGA reiterates that organisations engaged in piracy resort to increasingly sophisticated techniques, such as disguising illegal broadcasts as seemingly harmless files (.ICO or .PNG). Combating these practices requires technological innovation and cooperation between intermediaries and rights holders.&lt;/p&gt;
+&lt;p&gt;The protection of intellectual property, privacy and internet freedom are fully compatible objectives, and LALIGA reiterates its willingness to cooperate with companies committed to defending them.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;h2 id="update2"&gt;Update December 15&lt;/h2&gt;
+&lt;p&gt;&lt;em&gt;Proton has published the Córdoba court’s December 9 order and says it is appealing it. In a &lt;a href="https://proton.me/blog/laliga-appeal"&gt;blog post&lt;/a&gt;, the VPN provider describes it as a “kafkaesque ruling which defies logic” and says it faces fines and criminal proceedings if it doesn’t comply.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The order, in Proton’s unofficial English translation, requires Proton to proceed with “effective and immediate compliance.” Unjustified non-compliance will lead to “appropriate measures” and, where applicable, a referral to the Public Prosecutor’s Office. Proton isn’t liable for blocking anything on LaLiga’s lists.&lt;/p&gt;
+&lt;p&gt;The judge also acknowledges that “it appears that those lists may contain errors.” He checked one entry himself, which led to a beIN Sports logo, and notes that others show DAZN logos or flags.&lt;/p&gt;
+&lt;p&gt;That said, the order doesn’t require Proton to check the lists. “[I]f PROTON decides not to block a given request, it must do so by substantiating why it does not,” the judge writes. LaLiga and Telefónica, in turn, are responsible for any incorrect requests that Proton acts on.&lt;/p&gt;
+&lt;p&gt;The judge’s call for immediate compliance also rests on Proton’s own words. According to the order, Proton’s submission gave November 16 as the date its technical blocking measures would be ready.&lt;/p&gt;
+&lt;p&gt;The order can be challenged with a request for reconsideration before the same court, which doesn’t suspend it. Proton’s translation of the order is available &lt;a href="https://torrentfreak.com/images/proton-order.pdf"&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;A copy of Proton’s response to the European Commission is available &lt;a href="https://torrentfreak.com/images/Proton-Response-to-Piracy-Watch-List_Redacted.pdf"&gt;here (pdf)&lt;/a&gt;. The letter mentions 217,081 entries for the October 17 list; Proton told us that the correct number is 217,080. Quotes from LaLiga’s rectification were translated by TorrentFreak.&lt;/p&gt;
 &lt;p&gt;Disclosure: TorrentFreak uses VPN affiliate links, but not in a circumvention context.&lt;/p&gt;
 &lt;/div&gt;</content:encoded>
@@ -2880,16 +2537,15 @@ Japanese publishing giant &lt;a href="https://en.wikipedia.org/wiki/Kadokawa_Cor
 &lt;/p&gt;
 &lt;p class="article__excerpt"&gt;
 &lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    Every week we take a close look at the most pirated movies on torrent sites. What are pirates downloading? 'The Odyssey' tops the chart, followed by 'Street Fighter.' 'Spider-Man: Brand New Day' completes the top three.
-
+                    Every week we take a close look at the most pirated movies on torrent sites. What are pirates downloading? 'The Odyssey' tops the chart, followed by 'Clayface.' 'Spider-Man: Brand New Day' completes the top three.
         &lt;/p&gt;
 &lt;/header&gt;
 &lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="horse" class="alignright size-medium wp-image-282084" decoding="async" fetchpriority="high" height="199" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/hosrse-300x199.png" srcset="https://torrentfreak.com/images/hosrse-300x199.png 300w, https://torrentfreak.com/images/hosrse-150x99.png 150w, https://torrentfreak.com/images/hosrse.png 596w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;The data for our weekly download chart is estimated by TorrentFreak, and is for informational and educational reference only.&lt;/p&gt;
+&lt;p&gt;The data for our weekly download chart is estimated by TorrentFreak, and is for informational and educational reference only.&lt;/p&gt;
 &lt;p&gt;Downloading content without permission is copyright infringement. These torrent download statistics are only meant to provide further insight into piracy trends. All data are gathered from public resources. &lt;/p&gt;
 &lt;p&gt;This week we have three newcomers on the list. &lt;/p&gt;
 &lt;p&gt;“The Odyssey” is the most shared title.&lt;/p&gt;
-&lt;h2&gt;The most torrented movies for the week ending on December 7 are:&lt;/h2&gt;
+&lt;h2&gt;The most torrented movies for the week ending on December 14 are:&lt;/h2&gt;
 &lt;table class="css hover"&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -2912,57 +2568,57 @@ Japanese publishing giant &lt;a href="https://en.wikipedia.org/wiki/Kadokawa_Cor
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;2&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(2)&lt;/td&gt;
-&lt;td&gt;Street Fighter&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt27419420/"&gt;5.9&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Xt4X4FvXk2A"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;(4)&lt;/td&gt;
+&lt;td&gt;Clayface&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt34890576/"&gt;7.3&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=OGO4Mqvo3jI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;3&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(4)&lt;/td&gt;
+&lt;td&gt;(3)&lt;/td&gt;
 &lt;td&gt;Spider-Man: Brand New Day&lt;/td&gt;
 &lt;td&gt;&lt;a href="https://www.imdb.com/title/tt22084616/"&gt;7.8&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=62bIsvRcPv0"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;4&lt;/strong&gt;&lt;/td&gt;
 &lt;td&gt;(…)&lt;/td&gt;
-&lt;td&gt;Clayface&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt34890576/"&gt;7.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=OGO4Mqvo3jI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Wildwood&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt2056785/"&gt;8.5&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=dtr5JL1zkiM"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;5&lt;/strong&gt;&lt;/td&gt;
 &lt;td&gt;(…)&lt;/td&gt;
-&lt;td&gt;Whalefall&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt28535715/"&gt;6.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Dw-5ZGapGTQ"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;How to Rob a Bank&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt35866986/"&gt;6.3&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=ORxw68y3lyw"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;6&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(3)&lt;/td&gt;
-&lt;td&gt;You Can See Everything&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt45368240/"&gt;8.7&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=HvW_N5p1q44"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;(2)&lt;/td&gt;
+&lt;td&gt;Street Fighter&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt27419420/"&gt;5.8&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Xt4X4FvXk2A"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;7&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(…)&lt;/td&gt;
-&lt;td&gt;The Man with the Bag&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt16995302/"&gt;5.7&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=PEVkJHLq4rQ"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;8&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(5)&lt;/td&gt;
+&lt;td&gt;(8)&lt;/td&gt;
 &lt;td&gt;Resident Evil&lt;/td&gt;
 &lt;td&gt;&lt;a href="https://www.imdb.com/title/tt35538033/"&gt;7.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=mNd1gb19A-c"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;9&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;8&lt;/strong&gt;&lt;/td&gt;
 &lt;td&gt;(6)&lt;/td&gt;
+&lt;td&gt;You Can See Everything&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt45368240/"&gt;8.6&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=HvW_N5p1q44"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;9&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(9)&lt;/td&gt;
 &lt;td&gt;Heart of the Beast&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt7526136/"&gt;7.1&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=JFQcDFhNh4o"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt7526136/"&gt;7.0&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=JFQcDFhNh4o"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;10&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(9)&lt;/td&gt;
-&lt;td&gt;Project Hail Mary&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt12042730/"&gt;8.2&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=m08TxIsFTRI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;Bad Day&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt37593192/"&gt;5.8&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=zHSYXDLH4io"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/table&gt;&lt;/div&gt;</description>
       <content:encoded>&lt;img src="https://torrentfreak.com/images/moviecinematheater.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
@@ -2972,16 +2628,15 @@ Japanese publishing giant &lt;a href="https://en.wikipedia.org/wiki/Kadokawa_Cor
 &lt;/p&gt;
 &lt;p class="article__excerpt"&gt;
 &lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
-                    Every week we take a close look at the most pirated movies on torrent sites. What are pirates downloading? 'The Odyssey' tops the chart, followed by 'Street Fighter.' 'Spider-Man: Brand New Day' completes the top three.
-
+                    Every week we take a close look at the most pirated movies on torrent sites. What are pirates downloading? 'The Odyssey' tops the chart, followed by 'Clayface.' 'Spider-Man: Brand New Day' completes the top three.
         &lt;/p&gt;
 &lt;/header&gt;
 &lt;div class="article__body"&gt;
-&lt;p&gt;&lt;img alt="horse" class="alignright size-medium wp-image-282084" decoding="async" fetchpriority="high" height="199" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/hosrse-300x199.png" srcset="https://torrentfreak.com/images/hosrse-300x199.png 300w, https://torrentfreak.com/images/hosrse-150x99.png 150w, https://torrentfreak.com/images/hosrse.png 596w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;The data for our weekly download chart is estimated by TorrentFreak, and is for informational and educational reference only.&lt;/p&gt;
+&lt;p&gt;The data for our weekly download chart is estimated by TorrentFreak, and is for informational and educational reference only.&lt;/p&gt;
 &lt;p&gt;Downloading content without permission is copyright infringement. These torrent download statistics are only meant to provide further insight into piracy trends. All data are gathered from public resources. &lt;/p&gt;
 &lt;p&gt;This week we have three newcomers on the list. &lt;/p&gt;
 &lt;p&gt;“The Odyssey” is the most shared title.&lt;/p&gt;
-&lt;h2&gt;The most torrented movies for the week ending on December 7 are:&lt;/h2&gt;
+&lt;h2&gt;The most torrented movies for the week ending on December 14 are:&lt;/h2&gt;
 &lt;table class="css hover"&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -3004,57 +2659,57 @@ Japanese publishing giant &lt;a href="https://en.wikipedia.org/wiki/Kadokawa_Cor
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;2&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(2)&lt;/td&gt;
-&lt;td&gt;Street Fighter&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt27419420/"&gt;5.9&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Xt4X4FvXk2A"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;(4)&lt;/td&gt;
+&lt;td&gt;Clayface&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt34890576/"&gt;7.3&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=OGO4Mqvo3jI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;3&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(4)&lt;/td&gt;
+&lt;td&gt;(3)&lt;/td&gt;
 &lt;td&gt;Spider-Man: Brand New Day&lt;/td&gt;
 &lt;td&gt;&lt;a href="https://www.imdb.com/title/tt22084616/"&gt;7.8&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=62bIsvRcPv0"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;4&lt;/strong&gt;&lt;/td&gt;
 &lt;td&gt;(…)&lt;/td&gt;
-&lt;td&gt;Clayface&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt34890576/"&gt;7.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=OGO4Mqvo3jI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Wildwood&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt2056785/"&gt;8.5&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=dtr5JL1zkiM"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;5&lt;/strong&gt;&lt;/td&gt;
 &lt;td&gt;(…)&lt;/td&gt;
-&lt;td&gt;Whalefall&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt28535715/"&gt;6.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Dw-5ZGapGTQ"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;How to Rob a Bank&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt35866986/"&gt;6.3&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=ORxw68y3lyw"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;6&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(3)&lt;/td&gt;
-&lt;td&gt;You Can See Everything&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt45368240/"&gt;8.7&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=HvW_N5p1q44"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;(2)&lt;/td&gt;
+&lt;td&gt;Street Fighter&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt27419420/"&gt;5.8&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=Xt4X4FvXk2A"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;7&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(…)&lt;/td&gt;
-&lt;td&gt;The Man with the Bag&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt16995302/"&gt;5.7&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=PEVkJHLq4rQ"&gt;trailer&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;8&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(5)&lt;/td&gt;
+&lt;td&gt;(8)&lt;/td&gt;
 &lt;td&gt;Resident Evil&lt;/td&gt;
 &lt;td&gt;&lt;a href="https://www.imdb.com/title/tt35538033/"&gt;7.4&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=mNd1gb19A-c"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;9&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;8&lt;/strong&gt;&lt;/td&gt;
 &lt;td&gt;(6)&lt;/td&gt;
+&lt;td&gt;You Can See Everything&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt45368240/"&gt;8.6&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=HvW_N5p1q44"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;9&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(9)&lt;/td&gt;
 &lt;td&gt;Heart of the Beast&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt7526136/"&gt;7.1&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=JFQcDFhNh4o"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt7526136/"&gt;7.0&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=JFQcDFhNh4o"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;10&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;(9)&lt;/td&gt;
-&lt;td&gt;Project Hail Mary&lt;/td&gt;
-&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt12042730/"&gt;8.2&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=m08TxIsFTRI"&gt;trailer&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;Bad Day&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://www.imdb.com/title/tt37593192/"&gt;5.8&lt;/a&gt; / &lt;a href="https://www.youtube.com/watch?v=zHSYXDLH4io"&gt;trailer&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/table&gt;&lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://torrentfreak.com/top-10-most-torrented-pirated-movies/</guid>
@@ -3175,6 +2830,361 @@ Early this year, manga piracy giant Bato.to went dark after its alleged operator
       <guid isPermaLink="false">https://torrentfreak.com/bato-to-domains-now-redirect-pirates-to-legal-manga-courtesy-of-coda/</guid>
       <category>tech</category>
       <pubDate>Mon, 14 Dec 2026 09:15:24 +0000</pubDate>
+    </item>
+    <item>
+      <title>Belgian Anti-Piracy Orders Demand Visitor Logs, ID Documents and Call Records</title>
+      <link>https://torrentfreak.com/belgian-anti-piracy-orders-demand-visitor-logs-id-documents-and-call-records/</link>
+      <description>&lt;img src="https://torrentfreak.com/images/hackedfea.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/" property="item" title="Go to the Anti-Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Anti-Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Belgium's anti-piracy department has issued six new decisions, based on court orders, that require online services to hand over information on pirate site operators. After targeting domain registrars in August, the requests now reach a hosting company, an email provider and other services. The orders cover ID documents and visitor logs, and the targeted companies can't inform their customers for a year.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;picture class="alignright size-full wp-image-191066" decoding="async" fetchpriority="high"&gt;
+&lt;source srcset="https://torrentfreak.com/images/anonymous-card-hoodie.jpg.webp" type="image/webp"/&gt;
+&lt;img alt="anonymous card" decoding="async" fetchpriority="high" height="200" src="https://torrentfreak.com/images/anonymous-card-hoodie.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+In August, several domain registrars and a registry &lt;a href="https://torrentfreak.com/belgian-orders-demand-pirate-site-operators-bank-details-crypto-wallets-and-server-logs/"&gt;received orders&lt;/a&gt; to reveal who runs a pirate service targeted in Belgium. &lt;/p&gt;
+&lt;p&gt;These decisions covered names, bank accounts, crypto wallets and connection logs, but kept the rightsholder and the targeted sites secret, as instructed by the court.&lt;/p&gt;
+&lt;p&gt;The only hint came from the court’s reasoning, which mentioned the need to preserve “the sports economy and the European solidarity model”.&lt;/p&gt;
+&lt;p&gt;It now appears that this first batch of orders was only the start. On November 30, the Department for Combating Online Infringement (&lt;a href="https://economie.fgov.be/en/themes/intellectual-property/intellectual-property-rights/copyright-and-related-rights/sanctions-and-legal-actions/online-piracy"&gt;BAPO&lt;/a&gt;) issued six more decisions, which go well beyond domain names.&lt;/p&gt;
+&lt;h2&gt;Hosting, Email, Payments and More&lt;/h2&gt;
+&lt;p&gt;Like the August decisions, the new ones implement orders from the French-speaking Business Court of Brussels. The names of the targeted companies are redacted, but the data they have to hand over shows what kind of services they provide.&lt;/p&gt;
+&lt;p&gt;Three are clear: a hosting company, an email provider and an internet phone service (VoIP) that assigns phone numbers. Judging by the requested data, the other services appear to be a web analytics service, a payment provider, and a messaging app.&lt;/p&gt;
+&lt;p&gt;The messaging decision is addressed to two companies, and the published version doesn’t say why. It mentions profile photos, phone number changes and “linked devices”, as well as other services tied to the same account. This description would fit a service such as WhatsApp.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;The six decisions&lt;/em&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;table style="font-size:90%;"&gt;
+&lt;tr&gt;
+&lt;th&gt;Decision&lt;/th&gt;
+&lt;th&gt;Service&lt;/th&gt;
+&lt;th&gt;Notable data requested&lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-026.pdf"&gt;026&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Hosting company&lt;/td&gt;
+&lt;td&gt;All other domains, sites and servers of the same client, linked accounts&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-027.pdf"&gt;027&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Analytics service (inferred by TF)&lt;/td&gt;
+&lt;td&gt;Tracking codes, visitor IP addresses, pages viewed, cookies&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-028.pdf"&gt;028&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Email provider&lt;/td&gt;
+&lt;td&gt;Name, date of birth, phone number, other linked services&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-029.pdf"&gt;029&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Payment provider (inferred by TF)&lt;/td&gt;
+&lt;td&gt;ID documents, verification photos and videos, place of birth&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-030.pdf"&gt;030&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Messaging app (inferred by TF), two companies&lt;/td&gt;
+&lt;td&gt;Profile photos, device IDs, linked devices, number changes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-031.pdf"&gt;031&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Internet phone service&lt;/td&gt;
+&lt;td&gt;Call routing, resellers, call records, KYC documents&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;The requested data largely mirrors the August orders. This includes names, addresses, full IBANs, card details (the first six and last four digits) and twelve months of connection logs, as well as crypto wallets in most cases. The companies have ten working days to deliver all this to BAPO, which then passes it on to the unnamed rightsholder.&lt;/p&gt;
+&lt;h2&gt;Visitor Logs&lt;/h2&gt;
+&lt;p&gt;The analytics decision also covers data about visitors to the targeted websites. In addition to tracking codes and project IDs, it asks for “all statistics, activity logs or analytics data” (translated) that the company already keeps on the sites linked to the account.&lt;/p&gt;
+&lt;p&gt;That includes recorded IP addresses, visit times, pages viewed, referrers, locations derived from IP addresses, and visitor IDs or cookies.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Visitor data&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/bapo-027-visitor-data.png"&gt;&lt;picture class="alignnone size-full wp-image-282723" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/bapo-027-visitor-data.png.webp 1334w" type="image/webp"/&gt;
+&lt;img alt="Visitor data" decoding="async" height="295" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/bapo-027-visitor-data.png" srcset="https://torrentfreak.com/images/bapo-027-visitor-data.png 1334w, https://torrentfreak.com/images/bapo-027-visitor-data-300x147.png 300w, https://torrentfreak.com/images/bapo-027-visitor-data-600x295.png 600w, https://torrentfreak.com/images/bapo-027-visitor-data-150x74.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;However, according to the court’s reasoning, as summarized by BAPO, visitors are not at risk.&lt;/p&gt;
+&lt;p&gt;“There is therefore no risk that people who visited, received, viewed or shared content illegally distributed through this service will be identified,” the decisions read (translated).&lt;/p&gt;
+&lt;p&gt;This means that a court order requests data on the sites’ visitors, while the same court says visitors won’t be identified. BAPO’s decision doesn’t explain how these can both be true.&lt;/p&gt;
+&lt;p&gt;We asked BAPO about this and several other details, but a spokesperson for the FPS Economy told us that the department can’t answer our questions “due to the confidential nature of the proceedings.”&lt;/p&gt;
+&lt;h2&gt;ID Documents and Video Recordings&lt;/h2&gt;
+&lt;p&gt;The other decisions also go further than what the registrars had to hand over in August.&lt;/p&gt;
+&lt;p&gt;The payment provider, for example, must share any Know Your Customer (KYC) data it holds. This includes ID cards and passports, photos or videos used to verify the customer’s identity, and any proof of address. &lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;ID documents and videos&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/bapo-029-kyc.png"&gt;&lt;picture class="alignnone size-full wp-image-282724" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/bapo-029-kyc.png.webp 1334w" type="image/webp"/&gt;
+&lt;img alt="ID documents and videos" decoding="async" height="211" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/bapo-029-kyc.png" srcset="https://torrentfreak.com/images/bapo-029-kyc.png 1334w, https://torrentfreak.com/images/bapo-029-kyc-300x106.png 300w, https://torrentfreak.com/images/bapo-029-kyc-600x211.png 600w, https://torrentfreak.com/images/bapo-029-kyc-150x53.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;The hosting company has to list every other domain, website, hosting service or virtual server (VPS) that’s used by the same client, as well as any linked accounts. &lt;/p&gt;
+&lt;p&gt;The messaging decision, meanwhile, covers device IDs, models and the dates each device was first and last used. The phone service decision covers a lot of data too, including the numbers used and the start time and duration of each call.&lt;/p&gt;
+&lt;h2&gt;One-Year Gag Order&lt;/h2&gt;
+&lt;p&gt;The companies are not allowed to tell anyone about these orders, not even their own customers. That secrecy isn’t indefinite, though. The court orders are valid for a year, and the gag applies for the same period.&lt;/p&gt;
+&lt;p&gt;The affected users are also kept in the dark. Under the EU’s Digital Services Act (DSA), companies normally have to inform users when an order like this comes in. However, in August BAPO ruled that out entirely, pointing to the DSA’s exception for criminal investigations.&lt;/p&gt;
+&lt;p&gt;This time, the decisions only say that users shouldn’t be informed before a certain date. That date is redacted, but it’s tied to the one-year gag, which suggests that the operators may eventually be informed.&lt;/p&gt;
+&lt;p&gt;Where all the targeted companies are based isn’t clear. BAPO only notes that it received several court orders at once, involving new intermediaries, some of which are located abroad.&lt;/p&gt;
+&lt;p&gt;That wouldn’t be new. One of the August decisions still contains a link to info[at]dynadot.com, hidden under a blanked out contact address. This points to domain registrar Dynadot, which is based in the United States.&lt;/p&gt;
+&lt;p&gt;This also fits with what BAPO told us at the time. According to the department, “every intermediary whose service is being used to give access to illegal content within the Belgian territory can be ordered to disclose information regarding its customer.”&lt;/p&gt;
+&lt;p&gt;Whether the companies will comply has yet to be seen. And with a gag order in place, they are unlikely to tell us.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Copies of BAPO’s six decisions (in French) are available here, with English versions to follow on BAPO’s website: &lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-026.pdf"&gt;026 (pdf)&lt;/a&gt;, &lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-027.pdf"&gt;027 (pdf)&lt;/a&gt;, &lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-028.pdf"&gt;028 (pdf)&lt;/a&gt;, &lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-029.pdf"&gt;029 (pdf)&lt;/a&gt;, &lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-030.pdf"&gt;030 (pdf)&lt;/a&gt; and &lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-031.pdf"&gt;031 (pdf)&lt;/a&gt;. The August decision that links to Dynadot is available &lt;a href="https://torrentfreak.com/images/260819-BAPO-D-FR-023-EN.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</description>
+      <content:encoded>&lt;img src="https://torrentfreak.com/images/hackedfea.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/" property="item" title="Go to the Anti-Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Anti-Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Belgium's anti-piracy department has issued six new decisions, based on court orders, that require online services to hand over information on pirate site operators. After targeting domain registrars in August, the requests now reach a hosting company, an email provider and other services. The orders cover ID documents and visitor logs, and the targeted companies can't inform their customers for a year.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;picture class="alignright size-full wp-image-191066" decoding="async" fetchpriority="high"&gt;
+&lt;source srcset="https://torrentfreak.com/images/anonymous-card-hoodie.jpg.webp" type="image/webp"/&gt;
+&lt;img alt="anonymous card" decoding="async" fetchpriority="high" height="200" src="https://torrentfreak.com/images/anonymous-card-hoodie.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+In August, several domain registrars and a registry &lt;a href="https://torrentfreak.com/belgian-orders-demand-pirate-site-operators-bank-details-crypto-wallets-and-server-logs/"&gt;received orders&lt;/a&gt; to reveal who runs a pirate service targeted in Belgium. &lt;/p&gt;
+&lt;p&gt;These decisions covered names, bank accounts, crypto wallets and connection logs, but kept the rightsholder and the targeted sites secret, as instructed by the court.&lt;/p&gt;
+&lt;p&gt;The only hint came from the court’s reasoning, which mentioned the need to preserve “the sports economy and the European solidarity model”.&lt;/p&gt;
+&lt;p&gt;It now appears that this first batch of orders was only the start. On November 30, the Department for Combating Online Infringement (&lt;a href="https://economie.fgov.be/en/themes/intellectual-property/intellectual-property-rights/copyright-and-related-rights/sanctions-and-legal-actions/online-piracy"&gt;BAPO&lt;/a&gt;) issued six more decisions, which go well beyond domain names.&lt;/p&gt;
+&lt;h2&gt;Hosting, Email, Payments and More&lt;/h2&gt;
+&lt;p&gt;Like the August decisions, the new ones implement orders from the French-speaking Business Court of Brussels. The names of the targeted companies are redacted, but the data they have to hand over shows what kind of services they provide.&lt;/p&gt;
+&lt;p&gt;Three are clear: a hosting company, an email provider and an internet phone service (VoIP) that assigns phone numbers. Judging by the requested data, the other services appear to be a web analytics service, a payment provider, and a messaging app.&lt;/p&gt;
+&lt;p&gt;The messaging decision is addressed to two companies, and the published version doesn’t say why. It mentions profile photos, phone number changes and “linked devices”, as well as other services tied to the same account. This description would fit a service such as WhatsApp.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;The six decisions&lt;/em&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;table style="font-size:90%;"&gt;
+&lt;tr&gt;
+&lt;th&gt;Decision&lt;/th&gt;
+&lt;th&gt;Service&lt;/th&gt;
+&lt;th&gt;Notable data requested&lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-026.pdf"&gt;026&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Hosting company&lt;/td&gt;
+&lt;td&gt;All other domains, sites and servers of the same client, linked accounts&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-027.pdf"&gt;027&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Analytics service (inferred by TF)&lt;/td&gt;
+&lt;td&gt;Tracking codes, visitor IP addresses, pages viewed, cookies&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-028.pdf"&gt;028&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Email provider&lt;/td&gt;
+&lt;td&gt;Name, date of birth, phone number, other linked services&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-029.pdf"&gt;029&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Payment provider (inferred by TF)&lt;/td&gt;
+&lt;td&gt;ID documents, verification photos and videos, place of birth&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-030.pdf"&gt;030&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Messaging app (inferred by TF), two companies&lt;/td&gt;
+&lt;td&gt;Profile photos, device IDs, linked devices, number changes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-031.pdf"&gt;031&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Internet phone service&lt;/td&gt;
+&lt;td&gt;Call routing, resellers, call records, KYC documents&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;The requested data largely mirrors the August orders. This includes names, addresses, full IBANs, card details (the first six and last four digits) and twelve months of connection logs, as well as crypto wallets in most cases. The companies have ten working days to deliver all this to BAPO, which then passes it on to the unnamed rightsholder.&lt;/p&gt;
+&lt;h2&gt;Visitor Logs&lt;/h2&gt;
+&lt;p&gt;The analytics decision also covers data about visitors to the targeted websites. In addition to tracking codes and project IDs, it asks for “all statistics, activity logs or analytics data” (translated) that the company already keeps on the sites linked to the account.&lt;/p&gt;
+&lt;p&gt;That includes recorded IP addresses, visit times, pages viewed, referrers, locations derived from IP addresses, and visitor IDs or cookies.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Visitor data&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/bapo-027-visitor-data.png"&gt;&lt;picture class="alignnone size-full wp-image-282723" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/bapo-027-visitor-data.png.webp 1334w" type="image/webp"/&gt;
+&lt;img alt="Visitor data" decoding="async" height="295" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/bapo-027-visitor-data.png" srcset="https://torrentfreak.com/images/bapo-027-visitor-data.png 1334w, https://torrentfreak.com/images/bapo-027-visitor-data-300x147.png 300w, https://torrentfreak.com/images/bapo-027-visitor-data-600x295.png 600w, https://torrentfreak.com/images/bapo-027-visitor-data-150x74.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;However, according to the court’s reasoning, as summarized by BAPO, visitors are not at risk.&lt;/p&gt;
+&lt;p&gt;“There is therefore no risk that people who visited, received, viewed or shared content illegally distributed through this service will be identified,” the decisions read (translated).&lt;/p&gt;
+&lt;p&gt;This means that a court order requests data on the sites’ visitors, while the same court says visitors won’t be identified. BAPO’s decision doesn’t explain how these can both be true.&lt;/p&gt;
+&lt;p&gt;We asked BAPO about this and several other details, but a spokesperson for the FPS Economy told us that the department can’t answer our questions “due to the confidential nature of the proceedings.”&lt;/p&gt;
+&lt;h2&gt;ID Documents and Video Recordings&lt;/h2&gt;
+&lt;p&gt;The other decisions also go further than what the registrars had to hand over in August.&lt;/p&gt;
+&lt;p&gt;The payment provider, for example, must share any Know Your Customer (KYC) data it holds. This includes ID cards and passports, photos or videos used to verify the customer’s identity, and any proof of address. &lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;ID documents and videos&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/bapo-029-kyc.png"&gt;&lt;picture class="alignnone size-full wp-image-282724" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/bapo-029-kyc.png.webp 1334w" type="image/webp"/&gt;
+&lt;img alt="ID documents and videos" decoding="async" height="211" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/bapo-029-kyc.png" srcset="https://torrentfreak.com/images/bapo-029-kyc.png 1334w, https://torrentfreak.com/images/bapo-029-kyc-300x106.png 300w, https://torrentfreak.com/images/bapo-029-kyc-600x211.png 600w, https://torrentfreak.com/images/bapo-029-kyc-150x53.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;The hosting company has to list every other domain, website, hosting service or virtual server (VPS) that’s used by the same client, as well as any linked accounts. &lt;/p&gt;
+&lt;p&gt;The messaging decision, meanwhile, covers device IDs, models and the dates each device was first and last used. The phone service decision covers a lot of data too, including the numbers used and the start time and duration of each call.&lt;/p&gt;
+&lt;h2&gt;One-Year Gag Order&lt;/h2&gt;
+&lt;p&gt;The companies are not allowed to tell anyone about these orders, not even their own customers. That secrecy isn’t indefinite, though. The court orders are valid for a year, and the gag applies for the same period.&lt;/p&gt;
+&lt;p&gt;The affected users are also kept in the dark. Under the EU’s Digital Services Act (DSA), companies normally have to inform users when an order like this comes in. However, in August BAPO ruled that out entirely, pointing to the DSA’s exception for criminal investigations.&lt;/p&gt;
+&lt;p&gt;This time, the decisions only say that users shouldn’t be informed before a certain date. That date is redacted, but it’s tied to the one-year gag, which suggests that the operators may eventually be informed.&lt;/p&gt;
+&lt;p&gt;Where all the targeted companies are based isn’t clear. BAPO only notes that it received several court orders at once, involving new intermediaries, some of which are located abroad.&lt;/p&gt;
+&lt;p&gt;That wouldn’t be new. One of the August decisions still contains a link to info[at]dynadot.com, hidden under a blanked out contact address. This points to domain registrar Dynadot, which is based in the United States.&lt;/p&gt;
+&lt;p&gt;This also fits with what BAPO told us at the time. According to the department, “every intermediary whose service is being used to give access to illegal content within the Belgian territory can be ordered to disclose information regarding its customer.”&lt;/p&gt;
+&lt;p&gt;Whether the companies will comply has yet to be seen. And with a gag order in place, they are unlikely to tell us.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Copies of BAPO’s six decisions (in French) are available here, with English versions to follow on BAPO’s website: &lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-026.pdf"&gt;026 (pdf)&lt;/a&gt;, &lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-027.pdf"&gt;027 (pdf)&lt;/a&gt;, &lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-028.pdf"&gt;028 (pdf)&lt;/a&gt;, &lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-029.pdf"&gt;029 (pdf)&lt;/a&gt;, &lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-030.pdf"&gt;030 (pdf)&lt;/a&gt; and &lt;a href="https://torrentfreak.com/images/261130-BAPO-D-FR-031.pdf"&gt;031 (pdf)&lt;/a&gt;. The August decision that links to Dynadot is available &lt;a href="https://torrentfreak.com/images/260819-BAPO-D-FR-023-EN.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <guid isPermaLink="false">https://torrentfreak.com/belgian-anti-piracy-orders-demand-visitor-logs-id-documents-and-call-records/</guid>
+      <category>tech</category>
+      <pubDate>Tue, 15 Dec 2026 08:39:34 +0000</pubDate>
+    </item>
+    <item>
+      <title>Record Labels Tried to Walk Away From Grande Piracy Lawsuit, Now They Must Pay</title>
+      <link>https://torrentfreak.com/record-labels-tried-to-walk-away-from-grande-piracy-lawsuit-now-they-must-pay/</link>
+      <description>&lt;img src="https://torrentfreak.com/images/money-feat.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/lawsuits/" property="item" title="Go to the Lawsuits category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Lawsuits&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/lawsuits/repeat-infringer/" property="item" title="Go to the Repeat Infringer category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Repeat Infringer&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Internet provider Grande, now part of Astound Broadband, has turned the tables on the major record labels, which must now pay the ISP's appeal costs in their long-running piracy battle. The labels hoped to walk away quietly after the Supreme Court's Cox ruling gutted their case. The legal battle is not completely over yet, however, as the district court has yet to decide whether roughly $4 million in bond costs is also covered.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;picture class="alignright size-full wp-image-195694" decoding="async" fetchpriority="high"&gt;
+&lt;source srcset="https://torrentfreak.com/images/cassete-pirate.jpg.webp" type="image/webp"/&gt;
+&lt;img alt="cassette tape pirate music" decoding="async" fetchpriority="high" height="200" src="https://torrentfreak.com/images/cassete-pirate.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+In March, the U.S. Supreme Court issued one of the most consequential copyright rulings in years.&lt;/p&gt;
+&lt;p&gt;In &lt;a href="https://torrentfreak.com/supreme-court-wipes-out-record-labels-1-billion-piracy-judgment-against-cox/"&gt;Cox v. Sony&lt;/a&gt;, the Court ruled that ISPs can’t be held liable for pirating subscribers simply because they know about it. Instead, the provider must have &lt;em&gt;induced&lt;/em&gt; the copyright infringement or offered a service &lt;em&gt;tailored to it&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;The ruling wasn’t limited to Cox. It also affected Texas ISP Grande Communications, which now operates as &lt;a href="https://www.astound.com/"&gt;Astound Broadband&lt;/a&gt;.&lt;/p&gt;
+&lt;h2&gt;Labels Ready to Walk Away&lt;/h2&gt;
+&lt;p&gt;The major labels &lt;a href="https://torrentfreak.com/riaa-sues-isp-grande-communications-for-failing-to-disconnect-pirates-170422/"&gt;sued Grande&lt;/a&gt; back in 2017. Five years later, a Texas federal jury &lt;a href="https://torrentfreak.com/record-labels-wins-47-million-piracy-liability-verdict-against-isp-grande-221104/"&gt;found the ISP liable&lt;/a&gt; for willful contributory copyright infringement, awarding the labels $46.8 million in damages. The Fifth Circuit &lt;a href="https://torrentfreak.com/appeal-court-affirms-piracy-liability-verdict-against-isp-grande-vacates-47m-damages-award-241010/"&gt;later upheld&lt;/a&gt; the liability finding but vacated the damages award.&lt;/p&gt;
+&lt;p&gt;That was all before Cox, however, which changed the outlook for many ‘repeat infringer’ lawsuits. In April, the Supreme Court &lt;a href="https://torrentfreak.com/supreme-court-wipes-piracy-liability-verdict-against-grande-communications/"&gt;vacated the Fifth Circuit’s decision&lt;/a&gt; and sent the case back for another look. With the legal theory behind their case no longer holding up, the labels &lt;a href="https://torrentfreak.com/record-labels-offer-to-abandon-46-8-million-piracy-case-against-grande/"&gt;informed the Fifth Circuit&lt;/a&gt; in July that they “do not intend to litigate the merits of this case further.”&lt;/p&gt;
+&lt;p&gt;The labels had already told Grande that they were willing to dismiss the case with prejudice, with both sides paying their own costs. &lt;/p&gt;
+&lt;p&gt;That would have allowed everyone to walk away, but Grande declined. Instead, it asked the court to enter judgment in its favor and award its appeal costs. These include the premiums it paid on a bond to put the judgment on hold during the appeal, which, according to the labels, added up to roughly $4 million.&lt;/p&gt;
+&lt;h2&gt;Court Sides With Grande&lt;/h2&gt;
+&lt;p&gt;Last week, the Fifth Circuit ruled on the matter. In a brief unpublished opinion, a panel of three judges vacated the Texas district court’s judgment and sent the case back to the lower court.&lt;/p&gt;
+&lt;p&gt;The labels hoped that each side would pay its own costs. That’s also what the appeals court ordered in its original 2024 decision, which the Supreme Court later wiped out. This time, however, the outcome is different.&lt;/p&gt;
+&lt;p&gt;“But because Plaintiffs have clearly indicated that they ‘do not intend to litigate the merits of this case’ on remand, Grande is now the prevailing party in this appeal,” the panel writes, awarding Grande all of its “properly-taxable” appeal costs. Under the appellate rules, these are the costs that can be charged to the losing side.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Prevailing party&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282745" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/grande-prevailing-party.png.webp 1150w" type="image/webp"/&gt;
+&lt;img alt="prevailing" decoding="async" height="157" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/grande-prevailing-party.png" srcset="https://torrentfreak.com/images/grande-prevailing-party.png 1150w, https://torrentfreak.com/images/grande-prevailing-party-300x78.png 300w, https://torrentfreak.com/images/grande-prevailing-party-600x157.png 600w, https://torrentfreak.com/images/grande-prevailing-party-150x39.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Grande didn’t get everything it asked for, as the Fifth Circuit declined to enter final judgment itself, leaving that to the district court. That doesn’t change the outcome, though, as Grande is still the prevailing party and entitled to its appeal costs.&lt;/p&gt;
+&lt;h2&gt;A $4 Million Question&lt;/h2&gt;
+&lt;p&gt;How much the labels will have to pay isn’t clear yet. The order doesn’t mention any amounts, nor does it say whether the roughly $4 million in bond premiums is covered. Attorneys’ fees, which Grande hopes to recover at the district court, aren’t mentioned either.&lt;/p&gt;
+&lt;p&gt;The labels have already made clear that they will contest these costs. In July, they said that Grande never substantiated the $4 million figure and waited more than nine months after the 2024 ruling to seek release from the bond. They also said they would argue that bond premiums shouldn’t be passed on to them at all.&lt;/p&gt;
+&lt;p&gt;Meanwhile, the labels’ related case against RCN, which is also part of Astound, remains pending, after a &lt;a href="https://torrentfreak.com/rcn-urges-judge-to-toss-the-major-labels-last-piracy-liability-lawsuit/"&gt;court-ordered settlement conference&lt;/a&gt; in New Jersey in September.&lt;/p&gt;
+&lt;p&gt;For now, the Grande case is set to return to the Texas federal court, where bond premiums are taxed. That’s where any fight over the $4 million will play out.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;A copy of the Fifth Circuit’s opinion is available &lt;a href="https://torrentfreak.com/images/grande-fifth-circuit-remand.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</description>
+      <content:encoded>&lt;img src="https://torrentfreak.com/images/money-feat.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/lawsuits/" property="item" title="Go to the Lawsuits category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Lawsuits&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/lawsuits/repeat-infringer/" property="item" title="Go to the Repeat Infringer category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Repeat Infringer&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Internet provider Grande, now part of Astound Broadband, has turned the tables on the major record labels, which must now pay the ISP's appeal costs in their long-running piracy battle. The labels hoped to walk away quietly after the Supreme Court's Cox ruling gutted their case. The legal battle is not completely over yet, however, as the district court has yet to decide whether roughly $4 million in bond costs is also covered.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;picture class="alignright size-full wp-image-195694" decoding="async" fetchpriority="high"&gt;
+&lt;source srcset="https://torrentfreak.com/images/cassete-pirate.jpg.webp" type="image/webp"/&gt;
+&lt;img alt="cassette tape pirate music" decoding="async" fetchpriority="high" height="200" src="https://torrentfreak.com/images/cassete-pirate.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+In March, the U.S. Supreme Court issued one of the most consequential copyright rulings in years.&lt;/p&gt;
+&lt;p&gt;In &lt;a href="https://torrentfreak.com/supreme-court-wipes-out-record-labels-1-billion-piracy-judgment-against-cox/"&gt;Cox v. Sony&lt;/a&gt;, the Court ruled that ISPs can’t be held liable for pirating subscribers simply because they know about it. Instead, the provider must have &lt;em&gt;induced&lt;/em&gt; the copyright infringement or offered a service &lt;em&gt;tailored to it&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;The ruling wasn’t limited to Cox. It also affected Texas ISP Grande Communications, which now operates as &lt;a href="https://www.astound.com/"&gt;Astound Broadband&lt;/a&gt;.&lt;/p&gt;
+&lt;h2&gt;Labels Ready to Walk Away&lt;/h2&gt;
+&lt;p&gt;The major labels &lt;a href="https://torrentfreak.com/riaa-sues-isp-grande-communications-for-failing-to-disconnect-pirates-170422/"&gt;sued Grande&lt;/a&gt; back in 2017. Five years later, a Texas federal jury &lt;a href="https://torrentfreak.com/record-labels-wins-47-million-piracy-liability-verdict-against-isp-grande-221104/"&gt;found the ISP liable&lt;/a&gt; for willful contributory copyright infringement, awarding the labels $46.8 million in damages. The Fifth Circuit &lt;a href="https://torrentfreak.com/appeal-court-affirms-piracy-liability-verdict-against-isp-grande-vacates-47m-damages-award-241010/"&gt;later upheld&lt;/a&gt; the liability finding but vacated the damages award.&lt;/p&gt;
+&lt;p&gt;That was all before Cox, however, which changed the outlook for many ‘repeat infringer’ lawsuits. In April, the Supreme Court &lt;a href="https://torrentfreak.com/supreme-court-wipes-piracy-liability-verdict-against-grande-communications/"&gt;vacated the Fifth Circuit’s decision&lt;/a&gt; and sent the case back for another look. With the legal theory behind their case no longer holding up, the labels &lt;a href="https://torrentfreak.com/record-labels-offer-to-abandon-46-8-million-piracy-case-against-grande/"&gt;informed the Fifth Circuit&lt;/a&gt; in July that they “do not intend to litigate the merits of this case further.”&lt;/p&gt;
+&lt;p&gt;The labels had already told Grande that they were willing to dismiss the case with prejudice, with both sides paying their own costs. &lt;/p&gt;
+&lt;p&gt;That would have allowed everyone to walk away, but Grande declined. Instead, it asked the court to enter judgment in its favor and award its appeal costs. These include the premiums it paid on a bond to put the judgment on hold during the appeal, which, according to the labels, added up to roughly $4 million.&lt;/p&gt;
+&lt;h2&gt;Court Sides With Grande&lt;/h2&gt;
+&lt;p&gt;Last week, the Fifth Circuit ruled on the matter. In a brief unpublished opinion, a panel of three judges vacated the Texas district court’s judgment and sent the case back to the lower court.&lt;/p&gt;
+&lt;p&gt;The labels hoped that each side would pay its own costs. That’s also what the appeals court ordered in its original 2024 decision, which the Supreme Court later wiped out. This time, however, the outcome is different.&lt;/p&gt;
+&lt;p&gt;“But because Plaintiffs have clearly indicated that they ‘do not intend to litigate the merits of this case’ on remand, Grande is now the prevailing party in this appeal,” the panel writes, awarding Grande all of its “properly-taxable” appeal costs. Under the appellate rules, these are the costs that can be charged to the losing side.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Prevailing party&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;picture class="alignnone size-full wp-image-282745" decoding="async"&gt;
+&lt;source sizes="(max-width: 600px) 100vw, 600px" srcset="https://torrentfreak.com/images/grande-prevailing-party.png.webp 1150w" type="image/webp"/&gt;
+&lt;img alt="prevailing" decoding="async" height="157" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/grande-prevailing-party.png" srcset="https://torrentfreak.com/images/grande-prevailing-party.png 1150w, https://torrentfreak.com/images/grande-prevailing-party-300x78.png 300w, https://torrentfreak.com/images/grande-prevailing-party-600x157.png 600w, https://torrentfreak.com/images/grande-prevailing-party-150x39.png 150w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;/picture&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Grande didn’t get everything it asked for, as the Fifth Circuit declined to enter final judgment itself, leaving that to the district court. That doesn’t change the outcome, though, as Grande is still the prevailing party and entitled to its appeal costs.&lt;/p&gt;
+&lt;h2&gt;A $4 Million Question&lt;/h2&gt;
+&lt;p&gt;How much the labels will have to pay isn’t clear yet. The order doesn’t mention any amounts, nor does it say whether the roughly $4 million in bond premiums is covered. Attorneys’ fees, which Grande hopes to recover at the district court, aren’t mentioned either.&lt;/p&gt;
+&lt;p&gt;The labels have already made clear that they will contest these costs. In July, they said that Grande never substantiated the $4 million figure and waited more than nine months after the 2024 ruling to seek release from the bond. They also said they would argue that bond premiums shouldn’t be passed on to them at all.&lt;/p&gt;
+&lt;p&gt;Meanwhile, the labels’ related case against RCN, which is also part of Astound, remains pending, after a &lt;a href="https://torrentfreak.com/rcn-urges-judge-to-toss-the-major-labels-last-piracy-liability-lawsuit/"&gt;court-ordered settlement conference&lt;/a&gt; in New Jersey in September.&lt;/p&gt;
+&lt;p&gt;For now, the Grande case is set to return to the Texas federal court, where bond premiums are taxed. That’s where any fight over the $4 million will play out.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;A copy of the Fifth Circuit’s opinion is available &lt;a href="https://torrentfreak.com/images/grande-fifth-circuit-remand.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <guid isPermaLink="false">https://torrentfreak.com/record-labels-tried-to-walk-away-from-grande-piracy-lawsuit-now-they-must-pay/</guid>
+      <category>tech</category>
+      <pubDate>Wed, 16 Dec 2026 07:57:34 +0000</pubDate>
+    </item>
+    <item>
+      <title>Google Appeals Belgian Pirate DNS Blocking Order, Keeps 8.8.8.8 Online</title>
+      <link>https://torrentfreak.com/google-appeals-belgian-pirate-dns-blocking-order-keeps-8-8-8-8-online/</link>
+      <description>&lt;img src="https://torrentfreak.com/images/wall-feat.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/" property="item" title="Go to the Anti-Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Anti-Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/site-blocking/" property="item" title="Go to the Site Blocking category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Site Blocking&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Google is appealing the Belgian court order that requires public DNS resolvers to block pirate football streaming sites. Unlike Cloudflare and Cisco, however, the company will keep its 8.8.8.8 resolver available in Belgium. Meanwhile, Cloudflare has delayed its own exit by a week, following discussions with DAZN.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;img alt="google belgium" class="alignright size-large wp-image-282776" decoding="async" height="158" sizes="(max-width: 298px) 100vw, 298px" src="https://torrentfreak.com/images/google-bel-599x317.png" srcset="https://torrentfreak.com/images/google-bel-599x317.png 599w, https://torrentfreak.com/images/google-bel-150x79.png 150w, https://torrentfreak.com/images/google-bel-298x158.png 298w, https://torrentfreak.com/images/google-bel.png 767w" width="298" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;Last week, Cloudflare &lt;a href="https://torrentfreak.com/cloudflare-will-pull-1-1-1-1-from-belgium-rather-than-block-pirate-sites/"&gt;announced&lt;/a&gt; that 1.1.1.1 will go dark in January for every user with an IP address that’s geolocated to Belgium.&lt;/p&gt;
+&lt;p&gt;Cisco posted a similar notice on the same day, stating that its OpenDNS service will no longer be available to users in Belgium from December 17.&lt;/p&gt;
+&lt;p&gt;Both companies have appealed the Brussels court order, obtained by DAZN and The 12th Player, but they won’t block the sites through their DNS resolvers in the meantime. That left Google, the third public resolver named in the order, which has decided to take a different route.&lt;/p&gt;
+&lt;h2&gt;Google Appeals, But Stays&lt;/h2&gt;
+&lt;p&gt;Today, a Google spokesperson confirmed to &lt;a href="https://belgashare.be/newsrooms/70/press-releases/39794/google-also-appeals-problematic-dns-blocking-ruling"&gt;Belga&lt;/a&gt; that the company is also appealing the order. Last Friday, the company already told the news agency that its DNS servers, including the most prominent 8.8.8.8, will remain active in Belgium, serving other domains.&lt;/p&gt;
+&lt;p&gt;According to Belga, however, the company is able and willing to comply with the blocking order while the appeal is pending.&lt;/p&gt;
+&lt;p&gt;This decision shouldn’t come as a surprise. Google’s public DNS service already blocks domains following court and government orders in several countries. Its &lt;a href="https://developers.google.com/speed/public-dns/blocking"&gt;policy page&lt;/a&gt; lists Australia, Belgium, France, India, Italy, and Portugal.&lt;/p&gt;
+&lt;p&gt;“For these jurisdictions, Google Public DNS will comply with enforceable court and governmental orders to block DNS resolution of all names under specified domains,” Google writes.&lt;/p&gt;
+&lt;p&gt;There’s no warning page for affected users. Instead, Google refuses the query, but the DNS response does explain why. When we &lt;a href="https://torrentfreak.com/quad9-exits-france-as-expired-piracy-order-lingers-at-google-and-isps/"&gt;tested it&lt;/a&gt; in France last month, the response stated that the domain is “subject to a judicial injunction or other governmental blocking order for FR,” and linked to the underlying notice in the Lumen database.&lt;/p&gt;
+&lt;p&gt;Most people won’t see this message, as web browsers don’t display these details.&lt;/p&gt;
+&lt;p&gt;The stakes for non-compliance are high. The penalties under the order, which the court &lt;a href="https://torrentfreak.com/court-upholds-belgian-pirate-dns-blocking-order-opendns-exit-looms/"&gt;largely upheld&lt;/a&gt; in August, amount to €100,000 per day of non-compliance, after a three-month implementation period. These only count on days when DAZN matches are broadcast live, and they are capped at €20 million per company.&lt;/p&gt;
+&lt;h2&gt;Cloudflare Delays Its Exit&lt;/h2&gt;
+&lt;p&gt;Cloudflare, meanwhile, has updated its &lt;a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/"&gt;announcement&lt;/a&gt;. The 1.1.1.1 resolver will now stop answering queries from Belgian IP addresses on January 9, a week later than originally planned.&lt;/p&gt;
+&lt;p&gt;According to the company, the extra week gives users more time to prepare.&lt;/p&gt;
+&lt;p&gt;The change also comes after discussions with DAZN, Cloudflare notes, without going into detail.&lt;/p&gt;
+&lt;p&gt;Last week, Cloudflare mentioned that it had tried to talk to the rightsholders directly, hoping to have the penalties suspended while the case is litigated. DAZN, meanwhile, stressed that leaving Belgium is Cloudflare’s own choice. According to DAZN COO Jan Mosselmans, neither DAZN nor the Brussels court asked for or required this, &lt;a href="https://www.rtbf.be/article/lutte-contre-l-iptv-et-les-sites-de-streaming-illegaux-faut-il-s-attendre-a-des-perturbations-dans-l-acces-a-internet-11828718"&gt;RTBF&lt;/a&gt; reported.&lt;/p&gt;
+&lt;p&gt;For now, that leaves Google as the only one of the three resolvers named in the order that will still serve Belgian users after January 9. When the appeals will be heard is unknown.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;A copy of the implementation decision by Belgium’s anti-piracy department, dated September 7, is available &lt;a href="https://torrentfreak.com/images/260907-BAPO-D-FR-025-EN.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</description>
+      <content:encoded>&lt;img src="https://torrentfreak.com/images/wall-feat.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;header class="article__header"&gt;
+&lt;p class="bread_cr"&gt;
+&lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="home" href="https://torrentfreak.com" property="item" title="Go to TorrentFreak." typeof="WebPage"&gt;&lt;span property="name"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/" property="item" title="Go to the Anti-Piracy category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Anti-Piracy&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span property="itemListElement" typeof="ListItem"&gt;&lt;a class="taxonomy category" href="https://torrentfreak.com/category/anti-piracy/site-blocking/" property="item" title="Go to the Site Blocking category archives." typeof="WebPage"&gt;&lt;span property="name"&gt;Site Blocking&lt;/span&gt;&lt;/a&gt;&lt;/span&gt; &amp;gt; &lt;span class="post post-post current-item"&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="article__excerpt"&gt;
+&lt;span class="article__excerpt-category-spacer"&gt; &lt;/span&gt;
+                    Google is appealing the Belgian court order that requires public DNS resolvers to block pirate football streaming sites. Unlike Cloudflare and Cisco, however, the company will keep its 8.8.8.8 resolver available in Belgium. Meanwhile, Cloudflare has delayed its own exit by a week, following discussions with DAZN.
+        &lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="article__body"&gt;
+&lt;p&gt;&lt;img alt="google belgium" class="alignright size-large wp-image-282776" decoding="async" height="158" sizes="(max-width: 298px) 100vw, 298px" src="https://torrentfreak.com/images/google-bel-599x317.png" srcset="https://torrentfreak.com/images/google-bel-599x317.png 599w, https://torrentfreak.com/images/google-bel-150x79.png 150w, https://torrentfreak.com/images/google-bel-298x158.png 298w, https://torrentfreak.com/images/google-bel.png 767w" width="298" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;Last week, Cloudflare &lt;a href="https://torrentfreak.com/cloudflare-will-pull-1-1-1-1-from-belgium-rather-than-block-pirate-sites/"&gt;announced&lt;/a&gt; that 1.1.1.1 will go dark in January for every user with an IP address that’s geolocated to Belgium.&lt;/p&gt;
+&lt;p&gt;Cisco posted a similar notice on the same day, stating that its OpenDNS service will no longer be available to users in Belgium from December 17.&lt;/p&gt;
+&lt;p&gt;Both companies have appealed the Brussels court order, obtained by DAZN and The 12th Player, but they won’t block the sites through their DNS resolvers in the meantime. That left Google, the third public resolver named in the order, which has decided to take a different route.&lt;/p&gt;
+&lt;h2&gt;Google Appeals, But Stays&lt;/h2&gt;
+&lt;p&gt;Today, a Google spokesperson confirmed to &lt;a href="https://belgashare.be/newsrooms/70/press-releases/39794/google-also-appeals-problematic-dns-blocking-ruling"&gt;Belga&lt;/a&gt; that the company is also appealing the order. Last Friday, the company already told the news agency that its DNS servers, including the most prominent 8.8.8.8, will remain active in Belgium, serving other domains.&lt;/p&gt;
+&lt;p&gt;According to Belga, however, the company is able and willing to comply with the blocking order while the appeal is pending.&lt;/p&gt;
+&lt;p&gt;This decision shouldn’t come as a surprise. Google’s public DNS service already blocks domains following court and government orders in several countries. Its &lt;a href="https://developers.google.com/speed/public-dns/blocking"&gt;policy page&lt;/a&gt; lists Australia, Belgium, France, India, Italy, and Portugal.&lt;/p&gt;
+&lt;p&gt;“For these jurisdictions, Google Public DNS will comply with enforceable court and governmental orders to block DNS resolution of all names under specified domains,” Google writes.&lt;/p&gt;
+&lt;p&gt;There’s no warning page for affected users. Instead, Google refuses the query, but the DNS response does explain why. When we &lt;a href="https://torrentfreak.com/quad9-exits-france-as-expired-piracy-order-lingers-at-google-and-isps/"&gt;tested it&lt;/a&gt; in France last month, the response stated that the domain is “subject to a judicial injunction or other governmental blocking order for FR,” and linked to the underlying notice in the Lumen database.&lt;/p&gt;
+&lt;p&gt;Most people won’t see this message, as web browsers don’t display these details.&lt;/p&gt;
+&lt;p&gt;The stakes for non-compliance are high. The penalties under the order, which the court &lt;a href="https://torrentfreak.com/court-upholds-belgian-pirate-dns-blocking-order-opendns-exit-looms/"&gt;largely upheld&lt;/a&gt; in August, amount to €100,000 per day of non-compliance, after a three-month implementation period. These only count on days when DAZN matches are broadcast live, and they are capped at €20 million per company.&lt;/p&gt;
+&lt;h2&gt;Cloudflare Delays Its Exit&lt;/h2&gt;
+&lt;p&gt;Cloudflare, meanwhile, has updated its &lt;a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/"&gt;announcement&lt;/a&gt;. The 1.1.1.1 resolver will now stop answering queries from Belgian IP addresses on January 9, a week later than originally planned.&lt;/p&gt;
+&lt;p&gt;According to the company, the extra week gives users more time to prepare.&lt;/p&gt;
+&lt;p&gt;The change also comes after discussions with DAZN, Cloudflare notes, without going into detail.&lt;/p&gt;
+&lt;p&gt;Last week, Cloudflare mentioned that it had tried to talk to the rightsholders directly, hoping to have the penalties suspended while the case is litigated. DAZN, meanwhile, stressed that leaving Belgium is Cloudflare’s own choice. According to DAZN COO Jan Mosselmans, neither DAZN nor the Brussels court asked for or required this, &lt;a href="https://www.rtbf.be/article/lutte-contre-l-iptv-et-les-sites-de-streaming-illegaux-faut-il-s-attendre-a-des-perturbations-dans-l-acces-a-internet-11828718"&gt;RTBF&lt;/a&gt; reported.&lt;/p&gt;
+&lt;p&gt;For now, that leaves Google as the only one of the three resolvers named in the order that will still serve Belgian users after January 9. When the appeals will be heard is unknown.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;A copy of the implementation decision by Belgium’s anti-piracy department, dated September 7, is available &lt;a href="https://torrentfreak.com/images/260907-BAPO-D-FR-025-EN.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <guid isPermaLink="false">https://torrentfreak.com/google-appeals-belgian-pirate-dns-blocking-order-keeps-8-8-8-8-online/</guid>
+      <category>tech</category>
+      <pubDate>Wed, 16 Dec 2026 15:01:17 +0000</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
