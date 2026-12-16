@@ -509,6 +509,7 @@ def test_validate_fetch_result_or_groups(tmp_path: Path) -> None:
 class _AtomRssFetcher:
     async def fetch(self, url: str, method: str = "http", validator=None, **kwargs):
         assert method == "http"
+        recent = (datetime.now(UTC) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%S+00:00")
         result = type(
             "FetchResult",
             (),
@@ -518,8 +519,8 @@ class _AtomRssFetcher:
                     '<feed xmlns="http://www.w3.org/2005/Atom"><entry>'
                     "<title>Movie.2026.1080p.WEB-DL</title>"
                     '<link href="https://www.reddit.com/r/SceneReleases/comments/1abc/movie/"/>'
-                    "<published>2026-09-15T15:46:38+00:00</published>"
-                    "<updated>2026-09-15T15:46:38+00:00</updated>"
+                    f"<published>{recent}</published>"
+                    f"<updated>{recent}</updated>"
                     "<id>t3_1abc</id>"
                     "</entry></feed>"
                 ),
@@ -568,6 +569,7 @@ def test_process_site_rss_fallback_url_when_primary_is_empty(tmp_path: Path) -> 
     class _FailingPrimaryThenFallback:
         async def fetch(self, url: str, method: str = "http", validator=None, **kwargs):
             if "old.reddit.com" in url:
+                recent = (datetime.now(UTC) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%S+00:00")
                 result = type(
                     "FetchResult",
                     (),
@@ -577,7 +579,7 @@ def test_process_site_rss_fallback_url_when_primary_is_empty(tmp_path: Path) -> 
                             '<feed xmlns="http://www.w3.org/2005/Atom"><entry>'
                             "<title>Fallback.Movie.2026</title>"
                             '<link href="https://www.reddit.com/r/SceneReleases/comments/1xyz/fallback/"/>'
-                            "<updated>2026-09-15T15:46:38+00:00</updated>"
+                            f"<updated>{recent}</updated>"
                             "<id>t3_1xyz</id>"
                             "</entry></feed>"
                         ),
