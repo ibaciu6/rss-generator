@@ -255,6 +255,13 @@ class ArticleEnrichConfig:
     # implemented once in removal_modules.py and shared across feeds.
     removals: list[str] = field(default_factory=list)
 
+    # Keep the site's excerpt; do not fetch article pages at all. Set from
+    # the site's `excerpt_only` config flag for hosts that 403 the CI
+    # address on every article URL. Counted as `excerpt_only`, never as a
+    # fetch failure, so the run summary does not flag a deliberate skip as
+    # a problem.
+    excerpt_only: bool = False
+
 
 # An optional proxy for article fetches, from the same environment variable the
 # scraper uses. This exists because article pages and feed URLs are not treated
@@ -518,6 +525,9 @@ async def enrich_article_feed(
         "skipped": 0,
         "kept_excerpt": 0,
         "fetch_failed": 0,
+        # Items deliberately left on the excerpt by config (`excerpt_only`),
+        # as opposed to kept_excerpt, where a fetch was attempted and failed.
+        "excerpt_only": 0,
         "challenge": 0,
         # Extraction returned something long enough to pass the length gate and
         # made of nothing but page furniture. Distinct from the other three
@@ -553,6 +563,13 @@ async def enrich_article_feed(
             changed = True
         if _shrink_stale_description(item):
             changed = True
+
+        if config.excerpt_only:
+            # Deliberate skip: the host refuses this network's address, so
+            # the fetch would only log a 403 per item. The excerpt the site
+            # shipped is what publishes, exactly as after a failed fetch.
+            stats["excerpt_only"] += 1
+            continue
 
         link_el = item.find("link")
         if link_el is None or not link_el.text:

@@ -2002,6 +2002,17 @@ These are the things that will silently corrupt output if you get them wrong.
     `RSS_GENERATOR_PROXY_URL` is the only remaining lever, and it is not set.
     Do not re-attempt the other three without new evidence.
 
+    Update (2026-12-17): hackread, amar-de-zi and ministerul-educatiei now
+    enrich normally; `start-up` joined the blocked list (20/20 article
+    fetches 403). Sites measured as fully blocked carry `excerpt_only: true`
+    in `config/sites.yaml` (currently `doublepulsar`, `ghacks`, `start-up`):
+    article enrichment skips the fetch entirely, keeps the site excerpt, and
+    reports the items as `excerpt-only by config` instead of ON-EXCERPT fetch
+    failures — same published output, no 60 doomed requests or warning flood
+    per run. The flag is bypassed when `RSS_GENERATOR_PROXY_URL` is set,
+    since the fetch then leaves from the proxy's address; remove the flag if
+    a site stops refusing the CI address.
+
 37. **An item carries one description, never two.** `process_feed` visits
     `description` and `content:encoded` in one loop, and its "item has neither"
     fallback named a `<description>`. On the second iteration the second tag was

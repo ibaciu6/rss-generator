@@ -125,6 +125,13 @@ class SiteConfig:
     # - "article": Full article content extraction with ad removal
     # - "none": No additional enrichment
     enhance_mode: str | None = None
+    # Article enrichment keeps the site's own excerpt and never fetches the
+    # article page. For hosts that refuse the CI address outright (instant
+    # HTTP 403 bot-wall on every article URL): fetching anyway only floods
+    # the log with warnings and changes nothing published. Bypassed when
+    # RSS_GENERATOR_PROXY_URL is set, since the fetch then leaves from the
+    # proxy's address instead. See docs/agent-guide.md (blocked hosts).
+    excerpt_only: bool = False
     # XPaths for extracting article content from detail pages (for non-RSS feeds)
     detail_article_selector: str | None = None
     # CSS selectors for removing ads and boilerplate (for article enrichment)
@@ -561,6 +568,7 @@ def load_config(path: Path) -> Config:
                 pages=int(cfg.get("pages", 1)),
                 enabled=bool(cfg.get("enabled", True)),
                 enhance_mode=cfg.get("enhance_mode"),
+                excerpt_only=bool(cfg.get("excerpt_only", False)),
                 detail_article_selector=cfg.get("detail_article_selector"),
                 ad_selectors=[str(s) for s in cfg.get("ad_selectors", [
                     ".ad", ".ad-container", ".advertisement", "#sidebar", ".sidebar",

@@ -355,6 +355,7 @@ The fetcher chain: http → cloudscraper → playwright (automatic fallback).
 | `required_content_marker_groups` | None | OR-of-ANDs: `[["a","b"], ["c"]]` means `(a AND b) OR c` |
 | `max_items` | None (all) | Max items per feed |
 | `exclude_future_items` | `false` | Drop items dated after today (UTC), applied before `max_items`; undated items are kept |
+| `excerpt_only` | `false` | Article enrichment keeps the site excerpt and skips article-page fetches (hosts that 403 the CI address); bypassed when `RSS_GENERATOR_PROXY_URL` is set |
 | `feed_file` | `{name}.xml` | Output filename |
 | `category` | None | `movies`, `episodes`, `updates` |
 | `language` | `ro` | `ro` or `en` |
