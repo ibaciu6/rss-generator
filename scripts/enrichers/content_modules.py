@@ -216,9 +216,9 @@ _FEED_DAY_RE = re.compile(
     r'(?:<br\s*/?>\s*)?<p id="feed-day">.*?</p>', re.IGNORECASE | re.DOTALL
 )
 _EDGE_BR_RE = re.compile(
-    r"^(?:\s*<br\s*/?>\s*)+|(?:\s*<br\s*/?>\s*)+$", re.IGNORECASE
+    r"^(?:\s*<br\s*/?>)+\s*|\s*(?:<br\s*/?>\s*)+$", re.IGNORECASE
 )
-_BR_RUN_RE = re.compile(r"(?:\s*<br\s*/?>\s*){2,}", re.IGNORECASE)
+_BR_RUN_RE = re.compile(r"<br\s*/?>(?:[ \t\r\n]*<br\s*/?>)+", re.IGNORECASE)
 
 # Remove a stray one-word episode title only in the narrow generated-feed shape
 # where it appears between a break and the break that starts the body paragraph.

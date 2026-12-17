@@ -265,14 +265,30 @@
                 serverButtons.appendChild(btn);
             });
 
+            function isSafeEmbedUrl(url) {
+                try {
+                    const parsed = new URL(url);
+                    if (parsed.protocol !== 'https:') return false;
+                    const allowed = new Set(Object.values(PLAYER_SERVERS).flatMap(server => {
+                        const hosts = [];
+                        try { hosts.push(new URL(server.movie_url.replace('{tmdb}','0')).hostname); } catch {}
+                        try { hosts.push(new URL(server.tv_url.replace('{tmdb}','0').replace('{season}','1').replace('{episode}','1')).hostname); } catch {}
+                        return hosts;
+                    }));
+                    return allowed.has(parsed.hostname);
+                } catch {
+                    return false;
+                }
+            }
+
             function loadServer(serverId) {
                 loading.style.display = 'block';
                 error.style.display = 'none';
                 const url = buildUrl(serverId, params);
-                if (!url) {
+                if (!url || !isSafeEmbedUrl(url)) {
                     loading.style.display = 'none';
                     error.style.display = 'block';
-                    error.querySelector('div').textContent = `Cannot build URL for ${PLAYER_SERVERS[serverId].label} with given parameters.`;
+                    error.querySelector('div').textContent = `Cannot build a safe URL for ${PLAYER_SERVERS[serverId].label} with given parameters.`;
                     return;
                 }
                 player.src = url;

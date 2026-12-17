@@ -452,7 +452,8 @@ def test_parse_tvmaze_us_schedule_broadcast():
     assert item.link == "https://www.tvmaze.com/episodes/123/my-show-1x01-pilot"
     assert item.pub_date is not None
     assert item.description is not None
-    assert "static.tvmaze.com" in item.description
+    from urllib.parse import urlsplit
+    assert "static.tvmaze.com" in {urlsplit(m).hostname for m in __import__('re').findall(r'https?://[^"\s]+', item.description)}
     assert "tv" in item.categories
     assert "episode" in item.categories
 
@@ -466,7 +467,8 @@ def test_parse_tvmaze_web_schedule_streaming():
     assert item.title == "Stream Show S03E07"
     assert item.link == "https://www.tvmaze.com/episodes/456/stream-show-3x07-the-one"
     assert item.pub_date is not None
-    assert "static.tvmaze.com" in (item.description or "")
+    from urllib.parse import urlsplit
+    assert "static.tvmaze.com" in {urlsplit(m).hostname for m in __import__('re').findall(r'https?://[^"\s]+', item.description or "")}
 
 
 def test_parse_tvmaze_schedule_generic_episode_name_omitted():

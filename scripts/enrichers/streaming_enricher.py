@@ -1284,7 +1284,7 @@ def _canonical_link_order(blob: str) -> str:
     """
     if "Trailer" in blob:
         blob = _move_trailer_above_imdb(blob)
-    if "themoviedb.org" in blob:
+    if _TMDB_ANCHOR_RE.search(blob):
         blob = _move_tmdb_under_imdb(blob)
     return blob
 

@@ -490,11 +490,10 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         params = load_params(args.params_file)
         if verify(password, params):
-            print(f"{args.password_file} matches the verifier in {args.params_file}.")
+            print(f"Password file matches the verifier in {args.params_file}.")
             return 0
         print(
-            f"error: {args.password_file} does NOT match the verifier in "
-            f"{args.params_file}",
+            f"error: password file does NOT match the verifier in {args.params_file}",
             file=sys.stderr,
         )
         print(

@@ -568,7 +568,8 @@ def test_process_site_rss_fallback_url_when_primary_is_empty(tmp_path: Path) -> 
 
     class _FailingPrimaryThenFallback:
         async def fetch(self, url: str, method: str = "http", validator=None, **kwargs):
-            if "old.reddit.com" in url:
+            from urllib.parse import urlsplit
+            if urlsplit(url).hostname == "old.reddit.com":
                 recent = (datetime.now(UTC) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%S+00:00")
                 result = type(
                     "FetchResult",

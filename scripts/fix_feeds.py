@@ -381,7 +381,7 @@ def fix_poster_url(desc: str) -> str:
 # links behind once the links themselves are removed: computerblog's post ends
 # `</div>\n\n | \n\n`, so every item closed with a stray " | ". The dangling
 # separator is never content, so drop a run of separators at the very end.
-TRAILING_SEPARATOR_RE = re.compile(r"(?:\s*[|·•]\s*)+$")
+TRAILING_SEPARATOR_RE = re.compile(r"(?:[ \t\n\r]*[|·•])+[ \t\n\r]*$")
 
 
 def strip_trailing_separators(desc: str) -> str:

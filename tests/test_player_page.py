@@ -119,7 +119,8 @@ class TestTheTitleWhenTheUrlHasNoTitle:
             "document.title !== 'Player - RSS Generator'", timeout=30000
         )
         assert page.title() == "Movie (1570488) - Player - RSS Generator"
-        assert [url for url in requested if "api.themoviedb.org" in url] == []
+        from urllib.parse import urlsplit
+        assert [url for url in requested if urlsplit(url).hostname == "api.themoviedb.org"] == []
 
 
 @functools.lru_cache(maxsize=1)
