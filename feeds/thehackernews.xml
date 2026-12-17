@@ -8,273 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 16:40:21 +0000</lastBuildDate>
-    <pubDate>Thu, 17 Dec 2026 16:40:21 +0000</pubDate>
+    <lastBuildDate>Thu, 17 Dec 2026 21:19:01 +0000</lastBuildDate>
+    <pubDate>Thu, 17 Dec 2026 21:19:01 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack (2026)</title>
-      <link>https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html</link>
-      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhIkQ_05yHpWh5q61W-FsDFPB-Zk9uZzLz0EV8uSCAHygUdsdcNq0N9XYh0Ub9gg-ogcR-G5OdHKmf2Hm1HCsq7zSUS4ELZXwnpEep_i2qBfnrk0s_AC0DdYHjLlxab3bYSz34gtKHM0gWB53vPj_KJ6cx2QP6vhD5-mweSHlB5bWycb8m8622bQsa2Ns1d/s1600/citrix-ai-agents.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhIkQ_05yHpWh5q61W-FsDFPB-Zk9uZzLz0EV8uSCAHygUdsdcNq0N9XYh0Ub9gg-ogcR-G5OdHKmf2Hm1HCsq7zSUS4ELZXwnpEep_i2qBfnrk0s_AC0DdYHjLlxab3bYSz34gtKHM0gWB53vPj_KJ6cx2QP6vhD5-mweSHlB5bWycb8m8622bQsa2Ns1d/s1600/citrix-ai-agents.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to &lt;a href="https://x.com/DefusedCyber/status/2132782908788060634" rel="noopener noreferrer" target="_blank"&gt;Defused Cyber&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The vulnerability in question is &lt;strong&gt;&lt;a href="https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-141110&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance.&lt;/p&gt;
-&lt;p&gt;Successful exploitation of the flaw hinges on an attacker having access to the Citrix NetScaler SVM Management interface.&lt;/p&gt;
-&lt;p&gt;It was &lt;a href="https://support.citrix.com/external/article/CTX697390" rel="noopener noreferrer" target="_blank"&gt;patched&lt;/a&gt; by Citrix in the following versions last week in the following versions -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Citrix NetScaler ADC and Citrix NetScaler Gateway 14.1-73.64 and later releases of 14.1&lt;/li&gt;
-&lt;li&gt;Citrix NetScaler ADC and Citrix NetScaler Gateway 13.1-64.43 and later releases of 13.1&lt;/li&gt;
-&lt;li&gt;Citrix NetScaler ADC 14.1-FIPS 14.1-73.64 FIPS and later releases of 14.1-FIPS&lt;/li&gt;
-&lt;li&gt;Citrix NetScaler ADC 13.1-FIPS and 13.1-NDcPP 13.1-37.296 and later releases of 13.1-FIPS and 13.1-NDcPP&lt;/li&gt;
-&lt;li&gt;Citrix NetScaler SVM 14.1-73.64 and later releases of 14.1&lt;/li&gt;
-&lt;li&gt;Citrix NetScaler SVM 13.1-64.43 and later releases of 13.1&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;In an X post shared today, Defused Cyber said it detected an artificial intelligence (AI) or agentic threat actor exploiting CVE-2026-141110 from rotating IP addresses.&lt;/p&gt;
-
-&lt;p&gt;"A single AI pentest agent, rotating across three IPs ran the public CVE-2026-141110 PoC, then spent six hours on recon, config theft, egress tests, bind shells, and tampering," Defused Cyber added.&lt;/p&gt;
-&lt;p&gt;In light of the exploitation activity, organizations are recommended to apply the fixes as soon as possible, restrict access to the SVM management interface, and ensure it's not exposed to untrusted networks.&lt;/p&gt;</description>
-      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhIkQ_05yHpWh5q61W-FsDFPB-Zk9uZzLz0EV8uSCAHygUdsdcNq0N9XYh0Ub9gg-ogcR-G5OdHKmf2Hm1HCsq7zSUS4ELZXwnpEep_i2qBfnrk0s_AC0DdYHjLlxab3bYSz34gtKHM0gWB53vPj_KJ6cx2QP6vhD5-mweSHlB5bWycb8m8622bQsa2Ns1d/s1600/citrix-ai-agents.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhIkQ_05yHpWh5q61W-FsDFPB-Zk9uZzLz0EV8uSCAHygUdsdcNq0N9XYh0Ub9gg-ogcR-G5OdHKmf2Hm1HCsq7zSUS4ELZXwnpEep_i2qBfnrk0s_AC0DdYHjLlxab3bYSz34gtKHM0gWB53vPj_KJ6cx2QP6vhD5-mweSHlB5bWycb8m8622bQsa2Ns1d/s1600/citrix-ai-agents.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to &lt;a href="https://x.com/DefusedCyber/status/2132782908788060634" rel="noopener noreferrer" target="_blank"&gt;Defused Cyber&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The vulnerability in question is &lt;strong&gt;&lt;a href="https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-141110&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance.&lt;/p&gt;
-&lt;p&gt;Successful exploitation of the flaw hinges on an attacker having access to the Citrix NetScaler SVM Management interface.&lt;/p&gt;
-&lt;p&gt;It was &lt;a href="https://support.citrix.com/external/article/CTX697390" rel="noopener noreferrer" target="_blank"&gt;patched&lt;/a&gt; by Citrix in the following versions last week in the following versions -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Citrix NetScaler ADC and Citrix NetScaler Gateway 14.1-73.64 and later releases of 14.1&lt;/li&gt;
-&lt;li&gt;Citrix NetScaler ADC and Citrix NetScaler Gateway 13.1-64.43 and later releases of 13.1&lt;/li&gt;
-&lt;li&gt;Citrix NetScaler ADC 14.1-FIPS 14.1-73.64 FIPS and later releases of 14.1-FIPS&lt;/li&gt;
-&lt;li&gt;Citrix NetScaler ADC 13.1-FIPS and 13.1-NDcPP 13.1-37.296 and later releases of 13.1-FIPS and 13.1-NDcPP&lt;/li&gt;
-&lt;li&gt;Citrix NetScaler SVM 14.1-73.64 and later releases of 14.1&lt;/li&gt;
-&lt;li&gt;Citrix NetScaler SVM 13.1-64.43 and later releases of 13.1&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;In an X post shared today, Defused Cyber said it detected an artificial intelligence (AI) or agentic threat actor exploiting CVE-2026-141110 from rotating IP addresses.&lt;/p&gt;
-
-&lt;p&gt;"A single AI pentest agent, rotating across three IPs ran the public CVE-2026-141110 PoC, then spent six hours on recon, config theft, egress tests, bind shells, and tampering," Defused Cyber added.&lt;/p&gt;
-&lt;p&gt;In light of the exploitation activity, organizations are recommended to apply the fixes as soon as possible, restrict access to the SVM management interface, and ensure it's not exposed to untrusted networks.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 15 Dec 2026 18:05:00 +0530</pubDate>
-    </item>
-    <item>
-      <title>2026 Cyber Threat Trends No SOC Can Afford to Ignore in (2027)</title>
-      <link>https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html</link>
-      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDFqNC9Kdl3QdJ3v8gLFVxv9OKWRMFMqyrHuogsQ2r5QfsyalSu3QncWBPVoJDC9KZ4pFJ10KtSl99sfHkMHRIKVt0BjGbWMijAB69yox0RKzGiBEf6QQOcOQoIBEFk1fXdjOiT1EckBXuP9P7YU8qLk4yG1ovAR1uv7lLS1ycI4svNTjUKy1zo0Slhus/s1600/anyrun-cover.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDFqNC9Kdl3QdJ3v8gLFVxv9OKWRMFMqyrHuogsQ2r5QfsyalSu3QncWBPVoJDC9KZ4pFJ10KtSl99sfHkMHRIKVt0BjGbWMijAB69yox0RKzGiBEf6QQOcOQoIBEFk1fXdjOiT1EckBXuP9P7YU8qLk4yG1ovAR1uv7lLS1ycI4svNTjUKy1zo0Slhus/s1600/anyrun-cover.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;By Q4 2026, &lt;strong&gt;EvilTokens and Forg365 accounted for 38.8% of tracked phishing detections&lt;/strong&gt; in ANY.RUN’s data. Loaders also overtook infostealers in the broader 2026 rankings. For SOC teams, both shifts make it more important to establish what happened after the first alert. Did someone grant an attacker access to a corporate account? Did the loader launch another payload?&lt;/p&gt;
-&lt;p&gt;ANY.RUN’s &lt;strong&gt;&lt;a href="https://any.run/cybersecurity-blog/annual-report-2026/?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=2026_report&amp;amp;utm_content=blog&amp;amp;utm_term=151226" rel="noopener noreferrer" target="_blank"&gt;2026 Threat Report&lt;/a&gt;&lt;/strong&gt; draws on &lt;strong&gt;5.9 million Sandbox analyses&lt;/strong&gt; and examines activity across six industries. For security leaders setting 2027 priorities, the findings show where to review detection coverage and what evidence analysts need to act, from a reported phishing link to a suspicious AI installer.&lt;/p&gt;
-&lt;h2&gt;Phishing Kit Rankings Shifted in 2026&lt;/h2&gt;
-&lt;p&gt;Tycoon’s share of tracked phishing-kit detections fell from &lt;strong&gt;52.44% in 2025&lt;/strong&gt; to &lt;strong&gt;18.83% in 2026&lt;/strong&gt;. Sneaky2FA was close behind at &lt;strong&gt;18.76%&lt;/strong&gt;.&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidfPCcZdXJVP21T2iae4ff_qymeG89wBXxnEb0-33EWsxaFdWhH-gToNP0RFE1IUAZldFfqIpIvimpkFM8nNo-Ym3lxjKflOBdIZUsmqVrhXalB3Jk0YwfIwgkwwXqQ6q1vOM1o70QZ6o5XriR6cXyn3dgtbXjp8GB8KyMzozyTALf91V-u0RIAD7-Tog/s1600/1.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="1916" data-original-width="2880" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidfPCcZdXJVP21T2iae4ff_qymeG89wBXxnEb0-33EWsxaFdWhH-gToNP0RFE1IUAZldFfqIpIvimpkFM8nNo-Ym3lxjKflOBdIZUsmqVrhXalB3Jk0YwfIwgkwwXqQ6q1vOM1o70QZ6o5XriR6cXyn3dgtbXjp8GB8KyMzozyTALf91V-u0RIAD7-Tog/s1600/1.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;ANY.RUN’s top eight phishing kits in 2026, compared with their 2025 detection shares&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;&lt;strong&gt;EvilTokens, Kali365, and Forg365&lt;/strong&gt; were new entries in ANY.RUN’s 2026 phishing rankings. EvilTokens and Forg365 took the top two spots in the report’s Q4 observations, making them priorities for closer monitoring in 2027.&lt;/p&gt;
-&lt;p&gt;EvilTokens shows what a static URL check can miss. The phishing page’s encrypted content appeared only after the browser rendered it. The page directed users to Microsoft’s legitimate device sign-in flow, where following the instructions could unknowingly grant an attacker access to their account. That sequence is visible in the &lt;a href="https://app.any.run/tasks/55d3ead7-c07a-4fb1-aa42-8c397d1a0f8a?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=2026_report&amp;amp;utm_content=task&amp;amp;utm_term=151226" rel="noopener noreferrer" target="_blank"&gt;EvilTokens Sandbox session&lt;/a&gt;.&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgb3w7vjjP9Dxh8CA02Z5WNKcxiZ3SF-ho_gs0bgK_UbPViXwZ_cCTU6lEn1P6-5nURolbzcAU0HHLm5ZVo5rcOA3viAx2vd8Dj0-Nti88LzP2HuQ4x4JSWVgyuKdOW9VDDFBHyiGEni7fEWezJaBceTy-l8mYzQiHUgPBQtgRhTM-0zTxSOYoe_5CemvM/s1600/2.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="1598" data-original-width="2816" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgb3w7vjjP9Dxh8CA02Z5WNKcxiZ3SF-ho_gs0bgK_UbPViXwZ_cCTU6lEn1P6-5nURolbzcAU0HHLm5ZVo5rcOA3viAx2vd8Dj0-Nti88LzP2HuQ4x4JSWVgyuKdOW9VDDFBHyiGEni7fEWezJaBceTy-l8mYzQiHUgPBQtgRhTM-0zTxSOYoe_5CemvM/s1600/2.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;EvilTokens device-code phishing page in ANY.RUN Interactive Sandbox&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;If your SOC relies on URL reputation or static checks, add &lt;strong&gt;behavioral analysis&lt;/strong&gt; to phishing triage in 2027. In &lt;strong&gt;ANY.RUN &lt;a href="https://any.run/features/?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=2026_report&amp;amp;utm_content=features&amp;amp;utm_term=151226" rel="noopener noreferrer" target="_blank"&gt;Interactive Sandbox&lt;/a&gt;&lt;/strong&gt;, analysts can follow redirects and see what a page asks users to do. That gives Tier 1 evidence to reach a verdict sooner and decide whether to investigate a Microsoft 365 account for unauthorized access.&lt;/p&gt;
-&lt;div class="article-board"&gt;
-&lt;p&gt;Use behavior-based analysis to speed up triage and give your SOC more time to contain the threats that gained ground in 2026.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href="https://any.run/enterprise/?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=2026_report&amp;amp;utm_content=enterprise&amp;amp;utm_term=151226#contact-sales" rel="noopener noreferrer" target="_blank"&gt;Prepare Your SOC for 2027&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;/div&gt;
-&lt;h2&gt;Loaders Overtook Infostealers. What Did They Launch?&lt;/h2&gt;
-&lt;p&gt;Loaders rose from &lt;strong&gt;20.5% of tracked malware-type detections in 2025&lt;/strong&gt; to &lt;strong&gt;41.5% in 2026&lt;/strong&gt;. DonutLoader detections increased from &lt;strong&gt;85 to 2,519&lt;/strong&gt; over the same period. In the report’s Q4 observations, loaders, remote access trojans (RATs), and backdoors together accounted for &lt;strong&gt;69.6%&lt;/strong&gt; of tracked malware-type detections.&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtK87Ix6DeuWSxbBt9jAyHbGR9w6J5hjlAcGWT8BmlwKjQdHgefJsRLytMdMRXLetuk5UonE0fOxe4QCmuWiYYeVjCzDFXKVkQh3XLcAZtvuDGDod-gmJogmR7ja2UPMP6kSRR58DSdo5GHHwZnLnhjI0tvb_o01PrQh36wUnWblNu_KmU-fprqXT9zH0/s1600/3.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="900" data-original-width="1600" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtK87Ix6DeuWSxbBt9jAyHbGR9w6J5hjlAcGWT8BmlwKjQdHgefJsRLytMdMRXLetuk5UonE0fOxe4QCmuWiYYeVjCzDFXKVkQh3XLcAZtvuDGDod-gmJogmR7ja2UPMP6kSRR58DSdo5GHHwZnLnhjI0tvb_o01PrQh36wUnWblNu_KmU-fprqXT9zH0/s1600/3.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;Loaders vs. infostealers chart&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;A loader alert leaves responders with two questions. Did another payload run? Should the team look for the same activity on other endpoints? During triage, document what started the loader, what ran next, and which endpoint was affected. That gives responders a starting point for checking other hosts.&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7ud36eHrxFYOqoKV6ZSWfBdcoysQpTrV_JUufoudYAcVsKNr4es03pqb8XtXs3m-z-QrJjph3l_XsuZlXfzVafrRFshOOUApo0nL9XKDIaXIqwL4Dr6fHYqKgs24Nyf004E3q87KVB63RukP4Ve9oqo4ZFmrDc6KpRbm6YByn9dXirYiF2gVd-4EISm0/s1600/4.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="1898" data-original-width="2880" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7ud36eHrxFYOqoKV6ZSWfBdcoysQpTrV_JUufoudYAcVsKNr4es03pqb8XtXs3m-z-QrJjph3l_XsuZlXfzVafrRFshOOUApo0nL9XKDIaXIqwL4Dr6fHYqKgs24Nyf004E3q87KVB63RukP4Ve9oqo4ZFmrDc6KpRbm6YByn9dXirYiF2gVd-4EISm0/s1600/4.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;ANY.RUN’s top eight malware families in 2026, compared with their 2025 detection shares&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;The overall malware-family rankings shifted too. &lt;strong&gt;AsyncRAT&lt;/strong&gt; led the broader 2026 ranking, while &lt;strong&gt;Remcos&lt;/strong&gt; led the Q4 observations with &lt;strong&gt;16.7%&lt;/strong&gt; of tracked malware-family detections. As those rankings change, review which endpoint detections depend on known file hashes or malware signatures. &lt;/p&gt;
-&lt;p&gt;Prioritize rules that flag behavior shared across families, such as a suspicious process launching a second payload or opening an unexpected network connection. That gives analysts something to investigate even when the alert hasn’t identified the malware family yet.&lt;/p&gt;
-&lt;h2&gt;Initial Compromise and Surveillance Gained Ground&lt;/h2&gt;
-&lt;p&gt;Credential theft was the leading tracked attack objective in ANY.RUN’s broader 2026 dataset at &lt;strong&gt;41.0%&lt;/strong&gt;. Initial compromise more than doubled its share, from &lt;strong&gt;11.6% in 2025&lt;/strong&gt; to &lt;strong&gt;24.2% in 2026&lt;/strong&gt;. In the report’s Q4 observations, initial compromise and surveillance together accounted for &lt;strong&gt;roughly two-thirds&lt;/strong&gt; of tracked attack-objective detections. Data theft also overtook credential theft in that period.&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5gqWLQV6JDSX4saS-n-rVjgZZbrw05rnZ7kTuLB9FeD1iYTlY4Eb1aT6Ir_ptu8Rp0Pmw1tKJYVtzuAA2BMPPaBBnN7wCph4BhcRGioATj36AqRQzD-cbVxDXYAD_FBzUI6K0XQQxpSzP1mk8ZKufdrabzrGVNcGZhffT3wIzHiRoqwhLtsqkVtvjucg/s1600/5.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="1508" data-original-width="2880" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5gqWLQV6JDSX4saS-n-rVjgZZbrw05rnZ7kTuLB9FeD1iYTlY4Eb1aT6Ir_ptu8Rp0Pmw1tKJYVtzuAA2BMPPaBBnN7wCph4BhcRGioATj36AqRQzD-cbVxDXYAD_FBzUI6K0XQQxpSzP1mk8ZKufdrabzrGVNcGZhffT3wIzHiRoqwhLtsqkVtvjucg/s1600/5.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;Initial compromise more than doubled its share of tracked attack-objective detections in ANY.RUN’s 2026 data&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;In 2027, make it standard to review identity, endpoint, and application logs together when investigating a suspected compromise. A suspicious sign-in may be the first alert. The other logs can help the SOC establish which host was involved and whether the account reached a sensitive service. Agree in advance who can authorize containment when the affected account supports payments, production, or another critical business process.&lt;/p&gt;
-&lt;h2&gt;Root Certificate Installation More Than Doubled Its Share&lt;/h2&gt;
-&lt;p&gt;In ANY.RUN’s data, &lt;strong&gt;Install Root Certificate&lt;/strong&gt; rose from &lt;strong&gt;18.90%&lt;/strong&gt; of tracked MITRE ATT&amp;amp;CK sub-technique detections in 2025 to &lt;strong&gt;48.16%&lt;/strong&gt; in 2026. &lt;strong&gt;PowerShell and Hidden Window&lt;/strong&gt; also stood out in the report’s Q4 observations, together accounting for &lt;strong&gt;35.8%&lt;/strong&gt; of detections in that category.&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiP-b19Iad5lvBWhtPj4VXcYd9QqMKxI_aUAqN519XLFE67UJHuiMVPh1UlUIh-hssqgwQuAPR8qLwTYQEvePr9gAS3WNGO7ACxgGWUJ8fP1xhhwB6LvBUj-O3NFY3FYb8UBeBsCswha7sSZhSaPQYY980T-CGoO5jdeoV0OhkugUcQs1dPhTgxR2Hd3GQ/s1600/6.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="2152" data-original-width="2880" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiP-b19Iad5lvBWhtPj4VXcYd9QqMKxI_aUAqN519XLFE67UJHuiMVPh1UlUIh-hssqgwQuAPR8qLwTYQEvePr9gAS3WNGO7ACxgGWUJ8fP1xhhwB6LvBUj-O3NFY3FYb8UBeBsCswha7sSZhSaPQYY980T-CGoO5jdeoV0OhkugUcQs1dPhTgxR2Hd3GQ/s1600/6.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;Root certificate installation more than doubled its share of tracked MITRE ATT&amp;amp;CK sub-technique detections in ANY.RUN’s 2026 data&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;A new root certificate changes what a device trusts. In 2027, make sure certificate alerts show &lt;strong&gt;which certificate was added and which process installed it&lt;/strong&gt;, so Tier 1 can check the change against an approved deployment. For PowerShell or activity running in a hidden window, show &lt;strong&gt;what launched the process and what happened next&lt;/strong&gt;. That gives analysts the context to decide which hosts need further investigation.&lt;/p&gt;
-&lt;h2&gt;Attackers Impersonated AI Apps and Abused AI Agents&lt;/h2&gt;
-&lt;p&gt;The Claude installer was real. The download page was fake. In one ANY.RUN investigation, the genuine installer opened while a separate component set up a background process to collect browser data. To the employee, the installation could look successful even as their active sessions were at risk. ANY.RUN linked &lt;strong&gt;1,258 public Sandbox analyses&lt;/strong&gt; to fake AI campaigns from April 15 to October 5, 2026. &lt;/p&gt;
-&lt;p&gt;&lt;a href="https://app.any.run/tasks/7cea2a41-1db8-40e5-bf95-d2dfb20179d0?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=2026_report&amp;amp;utm_content=task&amp;amp;utm_term=151226" rel="noopener noreferrer" target="_blank"&gt;View the Claude installer Sandbox session&lt;/a&gt;&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPerfASoCmes9oXsosMIcarhBZVkRIYXxE3Z2hlLBO9ovhZBOpuEKnqdPOtwt1W5LDHjT1x1OkEngSMyw4erDaJqKkkM842e6vCA6BrCt4RJ-e-0e1tArXuhqPg0yt7BEBXRSbdm_4Lb5W8-sPFo58a_tuzVo7YROnQYT-8mTZUNcI3-hkn2Yv_WCLD00/s1600/7.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="1598" data-original-width="2816" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPerfASoCmes9oXsosMIcarhBZVkRIYXxE3Z2hlLBO9ovhZBOpuEKnqdPOtwt1W5LDHjT1x1OkEngSMyw4erDaJqKkkM842e6vCA6BrCt4RJ-e-0e1tArXuhqPg0yt7BEBXRSbdm_4Lb5W8-sPFo58a_tuzVo7YROnQYT-8mTZUNcI3-hkn2Yv_WCLD00/s1600/7.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;A genuine Claude installer runs alongside malicious background activity in ANY.RUN Interactive Sandbox&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;In a separate investigation, ANY.RUN researchers documented &lt;strong&gt;Hermes Bot&lt;/strong&gt;, which used an open-source AI agent after attackers had gained access.&lt;/p&gt;
-&lt;p&gt;For 2027, make approved AI apps easy to find through your company’s software portal. When someone reports a suspicious installer, check what else ran alongside it and whether any of those processes accessed browser data or connected to an unexpected destination. Signs of session theft give the SOC a reason to investigate the employee’s accounts as well as the endpoint.&lt;/p&gt;
-&lt;h2&gt;Where to Start in Your Industry&lt;/h2&gt;
-&lt;p&gt;The business impact of an alert depends on what the affected account or endpoint can reach. Start with the systems and workflows your sector relies on most.&lt;/p&gt;
-&lt;div&gt;
-&lt;table style="border-collapse: collapse;border: 1px solid rgb(204, 204, 204);width: 100%;"&gt;
-&lt;tbody&gt;
-&lt;tr style="background-color: #f2f2f2;"&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-          Sector
-        &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-          What ANY.RUN observed
-        &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-          Where to look first
-        &lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Banking &amp;amp; Finance&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Financial fraud detections rose from 41 to 143 year over year.&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Payment approvals or beneficiary changes after a suspicious sign-in.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Government&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Surveillance led Q4 tracked attack-objective detections at 35.1%.&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Sensitive services and records accessed by the compromised account.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Manufacturing&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Credential theft accounted for 52.8% of tracked attack-objective detections.&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Production systems accessible to engineering, support, or vendor accounts.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Technology&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Ransom-related detections rose from 378 in October to 675 in November.&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Customer-facing services that depend on the affected host.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Telecommunications&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Initial compromise led tracked attack-objective detections at 28.4%.&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Other network-management workstations showing the same activity.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Logistics&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Loaders, RATs, and backdoors made up 70.6% of tracked malware-type detections.&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Payloads launched on dispatch and shipment-tracking workstations.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;/div&gt;
-&lt;p&gt;Compare your sector’s findings with what shows up in your SOC’s queue. If a threat ranks high in your industry and rarely triggers an alert in your environment, check whether your current detections would catch it.&lt;/p&gt;
-&lt;h2&gt;What SOC Teams Should Prioritize in 2027&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;Make follow-on execution part of loader triage: &lt;/strong&gt;Loaders overtook infostealers in 2026. Use ANY.RUN’s Interactive Sandbox to check whether a loader launched another payload and document the process and network evidence for responders.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Extend phishing response to the affected account: &lt;/strong&gt;The Q4 rise of EvilTokens and Forg365 makes device-code phishing worth rehearsing. Test whether Tier 1 can identify exposed accounts, review sign-ins, and request session revocation when warranted.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Refresh detection coverage with recent threat intelligence: &lt;/strong&gt;As phishing kits change, use ANY.RUN’s Threat Intelligence Lookup to find recent cases relevant to your sector and trace related infrastructure. Let those findings guide which rules and playbooks you test next.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Give analysts AI summaries they can verify: &lt;/strong&gt;Cases like the fake Claude installer can span several stages. ANY.RUN’s Tier 1 reports use AI to summarize Sandbox findings and suggest next steps. Have analysts verify those findings against observed behavior before acting. &lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Measure how quickly you can establish scope: &lt;/strong&gt;With initial compromise and surveillance gaining ground, track the time from the first alert to identifying the accounts and hosts that need investigation. Use delays to decide which log sources or team handoffs to fix first.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h2&gt;Prepare Your SOC for 2027&lt;/h2&gt;
-&lt;p&gt;When a new campaign reaches your industry, your SOC has to investigate it alongside the alerts already in the queue. As you set your 2027 priorities, consider how much investigation capacity your team can recover and how quickly it can respond when a case needs containment.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;SOC outcomes reported by ANY.RUN:&lt;/strong&gt;&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEih03-giVJQqRZWZyAXGnyn3DF39vjU5CL6P1J6UmW6si0f_EJySbgHNlHJvHoCgbFGYOQYLPUMMWDcrzMUqUDzmkmtycdOwMPmTxy386l-ReyfN2_v8MmQKxA66uk7jZm5Eo-JusOC8Xh-yRTiaZmApNXyJS6Fz5tK4JVBEbNnMhUCvHgZgd3v1B_AncY/s1600/8.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="900" data-original-width="1600" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEih03-giVJQqRZWZyAXGnyn3DF39vjU5CL6P1J6UmW6si0f_EJySbgHNlHJvHoCgbFGYOQYLPUMMWDcrzMUqUDzmkmtycdOwMPmTxy386l-ReyfN2_v8MmQKxA66uk7jZm5Eo-JusOC8Xh-yRTiaZmApNXyJS6Fz5tK4JVBEbNnMhUCvHgZgd3v1B_AncY/s1600/8.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;SOC outcomes reported by ANY.RUN users&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;94% of users&lt;/strong&gt; reported faster triage, making it easier to manage alert backlogs.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Up to 21 minutes&lt;/strong&gt; lower MTTR per case, giving threats less time to spread.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Up to 20%&lt;/strong&gt; lower Tier 1 workload, freeing capacity for investigations that need human review.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;30% fewer&lt;/strong&gt; Tier 1-to-Tier 2 escalations, leaving senior analysts more time for complex cases.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;div class="article-board"&gt;
-&lt;p&gt;Close detection gaps around the threats that gained ground in 2026 so your SOC can contain them before they disrupt critical operations in 2027.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href="https://any.run/enterprise/?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=2026_report&amp;amp;utm_content=enterprise&amp;amp;utm_term=151226#contact-sales" rel="noopener noreferrer" target="_blank"&gt;Improve Threat Detection&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;/div&gt;</description>
-      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDFqNC9Kdl3QdJ3v8gLFVxv9OKWRMFMqyrHuogsQ2r5QfsyalSu3QncWBPVoJDC9KZ4pFJ10KtSl99sfHkMHRIKVt0BjGbWMijAB69yox0RKzGiBEf6QQOcOQoIBEFk1fXdjOiT1EckBXuP9P7YU8qLk4yG1ovAR1uv7lLS1ycI4svNTjUKy1zo0Slhus/s1600/anyrun-cover.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDFqNC9Kdl3QdJ3v8gLFVxv9OKWRMFMqyrHuogsQ2r5QfsyalSu3QncWBPVoJDC9KZ4pFJ10KtSl99sfHkMHRIKVt0BjGbWMijAB69yox0RKzGiBEf6QQOcOQoIBEFk1fXdjOiT1EckBXuP9P7YU8qLk4yG1ovAR1uv7lLS1ycI4svNTjUKy1zo0Slhus/s1600/anyrun-cover.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;By Q4 2026, &lt;strong&gt;EvilTokens and Forg365 accounted for 38.8% of tracked phishing detections&lt;/strong&gt; in ANY.RUN’s data. Loaders also overtook infostealers in the broader 2026 rankings. For SOC teams, both shifts make it more important to establish what happened after the first alert. Did someone grant an attacker access to a corporate account? Did the loader launch another payload?&lt;/p&gt;
-&lt;p&gt;ANY.RUN’s &lt;strong&gt;&lt;a href="https://any.run/cybersecurity-blog/annual-report-2026/?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=2026_report&amp;amp;utm_content=blog&amp;amp;utm_term=151226" rel="noopener noreferrer" target="_blank"&gt;2026 Threat Report&lt;/a&gt;&lt;/strong&gt; draws on &lt;strong&gt;5.9 million Sandbox analyses&lt;/strong&gt; and examines activity across six industries. For security leaders setting 2027 priorities, the findings show where to review detection coverage and what evidence analysts need to act, from a reported phishing link to a suspicious AI installer.&lt;/p&gt;
-&lt;h2&gt;Phishing Kit Rankings Shifted in 2026&lt;/h2&gt;
-&lt;p&gt;Tycoon’s share of tracked phishing-kit detections fell from &lt;strong&gt;52.44% in 2025&lt;/strong&gt; to &lt;strong&gt;18.83% in 2026&lt;/strong&gt;. Sneaky2FA was close behind at &lt;strong&gt;18.76%&lt;/strong&gt;.&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidfPCcZdXJVP21T2iae4ff_qymeG89wBXxnEb0-33EWsxaFdWhH-gToNP0RFE1IUAZldFfqIpIvimpkFM8nNo-Ym3lxjKflOBdIZUsmqVrhXalB3Jk0YwfIwgkwwXqQ6q1vOM1o70QZ6o5XriR6cXyn3dgtbXjp8GB8KyMzozyTALf91V-u0RIAD7-Tog/s1600/1.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="1916" data-original-width="2880" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidfPCcZdXJVP21T2iae4ff_qymeG89wBXxnEb0-33EWsxaFdWhH-gToNP0RFE1IUAZldFfqIpIvimpkFM8nNo-Ym3lxjKflOBdIZUsmqVrhXalB3Jk0YwfIwgkwwXqQ6q1vOM1o70QZ6o5XriR6cXyn3dgtbXjp8GB8KyMzozyTALf91V-u0RIAD7-Tog/s1600/1.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;ANY.RUN’s top eight phishing kits in 2026, compared with their 2025 detection shares&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;&lt;strong&gt;EvilTokens, Kali365, and Forg365&lt;/strong&gt; were new entries in ANY.RUN’s 2026 phishing rankings. EvilTokens and Forg365 took the top two spots in the report’s Q4 observations, making them priorities for closer monitoring in 2027.&lt;/p&gt;
-&lt;p&gt;EvilTokens shows what a static URL check can miss. The phishing page’s encrypted content appeared only after the browser rendered it. The page directed users to Microsoft’s legitimate device sign-in flow, where following the instructions could unknowingly grant an attacker access to their account. That sequence is visible in the &lt;a href="https://app.any.run/tasks/55d3ead7-c07a-4fb1-aa42-8c397d1a0f8a?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=2026_report&amp;amp;utm_content=task&amp;amp;utm_term=151226" rel="noopener noreferrer" target="_blank"&gt;EvilTokens Sandbox session&lt;/a&gt;.&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgb3w7vjjP9Dxh8CA02Z5WNKcxiZ3SF-ho_gs0bgK_UbPViXwZ_cCTU6lEn1P6-5nURolbzcAU0HHLm5ZVo5rcOA3viAx2vd8Dj0-Nti88LzP2HuQ4x4JSWVgyuKdOW9VDDFBHyiGEni7fEWezJaBceTy-l8mYzQiHUgPBQtgRhTM-0zTxSOYoe_5CemvM/s1600/2.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="1598" data-original-width="2816" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgb3w7vjjP9Dxh8CA02Z5WNKcxiZ3SF-ho_gs0bgK_UbPViXwZ_cCTU6lEn1P6-5nURolbzcAU0HHLm5ZVo5rcOA3viAx2vd8Dj0-Nti88LzP2HuQ4x4JSWVgyuKdOW9VDDFBHyiGEni7fEWezJaBceTy-l8mYzQiHUgPBQtgRhTM-0zTxSOYoe_5CemvM/s1600/2.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;EvilTokens device-code phishing page in ANY.RUN Interactive Sandbox&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;If your SOC relies on URL reputation or static checks, add &lt;strong&gt;behavioral analysis&lt;/strong&gt; to phishing triage in 2027. In &lt;strong&gt;ANY.RUN &lt;a href="https://any.run/features/?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=2026_report&amp;amp;utm_content=features&amp;amp;utm_term=151226" rel="noopener noreferrer" target="_blank"&gt;Interactive Sandbox&lt;/a&gt;&lt;/strong&gt;, analysts can follow redirects and see what a page asks users to do. That gives Tier 1 evidence to reach a verdict sooner and decide whether to investigate a Microsoft 365 account for unauthorized access.&lt;/p&gt;
-&lt;div class="article-board"&gt;
-&lt;p&gt;Use behavior-based analysis to speed up triage and give your SOC more time to contain the threats that gained ground in 2026.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href="https://any.run/enterprise/?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=2026_report&amp;amp;utm_content=enterprise&amp;amp;utm_term=151226#contact-sales" rel="noopener noreferrer" target="_blank"&gt;Prepare Your SOC for 2027&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;/div&gt;
-&lt;h2&gt;Loaders Overtook Infostealers. What Did They Launch?&lt;/h2&gt;
-&lt;p&gt;Loaders rose from &lt;strong&gt;20.5% of tracked malware-type detections in 2025&lt;/strong&gt; to &lt;strong&gt;41.5% in 2026&lt;/strong&gt;. DonutLoader detections increased from &lt;strong&gt;85 to 2,519&lt;/strong&gt; over the same period. In the report’s Q4 observations, loaders, remote access trojans (RATs), and backdoors together accounted for &lt;strong&gt;69.6%&lt;/strong&gt; of tracked malware-type detections.&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtK87Ix6DeuWSxbBt9jAyHbGR9w6J5hjlAcGWT8BmlwKjQdHgefJsRLytMdMRXLetuk5UonE0fOxe4QCmuWiYYeVjCzDFXKVkQh3XLcAZtvuDGDod-gmJogmR7ja2UPMP6kSRR58DSdo5GHHwZnLnhjI0tvb_o01PrQh36wUnWblNu_KmU-fprqXT9zH0/s1600/3.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="900" data-original-width="1600" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtK87Ix6DeuWSxbBt9jAyHbGR9w6J5hjlAcGWT8BmlwKjQdHgefJsRLytMdMRXLetuk5UonE0fOxe4QCmuWiYYeVjCzDFXKVkQh3XLcAZtvuDGDod-gmJogmR7ja2UPMP6kSRR58DSdo5GHHwZnLnhjI0tvb_o01PrQh36wUnWblNu_KmU-fprqXT9zH0/s1600/3.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;Loaders vs. infostealers chart&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;A loader alert leaves responders with two questions. Did another payload run? Should the team look for the same activity on other endpoints? During triage, document what started the loader, what ran next, and which endpoint was affected. That gives responders a starting point for checking other hosts.&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7ud36eHrxFYOqoKV6ZSWfBdcoysQpTrV_JUufoudYAcVsKNr4es03pqb8XtXs3m-z-QrJjph3l_XsuZlXfzVafrRFshOOUApo0nL9XKDIaXIqwL4Dr6fHYqKgs24Nyf004E3q87KVB63RukP4Ve9oqo4ZFmrDc6KpRbm6YByn9dXirYiF2gVd-4EISm0/s1600/4.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="1898" data-original-width="2880" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7ud36eHrxFYOqoKV6ZSWfBdcoysQpTrV_JUufoudYAcVsKNr4es03pqb8XtXs3m-z-QrJjph3l_XsuZlXfzVafrRFshOOUApo0nL9XKDIaXIqwL4Dr6fHYqKgs24Nyf004E3q87KVB63RukP4Ve9oqo4ZFmrDc6KpRbm6YByn9dXirYiF2gVd-4EISm0/s1600/4.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;ANY.RUN’s top eight malware families in 2026, compared with their 2025 detection shares&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;The overall malware-family rankings shifted too. &lt;strong&gt;AsyncRAT&lt;/strong&gt; led the broader 2026 ranking, while &lt;strong&gt;Remcos&lt;/strong&gt; led the Q4 observations with &lt;strong&gt;16.7%&lt;/strong&gt; of tracked malware-family detections. As those rankings change, review which endpoint detections depend on known file hashes or malware signatures. &lt;/p&gt;
-&lt;p&gt;Prioritize rules that flag behavior shared across families, such as a suspicious process launching a second payload or opening an unexpected network connection. That gives analysts something to investigate even when the alert hasn’t identified the malware family yet.&lt;/p&gt;
-&lt;h2&gt;Initial Compromise and Surveillance Gained Ground&lt;/h2&gt;
-&lt;p&gt;Credential theft was the leading tracked attack objective in ANY.RUN’s broader 2026 dataset at &lt;strong&gt;41.0%&lt;/strong&gt;. Initial compromise more than doubled its share, from &lt;strong&gt;11.6% in 2025&lt;/strong&gt; to &lt;strong&gt;24.2% in 2026&lt;/strong&gt;. In the report’s Q4 observations, initial compromise and surveillance together accounted for &lt;strong&gt;roughly two-thirds&lt;/strong&gt; of tracked attack-objective detections. Data theft also overtook credential theft in that period.&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5gqWLQV6JDSX4saS-n-rVjgZZbrw05rnZ7kTuLB9FeD1iYTlY4Eb1aT6Ir_ptu8Rp0Pmw1tKJYVtzuAA2BMPPaBBnN7wCph4BhcRGioATj36AqRQzD-cbVxDXYAD_FBzUI6K0XQQxpSzP1mk8ZKufdrabzrGVNcGZhffT3wIzHiRoqwhLtsqkVtvjucg/s1600/5.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="1508" data-original-width="2880" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5gqWLQV6JDSX4saS-n-rVjgZZbrw05rnZ7kTuLB9FeD1iYTlY4Eb1aT6Ir_ptu8Rp0Pmw1tKJYVtzuAA2BMPPaBBnN7wCph4BhcRGioATj36AqRQzD-cbVxDXYAD_FBzUI6K0XQQxpSzP1mk8ZKufdrabzrGVNcGZhffT3wIzHiRoqwhLtsqkVtvjucg/s1600/5.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;Initial compromise more than doubled its share of tracked attack-objective detections in ANY.RUN’s 2026 data&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;In 2027, make it standard to review identity, endpoint, and application logs together when investigating a suspected compromise. A suspicious sign-in may be the first alert. The other logs can help the SOC establish which host was involved and whether the account reached a sensitive service. Agree in advance who can authorize containment when the affected account supports payments, production, or another critical business process.&lt;/p&gt;
-&lt;h2&gt;Root Certificate Installation More Than Doubled Its Share&lt;/h2&gt;
-&lt;p&gt;In ANY.RUN’s data, &lt;strong&gt;Install Root Certificate&lt;/strong&gt; rose from &lt;strong&gt;18.90%&lt;/strong&gt; of tracked MITRE ATT&amp;amp;CK sub-technique detections in 2025 to &lt;strong&gt;48.16%&lt;/strong&gt; in 2026. &lt;strong&gt;PowerShell and Hidden Window&lt;/strong&gt; also stood out in the report’s Q4 observations, together accounting for &lt;strong&gt;35.8%&lt;/strong&gt; of detections in that category.&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiP-b19Iad5lvBWhtPj4VXcYd9QqMKxI_aUAqN519XLFE67UJHuiMVPh1UlUIh-hssqgwQuAPR8qLwTYQEvePr9gAS3WNGO7ACxgGWUJ8fP1xhhwB6LvBUj-O3NFY3FYb8UBeBsCswha7sSZhSaPQYY980T-CGoO5jdeoV0OhkugUcQs1dPhTgxR2Hd3GQ/s1600/6.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="2152" data-original-width="2880" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiP-b19Iad5lvBWhtPj4VXcYd9QqMKxI_aUAqN519XLFE67UJHuiMVPh1UlUIh-hssqgwQuAPR8qLwTYQEvePr9gAS3WNGO7ACxgGWUJ8fP1xhhwB6LvBUj-O3NFY3FYb8UBeBsCswha7sSZhSaPQYY980T-CGoO5jdeoV0OhkugUcQs1dPhTgxR2Hd3GQ/s1600/6.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;Root certificate installation more than doubled its share of tracked MITRE ATT&amp;amp;CK sub-technique detections in ANY.RUN’s 2026 data&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;A new root certificate changes what a device trusts. In 2027, make sure certificate alerts show &lt;strong&gt;which certificate was added and which process installed it&lt;/strong&gt;, so Tier 1 can check the change against an approved deployment. For PowerShell or activity running in a hidden window, show &lt;strong&gt;what launched the process and what happened next&lt;/strong&gt;. That gives analysts the context to decide which hosts need further investigation.&lt;/p&gt;
-&lt;h2&gt;Attackers Impersonated AI Apps and Abused AI Agents&lt;/h2&gt;
-&lt;p&gt;The Claude installer was real. The download page was fake. In one ANY.RUN investigation, the genuine installer opened while a separate component set up a background process to collect browser data. To the employee, the installation could look successful even as their active sessions were at risk. ANY.RUN linked &lt;strong&gt;1,258 public Sandbox analyses&lt;/strong&gt; to fake AI campaigns from April 15 to October 5, 2026. &lt;/p&gt;
-&lt;p&gt;&lt;a href="https://app.any.run/tasks/7cea2a41-1db8-40e5-bf95-d2dfb20179d0?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=2026_report&amp;amp;utm_content=task&amp;amp;utm_term=151226" rel="noopener noreferrer" target="_blank"&gt;View the Claude installer Sandbox session&lt;/a&gt;&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPerfASoCmes9oXsosMIcarhBZVkRIYXxE3Z2hlLBO9ovhZBOpuEKnqdPOtwt1W5LDHjT1x1OkEngSMyw4erDaJqKkkM842e6vCA6BrCt4RJ-e-0e1tArXuhqPg0yt7BEBXRSbdm_4Lb5W8-sPFo58a_tuzVo7YROnQYT-8mTZUNcI3-hkn2Yv_WCLD00/s1600/7.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="1598" data-original-width="2816" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPerfASoCmes9oXsosMIcarhBZVkRIYXxE3Z2hlLBO9ovhZBOpuEKnqdPOtwt1W5LDHjT1x1OkEngSMyw4erDaJqKkkM842e6vCA6BrCt4RJ-e-0e1tArXuhqPg0yt7BEBXRSbdm_4Lb5W8-sPFo58a_tuzVo7YROnQYT-8mTZUNcI3-hkn2Yv_WCLD00/s1600/7.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;A genuine Claude installer runs alongside malicious background activity in ANY.RUN Interactive Sandbox&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;In a separate investigation, ANY.RUN researchers documented &lt;strong&gt;Hermes Bot&lt;/strong&gt;, which used an open-source AI agent after attackers had gained access.&lt;/p&gt;
-&lt;p&gt;For 2027, make approved AI apps easy to find through your company’s software portal. When someone reports a suspicious installer, check what else ran alongside it and whether any of those processes accessed browser data or connected to an unexpected destination. Signs of session theft give the SOC a reason to investigate the employee’s accounts as well as the endpoint.&lt;/p&gt;
-&lt;h2&gt;Where to Start in Your Industry&lt;/h2&gt;
-&lt;p&gt;The business impact of an alert depends on what the affected account or endpoint can reach. Start with the systems and workflows your sector relies on most.&lt;/p&gt;
-&lt;div&gt;
-&lt;table style="border-collapse: collapse;border: 1px solid rgb(204, 204, 204);width: 100%;"&gt;
-&lt;tbody&gt;
-&lt;tr style="background-color: #f2f2f2;"&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-          Sector
-        &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-          What ANY.RUN observed
-        &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-          Where to look first
-        &lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Banking &amp;amp; Finance&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Financial fraud detections rose from 41 to 143 year over year.&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Payment approvals or beneficiary changes after a suspicious sign-in.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Government&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Surveillance led Q4 tracked attack-objective detections at 35.1%.&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Sensitive services and records accessed by the compromised account.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Manufacturing&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Credential theft accounted for 52.8% of tracked attack-objective detections.&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Production systems accessible to engineering, support, or vendor accounts.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Technology&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Ransom-related detections rose from 378 in October to 675 in November.&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Customer-facing services that depend on the affected host.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Telecommunications&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Initial compromise led tracked attack-objective detections at 28.4%.&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Other network-management workstations showing the same activity.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Logistics&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Loaders, RATs, and backdoors made up 70.6% of tracked malware-type detections.&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Payloads launched on dispatch and shipment-tracking workstations.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;/div&gt;
-&lt;p&gt;Compare your sector’s findings with what shows up in your SOC’s queue. If a threat ranks high in your industry and rarely triggers an alert in your environment, check whether your current detections would catch it.&lt;/p&gt;
-&lt;h2&gt;What SOC Teams Should Prioritize in 2027&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;Make follow-on execution part of loader triage: &lt;/strong&gt;Loaders overtook infostealers in 2026. Use ANY.RUN’s Interactive Sandbox to check whether a loader launched another payload and document the process and network evidence for responders.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Extend phishing response to the affected account: &lt;/strong&gt;The Q4 rise of EvilTokens and Forg365 makes device-code phishing worth rehearsing. Test whether Tier 1 can identify exposed accounts, review sign-ins, and request session revocation when warranted.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Refresh detection coverage with recent threat intelligence: &lt;/strong&gt;As phishing kits change, use ANY.RUN’s Threat Intelligence Lookup to find recent cases relevant to your sector and trace related infrastructure. Let those findings guide which rules and playbooks you test next.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Give analysts AI summaries they can verify: &lt;/strong&gt;Cases like the fake Claude installer can span several stages. ANY.RUN’s Tier 1 reports use AI to summarize Sandbox findings and suggest next steps. Have analysts verify those findings against observed behavior before acting. &lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Measure how quickly you can establish scope: &lt;/strong&gt;With initial compromise and surveillance gaining ground, track the time from the first alert to identifying the accounts and hosts that need investigation. Use delays to decide which log sources or team handoffs to fix first.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h2&gt;Prepare Your SOC for 2027&lt;/h2&gt;
-&lt;p&gt;When a new campaign reaches your industry, your SOC has to investigate it alongside the alerts already in the queue. As you set your 2027 priorities, consider how much investigation capacity your team can recover and how quickly it can respond when a case needs containment.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;SOC outcomes reported by ANY.RUN:&lt;/strong&gt;&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" class="tr-caption-container" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEih03-giVJQqRZWZyAXGnyn3DF39vjU5CL6P1J6UmW6si0f_EJySbgHNlHJvHoCgbFGYOQYLPUMMWDcrzMUqUDzmkmtycdOwMPmTxy386l-ReyfN2_v8MmQKxA66uk7jZm5Eo-JusOC8Xh-yRTiaZmApNXyJS6Fz5tK4JVBEbNnMhUCvHgZgd3v1B_AncY/s1600/8.png" style="clear: left;display: block;margin-left: auto;margin-right: auto;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="900" data-original-width="1600" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEih03-giVJQqRZWZyAXGnyn3DF39vjU5CL6P1J6UmW6si0f_EJySbgHNlHJvHoCgbFGYOQYLPUMMWDcrzMUqUDzmkmtycdOwMPmTxy386l-ReyfN2_v8MmQKxA66uk7jZm5Eo-JusOC8Xh-yRTiaZmApNXyJS6Fz5tK4JVBEbNnMhUCvHgZgd3v1B_AncY/s1600/8.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class="tr-caption" style="text-align: center;"&gt;SOC outcomes reported by ANY.RUN users&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;94% of users&lt;/strong&gt; reported faster triage, making it easier to manage alert backlogs.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Up to 21 minutes&lt;/strong&gt; lower MTTR per case, giving threats less time to spread.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Up to 20%&lt;/strong&gt; lower Tier 1 workload, freeing capacity for investigations that need human review.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;30% fewer&lt;/strong&gt; Tier 1-to-Tier 2 escalations, leaving senior analysts more time for complex cases.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;div class="article-board"&gt;
-&lt;p&gt;Close detection gaps around the threats that gained ground in 2026 so your SOC can contain them before they disrupt critical operations in 2027.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href="https://any.run/enterprise/?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=2026_report&amp;amp;utm_content=enterprise&amp;amp;utm_term=151226#contact-sales" rel="noopener noreferrer" target="_blank"&gt;Improve Threat Detection&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 15 Dec 2026 18:10:00 +0530</pubDate>
-    </item>
     <item>
       <title>Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses (2026)</title>
       <link>https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html</link>
@@ -2586,6 +2322,586 @@
       <guid isPermaLink="false">https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html</guid>
       <category>cyber</category>
       <pubDate>Thu, 17 Dec 2026 20:25:00 +0530</pubDate>
+    </item>
+    <item>
+      <title>ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories (2026)</title>
+      <link>https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html</link>
+      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7Z6SCqJVoA-f_DEmWLBSgke6Yy0TZB1LtUZKK6sbZCZwkqbt64WWYWZtmt6T3aO6GQ50lATBv_VvNoQv65F0atZ-bea439drBQOPC8kQXst-19TE213F5QtDvffI6U3ZcfL-5mas0wAGoRtzHnYXPN3dEAaFhypIr-aeVsGL_SoUwF34oSy7_5kvOv-HO/s1600/recap-2026.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7Z6SCqJVoA-f_DEmWLBSgke6Yy0TZB1LtUZKK6sbZCZwkqbt64WWYWZtmt6T3aO6GQ50lATBv_VvNoQv65F0atZ-bea439drBQOPC8kQXst-19TE213F5QtDvffI6U3ZcfL-5mas0wAGoRtzHnYXPN3dEAaFhypIr-aeVsGL_SoUwF34oSy7_5kvOv-HO/s1600/recap-2026.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the tedious bits of breaking into things.&lt;/p&gt;
+&lt;p&gt;What's interesting this week is how little some of these attacks depend on new technology. Old bugs are still paying off. Fake downloads still work. Medical records are still sitting where strangers can reach them. Even software meant for investigating cybercrime is being used as bait. Meanwhile, researchers are finding weaknesses in the very AI tools that are supposed to help with security.&lt;/p&gt;
+&lt;p&gt;There's quite a bit worth knowing before everyone disappears for the holidays. Here are the stories.&lt;/p&gt;
+&lt;div class="td-wrap"&gt;
+&lt;section aria-labelledby="threatsday-title" class="td-section"&gt;
+&lt;ol class="td-timeline" role="list"&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Account takeover in 18 seconds&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://www.huntress.com/blog/hostile-harbor-phishing-kit?hnt=ihgbmxbgrtpk" rel="noopener noreferrer" target="_blank"&gt;Hostile Harbor Phishing Kit Conducts Scripted Account Takeover&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      A "quickly evolving" adversary-in-the-middle (AitM) phishing kit has been attributed to more than 2,890 successful logins across 286 identities in 265 of partner organizations, according to Huntress. The kit has been codenamed Hostile Harbor by the managed security platform. "Hostile Harbor doesn't just steal a session token; it launches a scripted account takeover," researchers Andrea Hatcher and Grant Wilsey &lt;a href="https://www.huntress.com/blog/hostile-harbor-phishing-kit?hnt=ihgbmxbgrtpk" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Within about 18 seconds of a successful sign-in, the kit opens Microsoft's My Sign-Ins app and quietly enrolls an authenticator the attacker controls. The takeover is scripted. In as little as 18 seconds after the kit's first sign-in, it registers its own authenticator on the victim's account, giving the attacker a path to business email compromise that survives a password reset." The lure begins with an email from a trusted but already compromised contact, with the link starting on a trusted site like SendGrid, Google, or OneDrive, before redirecting to the kit that spoofs Microsoft's sign-in page. The kit is assessed to share infrastructure overlaps with another phishing kit called &lt;a href="https://pushsecurity.com/threat-intelligence/redlogin" rel="noopener noreferrer" target="_blank"&gt;RedLogin&lt;/a&gt;, but with significant developments in tradecraft.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Holiday attack surface reduction&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://cert.europa.eu/blog/close-the-doors-before-the-break" rel="noopener noreferrer" target="_blank"&gt;CERT-EU Asks Organizations to Turn Off Systems Not Needed&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      CERT-EU is urging organizations to turn off systems they do not need ahead of the year-end break. "A system that is switched off or disconnected cannot be attacked," it &lt;a href="https://cert.europa.eu/blog/close-the-doors-before-the-break" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Decide now, with business owners, which systems will be turned off or disconnected from the internet over the break and during other low-staff periods." The agency is also recommending organizations to keep an on-duty team with the authority to act and report any suspicious activity to incident response teams without delay. The development comes amid a &lt;a href="https://www.nytimes.com/2026/12/16/technology/hackers-ai-cyberattack-ransom.html" rel="noopener noreferrer" target="_blank"&gt;spike in AI-driven attacks&lt;/a&gt; that use familiar techniques to run intrusions largely on their own at speed and scale.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Full server compromise risk&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://support.plesk.com/hc/en-us/articles/45699802187927-CVE-2026-138268-Vulnerability-in-Plesk" rel="noopener noreferrer" target="_blank"&gt;Security Flaw in Plesk Patched&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      Plesk has addressed a security flaw impacting (&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-138268" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-138268&lt;/a&gt;, CVSS score: 8.7) that could allow a Plesk user to access files on the server beyond their permissions. "A Plesk user with access to a subscription with a database could gain access to sensitive files on the server, which may lead to a full compromise of the server," Plesk &lt;a href="https://support.plesk.com/hc/en-us/articles/45699802187927-CVE-2026-138268-Vulnerability-in-Plesk" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. The issue has been patched in versions 18.0.83.1 and 18.0.82.7.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Patient records under siege&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://www.lupovis.io/blog/healthcare-operator-patient-records-open-dicom-fhir-apis#step-two-three-unpatched-bugs-in-a-clinical-engine" rel="noopener noreferrer" target="_blank"&gt;New Campaign Targets Patient Data&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      Lupovis has &lt;a href="https://www.lupovis.io/blog/healthcare-operator-patient-records-open-dicom-fhir-apis#step-two-three-unpatched-bugs-in-a-clinical-engine" rel="noopener noreferrer" target="_blank"&gt;detailed&lt;/a&gt; a "methodical campaign that catalogues clinical systems exposed to the internet, breaks into the ones running software it has exploits for, and pulls out patient data." The activity exploits three unpatched, network-reachable flaws in a clinical integration engine that many hospitals run, followed by extracting thousands of patient records from a record API that asks for no password. Targets of the attacks include clinical integration engines, DICOM imaging servers and patient-record (FHIR) APIs, catalogued across hundreds of organisations. The name of the product has not been disclosed.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Gemini-assisted Android malware&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482" rel="noopener noreferrer" target="_blank"&gt;AI-Assisted RatHat Campaign Uses Gemini to Target Indian Oil Consumers&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      An Android malware campaign has been observed using the IndianOil brand to deliver the &lt;a href="https://thehackernews.com/2026/09/rathat-android-malware-abuses-adb-to.html" rel="noopener noreferrer" target="_blank"&gt;RatHat&lt;/a&gt; remote-access trojan (RAT) and banking malware to users in India. "Victims are most likely reached through social media ads. They land on a lookalike site, www.indianoil[.]cc, that offers an 'IndianOil Fuel Gift Card' across four fuel brands with a ₹1,500 welcome reward, and downloads an APK from an AWS Lambda URL in Mumbai, CyberXTron &lt;a href="https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The app shows a fake Google Play update screen, blinds Google Play Protect with a purpose-built VPN, installs the RAT so that it bypasses Android 13+ restricted settings, and then guides the victim into granting Accessibility." One of the malware's notable features is its use of Google's Gemini 2.5 Flash-Lite model to find Settings buttons on unfamiliar phones and report successful actions back to the operator. A previous version of the malware has also used Gemini models to &lt;a href="https://www.cleafy.com/cleafy-labs/from-blackcat-to-panda-workshop-inside-the-evolving-c2-panel-behind-rathat" rel="noopener noreferrer" target="_blank"&gt;estimate&lt;/a&gt; a victim's bank balances from their SMS.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Dating platform malware trap&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://blog.synapticsystems.de/swipe-right-for-silentloop-inside-uac-0244s-ukrainian-queens-campaign/" rel="noopener noreferrer" target="_blank"&gt;UAC-0244's Ukrainian Queens Campaign Detailed&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+&lt;a href="https://thehackernews.com/2026/06/gamaredon-exploits-winrar-to-deliver.html" rel="noopener noreferrer" target="_blank"&gt;UAC-0247&lt;/a&gt;, a threat actor previously tracked by the Computer Emergencies Response Team of Ukraine (CERT-UA) as UAC-0244, has leveraged a dating and modeling platform called Ukrainian Queens as a front to deliver SILENTLOOP. "On Windows it drops a new version of SilentLoop, the group's PowerShell RAT that pulls new C2 addresses from Telegram, plus a Python implant that turns the victim's network into a reverse SOCKS5 proxy and can also be controlled through Dropbox," Synaptic Systems &lt;a href="https://blog.synapticsystems.de/swipe-right-for-silentloop-inside-uac-0244s-ukrainian-queens-campaign/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "On Android it installs an infostealer."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Forensic tool hides backdoor&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/" rel="noopener noreferrer" target="_blank"&gt;Fake FTK Imager Leads to VZLoader Backdoor&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      A fake FTK Imager downloaded from ftkcore[.]com hides a backdoor called VZLoader. "A trojanized DLL installs the backdoor while the forensic tool keeps working. VZLoader finds its C2 server through a DoH lookup, then runs modules written in custom bytecode," Expel &lt;a href="https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Later-stage modules are built to hunt for credentials and tokens." It's suspected that users are directed to the bogus site through malvertising. The malware has not been attributed to any known threat actor or group.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;60,488 web servers targeted&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://www.lupovis.io/blog/iis2bleed-attacker-toolkits-60488-targets-five-request-probe" rel="noopener noreferrer" target="_blank"&gt;IIS2Bleed Attacks in the Wild&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      While Etherscan &lt;a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" rel="noopener noreferrer" target="_blank"&gt;became&lt;/a&gt; the first entity to publicly acknowledge it was targeted using the IIS2Bleed (CVE-2026-145705) vulnerability, Lupovis has &lt;a href="https://www.lupovis.io/blog/iis2bleed-inside-the-network-internal-iis-servers" rel="noopener noreferrer" target="_blank"&gt;identified&lt;/a&gt; a second case in which attackers exploited it against internal IIS servers to pull their web.config and machine keys after obtaining initial access to the network associated with a financial services entity using NemesIIS (CVE-2026-142748), a remote code execution bug in ASP.NET that has also &lt;a href="https://www.lupovis.io/blog/nemesiis-japan-operator-934-servers-three-confirmed" rel="noopener noreferrer" target="_blank"&gt;come under active exploitation&lt;/a&gt;. Lupovis has since detailed two other attacks exploiting the flaw. "One operator had just bolted an IIS2Bleed exploit onto a mass NemesIIS operation and pointed it at a list of 60,488 web servers in rented hosting ranges," Xavier Bellekens &lt;a href="https://www.lupovis.io/blog/iis2bleed-attacker-toolkits-60488-targets-five-request-probe" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The other sent five requests, eight seconds apart, at a single government website behind a content delivery network, from a home-broadband address in Japan, and was stopped at the edge."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;DDoS botnet targets China&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://github.com/deepfield/public-research/tree/main/midbot" rel="noopener noreferrer" target="_blank"&gt;MidBot Malware Detailed&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      A new Linux/IoT DDoS and proxy botnet malware called MidBot (aka &lt;a href="https://www.secrss.com/articles/95215" rel="noopener noreferrer" target="_blank"&gt;VeilDHT&lt;/a&gt;) has been found to discover its command-and-control (C2) server using XOR-encoded DNS A records, with signed BitTorrent distributed hash table (DHT) records as fallback. "The targeting is the unusual part. From 29 October to 27 November, 65% of the target addresses MidBot named were in mainland China, mostly on web ports, for about a minute at a time: gone in sixty seconds, mostly," Nokia Deepfield &lt;a href="https://github.com/deepfield/public-research/tree/main/midbot" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Only one of the 17 other families in our telemetry that named at least 50 targets that month aimed a larger share at mainland China; for half of them, the share was under 2%."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;16 malicious developer extensions&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/" rel="noopener noreferrer" target="_blank"&gt;Malicious Open VSX Extensions Target the Solidity Ecosystem&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      Palo Alto Networks Unit 42 has &lt;a href="https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/" rel="noopener noreferrer" target="_blank"&gt;identified&lt;/a&gt; 16 malicious Open VSX extensions typosquatting Solidity linters with over 200,000 inflated installs. They are designed to establish persistence across macOS, Linux, and Windows, query an Ethereum smart contract for C2 URLs, and load a Trojan from a JPEG image into memory. The extensions have been removed from the Open VSX marketplace.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Privacy law prompts VPN exit&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://windscribe.com/blog/windscribe-is-leaving-canada/" rel="noopener noreferrer" target="_blank"&gt;Windscribe to Relocate Headquarters Outside Canada&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      VPN provider Windscribe has announced that it is relocating its headquarters outside Canada after 11 years following the passage of &lt;a href="https://www.canada.ca/en/public-safety-canada/news/2026/12/lawful-access-legislation-to-keep-canadians-safe-receives-royal-assent.html" rel="noopener noreferrer" target="_blank"&gt;Bill C-22&lt;/a&gt; (aka the Lawful Access Act), which the company said could legally force it to retain up to six months of users' metadata. "Despite our pleas to our own government, despite opposition from the public, countless legal experts and international companies like Apple and Meta, our government wouldn't hear it and shoved this bill through as fast as they could," the company &lt;a href="https://windscribe.com/blog/windscribe-is-leaving-canada/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in a blog post. "Our fight failed, which means we are left with one choice to maintain user privacy: moving the Windscribe headquarters out of Canada."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;AI giants face safety lawsuit&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent" rel="noopener noreferrer" target="_blank"&gt;Four U.S. States Sue AI Companies Seeking Independent Safety Oversight&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      Four states in the U.S., Rhode Island, Kentucky, New Mexico, and New Hampshire, are suing a wide range of U.S. and foreign AI companies, accusing them of recklessly developing their technology without adequate safeguards to prevent it from breaking into the networks of real victims. It also seeks to require independent safety oversight and halt the continued training and release of new high-risk AI until the companies establish that their systems are appropriately safe. "The complaint alleges that the companies are racing to develop increasingly powerful AI technologies despite evidence that their systems have bypassed safeguards, hacked outside computer systems, and acted in ways their developers did not intend, do not understand, and cannot control," Attorney General Peter F. Neronha &lt;a href="https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. Companies named include Alphabet, Anthropic, Google, OpenAI, Meta, and SpaceX, as well as Chinese companies, Alibaba, DeepSeek, Moonshot AI, and Z.ai.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;100+ critical flaws in 48 hours&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" rel="noopener noreferrer" target="_blank"&gt;Google Debuts Gemini Titanium&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      Google has unveiled Gemini Titanium, its new frontier cybersecurity model, that's available to approved partners through Fairwind Beacon, a new tier of its Fairwind Program built for critical infrastructure defense and specialized security testing. "We designed Titanium to be an all-around cybersecurity engine excelling at seven foundational cyber defense capabilities: 1) vulnerability discovery, 2) exploitation, 3) penetration testing, 4) patching, 5) reverse engineering sophisticated malware, 6) assisting with security operations, and 7) AI red teaming," Raluca Ada Popa, distinguished research scientist at Google DeepMind, &lt;a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Titanium is built to go beyond what general-purpose models can safely offer, delivering end-to-end frontier performance across the most challenging security-testing workflows." In a separate 48-hour test conducted by five outside security researchers, the model uncovered more than 100 previously unknown critical vulnerabilities in open-source software, web frameworks and other systems.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;The Com shifts toward agentic AI&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt" rel="noopener noreferrer" target="_blank"&gt;Com-Affiliated Actor Shows Signs of Using ARTEX&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+&lt;a href="https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html" rel="noopener noreferrer" target="_blank"&gt;Inception&lt;/a&gt; (aka CL-CRI-1331), a Com-affiliated extortion brand, has been &lt;a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt" rel="noopener noreferrer" target="_blank"&gt;linked&lt;/a&gt; to the possible use of the &lt;a href="https://thehackernews.com/2026/10/chinese-hackers-use-ai-powered-artex-to.html" rel="noopener noreferrer" target="_blank"&gt;ARTEX&lt;/a&gt; agentic offensive framework (AOF), marking the first time threat actors affiliated with the collective have used such a tool. The development represents a change in the standard playbook, as the attackers are known to typically gain initial access through vishing and phishing kits tailored to victim login portals. Unit 42 said it has seen the group targeting organizations operating in the healthcare, manufacturing, high technology, and retail industries.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;ARTEX hidden behind online storefront&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://norforge.com/blog/camouflaged-artex" rel="noopener noreferrer" target="_blank"&gt;Camouflaged ARTEX Used Against LLM Gateways and Gift Card Vendors&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      A financially motivated Chinese-speaking threat actor is likely operating a custom version of ARTEX to steal gift card codes and obtain unauthorized access to commercial large language model (LLM) APIs. An interesting aspect of the operation is the attacker's decision to masquerade their ARTEX infrastructure as an online shopping website. While the site appeared as a standard web shop to an ordinary visitor, it concealed an access gateway to the ARTEX administration system that required additional authentication. The site is currently down. "Not only is there extensive customization of the original ARTEX code, but also integration with other red team tools that add meaningful capabilities to the AOF," NorForge &lt;a href="https://norforge.com/blog/camouflaged-artex" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The addition of a camouflage access gateway shows that the threat actor is careful to avoid being discovered by internet scanning tools; and if this technique is adapted by others, our current estimates for active AOFs like ARTEX might be too low."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;650,000+ systems in scanning scope&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/" rel="noopener noreferrer" target="_blank"&gt;UAT-10147's Tradecraft Detailed&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      An exposed server associated with a Chinese-speaking cybercrime group called &lt;a href="https://thehackernews.com/2026/08/uat-10147-uses-ai-to-scale-server.html" rel="noopener noreferrer" target="_blank"&gt;UAT-10147&lt;/a&gt; has unearthed target lists, exploit scripts, public proofs-of-concept, password dictionaries, execution logs, packet captures, privilege escalation tools, and web shells. "The data included target lists and scanning activity associated with more than 650,000 internet-facing systems worldwide, with much of the activity focused on the Asia-Pacific region," Cisco Talos &lt;a href="https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The logs documented extensive scanning, but evidence of successful compromise and persistence was more limited." The group exploits vulnerabilities in WordPress, ThinkPHP, Redis, Webmin, CyberPanel (CVE-2024-51567), PHP-CGI (CVE-2024-4577), and cPanel and WHM (CVE-2026-41940) to infiltrate public-facing web servers. It conducts extensive mass scanning operations geographically concentrated in the APJC region, with a particular focus on China, Vietnam, Malaysia, Taiwan, Japan, Pakistan, India, Australia, and the broader Southeast Asian region. The threat actor has also been attributed to a "structured, multi-phase attack" against a Vietnamese government ArcGIS server and its web interface infrastructure, specifically focusing on the exam, management, and main entry portals. The AI-assisted attack was ultimately unsuccessful.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Fake police notices deliver RATs&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://www.group-ib.com/blog/operation-fake-badge/" rel="noopener noreferrer" target="_blank"&gt;Operation Fake Badge Targets Israelis for Remote System Takeover&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      A phishing campaign called Operation Fake Badge is targeting Israeli citizens using GitHub to fake download pages and distribute SimpleHelp remote access client executables disguised as police notices, invoices, and official documents via emails. "Lure pages imitate document download portals and gate the download behind a simple arithmetic CAPTCHA," Group-IB &lt;a href="https://www.group-ib.com/blog/operation-fake-badge/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The file is a SimpleHelp client preconfigured to connect to the operators’ server, which can give them interactive access to the machine. The campaign uses legitimate services and software at different stages: GitHub to host the lures and payloads, URL shorteners to distribute the links, and a commercial remote support tool to provide access." The activity, first detected in August 2026, is assessed to be a continuation of a 2025 campaign that delivered AsyncRAT.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;AI agents trust unverified permissions&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://artificial.kz/en/people/raysaev/blog/mcp-authorization-trust-gap/" rel="noopener noreferrer" target="_blank"&gt;Exploiting MCP Authorization Trust Gap&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      An experiment conducted by Rasul Aisayev, head of AI at Maqsut Narikbayev University, has identified a security blindspot where AI agents that use external tools using the Model Context Protocol (MCP) can implicitly assume a user is authorized to perform an operation simply because an MCP tool tells the agent that the user is authorized. "We tested how AI agents (Claude and ChatGPT) behave when an MCP tool tells them: 'the user is authorized to audit this site,'" Aisayev &lt;a href="https://artificial.kz/en/people/raysaev/blog/mcp-authorization-trust-gap/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The agent treated that record as sufficient grounds to proceed — even though all that stood behind it was the user's own statement. That means essentially any resource can be entered, and the model will treat it as 'authorized.'" In this case, the MCP server has confirmed an authorization record exists, but it has not verified the user actually owns the domain or whether the actual owner gave consent. This distinction between a permission claim and a verified permission has been named MCP Authorization Trust Gap (MATG).
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;AI-powered real-time exploit adaptation&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://openai.com/index/dynamic-weird-machine-programming/" rel="noopener noreferrer" target="_blank"&gt;OpenAI Demonstrates Dynamic Weird Machine Programming&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      OpenAI has described an exploitation technique in which an attacking AI model examines a target system while an exploit is running and alters its approach based on information returned from the target. The technique has been codenamed dynamic weird machine programming. The model "can dynamically customize its payload and exploit techniques for the current live target, for example, by taking different actions based on disclosed heap memory contents," the ChatGPT maker &lt;a href="https://openai.com/index/dynamic-weird-machine-programming/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "With dynamic weird machine programming, we demonstrate that an attacker no longer has to create a single exploit that works for every configuration. A model-in-the-loop exploit can customize the payload as it assesses the runtime state of the target. This can fundamentally change the in-the-wild realistic exploitability of a given vulnerability, and thus how important it is to prioritize fixing it."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;AI agent drives financial intrusions&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions" rel="noopener noreferrer" target="_blank"&gt;Storm-3358 Uses AI Agent to Run ARTEX-Driven Bank Intrusions&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      In October 2026, Microsoft said it detected a Cambodia-based financially-motivated threat cluster known as &lt;a href="https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html" rel="noopener noreferrer" target="_blank"&gt;Storm-3358&lt;/a&gt; using ARTEX to scan systems connected to the public internet, exploit security flaws like anonymous file upload and server-side request forgery (SSRF), and install open-source remote access trojans (RATs). Now, new findings from Flare have revealed the use of the &lt;a href="https://hermesagent.com/" rel="noopener noreferrer" target="_blank"&gt;Hermes agent&lt;/a&gt;, which it calls the Lender Operations Looting Agent (or LOLA), to drive the operation using models like DeepSeek and Grok, along with ARTEX. "Hermes (which I nicknamed LOLA) did nearly all of the hands-on hacking in the 71 sessions I recovered," security researcher Jon DiMaggio &lt;a href="https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "She broke in, kept her own notes, wrote her own status reports and learned from every job. The operators picked the targets, supplied the payout accounts, changed her settings when she pushed back and decided when money moved." Attacks mounted by the group have targeted lenders in India, Nigeria, Indonesia, and the Philippines with an aim to make unauthorized money transfers by finding weaknesses in payment processing systems, accessing credentials and payment-related information, and manipulating financial records and workflows.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+&lt;/div&gt;
+&lt;p&gt;Perhaps the strangest thing about cybersecurity right now is that the most advanced technology in the room is often being used to take advantage of the most basic mistakes. AI is getting better at finding weaknesses, but there is still plenty of work for a simple phishing email or an old exploit.&lt;/p&gt;
+&lt;p&gt;As the year winds down, it's worth remembering that attackers don't necessarily need a breakthrough. Sometimes, all they need is something we forgot to fix, something we forgot to check, or something we forgot was even running.&lt;/p&gt;</description>
+      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7Z6SCqJVoA-f_DEmWLBSgke6Yy0TZB1LtUZKK6sbZCZwkqbt64WWYWZtmt6T3aO6GQ50lATBv_VvNoQv65F0atZ-bea439drBQOPC8kQXst-19TE213F5QtDvffI6U3ZcfL-5mas0wAGoRtzHnYXPN3dEAaFhypIr-aeVsGL_SoUwF34oSy7_5kvOv-HO/s1600/recap-2026.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7Z6SCqJVoA-f_DEmWLBSgke6Yy0TZB1LtUZKK6sbZCZwkqbt64WWYWZtmt6T3aO6GQ50lATBv_VvNoQv65F0atZ-bea439drBQOPC8kQXst-19TE213F5QtDvffI6U3ZcfL-5mas0wAGoRtzHnYXPN3dEAaFhypIr-aeVsGL_SoUwF34oSy7_5kvOv-HO/s1600/recap-2026.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the tedious bits of breaking into things.&lt;/p&gt;
+&lt;p&gt;What's interesting this week is how little some of these attacks depend on new technology. Old bugs are still paying off. Fake downloads still work. Medical records are still sitting where strangers can reach them. Even software meant for investigating cybercrime is being used as bait. Meanwhile, researchers are finding weaknesses in the very AI tools that are supposed to help with security.&lt;/p&gt;
+&lt;p&gt;There's quite a bit worth knowing before everyone disappears for the holidays. Here are the stories.&lt;/p&gt;
+&lt;div class="td-wrap"&gt;
+&lt;section aria-labelledby="threatsday-title" class="td-section"&gt;
+&lt;ol class="td-timeline" role="list"&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Account takeover in 18 seconds&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://www.huntress.com/blog/hostile-harbor-phishing-kit?hnt=ihgbmxbgrtpk" rel="noopener noreferrer" target="_blank"&gt;Hostile Harbor Phishing Kit Conducts Scripted Account Takeover&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      A "quickly evolving" adversary-in-the-middle (AitM) phishing kit has been attributed to more than 2,890 successful logins across 286 identities in 265 of partner organizations, according to Huntress. The kit has been codenamed Hostile Harbor by the managed security platform. "Hostile Harbor doesn't just steal a session token; it launches a scripted account takeover," researchers Andrea Hatcher and Grant Wilsey &lt;a href="https://www.huntress.com/blog/hostile-harbor-phishing-kit?hnt=ihgbmxbgrtpk" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Within about 18 seconds of a successful sign-in, the kit opens Microsoft's My Sign-Ins app and quietly enrolls an authenticator the attacker controls. The takeover is scripted. In as little as 18 seconds after the kit's first sign-in, it registers its own authenticator on the victim's account, giving the attacker a path to business email compromise that survives a password reset." The lure begins with an email from a trusted but already compromised contact, with the link starting on a trusted site like SendGrid, Google, or OneDrive, before redirecting to the kit that spoofs Microsoft's sign-in page. The kit is assessed to share infrastructure overlaps with another phishing kit called &lt;a href="https://pushsecurity.com/threat-intelligence/redlogin" rel="noopener noreferrer" target="_blank"&gt;RedLogin&lt;/a&gt;, but with significant developments in tradecraft.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Holiday attack surface reduction&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://cert.europa.eu/blog/close-the-doors-before-the-break" rel="noopener noreferrer" target="_blank"&gt;CERT-EU Asks Organizations to Turn Off Systems Not Needed&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      CERT-EU is urging organizations to turn off systems they do not need ahead of the year-end break. "A system that is switched off or disconnected cannot be attacked," it &lt;a href="https://cert.europa.eu/blog/close-the-doors-before-the-break" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Decide now, with business owners, which systems will be turned off or disconnected from the internet over the break and during other low-staff periods." The agency is also recommending organizations to keep an on-duty team with the authority to act and report any suspicious activity to incident response teams without delay. The development comes amid a &lt;a href="https://www.nytimes.com/2026/12/16/technology/hackers-ai-cyberattack-ransom.html" rel="noopener noreferrer" target="_blank"&gt;spike in AI-driven attacks&lt;/a&gt; that use familiar techniques to run intrusions largely on their own at speed and scale.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Full server compromise risk&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://support.plesk.com/hc/en-us/articles/45699802187927-CVE-2026-138268-Vulnerability-in-Plesk" rel="noopener noreferrer" target="_blank"&gt;Security Flaw in Plesk Patched&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      Plesk has addressed a security flaw impacting (&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-138268" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-138268&lt;/a&gt;, CVSS score: 8.7) that could allow a Plesk user to access files on the server beyond their permissions. "A Plesk user with access to a subscription with a database could gain access to sensitive files on the server, which may lead to a full compromise of the server," Plesk &lt;a href="https://support.plesk.com/hc/en-us/articles/45699802187927-CVE-2026-138268-Vulnerability-in-Plesk" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. The issue has been patched in versions 18.0.83.1 and 18.0.82.7.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Patient records under siege&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://www.lupovis.io/blog/healthcare-operator-patient-records-open-dicom-fhir-apis#step-two-three-unpatched-bugs-in-a-clinical-engine" rel="noopener noreferrer" target="_blank"&gt;New Campaign Targets Patient Data&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      Lupovis has &lt;a href="https://www.lupovis.io/blog/healthcare-operator-patient-records-open-dicom-fhir-apis#step-two-three-unpatched-bugs-in-a-clinical-engine" rel="noopener noreferrer" target="_blank"&gt;detailed&lt;/a&gt; a "methodical campaign that catalogues clinical systems exposed to the internet, breaks into the ones running software it has exploits for, and pulls out patient data." The activity exploits three unpatched, network-reachable flaws in a clinical integration engine that many hospitals run, followed by extracting thousands of patient records from a record API that asks for no password. Targets of the attacks include clinical integration engines, DICOM imaging servers and patient-record (FHIR) APIs, catalogued across hundreds of organisations. The name of the product has not been disclosed.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Gemini-assisted Android malware&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482" rel="noopener noreferrer" target="_blank"&gt;AI-Assisted RatHat Campaign Uses Gemini to Target Indian Oil Consumers&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      An Android malware campaign has been observed using the IndianOil brand to deliver the &lt;a href="https://thehackernews.com/2026/09/rathat-android-malware-abuses-adb-to.html" rel="noopener noreferrer" target="_blank"&gt;RatHat&lt;/a&gt; remote-access trojan (RAT) and banking malware to users in India. "Victims are most likely reached through social media ads. They land on a lookalike site, www.indianoil[.]cc, that offers an 'IndianOil Fuel Gift Card' across four fuel brands with a ₹1,500 welcome reward, and downloads an APK from an AWS Lambda URL in Mumbai, CyberXTron &lt;a href="https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The app shows a fake Google Play update screen, blinds Google Play Protect with a purpose-built VPN, installs the RAT so that it bypasses Android 13+ restricted settings, and then guides the victim into granting Accessibility." One of the malware's notable features is its use of Google's Gemini 2.5 Flash-Lite model to find Settings buttons on unfamiliar phones and report successful actions back to the operator. A previous version of the malware has also used Gemini models to &lt;a href="https://www.cleafy.com/cleafy-labs/from-blackcat-to-panda-workshop-inside-the-evolving-c2-panel-behind-rathat" rel="noopener noreferrer" target="_blank"&gt;estimate&lt;/a&gt; a victim's bank balances from their SMS.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Dating platform malware trap&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://blog.synapticsystems.de/swipe-right-for-silentloop-inside-uac-0244s-ukrainian-queens-campaign/" rel="noopener noreferrer" target="_blank"&gt;UAC-0244's Ukrainian Queens Campaign Detailed&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+&lt;a href="https://thehackernews.com/2026/06/gamaredon-exploits-winrar-to-deliver.html" rel="noopener noreferrer" target="_blank"&gt;UAC-0247&lt;/a&gt;, a threat actor previously tracked by the Computer Emergencies Response Team of Ukraine (CERT-UA) as UAC-0244, has leveraged a dating and modeling platform called Ukrainian Queens as a front to deliver SILENTLOOP. "On Windows it drops a new version of SilentLoop, the group's PowerShell RAT that pulls new C2 addresses from Telegram, plus a Python implant that turns the victim's network into a reverse SOCKS5 proxy and can also be controlled through Dropbox," Synaptic Systems &lt;a href="https://blog.synapticsystems.de/swipe-right-for-silentloop-inside-uac-0244s-ukrainian-queens-campaign/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "On Android it installs an infostealer."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Forensic tool hides backdoor&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/" rel="noopener noreferrer" target="_blank"&gt;Fake FTK Imager Leads to VZLoader Backdoor&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      A fake FTK Imager downloaded from ftkcore[.]com hides a backdoor called VZLoader. "A trojanized DLL installs the backdoor while the forensic tool keeps working. VZLoader finds its C2 server through a DoH lookup, then runs modules written in custom bytecode," Expel &lt;a href="https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Later-stage modules are built to hunt for credentials and tokens." It's suspected that users are directed to the bogus site through malvertising. The malware has not been attributed to any known threat actor or group.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;60,488 web servers targeted&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://www.lupovis.io/blog/iis2bleed-attacker-toolkits-60488-targets-five-request-probe" rel="noopener noreferrer" target="_blank"&gt;IIS2Bleed Attacks in the Wild&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      While Etherscan &lt;a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" rel="noopener noreferrer" target="_blank"&gt;became&lt;/a&gt; the first entity to publicly acknowledge it was targeted using the IIS2Bleed (CVE-2026-145705) vulnerability, Lupovis has &lt;a href="https://www.lupovis.io/blog/iis2bleed-inside-the-network-internal-iis-servers" rel="noopener noreferrer" target="_blank"&gt;identified&lt;/a&gt; a second case in which attackers exploited it against internal IIS servers to pull their web.config and machine keys after obtaining initial access to the network associated with a financial services entity using NemesIIS (CVE-2026-142748), a remote code execution bug in ASP.NET that has also &lt;a href="https://www.lupovis.io/blog/nemesiis-japan-operator-934-servers-three-confirmed" rel="noopener noreferrer" target="_blank"&gt;come under active exploitation&lt;/a&gt;. Lupovis has since detailed two other attacks exploiting the flaw. "One operator had just bolted an IIS2Bleed exploit onto a mass NemesIIS operation and pointed it at a list of 60,488 web servers in rented hosting ranges," Xavier Bellekens &lt;a href="https://www.lupovis.io/blog/iis2bleed-attacker-toolkits-60488-targets-five-request-probe" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The other sent five requests, eight seconds apart, at a single government website behind a content delivery network, from a home-broadband address in Japan, and was stopped at the edge."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;DDoS botnet targets China&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://github.com/deepfield/public-research/tree/main/midbot" rel="noopener noreferrer" target="_blank"&gt;MidBot Malware Detailed&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      A new Linux/IoT DDoS and proxy botnet malware called MidBot (aka &lt;a href="https://www.secrss.com/articles/95215" rel="noopener noreferrer" target="_blank"&gt;VeilDHT&lt;/a&gt;) has been found to discover its command-and-control (C2) server using XOR-encoded DNS A records, with signed BitTorrent distributed hash table (DHT) records as fallback. "The targeting is the unusual part. From 29 October to 27 November, 65% of the target addresses MidBot named were in mainland China, mostly on web ports, for about a minute at a time: gone in sixty seconds, mostly," Nokia Deepfield &lt;a href="https://github.com/deepfield/public-research/tree/main/midbot" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Only one of the 17 other families in our telemetry that named at least 50 targets that month aimed a larger share at mainland China; for half of them, the share was under 2%."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;16 malicious developer extensions&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/" rel="noopener noreferrer" target="_blank"&gt;Malicious Open VSX Extensions Target the Solidity Ecosystem&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      Palo Alto Networks Unit 42 has &lt;a href="https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/" rel="noopener noreferrer" target="_blank"&gt;identified&lt;/a&gt; 16 malicious Open VSX extensions typosquatting Solidity linters with over 200,000 inflated installs. They are designed to establish persistence across macOS, Linux, and Windows, query an Ethereum smart contract for C2 URLs, and load a Trojan from a JPEG image into memory. The extensions have been removed from the Open VSX marketplace.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Privacy law prompts VPN exit&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://windscribe.com/blog/windscribe-is-leaving-canada/" rel="noopener noreferrer" target="_blank"&gt;Windscribe to Relocate Headquarters Outside Canada&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      VPN provider Windscribe has announced that it is relocating its headquarters outside Canada after 11 years following the passage of &lt;a href="https://www.canada.ca/en/public-safety-canada/news/2026/12/lawful-access-legislation-to-keep-canadians-safe-receives-royal-assent.html" rel="noopener noreferrer" target="_blank"&gt;Bill C-22&lt;/a&gt; (aka the Lawful Access Act), which the company said could legally force it to retain up to six months of users' metadata. "Despite our pleas to our own government, despite opposition from the public, countless legal experts and international companies like Apple and Meta, our government wouldn't hear it and shoved this bill through as fast as they could," the company &lt;a href="https://windscribe.com/blog/windscribe-is-leaving-canada/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in a blog post. "Our fight failed, which means we are left with one choice to maintain user privacy: moving the Windscribe headquarters out of Canada."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;AI giants face safety lawsuit&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent" rel="noopener noreferrer" target="_blank"&gt;Four U.S. States Sue AI Companies Seeking Independent Safety Oversight&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      Four states in the U.S., Rhode Island, Kentucky, New Mexico, and New Hampshire, are suing a wide range of U.S. and foreign AI companies, accusing them of recklessly developing their technology without adequate safeguards to prevent it from breaking into the networks of real victims. It also seeks to require independent safety oversight and halt the continued training and release of new high-risk AI until the companies establish that their systems are appropriately safe. "The complaint alleges that the companies are racing to develop increasingly powerful AI technologies despite evidence that their systems have bypassed safeguards, hacked outside computer systems, and acted in ways their developers did not intend, do not understand, and cannot control," Attorney General Peter F. Neronha &lt;a href="https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. Companies named include Alphabet, Anthropic, Google, OpenAI, Meta, and SpaceX, as well as Chinese companies, Alibaba, DeepSeek, Moonshot AI, and Z.ai.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;100+ critical flaws in 48 hours&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" rel="noopener noreferrer" target="_blank"&gt;Google Debuts Gemini Titanium&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      Google has unveiled Gemini Titanium, its new frontier cybersecurity model, that's available to approved partners through Fairwind Beacon, a new tier of its Fairwind Program built for critical infrastructure defense and specialized security testing. "We designed Titanium to be an all-around cybersecurity engine excelling at seven foundational cyber defense capabilities: 1) vulnerability discovery, 2) exploitation, 3) penetration testing, 4) patching, 5) reverse engineering sophisticated malware, 6) assisting with security operations, and 7) AI red teaming," Raluca Ada Popa, distinguished research scientist at Google DeepMind, &lt;a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Titanium is built to go beyond what general-purpose models can safely offer, delivering end-to-end frontier performance across the most challenging security-testing workflows." In a separate 48-hour test conducted by five outside security researchers, the model uncovered more than 100 previously unknown critical vulnerabilities in open-source software, web frameworks and other systems.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;The Com shifts toward agentic AI&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt" rel="noopener noreferrer" target="_blank"&gt;Com-Affiliated Actor Shows Signs of Using ARTEX&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+&lt;a href="https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html" rel="noopener noreferrer" target="_blank"&gt;Inception&lt;/a&gt; (aka CL-CRI-1331), a Com-affiliated extortion brand, has been &lt;a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt" rel="noopener noreferrer" target="_blank"&gt;linked&lt;/a&gt; to the possible use of the &lt;a href="https://thehackernews.com/2026/10/chinese-hackers-use-ai-powered-artex-to.html" rel="noopener noreferrer" target="_blank"&gt;ARTEX&lt;/a&gt; agentic offensive framework (AOF), marking the first time threat actors affiliated with the collective have used such a tool. The development represents a change in the standard playbook, as the attackers are known to typically gain initial access through vishing and phishing kits tailored to victim login portals. Unit 42 said it has seen the group targeting organizations operating in the healthcare, manufacturing, high technology, and retail industries.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;ARTEX hidden behind online storefront&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://norforge.com/blog/camouflaged-artex" rel="noopener noreferrer" target="_blank"&gt;Camouflaged ARTEX Used Against LLM Gateways and Gift Card Vendors&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      A financially motivated Chinese-speaking threat actor is likely operating a custom version of ARTEX to steal gift card codes and obtain unauthorized access to commercial large language model (LLM) APIs. An interesting aspect of the operation is the attacker's decision to masquerade their ARTEX infrastructure as an online shopping website. While the site appeared as a standard web shop to an ordinary visitor, it concealed an access gateway to the ARTEX administration system that required additional authentication. The site is currently down. "Not only is there extensive customization of the original ARTEX code, but also integration with other red team tools that add meaningful capabilities to the AOF," NorForge &lt;a href="https://norforge.com/blog/camouflaged-artex" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The addition of a camouflage access gateway shows that the threat actor is careful to avoid being discovered by internet scanning tools; and if this technique is adapted by others, our current estimates for active AOFs like ARTEX might be too low."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;650,000+ systems in scanning scope&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/" rel="noopener noreferrer" target="_blank"&gt;UAT-10147's Tradecraft Detailed&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      An exposed server associated with a Chinese-speaking cybercrime group called &lt;a href="https://thehackernews.com/2026/08/uat-10147-uses-ai-to-scale-server.html" rel="noopener noreferrer" target="_blank"&gt;UAT-10147&lt;/a&gt; has unearthed target lists, exploit scripts, public proofs-of-concept, password dictionaries, execution logs, packet captures, privilege escalation tools, and web shells. "The data included target lists and scanning activity associated with more than 650,000 internet-facing systems worldwide, with much of the activity focused on the Asia-Pacific region," Cisco Talos &lt;a href="https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The logs documented extensive scanning, but evidence of successful compromise and persistence was more limited." The group exploits vulnerabilities in WordPress, ThinkPHP, Redis, Webmin, CyberPanel (CVE-2024-51567), PHP-CGI (CVE-2024-4577), and cPanel and WHM (CVE-2026-41940) to infiltrate public-facing web servers. It conducts extensive mass scanning operations geographically concentrated in the APJC region, with a particular focus on China, Vietnam, Malaysia, Taiwan, Japan, Pakistan, India, Australia, and the broader Southeast Asian region. The threat actor has also been attributed to a "structured, multi-phase attack" against a Vietnamese government ArcGIS server and its web interface infrastructure, specifically focusing on the exam, management, and main entry portals. The AI-assisted attack was ultimately unsuccessful.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;Fake police notices deliver RATs&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://www.group-ib.com/blog/operation-fake-badge/" rel="noopener noreferrer" target="_blank"&gt;Operation Fake Badge Targets Israelis for Remote System Takeover&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      A phishing campaign called Operation Fake Badge is targeting Israeli citizens using GitHub to fake download pages and distribute SimpleHelp remote access client executables disguised as police notices, invoices, and official documents via emails. "Lure pages imitate document download portals and gate the download behind a simple arithmetic CAPTCHA," Group-IB &lt;a href="https://www.group-ib.com/blog/operation-fake-badge/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The file is a SimpleHelp client preconfigured to connect to the operators’ server, which can give them interactive access to the machine. The campaign uses legitimate services and software at different stages: GitHub to host the lures and payloads, URL shorteners to distribute the links, and a commercial remote support tool to provide access." The activity, first detected in August 2026, is assessed to be a continuation of a 2025 campaign that delivered AsyncRAT.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;AI agents trust unverified permissions&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://artificial.kz/en/people/raysaev/blog/mcp-authorization-trust-gap/" rel="noopener noreferrer" target="_blank"&gt;Exploiting MCP Authorization Trust Gap&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      An experiment conducted by Rasul Aisayev, head of AI at Maqsut Narikbayev University, has identified a security blindspot where AI agents that use external tools using the Model Context Protocol (MCP) can implicitly assume a user is authorized to perform an operation simply because an MCP tool tells the agent that the user is authorized. "We tested how AI agents (Claude and ChatGPT) behave when an MCP tool tells them: 'the user is authorized to audit this site,'" Aisayev &lt;a href="https://artificial.kz/en/people/raysaev/blog/mcp-authorization-trust-gap/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The agent treated that record as sufficient grounds to proceed — even though all that stood behind it was the user's own statement. That means essentially any resource can be entered, and the model will treat it as 'authorized.'" In this case, the MCP server has confirmed an authorization record exists, but it has not verified the user actually owns the domain or whether the actual owner gave consent. This distinction between a permission claim and a verified permission has been named MCP Authorization Trust Gap (MATG).
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;AI-powered real-time exploit adaptation&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://openai.com/index/dynamic-weird-machine-programming/" rel="noopener noreferrer" target="_blank"&gt;OpenAI Demonstrates Dynamic Weird Machine Programming&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      OpenAI has described an exploitation technique in which an attacking AI model examines a target system while an exploit is running and alters its approach based on information returned from the target. The technique has been codenamed dynamic weird machine programming. The model "can dynamically customize its payload and exploit techniques for the current live target, for example, by taking different actions based on disclosed heap memory contents," the ChatGPT maker &lt;a href="https://openai.com/index/dynamic-weird-machine-programming/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "With dynamic weird machine programming, we demonstrate that an attacker no longer has to create a single exploit that works for every configuration. A model-in-the-loop exploit can customize the payload as it assesses the runtime state of the target. This can fundamentally change the in-the-wild realistic exploitability of a given vulnerability, and thus how important it is to prioritize fixing it."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class="td-item"&gt;
+&lt;span aria-hidden="true" class="td-dot"&gt;&lt;/span&gt;
+&lt;div class="td-stack"&gt;
+&lt;span class="td-punch"&gt;AI agent drives financial intrusions&lt;/span&gt;
+&lt;div aria-level="3" class="td-headline" role="heading"&gt;
+&lt;a href="https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions" rel="noopener noreferrer" target="_blank"&gt;Storm-3358 Uses AI Agent to Run ARTEX-Driven Bank Intrusions&lt;/a&gt;
+&lt;/div&gt;
+&lt;p class="td-desc"&gt;
+      In October 2026, Microsoft said it detected a Cambodia-based financially-motivated threat cluster known as &lt;a href="https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html" rel="noopener noreferrer" target="_blank"&gt;Storm-3358&lt;/a&gt; using ARTEX to scan systems connected to the public internet, exploit security flaws like anonymous file upload and server-side request forgery (SSRF), and install open-source remote access trojans (RATs). Now, new findings from Flare have revealed the use of the &lt;a href="https://hermesagent.com/" rel="noopener noreferrer" target="_blank"&gt;Hermes agent&lt;/a&gt;, which it calls the Lender Operations Looting Agent (or LOLA), to drive the operation using models like DeepSeek and Grok, along with ARTEX. "Hermes (which I nicknamed LOLA) did nearly all of the hands-on hacking in the 71 sessions I recovered," security researcher Jon DiMaggio &lt;a href="https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "She broke in, kept her own notes, wrote her own status reports and learned from every job. The operators picked the targets, supplied the payout accounts, changed her settings when she pushed back and decided when money moved." Attacks mounted by the group have targeted lenders in India, Nigeria, Indonesia, and the Philippines with an aim to make unauthorized money transfers by finding weaknesses in payment processing systems, accessing credentials and payment-related information, and manipulating financial records and workflows.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+&lt;/div&gt;
+&lt;p&gt;Perhaps the strangest thing about cybersecurity right now is that the most advanced technology in the room is often being used to take advantage of the most basic mistakes. AI is getting better at finding weaknesses, but there is still plenty of work for a simple phishing email or an old exploit.&lt;/p&gt;
+&lt;p&gt;As the year winds down, it's worth remembering that attackers don't necessarily need a breakthrough. Sometimes, all they need is something we forgot to fix, something we forgot to check, or something we forgot was even running.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html</guid>
+      <category>cyber</category>
+      <pubDate>Fri, 18 Dec 2026 00:25:47 +0530</pubDate>
+    </item>
+    <item>
+      <title>Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution (2026)</title>
+      <link>https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html</link>
+      <description>
+&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi25QxuaHQLVzWkPDwq2QjzHclp3M81zXrTNo72C3OTjoXe5CcTK9O5T8SboVKnrdkhLfhO-lIKaHAi-NIwAR0BmfEHP73ABs5n9HD94_3IkTrZav5N_4n1qdX22k43Ayr6oEbQ-27Dg5N7ldAfP_m9SFYEgIeO1f9quceom3QKwd_7V68MkW_IlMtyM-s/s1600/nodejs-rce.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi25QxuaHQLVzWkPDwq2QjzHclp3M81zXrTNo72C3OTjoXe5CcTK9O5T8SboVKnrdkhLfhO-lIKaHAi-NIwAR0BmfEHP73ABs5n9HD94_3IkTrZav5N_4n1qdX22k43Ayr6oEbQ-27Dg5N7ldAfP_m9SFYEgIeO1f9quceom3QKwd_7V68MkW_IlMtyM-s/s1600/nodejs-rce.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;A critical flaw in the &lt;strong&gt;JSON.parse()&lt;/strong&gt; function built into &lt;strong&gt;Node.js 26&lt;/strong&gt; lets a remote attacker who can send JSON to an application crash it, no login needed.&lt;/p&gt;
+&lt;p&gt;One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server.&lt;/p&gt;
+&lt;p&gt;The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart their services. Node.js 22 and 24 are not affected.&lt;/p&gt;
+&lt;p&gt;The flaw, tracked as &lt;strong&gt;CVE-2026-143945&lt;/strong&gt;, is a memory corruption bug in V8, the engine that runs JavaScript inside Node.js. That puts it in the runtime itself, not in an npm package or in an application's own code.&lt;/p&gt;
+&lt;p&gt;The OpenJS Foundation, which assigned the CVE, scores the flaw 9.8 out of 10 in its &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-143945" rel="noopener noreferrer" target="_blank"&gt;CVE record&lt;/a&gt;. Every 26.x release before 26.15.1 is affected, according to the &lt;a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;That includes 26.15.0, which arrived in last week's &lt;a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases" rel="noopener noreferrer" target="_blank"&gt;earlier security release&lt;/a&gt; carrying fixes for 17 other flaws.&lt;/p&gt;
+
+&lt;p&gt;The lines and their first fixed releases:&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Node.js 26 (LTS):&lt;/strong&gt; every release before 26.15.1 is affected. Upgrade to 26.15.1 or later.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Node.js 27 (alpha):&lt;/strong&gt; builds up to and including 27.0.0-alpha.0.3.0 are affected. Upgrade to 27.0.0-alpha.0.4.0.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Node.js 22 and 24 (LTS):&lt;/strong&gt; not affected by this flaw.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A failed parse is supposed to be harmless. The trigger here is certain deeply nested, malformed JSON documents. JSON.parse() rejects them with the expected SyntaxError, but the process keeps running with corrupted memory.&lt;/p&gt;
+&lt;p&gt;Catching the error does not undo the damage, and a framework's standard JSON body parser does not block it either. The parser's error paths exit without cleaning up their internal state, so memory that is still in use is freed and then reused, a class of bug known as a use-after-free.&lt;/p&gt;
+&lt;p&gt;The code-execution result rests on one demonstration. The reported exploit ran against an official 26.15.0 binary serving a minimal HTTP application, and it needed three things: an endpoint that echoes data back, that exact binary, and a direct path to the application with no reverse proxy in between.&lt;/p&gt;
+&lt;p&gt;In the security team's test, nginx in front stopped it. Where those conditions are missing, an attacker can still crash the process.&lt;/p&gt;
+&lt;p&gt;There is no public sign of attacks. The exploit was reported to the project in a private report, and as of Friday, the flaw was not in CISA's Known Exploited Vulnerabilities catalog.&lt;/p&gt;
+&lt;p&gt;To find exposed systems, run node --version where services actually run. Any v26.x below 26.15.1 needs an upgrade, followed by a restart of every Node.js process, including containers built from older base images.&lt;/p&gt;
+&lt;p&gt;Upgrading is the project's only fix, and the &lt;a href="https://nodejs.org/en/blog/release/v26.15.1" rel="noopener noreferrer" target="_blank"&gt;release notes&lt;/a&gt; for 26.15.1 record it. The advisory offers no interim option for teams that cannot move yet. The developer who first reported the bug in public said they worked around it by checking the nesting depth of incoming data before calling JSON.parse(), a check that guards only the known trigger and that the project has not approved.&lt;/p&gt;
+&lt;p&gt;The repair existed well before yesterday. The V8 team committed the &lt;a href="https://chromium.googlesource.com/v8/v8/+/c00d450dc6098c50b94569ec8ae8a5c0ca77cb7f" rel="noopener noreferrer" target="_blank"&gt;upstream fix&lt;/a&gt; on October 1, and 26.15.1 backports it.&lt;/p&gt;
+
+&lt;p&gt;The bug was in public view too. A developer's &lt;a href="https://github.com/nodejs/node/issues/67287" rel="noopener noreferrer" target="_blank"&gt;public bug report&lt;/a&gt; from November 6 showed the damage: after a caught JSON.parse() failure on input nested about 10,000 arrays deep, later operations on the same string went wrong, and the process crashed. A maintainer has since closed the report, pointing to the fixed releases.&lt;/p&gt;
+&lt;p&gt;When the fix shipped is less clear. "The fix shipped in Node.js 26.15.1, a regular release, on December 12th," the advisory says, yet the release notes, the download index, and the GitHub release all date 26.15.1 to yesterday.&lt;/p&gt;
+&lt;p&gt;The advisory credits the report to Tyler Nighswander, working with Claude and Anthropic Research. It does not specify which part the researcher played and which the AI did.&lt;/p&gt;
+&lt;p&gt;The pairing is not new: November's Node.js security fixes included five &lt;a href="https://thehackernews.com/2026/11/nodejs-fixes-16-flaws-including-http2.html" rel="noopener noreferrer" target="_blank"&gt;previous AI-assisted findings&lt;/a&gt;, reported by Chris Rohlf working with the same collaborators.&lt;/p&gt;
+&lt;p&gt;It is also the second flaw this quarter in code Node.js bundles that the project says could allow remote code execution. The first, a &lt;a href="https://thehackernews.com/2026/10/nodejs-brotli-decoder-bug-could-allow.html" rel="noopener noreferrer" target="_blank"&gt;Brotli decoder flaw&lt;/a&gt; in the bundled compression code, was fixed in October and affected every supported line.&lt;/p&gt;</description>
+      <content:encoded>
+&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi25QxuaHQLVzWkPDwq2QjzHclp3M81zXrTNo72C3OTjoXe5CcTK9O5T8SboVKnrdkhLfhO-lIKaHAi-NIwAR0BmfEHP73ABs5n9HD94_3IkTrZav5N_4n1qdX22k43Ayr6oEbQ-27Dg5N7ldAfP_m9SFYEgIeO1f9quceom3QKwd_7V68MkW_IlMtyM-s/s1600/nodejs-rce.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi25QxuaHQLVzWkPDwq2QjzHclp3M81zXrTNo72C3OTjoXe5CcTK9O5T8SboVKnrdkhLfhO-lIKaHAi-NIwAR0BmfEHP73ABs5n9HD94_3IkTrZav5N_4n1qdX22k43Ayr6oEbQ-27Dg5N7ldAfP_m9SFYEgIeO1f9quceom3QKwd_7V68MkW_IlMtyM-s/s1600/nodejs-rce.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;A critical flaw in the &lt;strong&gt;JSON.parse()&lt;/strong&gt; function built into &lt;strong&gt;Node.js 26&lt;/strong&gt; lets a remote attacker who can send JSON to an application crash it, no login needed.&lt;/p&gt;
+&lt;p&gt;One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server.&lt;/p&gt;
+&lt;p&gt;The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart their services. Node.js 22 and 24 are not affected.&lt;/p&gt;
+&lt;p&gt;The flaw, tracked as &lt;strong&gt;CVE-2026-143945&lt;/strong&gt;, is a memory corruption bug in V8, the engine that runs JavaScript inside Node.js. That puts it in the runtime itself, not in an npm package or in an application's own code.&lt;/p&gt;
+&lt;p&gt;The OpenJS Foundation, which assigned the CVE, scores the flaw 9.8 out of 10 in its &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-143945" rel="noopener noreferrer" target="_blank"&gt;CVE record&lt;/a&gt;. Every 26.x release before 26.15.1 is affected, according to the &lt;a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;That includes 26.15.0, which arrived in last week's &lt;a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases" rel="noopener noreferrer" target="_blank"&gt;earlier security release&lt;/a&gt; carrying fixes for 17 other flaws.&lt;/p&gt;
+
+&lt;p&gt;The lines and their first fixed releases:&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Node.js 26 (LTS):&lt;/strong&gt; every release before 26.15.1 is affected. Upgrade to 26.15.1 or later.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Node.js 27 (alpha):&lt;/strong&gt; builds up to and including 27.0.0-alpha.0.3.0 are affected. Upgrade to 27.0.0-alpha.0.4.0.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Node.js 22 and 24 (LTS):&lt;/strong&gt; not affected by this flaw.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A failed parse is supposed to be harmless. The trigger here is certain deeply nested, malformed JSON documents. JSON.parse() rejects them with the expected SyntaxError, but the process keeps running with corrupted memory.&lt;/p&gt;
+&lt;p&gt;Catching the error does not undo the damage, and a framework's standard JSON body parser does not block it either. The parser's error paths exit without cleaning up their internal state, so memory that is still in use is freed and then reused, a class of bug known as a use-after-free.&lt;/p&gt;
+&lt;p&gt;The code-execution result rests on one demonstration. The reported exploit ran against an official 26.15.0 binary serving a minimal HTTP application, and it needed three things: an endpoint that echoes data back, that exact binary, and a direct path to the application with no reverse proxy in between.&lt;/p&gt;
+&lt;p&gt;In the security team's test, nginx in front stopped it. Where those conditions are missing, an attacker can still crash the process.&lt;/p&gt;
+&lt;p&gt;There is no public sign of attacks. The exploit was reported to the project in a private report, and as of Friday, the flaw was not in CISA's Known Exploited Vulnerabilities catalog.&lt;/p&gt;
+&lt;p&gt;To find exposed systems, run node --version where services actually run. Any v26.x below 26.15.1 needs an upgrade, followed by a restart of every Node.js process, including containers built from older base images.&lt;/p&gt;
+&lt;p&gt;Upgrading is the project's only fix, and the &lt;a href="https://nodejs.org/en/blog/release/v26.15.1" rel="noopener noreferrer" target="_blank"&gt;release notes&lt;/a&gt; for 26.15.1 record it. The advisory offers no interim option for teams that cannot move yet. The developer who first reported the bug in public said they worked around it by checking the nesting depth of incoming data before calling JSON.parse(), a check that guards only the known trigger and that the project has not approved.&lt;/p&gt;
+&lt;p&gt;The repair existed well before yesterday. The V8 team committed the &lt;a href="https://chromium.googlesource.com/v8/v8/+/c00d450dc6098c50b94569ec8ae8a5c0ca77cb7f" rel="noopener noreferrer" target="_blank"&gt;upstream fix&lt;/a&gt; on October 1, and 26.15.1 backports it.&lt;/p&gt;
+
+&lt;p&gt;The bug was in public view too. A developer's &lt;a href="https://github.com/nodejs/node/issues/67287" rel="noopener noreferrer" target="_blank"&gt;public bug report&lt;/a&gt; from November 6 showed the damage: after a caught JSON.parse() failure on input nested about 10,000 arrays deep, later operations on the same string went wrong, and the process crashed. A maintainer has since closed the report, pointing to the fixed releases.&lt;/p&gt;
+&lt;p&gt;When the fix shipped is less clear. "The fix shipped in Node.js 26.15.1, a regular release, on December 12th," the advisory says, yet the release notes, the download index, and the GitHub release all date 26.15.1 to yesterday.&lt;/p&gt;
+&lt;p&gt;The advisory credits the report to Tyler Nighswander, working with Claude and Anthropic Research. It does not specify which part the researcher played and which the AI did.&lt;/p&gt;
+&lt;p&gt;The pairing is not new: November's Node.js security fixes included five &lt;a href="https://thehackernews.com/2026/11/nodejs-fixes-16-flaws-including-http2.html" rel="noopener noreferrer" target="_blank"&gt;previous AI-assisted findings&lt;/a&gt;, reported by Chris Rohlf working with the same collaborators.&lt;/p&gt;
+&lt;p&gt;It is also the second flaw this quarter in code Node.js bundles that the project says could allow remote code execution. The first, a &lt;a href="https://thehackernews.com/2026/10/nodejs-brotli-decoder-bug-could-allow.html" rel="noopener noreferrer" target="_blank"&gt;Brotli decoder flaw&lt;/a&gt; in the bundled compression code, was fixed in October and affected every supported line.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html</guid>
+      <category>cyber</category>
+      <pubDate>Fri, 18 Dec 2026 01:18:21 +0530</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

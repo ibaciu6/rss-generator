@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 16:41:14 +0000</lastBuildDate>
-    <pubDate>Thu, 17 Dec 2026 16:41:14 +0000</pubDate>
+    <lastBuildDate>Thu, 17 Dec 2026 21:20:03 +0000</lastBuildDate>
+    <pubDate>Thu, 17 Dec 2026 21:20:03 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>What Apple Knows About Its Users (2026)</title>
@@ -212,7 +212,7 @@
 &lt;p&gt;&lt;a href="https://www.schneier.com/blog/archives/2024/06/new-blog-moderation-policy.html"&gt;Blog moderation policy.&lt;/a&gt;&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html" rel="bookmark"&gt;Posted on December 11, 2026 at 5:06 PM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html#comments"&gt;22 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html#comments"&gt;23 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</description>
       <content:encoded>
@@ -223,7 +223,7 @@
 &lt;p&gt;&lt;a href="https://www.schneier.com/blog/archives/2024/06/new-blog-moderation-policy.html"&gt;Blog moderation policy.&lt;/a&gt;&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html" rel="bookmark"&gt;Posted on December 11, 2026 at 5:06 PM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html#comments"&gt;22 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html#comments"&gt;23 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html</guid>
@@ -368,10 +368,12 @@
 &lt;p&gt;Still, a drastic change in the trajectory of this line of attacks, in the span of just 12-24 hours.&lt;/p&gt;
 &lt;p&gt;Note that the author of this work and Zhang himself are both academic cryptographer/mathematicians.&lt;/p&gt;&lt;/blockquote&gt;
 &lt;p&gt;Did either of these cryptographers use AI to help them with their research? I actually don’t care. It’s a really exciting time in cryptography right now.&lt;/p&gt;
-&lt;p&gt;Related: An amusing &lt;a href="//www.int08h.com/post/p-256-obituary/"&gt;obituary&lt;/a&gt; for ECC P-256.&lt;/p&gt;
+&lt;p&gt;Related: An amusing &lt;a href="https//www.int08h.com/post/p-256-obituary/"&gt;obituary&lt;/a&gt; for ECC P-256.&lt;/p&gt;
+&lt;p&gt;EDITED TO ADD: Zhang used GPT 6.3 Astra.&lt;/p&gt;
+&lt;p&gt;More &lt;a href="https://scottaaronson.blog/?p=10496"&gt;commentary&lt;/a&gt;.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html" rel="bookmark"&gt;Posted on December 17, 2026 at 7:06 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html#comments"&gt;5 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html#comments"&gt;7 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</description>
       <content:encoded>
@@ -383,10 +385,12 @@
 &lt;p&gt;Still, a drastic change in the trajectory of this line of attacks, in the span of just 12-24 hours.&lt;/p&gt;
 &lt;p&gt;Note that the author of this work and Zhang himself are both academic cryptographer/mathematicians.&lt;/p&gt;&lt;/blockquote&gt;
 &lt;p&gt;Did either of these cryptographers use AI to help them with their research? I actually don’t care. It’s a really exciting time in cryptography right now.&lt;/p&gt;
-&lt;p&gt;Related: An amusing &lt;a href="//www.int08h.com/post/p-256-obituary/"&gt;obituary&lt;/a&gt; for ECC P-256.&lt;/p&gt;
+&lt;p&gt;Related: An amusing &lt;a href="https//www.int08h.com/post/p-256-obituary/"&gt;obituary&lt;/a&gt; for ECC P-256.&lt;/p&gt;
+&lt;p&gt;EDITED TO ADD: Zhang used GPT 6.3 Astra.&lt;/p&gt;
+&lt;p&gt;More &lt;a href="https://scottaaronson.blog/?p=10496"&gt;commentary&lt;/a&gt;.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html" rel="bookmark"&gt;Posted on December 17, 2026 at 7:06 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html#comments"&gt;5 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html#comments"&gt;7 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html</guid>
