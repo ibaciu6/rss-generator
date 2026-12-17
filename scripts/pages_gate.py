@@ -474,22 +474,22 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     try:
-        password = read_password(args.password_file)
         if args.set_password:
-            params = set_password(password, args.params_file, args.iterations)
-            print(
-                f"Wrote {args.params_file}: {params['kdf']}, "
-                f"{params['iterations']} iterations, fresh salt."
+            new_params = set_password(
+                read_password(args.password_file), args.params_file, args.iterations
             )
             print(
-                "Only the public verifier was written; the password stays in "
-                f"{args.password_file}. Rebuild the pages: "
+                f"Wrote {args.params_file}: {new_params['kdf']}, "
+                f"{new_params['iterations']} iterations, fresh salt."
+            )
+            print(
+                "Only the public verifier was written. Rebuild the pages: "
                 "PYTHONPATH=. python scripts/generate_index.py && "
                 "PYTHONPATH=. python scripts/generate_reader.py"
             )
             return 0
-        params = load_params(args.params_file)
-        if verify(password, params):
+        current_params = load_params(args.params_file)
+        if verify(read_password(args.password_file), current_params):
             print(f"Verifier matches: {args.params_file}.")
             return 0
         print(
