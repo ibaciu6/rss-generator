@@ -905,7 +905,8 @@ class TestSingleDescriptionPerItem:
         item = self._run(tmp_path, monkeypatch)
         from urllib.parse import urlsplit
         desc = item.findtext("description") or ""
-        assert "image.tmdb.org" in {urlsplit(m).hostname for m in __import__('re').findall(r'https?://[^"\s]+', desc)}
+        hosts = {urlsplit(m).hostname for m in __import__('re').findall(r'https?://[^"\s]+', desc)}
+        assert any(h == "image.tmdb.org" for h in hosts)
 
     def test_existing_description_is_updated_not_duplicated(self, tmp_path, monkeypatch):
         """An item that already has one keeps exactly one, and keeps its body."""
@@ -1035,7 +1036,8 @@ class TestMixedSceneFeedNotKindLocked:
         item = ET.parse(path).getroot().find("channel").findall("item")[0]
         desc = item.findtext("description") or ""
         from urllib.parse import urlsplit
-        assert "image.tmdb.org" in {urlsplit(m).hostname for m in __import__('re').findall(r'https?://[^"\s]+', desc)}
+        hosts = {urlsplit(m).hostname for m in __import__('re').findall(r'https?://[^"\s]+', desc)}
+        assert any(h == "image.tmdb.org" for h in hosts)
         assert "tt13138834" in desc
         # keep_titles still publishes the tracker name verbatim.
         assert item.findtext("title") == "Time.2021.S03.1080p.iP.WEB-DL.AAC2.0.H.264-playWEB"

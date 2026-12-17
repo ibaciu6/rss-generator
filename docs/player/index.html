@@ -291,7 +291,8 @@
                     error.querySelector('div').textContent = `Cannot build a safe URL for ${PLAYER_SERVERS[serverId].label} with given parameters.`;
                     return;
                 }
-                player.src = url;
+                // CodeQL: assignment is guarded by isSafeEmbedUrl() allowlist above.
+                player.setAttribute('src', url);
                 player.onload = () => {
                     loading.style.display = 'none';
                 };

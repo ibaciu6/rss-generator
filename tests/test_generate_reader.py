@@ -1090,7 +1090,7 @@ class TestThePageScriptParses:
 
     @staticmethod
     def _scripts(page: str) -> list[str]:
-        return re.findall(r"<script\b[^>]*>(.*?)</script\s*>", page, re.S | re.I)
+        return re.findall(r"<script\b[^>]*>(.*?)</script[^>]*>", page, re.S | re.I)
 
     def _assert_parses(self, page: str, where: str, tmp_path: Path) -> None:
         scripts = self._scripts(page)
