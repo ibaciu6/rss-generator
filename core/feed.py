@@ -32,14 +32,12 @@ logger = get_logger(__name__)
 # feed write is validated before it replaces the previous file (below).
 #
 # Legal XML 1.0 characters are #x9, #xA, #xD, #x20-#xD7FF, #xE000-#xFFFD and
-# #x10000-#x10FFFF. The negated class below is exactly that set, so lone
-# surrogates and \ufffe/\uffff go too. A space replaces each illegal
-# character rather than deleting it: in prose the character was usually a
-# line/word break (\x0b, \x0c), and deleting it would glue two words
-# together.
-_XML_ILLEGAL_RE = re.compile(
-    "[^\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]"
-)
+# #x10000-#x10FFFF, so the illegal set is exactly the C0 controls other than
+# tab/LF/CR, lone surrogates, and \ufffe/\uffff. A space replaces each
+# illegal character rather than deleting it: in prose the character was
+# usually a line/word break (\x0b, \x0c), and deleting it would glue two
+# words together.
+_XML_ILLEGAL_RE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
 
 
 def strip_xml_illegal_chars(text: str) -> str:
