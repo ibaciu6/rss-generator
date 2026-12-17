@@ -37,14 +37,25 @@ logger = get_logger(__name__)
 # illegal character rather than deleting it: in prose the character was
 # usually a line/word break (\x0b, \x0c), and deleting it would glue two
 # words together.
-_XML_ILLEGAL_RE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+_XML_ILLEGAL_TABLE = {
+    codepoint: " "
+    for codepoint in (
+        *range(0x00, 0x09),
+        0x0B,
+        0x0C,
+        *range(0x0E, 0x20),
+        *range(0xD800, 0xE000),
+        0xFFFE,
+        0xFFFF,
+    )
+}
 
 
 def strip_xml_illegal_chars(text: str) -> str:
     """Replace every XML-1.0-illegal character in ``text`` with a space."""
     if not text:
         return text
-    return _XML_ILLEGAL_RE.sub(" ", text)
+    return text.translate(_XML_ILLEGAL_TABLE)
 
 
 def feed_xml_error(path: Path) -> str | None:
