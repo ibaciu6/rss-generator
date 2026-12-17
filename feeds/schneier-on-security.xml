@@ -8,52 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 11:00:52 +0000</lastBuildDate>
-    <pubDate>Thu, 17 Dec 2026 11:00:52 +0000</pubDate>
+    <lastBuildDate>Thu, 17 Dec 2026 16:41:14 +0000</lastBuildDate>
+    <pubDate>Thu, 17 Dec 2026 16:41:14 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Privacy Violations in LLMs (2026)</title>
-      <link>https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html</link>
-      <description>
-&lt;div class="article"&gt;
-&lt;h2 class="entry"&gt;Privacy Violations in LLMs&lt;/h2&gt;
-&lt;p&gt;Turns out LLMs regularly &lt;a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens#how-do-canary-tokens-detect-prompt-leaks"&gt;violate privacy&lt;/a&gt;:&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;We sent nearly two million AI prompts containing unique, trackable secrets to AI providers, then watched where those secrets surfaced. What we found revealed security breaches, prompt theft, and widespread failures to protect customer data.&lt;/p&gt;
-&lt;p&gt;Over a five-month period from July through November 2026, we submitted approximately two million prompts containing unique URLs and canary token credentials to widely used AI services and monitored what happened after inference. Our investigation uncovered three significant findings:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Evidence of provider compromises. We observed activity indicating that data from at least three AI providers was exposed. Our seeded test prompts were used in attempts to access our controlled test systems and canary AWS accounts.
-&lt;li&gt;Unauthorized access to customer prompts by inference marketplace providers. Multiple resellers operating through an AI inference marketplace were able to view and retain customer prompts using standard logging capabilities, without exploiting a vulnerability or bypassing platform controls.
-&lt;li&gt;Failures in privacy and data-handling practices. We observed multiple cases in which providers appeared not to honor customer privacy settings or published policies. Examples included prompts submitted to U.S.-based providers being transmitted to Chinese AI organizations, unique URLs being accessed months after a single inference request, and one seeded link ultimately appearing in an internal company chat in China.&lt;/li&gt;&lt;/li&gt;&lt;/li&gt;&lt;/ul&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Details at the link.&lt;/p&gt;
-&lt;p&gt;News &lt;a href="https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/"&gt;article&lt;/a&gt;.&lt;/p&gt;
-&lt;p class="posted"&gt;
-&lt;a href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html" rel="bookmark"&gt;Posted on December 7, 2026 at 7:03 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html#comments"&gt;15 Comments&lt;/a&gt; &lt;/p&gt;
-
-&lt;/div&gt;</description>
-      <content:encoded>
-&lt;div class="article"&gt;
-&lt;h2 class="entry"&gt;Privacy Violations in LLMs&lt;/h2&gt;
-&lt;p&gt;Turns out LLMs regularly &lt;a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens#how-do-canary-tokens-detect-prompt-leaks"&gt;violate privacy&lt;/a&gt;:&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;We sent nearly two million AI prompts containing unique, trackable secrets to AI providers, then watched where those secrets surfaced. What we found revealed security breaches, prompt theft, and widespread failures to protect customer data.&lt;/p&gt;
-&lt;p&gt;Over a five-month period from July through November 2026, we submitted approximately two million prompts containing unique URLs and canary token credentials to widely used AI services and monitored what happened after inference. Our investigation uncovered three significant findings:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Evidence of provider compromises. We observed activity indicating that data from at least three AI providers was exposed. Our seeded test prompts were used in attempts to access our controlled test systems and canary AWS accounts.
-&lt;li&gt;Unauthorized access to customer prompts by inference marketplace providers. Multiple resellers operating through an AI inference marketplace were able to view and retain customer prompts using standard logging capabilities, without exploiting a vulnerability or bypassing platform controls.
-&lt;li&gt;Failures in privacy and data-handling practices. We observed multiple cases in which providers appeared not to honor customer privacy settings or published policies. Examples included prompts submitted to U.S.-based providers being transmitted to Chinese AI organizations, unique URLs being accessed months after a single inference request, and one seeded link ultimately appearing in an internal company chat in China.&lt;/li&gt;&lt;/li&gt;&lt;/li&gt;&lt;/ul&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Details at the link.&lt;/p&gt;
-&lt;p&gt;News &lt;a href="https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/"&gt;article&lt;/a&gt;.&lt;/p&gt;
-&lt;p class="posted"&gt;
-&lt;a href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html" rel="bookmark"&gt;Posted on December 7, 2026 at 7:03 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html#comments"&gt;15 Comments&lt;/a&gt; &lt;/p&gt;
-
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html</guid>
-      <category>cyber</category>
-      <pubDate>Mon, 07 Dec 2026 12:03:20 +0000</pubDate>
-    </item>
     <item>
       <title>What Apple Knows About Its Users (2026)</title>
       <link>https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html</link>
@@ -351,7 +308,7 @@
 &lt;p&gt;This isn’t new—we already know this is possible—but now it is easy and available to everyone.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html" rel="bookmark"&gt;Posted on December 15, 2026 at 7:03 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html#comments"&gt;8 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html#comments"&gt;9 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</description>
       <content:encoded>
@@ -361,7 +318,7 @@
 &lt;p&gt;This isn’t new—we already know this is possible—but now it is easy and available to everyone.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html" rel="bookmark"&gt;Posted on December 15, 2026 at 7:03 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html#comments"&gt;8 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html#comments"&gt;9 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html</guid>
@@ -380,7 +337,7 @@
 &lt;p&gt;Separately, &lt;a href="https://archive.codenewsletter.ai/2130939600399106551"&gt;someone else&lt;/a&gt; formalized the Indian constitution in LEAN.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html" rel="bookmark"&gt;Posted on December 16, 2026 at 7:02 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html#comments"&gt;6 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html#comments"&gt;7 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</description>
       <content:encoded>
@@ -392,12 +349,49 @@
 &lt;p&gt;Separately, &lt;a href="https://archive.codenewsletter.ai/2130939600399106551"&gt;someone else&lt;/a&gt; formalized the Indian constitution in LEAN.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html" rel="bookmark"&gt;Posted on December 16, 2026 at 7:02 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html#comments"&gt;6 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html#comments"&gt;7 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html</guid>
       <category>cyber</category>
       <pubDate>Wed, 16 Dec 2026 12:02:57 +0000</pubDate>
+    </item>
+    <item>
+      <title>New Cryptanalytic Results Against ECC (2026)</title>
+      <link>https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html</link>
+      <description>
+&lt;div class="article"&gt;
+&lt;h2 class="entry"&gt;New Cryptanalytic Results Against ECC&lt;/h2&gt;
+&lt;p&gt;Eike Kiltz, a human cryptographer, just published a &lt;a href="https://hexagonmath.org/pdf/2612.03048v1"&gt;new cryptanalytic result&lt;/a&gt; against ECC. He improved on &lt;a href="https://hexagonmath.org/pdf/2612.02490v1"&gt;another cryptanalytic result&lt;/a&gt;, published by Kaiya Zhang, another human cryptographer, just a day earlier.&lt;/p&gt;
+&lt;p&gt;Thomas Ptacek’s &lt;a href="https://news.ycombinator.com/item?id=50926820"&gt;comments&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;If this holds this is a huge result. The constant factor in Zhang’s attack from yesterday was sqrt(12), and at that bound the crossover point for this attack (where it starts beating Pollard’s rho) was impractical and past mainstream curve strength. At c=2, rather than c=sqrt(12), we’d be in “P-256 and secp256k1 are dead” terrain. But the bounds currently hide a huge constant factor that takes the attack off the table as stated.&lt;/p&gt;
+&lt;p&gt;Still, a drastic change in the trajectory of this line of attacks, in the span of just 12-24 hours.&lt;/p&gt;
+&lt;p&gt;Note that the author of this work and Zhang himself are both academic cryptographer/mathematicians.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;Did either of these cryptographers use AI to help them with their research? I actually don’t care. It’s a really exciting time in cryptography right now.&lt;/p&gt;
+&lt;p&gt;Related: An amusing &lt;a href="//www.int08h.com/post/p-256-obituary/"&gt;obituary&lt;/a&gt; for ECC P-256.&lt;/p&gt;
+&lt;p class="posted"&gt;
+&lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html" rel="bookmark"&gt;Posted on December 17, 2026 at 7:06 AM&lt;/a&gt;			•
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html#comments"&gt;5 Comments&lt;/a&gt; &lt;/p&gt;
+
+&lt;/div&gt;</description>
+      <content:encoded>
+&lt;div class="article"&gt;
+&lt;h2 class="entry"&gt;New Cryptanalytic Results Against ECC&lt;/h2&gt;
+&lt;p&gt;Eike Kiltz, a human cryptographer, just published a &lt;a href="https://hexagonmath.org/pdf/2612.03048v1"&gt;new cryptanalytic result&lt;/a&gt; against ECC. He improved on &lt;a href="https://hexagonmath.org/pdf/2612.02490v1"&gt;another cryptanalytic result&lt;/a&gt;, published by Kaiya Zhang, another human cryptographer, just a day earlier.&lt;/p&gt;
+&lt;p&gt;Thomas Ptacek’s &lt;a href="https://news.ycombinator.com/item?id=50926820"&gt;comments&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;If this holds this is a huge result. The constant factor in Zhang’s attack from yesterday was sqrt(12), and at that bound the crossover point for this attack (where it starts beating Pollard’s rho) was impractical and past mainstream curve strength. At c=2, rather than c=sqrt(12), we’d be in “P-256 and secp256k1 are dead” terrain. But the bounds currently hide a huge constant factor that takes the attack off the table as stated.&lt;/p&gt;
+&lt;p&gt;Still, a drastic change in the trajectory of this line of attacks, in the span of just 12-24 hours.&lt;/p&gt;
+&lt;p&gt;Note that the author of this work and Zhang himself are both academic cryptographer/mathematicians.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;Did either of these cryptographers use AI to help them with their research? I actually don’t care. It’s a really exciting time in cryptography right now.&lt;/p&gt;
+&lt;p&gt;Related: An amusing &lt;a href="//www.int08h.com/post/p-256-obituary/"&gt;obituary&lt;/a&gt; for ECC P-256.&lt;/p&gt;
+&lt;p class="posted"&gt;
+&lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html" rel="bookmark"&gt;Posted on December 17, 2026 at 7:06 AM&lt;/a&gt;			•
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html#comments"&gt;5 Comments&lt;/a&gt; &lt;/p&gt;
+
+&lt;/div&gt;</content:encoded>
+      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html</guid>
+      <category>cyber</category>
+      <pubDate>Thu, 17 Dec 2026 12:06:30 +0000</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
