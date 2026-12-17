@@ -79,6 +79,13 @@ def test_tests_workflow_gates_pull_requests_and_pushes():
 
 def test_dependabot_auto_merge_patch_minor_only_after_checks():
     workflow = _load("auto-merge.yml")
+    # pull_request, never pull_request_target: GitHub blocks the latter by
+    # default in public repositories since 2026-12-02 (startup_failure,
+    # zero jobs). The job-level write permissions elevate the
+    # Dependabot-triggered token, so pull_request is sufficient.
+    triggers = _triggers(workflow)
+    assert "pull_request" in triggers
+    assert "pull_request_target" not in triggers
     steps = _steps(workflow, "auto-merge-dependabot")
     by_name = {step["name"]: step for step in steps}
 

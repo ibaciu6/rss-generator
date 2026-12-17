@@ -14,8 +14,15 @@
 # tests/test_workflows.py asserts.)
 name: Dependabot auto-merge
 
+# pull_request, NOT pull_request_target: since 2026-12-02 GitHub blocks
+# pull_request_target by default in public repositories (every run ends in
+# startup_failure with zero jobs -- see runs #230-#253). This workflow never
+# checks out or executes PR code, only the GitHub API via gh/fetch-metadata,
+# and the job-level permissions below elevate the Dependabot-triggered
+# GITHUB_TOKEN from its read-only default to the write scopes auto-merge
+# needs, so pull_request is sufficient and safer.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, labeled]
 
 permissions: {}
@@ -28,9 +35,9 @@ jobs:
   auto-merge-dependabot:
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    # Same-repository head only: pull_request_target runs with a write
-    # token, so a fork PR must never reach the approve/merge steps even
-    # if its author login somehow matched.
+    # Same-repository head only: this job holds a write token, so a fork
+    # PR must never reach the approve/merge steps even if its author
+    # login somehow matched.
     if: >-
       github.event.pull_request.user.login == 'dependabot[bot]' &&
       github.event.pull_request.head.repo.full_name == github.repository
