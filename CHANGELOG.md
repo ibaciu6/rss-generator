@@ -21,8 +21,9 @@
   gitleaks pass; majors wait for a human.
 - **Feed failures are visible.** Each pipeline run writes a feed-health
   summary, and failures open or update one deduped health issue that closes
-  on the first clean run. `cazanul` is declared as the RSS feed it is, and
-  the index no longer links a feed file that does not exist.
+  on the first clean run. The index no longer links a feed file that does
+  not exist, and one stale feed was removed (its blog went quiet in
+  September 2026).
 - **Index, reader and player UI pass.** Responsive/mobile layouts, dark
   mode, semantic landmarks, labels, focus states and empty/error states,
   with the same URLs and behaviour. The player page key can now come from a

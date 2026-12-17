@@ -813,7 +813,7 @@ class TestTheIndexIsGated:
 class TestIndexAccessibilityAndMissingFeeds:
     """The page a stranger lands on: landmarks, labels, dark mode, a filter,
     and -- the live defect this guards -- no link to a feed file that does
-    not exist. A configured site whose feed was never published (cazanul)
+    not exist. A configured site whose feed was never published
     used to ship an RSS href that 404ed; the row must say Missing and link
     nowhere instead."""
 

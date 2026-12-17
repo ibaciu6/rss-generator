@@ -536,8 +536,8 @@ def _feed_row_lines(feed: FeedInfo, label: str, full_label: str) -> list[str]:
         )
     else:
         # No file, no href -- in either cell. A link to a feed that was never
-        # published is a live 404 (the cazanul row shipped exactly that in a
-        # stale generated page); the Missing status says why there is no link.
+        # published is a live 404 (a stale generated page shipped exactly
+        # that once); the Missing status says why there is no link.
         rss_cell = (
             "<span class='not-available' title='No feed file has been published yet'>"
             "<span aria-hidden='true'>—</span>"

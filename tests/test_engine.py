@@ -1312,32 +1312,6 @@ def test_min_items_refuses_a_half_rendered_listing(tmp_path: Path) -> None:
     assert (feeds_dir / "pontv-unguarded.xml").exists()
 
 
-class TestCazanulConfig:
-    """cazanul's URL is an RSS document, not a listing page.
-
-    Declared `method: cloudscraper`, generation ran the HTML scrape loop
-    (which yields no items from an RSS document) and only then fell back to
-    native RSS -- probing the bogus /feed/feed/ first. On a host that
-    disconnects datacenter addresses that detour can burn the per-site
-    timeout before the fallback runs, leaving an enabled site with no
-    published feed. `method: rss` parses the document directly, still with
-    the http -> cloudscraper -> playwright strategy chain; article pages
-    keep `detail_method: cloudscraper`.
-    """
-
-    def test_cazanul_is_declared_as_rss_with_cloudscraper_articles(self):
-        from pathlib import Path as _Path
-
-        from core.config import load_config
-
-        config = load_config(_Path("config/sites.yaml"))
-        site = next(s for s in config.sites if s.name == "cazanul")
-        assert site.enabled is True
-        assert site.method == "rss"
-        assert site.detail_method == "cloudscraper"
-        assert site.url.endswith("/feed/")
-
-
 class TestInvalidXmlFailureIsTransient:
     def test_generated_invalid_xml_keeps_the_last_good_feed(self):
         """The validity gate in core.feed raises instead of replacing the

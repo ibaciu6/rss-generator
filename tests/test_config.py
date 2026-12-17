@@ -249,7 +249,7 @@ def test_production_sites_yaml_has_trailer_and_imdb_without_quoted_youtube_query
             # Streaming feeds (watchtv, pontv) ship no description selector at
             # all: the streaming enricher builds the poster and the trailer/
             # IMDb links itself, with the year in the query. Article feeds can
-            # be selector-less too (cazanul): the feed URL is an RSS document,
+            # be selector-less too: the feed URL is an RSS document,
             # so generation reads the site excerpt and the article enricher
             # fetches the body. Either way a selector-less site must be one the
             # enricher covers, never an oversight.

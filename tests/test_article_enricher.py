@@ -857,8 +857,8 @@ class TestPageFetchFailuresSayWhy:
 
 
 class TestCloudscraperArticleFetch:
-    """A site can declare `detail_method: cloudscraper` (cazanul.ro sits behind
-    a Cloudflare interstitial). Article enrichment only ever used httpx, so
+    """A site can declare `detail_method: cloudscraper` (its article host
+    sits behind a Cloudflare interstitial). Article enrichment only ever used httpx, so
     every item stayed on its RSS excerpt; the fetch now follows the site's
     detail method instead of ignoring it."""
 

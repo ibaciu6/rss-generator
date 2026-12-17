@@ -38,7 +38,7 @@ def _config(tmp_path: Path) -> Path:
         "    feed_file: alpha.xml\n"
         "  beta:\n"
         "    feed_file: beta.xml\n"
-        "  cazanul-like:\n"
+        "  missing-like:\n"
         "    feed_file: missing.xml\n"
         "  disabled-one:\n"
         "    feed_file: disabled.xml\n"
