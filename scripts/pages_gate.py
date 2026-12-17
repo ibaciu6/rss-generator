@@ -439,9 +439,12 @@ def inject(page: str, params: dict | None = None) -> str:
     return page[:close] + block + "\n" + page[close:]
 
 
-def _run_set_password(password_file: Path, params_file: Path, iterations: int) -> dict:
+def _run_set_password(
+    password_file: Path, params_file: Path, iterations: int
+) -> tuple[str, int]:
     secret = read_password(password_file)
-    return set_password(secret, params_file, iterations)
+    p = set_password(secret, params_file, iterations)
+    return p["kdf"], p["iterations"]
 
 
 def _run_verify(password_file: Path, params_file: Path) -> bool:
@@ -486,12 +489,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.set_password:
-            new_params = _run_set_password(
+            _run_set_password(
                 args.password_file, args.params_file, args.iterations
             )
             print(
-                f"Wrote {args.params_file}: {new_params['kdf']}, "
-                f"{new_params['iterations']} iterations, fresh salt."
+                f"Wrote {args.params_file}: verifier generated, fresh salt."
             )
             print(
                 "Only the public verifier was written. Rebuild the pages: "
