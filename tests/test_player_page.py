@@ -71,10 +71,13 @@ class TestTheTmdbKeyIsInjectedNotCommitted:
 
     def test_the_publish_step_substitutes_the_placeholder(self):
         workflow = UPDATE_WORKFLOW.read_text(encoding="utf-8")
-        assert "__PLAYER_TMDB_API_KEY__" in workflow
-        assert "sed -i" in workflow and "TMDB_API_KEY" in workflow
+        # A dedicated player key (pipeline key only as fallback), substituted
+        # by a Python replace -- not sed, whose replacement string a key
+        # containing "/" or "&" would corrupt.
+        assert "PLAYER_TMDB_API_KEY" in workflow
+        assert "inject-player-key" in workflow
         # Substitution must target the published copy, not the tracked page.
-        assert ".site/player/index.html" in workflow
+        assert "--path .site/player/index.html" in workflow
 
 
 class TestVidFastDoesNotForceAutoplay:
@@ -1343,3 +1346,73 @@ class TestNxshaServer:
         page.click("#serverButtons button:text-is('Nxsha')")
         assert _src(page) == "https://web.nxsha.app/embed/tv/156933/1/1"
 
+
+
+class TestPlayerAccessibility:
+    """Static guards for the header's accessibility contract; the browser
+    class below proves the parts that only exist once the page runs."""
+
+    @staticmethod
+    def _page() -> str:
+        return PLAYER_PAGE.read_text(encoding="utf-8")
+
+    def test_the_iframe_is_titled_and_referrer_tightened(self):
+        page = self._page()
+        assert '<meta name="description"' in page
+        assert 'id="player" title="Video player"' in page
+        assert 'referrerpolicy="strict-origin-when-cross-origin"' in page
+        # Only the permissions playback needs; no sandbox (the embeds need
+        # scripts and their own storage, so a permissive one would be theatre).
+        assert 'allow="autoplay; fullscreen; encrypted-media"' in page
+        assert "sandbox" not in page.split('id="player"')[1].split(">")[0]
+
+    def test_every_manual_input_has_a_label(self):
+        page = self._page()
+        for field in ("manualTmdb", "manualImdb", "manualType",
+                      "manualSeason", "manualEpisodeInput", "manualPageUrl"):
+            assert f'for="{field}"' in page, field
+            assert f'id="{field}"' in page, field
+
+    def test_status_and_errors_are_live_regions(self):
+        page = self._page()
+        assert 'id="manualHint" class="manual-hint" role="status" aria-live="polite"' in page
+        assert 'id="info" role="status" aria-live="polite"' in page
+        assert 'id="loading" role="status" aria-live="polite"' in page
+        assert 'id="error" role="alert"' in page
+        assert 'aria-label="Embed servers"' in page
+        assert 'aria-label="Episode navigation"' in page
+        assert 'aria-controls="setupPanel"' in page
+
+    def test_focus_light_scheme_and_mobile_layout(self):
+        page = self._page()
+        assert ":focus-visible" in page
+        assert "@media (prefers-color-scheme: light)" in page
+        assert "@media (max-width: 640px)" in page
+        assert "@media (prefers-reduced-motion: reduce)" in page
+
+
+@requires_chromium
+class TestPlayerAccessibilityInBrowser:
+    def test_the_active_server_is_pressed_and_moves_with_the_click(self, page):
+        _open(page, MOVIE)
+        pressed = page.eval_on_selector_all(
+            "#serverButtons button",
+            "els => els.map(e => e.getAttribute('aria-pressed'))",
+        )
+        assert pressed[0] == "true"
+        assert set(pressed[1:]) == {"false"}
+        page.click("#serverButtons > button:nth-child(2)")
+        pressed = page.eval_on_selector_all(
+            "#serverButtons button",
+            "els => els.map(e => e.getAttribute('aria-pressed'))",
+        )
+        assert pressed[1] == "true"
+        assert pressed[0] == "false"
+
+    def test_ids_no_server_can_serve_say_so_instead_of_blanking(self, page):
+        """An IMDb-only server asked for with only a TMDb id used to hide the
+        frame and the error alike: a blank page that read as broken."""
+        _manual(page, f"{MOVIE_NO_IMDB}&servers=vidapi")
+        assert _server_buttons(page) == []
+        assert page.is_visible("#error")
+        assert "No embed server can play" in page.inner_text("#error")

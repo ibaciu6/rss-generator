@@ -748,3 +748,110 @@ class TestFeedSizeCap:
         assert biggest < lr.MAX_FEED_BYTES // 20, (
             f"largest feed is {biggest} bytes against a cap of {lr.MAX_FEED_BYTES}"
         )
+
+
+class TestReaderAccessibility:
+    """Landmarks, labels, focus, dark mode and the mobile article sheet."""
+
+    def test_landmarks_labels_and_live_regions(self):
+        page = lr.HTML_PAGE
+        assert '<meta name="description"' in page
+        assert 'aria-label="Feed folders"' in page
+        assert '<nav id="feed-tree" aria-label="Feeds">' in page
+        assert 'role="toolbar" aria-label="Article list controls"' in page
+        assert '<label class="visually-hidden" for="search">Search articles</label>' in page
+        assert 'aria-pressed="true"' in page and "aria-pressed" in page
+        assert 'aria-label="Resize feed sidebar"' in page
+        assert 'aria-label="Resize article panel"' in page
+        assert 'role="status">Loading feeds' in page
+
+    def test_dark_mode_focus_and_mobile_sheet(self):
+        page = lr.HTML_PAGE
+        assert "@media (prefers-color-scheme: dark)" in page
+        assert "color-scheme: light dark" in page
+        assert ":focus-visible" in page
+        # The panel is a sheet on narrow windows, not display:none -- tapping
+        # an article must show it.
+        assert "#panel.open" in page
+        assert "position: fixed" in page
+        assert "Select an article to read it here." in page
+
+    def test_article_rows_are_keyboard_operable(self):
+        page = lr.HTML_PAGE
+        assert "row.tabIndex = 0" in page
+        assert "row.setAttribute('role', 'button')" in page
+        assert "e.key === 'Enter'" in page
+
+
+class TestReaderDescriptionSanitising:
+    """Defence in depth at render: enrichment owns the allowlist, but the
+    reader must not execute whatever reaches it anyway (audit M1)."""
+
+    def test_the_render_sanitiser_strips_handlers_and_script_urls(self):
+        page = lr.HTML_PAGE
+        assert "function safeDescHtml(html)" in page
+        assert "name.startsWith('on')" in page
+        assert "schemeOf" in page and "'javascript'" not in page.split("function safeDescHtml")[1].split("function closePanel")[0]
+        assert "'srcdoc'" in page
+        # style/svg/math/template go whole, iframe is sandboxed https-only.
+        assert "script, style, svg, math, template" in page
+        assert "allow-scripts allow-presentation" in page
+        assert "document.createElement('template')" in page
+        assert "safeDescHtml(it.desc_html)" in page
+
+    def test_the_title_link_only_accepts_http(self):
+        line = lr.HTML_PAGE.split("const articleLink")[1].split(";")[0]
+        assert "https?:" in line and "'#'" in line
+
+
+class TestReaderSanitiserInABrowser:
+    """safeDescHtml/h driven in Chromium: string assertions cannot prove
+    the DOM behaviour (template inertness, attribute breakout) that the
+    sanitiser exists for. Skipped where Chromium is not installed, like
+    the other browser tests; CI installs it before pytest."""
+
+    def test_payloads_are_neutralised_and_title_link_cannot_break_out(self):
+        import importlib.util
+
+        import pytest
+
+        if importlib.util.find_spec("playwright") is None:
+            pytest.skip("playwright is not installed")
+        from playwright.sync_api import sync_playwright
+
+        payloads = {
+            "<style>body{display:none}</style><p>hi</p>": "<p>hi</p>",
+            '<svg onload="alert(1)"></svg>after': "after",
+            '<iframe src="reader.html"></iframe>': "sandbox=",
+            '<div style="position:fixed;inset:0;background:red">x</div>': "background:red",
+            '<img src="x" onerror="alert(1)">': 'src="x"',
+            '<template><img src="x" onerror="alert(1)"></template><p>ok</p>': "<p>ok</p>",
+        }
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch()
+                try:
+                    page = browser.new_page()
+                    page.set_content(lr.HTML_PAGE)
+                    for payload, expected in payloads.items():
+                        out = page.evaluate("(h) => safeDescHtml(h)", payload)
+                        assert expected in out, (payload, out)
+                        for marker in ("<style", "<svg", "onerror", "position:fixed",
+                                       'src="reader.html"'):
+                            assert marker not in out, (payload, out)
+                    # h() inside href="...": a quote in the item link must
+                    # not break out into an event-handler attribute.
+                    page.evaluate(
+                        """() => { window.__x = 0; openPanel({file: 'f'}, {
+                          title: 'T', guid: 'g', date: '', snippet: 's',
+                          link: 'https://e/" onmouseover="window.__x = 1',
+                          desc_html: '<p>body</p>'}); }"""
+                    )
+                    page.hover(".article_title_link")
+                    assert page.evaluate("() => window.__x") == 0
+                finally:
+                    browser.close()
+        except Exception as exc:  # browser binary absent on this machine
+            if "Executable doesn't exist" in str(exc) or "playwright install" in str(exc):
+                pytest.skip("playwright chromium is not installed")
+            raise

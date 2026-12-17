@@ -56,7 +56,7 @@ SITE_TIMEOUT_SECONDS = 240
 # a rate-limit race it would win on its own. A short pause is enough to let
 # the burst settle; a second failure is treated as the site being unavailable.
 #
-# Only one retry pass. Seven of the 70 sites are hard-down (orange.ro serves
+# Only one retry pass. Several configured sites are hard-down (orange.ro serves
 # HTTP 500 on five venue pages, uflix.cc/uflix.to return 522), and retrying
 # those costs a full SITE_TIMEOUT_SECONDS each for nothing.
 RETRY_PASS_DELAY_SECONDS = 45

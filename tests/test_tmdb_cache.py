@@ -154,7 +154,7 @@ def test_api_get_rotates_key_on_rate_limit(monkeypatch):
     used: list[str] = []
     resp200 = _FakeResp(200, {"id": 1})
 
-    def fake_get(url, params=None, timeout=None):
+    def fake_get(url, params=None, timeout=None, **kwargs):
         used.append(params["api_key"])
         return _FakeResp(429) if len(used) == 1 else resp200
 
@@ -206,7 +206,7 @@ def test_old_schema_disk_entry_is_a_miss(monkeypatch, tmp_path):
 
 def _route_details_imdb(mock_get, movie_id: int, imdb_id: str):
     """Serve /search/movie without an imdb_id and /movie/{id} with one."""
-    def fake_get(url, params=None, timeout=None):
+    def fake_get(url, params=None, timeout=None, **kwargs):
         if "/search/movie" in url:
             payload = {
                 "results": [
@@ -252,7 +252,7 @@ def test_tv_details_fetch_uses_external_ids(monkeypatch, tmp_path):
     monkeypatch.setattr(tmdb, "TMDB_CACHE_FILE", str(cache_file))
     seen: list[str] = []
 
-    def fake_get(url, params=None, timeout=None):
+    def fake_get(url, params=None, timeout=None, **kwargs):
         seen.append(url)
         if url.endswith("/external_ids"):
             return _FakeResp(200, {"imdb_id": "tt9876543"})

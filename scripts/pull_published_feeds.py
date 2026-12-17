@@ -26,7 +26,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import ProxyHandler, Request, build_opener
 
 DEFAULT_BASE_URL = "https://ibaciu6.github.io/rss-generator"
 USER_AGENT = "rss-generator-pull/1.0"
@@ -35,7 +35,8 @@ _XMLURL_RE = re.compile(r'xmlUrl\s*=\s*"([^"]+\.xml)"', re.IGNORECASE)
 
 def _fetch(url: str, timeout: float) -> bytes:
     request = Request(url, headers={"User-Agent": USER_AGENT})
-    with urlopen(request, timeout=timeout) as response:
+    # Empty ProxyHandler: ambient HTTP_PROXY must not reroute this fetch.
+    with build_opener(ProxyHandler({})).open(request, timeout=timeout) as response:
         return response.read()
 
 

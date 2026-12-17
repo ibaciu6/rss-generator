@@ -372,7 +372,8 @@ def dispatch_update_workflow(workflow_name: str) -> str | None:
     if not token:
         raise RuntimeError("No GitHub token available for workflow dispatch.")
 
-    with httpx.Client(timeout=20.0) as client:
+    # trust_env=False: no ambient proxy environment (see scraper/fetcher.py).
+    with httpx.Client(timeout=20.0, trust_env=False) as client:
         response = client.post(
             f"https://api.github.com/repos/{owner}/{repo}/actions/workflows/{workflow_name}/dispatches",
             headers={

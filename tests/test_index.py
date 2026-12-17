@@ -23,6 +23,7 @@ from scripts.generate_index import (
     _labelled_rows,
     _short_display_name,
     _site_display_name,
+    _write_opml,
     generate_index,
 )
 
@@ -469,11 +470,11 @@ class TestSiteLabelShortening:
         html = output_file.read_text(encoding="utf-8")
 
         assert (
-            "<td class='col-site' "
+            "<td class='col-site' data-label='Site' "
             "title='Securelist - Information about Viruses, Hackers and Spam'>Securelist</td>" in html
         )
         # Even the row that lost nothing carries the name.
-        assert "<td class='col-site' title='B365'>B365</td>" in html
+        assert "<td class='col-site' data-label='Site' title='B365'>B365</td>" in html
 
     def test_shortening_stays_out_of_the_opml_the_page_shares_its_source_with(self, tmp_path: Path) -> None:
         """The page and the OPML both read `display_name`, and must not agree.
@@ -789,7 +790,7 @@ class TestTheIndexIsGated:
         assert pages_gate.load_params()["verifier"] in html
         assert html.index("</style>") < html.index(pages_gate._BEGIN)
         assert html.index(pages_gate._END) < html.index("</head>")
-        assert html.index("</head>") < html.index("<main>")
+        assert html.index("</head>") < html.index("<main")
 
     def test_the_gate_carries_no_password(self, tmp_path: Path):
         """index.html is served verbatim to anyone who asks, so nothing in it may
@@ -807,3 +808,99 @@ class TestTheIndexIsGated:
         assert pages_gate._BEGIN not in opml
         assert "rssgate" not in opml
         assert opml.startswith("<?xml")
+
+
+class TestIndexAccessibilityAndMissingFeeds:
+    """The page a stranger lands on: landmarks, labels, dark mode, a filter,
+    and -- the live defect this guards -- no link to a feed file that does
+    not exist. A configured site whose feed was never published (cazanul)
+    used to ship an RSS href that 404ed; the row must say Missing and link
+    nowhere instead."""
+
+    @staticmethod
+    def _render(tmp_path: Path) -> str:
+        feeds_dir = tmp_path / "feeds"
+        feeds_dir.mkdir()
+        (tmp_path / "sites.yaml").write_text(
+            "sites:\n"
+            "  live:\n"
+            "    display_name: Live Site\n"
+            "    url: https://live.example/\n"
+            "    method: rss\n"
+            "    feed_file: live.xml\n"
+            "    category: movies\n"
+            "  ghost:\n"
+            "    display_name: Ghost Site\n"
+            "    url: https://ghost.example/\n"
+            "    method: rss\n"
+            "    feed_file: ghost.xml\n"
+            "    category: movies\n",
+            encoding="utf-8",
+        )
+        generate_rss(
+            items=[ParsedItem(title="Item", link="/i", description="d", pub_date=None)],
+            site_name="live",
+            site_url="https://live.example/",
+            category=None,
+            output_path=feeds_dir / "live.xml",
+        )
+        output_file = tmp_path / "index.html"
+        generate_index(
+            config_path=tmp_path / "sites.yaml",
+            feeds_dir=feeds_dir,
+            output_file=output_file,
+            output_opml=tmp_path / "feeds.opml",
+        )
+        return output_file.read_text(encoding="utf-8")
+
+    def test_a_missing_feed_gets_no_href_anywhere(self, tmp_path: Path) -> None:
+        html = self._render(tmp_path)
+        assert "ghost.xml" not in html
+        assert "Ghost Site" in html
+        assert "Missing" in html
+        assert "Not available" in html
+        # The live neighbour still links, by name, for screen readers too.
+        assert "feeds/live.xml" in html
+        assert "aria-label='RSS feed for Live Site'" in html
+        assert "aria-label='Source website for Ghost Site'" in html
+
+    def test_the_page_carries_landmarks_labels_and_a_filter(self, tmp_path: Path) -> None:
+        html = self._render(tmp_path)
+        assert "<meta name='description'" in html
+        assert "class='skip-link' href='#main'" in html
+        assert "<header class='hero'>" in html
+        assert "<footer" in html
+        assert "<label for='feed-filter'>Filter feeds</label>" in html
+        assert "id='feed-filter' type='search'" in html
+        assert "id='filter-status' role='status' aria-live='polite'" in html
+        assert "id='filter-empty'" in html and "No feeds match" in html
+        assert "scope='col'" in html
+        assert "<caption class='visually-hidden'>" in html
+        assert "role='progressbar'" in html and "aria-valuenow=" in html
+        assert "aria-label='Movies feeds'" in html
+
+    def test_dark_mode_focus_and_mobile_cards(self, tmp_path: Path) -> None:
+        html = self._render(tmp_path)
+        assert "@media (prefers-color-scheme: dark)" in html
+        assert "color-scheme: light dark" in html
+        assert ":focus-visible" in html
+        assert "@media (prefers-reduced-motion: reduce)" in html
+        # Rows become cards on small screens, labelled by data-label.
+        assert "@media (max-width: 700px)" in html
+        assert "content: attr(data-label)" in html
+        for label in ("Site", "RSS", "Inoreader", "Status", "Updated", "Items", "Source"):
+            assert f"data-label='{label}'" in html
+
+
+def test_opml_attribute_values_are_quote_escaped(tmp_path: Path) -> None:
+    """saxutils.escape leaves " alone: a display name carrying one used to
+    break out of the OPML attribute and corrupt the document."""
+    import xml.etree.ElementTree as ET
+
+    feed = _site('Evil " onload="alert(1)', "evil.xml")
+    out = tmp_path / "feeds.opml"
+    _write_opml([("Blogs", "Blogs", [feed])], out)
+    root = ET.parse(out).getroot()  # must be well-formed
+    outline = root.find(".//outline[@type='rss']")
+    assert outline is not None
+    assert outline.get("text") == 'Evil " onload="alert(1)'

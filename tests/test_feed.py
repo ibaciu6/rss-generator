@@ -205,3 +205,31 @@ def test_generate_rss_self_link_absolute_when_public_base_set(
     assert atom_link is not None
     assert atom_link.attrib["href"] == "https://example.com/site/feeds/x.xml"
 
+
+
+def test_generate_rss_strips_xml_illegal_chars_and_event_handlers(
+    tmp_path: Path,
+) -> None:
+    """Regression (audit H1/M1): a vertical tab in a scraped description
+    made the published feed unparseable, and onclick handlers reached the
+    reader's innerHTML."""
+    out = tmp_path / "feed.xml"
+    generate_rss(
+        [
+            ParsedItem(
+                title="Item\x0b1",
+                link="https://example.com/1",
+                description='<p onclick="x()">body\x0btext</p>',
+                pub_date=None,
+            )
+        ],
+        site_name="example",
+        site_url="https://example.com/",
+        category="news",
+        output_path=out,
+    )
+    root = ET.parse(out).getroot()
+    assert root.findtext("channel/item/title") == "Item 1"
+    desc = root.findtext("channel/item/description") or ""
+    assert "body text" in desc
+    assert "onclick" not in desc

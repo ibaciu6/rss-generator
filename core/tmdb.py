@@ -234,6 +234,10 @@ def _api_get(path: str, params: dict[str, str]) -> httpx.Response | None:
                 f"{TMDB_BASE}{path}",
                 params={**params, "api_key": api_key},
                 timeout=10,
+                # Ambient HTTP_PROXY/NO_PROXY must not reroute or break API
+                # calls; the pipeline proxy, where one is configured, comes
+                # only from RSS_GENERATOR_PROXY_URL.
+                trust_env=False,
             )
         except httpx.HTTPError:
             continue

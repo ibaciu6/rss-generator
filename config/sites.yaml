@@ -919,13 +919,21 @@ sites:
   cazanul:
     display_name: Cazanul
     url: https://cazanul.ro/feed/
-    method: cloudscraper
-    # The feed URL answers cloudscraper and the article pages sit behind the
-    # same Cloudflare interstitial, so article enrichment must fetch them the
-    # same way. The former `detail_url_transform` (a dead key: SiteConfig never
-    # read it) appended `?print=print`, and the former `description_selector`
-    # built movie Trailer/IMDb links from the title -- neither ever ran, because
-    # the feed parses as RSS, not HTML.
+    # The URL is an RSS document, not a listing page, so declare it `rss`:
+    # the engine then parses it directly, with the fetcher's
+    # http -> cloudscraper -> playwright strategy chain and an RSS validator
+    # deciding whether a strategy actually answered with the feed. As
+    # `method: cloudscraper` it first ran the HTML scrape loop (three
+    # methods, each trying every strategy, against a document that yields
+    # no HTML items) and only then fell back to native RSS via
+    # `_candidate_rss_urls` -- which also probed the bogus
+    # `https://cazanul.ro/feed/feed/` first. On a host that disconnects
+    # datacenter addresses that detour can burn the whole per-site timeout
+    # before the fallback runs, which is how an enabled site ends up with
+    # no published feed at all. The article pages sit behind the same
+    # Cloudflare interstitial, so article enrichment still fetches them
+    # through cloudscraper.
+    method: rss
     detail_method: cloudscraper
     feed_file: cazanul.xml
     category: economy
@@ -947,12 +955,6 @@ sites:
     - comments
     - related-posts
     - head-meta
-    # Required for a non-`rss` method, but the HTML parse yields no items and
-    # the feed is read through the native-RSS fallback (`_candidate_rss_urls`)
-    # anyway -- the URL is an RSS document, not a listing page.
-    item_selector: //item
-    title_selector: title
-    link_selector: link
   amar-de-zi:
     display_name: Amar de Zi
     url: https://www.petreanu.ro/feed/

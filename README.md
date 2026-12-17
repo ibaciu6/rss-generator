@@ -219,7 +219,9 @@ PYTHONPATH=. python scripts/onboard_site.py
 
 **Secrets needed:** `TMDB_API_KEY`, `RSS_GENERATOR_PROXY_URL`
 (optional: `TMDB_API_KEY2` for rate-limit failover, `OMDB_API_KEY` for the
-IMDb/OMDb fallback when TMDb search misses)
+IMDb/OMDb fallback when TMDb search misses, `PLAYER_TMDB_API_KEY` — a
+dedicated quota-monitored key for the public player page, falling back to
+`TMDB_API_KEY` when unset)
 
 Enable **Settings → Actions → General → Workflow permissions: Read and write** and set **Settings → Pages → Source** to **GitHub Actions**.
 

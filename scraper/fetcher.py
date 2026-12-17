@@ -97,11 +97,16 @@ class Fetcher:
         proxy_url = (getenv("RSS_GENERATOR_PROXY_URL") or "").strip()
         self._proxy_url = proxy_url or None
         self._playwright_available = self._detect_playwright()
+        # trust_env=False: the only proxy this pipeline may use is the one
+        # configured in RSS_GENERATOR_PROXY_URL. An ambient HTTP_PROXY in the
+        # host environment must neither reroute scraping nor (via a malformed
+        # NO_PROXY) crash client construction.
         self._client = httpx.AsyncClient(
             timeout=self._timeout,
             follow_redirects=True,
             headers=BROWSER_HEADERS,
             proxy=self._proxy_url,
+            trust_env=False,
         )
         # Cap concurrent Playwright launches to 1. With multiple sites scraped
         # in parallel each could fall back to Chromium; launching several at
@@ -249,6 +254,8 @@ class Fetcher:
                     "mobile": False,
                 }
             )
+            # Same rule as the httpx client: no ambient proxy environment.
+            session.trust_env = False
             headers = _get_random_headers()
             for key, value in headers.items():
                 session.headers[key] = value

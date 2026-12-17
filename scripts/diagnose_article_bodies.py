@@ -93,7 +93,7 @@ async def run(args) -> int:
     report: dict[str, Counter] = {}
     detail: list[str] = []
     async with httpx.AsyncClient(
-        timeout=args.timeout, follow_redirects=True, headers={"User-Agent": args.user_agent}
+        timeout=args.timeout, follow_redirects=True, trust_env=False, headers={"User-Agent": args.user_agent}
     ) as client:
         for feed_file in targets:
             path = Path(args.feeds_dir) / feed_file

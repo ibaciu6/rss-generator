@@ -13,6 +13,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import httpx
 import pytest
 
 from scripts import enrich_feeds as ef
@@ -756,13 +757,13 @@ class TestArticleFetchesHonourTheProxy:
 
     def test_the_shared_client_keeps_its_timeout(self, monkeypatch):
         monkeypatch.delenv("RSS_GENERATOR_PROXY_URL", raising=False)
-        assert ef._client_kwargs() == {"timeout": 15.0}
+        assert ef._client_kwargs() == {"timeout": 15.0, "trust_env": False}
 
     @pytest.mark.parametrize("raw", ["", "   "])
     def test_a_blank_value_is_treated_as_unset(self, monkeypatch, raw):
         monkeypatch.setenv("RSS_GENERATOR_PROXY_URL", raw)
         assert ae._proxy_kwargs() == {}
-        assert ef._client_kwargs() == {"timeout": 15.0}
+        assert ef._client_kwargs() == {"timeout": 15.0, "trust_env": False}
 
 
 class TestTheExcerptSummarySaysWhy:
@@ -1041,3 +1042,62 @@ class TestMixedSceneFeedNotKindLocked:
         assert "tt13138834" in desc
         # keep_titles still publishes the tracker name verbatim.
         assert item.findtext("title") == "Time.2021.S03.1080p.iP.WEB-DL.AAC2.0.H.264-playWEB"
+
+
+class TestHostileAmbientProxyEnv:
+    """Ambient proxy environment must not leak into the shared client.
+
+    The enrich client is built once, outside the per-feed loop, so a
+    malformed ambient NO_PROXY raising InvalidURL aborted the entire
+    enrichment run, and an ambient HTTP_PROXY silently rerouted article
+    fetches. The only proxy is RSS_GENERATOR_PROXY_URL.
+    """
+
+    def test_shared_client_ignores_ambient_proxy_env(self, monkeypatch):
+        monkeypatch.delenv("RSS_GENERATOR_PROXY_URL", raising=False)
+        for var in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY",
+                    "http_proxy", "https_proxy", "all_proxy"):
+            monkeypatch.setenv(var, "http://127.0.0.1:9")
+        for var in ("NO_PROXY", "no_proxy"):
+            monkeypatch.setenv(var, "::bad[")
+
+        kwargs = ef._client_kwargs()
+        assert kwargs["trust_env"] is False
+        assert "proxy" not in kwargs
+        # Construction itself is the regression: this used to raise.
+        client = httpx.AsyncClient(**kwargs)
+        asyncio.run(client.aclose())
+
+    def test_configured_proxy_still_wins_over_ambient(self, monkeypatch):
+        monkeypatch.setenv("RSS_GENERATOR_PROXY_URL", "http://proxy.invalid:8080")
+        monkeypatch.setenv("HTTP_PROXY", "http://127.0.0.1:9")
+        monkeypatch.setenv("NO_PROXY", "::bad[")
+        kwargs = ef._client_kwargs()
+        assert kwargs["proxy"] == "http://proxy.invalid:8080"
+        assert kwargs["trust_env"] is False
+
+
+class TestValidityGate:
+    """Enrichment must never replace a parseable feed with invalid XML."""
+
+    def test_invalid_result_restores_the_last_good_feed(self, tmp_path):
+        path = _write_feed(tmp_path / "feed.xml")
+        snapshot = path.read_bytes()
+        path.write_bytes(b"<rss><channel><item>body\x0btext</item>")
+        problem = ef._restore_if_invalid(path, snapshot, None)
+        assert problem is not None
+        assert "restored" in problem
+        assert path.read_bytes() == snapshot
+
+    def test_valid_result_is_left_alone(self, tmp_path):
+        path = _write_feed(tmp_path / "feed.xml")
+        assert ef._restore_if_invalid(path, path.read_bytes(), None) is None
+
+    def test_pre_existing_invalid_feed_is_reported_not_restored(self, tmp_path):
+        path = tmp_path / "feed.xml"
+        path.write_bytes(b"<rss><channel><item>\x0b</item>")
+        problem = ef._restore_if_invalid(
+            path, path.read_bytes(), "not well-formed"
+        )
+        assert problem is not None
+        assert "not valid XML" in problem

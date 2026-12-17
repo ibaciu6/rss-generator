@@ -13,7 +13,15 @@ from urllib.parse import unquote
 import yaml
 
 from core.config import load_config, resolve_feed_files
-from core.feed import downscale_image_src, poster_style_for, poster_width_for_category
+from core.feed import (
+    downscale_image_src,
+    feed_xml_error,
+    poster_style_for,
+    poster_width_for_category,
+    sanitise_article_html,
+    strip_xml_illegal_chars,
+    write_feed_tree,
+)
 from scripts.enrichers.content_modules import compose_description
 from scripts.enrichers.postprocess_steps import step_enabled
 
@@ -575,19 +583,44 @@ MAX_PASSES = 4
 
 
 def process_feed(path: Path) -> bool:
+    """Fix one feed in place; True when the file changed."""
+    changed, _error = _process_feed(path)
+    return changed
+
+
+def _process_feed(path: Path) -> tuple[bool, str | None]:
+    """Fix one feed; returns (changed, error).
+
+    ``error`` is set when the feed is still not valid XML after the repair
+    attempt below, which is what makes the stage usable as a publish gate:
+    ``main`` exits non-zero rather than letting an unparseable feed ship.
+    """
+    repaired = False
     try:
         tree = ET.parse(path)
     except ET.ParseError as e:
-        print(f"  Parse error: {e}")
-        return False
+        # The known cause is XML-1.0-illegal characters from scraped article
+        # text (a vertical tab made the published Rapid7 feed unparseable).
+        # They are illegal everywhere in the document, so replacing them in
+        # the raw text and re-parsing is a safe repair; anything still
+        # unparseable after that is a real defect and is reported, with the
+        # file left exactly as it was.
+        try:
+            raw = path.read_bytes().decode("utf-8")
+            tree = ET.ElementTree(ET.fromstring(strip_xml_illegal_chars(raw)))
+            repaired = True
+            print(f"  Repaired invalid XML in {path.name}: {e}")
+        except (OSError, UnicodeDecodeError, ET.ParseError) as repair_error:
+            print(f"  Parse error in {path.name}: {e} (repair failed: {repair_error})")
+            return False, str(e)
 
     root = tree.getroot()
     channel = root.find("channel")
     if channel is None:
-        return False
+        return False, "no channel element"
 
     feed_name = path.name
-    changed = False
+    changed = repaired
 
     for item in channel.findall("item"):
         title_el = item.find("title")
@@ -604,7 +637,7 @@ def process_feed(path: Path) -> bool:
         current_title = ""
         if title_el is not None and title_el.text:
             old = title_el.text
-            t = fix_title(old, feed_name, link)
+            t = strip_xml_illegal_chars(fix_title(old, feed_name, link))
             title_el.text = t
             current_title = title_el.text
             if title_el.text != old:
@@ -637,8 +670,20 @@ def process_feed(path: Path) -> bool:
             if el is not None and el.text:
                 old = el.text
                 # Run the enabled repairs to a fixed point before writing.
+                # Unconditional, and not a postprocess step a site can opt
+                # out of: this stage is the safety net for any description
+                # that reached the feed without passing through enrichment
+                # sanitisation, and the reader renders it with innerHTML.
+                # Sanitise first, then let the passes settle: sanitising
+                # after them re-serialises through BeautifulSoup (attribute
+                # order changes), which the poster-style pass then moves
+                # again on the next run -- two runs to converge instead of
+                # one. The passes themselves only generate safe markup
+                # (poster styles, escaped magnet anchors, link repairs).
+                # Clean HTML is returned byte for byte, so the fixed-point
+                # property of the passes is preserved.
                 text = apply_description_passes(
-                    old,
+                    sanitise_article_html(old),
                     feed_name,
                     title=current_title,
                     link=link,
@@ -649,10 +694,16 @@ def process_feed(path: Path) -> bool:
                     changed = True
 
     if changed:
-        tree.write(path, encoding="UTF-8", xml_declaration=True)
+        try:
+            # Validated, atomic write: never replace a parseable feed with
+            # one that is not.
+            write_feed_tree(tree, path)
+        except (ValueError, OSError) as e:
+            print(f"  Write failed for {feed_name}: {e}")
+            return False, str(e)
         print(f"  Fixed: {feed_name}")
-        return True
-    return False
+        return True, None
+    return False, feed_xml_error(path)
 
 def main(argv: list[str] | None = None) -> int:
     """Post-process feeds, optionally restricted to specific sites.
@@ -702,10 +753,23 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"Processing {len(xml_files)} feeds in {FEEDS_DIR}...")
     fixed = 0
+    invalid: list[str] = []
     for path in xml_files:
-        if process_feed(path):
+        changed, error = _process_feed(path)
+        if changed:
             fixed += 1
+        if error is not None:
+            invalid.append(path.name)
     print(f"Fixed {fixed}/{len(xml_files)} feeds.")
+    if invalid:
+        # The publish gate: a feed that is still not valid XML after repair
+        # must fail the stage loudly instead of shipping to readers.
+        print(
+            f"ERROR {len(invalid)} feed(s) still not valid XML: "
+            + ", ".join(invalid),
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 

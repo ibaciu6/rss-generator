@@ -132,10 +132,12 @@ def generate_index(
         "<head>",
         "  <meta charset='UTF-8'>",
         "  <meta name='viewport' content='width=device-width, initial-scale=1'>",
+        "  <meta name='description' content='RSS feeds generated from streaming, tech and news sites: open the reader, download the OPML, or subscribe to a feed directly.'>",
+        "  <meta name='color-scheme' content='light dark'>",
         "  <title>RSS Generator</title>",
         "  <style>",
         "    :root {",
-        "      color-scheme: light;",
+        "      color-scheme: light dark;",
         "      --bg: #f5f1e8;",
         "      --panel: #fffaf0;",
         "      --text: #1f2933;",
@@ -151,29 +153,65 @@ def generate_index(
         "      --error-bg: #f5d0d0;",
         "      --info: #0e5c8a;",
         "      --info-bg: #d0e5f5;",
+        "      --glow: #fffdf6;",
+        "      --bg-top: #efe4d3;",
+        "      --bg-bottom: #f8f5ef;",
+        "      --focus: #0e5c8a;",
+        "      --btn-accent: #9f3a16;",
+        "      --btn-accent-hover: #7d2d10;",
+        "      --btn-opml: #8a6408;",
+        "      --btn-opml-hover: #6f5006;",
+        "      --btn-player: #5b21b6;",
+        "      --btn-player-hover: #4c1d95;",
+        "    }",
+        "    @media (prefers-color-scheme: dark) {",
+        "      :root {",
+        "        --bg: #171310; --panel: #221c16; --text: #f3ead9;",
+        "        --muted: #cdbfa9; --line: #4d3f2e; --accent: #f2a97e;",
+        "        --accent-soft: #3d2a1c; --ok: #7fd6a4; --ok-bg: #173626;",
+        "        --warn: #f5c26b; --warn-bg: #3d2c10; --error: #ff9d9d;",
+        "        --error-bg: #3d1a1a; --info: #8ecdf0; --info-bg: #16303f;",
+        "        --glow: #241c14; --bg-top: #1d1712; --bg-bottom: #120f0c;",
+        "        --focus: #8ecdf0;",
+        "      }",
         "    }",
         "    * { box-sizing: border-box; }",
         "    body {",
         "      margin: 0;",
         "      font-family: Georgia, 'Times New Roman', serif;",
         "      background:",
-        "        radial-gradient(circle at top left, #fffdf6 0, #fffdf6 22%, transparent 22%),",
-        "        linear-gradient(180deg, #efe4d3 0%, var(--bg) 32%, #f8f5ef 100%);",
+        "        radial-gradient(circle at top left, var(--glow) 0, var(--glow) 22%, transparent 22%),",
+        "        linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 32%, var(--bg-bottom) 100%);",
         "      color: var(--text);",
         "    }",
         "    main { max-width: 1100px; margin: 0 auto; padding: 48px 20px 64px; }",
         "    .hero, .table-wrap, .note {",
-        "      background: rgba(255, 250, 240, 0.92);",
+        "      background: var(--panel);",
         "      border: 1px solid var(--line);",
         "      border-radius: 24px;",
         "      box-shadow: 0 18px 60px rgba(102, 79, 46, 0.08);",
         "    }",
         "    .hero { padding: 28px; }",
+        "    .skip-link { position: absolute; left: 16px; top: -60px; z-index: 10; padding: 10px 16px; border-radius: 8px; background: var(--panel); color: var(--accent); font-weight: 700; transition: top 0.15s; }",
+        "    .skip-link:focus { top: 12px; }",
+        "    .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }",
+        "    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }",
         "    .opml-dl { margin: 14px 0 0; font-size: 0.95rem; }",
-        "    .btn-opml { display: inline-block; padding: 8px 18px; font-size: 0.88rem; font-weight: 700; color: #fff; background: #b8860b; border-radius: 8px; text-decoration: none; }",
-        "    .btn-opml:hover { background: #9a7209; text-decoration: none; }",
-        "    .btn-reader { display: inline-block; padding: 8px 18px; font-size: 0.88rem; font-weight: 700; color: #fff; background: var(--accent); border-radius: 8px; text-decoration: none; }",
-        "    .btn-reader:hover { background: #7d2d10; text-decoration: none; }",
+        "    .btn-opml { display: inline-flex; align-items: center; min-height: 42px; padding: 8px 18px; font: inherit; font-size: 0.88rem; font-weight: 700; color: #fff; background: var(--btn-opml); border: 0; border-radius: 8px; text-decoration: none; cursor: pointer; }",
+        "    .btn-opml:hover { background: var(--btn-opml-hover); text-decoration: none; }",
+        "    .btn-opml:disabled { opacity: 0.65; cursor: wait; }",
+        "    .btn-reader { display: inline-flex; align-items: center; min-height: 42px; padding: 8px 18px; font-size: 0.88rem; font-weight: 700; color: #fff; background: var(--btn-accent); border-radius: 8px; text-decoration: none; }",
+        "    .btn-reader:hover { background: var(--btn-accent-hover); text-decoration: none; }",
+        "    .btn-player { background: var(--btn-player); }",
+        "    .btn-player:hover { background: var(--btn-player-hover); }",
+        "    .opml-status { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }",
+        "    .opml-status:empty { display: none; }",
+        "    .filter { margin-top: 20px; }",
+        "    .filter label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }",
+        "    .filter input { width: min(100%, 420px); min-height: 42px; padding: 8px 12px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }",
+        "    .filter-status { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }",
+        "    .filter-empty { margin-top: 24px; padding: 22px 24px; }",
+        "    [hidden] { display: none !important; }",
         "    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }",
         "    h1 { margin: 0 0 12px; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; letter-spacing: -0.04em; }",
         "    .lede, .meta { margin: 0; color: var(--muted); font-size: 1.05rem; }",
@@ -184,7 +222,7 @@ def generate_index(
         "    h2.section-title { margin: 0 0 14px; font-size: 1.15rem; font-weight: 700; color: var(--text); letter-spacing: 0.02em; line-height: 1.35; }",
         f"    table {{ width: 100%; border-collapse: collapse; table-layout: fixed; min-width: {_TABLE_MIN_WIDTH}px; }}",
         "    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }",
-        "    th { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: rgba(247, 215, 200, 0.35); white-space: nowrap; }",
+        "    th { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: color-mix(in srgb, var(--accent-soft) 45%, transparent); white-space: nowrap; }",
         "    tr:last-child td { border-bottom: 0; }",
         "    /* The one variable-length column. Truncating rather than wrapping is",
         "       what stops a single long site name from turning its row two lines",
@@ -199,11 +237,12 @@ def generate_index(
         "      font-weight: 700;",
         "      letter-spacing: 0.02em;",
         "      color: #fff;",
-        "      background: #1877f2;",
+        "      background: #0f5fc4;",
         "      border-radius: 8px;",
         "      text-decoration: none;",
         "    }",
-        "    a.btn-inoreader:hover { background: #145dbf; text-decoration: none; }",
+        "    a.btn-inoreader:hover { background: #0b4da1; text-decoration: none; }",
+        "    .not-available { color: var(--muted); }",
         "    .inoreader-na { color: var(--muted); }",
         "    .status { font-weight: 700; }",
         "    .status-available { color: var(--ok); }",
@@ -212,7 +251,7 @@ def generate_index(
         "    .col-updated { white-space: nowrap; color: var(--muted); font-size: 0.88rem; }",
         "    .dashboard {",
         "      margin-top: 20px;",
-        "      background: rgba(255, 250, 240, 0.92);",
+        "      background: var(--panel);",
         "      border: 1px solid var(--line);",
         "      border-radius: 24px;",
         "      box-shadow: 0 18px 60px rgba(102, 79, 46, 0.08);",
@@ -237,27 +276,55 @@ def generate_index(
         "    .dash-links { margin-top: 14px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 0.9rem; }",
         "    .dash-links a { color: var(--accent); text-decoration: none; }",
         "    .dash-links a:hover { text-decoration: underline; }",
+        "    .dash-note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }",
         "    .note { margin-top: 16px; padding: 14px 16px; }",
         "    code { font-family: 'SFMono-Regular', 'Menlo', monospace; }",
-        "    @media (max-width: 640px) {",
+        "    @media (prefers-reduced-motion: reduce) {",
+        "      * { transition: none !important; }",
+        "    }",
+        "    /* Small screens: each feed row becomes a card. A seven-column table",
+        "       squeezed into a phone is a horizontal-scroll puzzle, and the",
+        "       columns that fall off the right edge are the status and the",
+        "       source -- the two a phone check is usually for. The header row",
+        "       is hidden visually and each cell carries its column name in",
+        "       data-label instead. */",
+        "    @media (max-width: 700px) {",
         "      main { padding: 24px 14px 40px; }",
-        "      .hero { padding: 20px; }",
-        "      th, td { padding: 8px 10px; }",
+        "      .hero, .table-wrap, .dashboard { padding: 20px 16px; border-radius: 18px; }",
+        "      .actions a, .actions button { flex: 1 1 auto; justify-content: center; }",
+        "      .table-scroll { overflow-x: visible; }",
+        "      table { min-width: 0; display: block; }",
+        "      colgroup, thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }",
+        "      tbody { display: block; }",
+        "      tbody tr { display: block; padding: 12px 4px; border-bottom: 1px solid var(--line); }",
+        "      tbody tr:last-child { border-bottom: 0; }",
+        "      td { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 3px 0; border-bottom: 0; text-align: right; }",
+        "      td::before { content: attr(data-label); color: var(--muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; }",
+        "      td.col-site { display: block; padding-bottom: 8px; font-size: 1.02rem; text-align: left; white-space: normal; overflow: visible; text-overflow: clip; }",
+        "      td.col-site::before { display: none; }",
+        "      a.btn-inoreader { padding: 8px 14px; }",
         "    }",
         "  </style>",
         "</head>",
         "<body>",
-        "  <main>",
-        "    <section class='hero'>",
+        "  <a class='skip-link' href='#main'>Skip to feed list</a>",
+        "  <main id='main' tabindex='-1'>",
+        "    <header class='hero'>",
         "      <h1>RSS Generator</h1>",
         "      <p class='lede'><a href='https://github.com/ibaciu6/rss-generator' rel='noopener noreferrer' target='_blank'>github.com/ibaciu6/rss-generator</a></p>",
         "      <p class='lede'>Read them here, or subscribe to them in a real reader &mdash; your choice.</p>",
         "      <p class='actions'>",
-        "        <a href='reader.html' class='btn-reader' target='_blank' rel='noopener noreferrer'>Open the reader</a>",
-        "        <button type='button' class='btn-opml' onclick='downloadOpml()'>Download OPML</button>",
-        "        <a href='player/' class='btn-reader' target='_blank' rel='noopener noreferrer' style='background:#6600cc;'>Open Player</a>",
+        "        <a href='reader.html' class='btn-reader' target='_blank' rel='noopener noreferrer' aria-label='Open the reader (opens in new tab)'>Open the reader</a>",
+        "        <button type='button' id='opml-download' class='btn-opml' onclick='downloadOpml()'>Download OPML</button>",
+        "        <a href='player/' class='btn-reader btn-player' target='_blank' rel='noopener noreferrer' aria-label='Open Player (opens in new tab)'>Open Player</a>",
         "      </p>",
-        "    </section>",
+        "      <p class='opml-status' id='opml-status' role='status' aria-live='polite'></p>",
+        "      <div class='filter'>",
+        "        <label for='feed-filter'>Filter feeds</label>",
+        "        <input id='feed-filter' type='search' placeholder='Search by name, category or status' autocomplete='off'>",
+        "        <p class='filter-status' id='filter-status' role='status' aria-live='polite'></p>",
+        "      </div>",
+        "    </header>",
     ]
 
     html_lines.extend(_dashboard_html(feeds_info, enabled_count=len(enabled_sites), disabled_count=disabled_count))
@@ -266,14 +333,36 @@ def generate_index(
     for title, _folder, section_feeds in sections:
         if section_feeds:
             html_lines.extend(_feed_section_html(title, section_feeds))
+    if not feeds_info:
+        html_lines.extend(
+            [
+                "    <section class='note' role='status'>",
+                "      <h2 class='section-title'>No feeds yet</h2>",
+                "      <p class='meta'>No sites are enabled, so there is nothing to subscribe to. Enable a site in <code>config/sites.yaml</code> and regenerate.</p>",
+                "    </section>",
+            ]
+        )
+    html_lines.extend(
+        [
+            "    <p class='note filter-empty' id='filter-empty' role='status' hidden>No feeds match that filter. Clear the search to see every feed again.</p>",
+            "    <footer class='note'>",
+            "      <p class='meta'>Feeds are regenerated automatically. A row marked <strong>Missing</strong> has no published feed file yet, so it carries no RSS or Inoreader link rather than a link that would 404.</p>",
+            "    </footer>",
+        ]
+    )
 
     html_lines.extend(
         [
           "  </main>",
           "  <script>",
           "    function downloadOpml() {",
+          "      const button = document.getElementById('opml-download');",
+          "      const status = document.getElementById('opml-status');",
+          "      button.disabled = true;",
+          "      button.textContent = 'Downloading\u2026';",
+          "      status.textContent = '';",
           "      fetch('https://raw.githubusercontent.com/ibaciu6/rss-generator/main/feeds.opml')",
-          "        .then(response => response.blob())",
+          "        .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.blob(); })",
           "        .then(blob => {",
           "          const url = window.URL.createObjectURL(blob);",
           "          const a = document.createElement('a');",
@@ -282,13 +371,41 @@ def generate_index(
           "          a.download = 'feeds.opml';",
           "          document.body.appendChild(a);",
           "          a.click();",
+          "          a.remove();",
           "          window.URL.revokeObjectURL(url);",
+          "          status.textContent = 'OPML downloaded.';",
           "        })",
           "        .catch(error => {",
           "          console.error('Error downloading OPML:', error);",
-          "          alert('Failed to download OPML. Please try again.');",
-          "        });",
+          "          status.textContent = 'Failed to download OPML. Please try again.';",
+          "        })",
+          "        .finally(() => { button.disabled = false; button.textContent = 'Download OPML'; });",
           "    }",
+          "    // Client-side filter over the rows already on the page: no request,",
+          "    // and clearing the box restores every section exactly as generated.",
+          "    (function () {",
+          "      const input = document.getElementById('feed-filter');",
+          "      const status = document.getElementById('filter-status');",
+          "      const empty = document.getElementById('filter-empty');",
+          "      const sections = Array.from(document.querySelectorAll('.table-wrap'));",
+          "      const total = sections.reduce((n, s) => n + s.querySelectorAll('tbody tr').length, 0);",
+          "      input.addEventListener('input', () => {",
+          "        const q = input.value.trim().toLowerCase();",
+          "        let shown = 0;",
+          "        sections.forEach(section => {",
+          "          let visible = 0;",
+          "          section.querySelectorAll('tbody tr').forEach(row => {",
+          "            const match = !q || (section.dataset.category + ' ' + row.textContent).toLowerCase().includes(q);",
+          "            row.hidden = !match;",
+          "            if (match) visible++;",
+          "          });",
+          "          section.hidden = visible === 0;",
+          "          shown += visible;",
+          "        });",
+          "        empty.hidden = shown !== 0;",
+          "        status.textContent = q ? shown + ' of ' + total + ' feeds match.' : '';",
+          "      });",
+          "    })();",
           "  </script>",
           "</body>",
           "</html>",
@@ -349,7 +466,10 @@ def _write_opml(
     sections: list[tuple[str, str, list[FeedInfo]]],
     output_path: Path = OUTPUT_OPML,
 ) -> None:
-    from xml.sax.saxutils import escape as xml_escape
+    # quoteattr, not escape: saxutils.escape leaves double quotes alone,
+    # so a display name or source URL containing one would break out of
+    # the attribute and corrupt (or inject into) the OPML document.
+    from xml.sax.saxutils import quoteattr
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -361,22 +481,33 @@ def _write_opml(
     for folder, feeds in ((folder, feeds) for _title, folder, feeds in sections):
         if not feeds:
             continue
-        lines.append(f'    <outline text="{xml_escape(folder)}" title="{xml_escape(folder)}">')
+        lines.append(f"    <outline text={quoteattr(folder)} title={quoteattr(folder)}>")
         for f in feeds:
             if not f.has_feed:
                 continue
             total += 1
             absolute_feed = f"{GITHUB_PAGES_FEED_BASE.rstrip('/')}/{f.href.lstrip('/')}"
             lines.append(
-                f'      <outline type="rss" text="{xml_escape(f.site.display_name or f.site.name)}" '
-                f'title="{xml_escape(f.site.display_name or f.site.name)}" '
-                f'xmlUrl="{xml_escape(absolute_feed)}" '
-                f'htmlUrl="{xml_escape(f.site.source_link())}"/>'
+                f'      <outline type="rss" text={quoteattr(f.site.display_name or f.site.name)} '
+                f'title={quoteattr(f.site.display_name or f.site.name)} '
+                f'xmlUrl={quoteattr(absolute_feed)} '
+                f'htmlUrl={quoteattr(f.site.source_link())}/>'
             )
         lines.append("    </outline>")
     lines.extend(["  </body>", "</opml>"])
     output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Generated {output_path} ({total} feeds).")
+
+
+# What each status means, in the words a reader checking feed health needs.
+# Shown as the status cell's tooltip; the status word itself stays short
+# because the column is measured for it (see _MEASURED_COLUMN_NEEDS).
+_STATUS_HELP = {
+    "Available": "Feed file published and readable",
+    "Unavailable": "The last generation failed; the previous feed is kept",
+    "Missing": "No feed file has been published yet, so there is nothing to link to",
+    "Invalid XML": "The published feed file is not valid XML",
+}
 
 
 def _feed_row_lines(feed: FeedInfo, label: str, full_label: str) -> list[str]:
@@ -392,16 +523,27 @@ def _feed_row_lines(feed: FeedInfo, label: str, full_label: str) -> list[str]:
     status_class = f"status-{feed.status.lower().replace(' ', '-')}"
     if feed.has_feed:
         absolute_feed = f"{GITHUB_PAGES_FEED_BASE.rstrip('/')}/{feed.href.lstrip('/')}"
-        rss_cell = f"<a href='{escape(absolute_feed)}'>RSS</a>"
+        rss_cell = (
+            f"<a href='{escape(absolute_feed)}' "
+            f"aria-label='RSS feed for {escape(full_label)}'>RSS</a>"
+        )
         inoreader_url = f"{INOREADER_FEED_PREFIX}{quote(absolute_feed, safe='')}"
         inoreader_cell = (
             f"<a class='btn-inoreader' href='{escape(inoreader_url)}' "
             f"rel='noopener noreferrer' target='_blank' "
+            f"aria-label='Inoreader preview for {escape(full_label)} (opens in new tab)' "
             f"title='Preview in Inoreader, then follow'>Inoreader</a>"
         )
     else:
-        rss_cell = "<span aria-disabled='true'>Not available</span>"
-        inoreader_cell = "<span class='inoreader-na'>—</span>"
+        # No file, no href -- in either cell. A link to a feed that was never
+        # published is a live 404 (the cazanul row shipped exactly that in a
+        # stale generated page); the Missing status says why there is no link.
+        rss_cell = (
+            "<span class='not-available' title='No feed file has been published yet'>"
+            "<span aria-hidden='true'>—</span>"
+            "<span class='visually-hidden'>Not available</span></span>"
+        )
+        inoreader_cell = "<span class='inoreader-na' aria-hidden='true'>—</span>"
     return [
         "          <tr>",
         # Always the full name, never a condition on it. The label is shortened
@@ -410,13 +552,13 @@ def _feed_row_lines(feed: FeedInfo, label: str, full_label: str) -> list[str]:
         # without guessing in Python which names those are is to carry the full
         # name unconditionally. Where the two match the tooltip simply repeats
         # what is already on screen.
-        f"            <td class='col-site' title='{escape(full_label)}'>{escape(label)}</td>",
-        f"            <td>{rss_cell}</td>",
-        f"            <td>{inoreader_cell}</td>",
-        f"            <td class='status {status_class}'>{escape(feed.status)}</td>",
-        f"            <td class='col-updated'>{escape(feed.last_build_date) or '—'}</td>",
-        f"            <td>{feed.items_count}</td>",
-        f"            <td><a href='{escape(feed.site.source_link())}'>Source</a></td>",
+        f"            <td class='col-site' data-label='Site' title='{escape(full_label)}'>{escape(label)}</td>",
+        f"            <td data-label='RSS'>{rss_cell}</td>",
+        f"            <td data-label='Inoreader'>{inoreader_cell}</td>",
+        f"            <td class='status {status_class}' data-label='Status' title='{escape(_STATUS_HELP.get(feed.status, feed.status))}'>{escape(feed.status)}</td>",
+        f"            <td class='col-updated' data-label='Updated'>{escape(feed.last_build_date) or '—'}</td>",
+        f"            <td data-label='Items'>{feed.items_count}</td>",
+        f"            <td data-label='Source'><a href='{escape(feed.site.source_link())}' aria-label='Source website for {escape(full_label)}'>Source</a></td>",
         "          </tr>",
     ]
 
@@ -428,8 +570,15 @@ def _dashboard_html(feeds: list[FeedInfo], enabled_count: int, disabled_count: i
     total_items = sum(f.items_count for f in feeds)
     pct = round(available / total * 100) if total else 0
     enabled_label = f"{enabled_count}" + (f" <span class='muted-note'>(+{disabled_count} disabled)</span>" if disabled_count else "")
+    note = (
+        f"      <p class='dash-note'>{unavailable} feed{'s' if unavailable != 1 else ''} "
+        f"{'need' if unavailable != 1 else 'needs'} attention below — look for Missing, "
+        "Unavailable or Invalid XML rows.</p>"
+        if unavailable
+        else "      <p class='dash-note'>Every enabled feed is available.</p>"
+    )
     return [
-        "    <section class='dashboard'>",
+        "    <section class='dashboard' aria-label='Feed health summary'>",
         "      <h2>Feed Health</h2>",
         "      <div class='dash-grid'>",
         f"        <div class='dash-card dash-info'><div class='num'>{enabled_label}</div><div class='lbl'>Enabled Feeds</div></div>",
@@ -437,7 +586,8 @@ def _dashboard_html(feeds: list[FeedInfo], enabled_count: int, disabled_count: i
         f"        <div class='dash-card {'dash-warn' if unavailable else 'dash-ok'}'><div class='num'>{unavailable}</div><div class='lbl'>Unavailable</div></div>",
         f"        <div class='dash-card dash-info'><div class='num'>{total_items}</div><div class='lbl'>Total Items</div></div>",
         "      </div>",
-        f"      <div class='dash-bar-wrap'><div class='dash-bar-fill' style='width:{pct}%'></div></div>",
+        f"      <div class='dash-bar-wrap' role='progressbar' aria-label='Available feeds' aria-valuemin='0' aria-valuemax='100' aria-valuenow='{pct}'><div class='dash-bar-fill' style='width:{pct}%'></div></div>",
+        note,
         "    </section>",
     ]
 
@@ -446,10 +596,11 @@ def _feed_section_html(title: str, feeds: list[FeedInfo]) -> list[str]:
     if not feeds:
         return []
     lines: list[str] = [
-        "    <section class='table-wrap'>",
+        f"    <section class='table-wrap' aria-label='{escape(title)} feeds' data-category='{escape(title.lower())}'>",
         f"      <h2 class='section-title'>{escape(title)}</h2>",
         "      <div class='table-scroll'>",
         "      <table>",
+        f"        <caption class='visually-hidden'>{escape(title)} feeds: RSS and Inoreader links, status, last update and item count</caption>",
         # The same colgroup in every section table. With `table-layout: fixed`
         # these percentages decide the columns outright, so a table of
         # four-character names cannot hand its spare width to the Site column
@@ -459,7 +610,7 @@ def _feed_section_html(title: str, feeds: list[FeedInfo]) -> list[str]:
         "        </colgroup>",
         "        <thead>",
         "          <tr>",
-        *[f"            <th>{escape(name)}</th>" for name, _pct in _COLUMN_WIDTHS],
+        *[f"            <th scope='col'>{escape(name)}</th>" for name, _pct in _COLUMN_WIDTHS],
         "          </tr>",
         "        </thead>",
         "        <tbody>",
