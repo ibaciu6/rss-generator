@@ -58,7 +58,6 @@
     </outline>
     <outline text="Economy" title="Economy">
       <outline type="rss" text="start-up" title="start-up" xmlUrl="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/feeds/start-up.xml" htmlUrl="https://start-up.ro/"/>
-      <outline type="rss" text="Cazanul" title="Cazanul" xmlUrl="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/feeds/cazanul.xml" htmlUrl="https://cazanul.ro/"/>
     </outline>
     <outline text="Blogs" title="Blogs">
       <outline type="rss" text="Amar de Zi" title="Amar de Zi" xmlUrl="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/feeds/amar-de-zi.xml" htmlUrl="https://www.petreanu.ro/"/>
