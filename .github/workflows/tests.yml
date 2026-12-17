@@ -1,0 +1,75 @@
+# Test gate for pull requests (Dependabot included) and pushes to main.
+#
+# Before this workflow existed the suite ran only inside update.yml -- on
+# push-to-main/schedule, i.e. *after* a Dependabot PR had already merged
+# (audit H2). Ruff is deliberately not repeated here: lint.yml already runs
+# it on the same triggers.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: nothing at the top level, read-only checkout in the job.
+permissions: {}
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: pytest
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          # CI truth is 3.11 (pyproject requires-python, update.yml).
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Key the browser cache on the *resolved Playwright version*, not on
+      # requirements.txt: a Dependabot bump of any other package used to
+      # bust the cache and re-download ~170 MB of Chromium (audit L6).
+      - name: Resolve Playwright version
+        id: playwright-version
+        run: |
+          version="$(python -c 'from importlib.metadata import version; print(version("playwright"))')"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: cache-playwright
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+
+      # Chromium BEFORE pytest: browser tests skip silently when it is
+      # absent, which is how a cold cache used to turn them into no-ops.
+      - name: Install Playwright browser
+        run: python -m playwright install chromium
+
+      - name: Install Playwright OS deps
+        if: steps.cache-playwright.outputs.cache-hit != 'true'
+        run: python -m playwright install-deps chromium
+
+      # No retries here: this is the merge gate, and a retry would mask the
+      # flakiness it exists to catch. (update.yml keeps one retry so a flaky
+      # browser launch cannot stall the hourly feed publish.)
+      - name: Run tests
+        run: PYTHONPATH=. python -m pytest tests/ -q

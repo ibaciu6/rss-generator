@@ -26,9 +26,14 @@ env:
   OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
   TVMAZE_TOKEN: ${{ secrets.TVMAZE_TOKEN }}
 
+permissions: {}
+
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Never cancel a run mid-publish (audit L6): a queued run waits, and a
+  # newer queued run supersedes the pending one, so runs still coalesce
+  # without killing a publish/deploy (or its failure signal) halfway.
+  cancel-in-progress: false
 
 jobs:
   generate-and-publish:
@@ -37,9 +42,11 @@ jobs:
     timeout-minutes: 45
     # contents: write lets the job publish the generated feeds back to `main`
     # (see "Publish feeds to the raw branch"). It is the ONLY writer; a local
-    # run never pushes a feed.
+    # run never pushes a feed. issues: write is only for the single deduped
+    # feed-health issue at the end of the job (audit M4).
     permissions:
       contents: write
+      issues: write
 
     steps:
       - name: Checkout repository
@@ -51,15 +58,28 @@ jobs:
           python-version: 3.11
           cache: pip
 
-      # Avoid re-downloading Chromium (~170 MB) on every hourly run.
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Avoid re-downloading Chromium (~170 MB) on every hourly run. The
+      # cache key is the *resolved Playwright version*, not a hash of
+      # requirements.txt: a Dependabot bump of any other package used to
+      # bust the cache (audit L6), while a Playwright bump still gets a
+      # fresh browser matching its driver.
+      - name: Resolve Playwright version
+        id: playwright-version
+        run: |
+          version="$(python -c 'from importlib.metadata import version; print(version("playwright"))')"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: Cache Playwright browsers
         id: cache-playwright
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
-          restore-keys: |
-            playwright-${{ runner.os }}-
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
 
       # Persist the TMDb result cache across runs so posters/years fetched
       # today serve tomorrow's feeds (same movies/series posted across sites)
@@ -72,40 +92,37 @@ jobs:
           restore-keys: |
             tmdb-${{ runner.os }}-
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Run tests
-        run: |
-          # The suite is Playwright-driven, so one flaky browser launch or
-          # network hiccup can fail a step that passes a minute later (run
-          # 42502995966). Retry a bounded number of times, then fail: three
-          # attempts total, never an endless loop.
-          for attempt in 1 2 3; do
-            echo "Running tests (attempt ${attempt}/3)..."
-            if PYTHONPATH=. python -m pytest tests/ -q; then
-              exit 0
-            fi
-            echo "Tests failed on attempt ${attempt}/3."
-            if [ "${attempt}" -lt 3 ]; then
-              echo "Retrying in 15s..."
-              sleep 15
-            fi
-          done
-          echo "Tests failed after 3 attempts."
-          exit 1
-
-      # playwright install chromium is fast when correct version cached,
-      # and automatically downloads the right one if the resolved version
-      # changed (requirements.txt `>=` allows unpinned bumps).
+      # Chromium BEFORE the test step: browser tests skip silently when it
+      # is absent, so on a cold cache the old order (tests, then install)
+      # turned them into no-ops (audit H2/L6). `playwright install` is fast
+      # when the correct version is already cached.
       - name: Install Playwright browser
         run: python -m playwright install chromium
 
       - name: Install Playwright OS deps
         if: steps.cache-playwright.outputs.cache-hit != 'true'
         run: python -m playwright install-deps chromium
+
+      - name: Run tests
+        run: |
+          # One retry (two attempts total), down from three: a single flaky
+          # browser launch should not stall the hourly feed publish (run
+          # 42502995966), but retrying more only masks real breakage. The
+          # merge gate in tests.yml has no retry at all, so flakiness is
+          # still visible where it matters -- on the PR/push.
+          for attempt in 1 2; do
+            echo "Running tests (attempt ${attempt}/2)..."
+            if PYTHONPATH=. python -m pytest tests/ -q; then
+              exit 0
+            fi
+            echo "Tests failed on attempt ${attempt}/2."
+            if [ "${attempt}" -lt 2 ]; then
+              echo "Retrying in 15s..."
+              sleep 15
+            fi
+          done
+          echo "Tests failed after 2 attempts."
+          exit 1
 
       - name: Random startup delay
         if: github.event_name == 'schedule'
@@ -130,6 +147,7 @@ jobs:
           PYTHONPATH=. python scripts/generate_feeds.py 2>&1 | tee feed_generation.log
 
       - name: Enrich feeds (TMDb posters, full article content)
+        id: enrich_feeds
         if: steps.generate_feeds.outcome == 'success'
         env:
           # Every article body is fetched here, and article pages are refused
@@ -147,7 +165,16 @@ jobs:
           PYTHONPATH=. python scripts/enrich_feeds.py 2>&1 | tee enrich.log
 
       - name: Post-process feeds (year format, link fixes, poster styling)
+        id: fix_feeds
         if: steps.generate_feeds.outcome == 'success'
+        # Continue on error: fix_feeds exits 1 when a feed is still not
+        # valid XML after repair, and one unrepairable feed must not block
+        # publishing every other feed -- the quarantine step below is the
+        # per-feed gate that restores/removes it, and the outcome is
+        # surfaced in the feed-health summary/issue. Each feed fix writes
+        # atomically through a validating writer, so a failed stage never
+        # leaves a half-written feed behind.
+        continue-on-error: true
         run: PYTHONPATH=. python scripts/fix_feeds.py
 
       - name: Collect generation failures
@@ -185,18 +212,6 @@ jobs:
           cat logs/failed_feeds.txt || true
           find feeds/ -name "*.xml" -size 0 -delete
 
-      - name: Upload feed generation log
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: feed-generation-${{ github.run_id }}
-          path: |
-            feed_generation.log
-            enrich.log
-            logs/failed_feeds.txt
-          if-no-files-found: warn
-          retention-days: 7
-
       # Generate + deploy the stats page on every run that produced ANY feed file,
       # so the page always reflects the latest run's results and is never stale.
       # (Gated on feed files existing, not on the generate step's exit code, so a
@@ -207,6 +222,47 @@ jobs:
         run: |
           COUNT=$(find feeds -name "*.xml" | wc -l)
           echo "feed_files=$COUNT" >> "$GITHUB_OUTPUT"
+
+      # Feed validity gate (audit H1): audit the generated feeds, then
+      # quarantine any that are not well-formed XML *before* index/reader/
+      # publish, so invalid XML can never be published silently. The audit
+      # step runs --offline (validity/structure only, no live link probes)
+      # and is continue-on-error because one bad feed must not block
+      # publishing every other feed; its outcome and log are surfaced in the feed
+      # health summary + artifact. The quarantine step is the hard gate for
+      # XML validity itself: it restores the last published copy (or
+      # removes the file when none is valid), emits ::error:: per feed, and
+      # if it crashes the job stops before publish rather than shipping
+      # unchecked feeds.
+      - name: Audit feeds
+        id: audit_feeds
+        if: steps.check_feeds.outputs.feed_files != '0'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          set -o pipefail
+          PYTHONPATH=. python scripts/audit_feeds.py --offline 2>&1 | tee audit_feeds.log
+
+      - name: Quarantine invalid feeds
+        if: steps.check_feeds.outputs.feed_files != '0'
+        run: |
+          mkdir -p logs
+          PYTHONPATH=. python scripts/ci_feed_summary.py quarantine \
+            --feeds-dir feeds --report-file logs/invalid_feeds.json
+
+      - name: Upload feed generation log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: feed-generation-${{ github.run_id }}
+          path: |
+            feed_generation.log
+            enrich.log
+            audit_feeds.log
+            logs/failed_feeds.txt
+            logs/invalid_feeds.json
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Generate index
         if: steps.check_feeds.outputs.feed_files != '0'
@@ -286,8 +342,8 @@ jobs:
             echo "No feed changes to publish."
           else
             git commit -m "chore(feeds): update generated feeds [skip ci]"
-            # The "pages" concurrency group (cancel-in-progress) serialises
-            # runs, so a race with another writer is unlikely. If the remote
+            # The "pages" concurrency group serialises runs, so a race
+            # with another writer is unlikely. If the remote
             # did move, warn and let the next run republish instead of failing
             # the job (which would skip the Pages deploy).
             if ! git push; then
@@ -297,6 +353,10 @@ jobs:
 
       - name: Prepare Pages artifact
         if: steps.check_feeds.outputs.feed_files != '0'
+        env:
+          # Optional dedicated, quota-monitored key used ONLY by the public
+          # player page; falls back to the pipeline TMDB_API_KEY when unset.
+          PLAYER_TMDB_API_KEY: ${{ secrets.PLAYER_TMDB_API_KEY }}
         run: |
           rm -rf .site
           mkdir -p .site
@@ -317,14 +377,15 @@ jobs:
           cp player/index.html .site/player/index.html
           # The player resolves a title from TMDb when the URL carries only an
           # id, using the placeholder the committed page keeps in place of a
-          # key. Substitute the repository secret here so no key is ever
-          # committed. If the secret is unset the placeholder stays and the
-          # page falls back to "Movie (id)" — a missing title, not a 401.
-          if [ -n "$TMDB_API_KEY" ]; then
-            sed -i "s/__PLAYER_TMDB_API_KEY__/${TMDB_API_KEY}/g" .site/player/index.html
-          else
-            echo "::warning::TMDB_API_KEY is unset - the player keeps the title fallback"
-          fi
+          # key. Substitute the secret here so no key is ever committed; the
+          # published key is public by design, hence the dedicated
+          # PLAYER_TMDB_API_KEY secret (pipeline key as fallback). Python
+          # replace, not sed, so a key containing / or & cannot corrupt the
+          # substitution; the key itself is never printed. If no key is set
+          # the placeholder stays and the page falls back to "Movie (id)" —
+          # a missing title, not a 401.
+          PYTHONPATH=. python scripts/ci_feed_summary.py inject-player-key \
+            --path .site/player/index.html
           if [ -f .nojekyll ]; then
             cp .nojekyll .site/
           fi
@@ -347,6 +408,87 @@ jobs:
       - name: Upload empty-slug stats check
         if: steps.check_feeds.outputs.feed_files == '0'
         run: echo "::warning::No feed files generated this run — skipping page rebuild to keep last good deployment."
+
+      # Failure visibility (audit M4): every run writes a per-feed health
+      # summary (configured/present/failed/missing/invalid/stale) to the
+      # Actions run page, instead of failures living only in a 7-day
+      # artifact. continue-on-error: reporting must never block the deploy
+      # job that needs this job.
+      - name: Feed health summary
+        id: feed_health
+        # Only when generation actually ran: a run that died at the test
+        # step must not open a feed-health issue about the checkout's feeds.
+        if: always() && steps.generate_feeds.outcome != 'skipped'
+        continue-on-error: true
+        run: |
+          mkdir -p logs
+          PYTHONPATH=. python scripts/ci_feed_summary.py summary \
+            --config config/sites.yaml \
+            --feeds-dir feeds \
+            --failed-file logs/failed_feeds.txt \
+            --invalid-report logs/invalid_feeds.json \
+            --audit-outcome "${{ steps.audit_feeds.outcome }}" \
+            --generate-outcome "${{ steps.generate_feeds.outcome }}" \
+            --enrich-outcome "${{ steps.enrich_feeds.outcome }}" \
+            --fix-outcome "${{ steps.fix_feeds.outcome }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --summary-file "$GITHUB_STEP_SUMMARY" \
+            --issue-body-file logs/feed_health_issue.md \
+            --github-output "$GITHUB_OUTPUT"
+
+      # One deduped issue, updated in place: created on the first unhealthy
+      # run, body refreshed (and a comment added only when the set of
+      # problems changes, per the fingerprint marker) while unhealthy, and
+      # closed on the first clean run. No per-run issue/comment spam.
+      # Threshold: any failed/missing/invalid feed or a generation crash
+      # (failed_feeds.txt only holds site.error lines, never transient
+      # failures, so any entry is worth a human look). Stale feeds are
+      # summary-only. continue-on-error for the same deploy reason as above;
+      # a gh failure still shows as a failed step annotation.
+      - name: Open or update feed health issue
+        if: always() && steps.feed_health.outputs.needs_issue == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_TITLE: "Feed health: failures need attention"
+          FINGERPRINT: ${{ steps.feed_health.outputs.fingerprint }}
+        run: |
+          set -euo pipefail
+          existing="$(gh issue list --state open --limit 100 --search "in:title \"$ISSUE_TITLE\"" \
+            --json number,title,body \
+            --jq "[.[] | select(.title == \"$ISSUE_TITLE\")][0] // empty")"
+          if [ -z "$existing" ]; then
+            gh issue create --title "$ISSUE_TITLE" --body-file logs/feed_health_issue.md
+            echo "Opened feed health issue."
+          else
+            number="$(printf '%s' "$existing" | jq -r .number)"
+            old_fingerprint="$(printf '%s' "$existing" | jq -r .body \
+              | sed -n 's/.*feed-health-fingerprint: \([0-9a-f]*\).*/\1/p' | head -n 1)"
+            gh issue edit "$number" --body-file logs/feed_health_issue.md
+            if [ "$old_fingerprint" != "$FINGERPRINT" ]; then
+              gh issue comment "$number" \
+                --body "Feed health changed in run ${{ github.run_id }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            fi
+            echo "Updated feed health issue #$number."
+          fi
+
+      - name: Close feed health issue on recovery
+        if: always() && steps.feed_health.outputs.needs_issue == 'false'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_TITLE: "Feed health: failures need attention"
+        run: |
+          set -euo pipefail
+          number="$(gh issue list --state open --limit 100 --search "in:title \"$ISSUE_TITLE\"" \
+            --json number,title \
+            --jq "[.[] | select(.title == \"$ISSUE_TITLE\")][0].number // empty")"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" \
+              --body "Recovered: no failed, missing or invalid feeds in run ${{ github.run_id }} (${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). Closing."
+            gh issue close "$number" --reason completed
+            echo "Closed feed health issue #$number."
+          fi
 
   deploy:
     runs-on: ubuntu-latest

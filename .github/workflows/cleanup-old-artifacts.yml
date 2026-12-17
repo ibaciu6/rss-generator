@@ -35,14 +35,15 @@ on:
         options: ["7", "14", "30"]
         default: "7"
 
-permissions:
-  # Minimal scope: this job deletes nothing outside Actions artifacts.
-  actions: write
+permissions: {}
 
 jobs:
   cleanup:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      # Minimal scope: this job deletes nothing outside Actions artifacts.
+      actions: write
     env:
       REPO: ${{ github.repository }}
       CUTOFF_DAYS: ${{ inputs.cutoff_days || '7' }}
