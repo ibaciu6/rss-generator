@@ -395,6 +395,10 @@ sites:
     category: cyber
     language: en
     max_items: 30
+    # Article pages 403 the CI address (bot wall, measured 2026-12-17);
+    # keep the site excerpt instead of fetching. Bypassed automatically
+    # when RSS_GENERATOR_PROXY_URL is set.
+    excerpt_only: true
     removals:
     - cosmetic-filters
   hackread:
@@ -761,6 +765,10 @@ sites:
     category: tech
     language: en
     max_items: 30
+    # Article pages 403 the CI address (bot wall, measured 2026-12-17);
+    # keep the site excerpt instead of fetching. Bypassed automatically
+    # when RSS_GENERATOR_PROXY_URL is set.
+    excerpt_only: true
     removals:
     - cosmetic-filters
     - gnews-banner
@@ -886,6 +894,10 @@ sites:
     category: economy
     language: ro
     max_items: 20
+    # Article pages 403 the CI address (bot wall, measured 2026-12-17);
+    # keep the site excerpt instead of fetching. Bypassed automatically
+    # when RSS_GENERATOR_PROXY_URL is set.
+    excerpt_only: true
     removals:
     - cosmetic-filters
     - start-up-footer

@@ -229,6 +229,7 @@ async def main(argv: list[str] | None = None) -> int:
             "url": site.url,
             "base_url": _base_url(site.url),
             "enhance_mode": getattr(site, "enhance_mode", None),
+            "excerpt_only": bool(getattr(site, "excerpt_only", False)),
             "detail_method": getattr(site, "detail_method", None),
             "detail_article_selector": getattr(site, "detail_article_selector", None),
             "ad_selectors": list(getattr(site, "ad_selectors", []) or []),
@@ -275,6 +276,7 @@ async def main(argv: list[str] | None = None) -> int:
     total_articles = 0
     total_kept_excerpt = 0
     total_fetch_failed = 0
+    total_excerpt_only = 0
     # Feeds where *every* article fetch failed. A partial failure is a site
     # being flaky; a total one is a pattern, and the useful question is which.
     blocked_hosts: list[str] = []
@@ -338,6 +340,10 @@ async def main(argv: list[str] | None = None) -> int:
                         replace_summary=enrich_cfg.get("replace_summary", True),
                         removals=site_cfg.get("removals", []),
                         fetch_method=site_cfg.get("detail_method") or "http",
+                        # A configured proxy changes the egress address, so
+                        # the 403 the flag exists to avoid may not happen:
+                        # attempt the fetch and let the result speak.
+                        excerpt_only=bool(site_cfg.get("excerpt_only")) and not proxy,
                     )
                     changed, stats = await _enrich_with_article_content(
                         path,
@@ -348,6 +354,7 @@ async def main(argv: list[str] | None = None) -> int:
                     total_articles += stats.get("enriched", 0)
                     total_kept_excerpt += stats.get("kept_excerpt", 0)
                     total_fetch_failed += stats.get("fetch_failed", 0)
+                    total_excerpt_only += stats.get("excerpt_only", 0)
                     if (
                         stats.get("fetch_failed")
                         and stats.get("fetch_failed", 0) >= stats.get("items", 0)
@@ -378,6 +385,8 @@ async def main(argv: list[str] | None = None) -> int:
                     parts += f" epguides={stats['epguides']}"
                 if stats.get("enriched"):
                     parts += f" rich={stats['enriched']}"
+                if stats.get("excerpt_only"):
+                    parts += f" excerpt-only={stats['excerpt_only']}"
                 if stats.get("skipped"):
                     parts += f" skipped={stats['skipped']}"
                 # Spelled out because "skipped" reads like a bookkeeping detail
@@ -427,6 +436,12 @@ async def main(argv: list[str] | None = None) -> int:
         summary += f" | {total_epguides} epguides"
     if total_articles:
         summary += f" | {total_articles} article bodies"
+    if total_excerpt_only:
+        # Informational, not a warning: these feeds are excerpt-only by
+        # config because the host 403s this network. Kept out of the
+        # ON-EXCERPT alarm below so a deliberate skip never reads as a
+        # fetch failure.
+        summary += f" | {total_excerpt_only} excerpt-only by config (fetch skipped)"
     if total_kept_excerpt:
         # Deliberately not a footnote. A feed whose items all keep the site's
         # own snippet looks identical to an enriched one everywhere downstream,

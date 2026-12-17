@@ -1,5 +1,13 @@
 # [2026-12-17] - Feeds that always parse, CI that tests before it merges, and a UI pass
 
+- **Excerpt-only sites stop fetching into a 403 wall.** New per-site
+  `excerpt_only: true` config flag: article enrichment keeps the site's
+  excerpt and never fetches article pages, reporting the items separately
+  instead of as fetch failures. Set for `doublepulsar`, `ghacks` and
+  `start-up`, whose article pages refuse the CI address outright (60 doomed
+  requests and a warning flood per run, same published output). Bypassed
+  automatically when `RSS_GENERATOR_PROXY_URL` is set.
+
 - **Invalid XML can no longer publish.** XML-1.0-illegal characters from
   scraped article bodies are stripped at feed-write and enrichment time,
   every feed write is validated and replaced atomically (keep-last-good on

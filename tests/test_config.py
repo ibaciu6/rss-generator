@@ -101,6 +101,24 @@ sites:
     assert load_config(cfg_path).sites[0].exclude_future_items is True
 
 
+def test_excerpt_only_is_read_from_the_site_config(tmp_path: Path) -> None:
+    """Default off; the flag reaches SiteConfig via load_config's explicit
+    kwargs. A field never passed would silently read as False and the
+    blocked sites would keep fetching into a 403 wall every run."""
+    base = """
+sites:
+  ghacks:
+    url: "https://www.ghacks.net/feed/"
+    method: "rss"
+    feed_file: "ghacks.xml"
+"""
+    cfg_path = tmp_path / "sites.yaml"
+    cfg_path.write_text(base, encoding="utf-8")
+    assert load_config(cfg_path).sites[0].excerpt_only is False
+    cfg_path.write_text(base + "    excerpt_only: true\n", encoding="utf-8")
+    assert load_config(cfg_path).sites[0].excerpt_only is True
+
+
 def test_load_config_required_content_marker_groups(tmp_path: Path) -> None:
     cfg_path = tmp_path / "sites.yaml"
     cfg_path.write_text(

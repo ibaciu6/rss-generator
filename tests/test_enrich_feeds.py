@@ -778,7 +778,10 @@ class TestTheExcerptSummarySaysWhy:
     """
 
     @staticmethod
-    def _summary(tmp_path, capsys, monkeypatch, *, items, kept, fetch_failed, proxy=""):
+    def _summary(
+        tmp_path, capsys, monkeypatch, *, items, kept, fetch_failed, proxy="",
+        excerpt_only=0, site_excerpt_only=False, seen_config=None,
+    ):
         monkeypatch.setenv("RSS_GENERATOR_PROXY_URL", proxy)
         site = SimpleNamespace(
             name="x",
@@ -790,6 +793,7 @@ class TestTheExcerptSummarySaysWhy:
             removals=[],
             base_url="",
             display_name="X",
+            excerpt_only=site_excerpt_only,
         )
         (tmp_path / "x.xml").write_text(
             '<?xml version="1.0"?><rss><channel><title>t</title>'
@@ -797,9 +801,16 @@ class TestTheExcerptSummarySaysWhy:
             "<description>old</description></item></channel></rss>",
             encoding="utf-8",
         )
-        stats = {"items": items, "kept_excerpt": kept, "fetch_failed": fetch_failed}
+        stats = {
+            "items": items,
+            "kept_excerpt": kept,
+            "fetch_failed": fetch_failed,
+            "excerpt_only": excerpt_only,
+        }
 
         async def fake(path, **kw):
+            if seen_config is not None:
+                seen_config.append(kw.get("config"))
             return False, stats
 
         with (
@@ -851,6 +862,34 @@ class TestTheExcerptSummarySaysWhy:
             tmp_path, capsys, monkeypatch, items=10, kept=0, fetch_failed=0
         )
         assert "STILL ON THEIR SITE EXCERPT" not in out, out
+
+    def test_excerpt_only_by_config_is_not_a_warning(
+        self, tmp_path, capsys, monkeypatch
+    ):
+        """A deliberate skip must not read as a fetch failure: no ON-EXCERPT
+        alarm, no missing-proxy blame, just an informational count."""
+        seen = []
+        out = self._summary(
+            tmp_path, capsys, monkeypatch, items=10, kept=0, fetch_failed=0,
+            excerpt_only=10, site_excerpt_only=True, seen_config=seen,
+        )
+        assert "excerpt-only=10" in out, out
+        assert "10 excerpt-only by config (fetch skipped)" in out, out
+        assert "STILL ON THEIR SITE EXCERPT" not in out, out
+        assert "could not be fetched" not in out, out
+        assert seen and seen[0].excerpt_only is True
+
+    def test_a_configured_proxy_bypasses_excerpt_only(
+        self, tmp_path, capsys, monkeypatch
+    ):
+        """The flag exists because the CI address is refused; through a
+        proxy the fetch leaves from elsewhere, so it must be attempted."""
+        seen = []
+        self._summary(
+            tmp_path, capsys, monkeypatch, items=10, kept=0, fetch_failed=0,
+            proxy="http://p.invalid:1", site_excerpt_only=True, seen_config=seen,
+        )
+        assert seen and seen[0].excerpt_only is False
 
 
 class TestSingleDescriptionPerItem:

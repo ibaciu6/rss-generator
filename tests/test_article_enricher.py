@@ -950,3 +950,30 @@ class TestArticleHtmlIsSanitised:
         desc = ET.parse(path).getroot().findtext("channel/item/description") or ""
         assert "onclick" not in desc
         assert "video" in desc
+
+
+class TestExcerptOnly:
+    """`excerpt_only` sites (article pages 403 the CI address) must not be
+    fetched at all, and the skip must not be counted as a fetch failure."""
+
+    def test_no_fetch_is_attempted_and_excerpt_is_kept(self, tmp_path):
+        path = _feed(tmp_path, items=3)
+        fetcher = _StubFetcher()
+        changed, stats = _run(
+            path, fetcher, ae.ArticleEnrichConfig(excerpt_only=True)
+        )
+        assert fetcher.urls == [], "excerpt_only must not fetch article pages"
+        assert stats["items"] == 3
+        assert stats["excerpt_only"] == 3
+        assert stats["kept_excerpt"] == 0
+        assert stats["fetch_failed"] == 0
+        assert stats["enriched"] == 0
+        assert changed is False
+        assert _descriptions(path) == [f"Excerpt {i}." for i in range(3)]
+
+    def test_default_still_fetches(self, tmp_path):
+        path = _feed(tmp_path)
+        fetcher = _StubFetcher()
+        _changed, stats = _run(path, fetcher, ae.ArticleEnrichConfig())
+        assert len(fetcher.urls) == 1
+        assert stats["excerpt_only"] == 0
