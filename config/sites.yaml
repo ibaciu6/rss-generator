@@ -918,6 +918,10 @@ sites:
     - .container .ideal-width h6
   cazanul:
     display_name: Cazanul
+    # Disabled 2026-12-17: blog quiet since 2026-09-11, so the feed is
+    # dropped by the 90-day stale gate every run and keeps the feed-health
+    # issue open as the sole missing feed. Re-enable if it revives.
+    enabled: false
     url: https://cazanul.ro/feed/
     # The URL is an RSS document, not a listing page, so declare it `rss`:
     # the engine then parses it directly, with the fetcher's
