@@ -6,13 +6,14 @@ import os
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
-from html import unescape
+from html import escape, unescape
 from pathlib import Path
 from urllib.parse import urljoin
 
 import httpx
 from bs4 import BeautifulSoup
 
+from core.feed import sanitise_article_html, write_feed_tree
 from core.logging_utils import get_logger
 from scripts.enrichers.ad_remover import (
     extract_featured_image,
@@ -317,6 +318,28 @@ def _shrink_stale_description(item: ET.Element) -> bool:
     return True
 
 
+def _sanitise_existing_description(item: ET.Element) -> bool:
+    """Sanitise the description an item already carries, in place.
+
+    The keep-the-excerpt paths below leave the existing description alone by
+    design, but "alone" must not mean "with its event handlers": an excerpt
+    written before sanitisation existed (or by a stage that does not
+    sanitise) would otherwise keep its ``onclick`` forever, because every
+    run that fails to fetch the article preserves it. Sanitising is a no-op
+    on clean HTML, so this costs nothing on the common path. Returns True
+    when something was removed.
+    """
+    changed = False
+    for tag in ("description", "{http://purl.org/rss/1.0/modules/content/}encoded"):
+        el = item.find(tag)
+        if el is not None and el.text:
+            cleaned = sanitise_article_html(el.text)
+            if cleaned != el.text:
+                el.text = cleaned
+                changed = True
+    return changed
+
+
 async def _fetch_with_cloudscraper(url: str, timeout: float) -> str | None:
     """Fetch an article page through cloudscraper.
 
@@ -333,6 +356,11 @@ async def _fetch_with_cloudscraper(url: str, timeout: float) -> str | None:
         session = cloudscraper.create_scraper(
             browser={"browser": "chrome", "platform": "windows", "mobile": False}
         )
+        # No ambient proxy environment; the configured proxy is the only one.
+        session.trust_env = False
+        proxy = (os.environ.get("RSS_GENERATOR_PROXY_URL") or "").strip()
+        if proxy:
+            session.proxies = {"http": proxy, "https": proxy}
         return session.get(url, timeout=timeout)
 
     try:
@@ -373,7 +401,10 @@ async def _fetch_article_page(
         # nothing and is told the network is at fault.
         try:
             async with httpx.AsyncClient(
-                timeout=timeout, follow_redirects=True, **_proxy_kwargs()
+                timeout=timeout,
+                follow_redirects=True,
+                trust_env=False,
+                **_proxy_kwargs(),
             ) as one_shot:
                 resp = await one_shot.get(url)
         except Exception as exc:
@@ -439,7 +470,7 @@ def _build_featured_image_tag(img_url: str) -> str:
     if not img_url.startswith("http"):
         img_url = f"https://example.com{img_url}"
     return (
-        f'<img src="{img_url}" '
+        f'<img src="{escape(img_url, quote=True)}" '
         f'style="max-width:300px;max-height:450px;width:auto;'
         f'height:auto;object-fit:contain;display:block;border-radius:4px;" '
         f'width="300"/>'
@@ -518,6 +549,8 @@ async def enrich_article_feed(
         # keep-the-excerpt paths below would leave it over the limit. Clamp it
         # first; a successful re-fetch replaces it anyway and capping is
         # idempotent.
+        if _sanitise_existing_description(item):
+            changed = True
         if _shrink_stale_description(item):
             changed = True
 
@@ -586,6 +619,13 @@ async def enrich_article_feed(
         if config.removals:
             cleaned_html = apply_modules(cleaned_html, config.removals)
 
+        # Allowlist-sanitise before embedding: removal modules strip
+        # <script>/<style>, but event handlers, javascript: URLs, srcdoc
+        # and forms survived into the reader's innerHTML. This also strips
+        # XML-illegal characters from the article body, which is how a
+        # vertical tab in scraped text made a published feed unparseable.
+        cleaned_html = sanitise_article_html(cleaned_html)
+
         # Cap again, after every transform rather than only before them, and this
         # time enforce it on the output rather than discarding the body.
         #
@@ -637,7 +677,10 @@ async def enrich_article_feed(
                     new_parts.insert(0, old_desc)
                 new_parts.append(cleaned_html)
 
-            full_description = "".join(new_parts)
+            # Sanitise the assembled description, not only the article body:
+            # the featured-image tag and any retained excerpt are joined here,
+            # and the reader renders the joined string.
+            full_description = sanitise_article_html("".join(new_parts))
             # The cap binds the description the reader actually loads, which is
             # the assembled string, not `cleaned_html`. The featured image and
             # any retained excerpt are added after the body was capped, and
@@ -677,7 +720,14 @@ async def enrich_article_feed(
                 stats["chrome_only"] = stats.get("chrome_only", 0) + 1
 
     if changed:
-        tree.write(path, encoding="UTF-8", xml_declaration=True)
+        try:
+            # Validated, atomic write: an invalid result leaves the previous
+            # feed in place instead of publishing XML no reader can parse.
+            write_feed_tree(tree, path)
+        except (ValueError, OSError) as exc:
+            logger.warning("enrich.write_failed", path=str(path), error=str(exc)[:160])
+            stats["errors"] += 1
+            return False, stats
 
     return changed, stats
 

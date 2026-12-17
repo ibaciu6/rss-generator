@@ -20,6 +20,7 @@ from urllib.parse import parse_qs, quote, urlsplit
 import httpx
 import PTN
 
+from core.feed import write_feed_tree
 from core.tmdb import MovieInfo, find_by_imdb, movie_lookup, search_movie, search_tv, tv_lookup
 from scripts.enrichers.content_modules import module_enabled
 from scripts.enrichers.player_servers import (
@@ -32,6 +33,10 @@ from scripts.enrichers.player_servers import (
     season_episode,
 )
 
+# Every httpx call in this module passes trust_env=False: an ambient
+# HTTP_PROXY/NO_PROXY in the host environment must neither reroute these
+# lookups nor crash client construction. The pipeline's only proxy is the
+# one configured in RSS_GENERATOR_PROXY_URL, where a stage uses one at all.
 FEEDS_DIR = Path(__file__).resolve().parent.parent.parent / "feeds"
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
@@ -712,7 +717,7 @@ def _recent_adds_mapping() -> dict[str, str]:
         return _load_recent_adds(cache)
     if not os.environ.get("EPGUIDES_DISABLE_DOWNLOAD"):
         try:
-            resp = httpx.get(EPGUIDES_RECENT_URL, timeout=30, follow_redirects=True)
+            resp = httpx.get(EPGUIDES_RECENT_URL, timeout=30, follow_redirects=True, trust_env=False)
             resp.raise_for_status()
             cache.parent.mkdir(parents=True, exist_ok=True)
             cache.write_bytes(resp.content)
@@ -748,7 +753,7 @@ def _epguides_mapping() -> dict[str, str]:
     mapping = _load_epguides(cache) if cache.exists() else {}
     if not os.environ.get("EPGUIDES_DISABLE_DOWNLOAD"):
         try:
-            resp = httpx.get(EPGUIDES_URL, timeout=30, follow_redirects=True)
+            resp = httpx.get(EPGUIDES_URL, timeout=30, follow_redirects=True, trust_env=False)
             resp.raise_for_status()
             cache.parent.mkdir(parents=True, exist_ok=True)
             cache.write_bytes(resp.content)
@@ -782,7 +787,7 @@ def _refresh_epguides_mapping() -> dict[str, str] | None:
     if os.environ.get("EPGUIDES_DISABLE_DOWNLOAD"):
         return None
     try:
-        resp = httpx.get(EPGUIDES_URL, timeout=30, follow_redirects=True)
+        resp = httpx.get(EPGUIDES_URL, timeout=30, follow_redirects=True, trust_env=False)
         resp.raise_for_status()
     except Exception:
         return None
@@ -1695,6 +1700,7 @@ def _imdb_suggest(title: str, year: str | None = None, prefer: str | None = None
                 f"{_IMDB_SUGGEST_URL}/{quote(f'{title} {year}')}.json",
                 timeout=10,
                 follow_redirects=True,
+                trust_env=False,
             )
             resp.raise_for_status()
             data = resp.json()
@@ -1709,6 +1715,7 @@ def _imdb_suggest(title: str, year: str | None = None, prefer: str | None = None
                 f"{_IMDB_SUGGEST_URL}/{quote(f'{title} {y}')}.json",
                 timeout=10,
                 follow_redirects=True,
+                trust_env=False,
             )
             resp.raise_for_status()
             data = resp.json()
@@ -1728,6 +1735,7 @@ def _imdb_suggest(title: str, year: str | None = None, prefer: str | None = None
             f"{_IMDB_SUGGEST_URL}/{quote(title)}.json",
             timeout=10,
             follow_redirects=True,
+            trust_env=False,
         )
         resp.raise_for_status()
         data = resp.json()
@@ -1754,7 +1762,7 @@ def _omdb_search(title: str, year: str | None = None, prefer: str | None = None)
     attempts.append({"s": title})
     for params in attempts:
         try:
-            resp = httpx.get(_OMDB_URL, params={**params, "apikey": api_key}, timeout=15)
+            resp = httpx.get(_OMDB_URL, params={**params, "apikey": api_key}, timeout=15, trust_env=False)
             resp.raise_for_status()
             data = resp.json()
         except Exception:
@@ -1799,7 +1807,7 @@ def _omdb_by_id(imdb_id: str):
     if not api_key or not imdb_id:
         return None
     try:
-        resp = httpx.get(_OMDB_URL, params={"i": imdb_id, "apikey": api_key}, timeout=15)
+        resp = httpx.get(_OMDB_URL, params={"i": imdb_id, "apikey": api_key}, timeout=15, trust_env=False)
         resp.raise_for_status()
         data = resp.json()
     except Exception:
@@ -1833,6 +1841,7 @@ def _google_tmdb_id(title: str, year: str | None = None) -> tuple[str, int] | No
             headers=_GOOGLE_HEADERS,
             timeout=15,
             follow_redirects=True,
+            trust_env=False,
         )
         resp.raise_for_status()
     except Exception:
@@ -2549,7 +2558,7 @@ def process_feed(
                 changed = True
 
     if changed:
-        tree.write(path, encoding="UTF-8", xml_declaration=True)
+        write_feed_tree(tree, path)
     return changed, stats
 
 
@@ -2614,7 +2623,15 @@ def resolve_epguides_misses(
                 else:
                     fallback += 1
         if added or fallback:
-            tree.write(path, encoding="UTF-8", xml_declaration=True)
+            try:
+                write_feed_tree(tree, path)
+            except (ValueError, OSError) as exc:
+                # Per-feed isolation, like the main pass: a feed that
+                # cannot be written validly keeps its previous copy and
+                # must not abort enrichment (and with it, publishing)
+                # for every other feed.
+                print(f"[ERR] write failed: {exc}")
+                continue
         total_added += added + fallback
         msg = f"epguides={added}"
         if fallback:

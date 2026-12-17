@@ -1546,25 +1546,38 @@ a build (invariant 20).
 | Workflow | Trigger | Does |
 |---|---|---|
 | `update.yml` | push to `main`, hourly at `:19` UTC, manual | Full pipeline → GitHub Pages |
+| `tests.yml` | push to `main`, PR, manual | pytest merge gate (Chromium installed before tests, no retries) |
 | `lint.yml` | push/PR | `ruff check .` |
 | `secret-scan.yml` | push/PR | Gitleaks |
-| `auto-merge.yml` | Dependabot PRs | auto-approve + merge |
+| `auto-merge.yml` | Dependabot PRs | auto-approve + merge, patch/minor only, after pytest/ruff/gitleaks pass; majors wait for a human |
 
 `update.yml` internals worth knowing:
 
 - `RSS_FEED_PUBLIC_BASE` and `TMDB_API_KEY` from secrets; optional
-  `TMDB_API_KEY2` (rate-limit failover), `OMDB_API_KEY` (IMDb/OMDb fallback)
-  and `RSS_GENERATOR_PROXY_URL`.
+  `TMDB_API_KEY2` (rate-limit failover), `OMDB_API_KEY` (IMDb/OMDb fallback),
+  `RSS_GENERATOR_PROXY_URL`, and optional `PLAYER_TMDB_API_KEY` (dedicated
+  quota-monitored key for the public player page; falls back to
+  `TMDB_API_KEY`).
 - Caches the Playwright browser and `data/tmdb_cache.json` across runs.
-- **Runs the test suite before generating.** The step retries itself — up to
-  3 attempts, 15s apart — because a Playwright suite can fail once on a flaky
-  browser launch or network hiccup and pass a minute later; the third failure
-  fails the job, so the retry is bounded, never endless.
-- `concurrency: {group: pages, cancel-in-progress: true}` — a new run cancels the
-  old one.
+- **Runs the test suite before generating**, with Chromium installed first so
+  browser tests cannot skip silently on a cold cache. The step retries itself
+  once (2 attempts, 15s apart) because a Playwright suite can fail once on a
+  flaky browser launch; `tests.yml` is the no-retry merge gate.
+- `concurrency: {group: pages, cancel-in-progress: false}` — a run is never
+  cancelled mid-publish; queued runs coalesce.
+- **Feed validity gate:** after generate/enrich/fix, `audit_feeds.py --offline`
+  audits validity/structure and `scripts/ci_feed_summary.py quarantine`
+  restores the last published copy of any feed that is not well-formed XML
+  (or removes it when no valid copy exists), so invalid XML cannot publish.
+  Every run writes a feed-health table to the step summary, and failures
+  open/update one deduped `Feed health: failures need attention` issue,
+  closed on the first clean run.
 - The generate step is `continue-on-error: true`; enrich and fix are gated on
   `steps.generate_feeds.outcome == 'success'`. **A generation crash therefore
-  skips enrichment** and still deploys the last good feed files.
+  skips enrichment** and still deploys the last good feed files. The fix step
+  is also `continue-on-error`: it exits 1 when a feed is still invalid after
+  repair, and that one feed must not block publishing the rest -- quarantine
+  restores/removes it and the fix outcome opens the health issue.
 - 0-byte feeds are deleted; `site.error` lines are extracted from the JSON log into
   `logs/failed_feeds.txt` and uploaded as an artifact.
 - The Pages deploy retries itself the same bounded way: up to 3

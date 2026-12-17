@@ -156,6 +156,7 @@ class RecordingClient(httpx.AsyncClient):
     """httpx.AsyncClient subclass that records all requests."""
 
     def __init__(self, *args, recorder: CrawlRecorder | None = None, **kwargs):
+        kwargs.setdefault("trust_env", False)  # no ambient proxy environment
         super().__init__(*args, **kwargs)
         self._recorder = recorder
 

@@ -1,21 +1,724 @@
 from __future__ import annotations
 
+import contextlib
 import os
 import re
+import tempfile
 import xml.etree.ElementTree as ET
 from collections.abc import Iterable
 from datetime import UTC, datetime
 from email.utils import format_datetime
+from html import unescape as _html_unescape
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, CData, Comment, Doctype, ProcessingInstruction
 from feedgen.feed import FeedGenerator
 
 from core.logging_utils import get_logger
 from scraper.parser import ParsedItem
 
 logger = get_logger(__name__)
+
+# ---------------------------------------------------------------------------
+# XML 1.0 character safety
+# ---------------------------------------------------------------------------
+# Scraped article text carries characters XML 1.0 forbids outright -- a
+# vertical tab (\x0b) in a Rapid7 article body reached the published feed and
+# made the whole document unparseable for strict readers. ElementTree happily
+# *writes* such characters, so nothing downstream complained. Every string
+# that reaches a feed file therefore passes through here first, and every
+# feed write is validated before it replaces the previous file (below).
+#
+# Legal XML 1.0 characters are #x9, #xA, #xD, #x20-#xD7FF, #xE000-#xFFFD and
+# #x10000-#x10FFFF, so the illegal set is exactly the C0 controls other than
+# tab/LF/CR, lone surrogates, and \ufffe/\uffff. A space replaces each
+# illegal character rather than deleting it: in prose the character was
+# usually a line/word break (\x0b, \x0c), and deleting it would glue two
+# words together.
+_XML_ILLEGAL_TABLE = {
+    codepoint: " "
+    for codepoint in (
+        *range(0x00, 0x09),
+        0x0B,
+        0x0C,
+        *range(0x0E, 0x20),
+        *range(0xD800, 0xE000),
+        0xFFFE,
+        0xFFFF,
+    )
+}
+
+
+def strip_xml_illegal_chars(text: str) -> str:
+    """Replace every XML-1.0-illegal character in ``text`` with a space."""
+    if not text:
+        return text
+    return text.translate(_XML_ILLEGAL_TABLE)
+
+
+def feed_xml_error(path: Path) -> str | None:
+    """Why ``path`` is not well-formed XML, or None when it parses."""
+    try:
+        ET.parse(path)
+    except (ET.ParseError, OSError) as exc:
+        return str(exc)
+    return None
+
+
+def _strip_tree_xml_illegal_chars(root: ET.Element) -> None:
+    """Strip illegal characters from every text node and attribute in a tree.
+
+    The last line of defence at write time: a stage that built a description
+    by string concatenation (rather than through :func:`generate_rss` or the
+    article enricher, which strip on the way in) still cannot publish a
+    document no reader can parse.
+    """
+    for el in root.iter():
+        if el.text:
+            el.text = strip_xml_illegal_chars(el.text)
+        if el.tail:
+            el.tail = strip_xml_illegal_chars(el.tail)
+        for key, value in list(el.attrib.items()):
+            cleaned = strip_xml_illegal_chars(value)
+            if cleaned != value:
+                el.set(key, cleaned)
+
+
+def write_feed_tree(tree: ET.ElementTree, path: Path) -> None:
+    """Write ``tree`` to ``path`` only if the result is well-formed XML.
+
+    Serialises to bytes, strips XML-illegal characters, and re-parses the
+    bytes before anything touches ``path``; the file is then replaced
+    atomically. A serialisation that would not parse raises ``ValueError``
+    and leaves the previous feed -- the last good copy -- exactly as it was,
+    which is the keep-last-good rule the generation stage already applies to
+    fetch failures, extended to the write itself.
+    """
+    root = tree.getroot()
+    _strip_tree_xml_illegal_chars(root)
+    data = ET.tostring(root, encoding="UTF-8", xml_declaration=True)
+    try:
+        ET.fromstring(data)
+    except ET.ParseError as exc:
+        raise ValueError(f"refusing to write invalid XML to {path}: {exc}") from exc
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+        # mkstemp creates 0600; published feeds were world-readable before.
+        os.chmod(tmp_name, 0o644)
+        os.replace(tmp_name, path)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp_name)
+        raise
+
+
+# ---------------------------------------------------------------------------
+# Article-HTML sanitisation (reader XSS)
+# ---------------------------------------------------------------------------
+# Item descriptions are third-party HTML rendered with ``innerHTML`` by the
+# reader, so a compromised or hostile source site must not be able to smuggle
+# script into the reader's origin. Enrichment already removed <script> and
+# friends, but event-handler attributes and ``javascript:`` URLs survived --
+# a published feed carried ``onclick="perfmattersLazyLoadVideo(this);"``.
+#
+# This is an allowlist: when anything dangerous is present, the fragment is
+# re-serialised keeping only known-safe tags/attributes and URL schemes.
+# When nothing dangerous is present the input is returned byte for byte --
+# invariant 19 in docs/agent-guide.md: a stage that rewrites HTML must be a
+# no-op on HTML it has already rewritten, and a BeautifulSoup round-trip is
+# never free (it re-escapes entities and normalises attribute order), so
+# clean descriptions are never round-tripped at all. Detection is therefore
+# a cheap scan, and the expensive parse only runs on the rare dirty item.
+#
+# No new dependency: BeautifulSoup/lxml are already in the tree, and the
+# trigger scan below is deliberately broader than the cleaner (foreign
+# content such as <svg>/<math>, where parser differentials breed mXSS, is
+# dropped whole rather than cleaned node by node).
+
+# Tags whose whole subtree goes: script-bearing, form machinery, foreign
+# content, and document-head furniture that has no business in an article.
+_SANITISE_DROP_TAGS = frozenset(
+    {
+        "script", "style", "form", "object", "embed", "applet", "base",
+        "meta", "link", "title", "head", "svg", "math", "template",
+        "frame", "frameset", "input", "select", "textarea", "keygen",
+        "isindex", "xmp", "noembed", "noframes", "listing", "portal",
+    }
+)
+
+_SANITISE_ALLOWED_TAGS = frozenset(
+    {
+        "a", "abbr", "address", "article", "aside", "audio", "b", "bdi",
+        "bdo", "blockquote", "br", "caption", "center", "cite", "code",
+        "col", "colgroup", "data", "dd", "del", "details", "dfn", "div",
+        "dl", "dt", "em", "figcaption", "figure", "font", "footer", "h1",
+        "h2", "h3", "h4", "h5", "h6", "header", "hr", "i", "iframe", "img",
+        "ins", "kbd", "li", "main", "mark", "meter", "nav", "ol", "p",
+        "picture", "pre", "progress", "q", "rp", "rt", "ruby", "s", "samp",
+        "section", "small", "source", "span", "strong", "sub", "summary",
+        "sup", "table", "tbody", "td", "tfoot", "th", "thead", "time",
+        "tr", "track", "u", "ul", "var", "video", "wbr",
+    }
+)
+
+# Attributes allowed on every kept tag. ``data-*`` and ``aria-*`` are handled
+# by prefix below: lazy-load attributes (data-src and friends) are how many
+# article images arrive, and they are inert unless reader JS acts on them.
+_SANITISE_GLOBAL_ATTRS = frozenset(
+    {"class", "id", "title", "lang", "dir", "style", "role", "translate"}
+)
+
+_SANITISE_TAG_ATTRS: dict[str, frozenset[str]] = {
+    "a": frozenset({"href", "target", "rel", "hreflang", "type", "name"}),
+    "img": frozenset(
+        {"src", "srcset", "sizes", "alt", "width", "height", "loading",
+         "decoding", "referrerpolicy", "crossorigin", "fetchpriority"}
+    ),
+    "source": frozenset({"src", "srcset", "sizes", "type", "media", "width", "height"}),
+    "video": frozenset(
+        {"src", "poster", "controls", "width", "height", "preload", "loop",
+         "muted", "playsinline", "crossorigin"}
+    ),
+    "audio": frozenset({"src", "controls", "preload", "loop", "muted", "crossorigin"}),
+    "track": frozenset({"src", "kind", "srclang", "label", "default"}),
+    # Only an absolute-https iframe src may stay (plus the about:blank
+    # lazy-load placeholder), and the cleaner forces a sandbox without
+    # allow-same-origin / allow-top-navigation on it. A relative or
+    # protocol-relative src resolves against the *reader's* origin, so the
+    # framed page would be same-origin with the reader and could script
+    # its parent; an absolute https src can still name the reader's own
+    # host, which is why the sandbox must not grant same-origin either.
+    # Legitimate video embeds are absolute https and keep working under
+    # allow-scripts. srcdoc never survives (not in this set).
+    "iframe": frozenset(
+        {"src", "width", "height", "loading", "allow", "allowfullscreen",
+         "referrerpolicy", "sandbox"}
+    ),
+    "tr": frozenset({"align", "valign"}),
+    "td": frozenset({"colspan", "rowspan", "scope", "headers", "abbr", "align", "valign", "width"}),
+    "th": frozenset({"colspan", "rowspan", "scope", "headers", "abbr", "align", "valign", "width"}),
+    "table": frozenset({"border", "cellpadding", "cellspacing", "width", "align", "summary"}),
+    "col": frozenset({"span", "width", "align", "valign"}),
+    "colgroup": frozenset({"span", "width", "align", "valign"}),
+    "ol": frozenset({"start", "type", "reversed"}),
+    "ul": frozenset({"type"}),
+    "li": frozenset({"value"}),
+    "blockquote": frozenset({"cite"}),
+    "q": frozenset({"cite"}),
+    "del": frozenset({"cite", "datetime"}),
+    "ins": frozenset({"cite", "datetime"}),
+    "time": frozenset({"datetime"}),
+    "data": frozenset({"value"}),
+    "meter": frozenset({"value", "min", "max", "low", "high", "optimum"}),
+    "progress": frozenset({"value", "max"}),
+    "details": frozenset({"open"}),
+    "font": frozenset({"color", "face", "size"}),
+    "div": frozenset({"align"}),
+    "p": frozenset({"align"}),
+    "span": frozenset({"align"}),
+    "h1": frozenset({"align"}),
+    "h2": frozenset({"align"}),
+    "h3": frozenset({"align"}),
+    "h4": frozenset({"align"}),
+    "h5": frozenset({"align"}),
+    "h6": frozenset({"align"}),
+    "pre": frozenset({"width"}),
+}
+
+# URL-bearing attributes and the schemes each may carry. Anything else --
+# javascript:, vbscript:, data:text/html, file:, blob: -- loses the
+# attribute (the tag and its text stay). Relative and protocol-relative
+# URLs have no scheme and are allowed. ``magnet:`` stays because torrent
+# feeds publish it as a download anchor; ``mailto:``/``tel:`` are ordinary
+# article links. Raster ``data:image/`` stays (inline placeholders/posters);
+# ``data:image/svg+xml`` does not, because an SVG document can carry script.
+_DATA_IMAGE_RE = re.compile(
+    r"^data:image/(?:png|jpe?g|gif|webp|avif|bmp|x-icon)[;,]", re.IGNORECASE
+)
+_DATA_MEDIA_RE = re.compile(
+    r"^data:(?:video/(?:mp4|webm|ogg)|audio/(?:mpeg|ogg|wav|mp4))[;,]",
+    re.IGNORECASE,
+)
+_SCHEME_RE = re.compile(r"^([a-zA-Z][a-zA-Z0-9+.-]*):")
+
+_LINK_SCHEMES = frozenset({"http", "https", "mailto", "tel", "magnet"})
+_MEDIA_SCHEMES = frozenset({"http", "https"})
+
+
+def _url_scheme(value: str) -> str | None:
+    """The scheme a browser would see in ``value``, or None if relative.
+
+    Browsers strip leading C0 controls/space and remove tab/newline anywhere
+    in a URL before scheme parsing, and HTML entities in the attribute have
+    already been decoded by the parser (or are decoded here for the trigger
+    scan), so ``java&#9;script:`` and ``&#106;avascript:`` both resolve to
+    ``javascript``. The check mirrors that normalisation or it is decorative.
+    """
+    normalised = re.sub(r"[\x00-\x20]+", "", _html_unescape(value or ""))
+    match = _SCHEME_RE.match(normalised)
+    return match.group(1).lower() if match else None
+
+
+def _url_allowed(value: str, schemes: frozenset[str], *, data_re: re.Pattern | None = None) -> bool:
+    # Parser-differential residue: ``<img/src=x/onerror=alert(1)>`` is an
+    # onerror handler to a browser but a single src value to html.parser.
+    # The re-serialised quoted value would be inert, but a URL carrying a
+    # handler-shaped fragment or markup characters is never legitimate.
+    if re.search(
+        r"[\s/]on(?:error|click|dblclick|load|unload|mouseover|mouseout|"
+        r"mousedown|mouseup|keydown|keyup|keypress|focus|blur|change|input|"
+        r"submit|toggle|animationstart|transitionend|pointerdown|"
+        r"pointerup|touchstart|touchend|wheel|scroll|resize|contextmenu|"
+        r"dragstart|drop|paste|copy|cut|beforeinput|invalid|reset|select|"
+        r"abort|canplay|ended|play|pause|seeking|volumechange|waiting|"
+        r"message|storage|hashchange|popstate|pageshow|pagehide)\s*=",
+        value or "",
+        re.IGNORECASE,
+    ):
+        return False
+    if any(char in (value or "") for char in '<>"`'):
+        return False
+    scheme = _url_scheme(value)
+    if scheme is None:
+        return True
+    if scheme in schemes:
+        return True
+    if scheme == "data" and data_re is not None:
+        normalised = re.sub(r"^[\x00-\x20]+", "", _html_unescape(value or ""))
+        return bool(data_re.match(normalised))
+    return False
+
+
+def _srcset_allowed(value: str) -> bool:
+    """Every candidate URL in a srcset must be an allowed image URL."""
+    for candidate in (value or "").split(","):
+        url = candidate.strip().split()[0] if candidate.strip() else ""
+        if url and not _url_allowed(url, _MEDIA_SCHEMES, data_re=_DATA_IMAGE_RE):
+            return False
+    return True
+
+
+# The sandbox every surviving iframe is forced into, and the only
+# Permissions-Policy tokens its ``allow`` may carry. No allow-same-origin
+# (an https src can still name the reader's own host, and
+# allow-scripts + allow-same-origin would then script the parent and
+# strip the sandbox), no allow-top-navigation / allow-popups (phishing
+# and reader hijack), no camera/microphone/geolocation/payment.
+_IFRAME_SANDBOX = "allow-scripts allow-presentation"
+_IFRAME_ALLOW_TOKENS = frozenset(
+    {"autoplay", "fullscreen", "encrypted-media", "picture-in-picture"}
+)
+_IFRAME_REFERRER_POLICIES = frozenset(
+    {"no-referrer", "strict-origin-when-cross-origin", "same-origin"}
+)
+
+
+def _iframe_src_allowed(value: str) -> bool:
+    """Absolute https (or the about:blank placeholder) only.
+
+    Relative and protocol-relative srcs resolve against the reader's
+    origin; http is a downgrade a video embed never needs.
+    """
+    cleaned = re.sub(r"[\x00-\x20]+", "", _html_unescape(value or ""))
+    if cleaned.lower() == "about:blank":
+        return True
+    return cleaned.lower().startswith("https://") and _url_allowed(
+        value, frozenset({"https"})
+    )
+
+
+def _iframe_allow_clean(value: str) -> str:
+    tokens = [
+        token.strip().lower()
+        for token in re.split(r"[;,]", value or "")
+        if token.strip()
+    ]
+    kept = [token for token in tokens if token in _IFRAME_ALLOW_TOKENS]
+    return "; ".join(dict.fromkeys(kept))
+
+
+# Inline-style properties that may stay. Poster sizing depends on inline
+# styles, and article formatting uses them heavily, but positioning ones
+# (position/z-index/inset/transform/opacity) would let a source overlay or
+# hide reader UI, and custom properties could reach reader CSS variables.
+_SANITISE_STYLE_PROPS = frozenset(
+    {
+        "color", "background", "background-color", "width", "height",
+        "max-width", "min-width", "max-height", "min-height", "display",
+        "border", "border-top", "border-right", "border-bottom",
+        "border-left", "border-color", "border-style", "border-width",
+        "border-radius", "border-collapse", "object-fit", "text-align",
+        "font-weight", "font-style", "font-size", "font-family",
+        "font-variant", "font-variant-numeric", "line-height", "padding",
+        "padding-top", "padding-right", "padding-bottom", "padding-left",
+        "margin", "margin-top", "margin-right", "margin-bottom",
+        "margin-left", "clear", "float", "white-space", "tab-size",
+        "-moz-tab-size", "-o-tab-size", "-webkit-tab-size", "flex-basis",
+        "page-break-after", "page-break-before", "page-break-inside",
+        "text-transform", "letter-spacing", "overflow", "aspect-ratio",
+        "text-decoration", "text-shadow", "vertical-align", "list-style",
+        "list-style-type", "list-style-position", "word-break",
+        "overflow-wrap", "direction",
+    }
+)
+
+
+def _style_declarations(value: str) -> list[tuple[str, str]]:
+    declarations = []
+    for part in (value or "").split(";"):
+        decl = part.strip()
+        if not decl or ":" not in decl:
+            continue
+        declarations.append((decl.split(":", 1)[0].strip().lower(), decl))
+    return declarations
+
+
+def _clean_style(value: str) -> str:
+    """``value`` with only allowlisted, script-free declarations kept."""
+    # CSS escapes (u\72l(...), expr\65ssion(...)) decode in the browser
+    # but not in the literal marker check below, so any backslash in a
+    # style value rejects the whole declaration block: legitimate poster
+    # styles never need an escape.
+    if "\\" in (value or ""):
+        return ""
+    lowered = re.sub(r"/\*.*?\*/", "", (value or "").lower(), flags=re.DOTALL)
+    compact = re.sub(r"[\x00-\x20]+", "", lowered)
+    if any(
+        marker in compact
+        for marker in (
+            "expression(", "javascript:", "vbscript:", "url(",
+            "behavior:", "-moz-binding",
+            # External-load functions that need no url(): image-set() with
+            # a bare string loads (and tracks) just as url() does.
+            "image-set(", "cross-fade(", "element(", "paint(",
+            # Reader CSS variables / environment must not be reachable.
+            "var(", "env(", "attr(",
+        )
+    ):
+        return ""
+    kept = [
+        decl
+        for prop, decl in _style_declarations(value)
+        if prop in _SANITISE_STYLE_PROPS
+    ]
+    return ";".join(kept) + (";" if kept else "")
+
+
+def _style_allowed(value: str) -> bool:
+    """True when every declaration in ``value`` may stay as written.
+
+    Script-bearing CSS never stays, and neither does ``url(...)``: it is an
+    external-load/tracking vector no poster style needs.
+    """
+    declarations = _style_declarations(value)
+    if len(declarations) != len(
+        [part for part in (value or "").split(";") if part.strip()]
+    ):
+        return False
+    return bool(_clean_style(value)) == bool(declarations) and all(
+        prop in _SANITISE_STYLE_PROPS for prop, _decl in declarations
+    )
+
+
+# --- trigger scan -----------------------------------------------------------
+# The scan mirrors the cleaner's allowlist exactly -- every tag, attribute
+# and attribute value the cleaner would remove or rewrite triggers the full
+# pass -- because anything it lets through is returned byte for byte. An
+# earlier scan that only looked for known-dangerous names let through
+# whatever it had not thought of: a relative (same-origin) iframe src, an
+# ``rel="opener"`` target=_blank link, ``tabindex``/``autofocus``, a named
+# <img> for DOM clobbering, a <label for=...> naming a reader control.
+
+_SANITISE_DANGEROUS_TAG_RE = re.compile(
+    r"<\s*/?\s*(?:script|style|form|object|embed|applet|base|meta|link|"
+    r"title|head|svg|math|template|noscript|frame|frameset|input|select|"
+    r"textarea|button|keygen|isindex|xmp|noembed|noframes|portal)\b",
+    re.IGNORECASE,
+)
+# An event handler inside a tag: whitespace or ``/`` before ``on...=``
+# (``<img/src=x/onerror=...>`` is parsed as attributes by browsers).
+_SANITISE_EVENT_ATTR_RE = re.compile(
+    r"<[^>]*?[\s/]on[a-z]+\s*=", re.IGNORECASE
+)
+_SANITISE_DANGEROUS_ATTR_RE = re.compile(
+    r"<[^>]*?[\s/](?:srcdoc|formaction|xlink:href|ping|background|manifest|"
+    r"codebase|classid|archive|usemap|longdesc|dynsrc|lowsrc|autoplay|"
+    r"contenteditable|accesskey)\s*(?:=|[\s/>])",
+    re.IGNORECASE,
+)
+_SANITISE_TRIGGER_TAGS = _SANITISE_DROP_TAGS | {"button", "noscript"}
+_SANITISE_DANGEROUS_ATTRS = frozenset(
+    {"srcdoc", "formaction", "xlink:href", "ping", "background", "manifest",
+     "codebase", "classid", "archive", "usemap", "longdesc", "dynsrc",
+     "lowsrc", "autoplay", "contenteditable", "accesskey", "action", "data"}
+)
+_SANITISE_TAG_RE = re.compile(r"<[^>]*>")
+_SANITISE_QUOTED_RE = re.compile(r'"[^"]*"|\'[^\']*\'')
+
+
+def _blank_quoted_attr_values(html: str) -> str:
+    """Blank quoted attribute values so the regex scans cannot match inside
+    them -- a link to ``https://example.com/accesskey`` is not an
+    ``accesskey`` attribute, and a title mentioning ``onclick=`` is prose."""
+    return _SANITISE_TAG_RE.sub(
+        lambda m: _SANITISE_QUOTED_RE.sub('""', m.group(0)), html
+    )
+
+
+class _SanitiseTriggerScan(HTMLParser):
+    """Tokenise the fragment looking for anything the cleaner would remove.
+
+    ``html.parser`` is not a browser, so this is paired with the regex scans
+    above (which catch the ``<img/src=x/onerror=...>`` spelling the parser
+    reads as one attribute value); foreign content, where the two parsers
+    genuinely diverge, triggers on the <svg>/<math> tag itself and is
+    dropped whole by the cleaner.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.dirty = False
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        self._check(tag, attrs)
+
+    def handle_startendtag(self, tag: str, attrs: list) -> None:
+        self._check(tag, attrs)
+
+    def handle_comment(self, data: str) -> None:
+        self.dirty = True  # the cleaner drops comments; scan must agree
+
+    def handle_decl(self, decl: str) -> None:
+        self.dirty = True
+
+    def handle_pi(self, data: str) -> None:
+        self.dirty = True
+
+    def unknown_decl(self, data: str) -> None:
+        self.dirty = True  # CDATA sections and friends
+
+    def _check(self, tag: str, attrs: list) -> None:
+        if self.dirty:
+            return
+        name_tag = tag.lower()
+        if name_tag not in _SANITISE_ALLOWED_TAGS:
+            # Drop-list, button/noscript, and every unknown/custom element:
+            # the cleaner removes or unwraps all of them.
+            self.dirty = True
+            return
+        allowed = _SANITISE_GLOBAL_ATTRS | _SANITISE_TAG_ATTRS.get(
+            name_tag, frozenset()
+        )
+        seen: set[str] = set()
+        values: dict[str, str] = {}
+        for raw_name, value in attrs:
+            name = raw_name.lower()
+            value = value or ""
+            values[name] = value
+            if name in seen:
+                # Duplicate attributes: browsers keep the first, other
+                # parsers may keep the last, so the fragment is ambiguous
+                # until the cleaner has normalised it.
+                self.dirty = True
+                return
+            seen.add(name)
+            if not (
+                name in allowed
+                or name.startswith("aria-")
+                or name.startswith("data-")
+            ):
+                self.dirty = True
+                return
+            if name == "style" and not _style_allowed(value):
+                self.dirty = True
+                return
+            if name == "srcset" and not _srcset_allowed(value):
+                self.dirty = True
+                return
+            if name in ("href", "cite"):
+                if not _url_allowed(value, _LINK_SCHEMES):
+                    self.dirty = True
+                    return
+            elif name in (
+                "data-src", "data-lazy-src", "data-original",
+                "data-url", "data-href",
+            ):
+                if not _url_allowed(
+                    value, _LINK_SCHEMES, data_re=_DATA_IMAGE_RE
+                ):
+                    self.dirty = True
+                    return
+            elif name in ("src", "poster"):
+                if name_tag == "iframe":
+                    if not _iframe_src_allowed(value):
+                        self.dirty = True
+                        return
+                elif not _url_allowed(
+                    value, _MEDIA_SCHEMES, data_re=_DATA_IMAGE_RE
+                ) and not _url_allowed(
+                    value, _MEDIA_SCHEMES, data_re=_DATA_MEDIA_RE
+                ):
+                    self.dirty = True
+                    return
+        if name_tag == "a":
+            target = values.get("target")
+            rel = set((values.get("rel") or "").lower().split())
+            if (
+                (target is not None and target not in ("_blank", "_self"))
+                or "opener" in rel
+                or (
+                    target == "_blank"
+                    and not {"noopener", "noreferrer"} <= rel
+                )
+            ):
+                self.dirty = True
+        # The cleaner forces these iframe attributes; anything else is
+        # rewritten, so it must trigger here or pass through byte for byte.
+        if name_tag == "iframe" and (
+            values.get("sandbox") != _IFRAME_SANDBOX
+            or values.get("referrerpolicy") not in _IFRAME_REFERRER_POLICIES
+            or (
+                "allow" in values
+                and values["allow"] != _iframe_allow_clean(values["allow"])
+            )
+        ):
+            self.dirty = True
+
+
+def _needs_sanitising(html: str) -> bool:
+    blanked = _blank_quoted_attr_values(html)
+    if (
+        _SANITISE_DANGEROUS_TAG_RE.search(blanked)
+        or _SANITISE_EVENT_ATTR_RE.search(blanked)
+        or _SANITISE_DANGEROUS_ATTR_RE.search(blanked)
+    ):
+        return True
+    scan = _SanitiseTriggerScan()
+    try:
+        scan.feed(html)
+        scan.close()
+    except Exception:
+        # A fragment the tokeniser cannot even read is not provably clean.
+        return True
+    return scan.dirty
+
+
+def sanitise_article_html(html: str) -> str:
+    """Allowlist-sanitise third-party article HTML for the reader.
+
+    Strips event handlers, ``javascript:``/``data:text/html`` URLs, ``srcdoc``,
+    forms and other dangerous tags/attributes while preserving legitimate
+    formatting, images, posters and links. Clean input -- including HTML a
+    previous run already sanitised -- is returned unchanged, byte for byte,
+    so re-running a stage over its own output is a no-op.
+    """
+    if not html:
+        return html
+    cleaned = strip_xml_illegal_chars(html)
+    if not _needs_sanitising(cleaned):
+        return cleaned
+
+    soup = BeautifulSoup(cleaned, "html.parser")
+    for node in soup.find_all(
+        string=lambda s: isinstance(
+            s, (Comment, CData, Doctype, ProcessingInstruction)
+        )
+    ):
+        node.extract()
+
+    for tag in list(soup.find_all(True)):
+        if tag.parent is None:
+            continue  # already decomposed with an ancestor
+        name = tag.name.lower()
+        if name == "noscript":
+            # Mirror removal_modules: a noscript wrapping the real photo is
+            # unwrapped, a text-only one (bot interstitial) is dropped.
+            if tag.find(["img", "picture", "video", "iframe", "figure", "source"]):
+                tag.unwrap()
+            else:
+                tag.decompose()
+            continue
+        if name in _SANITISE_DROP_TAGS:
+            tag.decompose()
+            continue
+        if name not in _SANITISE_ALLOWED_TAGS:
+            # Unknown/custom element (and <button>/<label>): the tag goes,
+            # its text and children stay. A button's formaction and handlers
+            # go with it.
+            tag.unwrap()
+            continue
+
+        allowed = _SANITISE_GLOBAL_ATTRS | _SANITISE_TAG_ATTRS.get(name, frozenset())
+        for attr, value in list(tag.attrs.items()):
+            attr_name = attr.lower()
+            if isinstance(value, list):
+                value = " ".join(value)
+            keep = (
+                attr_name in allowed
+                or attr_name.startswith("aria-")
+                or attr_name.startswith("data-")
+            )
+            if keep and attr_name == "style":
+                value = _clean_style(value)
+                keep = bool(value)
+            if keep and attr_name in ("href", "cite"):
+                keep = _url_allowed(value, _LINK_SCHEMES)
+            if keep and attr_name in ("src", "poster"):
+                if name == "iframe":
+                    keep = _iframe_src_allowed(value)
+                else:
+                    keep = _url_allowed(
+                        value, _MEDIA_SCHEMES, data_re=_DATA_IMAGE_RE
+                    ) or _url_allowed(
+                        value, _MEDIA_SCHEMES, data_re=_DATA_MEDIA_RE
+                    )
+            if keep and attr_name == "srcset":
+                keep = _srcset_allowed(value)
+            if keep and attr_name in (
+                "data-src", "data-lazy-src", "data-original", "data-url", "data-href",
+            ):
+                keep = _url_allowed(
+                    value, _LINK_SCHEMES, data_re=_DATA_IMAGE_RE
+                )
+            if keep and attr_name == "target" and value not in (
+                "_blank", "_self",
+            ):
+                # _parent/_top/named targets let an article link navigate
+                # the reader itself (or a named reader frame) on click.
+                keep = False
+            if keep and name == "iframe" and attr_name == "allow":
+                value = _iframe_allow_clean(value)
+                keep = bool(value)
+            if keep:
+                tag[attr_name] = value
+                if attr_name != attr:
+                    del tag.attrs[attr]
+            else:
+                del tag.attrs[attr]
+
+        if name == "a":
+            rel = {
+                token.lower()
+                for token in (tag.get("rel") or "").split()
+            } - {"opener"}
+            if tag.get("target") == "_blank":
+                rel.update({"noopener", "noreferrer"})
+            if rel:
+                tag["rel"] = " ".join(sorted(rel))
+            elif "rel" in tag.attrs:
+                del tag.attrs["rel"]
+        if name == "iframe":
+            tag["sandbox"] = _IFRAME_SANDBOX
+            if tag.get("referrerpolicy") not in _IFRAME_REFERRER_POLICIES:
+                tag["referrerpolicy"] = "strict-origin-when-cross-origin"
+
+    return strip_xml_illegal_chars(str(soup))
+
 
 # Downscale any TMDB poster path segment to a reader-friendly width.
 TMDB_SIZE_PATTERN = re.compile(
@@ -133,7 +836,10 @@ def _normalize_description_html(description: str, poster_width: int | None = Non
     full-resolution posters (matches config/sites.yaml intent for all sources).
     """
     width = poster_width if poster_width is not None else POSTER_IMG_WIDTH
-    text = _downscale_poster_srcs(description, width)
+    # Descriptions are third-party HTML the reader renders with innerHTML,
+    # and third-party text that may carry XML-illegal characters; both are
+    # cleaned before the poster pass stamps its own (safe) style/width on.
+    text = _downscale_poster_srcs(sanitise_article_html(description), width)
     if "<img" not in text.lower():
         return text
     soup = BeautifulSoup(f"<div>{text}</div>", "html.parser")
@@ -176,7 +882,13 @@ def generate_rss(
     """
     output_path.parent.mkdir(parents=True, exist_ok=True)
     generated_at = _now_utc()
-    link_href = source_url or site_url
+    # Every scraped string is stripped of XML-illegal characters on the way
+    # in; write_feed_tree strips again and validates before replacing the
+    # previous file, so no single missed field can publish invalid XML.
+    site_name = strip_xml_illegal_chars(site_name)
+    site_url = strip_xml_illegal_chars(site_url)
+    link_href = strip_xml_illegal_chars(source_url or site_url)
+    category = strip_xml_illegal_chars(category) if category else category
 
     fg = _build_feed(
         feed_title=site_name,
@@ -188,14 +900,16 @@ def generate_rss(
     )
 
     for item in items:
+        item_link = strip_xml_illegal_chars(item.link or "")
         # Preserve magnet links as‑is; urljoin would incorrectly resolve them and may produce malformed URLs.
-        if isinstance(item.link, str) and item.link.lower().startswith("magnet:"):
-            absolute_link = item.link
-        else:
-            absolute_link = urljoin(site_url, item.link)
+        absolute_link = (
+            item_link
+            if item_link.lower().startswith("magnet:")
+            else urljoin(site_url, item_link)
+        )
         fe = fg.add_entry()
         fe.id(absolute_link)
-        fe.title(item.title)
+        fe.title(strip_xml_illegal_chars(item.title or ""))
         fe.link(href=absolute_link)
         if item.description:
             poster_width = poster_width_for_category(category)
@@ -251,11 +965,11 @@ def _build_feed(
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     fg = FeedGenerator()
-    fg.id(site_url)
-    fg.title(feed_title)
-    fg.link(href=link_href, rel="alternate")
+    fg.id(strip_xml_illegal_chars(site_url))
+    fg.title(strip_xml_illegal_chars(feed_title))
+    fg.link(href=strip_xml_illegal_chars(link_href), rel="alternate")
     fg.link(href=_feed_self_link_href(output_path), rel="self")
-    fg.description(description)
+    fg.description(strip_xml_illegal_chars(description))
     fg.language("en")
     fg.pubDate(generated_at)
     fg.updated(generated_at)
@@ -271,12 +985,32 @@ def _write_feed(
     generated_at: datetime,
     failure: bool,
 ) -> None:
-    fg.rss_file(output_path, pretty=True)
-    _decorate_rss_file(
-        output_path,
-        link_href=link_href,
-        generated_at=generated_at,
+    # Build beside the target, never on top of it: if the generated document
+    # does not parse, the previous feed stays published (keep-last-good) and
+    # the failure surfaces to the engine as a transient site failure instead
+    # of replacing a healthy feed with one no reader can open.
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(
+        dir=output_path.parent, prefix=output_path.name + ".", suffix=".tmp"
     )
+    os.close(fd)
+    tmp_path = Path(tmp_name)
+    try:
+        fg.rss_file(tmp_path, pretty=True)
+        _decorate_rss_file(
+            tmp_path,
+            link_href=link_href,
+            generated_at=generated_at,
+        )
+        error = feed_xml_error(tmp_path)
+        if error is not None:
+            raise ValueError(
+                f"generated feed for {site_name} is not valid XML: {error}"
+            )
+        os.replace(tmp_path, output_path)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
     logger_method = logger.warning if failure else logger.info
     event = "feed.failure_generated" if failure else "feed.generated"
     logger_method(
@@ -319,7 +1053,7 @@ def _decorate_rss_file(
 
     _ensure_hub_link(channel)
 
-    tree.write(output_path, encoding="UTF-8", xml_declaration=True)
+    write_feed_tree(tree, output_path)
 
 
 def _ensure_hub_link(channel: ET.Element) -> None:

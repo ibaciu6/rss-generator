@@ -258,7 +258,7 @@ def feed_token(path: Path) -> str:
     """Cheap change stamp for a feed file, used to invalidate read state.
 
     ``mtime_ns`` + ``size`` rather than a content hash: this runs on every
-    ``api?list`` call for all ~70 feeds, and ``stat`` is O(1) where hashing a
+    ``api?list`` call for all configured feeds, and ``stat`` is O(1) where hashing a
     few MB of embedded article bodies is not. The only cost of the imprecision
     is that a rewrite producing byte-identical output still resets that feed's
     read state - which is the documented behaviour anyway.
@@ -298,16 +298,44 @@ HTML_PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Read the generated RSS feeds: browse folders, search articles and keep track of what is unread.">
+<meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
 <title>Feed Reader</title>
 <style>
   :root {
+    color-scheme: light dark;
     --bg: #f5f1e8; --panel: #fffaf0; --text: #1f2933;
     --muted: #52606d; --line: #d9cbb2; --accent: #9f3a16;
-    --accent-soft: #f7d7c8; --active: #3584e4;
+    --accent-soft: #f7d7c8; --active: #1c6dd9;
     --sidebar-w: 260px; --panel-w: 46%;
     --head-h: 48px;
     --unread: #c92a2a;
+    --focus: #0e5c8a;
+  }
+  /* Same warm palette as the index page, after dark. Article HTML keeps
+     its own colours; only the chrome and the panel ground follow. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171310; --panel: #221c16; --text: #f3ead9;
+      --muted: #cdbfa9; --line: #4d3f2e; --accent: #f2a97e;
+      --accent-soft: #3d2a1c; --active: #2f6fb4;
+      --unread: #ff8585; --focus: #8ecdf0;
+    }
+    .feed-item .unread { color: #2b0d0d; }
+    .art.dot { border-left-color: var(--unread); }
+    /* Article HTML often carries the source site's dark-on-white inline
+       colours; on the dark panel that is black text on near-black. */
+    .panel-desc :is(p, div, span, li, td, th, h1, h2, h3, h4) {
+      color: inherit !important; background-color: transparent !important;
+    }
+  }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  button:focus-visible, input:focus-visible, a:focus-visible, .art:focus-visible {
+    outline: 3px solid var(--focus); outline-offset: -1px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -439,11 +467,11 @@ HTML_PAGE = """<!DOCTYPE html>
     border: none; background: transparent; font-size: 0.78rem; padding: 5px 12px;
     cursor: pointer; font-family: inherit; color: var(--text);
   }
-  .seg button.on { background: var(--accent); color: #fff; }
+  .seg button.on { background: var(--accent); color: var(--panel); font-weight: 700; }
   #search {
-    flex: 1 1 auto; min-width: 0; max-width: 320px; font-size: 0.8rem;
-    padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px;
-    background: var(--bg); font-family: inherit;
+    flex: 1 1 auto; min-width: 0; max-width: 320px; font-size: 0.85rem;
+    padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg); color: var(--text); font-family: inherit;
   }
   .toolbar .spacer { flex: 1 1 0; min-width: 0; }
   .btn {
@@ -463,13 +491,46 @@ HTML_PAGE = """<!DOCTYPE html>
     background: var(--panel); border-left: 1px solid var(--line);
     overflow-y: auto; padding: 16px;
   }
-  @media (max-width: 860px) { #panel, #panel-gutter { display: none; } }
+  .panel-empty { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 48px 16px; }
+  /* Narrow windows used to hide the panel outright, so tapping an article
+     marked it read and showed nothing. The panel becomes a sheet over the
+     list instead, and its close button is the way back. */
+  @media (max-width: 860px) {
+    #panel-gutter { display: none; }
+    #panel { display: none; }
+    #panel.open {
+      display: block; position: fixed; inset: 0; z-index: 20;
+      flex: none; width: auto; min-width: 0; max-width: none;
+      border-left: none; box-shadow: 0 0 60px rgba(0, 0, 0, 0.35);
+    }
+    .panel-close { padding: 8px 14px; font-size: 0.85rem; }
+  }
+  @media (max-width: 640px) {
+    /* A stored desktop sidebar width must not eat a phone: the list beside
+       it is the point. The gutter still works above this width. */
+    aside { flex-basis: 148px; width: 148px; min-width: 148px; }
+    .brand { padding: 0 10px; gap: 6px; }
+    .brand .sub { display: none; }
+    .toolbar { padding: 8px 10px; gap: 8px; flex-wrap: wrap; height: auto; min-height: var(--head-h); flex-basis: auto; }
+    .toolbar .spacer { display: none; }
+    #search { max-width: none; order: 5; flex-basis: 100%; }
+    .btn { padding: 6px 8px; }
+    #news { min-width: 0; padding: 8px 8px 20px; }
+    /* ID-scoped: these rules sit before the base .art/.feed-item rules in
+       the sheet, so plain class selectors would lose on source order. */
+    #news .art { padding: 10px 8px; }
+    #news .art .title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    #feed-tree .feed-item { padding-top: 8px; padding-bottom: 8px; }
+    #feed-tree .folder-toggle { padding-top: 8px; padding-bottom: 8px; }
+    .brand-text { display: none; }
+  }
 
   .art {
     display: flex; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer;
     border-bottom: 1px solid var(--line);
   }
   .art:hover { background: var(--accent-soft); }
+  .art.selected { background: var(--accent-soft); }
   .art.dot { border-left: 3px solid var(--unread); }
   .art .bd { flex: 1; min-width: 0; }
   .art .title { font-size: 0.9rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -530,7 +591,7 @@ HTML_PAGE = """<!DOCTYPE html>
 </style>
 </head>
 <body>
-<aside id="sidebar">
+<aside id="sidebar" aria-label="Feed folders">
   <div class="brand">
     <a class="back" href="index.html" title="Back to the feed index"><span aria-hidden="true">&#8592;</span> Feeds</a>
     <div class="brand-text">
@@ -538,27 +599,28 @@ HTML_PAGE = """<!DOCTYPE html>
       <div class="sub" id="aside-sub">loading…</div>
     </div>
   </div>
-  <div id="feed-tree"></div>
+  <nav id="feed-tree" aria-label="Feeds"></nav>
 </aside>
 <div class="gutter" id="sidebar-gutter" role="separator" aria-orientation="vertical"
-     tabindex="0" title="Drag to resize · double-click to reset"></div>
-<main>
-  <div class="toolbar">
-    <div class="seg" id="mode-seg">
-      <button data-mode="unread" class="on" id="mode-unread">Unread</button>
-      <button data-mode="all" id="mode-all">All</button>
+     aria-label="Resize feed sidebar" tabindex="0" title="Drag to resize · double-click to reset"></div>
+<main aria-label="Articles">
+  <div class="toolbar" role="toolbar" aria-label="Article list controls">
+    <div class="seg" id="mode-seg" role="group" aria-label="Show unread or all articles">
+      <button data-mode="unread" class="on" id="mode-unread" aria-pressed="true">Unread</button>
+      <button data-mode="all" id="mode-all" aria-pressed="false">All</button>
     </div>
-    <input id="search" type="search" placeholder="Search articles…">
+    <label class="visually-hidden" for="search">Search articles</label>
+    <input id="search" type="search" placeholder="Search articles…" autocomplete="off">
     <span id="gen-note" role="status" aria-live="polite"></span>
     <div class="spacer"></div>
     <button class="btn" id="clear-read" title="Mark every article unread">Reset read</button>
     <button class="btn" id="refresh">Refresh feeds</button>
   </div>
   <div id="art-pane">
-    <div id="news"><div class="loader">Loading feeds…</div></div>
+    <div id="news" aria-label="Article list"><div class="loader" role="status">Loading feeds…</div></div>
     <div class="gutter" id="panel-gutter" role="separator" aria-orientation="vertical"
-         tabindex="0" title="Drag to resize · double-click to reset"></div>
-    <div id="panel"></div>
+         aria-label="Resize article panel" tabindex="0" title="Drag to resize · double-click to reset"></div>
+    <article id="panel" aria-label="Article"><div class="panel-empty">Select an article to read it here.</div></article>
   </div>
 </main>
 <script>
@@ -681,7 +743,15 @@ function syncReadState(feeds) {
 }
 
 /* ---------- helpers ---------- */
-function h(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
+/* Escape for both text and double-quoted attribute contexts: textContent
+   serialisation escapes <>& but NOT quotes, and h() is used inside
+   href="..." -- an item link like https://e/" onmouseover="alert(1)
+   would otherwise break out of the attribute into a handler. */
+function h(s) {
+  const d = document.createElement('div');
+  d.textContent = s == null ? '' : s;
+  return d.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 function countUnread(feed) {
   return feed.items.filter(i => !READ.has(guidKey(feed.file, i.guid || i.link || i.title))).length;
 }
@@ -721,10 +791,15 @@ function renderTree() {
     totalUnread += fU;
     const toggle = document.createElement('button');
     toggle.className = 'folder-toggle';
-    toggle.innerHTML = '<span class="caret">▼</span>' + h(group.folder) +
-      '<span class="folder-count">' + (fU || '') + '</span>' +
-      (fU ? '<span class="mark-read" title="Mark all as read">✓</span>' : '');
-    toggle.onclick = () => folder.classList.toggle('collapsed');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', group.folder + (fU ? ', ' + fU + ' unread' : ''));
+    toggle.innerHTML = '<span class="caret" aria-hidden="true">▼</span>' + h(group.folder) +
+      '<span class="folder-count" aria-hidden="true">' + (fU || '') + '</span>' +
+      (fU ? '<span class="mark-read" aria-hidden="true" title="Mark all as read">✓</span>' : '');
+    toggle.onclick = () => {
+      const collapsed = folder.classList.toggle('collapsed');
+      toggle.setAttribute('aria-expanded', String(!collapsed));
+    };
     // Same stop as the per-feed checkmark: the click must not also collapse.
     const folderMark = toggle.querySelector('.mark-read');
     if (folderMark) folderMark.onclick = (e) => { e.stopPropagation(); markFolderRead(group); };
@@ -735,10 +810,12 @@ function renderTree() {
       btn.className = 'feed-item' + (STATE.current === fmeta.file ? ' active' : '');
       btn.dataset.file = fmeta.file;
       btn.title = fmeta.name;
+      if (STATE.current === fmeta.file) btn.setAttribute('aria-current', 'true');
+      btn.setAttribute('aria-label', fmeta.file + (un ? ', ' + un + ' unread' : ''));
       btn.innerHTML =
-        (un ? '<span class="unread">' + un + '</span>' : '') +
-        '<span class="fname">' + h(fmeta.file) + '</span>' +
-        (un ? '<span class="mark-read" title="Mark all as read">✓</span>' : '');
+        (un ? '<span class="unread" aria-hidden="true">' + un + '</span>' : '') +
+        '<span class="fname" aria-hidden="true">' + h(fmeta.file) + '</span>' +
+        (un ? '<span class="mark-read" aria-hidden="true" title="Mark all as read">✓</span>' : '');
       btn.onclick = () => { selectFeed(fmeta.file); };
       // The checkmark sits inside the row button, so its click has to be
       // stopped or marking the feed read would also open it.
@@ -762,7 +839,14 @@ async function loadFeedAny(file) {
 
 async function selectFeed(file) {
   STATE.current = file;
-  try { await loadFeedAny(file); } catch (e) { return; }
+  const news = document.getElementById('news');
+  if (!STATE.feeds[file]) news.innerHTML = '<div class="loader" role="status">Loading…</div>';
+  try { await loadFeedAny(file); } catch (e) {
+    renderTree();
+    news.innerHTML = '<div class="error" role="alert">Could not load this feed. ' +
+      h(e.message || '') + '<br>Pick another feed, or refresh to try again.</div>';
+    return;
+  }
   // Rebuild the tree rather than toggling .active by hand: only now is the real
   // unread count of this feed known, and the tree draws the current feed as
   // active from STATE.current itself. Without this the sidebar keeps the count
@@ -775,26 +859,40 @@ async function selectFeed(file) {
 /* ---------- news list ---------- */
 function renderNews() {
   const news = document.getElementById('news');
-  if (!STATE.current) { news.innerHTML = '<div class="empty">Select a feed from the sidebar.</div>'; return; }
+  if (!STATE.current) { news.innerHTML = '<div class="empty" role="status">Select a feed from the sidebar.</div>'; return; }
   const feed = STATE.feeds[STATE.current];
-  if (!feed) { news.innerHTML = '<div class="loader">Loading…</div>'; return; }
+  if (!feed) { news.innerHTML = '<div class="loader" role="status">Loading…</div>'; return; }
   let items = feedItems(feed);
   if (STATE.mode === 'unread') items = items.filter(i => !i.read);
   const q = STATE.query.toLowerCase();
   if (q) items = items.filter(i => (i.title + ' ' + i.snippet).toLowerCase().includes(q));
   if (!items.length) {
-    news.innerHTML = '<div class="empty">' + (STATE.mode === 'unread' && q === '' ? 'All caught up — you are up to date.' : 'No articles match.') + '</div>';
+    news.innerHTML = '<div class="empty" role="status">' + (STATE.mode === 'unread' && q === '' ? 'All caught up — you are up to date.' : 'No articles match.') + '</div>';
     return;
   }
   news.innerHTML = '';
   for (const it of items) {
     const row = document.createElement('div');
     row.className = 'art' + (it.read ? ' visited' : ' dot');
+    // A row is the article's button: reachable by Tab, opened with Enter
+    // or Space, and named by its title plus read state.
+    row.tabIndex = 0;
+    row.setAttribute('role', 'button');
+    row.setAttribute('aria-label', it.title + (it.read ? '' : ' (unread)'));
     row.innerHTML =
       '<div class="bd">' +
         '<div class="title">' + h(it.title) + '</div>' +
       '</div>';
-    row.onclick = () => { markRead(feed, it, row); openPanel(feed, it); };
+    const open = () => {
+      news.querySelectorAll('.art.selected').forEach(r => r.classList.remove('selected'));
+      row.classList.add('selected');
+      markRead(feed, it, row);
+      openPanel(feed, it);
+    };
+    row.onclick = open;
+    row.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    };
     news.appendChild(row);
   }
 }
@@ -853,25 +951,173 @@ async function markFolderRead(group) {
   if (STATE.current && group.feeds.some(f => f.file === STATE.current)) renderNews();
 }
 
+/* Defence in depth at render time. Enrichment owns sanitising article HTML
+   (allowlist, at build time); this is the second net for whatever reaches
+   the reader anyway -- a feed written before that stage existed, or a
+   source that found a shape it missed. It is deliberately narrow: event
+   handlers, script-capable elements and javascript:/data: URLs go, while
+   formatting, images, links and embeds stay, so legitimate article HTML
+   renders as published. Parsing into a <template> keeps the markup inert
+   while it is inspected -- an <img onerror> in a template never fires. */
+function safeDescHtml(html) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html || '';
+  const root = tpl.content;
+  // Script-capable, foreign-content (svg/math, where parser differentials
+  // breed mXSS), form and document-head elements go whole; button/label
+  // and friends are unwrapped so their text stays. A <style> element is
+  // not formatting: it restyles the whole reader, overlay included.
+  root.querySelectorAll(
+    'script, style, svg, math, template, object, embed, applet, form, ' +
+    'base, meta, link, title, head, frame, frameset, input, select, ' +
+    'textarea, keygen, isindex, portal, noembed, noframes, xmp, listing, ' +
+    'button, label, map, area, datalist, option, optgroup, fieldset, ' +
+    'legend, output, plaintext'
+  ).forEach(el => {
+    if (['BUTTON', 'LABEL', 'FIELDSET', 'LEGEND', 'OUTPUT', 'PLAINTEXT']
+        .includes(el.tagName)) {
+      el.replaceWith(...el.childNodes);
+    } else {
+      el.remove();
+    }
+  });
+  const DROP_ATTRS = new Set([
+    'srcdoc', 'formaction', 'ping', 'background', 'manifest', 'codebase',
+    'classid', 'archive', 'usemap', 'longdesc', 'dynsrc', 'lowsrc',
+    'autoplay', 'contenteditable', 'accesskey', 'autofocus', 'tabindex',
+    'id', 'name', 'action', 'data', 'form', 'formtarget', 'xlink:href',
+  ]);
+  const STYLE_PROPS = new Set((
+    'color background background-color width height max-width min-width ' +
+    'max-height min-height display border border-top border-right ' +
+    'border-bottom border-left border-color border-style border-width ' +
+    'border-radius border-collapse object-fit text-align font-weight ' +
+    'font-style font-size font-family font-variant line-height padding ' +
+    'padding-top padding-right padding-bottom padding-left margin ' +
+    'margin-top margin-right margin-bottom margin-left clear float ' +
+    'white-space overflow aspect-ratio text-decoration vertical-align ' +
+    'list-style list-style-type word-break overflow-wrap direction'
+  ).split(' '));
+  const compact = v => v.replace(/[\\u0000-\\u0020]/g, '').toLowerCase();
+  const schemeOf = v => {
+    const m = /^([a-z][a-z0-9+.-]*):/.exec(compact(v));
+    return m ? m[1] : null;
+  };
+  const linkOk = v => {
+    const s = schemeOf(v);
+    return !s || ['http', 'https', 'mailto', 'tel', 'magnet'].includes(s);
+  };
+  const mediaOk = v => {
+    const s = schemeOf(v);
+    if (!s || s === 'http' || s === 'https') return true;
+    return /^data:(image\\/(png|jpe?g|gif|webp|avif|bmp|x-icon)|video\\/(mp4|webm|ogg)|audio\\/(mpeg|ogg|wav|mp4))[;,]/
+      .test(compact(v));
+  };
+  root.querySelectorAll('*').forEach(el => {
+    for (const attr of [...el.attributes]) {
+      const name = attr.name.toLowerCase();
+      const value = attr.value;
+      let drop = name.startsWith('on') || DROP_ATTRS.has(name);
+      if (!drop && (name === 'href' || name === 'cite' ||
+                    name === 'data-href' || name === 'data-url')) {
+        drop = !linkOk(value);
+      } else if (!drop && (name === 'src' || name === 'poster' ||
+                           name === 'data-src' || name === 'data-lazy-src' ||
+                           name === 'data-original')) {
+        drop = el.tagName === 'IFRAME' && name === 'src'
+          ? !(compact(value) === 'about:blank' ||
+              compact(value).startsWith('https://'))
+          : !mediaOk(value);
+      } else if (!drop && name === 'srcset') {
+        drop = value.split(',').some(candidate => {
+          const url = candidate.trim().split(/\\s+/)[0];
+          return url && !mediaOk(url);
+        });
+      } else if (!drop && name === 'style') {
+        const flat = compact(value);
+        if (value.includes('\\\\') ||
+            ['url(', 'image-set(', 'expression(', 'javascript:',
+             'vbscript:', 'var(', 'behavior:'].some(m => flat.includes(m))) {
+          drop = true;
+        } else {
+          // Positioning declarations (position/z-index/inset/transform)
+          // would let an article overlay the reader chrome.
+          const kept = value.split(';').map(d => d.trim()).filter(d => {
+            const prop = d.split(':')[0].trim().toLowerCase();
+            return d.includes(':') && STYLE_PROPS.has(prop);
+          });
+          if (kept.length) el.setAttribute('style', kept.join(';') + ';');
+          else drop = true;
+        }
+      } else if (!drop && name === 'target' && el.tagName !== 'A') {
+        drop = true;
+      }
+      if (drop) el.removeAttribute(attr.name);
+    }
+    if (el.tagName === 'A') {
+      if (el.getAttribute('target') &&
+          !['_blank', '_self'].includes(el.getAttribute('target'))) {
+        el.removeAttribute('target');
+      }
+      el.rel = 'noopener noreferrer';
+    }
+    if (el.tagName === 'IFRAME') {
+      // Same rule as the build-time sanitiser: absolute https only, and a
+      // sandbox that grants neither same-origin nor top navigation, so a
+      // relative src cannot frame a same-origin reader page and script
+      // its parent.
+      el.setAttribute('sandbox', 'allow-scripts allow-presentation');
+      el.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      const allow = (el.getAttribute('allow') || '')
+        .split(/[;,]/).map(tok => tok.trim().toLowerCase())
+        .filter(tok => ['autoplay', 'fullscreen', 'encrypted-media',
+                        'picture-in-picture'].includes(tok));
+      if (allow.length) el.setAttribute('allow', allow.join('; '));
+      else el.removeAttribute('allow');
+    }
+    if (el.tagName === 'IMG' && !el.getAttribute('alt')) el.setAttribute('alt', '');
+  });
+  const holder = document.createElement('div');
+  holder.appendChild(root.cloneNode(true));
+  return holder.innerHTML;
+}
+
+function closePanel() {
+  const panel = document.getElementById('panel');
+  panel.classList.remove('open');
+  panel.innerHTML = '<div class="panel-empty">Select an article to read it here.</div>';
+}
+
 function openPanel(feed, it) {
   const panel = document.getElementById('panel');
-  const articleLink = it.link ? it.link : '#';
+  // Only http(s) may become the title link: a javascript: item link would
+  // otherwise run in the reader's origin on click.
+  const articleLink = /^https?:\\/\\//i.test(it.link || '') ? it.link : '#';
   const articleId = 'article_title_link_' + (it.guid || it.link || '').replace(/[^a-zA-Z0-9]/g, '');
   panel.innerHTML =
-    '<button class="panel-close" onclick="document.getElementById(\\'panel\\').innerHTML=\\'\\'">✕</button>' +
-    '<h2 class="panel-title"><a class="article_title_link" id="' + articleId + '" target="_blank" rel="noopener" href="' + h(articleLink) + '" onmouseup="arlink_click(0,event)" tabindex="-1">' + h(it.title) + '</a></h2>' +
-    '<div class="panel-desc">' + (it.desc_html || h(it.snippet)) + '</div>';
+    '<button class="panel-close" aria-label="Close article" onclick="closePanel()">✕</button>' +
+    '<h2 class="panel-title"><a class="article_title_link" id="' + articleId + '" target="_blank" rel="noopener noreferrer" href="' + h(articleLink) + '">' + h(it.title) + '</a></h2>' +
+    (it.date ? '<div class="panel-meta">' + h(it.date) + '</div>' : '') +
+    '<div class="panel-desc">' + (it.desc_html ? safeDescHtml(it.desc_html) : h(it.snippet)) + '</div>';
+  panel.classList.add('open');
+  panel.scrollTop = 0;
 }
 
 /* ---------- mode / search ---------- */
 document.getElementById('mode-seg').addEventListener('click', (e) => {
   if (!e.target.dataset.mode) return;
   STATE.mode = e.target.dataset.mode;
-  document.querySelectorAll('#mode-seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === STATE.mode));
+  document.querySelectorAll('#mode-seg button').forEach(b => {
+    b.classList.toggle('on', b.dataset.mode === STATE.mode);
+    b.setAttribute('aria-pressed', String(b.dataset.mode === STATE.mode));
+  });
   renderNews();
 });
 document.getElementById('search').addEventListener('input', (e) => { STATE.query = e.target.value; renderNews(); });
 document.getElementById('refresh').addEventListener('click', () => boot(true));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closePanel();
+});
 
 let noteTimer = null;
 function flashNote(msg) {
@@ -1001,7 +1247,7 @@ GUTTERS.forEach(initGutter);
 
 async function boot(reload) {
   const news = document.getElementById('news');
-  if (reload) news.innerHTML = '<div class="loader">Refreshing…</div>';
+  if (reload) news.innerHTML = '<div class="loader" role="status">Refreshing…</div>';
   try {
     STATE.toc = await ADAPTER.toc();
     // Before rendering: a regenerated feed's items are all unread again.
@@ -1011,11 +1257,11 @@ async function boot(reload) {
     if (reload || !STATE.current) STATE.current = first ? first.file : null;
     renderTree();
     if (STATE.current) await selectFeed(STATE.current);
-    else news.innerHTML = '<div class="empty">No feeds found.' +
+    else news.innerHTML = '<div class="empty" role="status">No feeds found.' +
       (ADAPTER.emptyHint ? '<br>' + h(ADAPTER.emptyHint) : '') + '</div>';
     if (reset) flashNote(reset + ' feed' + (reset === 1 ? '' : 's') + ' regenerated — read state reset');
   } catch (e) {
-    news.innerHTML = '<div class="error">' + h(e.message) + '</div>';
+    news.innerHTML = '<div class="error" role="alert">Could not load the feed list. ' + h(e.message) + '<br>Use Refresh feeds to try again.</div>';
   }
 }
 boot(false);

@@ -67,3 +67,26 @@ def test_fetcher_ignores_empty_proxy_env(monkeypatch) -> None:
         assert isinstance(fetcher._client, httpx.AsyncClient)
     finally:
         asyncio.run(fetcher.close())
+
+
+def test_fetcher_ignores_hostile_ambient_proxy_env(monkeypatch) -> None:
+    """Ambient HTTP_PROXY/NO_PROXY must neither reroute scraping nor crash
+    client construction: the only proxy is RSS_GENERATOR_PROXY_URL.
+
+    A malformed NO_PROXY made httpx.AsyncClient() raise InvalidURL, which
+    aborted whole runs; a well-formed HTTP_PROXY silently routed fetches
+    through a proxy nobody configured for this pipeline.
+    """
+    monkeypatch.delenv("RSS_GENERATOR_PROXY_URL", raising=False)
+    for var in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY",
+                "http_proxy", "https_proxy", "all_proxy"):
+        monkeypatch.setenv(var, "http://127.0.0.1:9")
+    for var in ("NO_PROXY", "no_proxy"):
+        monkeypatch.setenv(var, "::bad[")
+
+    fetcher = Fetcher()  # must not raise
+    try:
+        assert fetcher._proxy_url is None
+        assert isinstance(fetcher._client, httpx.AsyncClient)
+    finally:
+        asyncio.run(fetcher.close())

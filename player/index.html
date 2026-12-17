@@ -3,8 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play a movie or episode from the RSS feeds: pick an embed server, or load any title by its TMDb or IMDb id.">
+    <meta name="color-scheme" content="light dark">
     <title id="pageTitle">Player - RSS Generator</title>
     <style>
+        :root {
+            color-scheme: dark;
+            --chrome-top: #1a1a1a;
+            --chrome-bottom: #0a0a0a;
+            --chrome-text: #fff;
+            --control-bg: #1a1a1a;
+            --control-text: #e0e0e0;
+            --control-border: #333;
+            --control-hover-bg: #252525;
+            --control-hover-border: #555;
+            --muted: #a8a8a8;
+            --accent: #6600cc;
+            --focus: #c4b5fd;
+            --error-text: #ff8585;
+            --panel-bg: #111;
+        }
+        /* Light scheme matches the index/reader palette; the player area
+           itself stays black, which is what a video frame wants either way. */
+        @media (prefers-color-scheme: light) {
+            :root {
+                color-scheme: light;
+                --chrome-top: #fffaf0;
+                --chrome-bottom: #f5f1e8;
+                --chrome-text: #1f2933;
+                --control-bg: #fffaf0;
+                --control-text: #1f2933;
+                --control-border: #d9cbb2;
+                --control-hover-bg: #f7d7c8;
+                --control-hover-border: #9f3a16;
+                --muted: #52606d;
+                --accent: #5b21b6;
+                --focus: #0e5c8a;
+                --error-text: #a61b1b;
+                --panel-bg: #fffaf0;
+            }
+        }
         * {
             margin: 0;
             padding: 0;
@@ -13,15 +51,16 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
             background: #000;
-            color: #fff;
+            color: var(--chrome-text);
             overflow: hidden;
             height: 100vh;
+            height: 100dvh;
             display: flex;
             flex-direction: column;
         }
         header {
-            background: linear-gradient(to bottom, #1a1a1a, #0a0a0a);
-            border-bottom: 1px solid #333;
+            background: linear-gradient(to bottom, var(--chrome-top), var(--chrome-bottom));
+            border-bottom: 1px solid var(--control-border);
             padding: 8px 16px;
             display: flex;
             align-items: center;
@@ -33,7 +72,7 @@
         .logo {
             font-size: 18px;
             font-weight: 600;
-            color: #fff;
+            color: var(--chrome-text);
             text-decoration: none;
         }
         /* The wordmark and the Setup control stack on the left edge, so the
@@ -52,10 +91,11 @@
             flex: 1;
         }
         .server-btn {
-            background: #1a1a1a;
-            color: #e0e0e0;
-            border: 1px solid #333;
+            background: var(--control-bg);
+            color: var(--control-text);
+            border: 1px solid var(--control-border);
             padding: 6px 12px;
+            min-height: 36px;
             border-radius: 4px;
             cursor: pointer;
             font-size: 13px;
@@ -63,12 +103,12 @@
             white-space: nowrap;
         }
         .server-btn:hover {
-            background: #252525;
-            border-color: #555;
+            background: var(--control-hover-bg);
+            border-color: var(--control-hover-border);
         }
         .server-btn.active {
-            background: #6600cc;
-            border-color: #6600cc;
+            background: var(--accent);
+            border-color: var(--accent);
             color: #fff;
             font-weight: 500;
         }
@@ -76,9 +116,10 @@
            and a hover highlight would promise a click that does nothing. */
         .server-btn:disabled,
         .server-btn:disabled:hover {
-            background: #1a1a1a;
-            border-color: #333;
-            color: #666;
+            background: var(--control-bg);
+            border-color: var(--control-border);
+            color: var(--muted);
+            opacity: 0.65;
             cursor: not-allowed;
         }
         /* The status line: the title, its folded year and the episode. The id
@@ -99,8 +140,8 @@
         .info {
             flex: 1;
             min-width: 0;
-            font-size: 12px;
-            color: #888;
+            font-size: 13px;
+            color: var(--muted);
         }
         .episode-nav {
             display: flex;
@@ -113,6 +154,7 @@
         }
         .player-container {
             flex: 1;
+            min-height: 0;
             position: relative;
             background: #000;
         }
@@ -127,7 +169,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            color: #888;
+            color: #bbb;
             font-size: 14px;
         }
         .error {
@@ -136,8 +178,10 @@
             left: 50%;
             transform: translate(-50%, -50%);
             text-align: center;
-            color: #ff6b6b;
+            color: #ff8585;
             display: none;
+            padding: 0 20px;
+            max-width: 560px;
         }
         .external-links {
             display: flex;
@@ -148,10 +192,13 @@
         /* A new-tab entry beside the iframe buttons: same shape as .server-btn,
            so the row reads as one group, and the arrow is what tells them apart. */
         .external-link {
-            background: #1a1a1a;
-            color: #e0e0e0;
-            border: 1px solid #333;
+            background: var(--control-bg);
+            color: var(--control-text);
+            border: 1px solid var(--control-border);
             padding: 6px 12px;
+            min-height: 36px;
+            display: inline-flex;
+            align-items: center;
             border-radius: 4px;
             text-decoration: none;
             font-size: 13px;
@@ -159,8 +206,8 @@
             transition: all 0.2s;
         }
         .external-link:hover {
-            background: #252525;
-            border-color: #555;
+            background: var(--control-hover-bg);
+            border-color: var(--control-hover-border);
         }
         .open-fallback {
             position: absolute;
@@ -169,9 +216,9 @@
             display: none;
             background: #1a1a1a;
             color: #e0e0e0;
-            border: 1px solid #333;
+            border: 1px solid #555;
             border-radius: 4px;
-            padding: 6px 12px;
+            padding: 8px 12px;
             font-size: 12px;
             text-decoration: none;
             z-index: 10;
@@ -190,8 +237,8 @@
             flex-wrap: wrap;
             gap: 10px;
             align-items: center;
-            font-size: 12px;
-            color: #888;
+            font-size: 13px;
+            color: var(--muted);
         }
         .manual label {
             display: flex;
@@ -201,17 +248,24 @@
         }
         .manual input,
         .manual select {
-            background: #1a1a1a;
-            color: #e0e0e0;
-            border: 1px solid #333;
+            background: var(--control-bg);
+            color: var(--control-text);
+            border: 1px solid var(--control-border);
             border-radius: 4px;
-            padding: 4px 6px;
+            padding: 6px 8px;
+            min-height: 36px;
             font: inherit;
         }
-        .manual input:focus,
-        .manual select:focus {
-            outline: none;
-            border-color: #6600cc;
+        /* A visible focus ring on every control, not just a border tint:
+           the header is dense and keyboard users tab through all of it. */
+        .manual input:focus-visible,
+        .manual select:focus-visible,
+        .server-btn:focus-visible,
+        .external-link:focus-visible,
+        .manual-link:focus-visible,
+        .open-fallback:focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 2px;
         }
         .manual input[name="tmdb"],
         .manual input[name="imdb"] {
@@ -261,9 +315,9 @@
         /* The two install entries: same shape as the controls beside them,
            at the row's own 12px, and the arrow is what says they leave the page. */
         .manual-link {
-            background: #1a1a1a;
-            color: #e0e0e0;
-            border: 1px solid #333;
+            background: var(--control-bg);
+            color: var(--control-text);
+            border: 1px solid var(--control-border);
             border-radius: 4px;
             padding: 4px 10px;
             font-size: 12px;
@@ -272,11 +326,12 @@
             transition: all 0.2s;
         }
         .manual-link:hover {
-            background: #252525;
-            border-color: #555;
+            background: var(--control-hover-bg);
+            border-color: var(--control-hover-border);
         }
         .manual-hint {
-            color: #ff6b6b;
+            color: var(--error-text);
+            font-weight: 600;
         }
         .manual-hint:empty {
             display: none;
@@ -291,14 +346,36 @@
             gap: 8px;
             align-items: center;
             flex-wrap: wrap;
-            background: #111;
-            border: 1px solid #333;
+            background: var(--panel-bg);
+            border: 1px solid var(--control-border);
             border-radius: 4px;
             padding: 6px 10px;
             z-index: 200;
         }
         .setup-panel[hidden] {
             display: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
+        /* Phones: the header is most of the page, so controls get full-width
+           rows and thumb-sized targets instead of wrapping mid-label. The
+           episode stepper splits its row evenly -- Previous and Next are
+           the two buttons a phone viewer actually reaches for. */
+        @media (max-width: 640px) {
+            header { padding: 8px 10px; gap: 8px; max-height: 72dvh; overflow-y: auto; }
+            .server-buttons, .external-links { flex-basis: 100%; }
+            .server-btn, .external-link { min-height: 42px; padding: 8px 12px; }
+            .info { flex-basis: 100%; }
+            .manual label { flex: 1 1 42%; }
+            .manual label input, .manual label select { flex: 1; min-width: 0; width: auto; }
+            .manual input[name="pageurl"] { width: auto; }
+            .manual-page-fields { flex-basis: 100%; }
+            .manual-page-fields label { flex: 1 1 100%; }
+            .episode-nav { flex-basis: 100%; margin-left: 0; }
+            .episode-nav .server-btn { flex: 1; }
+            #manualEpisode { display: flex; gap: 10px; flex-basis: 100%; }
+            #manualEpisode[hidden] { display: none; }
         }
     </style>
 </head>
@@ -307,7 +384,7 @@
         <div class="brand">
             <div class="logo">Player</div>
             <div class="setup-box">
-                <button type="button" class="server-btn" id="setupToggle" aria-expanded="false" title="Show setup options">Setup</button>
+                <button type="button" class="server-btn" id="setupToggle" aria-expanded="false" aria-controls="setupPanel" title="Show setup options">Setup</button>
                 <div class="setup-panel" id="setupPanel" hidden>
                     <a class="manual-link" href="https://www.greasemonkey.com/" target="_blank" rel="noopener noreferrer" title="Userscript manager (Firefox) needed to install the Open-in-player script.">Greasemonkey &#8599;</a>
                     <a class="manual-link" href="https://github.com/uBlockOrigin/uBOL-home#ubo-lite" target="_blank" rel="noopener noreferrer" title="uBO Lite content blocker to filter ads on embed players.">uBO Lite &#8599;</a>
@@ -315,49 +392,55 @@
                 </div>
             </div>
         </div>
-        <div class="server-buttons" id="serverButtons"></div>
-        <div class="external-links" id="externalLinks"></div>
+        <div class="server-buttons" id="serverButtons" role="group" aria-label="Embed servers"></div>
+        <div class="external-links" id="externalLinks" role="group" aria-label="Title information links"></div>
         <form class="manual" id="manual" method="get" autocomplete="off">
             <div class="status">
-                <div class="info" id="info"></div>
-                <label>TMDb <input name="tmdb" inputmode="numeric" pattern="\d*" placeholder="1038392"></label>
-                <label>IMDb <input name="imdb" pattern="(tt)?\d+" placeholder="tt22898462"></label>
-                <label>Type
-                    <select name="type">
+                <div class="info" id="info" role="status" aria-live="polite"></div>
+                <label for="manualTmdb">TMDb <input id="manualTmdb" name="tmdb" inputmode="numeric" pattern="\d*" placeholder="1038392" aria-describedby="manualHint"></label>
+                <label for="manualImdb">IMDb <input id="manualImdb" name="imdb" pattern="(tt)?\d+" placeholder="tt22898462" aria-describedby="manualHint"></label>
+                <label for="manualType">Type
+                    <select id="manualType" name="type">
                         <option value="movie">Movie</option>
                         <option value="tv">TV</option>
                     </select>
                 </label>
                 <span id="manualEpisode" hidden>
-                    <label>Season <input name="season" inputmode="numeric" pattern="\d*"></label>
-                    <label>Episode <input name="episode" inputmode="numeric" pattern="\d*"></label>
+                    <label for="manualSeason">Season <input id="manualSeason" name="season" inputmode="numeric" pattern="\d*"></label>
+                    <label for="manualEpisodeInput">Episode <input id="manualEpisodeInput" name="episode" inputmode="numeric" pattern="\d*"></label>
                 </span>
                 <button type="submit" class="server-btn">Load</button>
             </div>
             <div class="manual-page">
                 <span class="manual-page-fields">
                     <button type="button" id="grabPage" class="server-btn" title="Read the TMDb id, type, season and episode from the TMDb page URL above, or from your clipboard when the box is empty.">Get the TMDb id</button>
-                    <label title="Paste a TMDb movie/TV URL (or copy one to the clipboard) and convert it into player parameters. TMDb blocks iframe embedding, so the player cannot read a TMDb page from the frame.">
-                        TMDb page <input name="pageurl" placeholder="paste a TMDb URL, or copy one and press the button" spellcheck="false">
+                    <label for="manualPageUrl" title="Paste a TMDb movie/TV URL (or copy one to the clipboard) and convert it into player parameters. TMDb blocks iframe embedding, so the player cannot read a TMDb page from the frame.">
+                        TMDb page <input id="manualPageUrl" name="pageurl" placeholder="paste a TMDb URL, or copy one and press the button" spellcheck="false" aria-describedby="manualHint">
                     </label>
-                    <span id="manualHint" class="manual-hint"></span>
+                    <span id="manualHint" class="manual-hint" role="status" aria-live="polite"></span>
                 </span>
-                <div class="episode-nav" id="episodeNav" hidden>
+                <nav class="episode-nav" id="episodeNav" aria-label="Episode navigation" hidden>
                     <button type="button" class="server-btn" id="prevEpisode">&#8249; Previous episode</button>
                     <button type="button" class="server-btn" id="nextEpisode">Next episode &#8250;</button>
-                </div>
+                </nav>
             </div>
         </form>
     </header>
-    <div class="player-container">
-        <iframe id="player" allowfullscreen allow="autoplay; fullscreen; encrypted-media"></iframe>
-        <div class="loading" id="loading">Loading...</div>
-        <div class="error" id="error">
+    <main class="player-container">
+        <!-- No sandbox: the embeds need scripts, popups-for-login on some
+             servers and same-origin storage of their own, and a sandbox
+             permissive enough for them would be decoration. What can be
+             tightened is: only the permissions playback needs, and a
+             referrer policy that sends the origin (which embed hosts check)
+             without the query string (which carries the title and ids). -->
+        <iframe id="player" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="loading" id="loading" role="status" aria-live="polite">Loading...</div>
+        <div class="error" id="error" role="alert">
             <div>No player servers available or missing parameters.</div>
             <div style="margin-top: 8px; font-size: 12px;">Add ?tmdb=ID or ?imdb=tt... and &type=movie|tv</div>
         </div>
-        <a class="open-fallback" id="openFallback" href="#" target="_blank" rel="noopener noreferrer">Open in new tab</a>
-    </div>
+        <a class="open-fallback" id="openFallback" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open the framed page in a new tab">Open in new tab</a>
+    </main>
 
     <script>
         const PLAYER_SERVERS = {
@@ -924,9 +1007,16 @@
             // removed.
             const hasIds = Boolean(params.tmdb || params.imdb);
             if (hasIds && servers.length === 0) {
-                error.style.display = 'none';
+                // Ids, but no server in the row can serve them (e.g. an
+                // IMDb-only server asked for with only a TMDb id). Say so:
+                // hiding the frame and the error alike left a blank page
+                // that read as a broken player rather than a refused ask.
                 loading.style.display = 'none';
                 player.style.display = 'none';
+                error.querySelector('div').textContent =
+                    'No embed server can play these parameters.';
+                error.style.display = 'block';
+                info.textContent = 'Try a different id, or clear the servers parameter.';
                 return;
             }
 
@@ -943,8 +1033,12 @@
             // Load and Get the TMDb id share their shape but never their highlight.
             const markActive = (btn) => {
                 document.querySelectorAll('.server-buttons .server-btn, .external-links .server-btn')
-                    .forEach(b => b.classList.remove('active'));
+                    .forEach(b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-pressed', 'false');
+                    });
                 btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
             };
 
             function loadUrl(url, isExternal) {
@@ -969,6 +1063,7 @@
             }
 
             function loadServer(serverId) {
+                loading.textContent = 'Loading ' + PLAYER_SERVERS[serverId].label + '\u2026';
                 const url = buildUrl(serverId, params);
                 if (!url) {
                     loading.style.display = 'none';
@@ -1001,7 +1096,9 @@
                 const addFrameButton = (label, url) => {
                     if (!url) return null;
                     const btn = document.createElement('button');
+                    btn.type = 'button';
                     btn.className = 'server-btn';
+                    btn.setAttribute('aria-pressed', 'false');
                     btn.textContent = label;
                     btn.onclick = () => {
                         markActive(btn);
@@ -1017,6 +1114,7 @@
                     a.href = href;
                     a.target = '_blank';
                     a.rel = 'noopener noreferrer';
+                    a.setAttribute('aria-label', label + ' (opens in new tab)');
                     a.textContent = label + ' \u2197';
                     externalLinks.appendChild(a);
                 };
@@ -1051,9 +1149,11 @@
                 // turned into player parameters.
                 DEFAULT_SERVERS.forEach(serverId => {
                     const btn = document.createElement('button');
+                    btn.type = 'button';
                     btn.className = 'server-btn';
                     btn.textContent = PLAYER_SERVERS[serverId].label;
                     btn.disabled = true;
+                    btn.setAttribute('aria-label', PLAYER_SERVERS[serverId].label + ' (load a TMDb or IMDb id first)');
                     btn.title = 'Load a TMDb or IMDb id to use this server';
                     serverButtons.appendChild(btn);
                 });
@@ -1064,7 +1164,10 @@
 
             servers.forEach((serverId, idx) => {
                 const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.className = 'server-btn' + (idx === 0 ? ' active' : '');
+                btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+                btn.setAttribute('aria-label', 'Play on ' + PLAYER_SERVERS[serverId].label);
                 btn.textContent = PLAYER_SERVERS[serverId].label;
                 btn.onclick = () => activate(serverId, btn);
                 serverButtons.appendChild(btn);

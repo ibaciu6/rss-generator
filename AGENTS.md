@@ -26,7 +26,7 @@ Run the generator with `PYTHONPATH=. python scripts/generate_feeds.py` (or `pyth
 
 ## Coding Style & Naming Conventions
 
-Use four-space indentation, Python type annotations, and docstrings where they clarify public behavior. Prefer small, testable functions and preserve the existing modular split between `core` and `scraper`. Use `snake_case` for modules, functions, variables, and YAML keys; use `PascalCase` for classes (for example, `SiteConfig`). Do not hardcode site lists in Python—extend `config/sites.yaml` following existing entries. No formatter or linter is configured; match nearby code.
+Use four-space indentation, Python type annotations, and docstrings where they clarify public behavior. Prefer small, testable functions and preserve the existing modular split between `core` and `scraper`. Use `snake_case` for modules, functions, variables, and YAML keys; use `PascalCase` for classes (for example, `SiteConfig`). Do not hardcode site lists in Python—extend `config/sites.yaml` following existing entries. Ruff is configured in `pyproject.toml` and enforced by `lint.yml`; run `.venv/bin/python -m ruff check .` and match nearby code.
 
 ## Code Review (mandatory before every push)
 

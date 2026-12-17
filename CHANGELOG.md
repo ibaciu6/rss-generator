@@ -1,3 +1,33 @@
+# [2026-12-17] - Feeds that always parse, CI that tests before it merges, and a UI pass
+
+- **Invalid XML can no longer publish.** XML-1.0-illegal characters from
+  scraped article bodies are stripped at feed-write and enrichment time,
+  every feed write is validated and replaced atomically (keep-last-good on
+  failure), and CI audits + quarantines any feed that is not well-formed
+  before publishing. This repairs the class of defect that made the Rapid7
+  feed unparseable for strict readers.
+- **Article HTML is allowlist-sanitised.** Event handlers, `javascript:` /
+  `data:text/html` URLs, `srcdoc`, forms and foreign content are stripped at
+  enrichment, with the reader applying the same checks again at render;
+  legitimate formatting, posters and embeds keep working, and clean
+  descriptions pass through byte for byte.
+- **Ambient proxy environment no longer leaks into HTTP clients.** Every
+  httpx/requests client sets `trust_env=False`; the only proxy is
+  `RSS_GENERATOR_PROXY_URL`, and a hostile `NO_PROXY` can no longer abort a
+  whole enrichment run.
+- **Dependabot merges are tested first.** A new `tests.yml` runs pytest on
+  PRs and pushes (Chromium installed before the suite, no retries), and
+  auto-merge is restricted to patch/minor updates after pytest, ruff and
+  gitleaks pass; majors wait for a human.
+- **Feed failures are visible.** Each pipeline run writes a feed-health
+  summary, and failures open or update one deduped health issue that closes
+  on the first clean run. `cazanul` is declared as the RSS feed it is, and
+  the index no longer links a feed file that does not exist.
+- **Index, reader and player UI pass.** Responsive/mobile layouts, dark
+  mode, semantic landmarks, labels, focus states and empty/error states,
+  with the same URLs and behaviour. The player page key can now come from a
+  dedicated `PLAYER_TMDB_API_KEY` secret, substituted without `sed`.
+
 # [2026-11-25] - Every feed now carries the plot
 
 - **CinemaCity titles keep their release years.** The year check ran before the

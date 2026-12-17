@@ -136,7 +136,7 @@ def test_imdb_suggest_with_explicit_year_keeps_single_broad_search(monkeypatch):
 def _omdb_fake_get():
     calls: list[dict] = []
 
-    def fake_get(url, params=None, timeout=None):
+    def fake_get(url, params=None, timeout=None, **kwargs):
         calls.append(params)
         if params.get("t"):
             # Exact-title lookup misses this fresh release.
@@ -237,7 +237,7 @@ def test_omdb_by_id_returns_canonical_record(monkeypatch):
     monkeypatch.setenv("OMDB_API_KEY", "omdb-key")
     calls: list[dict] = []
 
-    def fake_get(url, params=None, timeout=None):
+    def fake_get(url, params=None, timeout=None, **kwargs):
         calls.append(params)
         return _Resp(_omdb_by_id_payload())
 

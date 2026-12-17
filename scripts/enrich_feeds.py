@@ -10,14 +10,17 @@ This script orchestrates category-specific enrichment for different feed types:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import os
 import sys
+import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import httpx
 
 from core.config import load_config, resolve_feed_files
+from core.feed import feed_xml_error
 from core.logging_utils import get_logger
 from scripts.enrichers.article_enricher import ArticleEnrichConfig, enrich_article_feed
 from scripts.enrichers.streaming_enricher import _feed_kinds, resolve_epguides_misses
@@ -104,7 +107,16 @@ def _client_kwargs() -> dict:
     one-shot call would reach nothing.
     """
     proxy = _proxy_url()
-    return {"timeout": 15.0, **({"proxy": proxy} if proxy else {})}
+    # trust_env=False is load-bearing here: this client is built once,
+    # outside the per-feed loop, so an ambient NO_PROXY that httpx cannot
+    # parse used to abort the whole enrichment run, and an ambient
+    # HTTP_PROXY silently rerouted article fetches. The only proxy is
+    # RSS_GENERATOR_PROXY_URL.
+    return {
+        "timeout": 15.0,
+        "trust_env": False,
+        **({"proxy": proxy} if proxy else {}),
+    }
 
 
 def _resolve_mode(category: str | None, override: str | None) -> str:
@@ -131,6 +143,42 @@ async def _enrich_with_article_content(
         config=config,
         base_url=base_url,
     )
+
+
+def _restore_if_invalid(
+    path: Path, snapshot: bytes | None, snapshot_error: str | None
+) -> str | None:
+    """Restore ``snapshot`` if enrichment left ``path`` unparseable.
+
+    Returns a short problem description when the feed on disk is invalid
+    XML, else None. A feed that was already invalid before enrichment is
+    reported but not restored over itself -- the fix stage repairs
+    XML-illegal characters, and generation rewrites the feed next run.
+    """
+    error = feed_xml_error(path)
+    if error is None:
+        return None
+    if snapshot is not None and snapshot_error is None:
+        try:
+            if path.read_bytes() != snapshot:
+                # Atomic replace, like every other feed write: a crash
+                # mid-restore must not leave a truncated feed behind.
+                fd, tmp_name = tempfile.mkstemp(
+                    dir=path.parent, prefix=path.name + ".", suffix=".tmp"
+                )
+                try:
+                    with os.fdopen(fd, "wb") as fh:
+                        fh.write(snapshot)
+                    os.chmod(tmp_name, 0o644)
+                    os.replace(tmp_name, path)
+                except BaseException:
+                    with contextlib.suppress(OSError):
+                        os.unlink(tmp_name)
+                    raise
+                return f"enrichment produced invalid XML ({error}); last good feed restored"
+        except OSError:
+            pass
+    return f"feed is not valid XML ({error})"
 
 
 async def main(argv: list[str] | None = None) -> int:
@@ -191,7 +239,7 @@ async def main(argv: list[str] | None = None) -> int:
         }
 
     # Restrict to the requested sites, if any. Done before globbing so a typo
-    # fails loudly instead of quietly re-enriching all 70 feeds.
+    # fails loudly instead of quietly re-enriching every feed.
     wanted, unmatched = resolve_feed_files(site_configs, args.sites)
     for name in unmatched:
         print(f"ERROR unknown site: {name}", file=sys.stderr)
@@ -244,6 +292,18 @@ async def main(argv: list[str] | None = None) -> int:
 
             mode = _resolve_mode(site_cfg.get("category"), site_cfg.get("enhance_mode"))
             enrich_cfg = _get_category_enrichment_config(site_cfg.get("category") or "")
+
+            # Per-feed validity gate, keep-last-good: snapshot the feed as
+            # generated, and if enrichment leaves it unparseable, put the
+            # snapshot back rather than publish XML no reader can open. The
+            # enrichers already write through a validating writer; this is
+            # the belt to that braces, covering every mode uniformly. One
+            # feed in memory at a time, so the cost is the largest feed file.
+            try:
+                snapshot = path.read_bytes()
+            except OSError:
+                snapshot = None
+            snapshot_error = feed_xml_error(path) if snapshot is not None else None
 
             try:
                 if mode == "streaming":
@@ -339,8 +399,15 @@ async def main(argv: list[str] | None = None) -> int:
 
             except Exception as e:
                 total_errors += 1
-                print(f"[ERR] {type(e).__name__}: {str(e)[:80]}")
+                problem = _restore_if_invalid(path, snapshot, snapshot_error)
+                suffix = f" | {problem}" if problem else ""
+                print(f"[ERR] {type(e).__name__}: {str(e)[:80]}{suffix}")
                 continue
+
+            problem = _restore_if_invalid(path, snapshot, snapshot_error)
+            if problem:
+                total_errors += 1
+                parts += f" INVALID-XML: {problem}"
 
             print(f"[{status}] {parts}")
 

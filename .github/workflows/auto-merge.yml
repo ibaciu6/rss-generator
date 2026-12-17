@@ -1,36 +1,128 @@
-# Auto-approve and auto-merge Dependabot PRs when CI passes.
+# Auto-approve and auto-merge Dependabot *patch/minor* PRs once the PR
+# checks (pytest, ruff, gitleaks) pass. Major bumps are never auto-approved
+# or auto-merged: they wait for a human, because requirements.txt has only
+# `>=` bounds and a major can break the hourly pipeline (audit H2).
+#
+# The wait step polls the head commit's check runs directly instead of
+# relying solely on `gh pr merge --auto`: --auto only waits for checks that
+# branch protection marks *required*, and if none are required it merges
+# immediately, before tests finish. Polling fails safe -- a check that
+# fails, or never appears, means no approval and no merge. (Enabling branch
+# protection with pytest/ruff/gitleaks as required checks is still
+# recommended as a second layer; the names below must stay in sync with the
+# job names in tests.yml/lint.yml/secret-scan.yml, which
+# tests/test_workflows.py asserts.)
 name: Dependabot auto-merge
 
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, labeled]
 
-permissions:
-  pull-requests: write
-  contents: write
+permissions: {}
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   auto-merge-dependabot:
     runs-on: ubuntu-latest
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    timeout-minutes: 35
+    # Same-repository head only: pull_request_target runs with a write
+    # token, so a fork PR must never reach the approve/merge steps even
+    # if its author login somehow matched.
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
 
     steps:
       - name: Fetch Dependabot metadata
         id: metadata
         uses: dependabot/fetch-metadata@v3
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: "${{ secrets.GITHUB_TOKEN }}"
+
+      # Unknown/empty update-type (e.g. some grouped updates) matches
+      # neither condition below, so it also waits for a human: fail safe.
+      - name: Note major/unknown update left for a human
+        if: >-
+          steps.metadata.outputs.update-type != 'version-update:semver-patch' &&
+          steps.metadata.outputs.update-type != 'version-update:semver-minor'
+        env:
+          # Via env, never interpolated into the script: the update-type
+          # is derived from the PR, and a value containing a quote would
+          # otherwise break out of the echo into shell (script injection).
+          UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
+        run: |
+          echo "::notice::Dependabot update-type '$UPDATE_TYPE' is not patch/minor - not auto-approving or auto-merging. A human merges this one."
+
+      - name: Wait for PR checks (pytest, ruff, gitleaks)
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        env:
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          required='["pytest","ruff","gitleaks"]'
+          # ~25 minutes max: dependency install + full suite + browser
+          # download on a cold cache. Timeout = no merge (fail safe).
+          for attempt in $(seq 1 50); do
+            json="$(gh api "repos/$REPO/commits/$HEAD_SHA/check-runs?filter=latest&per_page=100")"
+            # Latest run per required check name.
+            state="$(printf '%s' "$json" | jq -r --argjson req "$required" '
+              [.check_runs[] | select(.name as $n | $req | index($n))]
+              | group_by(.name) | map(max_by(.id))
+              | map("\(.name)=\(.status)/\(.conclusion // "-")") | join(" ")')"
+            echo "attempt $attempt: ${state:-no required checks reported yet}"
+            failed="$(printf '%s' "$json" | jq --argjson req "$required" '
+              [.check_runs[] | select(.name as $n | $req | index($n))]
+              | group_by(.name) | map(max_by(.id))
+              | map(select(.status == "completed" and .conclusion != "success")) | length')"
+            if [ "$failed" -gt 0 ]; then
+              echo "::error::A required PR check failed - not auto-merging."
+              exit 1
+            fi
+            passed="$(printf '%s' "$json" | jq --argjson req "$required" '
+              [.check_runs[] | select(.name as $n | $req | index($n))]
+              | group_by(.name) | map(max_by(.id))
+              | map(select(.status == "completed" and .conclusion == "success")) | length')"
+            if [ "$passed" -eq 3 ]; then
+              echo "All required PR checks passed."
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::Required PR checks did not all pass within ~25 minutes - not auto-merging."
+          exit 1
 
       - name: Auto-approve Dependabot PR
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-minor'
         run: |
-          gh pr review "$PR_URL" --approve --body "Auto-approved by Dependabot auto-merge workflow."
+          gh pr review "$PR_URL" --approve --body "Auto-approved by Dependabot auto-merge workflow (patch/minor only, PR checks passed)."
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
 
       - name: Enable auto-merge for Dependabot PR
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-minor'
         run: |
-          gh pr merge "$PR_URL" --auto --squash
+          # Pin the merge to the exact head whose checks were waited on:
+          # if a new commit landed during the wait, --auto alone would
+          # merge that unchecked head (no required checks are configured
+          # to stop it); --match-head-commit refuses instead.
+          gh pr merge "$PR_URL" --auto --squash --match-head-commit "$HEAD_SHA"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"

@@ -153,9 +153,13 @@ function stamp(raw) {
 /* Same two helpers as the Python side (plain_text / extract_tags), so a
    search hit matches what the local reader would have found. */
 function plainText(html) {
-  const d = document.createElement('div');
+  // A <template> parses inertly: article HTML is untrusted, and assigning it
+  // to a live element's innerHTML would fire an <img onerror> before the
+  // article is even opened. The fallback keeps the node test shim working.
+  const d = document.createElement('template');
   d.innerHTML = html;
-  return (d.textContent || '').replace(/\\s+/g, ' ').trim();
+  const root = d.content || d;
+  return (root.textContent || '').replace(/\\s+/g, ' ').trim();
 }
 function boldLabels(html) {
   const out = [];

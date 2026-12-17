@@ -109,13 +109,13 @@ class TestNoSourceTrailer:
 
         panel = lr.HTML_PAGE[lr.HTML_PAGE.index("function openPanel"):]
         panel = panel[: panel.index("\n}\n")]
-        # The title should be a hyperlink to the source article
+        # The title should be a hyperlink to the source article, http(s)
+        # only, with the opener severed.
         assert 'class="article_title_link"' in panel
         assert 'target="_blank"' in panel
-        assert 'rel="noopener"' in panel
+        assert 'rel="noopener noreferrer"' in panel
         assert 'href="' in panel
-        assert 'onmouseup="arlink_click(' in panel
-        assert 'tabindex="-1"' in panel
+        assert "https?:" in panel
 
 
 class TestPerItemPipeline:
@@ -905,3 +905,48 @@ class TestCloudscraperArticleFetch:
             )
         )
         assert seen["method"] == "cloudscraper"
+
+
+class TestArticleHtmlIsSanitised:
+    """Third-party article HTML is rendered by the reader with innerHTML:
+    event handlers and javascript: URLs must not survive enrichment, and
+    XML-illegal characters must not invalidate the feed (audit H1/M1)."""
+
+    def test_enriched_body_is_sanitised(self, tmp_path, monkeypatch):
+        body = ARTICLE_HTML.replace(
+            "<p>Prima paragraf",
+            '<p onclick="alert(1)">Prima paragraf\x0b'
+            '<a href="javascript:alert(1)">link</a>'
+            '<img src="https://example.com/x.jpg" onerror="alert(1)">',
+        )
+        path = _feed(tmp_path)
+        changed, _stats = _run(path, _StubFetcher(body))
+        assert changed is True
+        desc = ET.parse(path).getroot().findtext("channel/item/description") or ""
+        assert "onclick" not in desc
+        assert "onerror" not in desc
+        assert "javascript:" not in desc
+        assert "\x0b" not in desc
+        assert "Prima paragraf" in desc
+
+    def test_kept_excerpt_is_sanitised_when_the_fetch_fails(
+        self, tmp_path, monkeypatch
+    ):
+        """The keep-the-excerpt path preserves the site's description; it
+        must not preserve its event handlers with it."""
+        path = tmp_path / "blog.xml"
+        path.write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<rss version="2.0"><channel><title>t</title><item>'
+            "<title>Articol</title><link>https://example.com/a</link>"
+            "<description>&lt;div onclick=\"perfmattersLazyLoadVideo(this);\""
+            "&gt;video&lt;/div&gt;</description>"
+            "</item></channel></rss>",
+            encoding="utf-8",
+        )
+        changed, stats = _run(path, _StubFetcher(None))
+        assert stats["kept_excerpt"] == 1
+        assert changed is True
+        desc = ET.parse(path).getroot().findtext("channel/item/description") or ""
+        assert "onclick" not in desc
+        assert "video" in desc

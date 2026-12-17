@@ -114,7 +114,7 @@ def article_feeds() -> list[Path]:
 
 
 async def run(paths: list[Path], limit: int) -> int:
-    client = httpx.AsyncClient(follow_redirects=True, timeout=20)
+    client = httpx.AsyncClient(follow_redirects=True, timeout=20, trust_env=False)
     total_before = total_after = 0
     worse = better = 0
     try:

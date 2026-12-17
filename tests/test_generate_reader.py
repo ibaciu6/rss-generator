@@ -1115,3 +1115,11 @@ class TestThePageScriptParses:
         # script is a second <script> block in <head>, and a typo in it would
         # leave the published page blank behind an overlay that never unlocks.
         self._assert_parses(build_page(), "published reader page", tmp_path)
+
+
+class TestStaticAdapterPlainTextIsInert:
+    def test_plain_text_parses_into_a_template_not_a_live_element(self):
+        """Article HTML is untrusted: innerHTML on a live div fires an
+        <img onerror> while merely computing a snippet."""
+        assert "document.createElement('template')" in STATIC_ADAPTER
+        assert "createElement('div')" not in STATIC_ADAPTER.split("function plainText")[1]

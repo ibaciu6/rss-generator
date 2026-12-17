@@ -38,7 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     with httpx.Client(
-        timeout=30, follow_redirects=True, headers={"User-Agent": args.user_agent}
+        timeout=30, follow_redirects=True, trust_env=False, headers={"User-Agent": args.user_agent}
     ) as c:
         r = c.get(args.url)
     if r.status_code != 200:
