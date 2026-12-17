@@ -244,8 +244,8 @@ class ArticleEnrichConfig:
 
     # How to fetch the article page. "http" is the plain httpx client every
     # feed used before; "cloudscraper" sends the request through a
-    # browser-imitating session for hosts behind a Cloudflare interstitial
-    # (cazanul.ro). Mirrors the site's `detail_method`.
+    # browser-imitating session for hosts behind a Cloudflare interstitial.
+    # Mirrors the site's `detail_method`.
     fetch_method: str = "http"
 
     # Aggressive ad removal (removes sidebars, nav, etc.)
@@ -344,7 +344,7 @@ async def _fetch_with_cloudscraper(url: str, timeout: float) -> str | None:
     """Fetch an article page through cloudscraper.
 
     Some article hosts sit behind a Cloudflare interstitial that answers the
-    plain httpx client with a challenge or a 403 (cazanul.ro). The scraper's
+    plain httpx client with a challenge or a 403. The scraper's
     ``Fetcher`` has always had a cloudscraper mode, but article enrichment only
     ever used httpx, so a site configured ``detail_method: cloudscraper``
     generated its feed and then kept the RSS excerpt for every item. Runs in a

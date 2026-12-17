@@ -228,17 +228,6 @@ class TestSiteScopedSelectors:
         site = next(s for s in config.sites if s.name == "hackread")
         assert "#ar-widget" in site.ad_selectors
 
-    def test_cazanul_removes_the_print_buttons(self):
-        """The PDF/print buttons come from the PDFPRNT WordPress plugin
-        (`div.pdfprnt-buttons`), whose announcements/buttons ride along in the
-        extracted `.entry-content` and must be declared alongside the 8
-        config defaults."""
-        config = load_config(REPO_ROOT / "config" / "sites.yaml")
-        site = next(s for s in config.sites if s.name == "cazanul")
-        assert ".pdfprnt-buttons" in site.ad_selectors
-        for default in self.CONFIG_DEFAULTS:
-            assert default in site.ad_selectors
-
     def test_pressone_strips_the_author_header_and_subscription_banner(self):
         """PressOne's 2026 React build wraps each article in a grid whose header
         repeats on every item: a desktop author column (avatar + `/autor/`

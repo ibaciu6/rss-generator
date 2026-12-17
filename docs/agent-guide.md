@@ -1978,14 +1978,13 @@ These are the things that will silently corrupt output if you get them wrong.
     | `doublepulsar` | 10 | `HTTP 403` |
     | `hackread` | 10 | `HTTP 403` — pages *and* `wp-json`/`rest_route` |
     | `amar-de-zi` (`petreanu.ro`) | 19 | accepts the connection, then disconnects without a response |
-    | `cazanul` | 10 | same |
     | `ministerul-educatiei` (`edu.ro`) | 10 | connect timeout |
     | `rapid7` | 1 | `HTTP 404`, transient and self-resolving |
 
     Three routes were tried and measured, and none of them works:
 
     - **A free proxy.** 400 public proxies tested. 22 reached hackread (5.5%);
-      **0 of 10** reached ghacks, doublepulsar, naked-security or cazanul; 1 of 10
+      **0 of 10** reached ghacks, doublepulsar or naked-security; 1 of 10
       reached amar-de-zi and edu.ro. Stability disqualified it anyway — 3 of 6
       working proxies failed intermittently on *identical* repeated requests,
       which in an hourly job flaps the feed set rather than fixing it. Routing a
