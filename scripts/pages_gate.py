@@ -439,6 +439,17 @@ def inject(page: str, params: dict | None = None) -> str:
     return page[:close] + block + "\n" + page[close:]
 
 
+def _run_set_password(password_file: Path, params_file: Path, iterations: int) -> dict:
+    secret = read_password(password_file)
+    return set_password(secret, params_file, iterations)
+
+
+def _run_verify(password_file: Path, params_file: Path) -> bool:
+    secret = read_password(password_file)
+    params = load_params(params_file)
+    return verify(secret, params)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Password gate for the published HTML pages (index.html, reader.html)."
@@ -475,8 +486,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.set_password:
-            new_params = set_password(
-                read_password(args.password_file), args.params_file, args.iterations
+            new_params = _run_set_password(
+                args.password_file, args.params_file, args.iterations
             )
             print(
                 f"Wrote {args.params_file}: {new_params['kdf']}, "
@@ -488,8 +499,7 @@ def main(argv: list[str] | None = None) -> int:
                 "PYTHONPATH=. python scripts/generate_reader.py"
             )
             return 0
-        current_params = load_params(args.params_file)
-        if verify(read_password(args.password_file), current_params):
+        if _run_verify(args.password_file, args.params_file):
             print(f"Verifier matches: {args.params_file}.")
             return 0
         print(
