@@ -320,12 +320,16 @@ def test_uindex_search_queries_strip_release_metadata() -> None:
     movies = _uindex_site(cfg_path, "uindex-movies.xml")
     tv = _uindex_site(cfg_path, "uindex-tv.xml")
 
-    def make_row(name: str) -> str:
+    def make_row(name: str, category: str = "Movies") -> str:
         return (
-            '<tr><td class="sr-col-name">'
-            '<a href="magnet:?xt=urn:btih:X&amp;dn=x" class="sr-magnet">m</a> '
-            f'<a href="/details.php?id=1" class="sr-torrent-link">{name}</a>'
-            '</td><td class="sr-col-size">1.5 GB</td></tr>'
+            '<tr>'
+            '<td class="c-name"><div class="name-wrap">'
+            f'<a class="uk-link" href="/details.php?id=1" title="{name}">{name}</a>'
+            '</div></td>'
+            f'<td class="c-cat">{category}</td>'
+            '<td class="c-seed">100</td><td class="c-leech">10</td>'
+            '<td class="c-dl">5,000</td><td class="c-size">1.5 GB</td><td class="c-age">1 d</td>'
+            '</tr>'
         )
 
     movie_rows = "".join(
@@ -337,7 +341,7 @@ def test_uindex_search_queries_strip_release_metadata() -> None:
         ]
     )
     html = (
-        f"<html><body><table class=\"top-table\"><tbody>{movie_rows}</tbody></table>"
+        f'<html><body><table class="maintable uk-table"><tbody>{movie_rows}</tbody></table>'
         "</body></html>"
     )
     items = parser.parse_items(
@@ -357,16 +361,18 @@ def test_uindex_search_queries_strip_release_metadata() -> None:
     for item in items:
         safe = expected_query[item.title]
         desc = item.description or ""
+        assert item.link == "https://uindex.org/details.php?id=1"
         assert f"search_query={safe}+preview" in desc
         assert f'imdb.com/find?q={safe}&s=tt" target=' in desc
         for noise in ("1080p", "TELESYNC", "WEBRip", "AMZN", "WEB-DL", "DDP5", "CHORTLE", "x264"):
             assert noise not in desc, f"release metadata leaked into search: {desc}"
 
     tv_row = make_row(
-        "Ted Lasso S04E07 Yes and Baby 1080p ATVP WEB-DL DDP5 1 Atmos H 264-FLUX"
+        "Ted Lasso S04E07 Yes and Baby 1080p ATVP WEB-DL DDP5 1 Atmos H 264-FLUX",
+        category="TV",
     )
     tv_html = (
-        f"<html><body><table class=\"top-table\"><tbody>{tv_row}</tbody></table>"
+        f'<html><body><table class="maintable uk-table"><tbody>{tv_row}</tbody></table>'
         "</body></html>"
     )
     tv_items = parser.parse_items(
@@ -378,7 +384,12 @@ def test_uindex_search_queries_strip_release_metadata() -> None:
     )
 
     assert len(tv_items) == 1
-    assert "search_query=Ted%20Lasso+preview" in tv_items[0].description
+    desc = tv_items[0].description or ""
+    assert "search_query=Ted%20Lasso+preview" in desc
+    assert "imdb.com/find?q=Ted%20Lasso&s=tt&ttype=tv" in desc
+    assert "1080p" not in desc
+    assert "WEB-DL" not in desc
+    assert "FLUX" not in desc
 
 
 # ---------------------------------------------------------------------------

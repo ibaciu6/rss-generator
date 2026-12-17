@@ -216,6 +216,7 @@ class GenerationEngine:
         )
         dedup = DedupStore.load(self._cache_path)
         fetcher = Fetcher()
+        by_name: dict[str, SiteResult] = {}
         try:
             results = await self._run_pass(enabled_sites, fetcher, dedup)
 
@@ -234,9 +235,13 @@ class GenerationEngine:
                 )
                 await anyio.sleep(RETRY_PASS_DELAY_SECONDS)
                 failed_sites = [s for s in enabled_sites if s.name in failed]
-                results = await self._run_pass(failed_sites, fetcher, dedup)
+                retry_results = await self._run_pass(failed_sites, fetcher, dedup)
+                # Keep first-pass successes; overlay retry outcomes.
+                by_name = {r.site: r for r in results}
+                by_name.update({r.site: r for r in retry_results})
+            else:
+                by_name = {r.site: r for r in results}
 
-            by_name = {r.site: r for r in results}
             for site in enabled_sites:
                 result = by_name.get(site.name)
                 if result is None or result.kind == "ok":
@@ -286,6 +291,8 @@ class GenerationEngine:
         finally:
             await fetcher.close()
             dedup.save()
+            if by_name:
+                self._log_run_summary(enabled_sites, by_name)
             logger.info("engine.done")
 
     async def _run_pass(
@@ -923,6 +930,51 @@ class GenerationEngine:
         if atom_path.exists():
             atom_path.unlink()
             logger.info("site.output_removed", path=str(atom_path))
+
+    def _log_run_summary(
+        self,
+        enabled_sites: Sequence[SiteConfig],
+        by_name: dict[str, SiteResult],
+    ) -> None:
+        total = len(enabled_sites)
+        generated = sum(1 for s in enabled_sites if by_name.get(s.name, SiteResult(s.name, "ok")).kind == "ok")
+        kept_previous = []
+        dropped_stale = []
+        failed_gone = []
+        for site in enabled_sites:
+            result = by_name.get(site.name)
+            if result is None or result.kind == "ok":
+                continue
+            if result.kind == "stale":
+                dropped_stale.append(site.name)
+                continue
+            age = self._published_age_days(site)
+            if age is not None and age > STALE_FEED_MAX_AGE_DAYS:
+                dropped_stale.append(site.name)
+            elif _source_is_gone(result.detail):
+                failed_gone.append(site.name)
+            else:
+                kept_previous.append(site.name)
+
+        summary = (
+            f"Scraped {generated}/{total} feeds (kept_previous={len(kept_previous)}, "
+            f"dropped_stale={len(dropped_stale)}, source_gone={len(failed_gone)})"
+        )
+        print(summary)
+        logger.info(
+            "engine.summary",
+            scraped=generated,
+            total=total,
+            kept_previous=len(kept_previous),
+            dropped_stale=len(dropped_stale),
+            source_gone=len(failed_gone),
+        )
+        if kept_previous:
+            logger.info("engine.summary.kept_previous", sites=sorted(kept_previous))
+        if dropped_stale:
+            logger.info("engine.summary.dropped_stale", sites=sorted(dropped_stale))
+        if failed_gone:
+            logger.info("engine.summary.source_gone", sites=sorted(failed_gone))
 
     def _drop_future_items(self, items: list[ParsedItem], site: SiteConfig) -> list[ParsedItem]:
         """Drop items dated after today for sites that opt in.
