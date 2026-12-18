@@ -8,40 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 10:54:43 +0000</lastBuildDate>
-    <pubDate>Fri, 18 Dec 2026 10:54:43 +0000</pubDate>
+    <lastBuildDate>Fri, 18 Dec 2026 13:59:43 +0000</lastBuildDate>
+    <pubDate>Fri, 18 Dec 2026 13:59:43 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>What Apple Knows About Its Users (2026)</title>
-      <link>https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html</link>
-      <description>
-&lt;div class="article"&gt;
-&lt;h2 class="entry"&gt;What Apple Knows About Its Users&lt;/h2&gt;
-&lt;p&gt;&lt;a href="https://8rank.ai/game/apple-intelligence-personal-knowledge-graph"&gt;Interesting&lt;/a&gt;:&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;What if we told you that every Mac ships a pair of daemons whose only purpose in life is to build a graph about you and the people around you: who you are, whom you know, how those people are related to you and to each other, how you communicate with them, where you go, with whom, what you do and when. This graph is built on device by cross-referencing pretty much everything on the machine: Contacts, Calendar, Photos, Messages, Mail, location, Screen Time and a long tail of behavioral signals. And, more importantly, it is held as a queryable store that LLMs retrieve from (allegedly). Would you believe us?&lt;/p&gt;
-&lt;p&gt;Well, that’s what is happening, and interestingly enough, there is little documentation of how this whole mechanism works on your Mac. &lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;As far as we know, all of this information stays on the computer and is not shared with Apple.&lt;/p&gt;
-&lt;p class="posted"&gt;
-&lt;a href="https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html" rel="bookmark"&gt;Posted on December 8, 2026 at 7:07 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html#comments"&gt;37 Comments&lt;/a&gt; &lt;/p&gt;
-
-&lt;/div&gt;</description>
-      <content:encoded>
-&lt;div class="article"&gt;
-&lt;h2 class="entry"&gt;What Apple Knows About Its Users&lt;/h2&gt;
-&lt;p&gt;&lt;a href="https://8rank.ai/game/apple-intelligence-personal-knowledge-graph"&gt;Interesting&lt;/a&gt;:&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;What if we told you that every Mac ships a pair of daemons whose only purpose in life is to build a graph about you and the people around you: who you are, whom you know, how those people are related to you and to each other, how you communicate with them, where you go, with whom, what you do and when. This graph is built on device by cross-referencing pretty much everything on the machine: Contacts, Calendar, Photos, Messages, Mail, location, Screen Time and a long tail of behavioral signals. And, more importantly, it is held as a queryable store that LLMs retrieve from (allegedly). Would you believe us?&lt;/p&gt;
-&lt;p&gt;Well, that’s what is happening, and interestingly enough, there is little documentation of how this whole mechanism works on your Mac. &lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;As far as we know, all of this information stays on the computer and is not shared with Apple.&lt;/p&gt;
-&lt;p class="posted"&gt;
-&lt;a href="https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html" rel="bookmark"&gt;Posted on December 8, 2026 at 7:07 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html#comments"&gt;37 Comments&lt;/a&gt; &lt;/p&gt;
-
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 08 Dec 2026 12:07:27 +0000</pubDate>
-    </item>
     <item>
       <title>AI’s Cryptography Breakthroughs Present a Danger—and an Opportunity (2026)</title>
       <link>https://www.schneier.com/blog/archives/2026/12/ais-cryptography-breakthroughs-present-a-danger-and-an-opportunity.html</link>
@@ -373,7 +342,7 @@
 &lt;p&gt;More &lt;a href="https://scottaaronson.blog/?p=10496"&gt;commentary&lt;/a&gt;.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html" rel="bookmark"&gt;Posted on December 17, 2026 at 7:06 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html#comments"&gt;10 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html#comments"&gt;11 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</description>
       <content:encoded>
@@ -390,12 +359,41 @@
 &lt;p&gt;More &lt;a href="https://scottaaronson.blog/?p=10496"&gt;commentary&lt;/a&gt;.&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html" rel="bookmark"&gt;Posted on December 17, 2026 at 7:06 AM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html#comments"&gt;10 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html#comments"&gt;11 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html</guid>
       <category>cyber</category>
       <pubDate>Thu, 17 Dec 2026 12:06:30 +0000</pubDate>
+    </item>
+    <item>
+      <title>AI Used to Recover Shredded Documents (2026)</title>
+      <link>https://www.schneier.com/blog/archives/2026/12/ai-used-to-recover-shredded-documents.html</link>
+      <description>
+&lt;div class="article"&gt;
+&lt;h2 class="entry"&gt;AI Used to Recover Shredded Documents&lt;/h2&gt;
+&lt;p&gt;This technology isn’t new, but now it’s &lt;a href="https://archive.codenewsletter.ai/2132926162313920640"&gt;commonly available&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;6.3 astra can reconstruct shredded documents given just an overhead scan of the shreds. i shredded four documents with a cross cut (secure) shredder. they were recovered perfectly in just 20 minutes. it had no prior context on the documents, or even how many!&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;The way I know this is done is that all the documents are put in a large clear-sided box and blown around, while a strobe-light camera takes photos. That eliminates the step of separating the pieces. I’m sure the model can deal with a few thousand photos as input as well.&lt;/p&gt;
+&lt;p class="posted"&gt;
+&lt;a href="https://www.schneier.com/blog/archives/2026/12/ai-used-to-recover-shredded-documents.html" rel="bookmark"&gt;Posted on December 18, 2026 at 7:01 AM&lt;/a&gt;			•
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/ai-used-to-recover-shredded-documents.html#comments"&gt;1 Comments&lt;/a&gt; &lt;/p&gt;
+
+&lt;/div&gt;</description>
+      <content:encoded>
+&lt;div class="article"&gt;
+&lt;h2 class="entry"&gt;AI Used to Recover Shredded Documents&lt;/h2&gt;
+&lt;p&gt;This technology isn’t new, but now it’s &lt;a href="https://archive.codenewsletter.ai/2132926162313920640"&gt;commonly available&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;6.3 astra can reconstruct shredded documents given just an overhead scan of the shreds. i shredded four documents with a cross cut (secure) shredder. they were recovered perfectly in just 20 minutes. it had no prior context on the documents, or even how many!&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;The way I know this is done is that all the documents are put in a large clear-sided box and blown around, while a strobe-light camera takes photos. That eliminates the step of separating the pieces. I’m sure the model can deal with a few thousand photos as input as well.&lt;/p&gt;
+&lt;p class="posted"&gt;
+&lt;a href="https://www.schneier.com/blog/archives/2026/12/ai-used-to-recover-shredded-documents.html" rel="bookmark"&gt;Posted on December 18, 2026 at 7:01 AM&lt;/a&gt;			•
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/ai-used-to-recover-shredded-documents.html#comments"&gt;1 Comments&lt;/a&gt; &lt;/p&gt;
+
+&lt;/div&gt;</content:encoded>
+      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/ai-used-to-recover-shredded-documents.html</guid>
+      <category>cyber</category>
+      <pubDate>Fri, 18 Dec 2026 12:01:55 +0000</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
