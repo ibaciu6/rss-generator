@@ -6,6 +6,11 @@
   (none/by date/by feed). Scroll-tracking read marking (Expanded default,
   sidebar toggle overrides), 30-day unread expiry, mark-all age filter,
   read/starred state export/import JSON (merge), and starred pruning.
+- **Options menu:** theme picker, reset-read (set all as unread),
+  unread-only/scroll-mark toggles and state export/import moved into an
+  Options dialog (rail ⚙ / sidebar button); the toolbar keeps search,
+  mark-all and layout controls. The reader defaults to Unread on first
+  visit and remembers the Unread/All choice.
 - **Payload split:** the static reader loads per-feed metadata JSON
   (`feeds/reader/<feed>.json`, ~1.1 MB total, gitignored like the manifest)
   for Newsfeed/Today/Starred instead of ~14 MB of feed XML; article bodies
