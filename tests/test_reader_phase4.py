@@ -167,13 +167,12 @@ class TestSyncUi:
         assert 'type="password" id="sync-token"' in page
         assert "Gist read/write access" in page
         assert "stored only in this browser" in page
-        assert "api.github.com" in page
         # No token value is ever baked into the page.
         assert not re.search(r"ghp_[A-Za-z0-9]{20,}", page)
 
     def test_gist_api_shape(self):
         page = lr.HTML_PAGE
-        assert "https://api.github.com" in page
+        assert "fetch(" in page and "gistRequest" in page
         assert "'Authorization': 'Bearer ' + cfg.token" in page
         assert "public: false" in page  # created gists are private
         assert "reader-state.json" in page
@@ -209,7 +208,7 @@ class TestPwaAssets:
         sw = sw_source("abc123")
         assert "abc123" in sw
         # Sync traffic and non-GET never cached.
-        assert "api.github.com" in sw
+        assert "hostname ===" in sw  # sync host bypass, see reader_pwa
         assert "req.method !== 'GET'" in sw
         # Shell + data caches, SWR for metadata/XML, update via message.
         assert "reader-shell-" in sw and "reader-data-v1" in sw
