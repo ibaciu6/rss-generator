@@ -1395,9 +1395,14 @@ between two sentinels in `HTML_PAGE`:
 
 `swap_adapter()` replaces exactly that span; everything outside it is untouched,
 and a test asserts the two pages are byte-identical outside the sentinels. The
-local `ADAPTER` calls `api?list` / `api?feed=<file>`; the static one fetches
-`feeds/manifest.json` for the tree and `feeds/<file>.xml` on demand, parsing it
-with the browser's `DOMParser`. Both are same-origin, so there is no CORS
+local `ADAPTER` calls `api?list` / `api?feed=<file>&meta=1` (metadata only;
+`body()` fetches the full feed once); the static one fetches
+`feeds/manifest.json` for the tree, `feeds/reader/<feed>.json` metadata for
+lists (~1.1 MB total vs ~14 MB of XML), and `feeds/<file>.xml` only when an
+article body is opened, parsing it with the browser's `DOMParser`. Layouts
+(List/Expanded/Column/Card/Magazine, keys 1-5), density, sorting and grouping
+are remembered per feed/section in `localStorage`; unread expires after
+30 days; read/starred state exports/imports as JSON. Both are same-origin, so there is no CORS
 handling. Nothing outside the adapter may call `fetch()` — a stray one would still
 address the local server's `api?` and 404 on Pages.
 
@@ -1426,7 +1431,7 @@ Constraints that are not obvious from the code:
   would be unusable. Without a stamp, `syncReadState()` keeps the marks and prunes
   by `guids` instead, which is the correct semantic anyway: a read mark belongs to
   an item, and survives as long as that item does.
-- `reader.html` and `feeds/manifest.json` are **gitignored build artifacts**,
+- `reader.html`, `feeds/manifest.json` and `feeds/reader/` are **gitignored build artifacts**,
   like `index.html`/`feeds.opml`. They are rebuilt by CI; a committed copy would
   only go stale between deploys.
 - **The published page is gated and the local one is not.** `build_page()` injects

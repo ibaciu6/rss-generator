@@ -317,7 +317,7 @@ class TestClientWiring:
         outside = lr.HTML_PAGE[:start] + lr.HTML_PAGE[end:]
         assert "fetch(" not in outside, "a fetch outside the adapter will 404 on Pages"
         # ...and the adapter is where the two live calls belong.
-        assert lr.HTML_PAGE[start:end].count("fetch(") == 2
+        assert lr.HTML_PAGE[start:end].count("fetch(") == 3  # toc, meta, body
 
     def test_the_tree_reads_unread_counts_through_unread_for(self):
         """renderTree must not sum the TOC's own `unread_count`.
@@ -909,3 +909,35 @@ class TestPhase1Shell:
             lr.extract_thumb('<img src="data:x"><img src="https://e.com/a.jpg">')
             == "https://e.com/a.jpg"
         )
+
+
+class TestPhase2Layouts:
+    def test_all_five_layouts_enabled(self):
+        for layout in ("list", "expanded", "column", "card", "magazine"):
+            assert f'value="{layout}"' in lr.HTML_PAGE
+        assert "Phase 2)" not in lr.HTML_PAGE
+
+    def test_density_sort_group_controls(self):
+        for el in ("density-select", "sort-select", "group-select", "mark-age"):
+            assert f'id="{el}"' in lr.HTML_PAGE
+
+    def test_layout_keys_and_view_memory(self):
+        assert "LAYOUTS[Number(e.key) - 1]" in lr.HTML_PAGE
+        assert "localreader.views" in lr.HTML_PAGE
+        assert "viewContext()" in lr.HTML_PAGE
+
+    def test_scroll_tracking_and_expiry(self):
+        assert "IntersectionObserver" in lr.HTML_PAGE
+        assert "EXPIRY_DAYS = 30" in lr.HTML_PAGE
+        assert 'id="scroll-mark"' in lr.HTML_PAGE
+
+    def test_export_import_controls(self):
+        assert 'id="export-state"' in lr.HTML_PAGE
+        assert 'id="import-file"' in lr.HTML_PAGE
+
+    def test_toc_carries_guids_and_dates(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(lr, "FEEDS_DIR", tmp_path)
+        _feed(tmp_path / "a.xml")
+        entry = lr.build_toc()[0]["feeds"][0]
+        assert entry["guids"] == ["https://example.com/1"]
+        assert len(entry["dates"]) == 1
