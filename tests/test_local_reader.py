@@ -858,3 +858,54 @@ class TestReaderSanitiserInABrowser:
             if "Executable doesn't exist" in str(exc) or "playwright install" in str(exc):
                 pytest.skip("playwright chromium is not installed")
             raise
+
+
+class TestPhase1Shell:
+    """Inoreader-style shell (Phase 1): rail, virtual sections, magazine
+    rows, article toolbar, starred state."""
+
+    def test_shell_markup_present(self):
+        page = lr.HTML_PAGE
+        for marker in (
+            'id="rail"', 'data-rail="newsfeed"', 'data-rail="today"',
+            'data-rail="starred"', 'id="sections"', 'id="section-title"',
+            'id="mark-all"', 'id="layout-select"', 'id="unread-only"',
+            "localreader.starred", "STATE.section || 'newsfeed'",
+            'class="star-btn', 'data-act="star"', 'data-act="toggle-read"',
+            'data-act="copy"', "e.key === 'j'", "e.key === 'D'",
+        ):
+            assert marker in page, marker
+
+    def test_sidebar_shows_display_names_not_filenames(self):
+        # fmeta.name is the sites.yaml display_name; the row must not fall
+        # back to showing the .xml filename as the label.
+        assert "h(fmeta.name)" in lr.HTML_PAGE
+        assert "h(fmeta.file)" not in lr.HTML_PAGE
+
+    def test_item_metadata_author_thumb_words_id(self, tmp_path):
+        path = tmp_path / "a.xml"
+        path.write_text(
+            '<?xml version="1.0"?><rss version="2.0" '
+            'xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>'
+            "<title>t</title><link>https://example.com/</link>"
+            "<item><title>i</title><link>https://example.com/1</link>"
+            "<guid>g1</guid><dc:creator>Ana</dc:creator>"
+            "<description>&lt;p&gt;one two three&lt;/p&gt;"
+            '&lt;img src="https://example.com/pic.jpg"&gt;</description>'
+            "</item></channel></rss>",
+            encoding="utf-8",
+        )
+        item = lr.parse_feed(path)["items"][0]
+        assert item["id"] == "a.xml::g1"
+        assert item["author"] == "Ana"
+        assert item["thumb"] == "https://example.com/pic.jpg"
+        assert item["words"] == 3
+
+    def test_thumb_rejects_non_http(self):
+        assert lr.extract_thumb('<img src="data:image/png;base64,AAAA">') == ""
+        assert lr.extract_thumb('<img src="javascript:alert(1)">') == ""
+        assert lr.extract_thumb('<img src="/relative.jpg">') == ""
+        assert (
+            lr.extract_thumb('<img src="data:x"><img src="https://e.com/a.jpg">')
+            == "https://e.com/a.jpg"
+        )

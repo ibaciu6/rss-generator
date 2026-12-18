@@ -1,3 +1,21 @@
+# [2026-12-18] - Reader redesign, Phase 1: Inoreader-style shell
+
+- **The reader got an Inoreader-style shell.** Icon rail (Newsfeed /
+  Today / Starred / Search / Settings, unread badge, sidebar collapse
+  with `D`), virtual Newsfeed/Today/Starred sections, sidebar display
+  names with letter tiles and right-aligned unread counts, an
+  unread-only toggle, magazine article rows (unread dot, snippet,
+  source · relative time, star, thumbnail), a section toolbar with
+  Mark-all-read (with undo) and a layout menu (Magazine now, other
+  layouts in Phase 2), and an article pane with source line, author /
+  date / reading-time, Star / Mark unread / Original / Copy-link
+  toolbar, measure-limited typography and A−/A+ text size. Starred
+  state persists in `localStorage`; `j`/`k`/`f`/`m`/`v`/`/` keyboard
+  shortcuts work. Themes (Catppuccin default, shared choice), the
+  password gate and article sanitisation are unchanged. Items now
+  carry stable IDs plus author/thumbnail/word-count metadata in both
+  the local and static readers.
+
 # [2026-12-18] - Player themes
 
 - **The index and reader have the same themes.** The picker (Catppuccin

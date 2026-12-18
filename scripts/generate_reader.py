@@ -108,13 +108,20 @@ const ADAPTER = {
                     : text(item, 'description')) || '';
       const raw = text(item, 'pubDate');
       const guid = text(item, 'guid') || text(item, 'link');
+      const creator = item.getElementsByTagNameNS(
+        'http://purl.org/dc/elements/1.1/', 'creator')[0];
+      const bodyText = plainText(desc);
       feed.items.push({
+        id: file + '::' + guid,
         title: text(item, 'title'),
         link: text(item, 'link'),
         date: raw ? stamp(raw) : '',
         guid: guid,
+        author: creator ? (creator.textContent || '').trim() : text(item, 'author'),
         desc_html: desc.trim(),
-        snippet: plainText(desc),
+        snippet: bodyText.slice(0, 320),
+        thumb: thumbOf(desc),
+        words: bodyText ? bodyText.split(/\\s+/).length : 0,
         tags: boldLabels(desc),
       });
     }
@@ -160,6 +167,19 @@ function plainText(html) {
   d.innerHTML = html;
   const root = d.content || d;
   return (root.textContent || '').replace(/\\s+/g, ' ').trim();
+}
+/* First article image for the magazine row; absolute http(s) only, the
+   same rule as extract_thumb on the Python side. */
+function thumbOf(html) {
+  const m = /<img[^>]+src\\s*=\\s*["']([^"']+)["']/gi;
+  let hit;
+  while ((hit = m.exec(html)) !== null) {
+    const ta = document.createElement('textarea');
+    ta.innerHTML = hit[1];
+    const url = ta.value.trim();
+    if (/^https?:\\/\\//i.test(url)) return url;
+  }
+  return '';
 }
 function boldLabels(html) {
   const out = [];
@@ -226,6 +246,7 @@ def build_manifest(feeds_dir: Path = FEEDS_DIR) -> dict:
                 "file": feed["file"],
                 "name": feed["name"],
                 "title": feed["title"],
+                "link": feed["link"],
                 "unread_count": feed["item_count"],
                 "item_count": feed["item_count"],
                 # No `token` on purpose -- see the module docstring. `guids` is

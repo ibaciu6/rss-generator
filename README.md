@@ -84,7 +84,10 @@ run writes them to the working tree only.
 `scripts/local_reader.py` serves an **Inoreader-like review UI** on
 `http://localhost:8080/reader`. It reads the generated `feeds/*.xml` directly —
 no TMDb key, no network scraping, no CI dependency — and groups feeds into
-categories (Movies, Episodes, Torrents, …).
+categories (Movies, Episodes, Torrents, …). The shell has an icon rail,
+Newsfeed/Today/Starred sections, magazine article rows and an article
+toolbar; read/starred state and the theme choice persist in `localStorage`.
+The same page is published to GitHub Pages by `scripts/generate_reader.py`.
 
 ```bash
 ./scripts/start_reader.sh                     # colored control menu

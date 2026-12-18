@@ -204,14 +204,28 @@ def parse_feed(path: Path, *, with_items: bool = True) -> dict:
             enc = item.find("{http://purl.org/rss/1.0/modules/content/}encoded")
             if enc is not None and enc.text:
                 desc = enc.text.strip()
+            creator = item.find("{http://purl.org/dc/elements/1.1/}creator")
+            author = (
+                creator.text.strip()
+                if creator is not None and creator.text
+                else _txt("author")
+            )
+            text = plain_text(desc)
             items.append(
                 {
+                    # Stable across hourly regeneration: the read/starred
+                    # state key, and the groundwork for Phase 2 state.
+                    "id": f"{path.name}::{guid}",
                     "title": _txt("title"),
                     "link": _txt("link"),
                     "date": _feed_date(_txt("pubDate")),
                     "guid": guid,
+                    "author": author,
                     "desc_html": desc,
-                    "snippet": plain_text(desc),
+                    # Rows show two lines; the full text stays in desc_html.
+                    "snippet": text[:320],
+                    "thumb": extract_thumb(desc),
+                    "words": len(text.split()),
                     "tags": extract_tags(desc),
                 }
             )
@@ -237,6 +251,20 @@ def extract_tags(desc_html: str) -> list[str]:
         if label and label not in tags:
             tags.append(label)
     return tags
+
+
+def extract_thumb(desc_html: str) -> str:
+    """First article image, for the magazine row thumbnail.
+
+    Only absolute http(s) URLs: the value lands in an <img src> in the
+    reader, and a data:/javascript: "image" from a scraped body has no
+    business there. The static adapter applies the same rule in JS.
+    """
+    for match in re.findall(r"<img[^>]+src\s*=\s*[\"']([^\"']+)[\"']", desc_html, re.I):
+        url = html.unescape(match).strip()
+        if re.match(r"https?://", url, re.I):
+            return url
+    return ""
 
 
 def plain_text(desc_html: str) -> str:
@@ -299,6 +327,7 @@ def build_toc() -> list[dict]:
                 "file": feed["file"],
                 "name": feed["name"],
                 "title": feed["title"],
+                "link": feed["link"],
                 "unread_count": feed["item_count"],
                 "item_count": feed["item_count"],
                 "token": feed_token(path),
@@ -326,9 +355,111 @@ __THEME_HEAD_SCRIPT__
 __THEME_CSS__
 __THEME_PICKER_CSS__
   :root { --sidebar-w: 260px; --panel-w: 46%; --head-h: 48px; }
-  .sidebar-foot { padding: 10px 16px; border-top: 1px solid var(--line); }
+  .sidebar-foot { padding: 10px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
   .sidebar-foot .theme-picker { font-size: 0.8rem; }
   .sidebar-foot .theme-picker select { min-height: 36px; padding: 5px 8px; }
+  /* Phase 1 shell: icon rail + virtual sections, Inoreader-style layout
+     patterns with our own themes/branding. */
+  #rail {
+    flex: 0 0 52px; width: 52px; background: var(--panel);
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 8px 0; gap: 4px; z-index: 6;
+  }
+  .rail-btn {
+    position: relative; width: 40px; height: 40px; border: none; cursor: pointer;
+    background: transparent; color: var(--muted); border-radius: 10px;
+    font-size: 1.05rem; line-height: 1; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .rail-btn:hover { background: var(--accent-soft); color: var(--text); }
+  .rail-btn.on { background: var(--accent-soft); color: var(--accent); }
+  .rail-btn .rail-badge {
+    position: absolute; top: 2px; right: 0; min-width: 16px; height: 16px;
+    padding: 0 4px; border-radius: 9px; font-size: 0.62rem; line-height: 16px;
+    background: var(--unread); color: var(--unread-text); font-weight: 700;
+  }
+  .rail-spacer { flex: 1; }
+  body.sidebar-hidden aside, body.sidebar-hidden #sidebar-gutter { display: none; }
+  #sections { padding: 8px 6px 2px; border-bottom: 1px solid var(--line); }
+  .section-item {
+    display: flex; width: 100%; align-items: center; gap: 8px;
+    padding: 6px 8px; font-size: 0.85rem; font-family: inherit;
+    border: none; border-radius: 6px; background: transparent;
+    color: var(--text); cursor: pointer; text-align: left;
+  }
+  .section-item:hover { background: var(--accent-soft); }
+  .section-item.active { background: var(--active); color: var(--active-text); font-weight: 700; }
+  .section-item .s-count { margin-left: auto; font-size: 0.75rem; color: var(--muted); }
+  .section-item.active .s-count { color: var(--active-text); }
+  .feed-tile {
+    flex: 0 0 18px; width: 18px; height: 18px; border-radius: 5px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.62rem; font-weight: 800; color: #fff; text-transform: uppercase;
+  }
+  .unread-only {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 0.8rem; color: var(--muted); cursor: pointer;
+  }
+  #section-title {
+    margin: 0; font-size: 0.95rem; font-weight: 700; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; max-width: 220px;
+  }
+  #layout-select {
+    font-size: 0.78rem; padding: 5px 6px; border: 1px solid var(--line);
+    border-radius: 6px; background: var(--bg); color: var(--text);
+    font-family: inherit; flex-shrink: 0;
+  }
+  .art .dot-mark {
+    flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--info); margin-top: 7px; visibility: hidden;
+  }
+  .art:not(.visited) .dot-mark { visibility: visible; }
+  #news .art .title {
+    white-space: normal; display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; line-height: 1.35;
+  }
+  .art .snippet {
+    font-size: 0.8rem; color: var(--muted); line-height: 1.4; margin-top: 2px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .art.visited .snippet { opacity: 0.75; }
+  .art .meta {
+    display: flex; align-items: center; gap: 6px; margin-top: 4px;
+    font-size: 0.72rem; color: var(--muted);
+  }
+  .art .meta .src { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .star-btn {
+    border: none; background: transparent; cursor: pointer; padding: 2px 4px;
+    color: var(--muted); font-size: 0.85rem; line-height: 1; border-radius: 4px;
+    font-family: inherit; flex-shrink: 0;
+  }
+  .star-btn:hover { color: var(--accent); }
+  .star-btn.on { color: var(--accent); }
+  .art .thumb {
+    flex: 0 0 72px; width: 72px; height: 56px; border-radius: 8px;
+    object-fit: cover; background: var(--accent-soft);
+  }
+  .art .thumb-tile {
+    flex: 0 0 72px; width: 72px; height: 56px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; font-weight: 800; color: #fff; text-transform: uppercase;
+  }
+  .show-more { display: block; margin: 14px auto; }
+  .panel-source { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .panel-tools {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    padding: 10px 0; margin-bottom: 12px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .panel-tools .btn.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .panel-inner { max-width: 68ch; margin: 0 auto; }
+  #gen-note button {
+    margin-left: 8px; font: inherit; font-weight: 700; cursor: pointer;
+    background: transparent; border: 1px solid var(--line); border-radius: 6px;
+    color: var(--accent); padding: 2px 8px;
+  }
   /* Article HTML often carries the source site's dark-on-white inline
      colours; on a dark panel that is black text on near-black. Every
      theme but Light is dark, so the override keys off that. */
@@ -430,7 +561,7 @@ __THEME_PICKER_CSS__
   .folder.collapsed .feed-item { display: none; }
   .feed-item {
     display: flex; width: 100%; text-align: left; align-items: center; gap: 8px;
-    padding: 5px 8px 5px 22px; font-size: 0.82rem; font-family: inherit;
+    padding: 5px 8px 5px 14px; font-size: 0.82rem; font-family: inherit;
     border: none; border-radius: 5px; background: transparent; color: var(--text);
     cursor: pointer; margin-bottom: 1px;
     white-space: nowrap; overflow: hidden;
@@ -515,6 +646,9 @@ __THEME_PICKER_CSS__
     /* A stored desktop sidebar width must not eat a phone: the list beside
        it is the point. The gutter still works above this width. */
     aside { flex-basis: 148px; width: 148px; min-width: 148px; }
+    #rail { flex-basis: 44px; width: 44px; }
+    #section-title { display: none; }
+    .art .thumb, .art .thumb-tile { flex-basis: 54px; width: 54px; height: 44px; }
     .brand { padding: 0 10px; gap: 6px; }
     .brand .sub { display: none; }
     .toolbar { padding: 8px 10px; gap: 8px; flex-wrap: wrap; height: auto; min-height: var(--head-h); flex-basis: auto; }
@@ -544,11 +678,11 @@ __THEME_PICKER_CSS__
   .empty, .loader { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 0.9rem; }
   .error { padding: 30px; color: var(--unread); text-align: center; }
 
-  .panel-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 4px; font-family: Georgia, serif; }
+  .panel-title { font-size: 1.45rem; line-height: 1.25; font-weight: 700; margin: 0 0 6px; font-family: Georgia, serif; }
   .panel-title a { color: var(--text); text-decoration: none; }
   .panel-close { float: right; border: 1px solid var(--line); background: var(--bg); border-radius: 6px; cursor: pointer; font-size: 0.75rem; padding: 3px 8px; }
   .panel-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
-  .panel-desc { font-size: 0.9rem; line-height: 1.55; overflow-wrap: anywhere; }
+  .panel-desc { font-size: var(--article-font-size, 1rem); line-height: 1.65; overflow-wrap: anywhere; }
   .panel-desc img { max-width: 100%; max-height: 380px; width: auto; height: auto; object-fit: contain; display: block; border-radius: 6px; margin: 8px 0; }
   .panel-desc a { color: var(--accent); }
   .panel-desc :is(code, pre) { background: var(--accent-soft); color: var(--text); border-radius: 4px; }
@@ -604,6 +738,15 @@ __THEME_PICKER_CSS__
 </style>
 </head>
 <body>
+<nav id="rail" aria-label="Reader sections">
+  <button class="rail-btn" data-rail="newsfeed" title="Newsfeed — all feeds" aria-label="Newsfeed, all feeds"><span aria-hidden="true">▦</span><span class="rail-badge" id="rail-badge" hidden></span></button>
+  <button class="rail-btn" data-rail="today" title="Today" aria-label="Today"><span aria-hidden="true">☀</span></button>
+  <button class="rail-btn" data-rail="starred" title="Starred" aria-label="Starred"><span aria-hidden="true">★</span></button>
+  <button class="rail-btn" data-rail="search" title="Search ( / )" aria-label="Search articles"><span aria-hidden="true">⌕</span></button>
+  <div class="rail-spacer"></div>
+  <button class="rail-btn" data-rail="settings" title="Settings — theme" aria-label="Settings, theme picker"><span aria-hidden="true">⚙</span></button>
+  <button class="rail-btn" data-rail="collapse" title="Show/hide sidebar (D)" aria-label="Show or hide sidebar"><span aria-hidden="true">◂</span></button>
+</nav>
 <aside id="sidebar" aria-label="Feed folders">
   <div class="brand">
     <a class="back" href="index.html" title="Back to the feed index"><span aria-hidden="true">&#8592;</span> Feeds</a>
@@ -612,13 +755,18 @@ __THEME_PICKER_CSS__
       <div class="sub" id="aside-sub">loading…</div>
     </div>
   </div>
+  <nav id="sections" aria-label="Sections"></nav>
   <nav id="feed-tree" aria-label="Feeds"></nav>
-  <div class="sidebar-foot">__THEME_PICKER_HTML__</div>
+  <div class="sidebar-foot">
+    <label class="unread-only"><input type="checkbox" id="unread-only"> Only feeds with unread</label>
+    __THEME_PICKER_HTML__
+  </div>
 </aside>
 <div class="gutter" id="sidebar-gutter" role="separator" aria-orientation="vertical"
      aria-label="Resize feed sidebar" tabindex="0" title="Drag to resize · double-click to reset"></div>
 <main aria-label="Articles">
   <div class="toolbar" role="toolbar" aria-label="Article list controls">
+    <h2 id="section-title">Newsfeed</h2>
     <div class="seg" id="mode-seg" role="group" aria-label="Show unread or all articles">
       <button data-mode="unread" class="on" id="mode-unread" aria-pressed="true">Unread</button>
       <button data-mode="all" id="mode-all" aria-pressed="false">All</button>
@@ -627,8 +775,17 @@ __THEME_PICKER_CSS__
     <input id="search" type="search" placeholder="Search articles…" autocomplete="off">
     <span id="gen-note" role="status" aria-live="polite"></span>
     <div class="spacer"></div>
+    <button class="btn" id="mark-all" title="Mark everything in this section as read">✓ Mark all read</button>
+    <label class="visually-hidden" for="layout-select">Article layout</label>
+    <select id="layout-select" title="Article layout">
+      <option value="magazine" selected>▤ Magazine</option>
+      <option value="list" disabled>List (Phase 2)</option>
+      <option value="expanded" disabled>Expanded (Phase 2)</option>
+      <option value="column" disabled>Column (Phase 2)</option>
+      <option value="card" disabled>Card (Phase 2)</option>
+    </select>
     <button class="btn" id="clear-read" title="Mark every article unread">Reset read</button>
-    <button class="btn" id="refresh">Refresh feeds</button>
+    <button class="btn" id="refresh" title="Refresh feeds" aria-label="Refresh feeds">↻</button>
   </div>
   <div id="art-pane">
     <div id="news" aria-label="Article list"><div class="loader" role="status">Loading feeds…</div></div>
@@ -638,7 +795,15 @@ __THEME_PICKER_CSS__
   </div>
 </main>
 <script>
-const STATE = { toc: null, mode: 'unread', query: '', current: null, feeds: {}, art: {} };
+const STATE = {
+  toc: null, mode: 'unread', query: '', current: null, section: 'newsfeed',
+  feeds: {}, art: {}, open: null, limit: 200, unreadOnly: false,
+};
+const SECTIONS = [
+  { id: 'newsfeed', label: 'Newsfeed', icon: '▦' },
+  { id: 'today', label: 'Today', icon: '☀' },
+  { id: 'starred', label: 'Starred', icon: '★' },
+];
 const KEY = 'localreader.read.';
 
 /* ADAPTER:BEGIN */
@@ -679,6 +844,14 @@ const ADAPTER = {
 function readSet() { try { return new Set(JSON.parse(localStorage.getItem(KEY + 'set') || '[]')); } catch (e) { return new Set(); } }
 function saveSet(s) { localStorage.setItem(KEY + 'set', JSON.stringify([...s])); }
 let READ = readSet();
+
+/* Starred state, same key shape as READ (feed file + guid) so Phase 2
+   state work (pruning, export/import, 30-day unread expiry) treats both
+   alike. */
+const STAR_KEY = 'localreader.starred';
+function starSet() { try { return new Set(JSON.parse(localStorage.getItem(STAR_KEY) || '[]')); } catch (e) { return new Set(); } }
+function saveStars() { try { localStorage.setItem(STAR_KEY, JSON.stringify([...STARRED])); } catch (e) {} }
+let STARRED = starSet();
 
 const SEEN_KEY = 'localreader.seen';
 function seenMap() { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || 'null'); } catch (e) { return null; } }
@@ -772,6 +945,45 @@ function countUnread(feed) {
 function feedItems(feed) {
   return feed.items.map(i => ({ ...i, read: READ.has(guidKey(feed.file, i.guid || i.link || i.title)) }));
 }
+function itemKey(feedFile, it) { return guidKey(feedFile, it.guid || it.link || it.title); }
+function isStarred(feedFile, it) { return STARRED.has(itemKey(feedFile, it)); }
+/* Deterministic letter-tile colour per feed name (favicon substitute until
+   build-time favicon caching lands; no third-party hotlinking). */
+function tileHue(name) {
+  let n = 0;
+  for (const ch of String(name || '?')) n = (n * 31 + ch.codePointAt(0)) % 360;
+  return n;
+}
+function tileHtml(name, cls) {
+  const label = String(name || '?').trim();
+  const initial = h(label.charAt(0) || '?');
+  return '<span class="' + cls + '" aria-hidden="true" style="background:hsl(' +
+    tileHue(label) + ' 45% 30%)">' + initial + '</span>';
+}
+function relTime(dateStr) {
+  if (!dateStr) return '';
+  const t = Date.parse(dateStr.replace(' ', 'T'));
+  if (Number.isNaN(t)) return dateStr;
+  const mins = Math.round((Date.now() - t) / 60000);
+  if (mins < -60) return dateStr.slice(5, 16);
+  if (mins < 1) return 'now';
+  if (mins < 60) return mins + 'm';
+  const hours = Math.round(mins / 60);
+  if (hours < 24) return hours + 'h';
+  const days = Math.round(hours / 24);
+  if (days < 30) return days + 'd';
+  return dateStr.slice(0, 10);
+}
+function allFeedMetas() { return STATE.toc ? STATE.toc.flatMap(g => g.feeds) : []; }
+function metaFor(file) { return allFeedMetas().find(f => f.file === file) || null; }
+function sectionLabel() {
+  if (STATE.current) {
+    const m = metaFor(STATE.current);
+    return m ? m.name : STATE.current;
+  }
+  const s = SECTIONS.find(x => x.id === STATE.section);
+  return s ? s.label : 'Newsfeed';
+}
 
 /* ---------- sidebar ---------- */
 /* Unread count for a feed, whether or not it has been opened.
@@ -794,15 +1006,45 @@ function unreadFor(fmeta) {
   return fmeta.unread_count;
 }
 
+function renderSections(totalUnread) {
+  const nav = document.getElementById('sections');
+  if (!nav) return;
+  nav.innerHTML = '';
+  const counts = { newsfeed: totalUnread, today: '', starred: STARRED.size || '' };
+  for (const sec of SECTIONS) {
+    const btn = document.createElement('button');
+    const active = !STATE.current && STATE.section === sec.id;
+    btn.className = 'section-item' + (active ? ' active' : '');
+    btn.dataset.section = sec.id;
+    if (active) btn.setAttribute('aria-current', 'true');
+    btn.innerHTML = '<span aria-hidden="true">' + sec.icon + '</span>' + h(sec.label) +
+      '<span class="s-count" aria-hidden="true">' + (counts[sec.id] || '') + '</span>';
+    btn.onclick = () => selectSection(sec.id);
+    nav.appendChild(btn);
+  }
+  document.querySelectorAll('#rail .rail-btn[data-rail]').forEach(b => {
+    const id = b.dataset.rail;
+    b.classList.toggle('on', !STATE.current && STATE.section === id);
+  });
+  const badge = document.getElementById('rail-badge');
+  if (badge) {
+    badge.hidden = !totalUnread;
+    badge.textContent = totalUnread > 999 ? '999+' : String(totalUnread || '');
+  }
+  const title = document.getElementById('section-title');
+  if (title) title.textContent = sectionLabel();
+}
+
 function renderTree() {
   const tree = document.getElementById('feed-tree');
   tree.innerHTML = '';
   let totalUnread = 0;
   for (const group of STATE.toc) {
-    const folder = document.createElement('div');
-    folder.className = 'folder';
     const fU = group.feeds.reduce((a, f) => a + unreadFor(f), 0);
     totalUnread += fU;
+    if (STATE.unreadOnly && !fU && !group.feeds.some(f => f.file === STATE.current)) continue;
+    const folder = document.createElement('div');
+    folder.className = 'folder';
     const toggle = document.createElement('button');
     toggle.className = 'folder-toggle';
     toggle.setAttribute('aria-expanded', 'true');
@@ -814,25 +1056,25 @@ function renderTree() {
       const collapsed = folder.classList.toggle('collapsed');
       toggle.setAttribute('aria-expanded', String(!collapsed));
     };
-    // Same stop as the per-feed checkmark: the click must not also collapse.
     const folderMark = toggle.querySelector('.mark-read');
     if (folderMark) folderMark.onclick = (e) => { e.stopPropagation(); markFolderRead(group); };
     folder.appendChild(toggle);
     for (const fmeta of group.feeds) {
       const un = unreadFor(fmeta);
+      if (STATE.unreadOnly && !un && STATE.current !== fmeta.file) continue;
       const btn = document.createElement('button');
       btn.className = 'feed-item' + (STATE.current === fmeta.file ? ' active' : '');
       btn.dataset.file = fmeta.file;
       btn.title = fmeta.name;
       if (STATE.current === fmeta.file) btn.setAttribute('aria-current', 'true');
-      btn.setAttribute('aria-label', fmeta.file + (un ? ', ' + un + ' unread' : ''));
+      btn.setAttribute('aria-label', fmeta.name + (un ? ', ' + un + ' unread' : ''));
       btn.innerHTML =
-        (un ? '<span class="unread" aria-hidden="true">' + un + '</span>' : '') +
-        '<span class="fname" aria-hidden="true">' + h(fmeta.file) + '</span>' +
-        (un ? '<span class="mark-read" aria-hidden="true" title="Mark all as read">✓</span>' : '');
+        tileHtml(fmeta.name, 'feed-tile') +
+        '<span class="fname" aria-hidden="true">' + h(fmeta.name) + '</span>' +
+        (un ? '<span class="mark-read" aria-hidden="true" title="Mark all as read">✓</span>' : '') +
+        '<span class="s-count" aria-hidden="true" style="margin-left:' + (un ? '2px' : 'auto') +
+          ';font-size:0.75rem;color:var(--muted)">' + (un || '') + '</span>';
       btn.onclick = () => { selectFeed(fmeta.file); };
-      // The checkmark sits inside the row button, so its click has to be
-      // stopped or marking the feed read would also open it.
       const markAll = btn.querySelector('.mark-read');
       if (markAll) markAll.onclick = (e) => { e.stopPropagation(); markFeedRead(fmeta); };
       folder.appendChild(btn);
@@ -842,6 +1084,7 @@ function renderTree() {
   const totalFeeds = STATE.toc.reduce((n, g) => n + g.feeds.length, 0);
   document.getElementById('aside-sub').textContent = totalUnread + ' unread / ' +
     totalFeeds + ' feeds';
+  renderSections(totalUnread);
 }
 
 async function loadFeedAny(file) {
@@ -853,6 +1096,7 @@ async function loadFeedAny(file) {
 
 async function selectFeed(file) {
   STATE.current = file;
+  STATE.limit = 200;
   const news = document.getElementById('news');
   if (!STATE.feeds[file]) news.innerHTML = '<div class="loader" role="status">Loading…</div>';
   try { await loadFeedAny(file); } catch (e) {
@@ -870,45 +1114,166 @@ async function selectFeed(file) {
   renderNews();
 }
 
+/* ---------- virtual sections (Newsfeed / Today / Starred) ---------- */
+/* Aggregate items across feeds for a virtual section. Newsfeed/Today load
+   every feed (cached in STATE.feeds after first open); Starred only loads
+   feeds that actually hold a starred item. Bounded concurrency so the
+   static reader does not fire 57 raw.githubusercontent fetches at once. */
+async function loadMany(files) {
+  const queue = files.filter(f => !STATE.feeds[f]);
+  let done = 0;
+  const news = document.getElementById('news');
+  async function worker() {
+    while (queue.length) {
+      const file = queue.shift();
+      try { await loadFeedAny(file); } catch (e) { /* one dead feed must not sink the section */ }
+      done++;
+      if (news && queue.length) {
+        news.innerHTML = '<div class="loader" role="status">Loading feeds… ' +
+          done + ' / ' + (done + queue.length) + '</div>';
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(6, queue.length) }, worker));
+}
+
+async function selectSection(id) {
+  STATE.section = id;
+  STATE.current = null;
+  STATE.limit = 200;
+  renderTree();
+  const news = document.getElementById('news');
+  news.innerHTML = '<div class="loader" role="status">Loading…</div>';
+  let files;
+  if (id === 'starred') {
+    files = [...new Set([...STARRED].map(feedOfKey))].filter(f => metaFor(f));
+  } else {
+    files = allFeedMetas().map(f => f.file);
+  }
+  await loadMany(files);
+  renderTree();
+  renderNews();
+}
+
+/* Items for whatever is on screen, each tagged with its feed so rows,
+   stars and read marks work the same in a section as in a single feed. */
+function currentItems() {
+  let entries = [];
+  if (STATE.current) {
+    const feed = STATE.feeds[STATE.current];
+    if (!feed) return null;
+    entries = feedItems(feed).map(it => ({ feed, it }));
+  } else {
+    const today = new Date();
+    const todayStr = today.getFullYear() + '-' +
+      String(today.getMonth() + 1).padStart(2, '0') + '-' +
+      String(today.getDate()).padStart(2, '0');
+    for (const meta of allFeedMetas()) {
+      const feed = STATE.feeds[meta.file];
+      if (!feed) continue;
+      for (const it of feedItems(feed)) {
+        if (STATE.section === 'today' && !(it.date || '').startsWith(todayStr)) continue;
+        if (STATE.section === 'starred' && !isStarred(feed.file, it)) continue;
+        entries.push({ feed, it });
+      }
+    }
+    entries.sort((a, b) => (b.it.date || '').localeCompare(a.it.date || ''));
+  }
+  if (STATE.mode === 'unread' && STATE.section !== 'starred') {
+    entries = entries.filter(e => !e.it.read);
+  }
+  const q = STATE.query.toLowerCase();
+  if (q) {
+    entries = entries.filter(e =>
+      (e.it.title + ' ' + e.it.snippet + ' ' + (e.feed.name || '')).toLowerCase().includes(q));
+  }
+  return entries;
+}
+
 /* ---------- news list ---------- */
 function renderNews() {
   const news = document.getElementById('news');
-  if (!STATE.current) { news.innerHTML = '<div class="empty" role="status">Select a feed from the sidebar.</div>'; return; }
-  const feed = STATE.feeds[STATE.current];
-  if (!feed) { news.innerHTML = '<div class="loader" role="status">Loading…</div>'; return; }
-  let items = feedItems(feed);
-  if (STATE.mode === 'unread') items = items.filter(i => !i.read);
-  const q = STATE.query.toLowerCase();
-  if (q) items = items.filter(i => (i.title + ' ' + i.snippet).toLowerCase().includes(q));
-  if (!items.length) {
-    news.innerHTML = '<div class="empty" role="status">' + (STATE.mode === 'unread' && q === '' ? 'All caught up — you are up to date.' : 'No articles match.') + '</div>';
+  const entries = currentItems();
+  if (entries === null) { news.innerHTML = '<div class="loader" role="status">Loading…</div>'; return; }
+  if (!entries.length) {
+    const msg = STATE.section === 'starred' && !STATE.current
+      ? 'Nothing starred yet — star an article and it lands here.'
+      : (STATE.mode === 'unread' && STATE.query === ''
+          ? 'All caught up — you are up to date.' : 'No articles match.');
+    news.innerHTML = '<div class="empty" role="status">' + msg + '</div>';
     return;
   }
   news.innerHTML = '';
-  for (const it of items) {
-    const row = document.createElement('div');
-    row.className = 'art' + (it.read ? ' visited' : ' dot');
-    // A row is the article's button: reachable by Tab, opened with Enter
-    // or Space, and named by its title plus read state.
-    row.tabIndex = 0;
-    row.setAttribute('role', 'button');
-    row.setAttribute('aria-label', it.title + (it.read ? '' : ' (unread)'));
-    row.innerHTML =
-      '<div class="bd">' +
-        '<div class="title">' + h(it.title) + '</div>' +
-      '</div>';
-    const open = () => {
-      news.querySelectorAll('.art.selected').forEach(r => r.classList.remove('selected'));
-      row.classList.add('selected');
-      markRead(feed, it, row);
-      openPanel(feed, it);
-    };
-    row.onclick = open;
-    row.onkeydown = (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-    };
-    news.appendChild(row);
+  for (const { feed, it } of entries.slice(0, STATE.limit)) {
+    news.appendChild(articleRow(feed, it));
   }
+  if (entries.length > STATE.limit) {
+    const more = document.createElement('button');
+    more.className = 'btn show-more';
+    more.textContent = 'Show more (' + (entries.length - STATE.limit) + ' remaining)';
+    more.onclick = () => { STATE.limit += 200; renderNews(); };
+    news.appendChild(more);
+  }
+}
+
+function articleRow(feed, it) {
+  const row = document.createElement('div');
+  const starred = isStarred(feed.file, it);
+  row.className = 'art' + (it.read ? ' visited' : ' dot');
+  row.dataset.key = itemKey(feed.file, it);
+  row.tabIndex = 0;
+  row.setAttribute('role', 'button');
+  row.setAttribute('aria-label', it.title + (it.read ? '' : ' (unread)'));
+  const source = feed.name || feed.title || feed.file;
+  const thumb = it.thumb && /^https?:\\/\\//i.test(it.thumb)
+    ? '<img class="thumb" alt="" loading="lazy" referrerpolicy="no-referrer" src="' + h(it.thumb) + '">'
+    : tileHtml(source, 'thumb-tile');
+  row.innerHTML =
+    '<span class="dot-mark" aria-hidden="true"></span>' +
+    '<div class="bd">' +
+      '<div class="title">' + h(it.title) + '</div>' +
+      (it.snippet ? '<div class="snippet">' + h(it.snippet) + '</div>' : '') +
+      '<div class="meta"><span class="src">' + h(source) + '</span>' +
+        (it.date ? '<span aria-hidden="true">·</span><span>' + h(relTime(it.date)) + '</span>' : '') +
+        '<button class="star-btn' + (starred ? ' on' : '') + '" title="Star (F)" ' +
+          'aria-label="' + (starred ? 'Unstar' : 'Star') + ' article" aria-pressed="' + starred + '">' +
+          (starred ? '★' : '☆') + '</button>' +
+      '</div>' +
+    '</div>' + thumb;
+  const img = row.querySelector('img.thumb');
+  if (img) img.addEventListener('error', () => { img.replaceWith(tileNode(source)); });
+  const star = row.querySelector('.star-btn');
+  star.onclick = (e) => { e.stopPropagation(); toggleStar(feed, it); };
+  const open = () => {
+    document.querySelectorAll('#news .art.selected').forEach(r => r.classList.remove('selected'));
+    row.classList.add('selected');
+    STATE.open = { feedFile: feed.file, key: itemKey(feed.file, it) };
+    markRead(feed, it, row);
+    openPanel(feed, it);
+  };
+  row.onclick = open;
+  row.onkeydown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+  };
+  return row;
+}
+
+function tileNode(name) {
+  const span = document.createElement('span');
+  span.className = 'thumb-tile';
+  span.setAttribute('aria-hidden', 'true');
+  span.style.background = 'hsl(' + tileHue(name) + ' 45% 30%)';
+  span.textContent = String(name || '?').trim().charAt(0) || '?';
+  return span;
+}
+
+function toggleStar(feed, it) {
+  const key = itemKey(feed.file, it);
+  if (STARRED.has(key)) STARRED.delete(key); else STARRED.add(key);
+  saveStars();
+  renderTree();
+  renderNews();
+  if (STATE.open && STATE.open.key === key) openPanel(feed, it);
 }
 
 function markRead(feed, it, row) {
@@ -1099,7 +1464,21 @@ function safeDescHtml(html) {
 function closePanel() {
   const panel = document.getElementById('panel');
   panel.classList.remove('open');
+  STATE.open = null;
   panel.innerHTML = '<div class="panel-empty">Select an article to read it here.</div>';
+}
+
+const TEXTSIZE_KEY = 'localreader.textsize';
+function applyTextSize() {
+  let px = 16;
+  try { px = Math.min(22, Math.max(13, parseInt(localStorage.getItem(TEXTSIZE_KEY), 10) || 16)); } catch (e) {}
+  document.documentElement.style.setProperty('--article-font-size', px + 'px');
+  return px;
+}
+function bumpTextSize(delta) {
+  const px = Math.min(22, Math.max(13, applyTextSize() + delta));
+  try { localStorage.setItem(TEXTSIZE_KEY, String(px)); } catch (e) {}
+  applyTextSize();
 }
 
 function openPanel(feed, it) {
@@ -1108,44 +1487,152 @@ function openPanel(feed, it) {
   // otherwise run in the reader's origin on click.
   const articleLink = /^https?:\\/\\//i.test(it.link || '') ? it.link : '#';
   const articleId = 'article_title_link_' + (it.guid || it.link || '').replace(/[^a-zA-Z0-9]/g, '');
+  const key = itemKey(feed.file, it);
+  const starred = STARRED.has(key);
+  const isRead = READ.has(key);
+  const source = feed.name || feed.title || feed.file;
+  const mins = it.words ? Math.max(1, Math.round(it.words / 200)) : 0;
+  const metaBits = [it.author, it.date, mins ? mins + ' min read' : ''].filter(Boolean);
   panel.innerHTML =
+    '<div class="panel-inner">' +
     '<button class="panel-close" aria-label="Close article" onclick="closePanel()">✕</button>' +
+    '<div class="panel-source">' + h(source) + (feed.folder ? ' · ' + h(feed.folder) : '') + '</div>' +
     '<h2 class="panel-title"><a class="article_title_link" id="' + articleId + '" target="_blank" rel="noopener noreferrer" href="' + h(articleLink) + '">' + h(it.title) + '</a></h2>' +
-    (it.date ? '<div class="panel-meta">' + h(it.date) + '</div>' : '') +
-    '<div class="panel-desc">' + (it.desc_html ? safeDescHtml(it.desc_html) : h(it.snippet)) + '</div>';
+    (metaBits.length ? '<div class="panel-meta">' + h(metaBits.join(' · ')) + '</div>' : '') +
+    '<div class="panel-tools" role="toolbar" aria-label="Article actions">' +
+      '<button class="btn' + (starred ? ' on' : '') + '" data-act="star" aria-pressed="' + starred + '">' +
+        (starred ? '★ Starred' : '☆ Star') + ' (F)</button>' +
+      '<button class="btn" data-act="toggle-read">' + (isRead ? 'Mark unread' : 'Mark read') + ' (M)</button>' +
+      '<a class="btn" data-act="original" target="_blank" rel="noopener noreferrer" href="' + h(articleLink) + '" style="text-decoration:none">↗ Original (V)</a>' +
+      '<button class="btn" data-act="copy">Copy link</button>' +
+      '<span style="flex:1"></span>' +
+      '<button class="btn" data-act="smaller" aria-label="Smaller article text">A−</button>' +
+      '<button class="btn" data-act="bigger" aria-label="Larger article text">A+</button>' +
+    '</div>' +
+    '<div class="panel-desc">' + (it.desc_html ? safeDescHtml(it.desc_html) : h(it.snippet)) + '</div>' +
+    '</div>';
+  panel.querySelector('[data-act="star"]').onclick = () => toggleStar(feed, it);
+  panel.querySelector('[data-act="toggle-read"]').onclick = () => toggleRead(feed, it);
+  panel.querySelector('[data-act="copy"]').onclick = async () => {
+    try { await navigator.clipboard.writeText(it.link || ''); flashNote('Link copied'); }
+    catch (e) { flashNote('Copy failed — link is in the title'); }
+  };
+  panel.querySelector('[data-act="smaller"]').onclick = () => bumpTextSize(-1);
+  panel.querySelector('[data-act="bigger"]').onclick = () => bumpTextSize(1);
   panel.classList.add('open');
   panel.scrollTop = 0;
 }
 
-/* ---------- mode / search ---------- */
+function toggleRead(feed, it) {
+  const key = itemKey(feed.file, it);
+  if (READ.has(key)) READ.delete(key); else READ.add(key);
+  saveSet(READ);
+  renderTree();
+  renderNews();
+  if (STATE.open && STATE.open.key === key) openPanel(feed, it);
+}
+
+/* ---------- mode / search / toolbar ---------- */
 document.getElementById('mode-seg').addEventListener('click', (e) => {
   if (!e.target.dataset.mode) return;
   STATE.mode = e.target.dataset.mode;
+  STATE.limit = 200;
   document.querySelectorAll('#mode-seg button').forEach(b => {
     b.classList.toggle('on', b.dataset.mode === STATE.mode);
     b.setAttribute('aria-pressed', String(b.dataset.mode === STATE.mode));
   });
   renderNews();
 });
-document.getElementById('search').addEventListener('input', (e) => { STATE.query = e.target.value; renderNews(); });
+document.getElementById('search').addEventListener('input', (e) => {
+  STATE.query = e.target.value; STATE.limit = 200; renderNews();
+});
 document.getElementById('refresh').addEventListener('click', () => boot(true));
+document.getElementById('unread-only').addEventListener('change', (e) => {
+  STATE.unreadOnly = e.target.checked;
+  renderTree();
+});
+document.querySelectorAll('#rail .rail-btn').forEach(btn => {
+  btn.onclick = () => {
+    const id = btn.dataset.rail;
+    if (id === 'search') document.getElementById('search').focus();
+    else if (id === 'settings') {
+      document.body.classList.remove('sidebar-hidden');
+      const sel = document.getElementById('themeSelect');
+      if (sel) sel.focus();
+    } else if (id === 'collapse') document.body.classList.toggle('sidebar-hidden');
+    else selectSection(id);
+  };
+});
+
+/* Mark everything in the current section/feed read, with undo. The
+   snapshot is the previous READ set; restoring it is exact. */
+document.getElementById('mark-all').addEventListener('click', async () => {
+  let entries = currentItems();
+  if (entries === null || (!STATE.current && STATE.section !== 'starred' &&
+      allFeedMetas().some(f => !STATE.feeds[f.file]))) {
+    await selectSection(STATE.section);
+    entries = currentItems() || [];
+  }
+  const keys = entries.map(e => itemKey(e.feed.file, e.it)).filter(k => !READ.has(k));
+  if (!keys.length) { flashNote('Nothing unread here'); return; }
+  const before = new Set(READ);
+  keys.forEach(k => READ.add(k));
+  saveSet(READ);
+  renderTree();
+  renderNews();
+  flashNote('Marked ' + keys.length + ' read', () => {
+    READ = before;
+    saveSet(READ);
+    renderTree();
+    renderNews();
+  });
+});
+
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closePanel();
+  const tag = (e.target.tagName || '').toLowerCase();
+  const typing = tag === 'input' || tag === 'select' || tag === 'textarea' || e.target.isContentEditable;
+  if (e.key === 'Escape') { closePanel(); return; }
+  if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  const rows = [...document.querySelectorAll('#news .art')];
+  const idx = rows.findIndex(r => r.classList.contains('selected'));
+  if (e.key === '/') { e.preventDefault(); document.getElementById('search').focus(); }
+  else if (e.key === 'D') document.body.classList.toggle('sidebar-hidden');
+  else if (e.key === 'j' || e.key === 'k') {
+    if (!rows.length) return;
+    e.preventDefault();
+    const next = e.key === 'j'
+      ? rows[Math.min(rows.length - 1, idx + 1)]
+      : rows[Math.max(0, idx - 1)];
+    if (next) { next.click(); next.scrollIntoView({ block: 'nearest' }); }
+  } else if ((e.key === 'f' || e.key === 'm' || e.key === 'v') && STATE.open) {
+    const feed = STATE.feeds[STATE.open.feedFile];
+    const it = feed && feed.items.find(i => itemKey(feed.file, i) === STATE.open.key);
+    if (!it) return;
+    if (e.key === 'f') toggleStar(feed, it);
+    else if (e.key === 'm') toggleRead(feed, it);
+    else if (/^https?:\\/\\//i.test(it.link || '')) window.open(it.link, '_blank', 'noopener');
+  }
 });
 
 let noteTimer = null;
-function flashNote(msg) {
+function flashNote(msg, undo) {
   const el = document.getElementById('gen-note');
   el.textContent = msg;
+  if (undo) {
+    const btn = document.createElement('button');
+    btn.textContent = 'Undo';
+    btn.onclick = () => { undo(); el.classList.remove('show'); };
+    el.appendChild(btn);
+  }
   el.classList.add('show');
   clearTimeout(noteTimer);
-  noteTimer = setTimeout(() => el.classList.remove('show'), 4000);
+  noteTimer = setTimeout(() => el.classList.remove('show'), undo ? 8000 : 4000);
 }
 document.getElementById('clear-read').addEventListener('click', () => {
   READ = new Set();
   saveSet(READ);
   renderTree();
-  if (STATE.current) renderNews();
+  renderNews();
   flashNote('All articles marked unread');
 });
 
@@ -1267,18 +1754,26 @@ async function boot(reload) {
     // Before rendering: a regenerated feed's items are all unread again.
     const reset = syncReadState(STATE.toc.flatMap(g => g.feeds));
     if (reload) STATE.feeds = {};
-    const first = STATE.toc[0] && STATE.toc[0].feeds[0];
-    if (reload || !STATE.current) STATE.current = first ? first.file : null;
     renderTree();
-    if (STATE.current) await selectFeed(STATE.current);
-    else news.innerHTML = '<div class="empty" role="status">No feeds found.' +
-      (ADAPTER.emptyHint ? '<br>' + h(ADAPTER.emptyHint) : '') + '</div>';
+    if (!allFeedMetas().length) {
+      news.innerHTML = '<div class="empty" role="status">No feeds found.' +
+        (ADAPTER.emptyHint ? '<br>' + h(ADAPTER.emptyHint) : '') + '</div>';
+    } else if (STATE.current) {
+      await selectFeed(STATE.current);
+    } else {
+      // Newsfeed is home, Inoreader-style; a refresh stays where you were.
+      await selectSection(STATE.section || 'newsfeed');
+    }
     if (reset) flashNote(reset + ' feed' + (reset === 1 ? '' : 's') + ' regenerated — read state reset');
   } catch (e) {
     news.innerHTML = '<div class="error" role="alert">Could not load the feed list. ' + h(e.message) + '<br>Use Refresh feeds to try again.</div>';
   }
 }
 __THEME_PICKER_JS__
+applyTextSize();
+if (window.matchMedia('(max-width: 640px)').matches) {
+  document.body.classList.add('sidebar-hidden');
+}
 boot(false);
 </script>
 </body>
