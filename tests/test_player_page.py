@@ -1350,7 +1350,7 @@ class TestNxshaServer:
 
 class TestPlayerThemes:
     """The theme picker: five palettes behind data-theme, persisted, with
-    Dark (a step darker than the old chrome) as the dark default."""
+    Catppuccin Mocha as the default regardless of the system scheme."""
 
     THEMES = ("dark", "midnight", "slate", "catppuccin", "light")
 
@@ -1362,7 +1362,8 @@ class TestPlayerThemes:
         page = self._page()
         for theme in self.THEMES:
             assert f':root[data-theme="{theme}"]' in page, theme
-            assert f'<option value="{theme}">' in page, theme
+            assert f'<option value="{theme}"' in page, theme
+        assert '<option value="catppuccin" selected>' in page
         assert 'id="themeSelect"' in page
         assert 'for="themeSelect"' in page
 
@@ -1386,10 +1387,11 @@ class TestPlayerThemes:
 @requires_chromium
 class TestPlayerThemesInBrowser:
     def test_the_choice_persists_across_reloads(self, page):
-        # Headless Chromium reports a light system scheme; pin dark so the
-        # first-visit default under test is Dark, not Light.
-        page.emulate_media(color_scheme="dark")
+        # First visit defaults to Catppuccin even on a light system scheme.
+        page.emulate_media(color_scheme="light")
         _open(page, MOVIE)
+        assert page.evaluate("document.documentElement.dataset.theme") == "catppuccin"
+        page.select_option("#themeSelect", "dark")
         assert page.evaluate("document.documentElement.dataset.theme") == "dark"
         page.select_option("#themeSelect", "catppuccin")
         assert page.evaluate("document.documentElement.dataset.theme") == "catppuccin"
@@ -1403,13 +1405,13 @@ class TestPlayerThemesInBrowser:
         )
         assert chrome_top == "#181825"
 
-    def test_a_bogus_stored_theme_falls_back_to_dark(self, page):
+    def test_a_bogus_stored_theme_falls_back_to_catppuccin(self, page):
         page.emulate_media(color_scheme="dark")
         _open(page, MOVIE)
         page.evaluate("localStorage.setItem('rss-player-theme', 'neon')")
         page.reload(wait_until="domcontentloaded")
         page.wait_for_selector("#externalLinks > *")
-        assert page.evaluate("document.documentElement.dataset.theme") == "dark"
+        assert page.evaluate("document.documentElement.dataset.theme") == "catppuccin"
 
 
 class TestPlayerAccessibility:
@@ -1447,10 +1449,13 @@ class TestPlayerAccessibility:
         assert 'aria-label="Episode navigation"' in page
         assert 'aria-controls="setupPanel"' in page
 
-    def test_focus_light_scheme_and_mobile_layout(self):
+    def test_focus_light_theme_and_mobile_layout(self):
         page = self._page()
         assert ":focus-visible" in page
-        assert "@media (prefers-color-scheme: light)" in page
+        # Light is a picker theme now, not a system-scheme media query:
+        # Catppuccin is the default whatever the system scheme says.
+        assert ':root[data-theme="light"]' in page
+        assert "@media (prefers-color-scheme: light)" not in page
         assert "@media (max-width: 640px)" in page
         assert "@media (prefers-reduced-motion: reduce)" in page
 
