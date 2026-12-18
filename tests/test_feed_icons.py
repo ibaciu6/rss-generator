@@ -134,3 +134,26 @@ class TestResolveIconsCache:
     def test_skip_env(self, tmp_path, monkeypatch):
         monkeypatch.setenv("RSS_READER_SKIP_ICONS", "1")
         assert gr.resolve_icons(tmp_path / "manifest.json") == {}
+
+
+class TestGenerateReaderDoesNotFetchForTmpDirs:
+    def test_tmp_generation_skips_icon_fetch(self, tmp_path, monkeypatch):
+        feeds = tmp_path / "feeds"
+        feeds.mkdir()
+        (feeds / "a.xml").write_text(
+            '<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>'
+            "<item><title>i</title><link>https://e.com/1</link></item>"
+            "</channel></rss>",
+            encoding="utf-8",
+        )
+        monkeypatch.setattr(
+            gr, "fetch_icon",
+            lambda url: (_ for _ in ()).throw(AssertionError("network in tests")),
+        )
+        gr.generate_reader(
+            feeds_dir=feeds,
+            output_file=tmp_path / "reader.html",
+            manifest_file=feeds / "manifest.json",
+        )
+        manifest = json.loads((feeds / "manifest.json").read_text(encoding="utf-8"))
+        assert manifest["folders"][0]["feeds"][0]["icon"] == ""

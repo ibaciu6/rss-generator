@@ -324,10 +324,17 @@ def resolve_icons(manifest_file: Path = MANIFEST_FILE) -> dict[str, str]:
     if fresh and cached:
         return cached
     icons = dict(cached)
-    for feed_file, url in site_urls(CONFIG_FILE).items():
-        fetched = fetch_icon(url)
-        if fetched:
-            icons[feed_file] = fetched
+    # Bounded parallel fetch: 57 sequential sites (some timing out at 6s)
+    # would add minutes to the hourly publish for decoration.
+    from concurrent.futures import ThreadPoolExecutor
+
+    urls = site_urls(CONFIG_FILE)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for feed_file, fetched in zip(
+            urls, pool.map(fetch_icon, urls.values()), strict=True
+        ):
+            if fetched:
+                icons[feed_file] = fetched
     return icons
 
 
@@ -383,7 +390,10 @@ def generate_reader(
         )
 
     write_meta_files(feeds_dir)
-    manifest = build_manifest(feeds_dir, icons=resolve_icons(manifest_file))
+    # Icon fetching is for the real publish only: a tmp feeds_dir (tests,
+    # previews) must not hit the network for 57 sites.
+    icons = resolve_icons(manifest_file) if feeds_dir == FEEDS_DIR else {}
+    manifest = build_manifest(feeds_dir, icons=icons)
     manifest_file.parent.mkdir(parents=True, exist_ok=True)
     manifest_file.write_text(
         json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
