@@ -40,9 +40,10 @@ Run:
 from __future__ import annotations
 
 import json
+import os
 import sys
 import xml.etree.ElementTree as ET
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -58,12 +59,16 @@ from local_reader import (
 # Imported by its package path, unlike the flat `local_reader` above: the
 # sys.path fix on line 43 only covers `scripts/`, and this module needs the repo
 # root (the same PYTHONPATH=. that generate_index.py already requires).
+from scripts.feed_icons import fetch_icon, site_urls
 from scripts.pages_gate import inject as inject_gate
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FEEDS_DIR = REPO_ROOT / "feeds"
 OUTPUT_FILE = REPO_ROOT / "reader.html"
 MANIFEST_FILE = FEEDS_DIR / "manifest.json"
+CONFIG_FILE = REPO_ROOT / "config" / "sites.yaml"
+# Icons are refetched at most weekly; the previous manifest is the cache.
+ICON_CACHE_MAX_AGE = timedelta(days=7)
 
 # Mirrors core/feed.py's content namespace, used for the article body.
 CONTENT_NS = "{http://purl.org/rss/1.0/modules/content/}encoded"
@@ -258,7 +263,7 @@ def _item_guids(path: Path) -> list[str]:
     return guids
 
 
-def build_manifest(feeds_dir: Path = FEEDS_DIR) -> dict:
+def build_manifest(feeds_dir: Path = FEEDS_DIR, icons: dict[str, str] | None = None) -> dict:
     """The sidebar TOC: one small request instead of parsing every feed."""
     folders: dict[str, list[dict]] = {}
     for path in sorted(feeds_dir.glob("*.xml")):
@@ -277,6 +282,9 @@ def build_manifest(feeds_dir: Path = FEEDS_DIR) -> dict:
                 "guids": feed["guids"],
                 "dates": feed["dates"],
                 "meta": f"reader/{path.stem}.json",
+                # Build-time favicon as a data URI ("" = letter tile).
+                # Inlined, never hotlinked: see scripts/feed_icons.py.
+                "icon": (icons or {}).get(path.name, ""),
             }
         )
     return {
@@ -286,6 +294,41 @@ def build_manifest(feeds_dir: Path = FEEDS_DIR) -> dict:
             for folder, feeds in sorted(folders.items(), key=lambda kv: kv[0])
         ],
     }
+
+
+def resolve_icons(manifest_file: Path = MANIFEST_FILE) -> dict[str, str]:
+    """feed_file -> icon data URI, cached in the previous manifest.
+
+    Fresh cache (< a week) is reused wholesale so the hourly publish does
+    not re-fetch 57 sites; a stale cache refetches, keeping the last good
+    icon per feed when a fetch fails (403 sites keep their tile or their
+    previous icon, never a broken image). RSS_READER_SKIP_ICONS=1 opts
+    out entirely (offline generation, tests).
+    """
+    if os.environ.get("RSS_READER_SKIP_ICONS") == "1":
+        return {}
+    cached: dict[str, str] = {}
+    fresh = False
+    try:
+        old = json.loads(manifest_file.read_text(encoding="utf-8"))
+        cached = {
+            f["file"]: f.get("icon", "")
+            for g in old.get("folders", [])
+            for f in g.get("feeds", [])
+            if f.get("icon")
+        }
+        stamp = datetime.strptime(old.get("generated", ""), "%Y-%m-%d %H:%M UTC")
+        fresh = datetime.now(UTC).replace(tzinfo=None) - stamp < ICON_CACHE_MAX_AGE
+    except Exception:
+        cached, fresh = {}, False
+    if fresh and cached:
+        return cached
+    icons = dict(cached)
+    for feed_file, url in site_urls(CONFIG_FILE).items():
+        fetched = fetch_icon(url)
+        if fetched:
+            icons[feed_file] = fetched
+    return icons
 
 
 def write_meta_files(feeds_dir: Path = FEEDS_DIR) -> int:
@@ -340,7 +383,7 @@ def generate_reader(
         )
 
     write_meta_files(feeds_dir)
-    manifest = build_manifest(feeds_dir)
+    manifest = build_manifest(feeds_dir, icons=resolve_icons(manifest_file))
     manifest_file.parent.mkdir(parents=True, exist_ok=True)
     manifest_file.write_text(
         json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
