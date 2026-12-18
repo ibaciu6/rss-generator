@@ -273,6 +273,7 @@ class TestManifest:
                     "guids",
                     "dates",
                     "meta",
+                    "icon",
                 }
 
     def test_carries_no_token(self, feeds: Path):
@@ -1157,18 +1158,36 @@ class TestMetaSplit:
 
 @requires_node
 class TestPhase2StateUnderNode:
-    def test_view_memory_round_trip_and_validation(self):
+    def test_view_prefs_are_global_and_sticky(self):
+        """Ionut's bug: Ultra on one feed reverted to Comfort on the next.
+
+        Layout/density/sort/group are one global preference: set them
+        anywhere, every feed/section (and a reload, i.e. re-reading
+        localStorage) sees the same values."""
         out = _run_node(_read_state_harness("""
-            saveView('feed:a.xml', {layout:'card',density:'ultra',sort:'oldest',group:'date'});
-            saveView('feed:b.xml', {layout:'bogus',density:'x',sort:'x',group:'x'});
-            console.log(JSON.stringify({a: viewFor('feed:a.xml'), b: viewFor('feed:b.xml'),
-              d: viewFor('section:today')}));
+            saveView({layout:'card',density:'ultra',sort:'oldest',group:'date'});
+            console.log(JSON.stringify({a: viewFor(), stored: store[VIEW_KEY]}));
         """))
         got = json.loads(out)
         assert got["a"] == {"layout": "card", "density": "ultra",
                             "sort": "oldest", "group": "date"}
-        assert got["b"]["layout"] == "magazine"
-        assert got["d"]["layout"] == "magazine"
+        assert json.loads(got["stored"]) == {"global": got["a"]}
+
+    def test_view_prefs_validate_and_migrate_legacy(self):
+        out = _run_node(_read_state_harness("""
+            saveView({layout:'bogus',density:'x',sort:'x',group:'x'});
+            const bad = viewFor();
+            localStorage.setItem(VIEW_KEY, JSON.stringify({
+              'feed:a.xml': {layout:'list',density:'compact',sort:'newest',group:'feed'},
+              'section:newsfeed': {layout:'card',density:'ultra',sort:'oldest',group:'date'}}));
+            console.log(JSON.stringify({bad, migrated: viewFor()}));
+        """))
+        got = json.loads(out)
+        assert got["bad"] == {"layout": "magazine", "density": "comfort",
+                              "sort": "newest", "group": "none"}
+        # Legacy per-context blob: the Newsfeed entry becomes the global.
+        assert got["migrated"]["density"] == "ultra"
+        assert got["migrated"]["layout"] == "card"
 
     def test_expiry_is_30_days(self):
         out = _run_node(_read_state_harness("""

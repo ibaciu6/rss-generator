@@ -355,24 +355,25 @@ class TestClientWiring:
         )
 
     def test_each_folder_draws_a_mark_all_as_read_control(self):
-        """The category checkmark sits on the folder toggle, gated the same
-        way, and stops its click so the folder does not collapse."""
+        """The category checkmark is its own button beside the folder name
+        (Phase 3: chevron, folder name and checkmark are separate buttons),
+        gated on the folder unread count."""
         tree = lr.HTML_PAGE[lr.HTML_PAGE.index("function renderTree"):]
         tree = tree[: tree.index("function loadFeedAny")]
         assert "markFolderRead(group)" in tree
-        assert "fU ? '<span class=\"mark-read\"" in tree, (
-            "the folder control must be gated on the folder unread count"
-        )
+        assert "if (fU) {" in tree
+        assert "folderMark.className = 'folder-mark'" in tree
 
     def test_the_mark_read_click_stops_before_the_row_open(self):
-        """The feed control sits inside the row <button>, so unless its click
-        is stopped it also fires selectFeed and the feed opens under the
-        cursor; the folder control has the same duty against collapse."""
+        """The feed checkmark sits inside the row <button>, so unless its
+        click is stopped it also fires selectFeed and the feed opens under
+        the cursor. The folder checkmark is a sibling button since Phase 3,
+        so it needs no stopPropagation -- and must not be nested back into
+        the folder button."""
         tree = lr.HTML_PAGE[lr.HTML_PAGE.index("function renderTree"):]
         tree = tree[: tree.index("function loadFeedAny")]
-        assert tree.count("e.stopPropagation()") == 2, (
-            "both checkmarks must stop their click before the row/toggle acts"
-        )
+        assert tree.count("e.stopPropagation()") == 1
+        assert "head.appendChild(folderMark)" in tree
 
     def test_marking_climbs_one_guid_ladder_for_feed_and_folder(self):
         """guidsFor is the single enumeration ladder both checkmarks climb: a
@@ -872,7 +873,7 @@ class TestPhase1Shell:
             'id="mark-all"', 'id="layout-select"', 'id="unread-only"',
             "localreader.starred", "STATE.section || 'newsfeed'",
             'class="star-btn', 'data-act="star"', 'data-act="toggle-read"',
-            'data-act="copy"', "e.key === 'j'", "e.key === 'D'",
+            'data-act="copy"', "key === 'j'", "key === 'd'",
         ):
             assert marker in page, marker
 
@@ -922,9 +923,9 @@ class TestPhase2Layouts:
             assert f'id="{el}"' in lr.HTML_PAGE
 
     def test_layout_keys_and_view_memory(self):
-        assert "LAYOUTS[Number(e.key) - 1]" in lr.HTML_PAGE
+        assert "LAYOUTS[Number(key) - 1]" in lr.HTML_PAGE
         assert "localreader.views" in lr.HTML_PAGE
-        assert "viewContext()" in lr.HTML_PAGE
+        assert "function viewFor()" in lr.HTML_PAGE  # global, not per-feed
 
     def test_scroll_tracking_and_expiry(self):
         assert "IntersectionObserver" in lr.HTML_PAGE
@@ -957,3 +958,83 @@ class TestOptionsMenu:
         assert "localreader.mode" in lr.HTML_PAGE
         assert "applyMode(storedMode())" in lr.HTML_PAGE
         assert "=== 'all' ? 'all' : 'unread'" in lr.HTML_PAGE
+
+
+class TestPhase3Polish:
+    """Phase 3: full keyboard set, help overlay, mobile nav/drawer/swipe,
+    favicons with letter-tile fallback."""
+
+    def test_keyboard_set_present(self):
+        page = lr.HTML_PAGE
+        for marker in (
+            "moveSelection(1)", "moveSelection(-1)", "advanceToNextFeed()",
+            "markRange('below')", "markRange('above')", "moveInTree(1)",
+            "gPendingUntil", "openHelp()", "key === '?'", "key === 'r'",
+            "key === 'A'", "key === 'o'", "key === 'n'", "key === 'p'",
+            "e.ctrlKey && (e.key === 'm'",
+        ):
+            assert marker in page, marker
+
+    def test_help_dialog_lists_shortcuts(self):
+        page = lr.HTML_PAGE
+        dialog = page[page.index('id="help-dialog"'):]
+        for marker in ("Keyboard shortcuts", "<kbd>j</kbd>", "<kbd>Space</kbd>",
+                       "<kbd>Shift</kbd>+<kbd>A</kbd>", 'id="close-help"'):
+            assert marker in dialog, marker
+
+    def test_mobile_bottom_nav_and_drawer(self):
+        page = lr.HTML_PAGE
+        assert 'id="bottom-nav"' in page
+        assert "safe-area-inset-bottom" in page
+        assert "position: fixed; left: 44px" in page  # sidebar drawer
+        assert "touchstart" in page and "touchend" in page  # swipe
+
+    def test_favicon_rendering_validates_data_uri(self):
+        page = lr.HTML_PAGE
+        assert "feedIconHtml(fmeta)" in page
+        assert "ICON_OK" in page
+        # Negative: only data:image may render; a manifest icon pointing
+        # at a remote URL must fall back to the letter tile.
+        assert "data:image" in page
+        assert "google.com/s2/favicons" not in page
+
+    def test_toc_carries_cached_icon(self, tmp_path, monkeypatch):
+        import json as _json
+
+        monkeypatch.setattr(lr, "FEEDS_DIR", tmp_path)
+        _feed(tmp_path / "a.xml")
+        (tmp_path / "manifest.json").write_text(
+            _json.dumps({"folders": [{"folder": "X", "feeds": [
+                {"file": "a.xml", "icon": "data:image/png;base64,AAAA"}]}]}),
+            encoding="utf-8",
+        )
+        entry = lr.build_toc()[0]["feeds"][0]
+        assert entry["icon"] == "data:image/png;base64,AAAA"
+
+    def test_toc_icon_empty_without_cache(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(lr, "FEEDS_DIR", tmp_path)
+        _feed(tmp_path / "a.xml")
+        assert lr.build_toc()[0]["feeds"][0]["icon"] == ""
+
+
+class TestFolderAggregate:
+    """Folder name opens the aggregated folder view; only the chevron
+    expands/collapses the tree (Ionut, after Inoreader)."""
+
+    def test_chevron_and_folder_are_separate_buttons(self):
+        page = lr.HTML_PAGE
+        assert "folder-chevron" in page
+        assert "toggle.onclick = () => selectFolder(group.folder)" in page
+        assert "chevron.onclick" in page
+        # Chevron handler must not navigate; folder handler must not toggle.
+        chev = page[page.index("chevron.onclick"):page.index("const toggle")]
+        assert "selectFolder" not in chev
+        assert "collapsed" in chev
+
+    def test_folder_aggregate_scoping(self):
+        page = lr.HTML_PAGE
+        assert "async function selectFolder(name)" in page
+        assert "STATE.folder" in page
+        assert "metaFolder(meta.file) !== STATE.folder" in page
+        # Mark-all from a folder view stays in the folder.
+        assert "if (STATE.folder) await selectFolder(STATE.folder)" in page

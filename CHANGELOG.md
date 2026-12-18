@@ -1,3 +1,35 @@
+# [2026-12-18] - Reader redesign, Phase 3: shortcuts, favicons, mobile
+
+- **Full keyboard set:** `j`/`k`/`n`/`p` and Space/Shift+Space move
+  through articles (Space at the end jumps to the next feed with
+  unread), `o`/Enter opens/closes, `m`/`f`/`v` mark/star/original,
+  Shift+A mark all, Shift+M / Ctrl+M mark below/above (with undo),
+  Shift+J/K walk the sidebar tree, `g` then `n`/`t`/`s` jumps to
+  Newsfeed/Today/Starred, `r` refresh, `d` sidebar, `+`/`-`/`0` text
+  size, and `?` opens a shortcuts help dialog (also in Options and on
+  the rail).
+- **Favicons:** fetched at generation time and inlined into
+  `feeds/manifest.json` as data URIs (cached there for a week; the
+  hourly publish does not refetch), so the sidebar shows real site
+  icons with the letter tile as fallback for sites that refuse the CI
+  address. No third-party favicon service is contacted by the reader.
+- **Mobile:** bottom navigation bar (Newsfeed/Today/Starred/Feeds/
+  Options, safe-area aware), the sidebar becomes a drawer instead of
+  squeezing the list, and swipe gestures mark read (right) / star
+  (left) on rows and close the open article (right).
+- **Folder view:** clicking a folder name lists every article from
+  that folder's feeds interleaved (like Newsfeed, scoped); only the
+  chevron expands/collapses the tree. Mark-all-read in a folder view
+  is scoped to the folder.
+- **View settings are global and sticky:** layout, density, sorting
+  and grouping are one persisted preference applied to every feed and
+  section (Phase 2 remembered them per feed, so Ultra reverted to
+  Comfort on the next feed). Existing per-feed values migrate.
+- Options gained text-size and column-width reset controls; focus
+  rings, aria labels/live notes and reduced-motion handling cover the
+  new controls. Themes, Catppuccin default, Unread default, the
+  password gate and article sanitisation are unchanged.
+
 # [2026-12-18] - Reader redesign, Phase 2: layouts, state, payload split
 
 - **Five article layouts** (List / Expanded / Column / Card / Magazine,
