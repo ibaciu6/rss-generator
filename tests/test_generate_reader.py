@@ -266,6 +266,7 @@ class TestManifest:
                     "file",
                     "name",
                     "title",
+                    "link",
                     "unread_count",
                     "item_count",
                     "guids",
