@@ -1,5 +1,11 @@
 # [2026-12-18] - Player themes
 
+- **The index and reader have the same themes.** The picker (Catppuccin
+  Mocha by default, Dark, Midnight, Slate, Light) now sits on the feed
+  index and in the reader sidebar too, sharing the player's saved choice,
+  so one pick applies on all three pages. Article code, tables and
+  captions follow the theme, and the password gate does too. Light is the
+  original cream palette.
 - **The player has themes.** A picker beside Setup offers Catppuccin
   (Mocha, the default), Dark (a step darker than the previous chrome),
   Midnight (near-black for OLED), Slate (blue-grey) and Light. The choice

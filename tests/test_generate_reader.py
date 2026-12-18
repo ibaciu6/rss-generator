@@ -76,9 +76,12 @@ def feeds(tmp_path: Path) -> Path:
 def _page_from(html: str) -> str:
     # IGNORECASE because tag names are: HTML is case-insensitive, so a future
     # <SCRIPT> must not turn the match silently empty.
-    match = re.search(r"<script>(.*?)</script>", html, re.S | re.I)
-    assert match, "the reader page must carry exactly one inline script"
-    return match.group(1)
+    # The head carries the theme script; the page script is the one with
+    # the adapter sentinels in it.
+    scripts = re.findall(r"<script>(.*?)</script>", html, re.S | re.I)
+    match = [script for script in scripts if ADAPTER_BEGIN in script]
+    assert len(match) == 1, "the reader page must carry one adapter script"
+    return match[0]
 
 
 def _sides(page: str) -> tuple[str, str]:

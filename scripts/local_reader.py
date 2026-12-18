@@ -27,6 +27,23 @@ from urllib.parse import urlparse
 
 import yaml
 
+try:
+    from scripts.page_themes import (
+        THEME_HEAD_SCRIPT,
+        THEME_PICKER_CSS,
+        THEME_PICKER_HTML,
+        THEME_PICKER_JS,
+        theme_css,
+    )
+except ImportError:  # run as scripts/local_reader.py, scripts/ is sys.path[0]
+    from page_themes import (  # type: ignore[no-redef]
+        THEME_HEAD_SCRIPT,
+        THEME_PICKER_CSS,
+        THEME_PICKER_HTML,
+        THEME_PICKER_JS,
+        theme_css,
+    )
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FEEDS_DIR = REPO_ROOT / "feeds"
 CONFIG_FILE = REPO_ROOT / "config" / "sites.yaml"
@@ -302,36 +319,24 @@ HTML_PAGE = """<!DOCTYPE html>
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
 <title>Feed Reader</title>
+__THEME_HEAD_SCRIPT__
 <style>
-  :root {
-    color-scheme: light dark;
-    --bg: #f5f1e8; --panel: #fffaf0; --text: #1f2933;
-    --muted: #52606d; --line: #d9cbb2; --accent: #9f3a16;
-    --accent-soft: #f7d7c8; --active: #1c6dd9;
-    --sidebar-w: 260px; --panel-w: 46%;
-    --head-h: 48px;
-    --unread: #c92a2a;
-    --focus: #0e5c8a;
-  }
-  /* Same warm palette as the index page, after dark. Article HTML keeps
-     its own colours; only the chrome and the panel ground follow. */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #171310; --panel: #221c16; --text: #f3ead9;
-      --muted: #cdbfa9; --line: #4d3f2e; --accent: #f2a97e;
-      --accent-soft: #3d2a1c; --active: #2f6fb4;
-      --unread: #ff8585; --focus: #8ecdf0;
-    }
-    .feed-item .unread { color: #2b0d0d; }
-    .art.dot { border-left-color: var(--unread); }
-    /* Article HTML often carries the source site's dark-on-white inline
-       colours; on the dark panel that is black text on near-black. */
-    .panel-desc :is(p, div, span, li, td, th, h1, h2, h3, h4) {
-      color: inherit !important; background-color: transparent !important;
-    }
+  /* Same five themes as the player/index (scripts/page_themes.py),
+     Catppuccin default; the choice is shared via localStorage. */
+__THEME_CSS__
+__THEME_PICKER_CSS__
+  :root { --sidebar-w: 260px; --panel-w: 46%; --head-h: 48px; }
+  .sidebar-foot { padding: 10px 16px; border-top: 1px solid var(--line); }
+  .sidebar-foot .theme-picker { font-size: 0.8rem; }
+  .sidebar-foot .theme-picker select { min-height: 36px; padding: 5px 8px; }
+  /* Article HTML often carries the source site's dark-on-white inline
+     colours; on a dark panel that is black text on near-black. Every
+     theme but Light is dark, so the override keys off that. */
+  :root:not([data-theme="light"]) .panel-desc :is(p, div, span, li, td, th, h1, h2, h3, h4) {
+    color: inherit !important; background-color: transparent !important;
   }
   .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  button:focus-visible, input:focus-visible, a:focus-visible, .art:focus-visible {
+  button:focus-visible, input:focus-visible, a:focus-visible, select:focus-visible, .art:focus-visible {
     outline: 3px solid var(--focus); outline-offset: -1px;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -431,10 +436,10 @@ HTML_PAGE = """<!DOCTYPE html>
     white-space: nowrap; overflow: hidden;
   }
   .feed-item:hover { background: var(--accent-soft); }
-  .feed-item.active { background: var(--active); color: #fff; }
+  .feed-item.active { background: var(--active); color: var(--active-text); }
   .feed-item .unread {
     min-width: 16px; height: 16px; padding: 0 4px; font-size: 0.68rem; line-height: 16px;
-    text-align: center; border-radius: 9px; background: var(--unread); color: #fff;
+    text-align: center; border-radius: 9px; background: var(--unread); color: var(--unread-text);
     flex-shrink: 0;
   }
   .feed-item.active .unread { background: rgba(255,255,255,0.25); }
@@ -467,12 +472,13 @@ HTML_PAGE = """<!DOCTYPE html>
     border: none; background: transparent; font-size: 0.78rem; padding: 5px 12px;
     cursor: pointer; font-family: inherit; color: var(--text);
   }
-  .seg button.on { background: var(--accent); color: var(--panel); font-weight: 700; }
+  .seg button.on { background: var(--btn-accent); color: var(--btn-text); font-weight: 700; }
   #search {
     flex: 1 1 auto; min-width: 0; max-width: 320px; font-size: 0.85rem;
     padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px;
     background: var(--bg); color: var(--text); font-family: inherit;
   }
+  input::placeholder { color: var(--muted); opacity: 1; }
   .toolbar .spacer { flex: 1 1 0; min-width: 0; }
   .btn {
     font-size: 0.78rem; padding: 5px 10px; border: 1px solid var(--line);
@@ -545,6 +551,13 @@ HTML_PAGE = """<!DOCTYPE html>
   .panel-desc { font-size: 0.9rem; line-height: 1.55; overflow-wrap: anywhere; }
   .panel-desc img { max-width: 100%; max-height: 380px; width: auto; height: auto; object-fit: contain; display: block; border-radius: 6px; margin: 8px 0; }
   .panel-desc a { color: var(--accent); }
+  .panel-desc :is(code, pre) { background: var(--accent-soft); color: var(--text); border-radius: 4px; }
+  .panel-desc code { padding: 1px 5px; font-size: 0.85em; }
+  .panel-desc pre { padding: 10px 12px; overflow-x: auto; }
+  .panel-desc pre code { padding: 0; background: transparent; }
+  .panel-desc table { border-collapse: collapse; max-width: 100%; }
+  .panel-desc :is(th, td) { border: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+  .panel-desc figcaption { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
   /* The panel used to style only img and a, so every other box in the article
      kept the browser's default margins. Two of those defaults are wrong here:
      figure and blockquote both default to `1em 40px`, which indented every
@@ -600,6 +613,7 @@ HTML_PAGE = """<!DOCTYPE html>
     </div>
   </div>
   <nav id="feed-tree" aria-label="Feeds"></nav>
+  <div class="sidebar-foot">__THEME_PICKER_HTML__</div>
 </aside>
 <div class="gutter" id="sidebar-gutter" role="separator" aria-orientation="vertical"
      aria-label="Resize feed sidebar" tabindex="0" title="Drag to resize · double-click to reset"></div>
@@ -1264,11 +1278,23 @@ async function boot(reload) {
     news.innerHTML = '<div class="error" role="alert">Could not load the feed list. ' + h(e.message) + '<br>Use Refresh feeds to try again.</div>';
   }
 }
+__THEME_PICKER_JS__
 boot(false);
 </script>
 </body>
 </html>
 """
+
+
+# Theme blocks come from scripts/page_themes.py, shared with the index (and
+# matching the player); placeholders keep HTML_PAGE a plain literal above.
+HTML_PAGE = (
+    HTML_PAGE.replace("__THEME_HEAD_SCRIPT__", THEME_HEAD_SCRIPT)
+    .replace("__THEME_CSS__", theme_css(indent="  "))
+    .replace("__THEME_PICKER_CSS__", THEME_PICKER_CSS)
+    .replace("__THEME_PICKER_HTML__", THEME_PICKER_HTML)
+    .replace("__THEME_PICKER_JS__", THEME_PICKER_JS)
+)
 
 
 class Handler(BaseHTTPRequestHandler):
