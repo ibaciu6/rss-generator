@@ -355,24 +355,25 @@ class TestClientWiring:
         )
 
     def test_each_folder_draws_a_mark_all_as_read_control(self):
-        """The category checkmark sits on the folder toggle, gated the same
-        way, and stops its click so the folder does not collapse."""
+        """The category checkmark is its own button beside the folder name
+        (Phase 3: chevron, folder name and checkmark are separate buttons),
+        gated on the folder unread count."""
         tree = lr.HTML_PAGE[lr.HTML_PAGE.index("function renderTree"):]
         tree = tree[: tree.index("function loadFeedAny")]
         assert "markFolderRead(group)" in tree
-        assert "fU ? '<span class=\"mark-read\"" in tree, (
-            "the folder control must be gated on the folder unread count"
-        )
+        assert "if (fU) {" in tree
+        assert "folderMark.className = 'folder-mark'" in tree
 
     def test_the_mark_read_click_stops_before_the_row_open(self):
-        """The feed control sits inside the row <button>, so unless its click
-        is stopped it also fires selectFeed and the feed opens under the
-        cursor; the folder control has the same duty against collapse."""
+        """The feed checkmark sits inside the row <button>, so unless its
+        click is stopped it also fires selectFeed and the feed opens under
+        the cursor. The folder checkmark is a sibling button since Phase 3,
+        so it needs no stopPropagation -- and must not be nested back into
+        the folder button."""
         tree = lr.HTML_PAGE[lr.HTML_PAGE.index("function renderTree"):]
         tree = tree[: tree.index("function loadFeedAny")]
-        assert tree.count("e.stopPropagation()") == 2, (
-            "both checkmarks must stop their click before the row/toggle acts"
-        )
+        assert tree.count("e.stopPropagation()") == 1
+        assert "head.appendChild(folderMark)" in tree
 
     def test_marking_climbs_one_guid_ladder_for_feed_and_folder(self):
         """guidsFor is the single enumeration ladder both checkmarks climb: a
