@@ -37,6 +37,7 @@ from scripts.generate_reader import (
     build_page,
     generate_reader,
     swap_adapter,
+    write_meta_files,
 )
 
 FEED_A = (
@@ -270,6 +271,8 @@ class TestManifest:
                     "unread_count",
                     "item_count",
                     "guids",
+                    "dates",
+                    "meta",
                 }
 
     def test_carries_no_token(self, feeds: Path):
@@ -1127,3 +1130,78 @@ class TestStaticAdapterPlainTextIsInert:
         <img onerror> while merely computing a snippet."""
         assert "document.createElement('template')" in STATIC_ADAPTER
         assert "createElement('div')" not in STATIC_ADAPTER.split("function plainText")[1]
+
+
+class TestMetaSplit:
+    def test_meta_files_carry_no_bodies(self, feeds: Path):
+        total = write_meta_files(feeds)
+        meta = json.loads((feeds / "reader" / "alpha.json").read_text(encoding="utf-8"))
+        assert total > 0
+        assert meta["item_count"] == 2
+        assert all("desc_html" not in i for i in meta["items"])
+        assert meta["items"][0]["snippet"]
+
+    def test_stale_meta_files_are_removed(self, feeds: Path):
+        write_meta_files(feeds)
+        (feeds / "reader" / "gone.json").write_text("{}", encoding="utf-8")
+        write_meta_files(feeds)
+        assert not (feeds / "reader" / "gone.json").exists()
+
+    def test_manifest_dates_parallel_guids(self, feeds: Path):
+        entries = [f for g in build_manifest(feeds)["folders"] for f in g["feeds"]]
+        alpha = next(e for e in entries if e["file"] == "alpha.xml")
+        assert alpha["meta"] == "reader/alpha.json"
+        assert len(alpha["dates"]) == len(alpha["guids"]) == 2
+        assert alpha["dates"][0].startswith("2025-12-03")
+
+
+@requires_node
+class TestPhase2StateUnderNode:
+    def test_view_memory_round_trip_and_validation(self):
+        out = _run_node(_read_state_harness("""
+            saveView('feed:a.xml', {layout:'card',density:'ultra',sort:'oldest',group:'date'});
+            saveView('feed:b.xml', {layout:'bogus',density:'x',sort:'x',group:'x'});
+            console.log(JSON.stringify({a: viewFor('feed:a.xml'), b: viewFor('feed:b.xml'),
+              d: viewFor('section:today')}));
+        """))
+        got = json.loads(out)
+        assert got["a"] == {"layout": "card", "density": "ultra",
+                            "sort": "oldest", "group": "date"}
+        assert got["b"]["layout"] == "magazine"
+        assert got["d"]["layout"] == "magazine"
+
+    def test_expiry_is_30_days(self):
+        out = _run_node(_read_state_harness("""
+            const now = Date.parse('2026-12-18T00:00:00');
+            console.log(JSON.stringify({
+              old: isExpiredDate('2026-11-01 00:00', now),
+              fresh: isExpiredDate('2026-12-01 00:00', now),
+              none: isExpiredDate('', now)}));
+        """))
+        assert json.loads(out) == {"old": True, "fresh": False, "none": False}
+
+    def test_export_import_merges_and_rejects_junk(self):
+        out = _run_node(_read_state_harness("""
+            READ.add('a.xml::g1'); STARRED.add('a.xml::g2');
+            const snap = exportState();
+            READ.clear(); STARRED.clear();
+            const merged = importState(snap);
+            let threw = false;
+            try { importState('nope'); } catch (e) { threw = true; }
+            importState({read: ['junk', 42, 'b.xml::g9'], starred: null});
+            console.log(JSON.stringify({merged, threw, marks: marks(),
+              stars: [...STARRED]}));
+        """))
+        got = json.loads(out)
+        assert got["merged"] == {"read": 1, "starred": 1}
+        assert got["threw"] is True
+        assert got["marks"] == ["a.xml::g1", "b.xml::g9"]
+        assert got["stars"] == ["a.xml::g2"]
+
+    def test_starred_pruned_with_read(self):
+        out = _run_node(_read_state_harness("""
+            STARRED.add(guidKey('a.xml', 'gone')); saveStars();
+            syncReadState([feed('a.xml', undefined, ['g1'])]);
+            console.log(JSON.stringify([...STARRED]));
+        """))
+        assert json.loads(out) == []

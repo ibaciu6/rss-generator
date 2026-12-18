@@ -164,6 +164,8 @@ def parse_feed(path: Path, *, with_items: bool = True) -> dict:
     # through to the return, and an unbound local there raises
     # UnboundLocalError instead of reporting the feed as empty.
     item_count = 0
+    guids: list[str] = []
+    dates: list[str] = []
     try:
         size = path.stat().st_size
         if size > MAX_FEED_BYTES:
@@ -190,9 +192,20 @@ def parse_feed(path: Path, *, with_items: bool = True) -> dict:
                     feed_desc = el.text.strip()
         for item in channel.findall("item"):
             if not with_items:
-                # The TOC only needs a count. Skipping the per-item work matters:
-                # 1208 items across 73 feeds, one body 471KB, ~2s per page load.
+                # The TOC needs count + guid/date lists (unread counts, Today
+                # count and 30-day expiry without loading bodies). Skipping
+                # the body work matters: 1208 items, one body 471KB.
                 item_count += 1
+                g = item.find("guid")
+                lnk = item.find("link")
+                ttl = item.find("title")
+                guids.append(
+                    (g.text.strip() if g is not None and g.text else "")
+                    or (lnk.text.strip() if lnk is not None and lnk.text else "")
+                    or (ttl.text.strip() if ttl is not None and ttl.text else "")
+                )
+                pub = item.find("pubDate")
+                dates.append(_feed_date(pub.text) if pub is not None and pub.text else "")
                 continue
 
             def _txt(name: str, _item=item) -> str:
@@ -240,6 +253,8 @@ def parse_feed(path: Path, *, with_items: bool = True) -> dict:
         "description": feed_desc,
         "items": items,
         "item_count": item_count or len(items),
+        "guids": guids or [i["guid"] or i["link"] or i["title"] for i in items],
+        "dates": dates or [i["date"] for i in items],
     }
 
 
@@ -330,6 +345,8 @@ def build_toc() -> list[dict]:
                 "link": feed["link"],
                 "unread_count": feed["item_count"],
                 "item_count": feed["item_count"],
+                "guids": feed["guids"],
+                "dates": feed["dates"],
                 "token": feed_token(path),
             }
         )
@@ -735,6 +752,46 @@ __THEME_PICKER_CSS__
   .panel-desc :is(figure.alignright, .alignright) :is(img, a) { margin-left: auto; margin-right: 0; }
   #gen-note { font-size: 0.75rem; color: var(--muted); opacity: 0; transition: opacity .25s; white-space: nowrap; }
   #gen-note.show { opacity: 1; }
+  /* Phase 2: layouts, density, grouping */
+  .toolbar select { font-size: 0.78rem; padding: 5px 6px; border: 1px solid var(--line);
+    border-radius: 6px; background: var(--bg); color: var(--text); font-family: inherit; flex-shrink: 0; }
+  .group-head { font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--muted); padding: 14px 10px 4px; }
+  .art .inline-body { display: none; margin-top: 10px; }
+  #news.layout-list .art.expanded .inline-body,
+  #news.layout-expanded .art .inline-body { display: block; }
+  #news.layout-list .art .snippet, #news.layout-column .art .snippet,
+  #news.layout-column .art .thumb, #news.layout-column .art .thumb-tile,
+  #news.layout-list .art .thumb, #news.layout-list .art .thumb-tile { display: none; }
+  #news.layout-column .art { padding-top: 5px; padding-bottom: 5px; }
+  #news.layout-card { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px; align-content: start; }
+  #news.layout-card .art { flex-direction: column; border: 1px solid var(--line);
+    border-radius: 12px; padding: 0 0 10px; overflow: hidden; height: 248px; }
+  #news.layout-card .art .thumb, #news.layout-card .art .thumb-tile {
+    order: -1; width: 100%; height: 120px; flex-basis: 120px; border-radius: 0; }
+  #news.layout-card .art .bd { padding: 0 12px; flex: none; }
+  #news.layout-card .art .thumb, #news.layout-card .art .thumb-tile { flex: none; }
+  #news.layout-card .dot-mark { display: none; }
+  #news.layout-card .group-head, #news.layout-card .show-more { grid-column: 1 / -1; }
+  #news.layout-expanded .art { display: block; padding: 18px 10px; }
+  #news.layout-expanded .art .thumb, #news.layout-expanded .art .thumb-tile { display: none; }
+  #news.layout-expanded .art .title { font-size: 1.15rem; white-space: normal; }
+  #news.density-compact .art { padding-top: 4px; padding-bottom: 4px; }
+  #news.density-compact .art .snippet { -webkit-line-clamp: 1; }
+  #news.density-ultra .art { padding-top: 2px; padding-bottom: 2px; }
+  #news.density-ultra .art .snippet, #news.density-ultra .art .meta .src { display: none; }
+  #news.density-ultra .art .thumb, #news.density-ultra .art .thumb-tile { height: 36px; flex-basis: 48px; width: 48px; }
+  body.layout-single #panel, body.layout-single #panel-gutter { display: none; }
+  body.layout-card #panel.open { position: fixed; right: 0; top: 0; bottom: 0; z-index: 20;
+    width: min(640px, 92vw); flex: none; box-shadow: 0 0 60px rgba(0,0,0,0.35); }
+  body.layout-card #panel:not(.open) { display: none; }
+  body.layout-card #panel-gutter { display: none; }
+  .sidebar-foot .state-btns { display: flex; gap: 6px; }
+  .sidebar-foot .state-btns .btn { flex: 1; }
+  @media (max-width: 1400px) {
+    .toolbar { flex-wrap: wrap; height: auto; min-height: var(--head-h); flex-basis: auto; padding-top: 6px; padding-bottom: 6px; }
+  }
 </style>
 </head>
 <body>
@@ -759,6 +816,12 @@ __THEME_PICKER_CSS__
   <nav id="feed-tree" aria-label="Feeds"></nav>
   <div class="sidebar-foot">
     <label class="unread-only"><input type="checkbox" id="unread-only"> Only feeds with unread</label>
+    <label class="unread-only"><input type="checkbox" id="scroll-mark"> Mark read on scroll</label>
+    <div class="state-btns">
+      <button class="btn" id="export-state" title="Download read/starred state as JSON">Export state</button>
+      <button class="btn" id="import-state" title="Import read/starred state JSON (merged)">Import</button>
+      <input type="file" id="import-file" accept="application/json" hidden>
+    </div>
     __THEME_PICKER_HTML__
   </div>
 </aside>
@@ -776,13 +839,37 @@ __THEME_PICKER_CSS__
     <span id="gen-note" role="status" aria-live="polite"></span>
     <div class="spacer"></div>
     <button class="btn" id="mark-all" title="Mark everything in this section as read">✓ Mark all read</button>
+    <label class="visually-hidden" for="mark-age">Mark read older than</label>
+    <select id="mark-age" title="Mark-all age filter">
+      <option value="0" selected>all ages</option>
+      <option value="1">older than 1d</option>
+      <option value="3">older than 3d</option>
+      <option value="7">older than 7d</option>
+    </select>
     <label class="visually-hidden" for="layout-select">Article layout</label>
-    <select id="layout-select" title="Article layout">
-      <option value="magazine" selected>▤ Magazine</option>
-      <option value="list" disabled>List (Phase 2)</option>
-      <option value="expanded" disabled>Expanded (Phase 2)</option>
-      <option value="column" disabled>Column (Phase 2)</option>
-      <option value="card" disabled>Card (Phase 2)</option>
+    <select id="layout-select" title="Article layout (keys 1-5)">
+      <option value="list">1 List</option>
+      <option value="expanded">2 Expanded</option>
+      <option value="column">3 Column</option>
+      <option value="card">4 Card</option>
+      <option value="magazine" selected>5 Magazine</option>
+    </select>
+    <label class="visually-hidden" for="density-select">Density</label>
+    <select id="density-select" title="Density">
+      <option value="comfort" selected>Comfort</option>
+      <option value="compact">Compact</option>
+      <option value="ultra">Ultra</option>
+    </select>
+    <label class="visually-hidden" for="sort-select">Sorting</label>
+    <select id="sort-select" title="Sorting">
+      <option value="newest" selected>Newest</option>
+      <option value="oldest">Oldest</option>
+    </select>
+    <label class="visually-hidden" for="group-select">Grouping</label>
+    <select id="group-select" title="Grouping">
+      <option value="none" selected>No grouping</option>
+      <option value="date">By date</option>
+      <option value="feed">By feed</option>
     </select>
     <button class="btn" id="clear-read" title="Mark every article unread">Reset read</button>
     <button class="btn" id="refresh" title="Refresh feeds" aria-label="Refresh feeds">↻</button>
@@ -798,6 +885,7 @@ __THEME_PICKER_CSS__
 const STATE = {
   toc: null, mode: 'unread', query: '', current: null, section: 'newsfeed',
   feeds: {}, art: {}, open: null, limit: 200, unreadOnly: false,
+  layout: 'magazine', density: 'comfort', sort: 'newest', group: 'none',
 };
 const SECTIONS = [
   { id: 'newsfeed', label: 'Newsfeed', icon: '▦' },
@@ -833,9 +921,17 @@ const ADAPTER = {
     return (await r.json()).folders;
   },
   async feed(file) {
-    const r = await fetch('api?feed=' + encodeURIComponent(file));
+    const r = await fetch('api?feed=' + encodeURIComponent(file) + '&meta=1');
     if (!r.ok) throw new Error('feed ' + file + ' failed');
     return r.json();
+  },
+  async body(file, item) {
+    const r = await fetch('api?feed=' + encodeURIComponent(file));
+    if (!r.ok) throw new Error('feed ' + file + ' failed');
+    const full = await r.json();
+    const hit = (full.items || []).find(i =>
+      (i.guid || i.link || i.title) === (item.guid || item.link || item.title));
+    return hit ? hit.desc_html : '';
   },
 };
 /* ADAPTER:END */
@@ -858,6 +954,62 @@ function seenMap() { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '
 function saveSeen(m) { try { localStorage.setItem(SEEN_KEY, JSON.stringify(m)); } catch (e) {} }
 
 function guidKey(feedFile, guid) { return feedFile + '::' + guid; }
+
+const LAYOUTS = ['list', 'expanded', 'column', 'card', 'magazine'];
+/* Per-feed/section view memory + density/sort/group, one JSON blob. */
+const VIEW_KEY = 'localreader.views';
+const VIEW_DEFAULTS = { layout: 'magazine', density: 'comfort', sort: 'newest', group: 'none' };
+function loadViews() {
+  try { return JSON.parse(localStorage.getItem(VIEW_KEY) || '{}') || {}; }
+  catch (e) { return {}; }
+}
+function viewFor(context) {
+  const v = loadViews()[context] || {};
+  return {
+    layout: LAYOUTS.includes(v.layout) ? v.layout : VIEW_DEFAULTS.layout,
+    density: ['comfort', 'compact', 'ultra'].includes(v.density) ? v.density : 'comfort',
+    sort: v.sort === 'oldest' ? 'oldest' : 'newest',
+    group: ['date', 'feed'].includes(v.group) ? v.group : 'none',
+  };
+}
+function saveView(context, view) {
+  const all = loadViews();
+  all[context] = view;
+  try { localStorage.setItem(VIEW_KEY, JSON.stringify(all)); } catch (e) {}
+}
+const SCROLL_KEY = 'localreader.scrollmark';
+function scrollMarkPref() {
+  try { const v = localStorage.getItem(SCROLL_KEY); return v === null ? null : v === '1'; }
+  catch (e) { return null; }
+}
+/* Unread expiry: articles older than 30 days count as read (Inoreader
+   semantics) without polluting READ, so All still shows them. */
+const EXPIRY_DAYS = 30;
+function isExpiredDate(dateStr, nowMs) {
+  if (!dateStr) return false;
+  const t = Date.parse(String(dateStr).replace(' ', 'T'));
+  if (Number.isNaN(t)) return false;
+  return (nowMs || Date.now()) - t > EXPIRY_DAYS * 86400000;
+}
+function exportState() {
+  return {
+    version: 1, exported: new Date().toISOString(),
+    read: [...READ], starred: [...STARRED], views: loadViews(),
+  };
+}
+function importState(data) {
+  if (!data || typeof data !== 'object') throw new Error('not a state file');
+  const clean = (arr) => Array.isArray(arr)
+    ? arr.filter(k => typeof k === 'string' && k.includes('::')) : [];
+  clean(data.read).forEach(k => READ.add(k));
+  clean(data.starred).forEach(k => STARRED.add(k));
+  if (data.views && typeof data.views === 'object') {
+    const merged = { ...loadViews(), ...data.views };
+    try { localStorage.setItem(VIEW_KEY, JSON.stringify(merged)); } catch (e) {}
+  }
+  saveSet(READ); saveStars();
+  return { read: READ.size, starred: STARRED.size };
+}
 function feedOfKey(k) { const i = k.indexOf('::'); return i < 0 ? '' : k.slice(0, i); }
 
 /* Reconcile stored read state with the feed list the backend just returned.
@@ -905,6 +1057,16 @@ function syncReadState(feeds) {
     READ = next;
     saveSet(READ);
   }
+  const starPruned = [...STARRED].filter(k => {
+    const file = feedOfKey(k);
+    if (!live.has(file)) return true;
+    const guids = known.get(file);
+    return guids ? !guids.has(k.slice(file.length + 2)) : false;
+  });
+  if (starPruned.length) {
+    starPruned.forEach(k => STARRED.delete(k));
+    saveStars();
+  }
   // A missing or empty token means "no usable build stamp" -- keep the marks.
   // Falsiness, not `== null`: a backend that emits "" is saying it cannot
   // stamp, and reading that as a changed build would wipe read state.
@@ -940,10 +1102,13 @@ function h(s) {
   return d.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 function countUnread(feed) {
-  return feed.items.filter(i => !READ.has(guidKey(feed.file, i.guid || i.link || i.title))).length;
+  return feed.items.filter(i => !READ.has(guidKey(feed.file, i.guid || i.link || i.title)) &&
+    !isExpiredDate(i.date)).length;
 }
 function feedItems(feed) {
-  return feed.items.map(i => ({ ...i, read: READ.has(guidKey(feed.file, i.guid || i.link || i.title)) }));
+  return feed.items.map(i => ({ ...i,
+    expired: isExpiredDate(i.date),
+    read: READ.has(guidKey(feed.file, i.guid || i.link || i.title)) || isExpiredDate(i.date) }));
 }
 function itemKey(feedFile, it) { return guidKey(feedFile, it.guid || it.link || it.title); }
 function isStarred(feedFile, it) { return STARRED.has(itemKey(feedFile, it)); }
@@ -976,6 +1141,24 @@ function relTime(dateStr) {
 }
 function allFeedMetas() { return STATE.toc ? STATE.toc.flatMap(g => g.feeds) : []; }
 function metaFor(file) { return allFeedMetas().find(f => f.file === file) || null; }
+function viewContext() {
+  return STATE.current ? 'feed:' + STATE.current : 'section:' + STATE.section;
+}
+function applyView() {
+  const v = viewFor(viewContext());
+  STATE.layout = v.layout; STATE.density = v.density;
+  STATE.sort = v.sort; STATE.group = v.group;
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+  set('layout-select', v.layout); set('density-select', v.density);
+  set('sort-select', v.sort); set('group-select', v.group);
+  const pref = scrollMarkPref();
+  const box = document.getElementById('scroll-mark');
+  if (box) box.checked = pref === null ? v.layout === 'expanded' : pref;
+}
+function persistView() {
+  saveView(viewContext(), { layout: STATE.layout, density: STATE.density,
+    sort: STATE.sort, group: STATE.group });
+}
 function sectionLabel() {
   if (STATE.current) {
     const m = metaFor(STATE.current);
@@ -1000,7 +1183,10 @@ function unreadFor(fmeta) {
   if (loaded) return countUnread(loaded);
   if (fmeta.guids) {
     let n = 0;
-    for (const g of fmeta.guids) if (!READ.has(guidKey(fmeta.file, g))) n++;
+    fmeta.guids.forEach((g, idx) => {
+      const date = fmeta.dates ? fmeta.dates[idx] : '';
+      if (!READ.has(guidKey(fmeta.file, g)) && !isExpiredDate(date)) n++;
+    });
     return n;
   }
   return fmeta.unread_count;
@@ -1010,7 +1196,17 @@ function renderSections(totalUnread) {
   const nav = document.getElementById('sections');
   if (!nav) return;
   nav.innerHTML = '';
-  const counts = { newsfeed: totalUnread, today: '', starred: STARRED.size || '' };
+  const _now = new Date(); const todayStr = _now.getFullYear() + '-' + String(_now.getMonth()+1).padStart(2,'0') + '-' + String(_now.getDate()).padStart(2,'0');
+  let todayCount = 0;
+  for (const f of allFeedMetas()) {
+    if (f.guids && f.dates) {
+      f.guids.forEach((g, idx) => {
+        if ((f.dates[idx] || '').startsWith(todayStr) &&
+            !READ.has(guidKey(f.file, g))) todayCount++;
+      });
+    }
+  }
+  const counts = { newsfeed: totalUnread, today: todayCount || '', starred: STARRED.size || '' };
   for (const sec of SECTIONS) {
     const btn = document.createElement('button');
     const active = !STATE.current && STATE.section === sec.id;
@@ -1096,6 +1292,7 @@ async function loadFeedAny(file) {
 
 async function selectFeed(file) {
   STATE.current = file;
+  applyView();
   STATE.limit = 200;
   const news = document.getElementById('news');
   if (!STATE.feeds[file]) news.innerHTML = '<div class="loader" role="status">Loading…</div>';
@@ -1140,6 +1337,7 @@ async function loadMany(files) {
 async function selectSection(id) {
   STATE.section = id;
   STATE.current = null;
+  applyView();
   STATE.limit = 200;
   renderTree();
   const news = document.getElementById('news');
@@ -1177,7 +1375,15 @@ function currentItems() {
         entries.push({ feed, it });
       }
     }
-    entries.sort((a, b) => (b.it.date || '').localeCompare(a.it.date || ''));
+  }
+  entries.sort((a, b) => STATE.sort === 'oldest'
+    ? (a.it.date || '').localeCompare(b.it.date || '')
+    : (b.it.date || '').localeCompare(a.it.date || ''));
+  if (STATE.group === 'feed') {
+    entries.sort((a, b) => (a.feed.name || '').localeCompare(b.feed.name || '') ||
+      (STATE.sort === 'oldest'
+        ? (a.it.date || '').localeCompare(b.it.date || '')
+        : (b.it.date || '').localeCompare(a.it.date || '')));
   }
   if (STATE.mode === 'unread' && STATE.section !== 'starred') {
     entries = entries.filter(e => !e.it.read);
@@ -1191,9 +1397,29 @@ function currentItems() {
 }
 
 /* ---------- news list ---------- */
+let scrollObserver = null;
+function groupLabel(entry) {
+  if (STATE.group === 'feed') return entry.feed.name || entry.feed.file;
+  if (STATE.group !== 'date') return '';
+  const d = (entry.it.date || '').slice(0, 10);
+  if (!d) return 'Undated';
+  const now = new Date();
+  const fmt = (dt) => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') +
+    '-' + String(dt.getDate()).padStart(2, '0');
+  if (d === fmt(now)) return 'Today';
+  if (d === fmt(new Date(now - 86400000))) return 'Yesterday';
+  if (Date.now() - Date.parse(d) < 7 * 86400000) return 'This week';
+  if (Date.now() - Date.parse(d) < 30 * 86400000) return 'This month';
+  return 'Older';
+}
 function renderNews() {
   const news = document.getElementById('news');
+  const keepScroll = news.scrollTop;
   const entries = currentItems();
+  news.className = 'layout-' + STATE.layout + ' density-' + STATE.density;
+  document.body.classList.toggle('layout-single',
+    STATE.layout === 'list' || STATE.layout === 'expanded');
+  document.body.classList.toggle('layout-card', STATE.layout === 'card');
   if (entries === null) { news.innerHTML = '<div class="loader" role="status">Loading…</div>'; return; }
   if (!entries.length) {
     const msg = STATE.section === 'starred' && !STATE.current
@@ -1204,8 +1430,17 @@ function renderNews() {
     return;
   }
   news.innerHTML = '';
-  for (const { feed, it } of entries.slice(0, STATE.limit)) {
-    news.appendChild(articleRow(feed, it));
+  let lastGroup = null;
+  for (const entry of entries.slice(0, STATE.limit)) {
+    const label = groupLabel(entry);
+    if (label && label !== lastGroup) {
+      lastGroup = label;
+      const head = document.createElement('div');
+      head.className = 'group-head';
+      head.textContent = label;
+      news.appendChild(head);
+    }
+    news.appendChild(articleRow(entry.feed, entry.it));
   }
   if (entries.length > STATE.limit) {
     const more = document.createElement('button');
@@ -1214,6 +1449,60 @@ function renderNews() {
     more.onclick = () => { STATE.limit += 200; renderNews(); };
     news.appendChild(more);
   }
+  news.scrollTop = keepScroll;
+  setupScrollTracking(news);
+  if (STATE.layout === 'expanded') {
+    news.querySelectorAll('.art .inline-body').forEach(el => fillInline(el));
+  }
+}
+
+/* Scroll tracking: an article scrolled past the top of the list is read.
+   Expanded defaults on; the sidebar toggle overrides for every layout. */
+function setupScrollTracking(news) {
+  if (scrollObserver) scrollObserver.disconnect();
+  const pref = scrollMarkPref();
+  const enabled = pref === null ? STATE.layout === 'expanded' : pref;
+  if (!enabled || typeof IntersectionObserver === 'undefined') return;
+  const seen = new WeakSet();
+  scrollObserver = new IntersectionObserver((records) => {
+    for (const rec of records) {
+      if (rec.isIntersecting) { seen.add(rec.target); continue; }
+      if (seen.has(rec.target) && rec.boundingClientRect.bottom < rec.rootBounds.top + 4) {
+        const key = rec.target.dataset.key;
+        if (key && !READ.has(key)) {
+          READ.add(key); saveSet(READ);
+          rec.target.classList.add('visited'); rec.target.classList.remove('dot');
+          renderTree();
+        }
+      }
+    }
+  }, { root: news, threshold: 0 });
+  news.querySelectorAll('.art').forEach(row => scrollObserver.observe(row));
+}
+
+async function ensureBody(feed, it) {
+  if (it.desc_html) return it.desc_html;
+  const cached = (STATE.feeds[feed.file] || {}).items || [];
+  const hit = cached.find(i => itemKey(feed.file, i) === itemKey(feed.file, it));
+  if (hit && hit.desc_html) { it.desc_html = hit.desc_html; return hit.desc_html; }
+  const html = await ADAPTER.body(feed.file, it);
+  it.desc_html = html || '';
+  if (hit) hit.desc_html = it.desc_html;
+  return it.desc_html;
+}
+async function fillInline(el) {
+  const row = el.closest('.art');
+  if (!row || el.dataset.filled) return;
+  el.dataset.filled = '1';
+  el.innerHTML = '<div class="panel-desc">' + h(row.dataset.snippet || '') + '</div>';
+  try {
+    const feed = STATE.feeds[row.dataset.feed];
+    const it = feed && feed.items.find(i => itemKey(feed.file, i) === row.dataset.key);
+    if (!it) return;
+    const body = await ensureBody(feed, it);
+    el.innerHTML = '<div class="panel-desc">' +
+      (body ? safeDescHtml(body) : h(it.snippet || '')) + '</div>';
+  } catch (e) { /* snippet stays */ }
 }
 
 function articleRow(feed, it) {
@@ -1221,6 +1510,8 @@ function articleRow(feed, it) {
   const starred = isStarred(feed.file, it);
   row.className = 'art' + (it.read ? ' visited' : ' dot');
   row.dataset.key = itemKey(feed.file, it);
+  row.dataset.feed = feed.file;
+  row.dataset.snippet = it.snippet || '';
   row.tabIndex = 0;
   row.setAttribute('role', 'button');
   row.setAttribute('aria-label', it.title + (it.read ? '' : ' (unread)'));
@@ -1239,6 +1530,7 @@ function articleRow(feed, it) {
           'aria-label="' + (starred ? 'Unstar' : 'Star') + ' article" aria-pressed="' + starred + '">' +
           (starred ? '★' : '☆') + '</button>' +
       '</div>' +
+      '<div class="inline-body"></div>' +
     '</div>' + thumb;
   const img = row.querySelector('img.thumb');
   if (img) img.addEventListener('error', () => { img.replaceWith(tileNode(source)); });
@@ -1249,7 +1541,16 @@ function articleRow(feed, it) {
     row.classList.add('selected');
     STATE.open = { feedFile: feed.file, key: itemKey(feed.file, it) };
     markRead(feed, it, row);
-    openPanel(feed, it);
+    if (STATE.layout === 'list') {
+      const was = row.classList.contains('expanded');
+      document.querySelectorAll('#news .art.expanded').forEach(r => r.classList.remove('expanded'));
+      if (!was) {
+        row.classList.add('expanded');
+        fillInline(row.querySelector('.inline-body'));
+      }
+    } else if (STATE.layout !== 'expanded') {
+      openPanel(feed, it);
+    }
   };
   row.onclick = open;
   row.onkeydown = (e) => {
@@ -1509,7 +1810,7 @@ function openPanel(feed, it) {
       '<button class="btn" data-act="smaller" aria-label="Smaller article text">A−</button>' +
       '<button class="btn" data-act="bigger" aria-label="Larger article text">A+</button>' +
     '</div>' +
-    '<div class="panel-desc">' + (it.desc_html ? safeDescHtml(it.desc_html) : h(it.snippet)) + '</div>' +
+    '<div class="panel-desc" data-body>' + (it.desc_html ? safeDescHtml(it.desc_html) : h(it.snippet)) + '</div>' +
     '</div>';
   panel.querySelector('[data-act="star"]').onclick = () => toggleStar(feed, it);
   panel.querySelector('[data-act="toggle-read"]').onclick = () => toggleRead(feed, it);
@@ -1521,6 +1822,14 @@ function openPanel(feed, it) {
   panel.querySelector('[data-act="bigger"]').onclick = () => bumpTextSize(1);
   panel.classList.add('open');
   panel.scrollTop = 0;
+  if (!it.desc_html) {
+    ensureBody(feed, it).then(body => {
+      if (STATE.open && STATE.open.key === key && body) {
+        const el = panel.querySelector('[data-body]');
+        if (el) el.innerHTML = safeDescHtml(body);
+      }
+    }).catch(() => {});
+  }
 }
 
 function toggleRead(feed, it) {
@@ -1547,6 +1856,42 @@ document.getElementById('search').addEventListener('input', (e) => {
   STATE.query = e.target.value; STATE.limit = 200; renderNews();
 });
 document.getElementById('refresh').addEventListener('click', () => boot(true));
+for (const [id, field] of [['layout-select', 'layout'], ['density-select', 'density'],
+                           ['sort-select', 'sort'], ['group-select', 'group']]) {
+  document.getElementById(id).addEventListener('change', (e) => {
+    STATE[field] = e.target.value;
+    persistView();
+    if (field === 'layout') applyView();
+    renderNews();
+  });
+}
+document.getElementById('scroll-mark').addEventListener('change', (e) => {
+  try { localStorage.setItem(SCROLL_KEY, e.target.checked ? '1' : '0'); } catch (err) {}
+  renderNews();
+});
+document.getElementById('export-state').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(exportState(), null, 2)],
+    { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'reader-state.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  flashNote('State exported');
+});
+document.getElementById('import-state').addEventListener('click', () =>
+  document.getElementById('import-file').click());
+document.getElementById('import-file').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const merged = importState(JSON.parse(await file.text()));
+    if (STATE.toc) syncReadState(allFeedMetas());
+    applyView(); renderTree(); renderNews();
+    flashNote('Imported: ' + merged.read + ' read, ' + merged.starred + ' starred');
+  } catch (err) { flashNote('Import failed: ' + (err.message || 'bad file')); }
+  e.target.value = '';
+});
 document.getElementById('unread-only').addEventListener('change', (e) => {
   STATE.unreadOnly = e.target.checked;
   renderTree();
@@ -1573,7 +1918,11 @@ document.getElementById('mark-all').addEventListener('click', async () => {
     await selectSection(STATE.section);
     entries = currentItems() || [];
   }
-  const keys = entries.map(e => itemKey(e.feed.file, e.it)).filter(k => !READ.has(k));
+  const ageDays = parseInt(document.getElementById('mark-age').value, 10) || 0;
+  const keys = entries
+    .filter(e => !ageDays || (e.it.date &&
+      Date.now() - Date.parse(e.it.date.replace(' ', 'T')) > ageDays * 86400000))
+    .map(e => itemKey(e.feed.file, e.it)).filter(k => !READ.has(k));
   if (!keys.length) { flashNote('Nothing unread here'); return; }
   const before = new Set(READ);
   keys.forEach(k => READ.add(k));
@@ -1595,7 +1944,12 @@ document.addEventListener('keydown', (e) => {
   if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
   const rows = [...document.querySelectorAll('#news .art')];
   const idx = rows.findIndex(r => r.classList.contains('selected'));
-  if (e.key === '/') { e.preventDefault(); document.getElementById('search').focus(); }
+  if (['1', '2', '3', '4', '5'].includes(e.key) && !e.shiftKey) {
+    STATE.layout = LAYOUTS[Number(e.key) - 1];
+    persistView(); applyView(); renderNews();
+  } else if (e.key === '!' || e.key === '@') {
+    document.getElementById(e.key === '!' ? 'mode-unread' : 'mode-all').click();
+  } else if (e.key === '/') { e.preventDefault(); document.getElementById('search').focus(); }
   else if (e.key === 'D') document.body.classList.toggle('sidebar-hidden');
   else if (e.key === 'j' || e.key === 'k') {
     if (!rows.length) return;
@@ -1854,7 +2208,15 @@ class Handler(BaseHTTPRequestHandler):
         if path is None:
             self._send(404, "application/json", json.dumps({"error": "feed not found"}))
             return
-        self._send(200, "application/json", json.dumps(parse_feed(path)))
+        feed = parse_feed(path)
+        if qs.get("meta", [None])[0] == "1":
+            # Metadata only: bodies are fetched per article via body(), so
+            # Newsfeed first-open is not the whole 14 MB of feed XML.
+            feed = {**feed, "items": [
+                {k: v for k, v in item.items() if k != "desc_html"}
+                for item in feed["items"]
+            ]}
+        self._send(200, "application/json", json.dumps(feed))
 
     def _send(self, code: int, ctype: str, body: str) -> None:
         data = body.encode("utf-8")

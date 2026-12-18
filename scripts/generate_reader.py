@@ -10,9 +10,14 @@ only, so this script renders the *same* page with its data layer replaced:
   which is swapped for a browser-side implementation, and the password gate the
   *published* page carries (``scripts/pages_gate.py``; the local reader is not
   gated -- it is not public, and neither is the password).
-- ``feeds/manifest.json`` -- the sidebar table of contents: folders, feed names
-  and item counts, so the tree renders from one small request instead of
-  parsing 17 MB of XML up front.
+- ``feeds/manifest.json`` -- the sidebar table of contents: folders, feed names,
+  item counts, guids and dates, so the tree (and Today/expiry counts) renders
+  from one small request instead of parsing 14 MB of XML up front.
+- ``feeds/reader/<feed>.json`` -- per-feed article *metadata* (title, snippet,
+  thumbnail, date; no bodies). Newsfeed/Today/Starred load these instead of
+  every feed's XML; a body is fetched from the feed XML only when an article
+  is opened. The Pages artifact copies all of ``feeds/``, so no workflow
+  change is needed to publish them.
 
 The static adapter fetches ``feeds/<file>.xml`` on demand from
 raw.githubusercontent.com and parses it with the browser's own DOMParser.
@@ -80,9 +85,26 @@ const ADAPTER = {
     if (!r.ok) throw new Error('manifest.json failed (HTTP ' + r.status + ')');
     return (await r.json()).folders;
   },
-  /* Parse the published feed in the browser. Only ever called for a feed the
-     reader actually opens -- the full set is ~17 MB. */
+  /* Metadata first: feeds/reader/<feed>.json carries everything the list
+     needs without article bodies, so Newsfeed first-open is ~1 MB of JSON
+     instead of ~14 MB of XML. Bodies load per article via body(). A meta
+     404 (older deploy) falls back to parsing the XML whole. */
   async feed(file) {
+    const stem = file.replace(/\\.xml$/, '');
+    const r = await fetch('feeds/reader/' + encodeURIComponent(stem) + '.json',
+      { cache: 'no-store' });
+    if (r.ok) return r.json();
+    return this._feedXml(file);
+  },
+  async body(file, item) {
+    const full = await this._feedXml(file);
+    const hit = full.items.find(i =>
+      (i.guid || i.link || i.title) === (item.guid || item.link || item.title));
+    return hit ? hit.desc_html : '';
+  },
+  _xmlCache: {},
+  async _feedXml(file) {
+    if (this._xmlCache[file]) return this._xmlCache[file];
     const r = await fetch(RAW_FEED_BASE + encodeURIComponent(file), { cache: 'no-store' });
     if (!r.ok) throw new Error('feed ' + file + ' failed (HTTP ' + r.status + ')');
     const doc = new DOMParser().parseFromString(await r.text(), 'application/xml');
@@ -121,11 +143,10 @@ const ADAPTER = {
         desc_html: desc.trim(),
         snippet: bodyText.slice(0, 320),
         thumb: thumbOf(desc),
-        words: bodyText ? bodyText.split(/\\s+/).length : 0,
+        words: bodyText ? bodyText.split(/\s+/).length : 0,
         tags: boldLabels(desc),
       });
     }
-    // Sort items by date, newest first
     feed.items.sort((a, b) => {
       if (!a.date && !b.date) return 0;
       if (!a.date) return 1;
@@ -133,6 +154,7 @@ const ADAPTER = {
       return new Date(b.date) - new Date(a.date);
     });
     feed.item_count = feed.items.length;
+    this._xmlCache[file] = feed;
     return feed;
   },
 };
@@ -250,8 +272,11 @@ def build_manifest(feeds_dir: Path = FEEDS_DIR) -> dict:
                 "unread_count": feed["item_count"],
                 "item_count": feed["item_count"],
                 # No `token` on purpose -- see the module docstring. `guids` is
-                # what lets the page prune read state without wiping it.
-                "guids": _item_guids(path),
+                # what lets the page prune read state without wiping it;
+                # `dates` (parallel) drives Today + 30-day expiry counts.
+                "guids": feed["guids"],
+                "dates": feed["dates"],
+                "meta": f"reader/{path.stem}.json",
             }
         )
     return {
@@ -261,6 +286,36 @@ def build_manifest(feeds_dir: Path = FEEDS_DIR) -> dict:
             for folder, feeds in sorted(folders.items(), key=lambda kv: kv[0])
         ],
     }
+
+
+def write_meta_files(feeds_dir: Path = FEEDS_DIR) -> int:
+    """Per-feed metadata JSON under feeds/reader/, bodies stripped.
+
+    Returns total metadata bytes. Stale meta files for feeds that no longer
+    exist are removed so Pages does not keep serving dead sections.
+    """
+    meta_dir = feeds_dir / "reader"
+    meta_dir.mkdir(parents=True, exist_ok=True)
+    live = set()
+    total = 0
+    for path in sorted(feeds_dir.glob("*.xml")):
+        feed = parse_feed(path)
+        meta = {
+            **{k: feed[k] for k in ("file", "name", "folder", "title", "link",
+                                     "description", "item_count")},
+            "items": [
+                {k: v for k, v in item.items() if k != "desc_html"}
+                for item in feed["items"]
+            ],
+        }
+        raw = json.dumps(meta, ensure_ascii=False, separators=(",", ":"))
+        (meta_dir / f"{path.stem}.json").write_text(raw, encoding="utf-8")
+        live.add(f"{path.stem}.json")
+        total += len(raw.encode("utf-8"))
+    for stale in meta_dir.glob("*.json"):
+        if stale.name not in live:
+            stale.unlink()
+    return total
 
 
 def build_page() -> str:
@@ -284,6 +339,7 @@ def generate_reader(
             f"PYTHONPATH=. python3 scripts/generate_feeds.py)"
         )
 
+    write_meta_files(feeds_dir)
     manifest = build_manifest(feeds_dir)
     manifest_file.parent.mkdir(parents=True, exist_ok=True)
     manifest_file.write_text(

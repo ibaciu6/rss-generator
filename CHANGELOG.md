@@ -1,3 +1,17 @@
+# [2026-12-18] - Reader redesign, Phase 2: layouts, state, payload split
+
+- **Five article layouts** (List / Expanded / Column / Card / Magazine,
+  keys 1-5), remembered per feed/section along with density
+  (Comfort/Compact/Ultra), sorting (newest/oldest) and grouping
+  (none/by date/by feed). Scroll-tracking read marking (Expanded default,
+  sidebar toggle overrides), 30-day unread expiry, mark-all age filter,
+  read/starred state export/import JSON (merge), and starred pruning.
+- **Payload split:** the static reader loads per-feed metadata JSON
+  (`feeds/reader/<feed>.json`, ~1.1 MB total, gitignored like the manifest)
+  for Newsfeed/Today/Starred instead of ~14 MB of feed XML; article bodies
+  fetch on open. The manifest carries item dates for the Today count and
+  expiry. Star toggling no longer shifts the list scroll position.
+
 # [2026-12-18] - Reader redesign, Phase 1: Inoreader-style shell
 
 - **The reader got an Inoreader-style shell.** Icon rail (Newsfeed /
