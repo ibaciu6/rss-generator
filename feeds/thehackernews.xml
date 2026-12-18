@@ -8,166 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 04:33:24 +0000</lastBuildDate>
-    <pubDate>Fri, 18 Dec 2026 04:33:24 +0000</pubDate>
+    <lastBuildDate>Fri, 18 Dec 2026 06:41:11 +0000</lastBuildDate>
+    <pubDate>Fri, 18 Dec 2026 06:41:11 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses (2026)</title>
-      <link>https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html</link>
-      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiN4tkekO8jaS3jwHrsY-hNnexOc4ue0Ow8k5Na_smjVcf4yDMwdirS_EDFfX-MxwKIQDB_MmFWM7_dK-RuA4djeLOe7KWHkI2I-f8fDz70cLxwdPM0soO4t1f_RXJYdAJtzaifq186n9wJFlfGimey1BRttpNWlVAu1tcXRgzpG5Xmx8jAJdtMgaMMZiCT/s1600/apple-ips.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiN4tkekO8jaS3jwHrsY-hNnexOc4ue0Ow8k5Na_smjVcf4yDMwdirS_EDFfX-MxwKIQDB_MmFWM7_dK-RuA4djeLOe7KWHkI2I-f8fDz70cLxwdPM0soO4t1f_RXJYdAJtzaifq186n9wJFlfGimey1BRttpNWlVAu1tcXRgzpG5Xmx8jAJdtMgaMMZiCT/s1600/apple-ips.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;Apple has reintroduced the &lt;a href="https://thehackernews.com/2026/08/webkit-proxy-bypasses-can-expose-real.html" rel="noopener noreferrer" target="_blank"&gt;iCloud Private Relay IP address leak bug&lt;/a&gt; with the latest release of iOS.&lt;/p&gt;
-&lt;p&gt;The iPhone maker, on Monday, &lt;a href="https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/" rel="noopener noreferrer" target="_blank"&gt;shipped iOS 27.3&lt;/a&gt; with &lt;a href="https://support.apple.com/en-us/150141" rel="noopener noreferrer" target="_blank"&gt;numerous security fixes&lt;/a&gt;, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new &lt;a href="https://support.apple.com/en-us/149195" rel="noopener noreferrer" target="_blank"&gt;Global Privacy Control option&lt;/a&gt; that allows the browser to ask websites users visit not to sell or share their personal information.&lt;/p&gt;
-&lt;p&gt;Unfortunately, the update has also brought back a bug that Apple addressed with the release of iOS 26.6.1 and macOS 26.6.2 earlier this August, and remained so until iOS 27.2.1.&lt;/p&gt;
-&lt;p&gt;Security researchers Talal Haj Bakry and Tommy Mysk have &lt;a href="https://x.com/mysk_co/status/2132572645149270119" rel="noopener noreferrer" target="_blank"&gt;described&lt;/a&gt; the situation as a "regression" that causes iCloud Private Relay to leak a device's real IP address through WebTransport.&lt;/p&gt;
-
-&lt;p&gt;iCloud Private Relay is designed to limit IP address-based tracking on Apple devices. Bundled as part of the iCloud+ subscription, the feature makes use of two separate relays so that no single party, including Apple, can link a user's IP address to a website they visit.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;In August, the researchers &lt;a href="https://thehackernews.com/2026/08/webkit-proxy-bypasses-can-expose-real.html" rel="noopener noreferrer" target="_blank"&gt;flagged&lt;/a&gt; three different ways through which a user's real IP address is leaked even when iCloud Private Relay was enabled: DNS prefetching, WebAuthn Related Origin Requests, and &lt;a href="https://developer.mozilla.org/en-US/docs/Web/API/WebTransport" rel="noopener noreferrer" target="_blank"&gt;WebTransport&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The WebKit information disclosure issue, assigned the CVE identifier CVE-2026-65352 (CVSS score: 4.3), was subsequently addressed by Cupertino with improved state management.&lt;/p&gt;
-&lt;p&gt;"A website may be able to determine a user's IP address with Private Relay turned on," Apple &lt;a href="https://support.apple.com/en-us/148282" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in an update to its release notes for iOS 26.6.1 and iPadOS 26.6.1 on September 14, 2026.&lt;/p&gt;
-&lt;p&gt;The security researchers, in an X post &lt;a href="https://x.com/mysk_co/status/2132572645149270119" rel="noopener noreferrer" target="_blank"&gt;published&lt;/a&gt; following the official release of iOS 27.3, noted major changes to WebTransport in WebKit, as part of which Apple appears to have revived the bug.&lt;/p&gt;
-&lt;p&gt;"Prior to these changes, WebTransport bypassed proxy configurations entirely and leaked the device's real IP address in iOS Tor browsers and Psylo," the researchers said.&lt;/p&gt;
-&lt;p&gt;"In iOS 27.3, WebTransport now respects the proxy configuration and will only establish a connection if a compatible HTTP/3 proxy server is available. Otherwise, the connection fails rather than bypassing the proxy."&lt;/p&gt;
-
-&lt;p&gt;Haj Bakry and Mysk have theorized that some of the commits that were made to address the original Private Relay leaks may not have been incorporated into the code branch that introduced these WebTransport proxy changes.&lt;/p&gt;
-&lt;p&gt;The Hacker News has contacted Apple for comment, and we will update the story if we hear back. Until an official patch is released, the primary mitigation to counter the IP address leak is to enable &lt;a href="https://support.apple.com/en-us/105120" rel="noopener noreferrer" target="_blank"&gt;Lockdown Mode&lt;/a&gt;, which disables WebTransport entirely, thereby rendering the attack ineffective.&lt;/p&gt;</description>
-      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiN4tkekO8jaS3jwHrsY-hNnexOc4ue0Ow8k5Na_smjVcf4yDMwdirS_EDFfX-MxwKIQDB_MmFWM7_dK-RuA4djeLOe7KWHkI2I-f8fDz70cLxwdPM0soO4t1f_RXJYdAJtzaifq186n9wJFlfGimey1BRttpNWlVAu1tcXRgzpG5Xmx8jAJdtMgaMMZiCT/s1600/apple-ips.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiN4tkekO8jaS3jwHrsY-hNnexOc4ue0Ow8k5Na_smjVcf4yDMwdirS_EDFfX-MxwKIQDB_MmFWM7_dK-RuA4djeLOe7KWHkI2I-f8fDz70cLxwdPM0soO4t1f_RXJYdAJtzaifq186n9wJFlfGimey1BRttpNWlVAu1tcXRgzpG5Xmx8jAJdtMgaMMZiCT/s1600/apple-ips.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;Apple has reintroduced the &lt;a href="https://thehackernews.com/2026/08/webkit-proxy-bypasses-can-expose-real.html" rel="noopener noreferrer" target="_blank"&gt;iCloud Private Relay IP address leak bug&lt;/a&gt; with the latest release of iOS.&lt;/p&gt;
-&lt;p&gt;The iPhone maker, on Monday, &lt;a href="https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/" rel="noopener noreferrer" target="_blank"&gt;shipped iOS 27.3&lt;/a&gt; with &lt;a href="https://support.apple.com/en-us/150141" rel="noopener noreferrer" target="_blank"&gt;numerous security fixes&lt;/a&gt;, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new &lt;a href="https://support.apple.com/en-us/149195" rel="noopener noreferrer" target="_blank"&gt;Global Privacy Control option&lt;/a&gt; that allows the browser to ask websites users visit not to sell or share their personal information.&lt;/p&gt;
-&lt;p&gt;Unfortunately, the update has also brought back a bug that Apple addressed with the release of iOS 26.6.1 and macOS 26.6.2 earlier this August, and remained so until iOS 27.2.1.&lt;/p&gt;
-&lt;p&gt;Security researchers Talal Haj Bakry and Tommy Mysk have &lt;a href="https://x.com/mysk_co/status/2132572645149270119" rel="noopener noreferrer" target="_blank"&gt;described&lt;/a&gt; the situation as a "regression" that causes iCloud Private Relay to leak a device's real IP address through WebTransport.&lt;/p&gt;
-
-&lt;p&gt;iCloud Private Relay is designed to limit IP address-based tracking on Apple devices. Bundled as part of the iCloud+ subscription, the feature makes use of two separate relays so that no single party, including Apple, can link a user's IP address to a website they visit.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;In August, the researchers &lt;a href="https://thehackernews.com/2026/08/webkit-proxy-bypasses-can-expose-real.html" rel="noopener noreferrer" target="_blank"&gt;flagged&lt;/a&gt; three different ways through which a user's real IP address is leaked even when iCloud Private Relay was enabled: DNS prefetching, WebAuthn Related Origin Requests, and &lt;a href="https://developer.mozilla.org/en-US/docs/Web/API/WebTransport" rel="noopener noreferrer" target="_blank"&gt;WebTransport&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The WebKit information disclosure issue, assigned the CVE identifier CVE-2026-65352 (CVSS score: 4.3), was subsequently addressed by Cupertino with improved state management.&lt;/p&gt;
-&lt;p&gt;"A website may be able to determine a user's IP address with Private Relay turned on," Apple &lt;a href="https://support.apple.com/en-us/148282" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in an update to its release notes for iOS 26.6.1 and iPadOS 26.6.1 on September 14, 2026.&lt;/p&gt;
-&lt;p&gt;The security researchers, in an X post &lt;a href="https://x.com/mysk_co/status/2132572645149270119" rel="noopener noreferrer" target="_blank"&gt;published&lt;/a&gt; following the official release of iOS 27.3, noted major changes to WebTransport in WebKit, as part of which Apple appears to have revived the bug.&lt;/p&gt;
-&lt;p&gt;"Prior to these changes, WebTransport bypassed proxy configurations entirely and leaked the device's real IP address in iOS Tor browsers and Psylo," the researchers said.&lt;/p&gt;
-&lt;p&gt;"In iOS 27.3, WebTransport now respects the proxy configuration and will only establish a connection if a compatible HTTP/3 proxy server is available. Otherwise, the connection fails rather than bypassing the proxy."&lt;/p&gt;
-
-&lt;p&gt;Haj Bakry and Mysk have theorized that some of the commits that were made to address the original Private Relay leaks may not have been incorporated into the code branch that introduced these WebTransport proxy changes.&lt;/p&gt;
-&lt;p&gt;The Hacker News has contacted Apple for comment, and we will update the story if we hear back. Until an official patch is released, the primary mitigation to counter the IP address leak is to enable &lt;a href="https://support.apple.com/en-us/105120" rel="noopener noreferrer" target="_blank"&gt;Lockdown Mode&lt;/a&gt;, which disables WebTransport entirely, thereby rendering the attack ineffective.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 15 Dec 2026 19:57:17 +0530</pubDate>
-    </item>
-    <item>
-      <title>Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That Held 103 BTC (2026)</title>
-      <link>https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html</link>
-      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2twyvoA5J5un4Ux9nHdaa2Bgok-JKxSBV-X19OY1_6Z4rxQVCtUH_lJarI6_j2DOW4o89zORemDpGy_8eT93lVuZjSqWy8bLSJqeSJz-s3ikhgjWbMJMS7qbPj_jmTkWi3pjkA8EVakhpDjrUIy5DebSXm_c3zHtjOQOLDl7HLARwO7_IXfvwKCmNlI0/s1600/bitcoin-taproot.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2twyvoA5J5un4Ux9nHdaa2Bgok-JKxSBV-X19OY1_6Z4rxQVCtUH_lJarI6_j2DOW4o89zORemDpGy_8eT93lVuZjSqWy8bLSJqeSJz-s3ikhgjWbMJMS7qbPj_jmTkWi3pjkA8EVakhpDjrUIy5DebSXm_c3zHtjOQOLDl7HLARwO7_IXfvwKCmNlI0/s1600/bitcoin-taproot.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;Signatures generated by unidentified signing software carried a hidden pattern that allowed researchers to work out 678 Bitcoin Taproot private keys, according to a study dated late last week.&lt;/p&gt;
-&lt;p&gt;Those keys held about 102.83 BTC in August, and each key alone is sufficient to move any Bitcoin it holds. The researchers never used the keys, and they are not publishing them or the addresses they belong to.&lt;/p&gt;
-&lt;p&gt;Hardware wallet maker &lt;strong&gt;Ledger &lt;/strong&gt;&lt;a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html" rel="noopener noreferrer" target="_blank"&gt;released fixes&lt;/a&gt; late last week for a flaw that could allow an attacker to derive Taproot private keys from public signatures.&lt;/p&gt;
-&lt;p&gt;Neither the study nor the technical report the company published today mentions the other, and neither says whether any of the 678 keys came from the company's devices.&lt;/p&gt;
-&lt;p&gt;Bitcoin signatures use a one-time secret number, called a &lt;strong&gt;nonce&lt;/strong&gt;, that must stay unpredictable. If part of the nonce follows a fixed pattern, enough signatures from a single key can reveal that key.&lt;/p&gt;
-&lt;p&gt;Taproot's signing standard, &lt;strong&gt;BIP340&lt;/strong&gt;, describes a way of making nonces that should prevent such a pattern, the researchers say. The cause appears to be software that did not follow the standard correctly.&lt;/p&gt;
-&lt;p&gt;The six researchers work at Fraunhofer SIT, Ruhr University Bochum and other German institutions. For their &lt;a href="https://arxiv.org/abs/2612.18307" rel="noopener noreferrer" target="_blank"&gt;research paper&lt;/a&gt;, they examined nearly 310 million Taproot signatures. No earlier study had measured Taproot signatures at this scale, they say.&lt;/p&gt;
-&lt;p&gt;In 202,103 signatures made by the 678 keys since 2022, the lowest 6 bits of the nonce were all zero. About 52 such signatures were enough to recover a key, and the researchers checked each recovered key against its public key to rule out mistakes.&lt;/p&gt;
-&lt;p&gt;Across the whole study, which covered nearly 10.7 billion signatures from seven sources, the researchers recovered 410,566 private keys. Most were empty, single-use keys on the Cardano blockchain. The 678 Taproot keys held 98% of the funds controlled by all recovered keys at the end of each data set.&lt;/p&gt;
-
-&lt;p&gt;The paper is on the arXiv preprint site, and the researchers say it has been accepted at NDSS 2027, a security conference. They have not published the signatures or keys they worked from.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;Many owners cannot be warned, the researchers say, because crypto wallets do not reveal who owns them.&lt;/p&gt;
-&lt;p&gt;They traced three addresses from the wider study to crypto exchanges. One large exchange closed two of their reports as duplicates, and the funds were still in those wallets when the paper was written. They reached the third owner through a business partner.&lt;/p&gt;
-&lt;p&gt;Funds worth millions of dollars were still at risk in wallets in use at that time, according to the researchers. The paper does not say how much of that sat with the 678 Taproot keys, and it reports no theft from them.&lt;/p&gt;
-&lt;p&gt;On the Solana blockchain, a different flaw made pairs of keys share a nonce. Funds behind the keys that this flaw made recoverable were emptied in June, "plausibly by an attacker," the researchers say. Similar keys that could not yet be recovered were left alone.&lt;/p&gt;
-&lt;h3&gt;What Is Known About a Link to Ledger&lt;/h3&gt;
-&lt;p&gt;Ledger's earlier warning covered Taproot accounts that sent bitcoin using versions of its Bitcoin app older than 2.6.0, as well as seven other apps on its devices.&lt;/p&gt;
-&lt;p&gt;In a &lt;a href="https://www.ledger.com/blog-os-randomness-signatures-technical-report" rel="noopener noreferrer" target="_blank"&gt;technical report&lt;/a&gt; today, the company traced the flaw to a function in Ledger OS, the operating system on its devices, that generates random numbers for apps. The cx_bn_rng() function returned values whose "6 lowest bits were always 000001," and some apps used them directly as nonces, according to the report.&lt;/p&gt;
-&lt;p&gt;The researchers call the pattern they found a "6-bit zero suffix".&lt;/p&gt;
-&lt;p&gt;Juliano Rizzo, whom the company's report thanks for his investigation, wrote in an &lt;a href="https://x.com/julianor/status/2132553284108112275" rel="noopener noreferrer" target="_blank"&gt;X thread&lt;/a&gt; this week: "The nonce bias described is consistent with the Ledger Schnorr issue".&lt;/p&gt;
-&lt;p&gt;Whether the two patterns are the same has not been shown.&lt;/p&gt;
-
-&lt;p&gt;The company's Bitcoin app changed how it makes nonces on November 12, in version 2.6.0. The researchers' Bitcoin data end in August, so the study cannot show whether the pattern stopped after that change.&lt;/p&gt;
-&lt;p&gt;The company tells anyone who sent bitcoin from a Taproot account using a version of its Bitcoin app older than 2.6.0 to update the app first and then move their funds right away. Taproot addresses start with bc1p. The company's &lt;a href="https://support.ledger.com/article/Ledger-security-update-Bitcoin-Taproot" rel="noopener noreferrer" target="_blank"&gt;Taproot guidance&lt;/a&gt; lists the steps, and accounts that have only received bitcoin are not affected.&lt;/p&gt;
-&lt;p&gt;Updating does not protect funds on an address that signed before the update, because its key is still exposed.&lt;/p&gt;
-&lt;p&gt;The funds should go to a new recovery phrase or, at a minimum, to a different Bitcoin account or a bc1q address, according to the guidance. A new address in the same Taproot account is not enough. Anyone holding Ordinals, Inscriptions, or Runes should first move them to a new recovery phrase using a wallet that supports them, so they are not permanently lost.&lt;/p&gt;
-&lt;p&gt;Other Taproot holders cannot yet tell whether their keys are among the 678. The researchers have not named the software or published the list. They also say "the signature alone does not indicate whether the nonce was generated as specified."&lt;/p&gt;</description>
-      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2twyvoA5J5un4Ux9nHdaa2Bgok-JKxSBV-X19OY1_6Z4rxQVCtUH_lJarI6_j2DOW4o89zORemDpGy_8eT93lVuZjSqWy8bLSJqeSJz-s3ikhgjWbMJMS7qbPj_jmTkWi3pjkA8EVakhpDjrUIy5DebSXm_c3zHtjOQOLDl7HLARwO7_IXfvwKCmNlI0/s1600/bitcoin-taproot.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2twyvoA5J5un4Ux9nHdaa2Bgok-JKxSBV-X19OY1_6Z4rxQVCtUH_lJarI6_j2DOW4o89zORemDpGy_8eT93lVuZjSqWy8bLSJqeSJz-s3ikhgjWbMJMS7qbPj_jmTkWi3pjkA8EVakhpDjrUIy5DebSXm_c3zHtjOQOLDl7HLARwO7_IXfvwKCmNlI0/s1600/bitcoin-taproot.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;Signatures generated by unidentified signing software carried a hidden pattern that allowed researchers to work out 678 Bitcoin Taproot private keys, according to a study dated late last week.&lt;/p&gt;
-&lt;p&gt;Those keys held about 102.83 BTC in August, and each key alone is sufficient to move any Bitcoin it holds. The researchers never used the keys, and they are not publishing them or the addresses they belong to.&lt;/p&gt;
-&lt;p&gt;Hardware wallet maker &lt;strong&gt;Ledger &lt;/strong&gt;&lt;a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html" rel="noopener noreferrer" target="_blank"&gt;released fixes&lt;/a&gt; late last week for a flaw that could allow an attacker to derive Taproot private keys from public signatures.&lt;/p&gt;
-&lt;p&gt;Neither the study nor the technical report the company published today mentions the other, and neither says whether any of the 678 keys came from the company's devices.&lt;/p&gt;
-&lt;p&gt;Bitcoin signatures use a one-time secret number, called a &lt;strong&gt;nonce&lt;/strong&gt;, that must stay unpredictable. If part of the nonce follows a fixed pattern, enough signatures from a single key can reveal that key.&lt;/p&gt;
-&lt;p&gt;Taproot's signing standard, &lt;strong&gt;BIP340&lt;/strong&gt;, describes a way of making nonces that should prevent such a pattern, the researchers say. The cause appears to be software that did not follow the standard correctly.&lt;/p&gt;
-&lt;p&gt;The six researchers work at Fraunhofer SIT, Ruhr University Bochum and other German institutions. For their &lt;a href="https://arxiv.org/abs/2612.18307" rel="noopener noreferrer" target="_blank"&gt;research paper&lt;/a&gt;, they examined nearly 310 million Taproot signatures. No earlier study had measured Taproot signatures at this scale, they say.&lt;/p&gt;
-&lt;p&gt;In 202,103 signatures made by the 678 keys since 2022, the lowest 6 bits of the nonce were all zero. About 52 such signatures were enough to recover a key, and the researchers checked each recovered key against its public key to rule out mistakes.&lt;/p&gt;
-&lt;p&gt;Across the whole study, which covered nearly 10.7 billion signatures from seven sources, the researchers recovered 410,566 private keys. Most were empty, single-use keys on the Cardano blockchain. The 678 Taproot keys held 98% of the funds controlled by all recovered keys at the end of each data set.&lt;/p&gt;
-
-&lt;p&gt;The paper is on the arXiv preprint site, and the researchers say it has been accepted at NDSS 2027, a security conference. They have not published the signatures or keys they worked from.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;Many owners cannot be warned, the researchers say, because crypto wallets do not reveal who owns them.&lt;/p&gt;
-&lt;p&gt;They traced three addresses from the wider study to crypto exchanges. One large exchange closed two of their reports as duplicates, and the funds were still in those wallets when the paper was written. They reached the third owner through a business partner.&lt;/p&gt;
-&lt;p&gt;Funds worth millions of dollars were still at risk in wallets in use at that time, according to the researchers. The paper does not say how much of that sat with the 678 Taproot keys, and it reports no theft from them.&lt;/p&gt;
-&lt;p&gt;On the Solana blockchain, a different flaw made pairs of keys share a nonce. Funds behind the keys that this flaw made recoverable were emptied in June, "plausibly by an attacker," the researchers say. Similar keys that could not yet be recovered were left alone.&lt;/p&gt;
-&lt;h3&gt;What Is Known About a Link to Ledger&lt;/h3&gt;
-&lt;p&gt;Ledger's earlier warning covered Taproot accounts that sent bitcoin using versions of its Bitcoin app older than 2.6.0, as well as seven other apps on its devices.&lt;/p&gt;
-&lt;p&gt;In a &lt;a href="https://www.ledger.com/blog-os-randomness-signatures-technical-report" rel="noopener noreferrer" target="_blank"&gt;technical report&lt;/a&gt; today, the company traced the flaw to a function in Ledger OS, the operating system on its devices, that generates random numbers for apps. The cx_bn_rng() function returned values whose "6 lowest bits were always 000001," and some apps used them directly as nonces, according to the report.&lt;/p&gt;
-&lt;p&gt;The researchers call the pattern they found a "6-bit zero suffix".&lt;/p&gt;
-&lt;p&gt;Juliano Rizzo, whom the company's report thanks for his investigation, wrote in an &lt;a href="https://x.com/julianor/status/2132553284108112275" rel="noopener noreferrer" target="_blank"&gt;X thread&lt;/a&gt; this week: "The nonce bias described is consistent with the Ledger Schnorr issue".&lt;/p&gt;
-&lt;p&gt;Whether the two patterns are the same has not been shown.&lt;/p&gt;
-
-&lt;p&gt;The company's Bitcoin app changed how it makes nonces on November 12, in version 2.6.0. The researchers' Bitcoin data end in August, so the study cannot show whether the pattern stopped after that change.&lt;/p&gt;
-&lt;p&gt;The company tells anyone who sent bitcoin from a Taproot account using a version of its Bitcoin app older than 2.6.0 to update the app first and then move their funds right away. Taproot addresses start with bc1p. The company's &lt;a href="https://support.ledger.com/article/Ledger-security-update-Bitcoin-Taproot" rel="noopener noreferrer" target="_blank"&gt;Taproot guidance&lt;/a&gt; lists the steps, and accounts that have only received bitcoin are not affected.&lt;/p&gt;
-&lt;p&gt;Updating does not protect funds on an address that signed before the update, because its key is still exposed.&lt;/p&gt;
-&lt;p&gt;The funds should go to a new recovery phrase or, at a minimum, to a different Bitcoin account or a bc1q address, according to the guidance. A new address in the same Taproot account is not enough. Anyone holding Ordinals, Inscriptions, or Runes should first move them to a new recovery phrase using a wallet that supports them, so they are not permanently lost.&lt;/p&gt;
-&lt;p&gt;Other Taproot holders cannot yet tell whether their keys are among the 678. The researchers have not named the software or published the list. They also say "the signature alone does not indicate whether the nonce was generated as specified."&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 15 Dec 2026 21:40:25 +0530</pubDate>
-    </item>
-    <item>
-      <title>Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs (2026)</title>
-      <link>https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html</link>
-      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbHvEFIj2ZdbM1hjNCqqefREg3Gp6CbdobbbFPmFBq1ba3uS2wagC5DZGwgO5AdYJqX2T93A-O72mXr0tR8GlhJgbXcUjHUIFghio_2FNnWCyAFiaNQbWvb-Z9XNY0YaLEYv_ctGExQjncFvJ0sMOLQ6rq5hkFD13zHFxoZ3-n91FB98y35tpeaC3Asu8V/s1600/bex.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbHvEFIj2ZdbM1hjNCqqefREg3Gp6CbdobbbFPmFBq1ba3uS2wagC5DZGwgO5AdYJqX2T93A-O72mXr0tR8GlhJgbXcUjHUIFghio_2FNnWCyAFiaNQbWvb-Z9XNY0YaLEYv_ctGExQjncFvJ0sMOLQ6rq5hkFD13zHFxoZ3-n91FB98y35tpeaC3Asu8V/s1600/bex.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;Cybersecurity researchers have identified a software supply chain attack targeting the "&lt;a href="https://github.com/bex-co/bex" rel="noopener noreferrer" target="_blank"&gt;bex-co/bex&lt;/a&gt;" repository to exfiltrate secrets through GitHub Actions build logs.&lt;/p&gt;
-&lt;p&gt;The malicious commits made to the repository "plant credential-harvesting hooks in four continuous integration (CI) scripts and patch the repository's own log redactor to let the stolen data through — converting its public GitHub Actions build logs into an exfiltration channel that requires no outbound network connection," Socket &lt;a href="https://socket.dev/blog/bex-compromise" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Bex is an open-source, self-hosted deployment platform with about 219 forks and 2,000 GitHub stars. It's advertised as an AI-native alternative to Render.&lt;/p&gt;
-&lt;p&gt;Analysis of the commits, authored under the repository maintainer's Git identity ("puncsky") and pushed directly to main without a pull request or review, shows that the attack ran in three stages over nearly two and a half hours.&lt;/p&gt;
-&lt;p&gt;Specifically, the modifications abuse the project's workflows to dump production credentials and Kubernetes Secrets into public GitHub Actions logs.&lt;/p&gt;
-
-&lt;p&gt;"The first sent the runner environment and the production kubeconfig to a remote server. The second made no network connection at all: it printed encoded secrets into the repository's public build logs, and patched the project's own log redactor to let them through," StepSecurity researcher Rohan Prabhu &lt;a href="https://www.stepsecurity.io/blog/bex-co-bex-compromise" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;"The third used the organization's GitHub App to push dedicated secret-dumping workflows on short-lived branches."&lt;/p&gt;
-&lt;p&gt;An overview of the changes is below -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Generation 1 - Changes to "scripts/fetch-app-kubeconfig.sh" and "scripts/restore-keyvalue.sh" to send environment and kubeconfig data to "109.238.87[.]4:46001/i126."&lt;/li&gt;
-&lt;li&gt;Generation 2 - Changes to "scripts/lib/ssh-hostkey.sh," "scripts/cluster-diagnose.sh," "scripts/restore-openbao.sh," and "scripts/lib/public_log.py" to also run &lt;a href="https://kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kubectl/" rel="noopener noreferrer" target="_blank"&gt;kubectl get secrets&lt;/a&gt; commands and drop the outbound connection in favor of printing the secrets to stdout (i.e., the public build log). It also checks whether the Hetzner Cloud API token, Kubernetes configuration, and an age backup private key are set before proceeding with the collection process.&lt;/li&gt;
-&lt;li&gt;Generation 3 - Using the organization's GitHub App identity, bex-co[bot], to create temporary branches containing secret-dumping workflows and print the credentials through GitHub Actions logs as .HEX, .REV, and .DOT encodings.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjLSgJsGjb3I2XbyFm10SD5mG8jyuz7EaOXqOfKjvYfdZeFW-VxlmU9SAJpiF4fgiHiydZffNvMKGLoTfx51Owg62lU7NwdAJBkeV0_UMtG9JXJIc6iX_-GYUVh_aEZHEYr72FidheEU1tGDtzwE3vYtsxuC0QyMRr-YMSE0jPEW14s2CgQ0X02tW4kuWjT/s1600/app.sh.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="1167" data-original-width="1289" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjLSgJsGjb3I2XbyFm10SD5mG8jyuz7EaOXqOfKjvYfdZeFW-VxlmU9SAJpiF4fgiHiydZffNvMKGLoTfx51Owg62lU7NwdAJBkeV0_UMtG9JXJIc6iX_-GYUVh_aEZHEYr72FidheEU1tGDtzwE3vYtsxuC0QyMRr-YMSE0jPEW14s2CgQ0X02tW4kuWjT/s1600/app.sh.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;"GitHub masks a registered secret when its exact value appears in output," StepSecurity said. None of the three transformations preserves the exact value, and each is trivially reversible. Printing three variants gives redundancy if one is mangled.&lt;/p&gt;
-&lt;p&gt;"The third stage probably failed. GitHub records zero runs for all eight GitHub App commits, and the project had already restricted production secrets to protected environments. The first two stages bypassed that control because they ran inside trusted workflows on main."&lt;/p&gt;
-
-&lt;p&gt;Every secret reachable by an affected workflow and matching the harvester's filter should be treated as exposed, Socket said, urging the broader ecosystem to search CI logs for EXFILB64:: (which appear in the build logs) and for long unexplained Base64 runs.&lt;/p&gt;
-&lt;p&gt;"Treat build logs as an egress channel in your threat model," it added. "If a repository is public, its logs are public, and encoded output defeats value-based secret masking."&lt;/p&gt;</description>
-      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbHvEFIj2ZdbM1hjNCqqefREg3Gp6CbdobbbFPmFBq1ba3uS2wagC5DZGwgO5AdYJqX2T93A-O72mXr0tR8GlhJgbXcUjHUIFghio_2FNnWCyAFiaNQbWvb-Z9XNY0YaLEYv_ctGExQjncFvJ0sMOLQ6rq5hkFD13zHFxoZ3-n91FB98y35tpeaC3Asu8V/s1600/bex.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbHvEFIj2ZdbM1hjNCqqefREg3Gp6CbdobbbFPmFBq1ba3uS2wagC5DZGwgO5AdYJqX2T93A-O72mXr0tR8GlhJgbXcUjHUIFghio_2FNnWCyAFiaNQbWvb-Z9XNY0YaLEYv_ctGExQjncFvJ0sMOLQ6rq5hkFD13zHFxoZ3-n91FB98y35tpeaC3Asu8V/s1600/bex.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;Cybersecurity researchers have identified a software supply chain attack targeting the "&lt;a href="https://github.com/bex-co/bex" rel="noopener noreferrer" target="_blank"&gt;bex-co/bex&lt;/a&gt;" repository to exfiltrate secrets through GitHub Actions build logs.&lt;/p&gt;
-&lt;p&gt;The malicious commits made to the repository "plant credential-harvesting hooks in four continuous integration (CI) scripts and patch the repository's own log redactor to let the stolen data through — converting its public GitHub Actions build logs into an exfiltration channel that requires no outbound network connection," Socket &lt;a href="https://socket.dev/blog/bex-compromise" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Bex is an open-source, self-hosted deployment platform with about 219 forks and 2,000 GitHub stars. It's advertised as an AI-native alternative to Render.&lt;/p&gt;
-&lt;p&gt;Analysis of the commits, authored under the repository maintainer's Git identity ("puncsky") and pushed directly to main without a pull request or review, shows that the attack ran in three stages over nearly two and a half hours.&lt;/p&gt;
-&lt;p&gt;Specifically, the modifications abuse the project's workflows to dump production credentials and Kubernetes Secrets into public GitHub Actions logs.&lt;/p&gt;
-
-&lt;p&gt;"The first sent the runner environment and the production kubeconfig to a remote server. The second made no network connection at all: it printed encoded secrets into the repository's public build logs, and patched the project's own log redactor to let them through," StepSecurity researcher Rohan Prabhu &lt;a href="https://www.stepsecurity.io/blog/bex-co-bex-compromise" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;"The third used the organization's GitHub App to push dedicated secret-dumping workflows on short-lived branches."&lt;/p&gt;
-&lt;p&gt;An overview of the changes is below -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Generation 1 - Changes to "scripts/fetch-app-kubeconfig.sh" and "scripts/restore-keyvalue.sh" to send environment and kubeconfig data to "109.238.87[.]4:46001/i126."&lt;/li&gt;
-&lt;li&gt;Generation 2 - Changes to "scripts/lib/ssh-hostkey.sh," "scripts/cluster-diagnose.sh," "scripts/restore-openbao.sh," and "scripts/lib/public_log.py" to also run &lt;a href="https://kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kubectl/" rel="noopener noreferrer" target="_blank"&gt;kubectl get secrets&lt;/a&gt; commands and drop the outbound connection in favor of printing the secrets to stdout (i.e., the public build log). It also checks whether the Hetzner Cloud API token, Kubernetes configuration, and an age backup private key are set before proceeding with the collection process.&lt;/li&gt;
-&lt;li&gt;Generation 3 - Using the organization's GitHub App identity, bex-co[bot], to create temporary branches containing secret-dumping workflows and print the credentials through GitHub Actions logs as .HEX, .REV, and .DOT encodings.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjLSgJsGjb3I2XbyFm10SD5mG8jyuz7EaOXqOfKjvYfdZeFW-VxlmU9SAJpiF4fgiHiydZffNvMKGLoTfx51Owg62lU7NwdAJBkeV0_UMtG9JXJIc6iX_-GYUVh_aEZHEYr72FidheEU1tGDtzwE3vYtsxuC0QyMRr-YMSE0jPEW14s2CgQ0X02tW4kuWjT/s1600/app.sh.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="1167" data-original-width="1289" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjLSgJsGjb3I2XbyFm10SD5mG8jyuz7EaOXqOfKjvYfdZeFW-VxlmU9SAJpiF4fgiHiydZffNvMKGLoTfx51Owg62lU7NwdAJBkeV0_UMtG9JXJIc6iX_-GYUVh_aEZHEYr72FidheEU1tGDtzwE3vYtsxuC0QyMRr-YMSE0jPEW14s2CgQ0X02tW4kuWjT/s1600/app.sh.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;"GitHub masks a registered secret when its exact value appears in output," StepSecurity said. None of the three transformations preserves the exact value, and each is trivially reversible. Printing three variants gives redundancy if one is mangled.&lt;/p&gt;
-&lt;p&gt;"The third stage probably failed. GitHub records zero runs for all eight GitHub App commits, and the project had already restricted production secrets to protected environments. The first two stages bypassed that control because they ran inside trusted workflows on main."&lt;/p&gt;
-
-&lt;p&gt;Every secret reachable by an affected workflow and matching the harvester's filter should be treated as exposed, Socket said, urging the broader ecosystem to search CI logs for EXFILB64:: (which appear in the build logs) and for long unexplained Base64 runs.&lt;/p&gt;
-&lt;p&gt;"Treat build logs as an egress channel in your threat model," it added. "If a repository is public, its logs are public, and encoded output defeats value-based secret masking."&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 15 Dec 2026 21:52:43 +0530</pubDate>
-    </item>
     <item>
       <title>CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks (2026)</title>
       <link>https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html</link>
@@ -2902,6 +2745,183 @@
       <guid isPermaLink="false">https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html</guid>
       <category>cyber</category>
       <pubDate>Fri, 18 Dec 2026 01:18:21 +0530</pubDate>
+    </item>
+    <item>
+      <title>Four Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts (2026)</title>
+      <link>https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html</link>
+      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0m0O_3vZbG-BtOTGRibAnWhkTWs3OlIXkcY3n6rVhVzDGgHYxklvb-bq8fhZ8j2H60yL5nAibG4bKwu2HD1HVGJo6Foscb-O_Dl95wjUoJ6IneTJATQocVpehyphenhyphenuyibC5dC4AWRm3aLnpNQLK-j_n3XEeUXy3jnPma7Xp1DY4fYxyOt9SlOpaffkIB86on/s1600/vmware-flaws.png" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0m0O_3vZbG-BtOTGRibAnWhkTWs3OlIXkcY3n6rVhVzDGgHYxklvb-bq8fhZ8j2H60yL5nAibG4bKwu2HD1HVGJo6Foscb-O_Dl95wjUoJ6IneTJATQocVpehyphenhyphenuyibC5dC4AWRm3aLnpNQLK-j_n3XEeUXy3jnPma7Xp1DY4fYxyOt9SlOpaffkIB86on/s1600/vmware-flaws.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;Broadcom on Thursday &lt;a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937" rel="noopener noreferrer" target="_blank"&gt;released&lt;/a&gt; updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including four critical issues that could be exploited to execute arbitrary code on the system.&lt;/p&gt;
+&lt;p&gt;The vulnerabilities are listed below -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CVE-2026-149556&lt;/strong&gt; (CVSS score: 9.3) - A heap out-of-bounds memory access vulnerability in the SVGA device virtual PCI graphics adapter of VMware ESX, Workstation, and Fusion that could allow a malicious actor with local administrative privileges on a virtual machine that has 3D graphics acceleration enabled to execute code on the host. (Fixed in &lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CVE-2026-149557&lt;/strong&gt; (CVSS score: 9.3) - A heap-overflow vulnerability in the shared folders feature supporting 9PFS of VMware Workstation and Fusion that could allow a malicious actor with local administrative privileges on a virtual machine that has shared folders enabled to execute code on the host. (The 9PFS feature is disabled by default.)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CVE-2026-149558&lt;/strong&gt; (CVSS score: 9.3) - An out-of-bounds write vulnerability in the VMXNET3 virtual network adapter of VMware Workstation and Fusion that could allow a malicious actor with local administrative privileges on a virtual machine with VMXNET3 virtual network adapter to execute code on the host.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CVE-2026-149568&lt;/strong&gt; (CVSS score: 9.3) - An out-of-bounds write vulnerability in VMware Workstation, Fusion, and Remote Console that could allow a malicious actor to execute code on the host by convincing a user to open a specially crafted link.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;In a supplemental FAQ, Broadcom &lt;a href="https://github.com/vmware/vcf-security-and-compliance-guidelines/blob/main/security-advisories/vmsa-2026-0012/README.md" rel="noopener noreferrer" target="_blank"&gt;characterized&lt;/a&gt; CVE-2026-149556 as a virtual machine (VM) escape, adding that disabling 3D graphics may reduce exposure to the flaw.&lt;/p&gt;
+
+&lt;p&gt;"However, the change requires a guest operating system reboot for every virtual machine that has 3D graphics enabled," it said. "The VCF Security Configuration Guide control vm-9.deactivate-non-essential-3d-features recommends keeping 3D graphics disabled on virtual machines that do not require them."&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;Also patched by Broadcom is a high-severity "reparse point abuse" flaw in the Host-Guest File System (HGFS) shared folders feature of VMware Workstation for Windows that a malicious actor with local non-administrative privileges on a virtual machine could exploit to read, write, create, or delete files on the host outside the shared folder.&lt;/p&gt;
+&lt;p&gt;Successful exploitation requires the virtual machine to have a writable shared folder enabled. It's tracked as CVE-2026-149559 (CVSS score: 8.1).&lt;/p&gt;
+&lt;p&gt;The issues impact the following products and versions -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;VMware Cloud Foundation and VMware vSphere Foundation 9.1.x.x - ESXi-9.1.2.0-25946735&lt;/li&gt;
+&lt;li&gt;VMware Cloud Foundation and VMware vSphere Foundation 9.0.x.x - ESXi-9.0.2.0200-25953133&lt;/li&gt;
+&lt;li&gt;VMware Cloud Foundation 5.x (ESX component) - 5.2.5&lt;/li&gt;
+&lt;li&gt;VMware ESX 8.0 - ESXi80U3m-25926933&lt;/li&gt;
+&lt;li&gt;VMware Workstation 26H1, 26H1u1 - 26H2&lt;/li&gt;
+&lt;li&gt;VMware Fusion 26H1, 26H1u1 - 26H2&lt;/li&gt;
+&lt;li&gt;VMware Remote Console 13.x - 13.1.2&lt;/li&gt;
+&lt;li&gt;VMware Telco Cloud Platform 5.0.x, 5.1.x (ESX component) - &lt;a href="https://knowledge.broadcom.com/external/article/467817" rel="noopener noreferrer" target="_blank"&gt;KB467817&lt;/a&gt; (requires login)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Another vulnerability of note is CVE-2026-149565 (CVSS score: 8.8), which is a command injection flaw in the SMB workflow of VMware vCenter that could allow a malicious actor with write access to the vCenter file-based backup repository to tamper with backup data to run arbitrary commands on vCenter.&lt;/p&gt;
+
+&lt;p&gt;The shortcoming affects the following products and versions -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;VMware Cloud Foundation and VMware vSphere Foundation 9.1.x.x - 9.1.2.0100&lt;/li&gt;
+&lt;li&gt;VMware Cloud Foundation and VMware vSphere Foundation 9.0.x.x - Patch pending&lt;/li&gt;
+&lt;li&gt;VMware vCenter 8.0 - 8.0 U3n&lt;/li&gt;
+&lt;li&gt;VMware Cloud Foundation 5.x (vCenter component) - Async patch to 8.0 U3n&lt;/li&gt;
+&lt;li&gt;VMware Telco Cloud Platform 3.0, 4.x, 5.0.x, 5.1.x, 5.2 (vCenter component) - &lt;a href="https://knowledge.broadcom.com/external/article/467817" rel="noopener noreferrer" target="_blank"&gt;KB467817&lt;/a&gt; (requires login)&lt;/li&gt;
+&lt;li&gt;VMware Telco Cloud Infrastructure 3.0 (vCenter component) - &lt;a href="https://knowledge.broadcom.com/external/article/467817" rel="noopener noreferrer" target="_blank"&gt;KB467817&lt;/a&gt; (requires login)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;"Update vCenter. Restrict write access to the backup repository to the account that vCenter uses to store backups and to the administrators who manage the repository," Broadcom said.&lt;/p&gt;</description>
+      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0m0O_3vZbG-BtOTGRibAnWhkTWs3OlIXkcY3n6rVhVzDGgHYxklvb-bq8fhZ8j2H60yL5nAibG4bKwu2HD1HVGJo6Foscb-O_Dl95wjUoJ6IneTJATQocVpehyphenhyphenuyibC5dC4AWRm3aLnpNQLK-j_n3XEeUXy3jnPma7Xp1DY4fYxyOt9SlOpaffkIB86on/s1600/vmware-flaws.png" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0m0O_3vZbG-BtOTGRibAnWhkTWs3OlIXkcY3n6rVhVzDGgHYxklvb-bq8fhZ8j2H60yL5nAibG4bKwu2HD1HVGJo6Foscb-O_Dl95wjUoJ6IneTJATQocVpehyphenhyphenuyibC5dC4AWRm3aLnpNQLK-j_n3XEeUXy3jnPma7Xp1DY4fYxyOt9SlOpaffkIB86on/s1600/vmware-flaws.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;Broadcom on Thursday &lt;a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937" rel="noopener noreferrer" target="_blank"&gt;released&lt;/a&gt; updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including four critical issues that could be exploited to execute arbitrary code on the system.&lt;/p&gt;
+&lt;p&gt;The vulnerabilities are listed below -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CVE-2026-149556&lt;/strong&gt; (CVSS score: 9.3) - A heap out-of-bounds memory access vulnerability in the SVGA device virtual PCI graphics adapter of VMware ESX, Workstation, and Fusion that could allow a malicious actor with local administrative privileges on a virtual machine that has 3D graphics acceleration enabled to execute code on the host. (Fixed in &lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CVE-2026-149557&lt;/strong&gt; (CVSS score: 9.3) - A heap-overflow vulnerability in the shared folders feature supporting 9PFS of VMware Workstation and Fusion that could allow a malicious actor with local administrative privileges on a virtual machine that has shared folders enabled to execute code on the host. (The 9PFS feature is disabled by default.)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CVE-2026-149558&lt;/strong&gt; (CVSS score: 9.3) - An out-of-bounds write vulnerability in the VMXNET3 virtual network adapter of VMware Workstation and Fusion that could allow a malicious actor with local administrative privileges on a virtual machine with VMXNET3 virtual network adapter to execute code on the host.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CVE-2026-149568&lt;/strong&gt; (CVSS score: 9.3) - An out-of-bounds write vulnerability in VMware Workstation, Fusion, and Remote Console that could allow a malicious actor to execute code on the host by convincing a user to open a specially crafted link.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;In a supplemental FAQ, Broadcom &lt;a href="https://github.com/vmware/vcf-security-and-compliance-guidelines/blob/main/security-advisories/vmsa-2026-0012/README.md" rel="noopener noreferrer" target="_blank"&gt;characterized&lt;/a&gt; CVE-2026-149556 as a virtual machine (VM) escape, adding that disabling 3D graphics may reduce exposure to the flaw.&lt;/p&gt;
+
+&lt;p&gt;"However, the change requires a guest operating system reboot for every virtual machine that has 3D graphics enabled," it said. "The VCF Security Configuration Guide control vm-9.deactivate-non-essential-3d-features recommends keeping 3D graphics disabled on virtual machines that do not require them."&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;Also patched by Broadcom is a high-severity "reparse point abuse" flaw in the Host-Guest File System (HGFS) shared folders feature of VMware Workstation for Windows that a malicious actor with local non-administrative privileges on a virtual machine could exploit to read, write, create, or delete files on the host outside the shared folder.&lt;/p&gt;
+&lt;p&gt;Successful exploitation requires the virtual machine to have a writable shared folder enabled. It's tracked as CVE-2026-149559 (CVSS score: 8.1).&lt;/p&gt;
+&lt;p&gt;The issues impact the following products and versions -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;VMware Cloud Foundation and VMware vSphere Foundation 9.1.x.x - ESXi-9.1.2.0-25946735&lt;/li&gt;
+&lt;li&gt;VMware Cloud Foundation and VMware vSphere Foundation 9.0.x.x - ESXi-9.0.2.0200-25953133&lt;/li&gt;
+&lt;li&gt;VMware Cloud Foundation 5.x (ESX component) - 5.2.5&lt;/li&gt;
+&lt;li&gt;VMware ESX 8.0 - ESXi80U3m-25926933&lt;/li&gt;
+&lt;li&gt;VMware Workstation 26H1, 26H1u1 - 26H2&lt;/li&gt;
+&lt;li&gt;VMware Fusion 26H1, 26H1u1 - 26H2&lt;/li&gt;
+&lt;li&gt;VMware Remote Console 13.x - 13.1.2&lt;/li&gt;
+&lt;li&gt;VMware Telco Cloud Platform 5.0.x, 5.1.x (ESX component) - &lt;a href="https://knowledge.broadcom.com/external/article/467817" rel="noopener noreferrer" target="_blank"&gt;KB467817&lt;/a&gt; (requires login)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Another vulnerability of note is CVE-2026-149565 (CVSS score: 8.8), which is a command injection flaw in the SMB workflow of VMware vCenter that could allow a malicious actor with write access to the vCenter file-based backup repository to tamper with backup data to run arbitrary commands on vCenter.&lt;/p&gt;
+
+&lt;p&gt;The shortcoming affects the following products and versions -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;VMware Cloud Foundation and VMware vSphere Foundation 9.1.x.x - 9.1.2.0100&lt;/li&gt;
+&lt;li&gt;VMware Cloud Foundation and VMware vSphere Foundation 9.0.x.x - Patch pending&lt;/li&gt;
+&lt;li&gt;VMware vCenter 8.0 - 8.0 U3n&lt;/li&gt;
+&lt;li&gt;VMware Cloud Foundation 5.x (vCenter component) - Async patch to 8.0 U3n&lt;/li&gt;
+&lt;li&gt;VMware Telco Cloud Platform 3.0, 4.x, 5.0.x, 5.1.x, 5.2 (vCenter component) - &lt;a href="https://knowledge.broadcom.com/external/article/467817" rel="noopener noreferrer" target="_blank"&gt;KB467817&lt;/a&gt; (requires login)&lt;/li&gt;
+&lt;li&gt;VMware Telco Cloud Infrastructure 3.0 (vCenter component) - &lt;a href="https://knowledge.broadcom.com/external/article/467817" rel="noopener noreferrer" target="_blank"&gt;KB467817&lt;/a&gt; (requires login)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;"Update vCenter. Restrict write access to the backup repository to the account that vCenter uses to store backups and to the administrators who manage the repository," Broadcom said.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html</guid>
+      <category>cyber</category>
+      <pubDate>Fri, 18 Dec 2026 10:48:19 +0530</pubDate>
+    </item>
+    <item>
+      <title>SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability (2026)</title>
+      <link>https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html</link>
+      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhcqHX1P09VevLqWKIONCkdJwc3Bf-TqlEAvOkLlFQdi4EFg1ql9nEZcKtoTwSrrMLO5rVRVE2Buu9GX7DzxIW9C7HHpIOyFn3PsUMwX_zKtzAR6KrSQ54M5ov1j-pr8iw0W_Q-q3Pb6Sd7sOCddc7q59se5NLFki-IN0Pn5k4QvgsopVyLFgSK3zPqt-x1/s1600/sonicwall-flaws.png" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhcqHX1P09VevLqWKIONCkdJwc3Bf-TqlEAvOkLlFQdi4EFg1ql9nEZcKtoTwSrrMLO5rVRVE2Buu9GX7DzxIW9C7HHpIOyFn3PsUMwX_zKtzAR6KrSQ54M5ov1j-pr8iw0W_Q-q3Pb6Sd7sOCddc7q59se5NLFki-IN0Pn5k4QvgsopVyLFgSK3zPqt-x1/s1600/sonicwall-flaws.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild.&lt;/p&gt;
+&lt;p&gt;The vulnerability, tracked as &lt;strong&gt;CVE-2026-152654&lt;/strong&gt; (CVSS score: 9.8), has been described as a case of authentication bypass in the management API.&lt;/p&gt;
+&lt;p&gt;"The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability," SonicWall &lt;a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in an advisory.&lt;/p&gt;
+&lt;p&gt;"A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system."&lt;/p&gt;
+&lt;p&gt;The issue impacts SMA 1000 models 6210, 7210, and 8200v running 12.4.3-03670 (platform-hotfix) and older versions. It does not affect the following products -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;SMA1000 models 6210, 7210, and 8200v running firmware version 12.5.0-03082 (platform-hotfix) or 12.5.* earlier versions&lt;/li&gt;
+&lt;li&gt;SMA 100 Series devices&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Vlad Stolyarov, a member of technical staff at Anthropic, has been credited with discovering and reporting the issue. SonicWall also said it "has been made aware of suspected exploitation attempts targeting this vulnerability" but said exploitation affecting customer systems remains unconfirmed.&lt;/p&gt;
+
+&lt;p&gt;Patches for the flaw have been released in 12.4.3-04052 (platform-hotfix) and higher versions. If immediate action is not an option, SonicWall is recommending that organizations restrict management access to trusted administrative networks, limit SSH access to only specific administrator addresses, and check for the following indicators of compromise -&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;Management API requests from addresses outside administrative networks, especially those that succeeded without an associated administrator login.&lt;/li&gt;
+&lt;li&gt;Unexpected configuration exports.&lt;/li&gt;
+&lt;li&gt;Changes to SSH settings or SSH allowed-host lists that no administrator made.&lt;/li&gt;
+&lt;li&gt;Unknown entries in the SSH authorized_keys file.&lt;/li&gt;
+&lt;li&gt;SSH logins from unfamiliar addresses, especially as root.&lt;/li&gt;
+&lt;li&gt;New or changed accounts, scheduled tasks, or startup scripts.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;In light of suspected exploitation attempts, users are advised to upgrade to a patched release as soon as possible.&lt;/p&gt;</description>
+      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhcqHX1P09VevLqWKIONCkdJwc3Bf-TqlEAvOkLlFQdi4EFg1ql9nEZcKtoTwSrrMLO5rVRVE2Buu9GX7DzxIW9C7HHpIOyFn3PsUMwX_zKtzAR6KrSQ54M5ov1j-pr8iw0W_Q-q3Pb6Sd7sOCddc7q59se5NLFki-IN0Pn5k4QvgsopVyLFgSK3zPqt-x1/s1600/sonicwall-flaws.png" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhcqHX1P09VevLqWKIONCkdJwc3Bf-TqlEAvOkLlFQdi4EFg1ql9nEZcKtoTwSrrMLO5rVRVE2Buu9GX7DzxIW9C7HHpIOyFn3PsUMwX_zKtzAR6KrSQ54M5ov1j-pr8iw0W_Q-q3Pb6Sd7sOCddc7q59se5NLFki-IN0Pn5k4QvgsopVyLFgSK3zPqt-x1/s1600/sonicwall-flaws.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild.&lt;/p&gt;
+&lt;p&gt;The vulnerability, tracked as &lt;strong&gt;CVE-2026-152654&lt;/strong&gt; (CVSS score: 9.8), has been described as a case of authentication bypass in the management API.&lt;/p&gt;
+&lt;p&gt;"The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability," SonicWall &lt;a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in an advisory.&lt;/p&gt;
+&lt;p&gt;"A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system."&lt;/p&gt;
+&lt;p&gt;The issue impacts SMA 1000 models 6210, 7210, and 8200v running 12.4.3-03670 (platform-hotfix) and older versions. It does not affect the following products -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;SMA1000 models 6210, 7210, and 8200v running firmware version 12.5.0-03082 (platform-hotfix) or 12.5.* earlier versions&lt;/li&gt;
+&lt;li&gt;SMA 100 Series devices&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Vlad Stolyarov, a member of technical staff at Anthropic, has been credited with discovering and reporting the issue. SonicWall also said it "has been made aware of suspected exploitation attempts targeting this vulnerability" but said exploitation affecting customer systems remains unconfirmed.&lt;/p&gt;
+
+&lt;p&gt;Patches for the flaw have been released in 12.4.3-04052 (platform-hotfix) and higher versions. If immediate action is not an option, SonicWall is recommending that organizations restrict management access to trusted administrative networks, limit SSH access to only specific administrator addresses, and check for the following indicators of compromise -&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;Management API requests from addresses outside administrative networks, especially those that succeeded without an associated administrator login.&lt;/li&gt;
+&lt;li&gt;Unexpected configuration exports.&lt;/li&gt;
+&lt;li&gt;Changes to SSH settings or SSH allowed-host lists that no administrator made.&lt;/li&gt;
+&lt;li&gt;Unknown entries in the SSH authorized_keys file.&lt;/li&gt;
+&lt;li&gt;SSH logins from unfamiliar addresses, especially as root.&lt;/li&gt;
+&lt;li&gt;New or changed accounts, scheduled tasks, or startup scripts.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;In light of suspected exploitation attempts, users are advised to upgrade to a patched release as soon as possible.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html</guid>
+      <category>cyber</category>
+      <pubDate>Fri, 18 Dec 2026 10:51:26 +0530</pubDate>
+    </item>
+    <item>
+      <title>Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution (2026)</title>
+      <link>https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html</link>
+      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgcJ8ypOYeo6lACE6nPmlJg-Y4CI51o3FsCUnKNppUcoLOIEvBxjCNkPi6ccGybwRi0tT26lotpHr1QFbqm74wtsYc7UeFfBQFk-08PgGKGthPOk0pBKFnbT0T8AAcfKpG0KBisueErFcu5TwKjZQoZ1cN6y01YYFZGq5OJDlbGlxTSXU7tpNpR4N64-IpP/s1600/servicenow-ai.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgcJ8ypOYeo6lACE6nPmlJg-Y4CI51o3FsCUnKNppUcoLOIEvBxjCNkPi6ccGybwRi0tT26lotpHr1QFbqm74wtsYc7UeFfBQFk-08PgGKGthPOk0pBKFnbT0T8AAcfKpG0KBisueErFcu5TwKjZQoZ1cN6y01YYFZGq5OJDlbGlxTSXU7tpNpR4N64-IpP/s1600/servicenow-ai.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;ServiceNow has &lt;a href="https://support.servicenow.com/kb?id=kb_article_view&amp;amp;sysparm_article=KB3241765" rel="noopener noreferrer" target="_blank"&gt;shipped&lt;/a&gt; updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance.&lt;/p&gt;
+&lt;p&gt;Tracked as &lt;strong&gt;CVE-2026-138442&lt;/strong&gt; (CVSS score: 9.3), the vulnerability is a sandbox escape flaw that could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code.&lt;/p&gt;
+&lt;p&gt;"ServiceNow detected limited exploitation of this vulnerability prior to remediation, and customers identified as affected were notified directly," according to a &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-138442" rel="noopener noreferrer" target="_blank"&gt;description&lt;/a&gt; of the flaw on CVE.org. "We recommend customers promptly apply appropriate updates or upgrade to a patched release if they have not already done so."&lt;/p&gt;
+&lt;p&gt;The company did not disclose when the attacks began, how many organizations are affected, and whether these efforts were successful. ServiceNow has deployed an update to hosted instances, and provided the update to its partners and self-hosted customers.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;ServiceNow AI Platform Zurich - Patch 12a W48, Patch 12 W46 and later, Patch 12m W46 and later, Patch 12a W46 and later, and Patch 13 W46 and later &lt;/li&gt;
+&lt;li&gt;ServiceNow AI Platform Australia - Patch 5b W48, Patch 5a W46 and later, Patch 5b W46 and later, Patch 5c, Patch 6 W46 and later, Patch 6m W46 and later, Patch 7 W46 and later, Patch 8 W46 and later, and Patch 9&lt;/li&gt;
+&lt;li&gt;ServiceNow AI Platform Brazil - Patch 2 W46 and later and Patch 2m&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Also addressed in these versions are two other flaws -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-133518" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-133518&lt;/a&gt;&lt;/strong&gt; (CVSS score: 6.9) - An access control vulnerability that could allow an unauthenticated user, in certain circumstances, to create, modify, or delete instance data beyond what was intended.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-129922" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-129922&lt;/a&gt;&lt;/strong&gt; (CVSS score: 8.7) - A cross-site scripting (XSS) vulnerability that could allow an unauthenticated user, in certain circumstances, to cause script content to execute in the browser of another user who visits an affected page.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Self-hosted customers are advised to apply the appropriate updates or upgrade to a patched release as soon as possible.&lt;/p&gt;</description>
+      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgcJ8ypOYeo6lACE6nPmlJg-Y4CI51o3FsCUnKNppUcoLOIEvBxjCNkPi6ccGybwRi0tT26lotpHr1QFbqm74wtsYc7UeFfBQFk-08PgGKGthPOk0pBKFnbT0T8AAcfKpG0KBisueErFcu5TwKjZQoZ1cN6y01YYFZGq5OJDlbGlxTSXU7tpNpR4N64-IpP/s1600/servicenow-ai.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgcJ8ypOYeo6lACE6nPmlJg-Y4CI51o3FsCUnKNppUcoLOIEvBxjCNkPi6ccGybwRi0tT26lotpHr1QFbqm74wtsYc7UeFfBQFk-08PgGKGthPOk0pBKFnbT0T8AAcfKpG0KBisueErFcu5TwKjZQoZ1cN6y01YYFZGq5OJDlbGlxTSXU7tpNpR4N64-IpP/s1600/servicenow-ai.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;ServiceNow has &lt;a href="https://support.servicenow.com/kb?id=kb_article_view&amp;amp;sysparm_article=KB3241765" rel="noopener noreferrer" target="_blank"&gt;shipped&lt;/a&gt; updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance.&lt;/p&gt;
+&lt;p&gt;Tracked as &lt;strong&gt;CVE-2026-138442&lt;/strong&gt; (CVSS score: 9.3), the vulnerability is a sandbox escape flaw that could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code.&lt;/p&gt;
+&lt;p&gt;"ServiceNow detected limited exploitation of this vulnerability prior to remediation, and customers identified as affected were notified directly," according to a &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-138442" rel="noopener noreferrer" target="_blank"&gt;description&lt;/a&gt; of the flaw on CVE.org. "We recommend customers promptly apply appropriate updates or upgrade to a patched release if they have not already done so."&lt;/p&gt;
+&lt;p&gt;The company did not disclose when the attacks began, how many organizations are affected, and whether these efforts were successful. ServiceNow has deployed an update to hosted instances, and provided the update to its partners and self-hosted customers.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;ServiceNow AI Platform Zurich - Patch 12a W48, Patch 12 W46 and later, Patch 12m W46 and later, Patch 12a W46 and later, and Patch 13 W46 and later &lt;/li&gt;
+&lt;li&gt;ServiceNow AI Platform Australia - Patch 5b W48, Patch 5a W46 and later, Patch 5b W46 and later, Patch 5c, Patch 6 W46 and later, Patch 6m W46 and later, Patch 7 W46 and later, Patch 8 W46 and later, and Patch 9&lt;/li&gt;
+&lt;li&gt;ServiceNow AI Platform Brazil - Patch 2 W46 and later and Patch 2m&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Also addressed in these versions are two other flaws -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-133518" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-133518&lt;/a&gt;&lt;/strong&gt; (CVSS score: 6.9) - An access control vulnerability that could allow an unauthenticated user, in certain circumstances, to create, modify, or delete instance data beyond what was intended.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-129922" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-129922&lt;/a&gt;&lt;/strong&gt; (CVSS score: 8.7) - A cross-site scripting (XSS) vulnerability that could allow an unauthenticated user, in certain circumstances, to cause script content to execute in the browser of another user who visits an affected page.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Self-hosted customers are advised to apply the appropriate updates or upgrade to a patched release as soon as possible.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html</guid>
+      <category>cyber</category>
+      <pubDate>Fri, 18 Dec 2026 10:51:43 +0530</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
