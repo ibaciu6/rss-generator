@@ -767,8 +767,11 @@ class TestReaderAccessibility:
 
     def test_dark_mode_focus_and_mobile_sheet(self):
         page = lr.HTML_PAGE
-        assert "@media (prefers-color-scheme: dark)" in page
-        assert "color-scheme: light dark" in page
+        # Themes replaced the system-scheme palette (test_page_themes.py
+        # covers them); Catppuccin is the default, Light the old cream.
+        assert ':root[data-theme="catppuccin"]' in page
+        assert ':root[data-theme="light"]' in page
+        assert "@media (prefers-color-scheme: dark)" not in page
         assert ":focus-visible" in page
         # The panel is a sheet on narrow windows, not display:none -- tapping
         # an article must show it.

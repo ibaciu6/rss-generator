@@ -881,8 +881,11 @@ class TestIndexAccessibilityAndMissingFeeds:
 
     def test_dark_mode_focus_and_mobile_cards(self, tmp_path: Path) -> None:
         html = self._render(tmp_path)
-        assert "@media (prefers-color-scheme: dark)" in html
-        assert "color-scheme: light dark" in html
+        # Themes replaced the system-scheme palette (test_page_themes.py
+        # covers them); Catppuccin is the default, Light the old cream.
+        assert ':root[data-theme="catppuccin"]' in html
+        assert ':root[data-theme="light"]' in html
+        assert "@media (prefers-color-scheme: dark)" not in html
         assert ":focus-visible" in html
         assert "@media (prefers-reduced-motion: reduce)" in html
         # Rows become cards on small screens, labelled by data-label.

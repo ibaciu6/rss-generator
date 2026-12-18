@@ -226,19 +226,19 @@ _HEAD_TEMPLATE = """\
 <meta name="robots" content="noindex, nofollow">
 <style>html.@@LOCK@@ body > *:not(#rssgate) { visibility: hidden !important; }
 #rssgate { position: fixed; inset: 0; z-index: 2147483647; display: flex;
-  align-items: center; justify-content: center; background: #f5f1e8; color: #1f2933;
+  align-items: center; justify-content: center; background: var(--bg, #f5f1e8); color: var(--text, #1f2933);
   font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
 #rssgate form { display: flex; flex-direction: column; gap: 12px; min-width: 300px;
-  padding: 24px; background: #fffaf0; border: 1px solid #d9cbb2; border-radius: 14px;
+  padding: 24px; background: var(--panel, #fffaf0); border: 1px solid var(--line, #d9cbb2); border-radius: 14px;
   box-shadow: 0 18px 60px rgba(102, 79, 46, 0.18); }
 #rssgate h1 { margin: 0; font-size: 1.05rem; }
-#rssgate label { font-size: 0.85rem; color: #52606d; }
-#rssgate input { font: inherit; padding: 9px 11px; color: inherit; background: #fff;
-  border: 1px solid #d9cbb2; border-radius: 8px; }
-#rssgate button { font: inherit; font-weight: 700; padding: 9px 11px; color: #fff;
-  background: #9f3a16; border: 0; border-radius: 8px; cursor: pointer; }
-#rssgate p { margin: 0; min-height: 1.2em; font-size: 0.85rem; color: #52606d; }
-#rssgate p.bad { color: #a61b1b; }</style>
+#rssgate label { font-size: 0.85rem; color: var(--muted, #52606d); }
+#rssgate input { font: inherit; padding: 9px 11px; color: inherit; background: var(--bg, #fff);
+  border: 1px solid var(--line, #d9cbb2); border-radius: 8px; }
+#rssgate button { font: inherit; font-weight: 700; padding: 9px 11px; color: var(--btn-text, #fff);
+  background: var(--btn-accent, #9f3a16); border: 0; border-radius: 8px; cursor: pointer; }
+#rssgate p { margin: 0; min-height: 1.2em; font-size: 0.85rem; color: var(--muted, #52606d); }
+#rssgate p.bad { color: var(--error, #a61b1b); }</style>
 <script>
 (function () {
   "use strict";
