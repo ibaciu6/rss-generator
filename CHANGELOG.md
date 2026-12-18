@@ -1,11 +1,11 @@
 # [2026-12-18] - Player themes
 
-- **The player has themes.** A picker beside Setup offers Dark (the new
-  default, a step darker than the previous chrome), Midnight (near-black
-  for OLED), Slate (blue-grey), Catppuccin (Mocha) and Light. The choice
+- **The player has themes.** A picker beside Setup offers Catppuccin
+  (Mocha, the default), Dark (a step darker than the previous chrome),
+  Midnight (near-black for OLED), Slate (blue-grey) and Light. The choice
   persists in `localStorage` and is applied before first paint; a first
-  visit follows the system scheme. Layout and behaviour are unchanged,
-  and the video area stays black in every theme.
+  visit gets Catppuccin regardless of the system scheme. Layout and
+  behaviour are unchanged, and the video area stays black in every theme.
 
 # [2026-12-17] - Feeds that always parse, CI that tests before it merges, and a UI pass
 

@@ -9,26 +9,24 @@
     <script>
         // Theme before first paint, so a stored choice never flashes the
         // default. The allowlist is the picker below; anything else in
-        // storage (an old build, a hand edit) falls back to the system
-        // scheme, with Dark as the dark default.
+        // storage (an old build, a hand edit) falls back to Catppuccin,
+        // the default theme regardless of the system scheme.
         (function () {
             var themes = ["dark", "midnight", "slate", "catppuccin", "light"];
             var stored = null;
             try { stored = localStorage.getItem("rss-player-theme"); } catch (e) { /* storage unavailable */ }
-            var theme = themes.indexOf(stored) >= 0 ? stored
-                : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+            var theme = themes.indexOf(stored) >= 0 ? stored : "catppuccin";
             document.documentElement.dataset.theme = theme;
         })();
     </script>
     <style>
         /* Themes: the picker sets data-theme on <html> and the choice is
-           persisted in localStorage. Dark is the default and sits a step
-           darker than the old chrome (#1a1a1a -> #0a0a0a, panel #111);
-           Midnight is near-black for OLED, Slate is blue-grey, Catppuccin
-           is the Mocha flavour, and Light matches the index/reader palette.
+           persisted in localStorage. Catppuccin (Mocha) is the default;
+           Dark sits a step darker than the old chrome (#1a1a1a ->
+           #0a0a0a, panel #111), Midnight is near-black for OLED, Slate is
+           blue-grey, and Light matches the index/reader palette.
            The player area itself stays black in every theme, which is what
            a video frame wants either way. */
-        :root,
         :root[data-theme="dark"] {
             color-scheme: dark;
             --chrome-top: #121212;
@@ -83,6 +81,7 @@
         /* Catppuccin Mocha: crust/mantle/base surfaces, surface0 borders,
            text/subtext0, mauve accent with crust text (white on mauve
            fails contrast), blue focus, red errors. */
+        :root,
         :root[data-theme="catppuccin"] {
             color-scheme: dark;
             --chrome-top: #181825;
@@ -118,26 +117,7 @@
             --panel-bg: #fffaf0;
         }
         /* No-JS fallback: without the early script there is no data-theme,
-           so a light system still gets the light chrome. */
-        @media (prefers-color-scheme: light) {
-            :root:not([data-theme]) {
-                color-scheme: light;
-                --chrome-top: #fffaf0;
-                --chrome-bottom: #f5f1e8;
-                --chrome-text: #1f2933;
-                --control-bg: #fffaf0;
-                --control-text: #1f2933;
-                --control-border: #d9cbb2;
-                --control-hover-bg: #f7d7c8;
-                --control-hover-border: #9f3a16;
-                --muted: #52606d;
-                --accent: #5b21b6;
-                --accent-text: #fff;
-                --focus: #0e5c8a;
-                --error-text: #a61b1b;
-                --panel-bg: #fffaf0;
-            }
-        }
+           so :root above already gives the Catppuccin default. */
         * {
             margin: 0;
             padding: 0;
@@ -501,10 +481,10 @@
                 <button type="button" class="server-btn" id="setupToggle" aria-expanded="false" aria-controls="setupPanel" title="Show setup options">Setup</button>
                 <label class="theme-picker" for="themeSelect">Theme
                     <select id="themeSelect" title="Player colour theme; remembered on this device">
+                        <option value="catppuccin" selected>Catppuccin</option>
                         <option value="dark">Dark</option>
                         <option value="midnight">Midnight</option>
                         <option value="slate">Slate</option>
-                        <option value="catppuccin">Catppuccin</option>
                         <option value="light">Light</option>
                     </select>
                 </label>
