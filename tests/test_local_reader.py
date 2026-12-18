@@ -941,3 +941,19 @@ class TestPhase2Layouts:
         entry = lr.build_toc()[0]["feeds"][0]
         assert entry["guids"] == ["https://example.com/1"]
         assert len(entry["dates"]) == 1
+
+
+class TestOptionsMenu:
+    def test_secondary_options_live_in_settings_dialog(self):
+        page = lr.HTML_PAGE
+        dialog = page[page.index('id="settings-dialog"'):]
+        for el in ("themeSelect", "clear-read", "export-state", "scroll-mark"):
+            assert f'id="{el}"' in dialog
+        toolbar = page[page.index('class="toolbar"'):page.index('id="art-pane"')]
+        assert "clear-read" not in toolbar
+        assert "themeSelect" not in toolbar
+
+    def test_unread_is_default_mode_and_choice_persists(self):
+        assert "localreader.mode" in lr.HTML_PAGE
+        assert "applyMode(storedMode())" in lr.HTML_PAGE
+        assert "=== 'all' ? 'all' : 'unread'" in lr.HTML_PAGE

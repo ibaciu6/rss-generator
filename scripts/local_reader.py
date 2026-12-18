@@ -789,6 +789,14 @@ __THEME_PICKER_CSS__
   body.layout-card #panel-gutter { display: none; }
   .sidebar-foot .state-btns { display: flex; gap: 6px; }
   .sidebar-foot .state-btns .btn { flex: 1; }
+  #settings-dialog { border: 1px solid var(--line); border-radius: 14px;
+    background: var(--panel); color: var(--text); padding: 20px;
+    width: min(380px, 92vw); }
+  #settings-dialog::backdrop { background: rgba(0,0,0,0.55); }
+  #settings-dialog h2 { margin: 0 0 14px; font-size: 1.05rem; }
+  #settings-dialog .set-row { display: flex; flex-direction: column; gap: 10px; }
+  #settings-dialog .theme-picker { font-size: 0.85rem; }
+  #settings-dialog .danger { color: var(--unread); }
   @media (max-width: 1400px) {
     .toolbar { flex-wrap: wrap; height: auto; min-height: var(--head-h); flex-basis: auto; padding-top: 6px; padding-bottom: 6px; }
   }
@@ -815,14 +823,7 @@ __THEME_PICKER_CSS__
   <nav id="sections" aria-label="Sections"></nav>
   <nav id="feed-tree" aria-label="Feeds"></nav>
   <div class="sidebar-foot">
-    <label class="unread-only"><input type="checkbox" id="unread-only"> Only feeds with unread</label>
-    <label class="unread-only"><input type="checkbox" id="scroll-mark"> Mark read on scroll</label>
-    <div class="state-btns">
-      <button class="btn" id="export-state" title="Download read/starred state as JSON">Export state</button>
-      <button class="btn" id="import-state" title="Import read/starred state JSON (merged)">Import</button>
-      <input type="file" id="import-file" accept="application/json" hidden>
-    </div>
-    __THEME_PICKER_HTML__
+    <button class="btn" id="open-settings">⚙ Options</button>
   </div>
 </aside>
 <div class="gutter" id="sidebar-gutter" role="separator" aria-orientation="vertical"
@@ -871,7 +872,6 @@ __THEME_PICKER_CSS__
       <option value="date">By date</option>
       <option value="feed">By feed</option>
     </select>
-    <button class="btn" id="clear-read" title="Mark every article unread">Reset read</button>
     <button class="btn" id="refresh" title="Refresh feeds" aria-label="Refresh feeds">↻</button>
   </div>
   <div id="art-pane">
@@ -881,6 +881,21 @@ __THEME_PICKER_CSS__
     <article id="panel" aria-label="Article"><div class="panel-empty">Select an article to read it here.</div></article>
   </div>
 </main>
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <h2 id="settings-title">Options</h2>
+  <div class="set-row">
+    __THEME_PICKER_HTML__
+    <label class="unread-only"><input type="checkbox" id="unread-only"> Only feeds with unread</label>
+    <label class="unread-only"><input type="checkbox" id="scroll-mark"> Mark read on scroll</label>
+    <div class="state-btns" style="display:flex;gap:6px">
+      <button class="btn" id="export-state" title="Download read/starred state as JSON">Export state</button>
+      <button class="btn" id="import-state" title="Import read/starred state JSON (merged)">Import</button>
+      <input type="file" id="import-file" accept="application/json" hidden>
+    </div>
+    <button class="btn danger" id="clear-read" title="Mark every article unread">Set all as unread (reset read)</button>
+    <button class="btn" id="close-settings">Close</button>
+  </div>
+</dialog>
 <script>
 const STATE = {
   toc: null, mode: 'unread', query: '', current: null, section: 'newsfeed',
@@ -976,6 +991,11 @@ function saveView(context, view) {
   const all = loadViews();
   all[context] = view;
   try { localStorage.setItem(VIEW_KEY, JSON.stringify(all)); } catch (e) {}
+}
+const MODE_KEY = 'localreader.mode';
+function storedMode() {
+  try { return localStorage.getItem(MODE_KEY) === 'all' ? 'all' : 'unread'; }
+  catch (e) { return 'unread'; }
 }
 const SCROLL_KEY = 'localreader.scrollmark';
 function scrollMarkPref() {
@@ -1842,9 +1862,17 @@ function toggleRead(feed, it) {
 }
 
 /* ---------- mode / search / toolbar ---------- */
+function applyMode(mode) {
+  STATE.mode = mode === 'all' ? 'all' : 'unread';
+  document.querySelectorAll('#mode-seg button').forEach(b => {
+    b.classList.toggle('on', b.dataset.mode === STATE.mode);
+    b.setAttribute('aria-pressed', String(b.dataset.mode === STATE.mode));
+  });
+}
 document.getElementById('mode-seg').addEventListener('click', (e) => {
   if (!e.target.dataset.mode) return;
   STATE.mode = e.target.dataset.mode;
+  try { localStorage.setItem(MODE_KEY, STATE.mode); } catch (err) {}
   STATE.limit = 200;
   document.querySelectorAll('#mode-seg button').forEach(b => {
     b.classList.toggle('on', b.dataset.mode === STATE.mode);
@@ -1892,6 +1920,13 @@ document.getElementById('import-file').addEventListener('change', async (e) => {
   } catch (err) { flashNote('Import failed: ' + (err.message || 'bad file')); }
   e.target.value = '';
 });
+function openSettings() {
+  const dlg = document.getElementById('settings-dialog');
+  if (dlg && !dlg.open) dlg.showModal();
+}
+document.getElementById('open-settings').addEventListener('click', openSettings);
+document.getElementById('close-settings').addEventListener('click', () =>
+  document.getElementById('settings-dialog').close());
 document.getElementById('unread-only').addEventListener('change', (e) => {
   STATE.unreadOnly = e.target.checked;
   renderTree();
@@ -1900,11 +1935,7 @@ document.querySelectorAll('#rail .rail-btn').forEach(btn => {
   btn.onclick = () => {
     const id = btn.dataset.rail;
     if (id === 'search') document.getElementById('search').focus();
-    else if (id === 'settings') {
-      document.body.classList.remove('sidebar-hidden');
-      const sel = document.getElementById('themeSelect');
-      if (sel) sel.focus();
-    } else if (id === 'collapse') document.body.classList.toggle('sidebar-hidden');
+    else if (id === 'settings') openSettings(); else if (id === 'collapse') document.body.classList.toggle('sidebar-hidden');
     else selectSection(id);
   };
 });
@@ -2128,6 +2159,7 @@ applyTextSize();
 if (window.matchMedia('(max-width: 640px)').matches) {
   document.body.classList.add('sidebar-hidden');
 }
+applyMode(storedMode());
 boot(false);
 </script>
 </body>
