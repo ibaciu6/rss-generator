@@ -368,6 +368,14 @@ jobs:
           else
             echo "::warning::reader.html was not generated - the index button will 404 until the next run"
           fi
+          # PWA service worker must sit at the site root next to reader.html
+          # (a worker only controls pages at/below its own path). Manifest
+          # and icons ride along inside feeds/reader-pwa/.
+          if [ -f sw.js ]; then
+            cp sw.js .site/
+          else
+            echo "::warning::sw.js was not generated - reader offline mode unavailable"
+          fi
           cp -R feeds .site/
           # The player page is published here: `player/index.html` is the page
           # every ▶ Play link opens (rss-generator is its only host, after the
