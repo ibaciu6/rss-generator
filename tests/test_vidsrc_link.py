@@ -126,7 +126,7 @@ class TestVidsrcOnTorrentFeeds:
         desc = (
             '<img src="https://image.tmdb.org/t/p/w342/x.jpg">'
             '<br><a href="https://www.imdb.com/title/tt1234567/" target="_blank">'
-            '<b style="color:#6600cc;">IMDb</b></a>'
+            '<b>IMDb</b></a>'
         )
         _write_feed(feed, "Some.Movie.2026.1080p.WEB-DL", "https://tmdb/movie/12345", desc=desc)
         info = MovieInfo(

@@ -381,7 +381,7 @@ class TestOmdbPosterRescue:
             tmp_path, monkeypatch, "Upgrade.2034.2160p.WEB-DL", lookup, details,
             ("Upgrade", "2034", "movie", "https://m.media-amazon.com/z.jpg"),
         )
-        desc = item.findtext("description") or ""
+        desc = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
         assert "https://m.media-amazon.com/z.jpg" in desc
         assert "image.tmdb.org" not in desc
         assert "tt1234567" in desc  # direct IMDb link from the same id
@@ -395,7 +395,7 @@ class TestOmdbPosterRescue:
             lookup, details,
             ("Hotel Tehran", "2026", "movie", "https://m.media-amazon.com/h.jpg"),
         )
-        desc = item.findtext("description") or ""
+        desc = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
         assert "m.media-amazon.com" not in desc
 
     def test_tmdb_poster_present_omdb_not_called(self, tmp_path, monkeypatch):
@@ -412,4 +412,4 @@ class TestOmdbPosterRescue:
         item = self._enrich(
             tmp_path, monkeypatch, "Upgrade.2034.2160p.WEB-DL", lookup, details, None
         )
-        assert "image.tmdb.org/t/p/w500/p.jpg" in (item.findtext("description") or "")
+        assert "image.tmdb.org/t/p/w500/p.jpg" in (item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or "")

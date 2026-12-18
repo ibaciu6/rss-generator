@@ -185,13 +185,13 @@ def test_the_layout_is_date_poster_body_then_links() -> None:
     out = compose_description(
         desc, ("air-date", "poster", "play", "trailer")
     )
-    assert out == f"{DATE}<br>{POSTER}<br>Body text<br>{PLAY}<br>{TRAILER}"
+    assert out == f'{DATE}<br>{POSTER}<br>Body text<p class="feed-links">{PLAY} · {TRAILER}</p>'
 
 
 def test_an_explicit_tail_order_is_honoured() -> None:
     desc = f"{POSTER}<br>{PLAY}<br>Body<br>{TRAILER}"
     out = compose_description(desc, ("poster", "trailer", "play"))
-    assert out == f"{POSTER}<br>Body<br>{TRAILER}<br>{PLAY}"
+    assert out == f'{POSTER}<br>Body<p class="feed-links">{TRAILER} · {PLAY}</p>'
 
 
 def test_the_full_registry_order_is_play_trailer_imdb_tmdb_epguides() -> None:
@@ -214,7 +214,7 @@ def test_a_disabled_poster_is_never_deleted() -> None:
     out = compose_description(desc, ("trailer",))
     assert out.startswith(POSTER)
     assert "Body" in out
-    assert out.endswith(TRAILER)
+    assert out.endswith(f'<p class="feed-links">{TRAILER}</p>')
 
 
 def test_a_disabled_play_link_stays_where_the_source_put_it() -> None:
@@ -246,7 +246,7 @@ def test_the_air_date_is_built_from_pubdate_when_missing() -> None:
 def test_every_player_server_label_counts_as_the_play_module() -> None:
     old = '<a href="https://cinesrc.st/x"><b>CineSrc</b></a>'
     out = compose_description(f"{POSTER}<br>Body<br>{old}", ("poster", "play"))
-    assert out == f"{POSTER}<br>Body<br>{old}"
+    assert out == f'{POSTER}<br>Body<p class="feed-links">{old}</p>'
 
 
 def test_an_empty_module_list_is_a_no_op() -> None:

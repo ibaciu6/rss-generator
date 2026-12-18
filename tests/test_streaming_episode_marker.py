@@ -123,7 +123,7 @@ class TestImdbDirectLinkUpgrade:
         '<img src="https://image.tmdb.org/t/p/w342/x.jpg">'
         '<br><a href="https://www.imdb.com/find?q=Matchbox%20(2026)&amp;s=tt" '
         'target="_blank" rel="noopener noreferrer">'
-        '<b style="color:#6600cc;">IMDb</b></a>'
+        '<b>IMDb</b></a>'
     )
 
     def _run(self, path, info, **kwargs) -> tuple[bool, str]:

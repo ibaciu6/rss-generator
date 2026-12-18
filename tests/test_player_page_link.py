@@ -105,7 +105,7 @@ def _enriched_tv_item(description: str) -> str:
     return (
         '<img src="https://image.tmdb.org/t/p/w342/x.jpg">'
         '<br><a href="https://www.imdb.com/title/tt1000000/" target="_blank">'
-        '<b style="color:#6600cc;">IMDb</b></a>'
+        '<b>IMDb</b></a>'
         f"<br>{description}"
     )
 
@@ -253,7 +253,7 @@ class TestPlayerLinkUpgrade:
         assert "<script>" not in href and '"' not in href
         assert "%22%3E%3Cscript%3E" in href, "the payload was decoded into markup"
         # ...and the parsed description, i.e. what a reader's innerHTML sees.
-        description = ET.fromstring(text).findtext(".//description")
+        description = ET.fromstring(text).findtext(".//{http://purl.org/rss/1.0/modules/content/}encoded")
         assert "<script>alert(1)" not in description.split("href=")[1].split('"')[0]
 
     @pytest.mark.parametrize("field", ["tmdb", "imdb", "type"])
@@ -278,7 +278,7 @@ class TestPlayerLinkUpgrade:
         text = feed.read_text(encoding="utf-8")
         # Read the description the way a reader does — XML-decode it, then parse
         # the anchor's HTML. An attribute-closing quote is the breakout.
-        description = ET.fromstring(text).findtext(".//description")
+        description = ET.fromstring(text).findtext(".//{http://purl.org/rss/1.0/modules/content/}encoded")
         href_value, _, remainder = description.split(PLAYER_PAGE_BASE_URL, 1)[1].partition(
             '"'
         )
@@ -316,7 +316,7 @@ class TestUnresolvableItem:
             "The Show S02E03",
             '<img src="https://image.tmdb.org/t/p/w342/x.jpg">'
             '<br><a href="https://www.imdb.com/title/tt1000000/" target="_blank">'
-            '<b style="color:#6600cc;">IMDb</b></a>',
+            '<b>IMDb</b></a>',
         )
 
         def unresolvable(path):

@@ -5,7 +5,7 @@ import json
 import os
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import httpx
 
@@ -41,7 +41,10 @@ MISS_TTL_SECONDS = 5 * 24 * 3600
 # entries away.
 # Bumped for the `overview` field: entries written before it existed carry no
 # synopsis, so a schema change makes the one-time backfill fetch it.
-CACHE_SCHEMA = 4
+# Version 5: rating/runtime/genres/cast/backdrop/trailer on MovieInfo and the
+# episode records -- old entries carry none of them, so they must not serve
+# the metadata line for the rest of their 30-day TTL.
+CACHE_SCHEMA = 5
 
 _last_request = 0.0
 
@@ -61,6 +64,19 @@ class MovieInfo:
     # of a /find search URL. Populated from TMDb details (movie) / external_ids
     # (tv) and from find_by_imdb().
     imdb_id: str | None = None
+    # The "is it worth watching" facts the details payload always carried and
+    # the enricher used to throw away: rating, runtime, genres, top cast,
+    # director/creator, backdrop and the official trailer. All optional --
+    # a search hit has votes but no runtime/genres-by-name, so the enricher
+    # degrades to whatever is present and fetches details to fill the rest.
+    vote_average: float | None = None
+    vote_count: int | None = None
+    runtime_minutes: int | None = None
+    genres: list[str] = field(default_factory=list)
+    cast: list[str] = field(default_factory=list)
+    director: str | None = None
+    backdrop_url: str | None = None
+    trailer_url: str | None = None
 
     def _as_dict(self) -> dict:
         return {
@@ -72,6 +88,14 @@ class MovieInfo:
             "media_type": self.media_type,
             "overview": self.overview,
             "imdb_id": self.imdb_id,
+            "vote_average": self.vote_average,
+            "vote_count": self.vote_count,
+            "runtime_minutes": self.runtime_minutes,
+            "genres": list(self.genres),
+            "cast": list(self.cast),
+            "director": self.director,
+            "backdrop_url": self.backdrop_url,
+            "trailer_url": self.trailer_url,
         }
 
     @classmethod
@@ -85,6 +109,47 @@ class MovieInfo:
             media_type=raw.get("media_type"),
             overview=raw.get("overview"),
             imdb_id=raw.get("imdb_id"),
+            vote_average=raw.get("vote_average"),
+            vote_count=raw.get("vote_count"),
+            runtime_minutes=raw.get("runtime_minutes"),
+            genres=list(raw.get("genres") or []),
+            cast=list(raw.get("cast") or []),
+            director=raw.get("director"),
+            backdrop_url=raw.get("backdrop_url"),
+            trailer_url=raw.get("trailer_url"),
+        )
+
+
+@dataclass
+class EpisodeInfo:
+    """One episode's own facts, so an episode item is not the series repeated."""
+
+    name: str | None = None
+    overview: str | None = None
+    air_date: str | None = None
+    runtime_minutes: int | None = None
+    vote_average: float | None = None
+    still_url: str | None = None
+
+    def _as_dict(self) -> dict:
+        return {
+            "name": self.name,
+            "overview": self.overview,
+            "air_date": self.air_date,
+            "runtime_minutes": self.runtime_minutes,
+            "vote_average": self.vote_average,
+            "still_url": self.still_url,
+        }
+
+    @classmethod
+    def _from_dict(cls, raw: dict) -> EpisodeInfo:
+        return cls(
+            name=raw.get("name"),
+            overview=raw.get("overview"),
+            air_date=raw.get("air_date"),
+            runtime_minutes=raw.get("runtime_minutes"),
+            vote_average=raw.get("vote_average"),
+            still_url=raw.get("still_url"),
         )
 
 
@@ -277,6 +342,123 @@ def tv_lookup(tmdb_id: int) -> MovieInfo:
     return result
 
 
+def _trailer_url(data: dict) -> str | None:
+    """The official YouTube trailer from an appended ``videos`` payload.
+
+    Official Trailer first, then any Trailer, then a Teaser -- a direct
+    ``watch?v=`` link beats the YouTube search the enricher used to write.
+    Only YouTube keys are usable; other sites' keys are not watch URLs.
+    """
+    videos = ((data.get("videos") or {}).get("results")) or []
+    candidates = [
+        v for v in videos
+        if isinstance(v, dict)
+        and (v.get("site") or "").lower() == "youtube"
+        and v.get("key")
+        and re.fullmatch(r"[A-Za-z0-9_-]{6,}", str(v["key"]))
+    ]
+    for want_type, want_official in (
+        ("trailer", True), ("trailer", False), ("teaser", True), ("teaser", False),
+    ):
+        for video in candidates:
+            if (video.get("type") or "").lower() != want_type:
+                continue
+            if want_official and not video.get("official"):
+                continue
+            return f"https://www.youtube.com/watch?v={video['key']}"
+    return None
+
+
+def _credits(data: dict, media_type: str) -> tuple[list[str], str | None]:
+    """Top-3 cast names and the director (movie) / creator (tv)."""
+    credits = data.get("credits") or {}
+    cast = [
+        str(person["name"]).strip()
+        for person in (credits.get("cast") or [])
+        if isinstance(person, dict) and person.get("name")
+    ][:3]
+    director = None
+    if media_type == "movie":
+        for person in credits.get("crew") or []:
+            if isinstance(person, dict) and person.get("job") == "Director" and person.get("name"):
+                director = str(person["name"]).strip()
+                break
+    else:
+        creators = [
+            str(person["name"]).strip()
+            for person in (data.get("created_by") or [])
+            if isinstance(person, dict) and person.get("name")
+        ]
+        director = ", ".join(creators[:2]) or None
+    return cast, director
+
+
+def _runtime_minutes(data: dict, media_type: str) -> int | None:
+    if media_type == "movie":
+        runtime = data.get("runtime")
+    else:
+        runtimes = data.get("episode_run_time") or []
+        runtime = runtimes[0] if runtimes else None
+    return int(runtime) if isinstance(runtime, (int, float)) and runtime > 0 else None
+
+
+def episode_lookup(tv_id: int, season: int, episode: int) -> EpisodeInfo:
+    """Episode name/overview/air date/still for one episode, disk-cached.
+
+    An aired episode's facts never change, so the hit TTL is the same 30
+    days as a poster; a miss (episode not on TMDb yet) expires in 5. An
+    unreachable API caches nothing, same rule as the title lookups.
+    """
+    key = f"episode:{tv_id}:{season}:{episode}"
+    if not _cache_disabled():
+        disk = _load_disk_cache()
+        entry = disk.get(key)
+        if entry and entry.get("schema") == CACHE_SCHEMA:
+            ttl = HIT_TTL_SECONDS if entry.get("is_hit", True) else MISS_TTL_SECONDS
+            if time.time() - (entry.get("ts") or 0) <= ttl:
+                return EpisodeInfo._from_dict(entry.get("info", {}))
+    if not _get_api_keys():
+        return EpisodeInfo()
+    resp = _api_get(f"/tv/{tv_id}/season/{season}/episode/{episode}", {})
+    if resp is None:
+        return EpisodeInfo()
+    try:
+        if resp.status_code == 404:
+            info = EpisodeInfo()
+        else:
+            resp.raise_for_status()
+            data = resp.json()
+            still = data.get("still_path")
+            runtime = data.get("runtime")
+            vote = data.get("vote_average")
+            info = EpisodeInfo(
+                name=(data.get("name") or "").strip() or None,
+                overview=(data.get("overview") or "").strip() or None,
+                air_date=data.get("air_date") or None,
+                runtime_minutes=(
+                    int(runtime) if isinstance(runtime, (int, float)) and runtime > 0 else None
+                ),
+                vote_average=float(vote) if isinstance(vote, (int, float)) and vote > 0 else None,
+                still_url=f"https://image.tmdb.org/t/p/w780{still}" if still else None,
+            )
+    except Exception as exc:
+        logger.warning(
+            "tmdb.episode_lookup_failed", tv_id=tv_id, season=season,
+            episode=episode, error=str(exc),
+        )
+        return EpisodeInfo()
+    if not _cache_disabled():
+        global _disk_dirty
+        _load_disk_cache()[key] = {
+            "ts": time.time(),
+            "is_hit": bool(info.name or info.overview),
+            "schema": CACHE_SCHEMA,
+            "info": info._as_dict(),
+        }
+        _disk_dirty = True
+    return info
+
+
 def _tv_external_imdb(tv_id: int) -> str | None:
     """IMDb id for a series, via TMDb's external_ids endpoint.
 
@@ -304,7 +486,12 @@ def _fetch(media_type: str, tmdb_id: int, imdb_id: str | None = None) -> MovieIn
     if not _get_api_keys():
         return None
 
-    resp = _api_get(f"/{media_type}/{tmdb_id}", {})
+    # One call carries everything the item renders: credits for cast/director,
+    # videos for the direct trailer, external_ids for a series' IMDb id.
+    resp = _api_get(
+        f"/{media_type}/{tmdb_id}",
+        {"append_to_response": "credits,videos,external_ids"},
+    )
     if resp is None:
         return None
     try:
@@ -335,8 +522,14 @@ def _fetch(media_type: str, tmdb_id: int, imdb_id: str | None = None) -> MovieIn
         if not imdb and media_type == "movie":
             imdb = data.get("imdb_id") or None
         if not imdb and media_type == "tv":
-            imdb = _tv_external_imdb(tmdb_id)
+            imdb = (data.get("external_ids") or {}).get("imdb_id") or None
+            if not imdb:
+                imdb = _tv_external_imdb(tmdb_id)
 
+        cast, director = _credits(data, media_type)
+        vote = data.get("vote_average")
+        votes = data.get("vote_count")
+        backdrop = data.get("backdrop_path")
         return MovieInfo(
             poster_url=poster_url,
             year=year,
@@ -346,6 +539,20 @@ def _fetch(media_type: str, tmdb_id: int, imdb_id: str | None = None) -> MovieIn
             media_type=media_type,
             overview=(data.get("overview") or "").strip() or None,
             imdb_id=imdb,
+            vote_average=float(vote) if isinstance(vote, (int, float)) and vote > 0 else None,
+            vote_count=int(votes) if isinstance(votes, (int, float)) and votes > 0 else None,
+            runtime_minutes=_runtime_minutes(data, media_type),
+            genres=[
+                str(genre["name"]).strip()
+                for genre in (data.get("genres") or [])
+                if isinstance(genre, dict) and genre.get("name")
+            ],
+            cast=cast,
+            director=director,
+            backdrop_url=(
+                f"https://image.tmdb.org/t/p/w780{backdrop}" if backdrop else None
+            ),
+            trailer_url=_trailer_url(data),
         )
     except Exception as exc:
         logger.warning(
@@ -457,6 +664,23 @@ def search_movie(title: str, year: str | None = None) -> MovieInfo:
             tmdb_id=tmdb_id,
             media_type="movie",
             overview=(entry.get("overview") or "").strip() or None,
+            vote_average=(
+                float(entry["vote_average"])
+                if isinstance(entry.get("vote_average"), (int, float))
+                and entry["vote_average"] > 0
+                else None
+            ),
+            vote_count=(
+                int(entry["vote_count"])
+                if isinstance(entry.get("vote_count"), (int, float))
+                and entry["vote_count"] > 0
+                else None
+            ),
+            backdrop_url=(
+                f"https://image.tmdb.org/t/p/w780{entry['backdrop_path']}"
+                if entry.get("backdrop_path")
+                else None
+            ),
         )
         # Deliberately *not* stored under the id key. A search hit carries no
         # imdb_id (the endpoint does not return one), and the enricher's
@@ -512,6 +736,23 @@ def search_tv(title: str, year: str | None = None) -> MovieInfo:
             tmdb_id=tmdb_id,
             media_type="tv",
             overview=(entry.get("overview") or "").strip() or None,
+            vote_average=(
+                float(entry["vote_average"])
+                if isinstance(entry.get("vote_average"), (int, float))
+                and entry["vote_average"] > 0
+                else None
+            ),
+            vote_count=(
+                int(entry["vote_count"])
+                if isinstance(entry.get("vote_count"), (int, float))
+                and entry["vote_count"] > 0
+                else None
+            ),
+            backdrop_url=(
+                f"https://image.tmdb.org/t/p/w780{entry['backdrop_path']}"
+                if entry.get("backdrop_path")
+                else None
+            ),
         )
         # Same reasoning as search_movie: a series' imdb_id lives under
         # /tv/{id}/external_ids, so the search hit must not shadow the details

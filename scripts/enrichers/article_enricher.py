@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import re
 import xml.etree.ElementTree as ET
@@ -13,7 +14,7 @@ from urllib.parse import urljoin
 import httpx
 from bs4 import BeautifulSoup
 
-from core.feed import sanitise_article_html, write_feed_tree
+from core.feed import DC_NS, finalise_item, sanitise_article_html, write_feed_tree
 from core.logging_utils import get_logger
 from scripts.enrichers.ad_remover import (
     extract_featured_image,
@@ -311,18 +312,15 @@ def _shrink_stale_description(item: ET.Element) -> bool:
     link still resolved. When the link later 404s, the stale body can never be
     re-capped by extraction, so it has to be clamped here.
     """
-    desc_el = item.find("description")
-    if (
-        desc_el is None
-        or not desc_el.text
-        or len(desc_el.text) <= MAX_DESCRIPTION_LENGTH
-    ):
-        return False
-    desc_el.text = _cap_output(desc_el.text, MAX_DESCRIPTION_LENGTH)
-    encoded_el = item.find("{http://purl.org/rss/1.0/modules/content/}encoded")
-    if encoded_el is not None:
-        encoded_el.text = desc_el.text
-    return True
+    # Cap body and summary independently: description is a plain summary
+    # now, so copying it over content:encoded would delete the article.
+    changed = False
+    for tag in ("description", "{http://purl.org/rss/1.0/modules/content/}encoded"):
+        el = item.find(tag)
+        if el is not None and el.text and len(el.text) > MAX_DESCRIPTION_LENGTH:
+            el.text = _cap_output(el.text, MAX_DESCRIPTION_LENGTH)
+            changed = True
+    return changed
 
 
 def _sanitise_existing_description(item: ET.Element) -> bool:
@@ -482,6 +480,47 @@ def _build_featured_image_tag(img_url: str) -> str:
         f'height:auto;object-fit:contain;display:block;border-radius:4px;" '
         f'width="300"/>'
     )
+
+
+def extract_author(html: str) -> str | None:
+    """Byline from meta tags, JSON-LD, or a rel=author link, else None.
+
+    The reader already displays dc:creator; it was always blank because no
+    stage wrote it. Only a person's name is accepted -- article:author is
+    often a profile URL, which is not a byline.
+    """
+    if not html:
+        return None
+    soup = BeautifulSoup(html, "html.parser")
+    for attrs in ({"name": "author"}, {"property": "article:author"},
+                  {"name": "twitter:creator"}):
+        tag = soup.find("meta", attrs=attrs)
+        value = (tag.get("content") or "").strip() if tag else ""
+        if value and not value.lower().startswith(("http://", "https://", "@")):
+            return value[:120]
+    for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
+        try:
+            data = json.loads(script.string or "")
+        except (ValueError, TypeError):
+            continue
+        stack = data if isinstance(data, list) else [data]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, dict):
+                author = node.get("author")
+                if isinstance(author, dict) and author.get("name"):
+                    return str(author["name"]).strip()[:120]
+                if isinstance(author, str) and author.strip():
+                    return author.strip()[:120]
+                stack.extend(node.values())
+            elif isinstance(node, list):
+                stack.extend(node)
+    link = soup.find("a", attrs={"rel": "author"})
+    if link:
+        value = link.get_text(" ", strip=True)
+        if value:
+            return value[:120]
+    return None
 
 
 async def enrich_article_feed(
@@ -723,6 +762,13 @@ async def enrich_article_feed(
             if encoded_el is not None:
                 encoded_el.text = full_description
 
+            author = extract_author(html)
+            if author:
+                creator = item.find(f"{{{DC_NS}}}creator")
+                if creator is None:
+                    creator = ET.SubElement(item, f"{{{DC_NS}}}creator")
+                if creator.text != author:
+                    creator.text = author
             stats["enriched"] += 1
             changed = True
         else:
@@ -735,6 +781,16 @@ async def enrich_article_feed(
             stats["kept_excerpt"] += 1
             if cleaned_html and is_chrome_only(cleaned_html):
                 stats["chrome_only"] = stats.get("chrome_only", 0) + 1
+
+    for item in channel.findall("item"):
+        if finalise_item(item):
+            changed = True
+        # finalise stamps alt text/media after the cap was applied; re-cap
+        # the body so the published item still respects it, then re-derive
+        # the summary from the capped body.
+        if _shrink_stale_description(item):
+            finalise_item(item)
+            changed = True
 
     if changed:
         try:

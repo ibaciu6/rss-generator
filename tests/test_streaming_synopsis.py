@@ -66,7 +66,7 @@ class TestSynopsisGeneration:
 
         _enrich(feed, _info())
 
-        desc = ET.parse(feed).getroot().findtext("channel/item/description")
+        desc = ET.parse(feed).getroot().findtext("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded")
         assert OVERVIEW in desc
         assert desc.index("image.tmdb.org") < desc.index("feed-synopsis") < desc.index("▶ Play")
 
@@ -76,7 +76,7 @@ class TestSynopsisGeneration:
 
         _enrich(feed, _info(media_type="tv"), is_series=True)
 
-        desc = ET.parse(feed).getroot().findtext("channel/item/description")
+        desc = ET.parse(feed).getroot().findtext("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded")
         assert '<p class="feed-synopsis">' in desc
         assert OVERVIEW in desc
 
@@ -88,7 +88,7 @@ class TestSynopsisGeneration:
 
         _enrich(feed, _info(overview=hostile))
 
-        desc = ET.parse(feed).getroot().findtext("channel/item/description")
+        desc = ET.parse(feed).getroot().findtext("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded")
         assert "<script>" not in desc
         assert "&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; a sequel" in desc
 
@@ -97,9 +97,9 @@ class TestSynopsisGeneration:
         _write_feed(feed, "Josephine", "https://www.moviedb.wiki/home/movie/1299329-josephine")
 
         _enrich(feed, _info())
-        first = ET.parse(feed).getroot().findtext("channel/item/description")
+        first = ET.parse(feed).getroot().findtext("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded")
         changed, _ = _enrich(feed, _info())
-        second = ET.parse(feed).getroot().findtext("channel/item/description")
+        second = ET.parse(feed).getroot().findtext("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded")
 
         assert changed is False
         assert second == first
@@ -116,7 +116,7 @@ class TestSynopsisGeneration:
 
         _enrich(feed, _info())
 
-        desc = ET.parse(feed).getroot().findtext("channel/item/description")
+        desc = ET.parse(feed).getroot().findtext("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded")
         assert desc.count(OVERVIEW) == 1
         assert "feed-synopsis" not in desc
 
@@ -129,7 +129,7 @@ class TestSynopsisSwitch:
 
         _enrich(feed, _info(), modules=without)
 
-        desc = ET.parse(feed).getroot().findtext("channel/item/description")
+        desc = ET.parse(feed).getroot().findtext("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded")
         assert OVERVIEW not in desc
 
     def test_streaming_feeds_enable_it_by_default(self):

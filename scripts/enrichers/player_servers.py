@@ -211,7 +211,7 @@ def build_player_page_link(
 
     return (
         f'<a href="{url}" target="_blank" rel="noopener noreferrer">'
-        f'<b style="color:#007bff;">{_PLAYER_PAGE_LINK_GUARD}</a>'
+        f'<b>{_PLAYER_PAGE_LINK_GUARD}</a>'
     )
 
 
@@ -279,14 +279,14 @@ def build_player_link(
             return None
         return (
             f'<a href="{url}" target="_blank" '
-            f'rel="noopener noreferrer"><b style="color:#6600cc;">{server.label}</b></a>'
+            f'rel="noopener noreferrer"><b>{server.label}</b></a>'
         )
 
     # Movie
     url = server.movie_url.format(imdb=ident, tmdb=ident)
     return (
         f'<a href="{url}" target="_blank" '
-        f'rel="noopener noreferrer"><b style="color:#6600cc;">{server.label}</b></a>'
+        f'rel="noopener noreferrer"><b>{server.label}</b></a>'
     )
 
 

@@ -211,6 +211,16 @@ def module_enabled(modules: tuple[str, ...] | None, name: str) -> bool:
 # ---------------------------------------------------------------------------
 
 _IMG_TAG_RE = re.compile(r"<img\s[^>]*>", re.IGNORECASE)
+# The poster may be wrapped in the player link (finalise_item does that);
+# the wrap is part of the poster unit, not a tail link to claim.
+_POSTER_UNIT_RE = re.compile(
+    r'<a\b[^>]*href="[^"]*/player/\?[^"]*"[^>]*>\s*<img\s[^>]*>\s*</a>'
+    r"|<img\s[^>]*>",
+    re.IGNORECASE,
+)
+_FEED_LINKS_RE = re.compile(
+    r'<p\s+class="feed-links">.*?</p>', re.IGNORECASE | re.DOTALL
+)
 _ANCHOR_RE = re.compile(r"<a\b[^>]*>.*?</a>", re.IGNORECASE | re.DOTALL)
 _FEED_DAY_RE = re.compile(
     r'(?:<br\s*/?>\s*)?<p id="feed-day">.*?</p>', re.IGNORECASE | re.DOTALL
@@ -296,7 +306,7 @@ def compose_description(
     date_paragraph = ""
 
     if module_enabled(modules, "poster"):
-        img_match = _IMG_TAG_RE.search(desc)
+        img_match = _POSTER_UNIT_RE.search(desc)
         if img_match:
             poster = img_match.group(0)
             spans.append((img_match.start(), img_match.end()))
@@ -339,6 +349,7 @@ def compose_description(
     body = desc
     for start, end in sorted(spans, key=lambda span: span[0], reverse=True):
         body = body[:start] + body[end:]
+    body = _FEED_LINKS_RE.sub("", body)
     # Remove the isolated episode-name fragment without touching HTML body copy.
     body = _EPISODE_NAME_RE.sub("", body)
     body = _clean_body(body)
@@ -354,7 +365,7 @@ def compose_description(
         if body:
             out += "<br>" + body
         if links:
-            out += "<br>" + "<br>".join(links)
+            out += '<p class="feed-links">' + " · ".join(links) + "</p>"
         return out
 
     # No lead/poster module claimed anything. The body may still carry a poster
@@ -362,7 +373,7 @@ def compose_description(
     # was, and only the enabled tail links are moved to the end.
     out = body
     if links:
-        out = (out + "<br>" if out else "") + "<br>".join(links)
+        out += '<p class="feed-links">' + " · ".join(links) + "</p>"
     return out
 
 
