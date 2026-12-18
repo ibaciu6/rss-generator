@@ -110,6 +110,31 @@ Features: folder tree with unread counters, article list, read/unread state
 (`localStorage`), search, and a Refresh button that re-parses the local feed
 files. Use it to sanity-check feeds after generation before pushing.
 
+**Optional cross-device sync + offline app (published reader).** In the
+reader's Options you can connect a **private GitHub Gist** to sync
+read/starred state and settings between devices. Setup, once per device:
+
+1. On GitHub: Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token. Give it **no repository
+   access** and only the account permission **Gists: Read and write**
+   (a classic token with only the `gist` scope also works). Set an expiry
+   you are comfortable renewing.
+2. Open the reader → ⚙ Options → Sync, paste the token, **Connect sync**.
+   The reader finds or creates a private gist holding `reader-state.json`
+   and merges it with this device. Repeat on the other device with the
+   same token (or its own token for the same account).
+3. **Disconnect** wipes the token from that browser; delete the gist on
+   GitHub if you want the synced state gone entirely.
+
+The token is stored only in that browser, sent only to `api.github.com`,
+and never included in the synced file. Sync is off until you connect it;
+Export/Import state JSON in Options remains the no-token alternative.
+
+The published reader is also an installable PWA: use **Install reader
+app** in Options (or the browser's install prompt) and the last synced
+articles stay readable offline. The password gate still applies on every
+launch, online or offline.
+
 ---
 
 ## Features

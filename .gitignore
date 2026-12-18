@@ -43,6 +43,8 @@ feeds/*.xml
 feeds/*.html
 feeds/manifest.json
 feeds/reader/
+feeds/reader-pwa/
+/sw.js
 feeds.opml
 index.html
 reader.html

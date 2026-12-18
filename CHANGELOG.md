@@ -1,3 +1,21 @@
+# [2026-12-18] - Reader redesign, Phase 4: optional sync + PWA
+
+- **Optional cross-device sync, off by default:** connect a private
+  GitHub Gist in Options with a token that has only Gist read/write
+  access; read/starred state (per-key last-event-wins, so un-marking
+  propagates), settings and theme merge across devices, debounced after
+  changes and pulled on load. The token stays in that browser's
+  localStorage, is sent only to `api.github.com`, never enters the
+  synced file, and Disconnect wipes it. Export/import JSON shares the
+  same merge code and remains the no-token fallback.
+- **Installable PWA:** generated web app manifest + Catppuccin icons
+  (`scripts/reader_pwa.py`, no external assets) and a service worker
+  caching the reader shell plus feed manifest/metadata/XML
+  (stale-while-revalidate), so last-synced articles read offline.
+  Install and update prompts live in Options; updates apply on demand,
+  never mid-session. The password gate still runs on every launch,
+  offline included; sync traffic is never cached.
+
 # [2026-12-18] - Reader redesign, Phase 3: shortcuts, favicons, mobile
 
 - **Full keyboard set:** `j`/`k`/`n`/`p` and Space/Shift+Space move

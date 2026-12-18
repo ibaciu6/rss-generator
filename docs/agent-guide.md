@@ -1401,10 +1401,11 @@ local `ADAPTER` calls `api?list` / `api?feed=<file>&meta=1` (metadata only;
 lists (~1.1 MB total vs ~14 MB of XML), and `feeds/<file>.xml` only when an
 article body is opened, parsing it with the browser's `DOMParser`. Layouts
 (List/Expanded/Column/Card/Magazine, keys 1-5), density, sorting and grouping
-are remembered per feed/section in `localStorage`; unread expires after
-30 days; read/starred state exports/imports as JSON. Both are same-origin, so there is no CORS
-handling. Nothing outside the adapter may call `fetch()` — a stray one would still
-address the local server's `api?` and 404 on Pages.
+are one global sticky preference in `localStorage`; unread expires after
+30 days; read/starred state exports/imports as JSON. Feed data is same-origin,
+so there is no CORS handling; the only other `fetch()` in the page is the
+optional Gist sync (§9.3), which talks to `api.github.com` and is off unless
+the user connects it.
 
 Constraints that are not obvious from the code:
 
@@ -1444,6 +1445,41 @@ Constraints that are not obvious from the code:
 
 `scripts/start_reader.sh` is the control script (`start|stop|restart|status|logs|open|regen`).
 It gates colour output on `[ -t 1 ]` and `NO_COLOR` so captured output is clean.
+
+---
+
+### 9.3 Optional sync and PWA (Phase 4)
+
+**Sync is off by default and has no backend of ours.** In Options the user
+may paste a GitHub token with **only Gist read/write** access; the reader
+creates/uses a private gist holding `reader-state.json` (read/starred keys
+with add/remove timestamps, settings, theme). The token lives only in that
+browser's `localStorage` (`localreader.sync`), is sent only as an
+`Authorization` header to `api.github.com`, and is never written into the
+snapshot, a URL, or a log; Disconnect wipes it from the device (the gist
+itself stays until deleted on GitHub). Merge is per-key last-event-wins
+(tombstones), so marking unread on one device un-marks it on another;
+settings are last-write-wins by timestamp. Pushes are debounced after any
+state change; a pull-merge runs on load and on demand. Export/import JSON
+remains the no-token fallback and shares the same merge code
+(`cleanSyncState`/`mergeSyncStates` in the page, node-tested).
+
+**PWA.** `scripts/reader_pwa.py` generates the web app manifest and
+Catppuccin icons (pure-Python PNGs, no external assets) into
+`feeds/reader-pwa/` — published with `feeds/`, no workflow change — and the
+service worker text. The worker must sit at the site root as `sw.js`
+(a worker only controls pages at/below its own path, and `reader.html` is
+at the root), so `generate_reader.py` writes it next to `reader.html` and
+the publish workflow copies it into the Pages artifact. The worker caches
+the shell (reader page, manifest, icons) and, stale-while-revalidate, the
+feed manifest, per-feed metadata JSON and feed XML, so last-synced articles
+read offline. It never caches non-GET or `api.github.com` traffic. Gate
+interaction: the cached page bytes are the same public bytes (gate script
+included) and the unlock flag is in `sessionStorage`, never cached, so an
+offline launch still asks for the password — caching does not bypass the
+gate. Updates wait for the Options "Update available" button
+(`SKIP_WAITING` message) instead of swapping mid-session; the data cache
+keeps its name across versions so offline articles survive an update.
 
 ---
 
