@@ -11,7 +11,7 @@ from email.utils import format_datetime, parsedate_to_datetime
 from html import unescape as _html_unescape
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup, CData, Comment, Doctype, ProcessingInstruction
 from feedgen.feed import FeedGenerator
@@ -894,9 +894,14 @@ def summary_from_html(body: str, limit: int = 320) -> str:
     return strip_xml_illegal_chars(summary)
 
 
+def _is_tmdb_image(src: str) -> bool:
+    parts = urlsplit(src)
+    return parts.hostname == "image.tmdb.org" and parts.path.startswith("/t/p/")
+
+
 def _media_url_variants(src: str) -> tuple[str, str]:
     """(thumbnail, content) URLs for a poster src, TMDb sizes when known."""
-    if "image.tmdb.org/t/p/" in src:
+    if _is_tmdb_image(src):
         thumb = TMDB_SIZE_PATTERN.sub(r"\g<1>w342\g<2>", src)
         content = TMDB_SIZE_PATTERN.sub(r"\g<1>w500\g<2>", src)
         return thumb, content
@@ -990,7 +995,7 @@ def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
                 changed = True
             # TMDb posters are 2:3; a non-TMDb lead image keeps no invented
             # dimensions.
-            attrs = {"url": url, **(extra if "image.tmdb.org" in url else {})}
+            attrs = {"url": url, **(extra if _is_tmdb_image(url) else {})}
             if tag == "content":
                 attrs = {"url": url, "medium": "image"}
                 if url.lower().split("?")[0].endswith((".jpg", ".jpeg")):
