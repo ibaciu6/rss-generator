@@ -113,7 +113,7 @@ class TestSeriesUrlSignal:
             se.process_feed(feed, epguides_mapping={}, is_series_feed=None)
         assert search_tv.called and not search_movie.called
         item = ET.parse(feed).getroot().find("channel/item")
-        description = item.findtext("description")
+        description = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
         assert "https://www.imdb.com/title/tt19231492/" in description
         assert "https://www.themoviedb.org/tv/196322" in description
         assert description.index("IMDb</b>") < description.index("TMDb</b>")
@@ -134,7 +134,7 @@ class TestSeriesUrlSignal:
             se.process_feed(feed, epguides_mapping={}, is_series_feed=None)
         assert search_movie.called and not search_tv.called
         item = ET.parse(feed).getroot().find("channel/item")
-        description = item.findtext("description")
+        description = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
         assert "https://www.themoviedb.org/movie/999" in description
         assert description.index("IMDb</b>") < description.index("TMDb</b>")
 

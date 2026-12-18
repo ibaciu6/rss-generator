@@ -7,7 +7,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from collections.abc import Iterable
 from datetime import UTC, datetime
-from email.utils import format_datetime
+from email.utils import format_datetime, parsedate_to_datetime
 from html import unescape as _html_unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -803,10 +803,207 @@ WEBSUB_HUB_URL = "https://pubsubhubbub.appspot.com/"
 ATOM_NS = "http://www.w3.org/2005/Atom"
 CONTENT_NS = "http://purl.org/rss/1.0/modules/content/"
 SYNDICATION_NS = "http://purl.org/rss/1.0/modules/syndication/"
+MEDIA_NS = "http://search.yahoo.com/mrss/"
+DC_NS = "http://purl.org/dc/elements/1.1/"
 
 ET.register_namespace("atom", ATOM_NS)
 ET.register_namespace("content", CONTENT_NS)
 ET.register_namespace("sy", SYNDICATION_NS)
+ET.register_namespace("media", MEDIA_NS)
+ET.register_namespace("dc", DC_NS)
+
+# ---------------------------------------------------------------------------
+# Item finalisation: summary vs body, media tags, poster affordances
+# ---------------------------------------------------------------------------
+# RSS convention is a short summary in <description> and the full HTML in
+# <content:encoded>. This pipeline used to write the same HTML to both --
+# ~6 MB an hour of duplication, and reader snippets that opened with the
+# air-date line and link labels. Every stage that writes an item now ends
+# with finalise_item(): content:encoded holds the body, description holds
+# a plain-text summary derived from it, and the poster is also published
+# as media:thumbnail/media:content so card views stop guessing from HTML.
+# No <enclosure>: podcast clients treat enclosures as downloadable episodes.
+
+_KNOWN_LINK_LABELS = frozenset(
+    {"▶ play", "trailer", "imdb", "tmdb", "epguides", "magnet", "magnet download"}
+)
+_ANCHOR_HTML_RE = re.compile(r"<a\b[^>]*>.*?</a>", re.IGNORECASE | re.DOTALL)
+_IMG_HTML_RE = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
+_IMG_SRC_RE = re.compile(r"""\bsrc\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
+_FEED_DAY_HTML_RE = re.compile(
+    r'<p\s+id="feed-day".*?</p>', re.IGNORECASE | re.DOTALL
+)
+_FEED_LINKS_HTML_RE = re.compile(
+    r'<p\s+class="feed-links".*?</p>', re.IGNORECASE | re.DOTALL
+)
+_FEED_META_HTML_RE = re.compile(
+    r'<p\s+class="feed-meta">(.*?)</p>', re.IGNORECASE | re.DOTALL
+)
+_FEED_SYNOPSIS_HTML_RE = re.compile(
+    r'<p\s+class="feed-synopsis">(.*?)</p>', re.IGNORECASE | re.DOTALL
+)
+# Hard-coded link colours (#007bff blue, #6600cc purple, #01b4e4) clash with
+# dark/Catppuccin reader themes; generated links inherit the reader's theme.
+_LABEL_COLOUR_RE = re.compile(
+    r'(<b)\s+style="color:#[0-9a-fA-F]{3,8};?"(\s*>)', re.IGNORECASE
+)
+_PLAYER_HREF_RE = re.compile(
+    r'<a\b[^>]*href="([^"]*/player/\?[^"]*)"[^>]*>\s*<b[^>]*>\s*▶\s*Play\s*</b>',
+    re.IGNORECASE,
+)
+
+
+def _html_to_text(fragment: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", fragment or "")
+    return re.sub(r"\s+", " ", _html_unescape(text)).strip()
+
+
+def summary_from_html(body: str, limit: int = 320) -> str:
+    """Plain-text item summary for ``<description>``.
+
+    Streaming items lead with the metadata line and synopsis (the facts a
+    list row wants); other items use their prose with the generated
+    furniture -- air-date paragraph, link row, known link labels, images --
+    removed, so snippets never open with "Air date: … ▶ Play Trailer …".
+    """
+    if not body:
+        return ""
+    parts: list[str] = []
+    meta = _FEED_META_HTML_RE.search(body)
+    if meta:
+        # First line only: cast/director is body detail, not list material.
+        parts.append(_html_to_text(meta.group(1).split("<br>")[0]))
+    synopsis = _FEED_SYNOPSIS_HTML_RE.search(body)
+    if synopsis:
+        parts.append(_html_to_text(synopsis.group(1)))
+    if not parts:
+        text = _FEED_DAY_HTML_RE.sub(" ", body)
+        text = _FEED_LINKS_HTML_RE.sub(" ", text)
+
+        def _drop_known_anchor(match: re.Match) -> str:
+            label = _html_to_text(match.group(0)).lower()
+            return " " if label in _KNOWN_LINK_LABELS else match.group(0)
+
+        text = _ANCHOR_HTML_RE.sub(_drop_known_anchor, text)
+        text = _IMG_HTML_RE.sub(" ", text)
+        parts.append(_html_to_text(text))
+    summary = " — ".join(part for part in parts if part)
+    if len(summary) > limit:
+        cut = summary[:limit].rsplit(" ", 1)[0].rstrip(" ,;:")
+        summary = (cut or summary[:limit]) + "…"
+    return strip_xml_illegal_chars(summary)
+
+
+def _media_url_variants(src: str) -> tuple[str, str]:
+    """(thumbnail, content) URLs for a poster src, TMDb sizes when known."""
+    if "image.tmdb.org/t/p/" in src:
+        thumb = TMDB_SIZE_PATTERN.sub(r"\g<1>w342\g<2>", src)
+        content = TMDB_SIZE_PATTERN.sub(r"\g<1>w500\g<2>", src)
+        return thumb, content
+    return src, src
+
+
+def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
+    """Split summary/body and stamp media tags on one ``<item>``. Idempotent.
+
+    The body is ``content:encoded`` when present, else ``description``;
+    whichever stage ran last, the published shape is the same. Returns
+    True when anything changed.
+    """
+    changed = False
+    desc_el = item.find("description")
+    encoded_el = item.find(f"{{{CONTENT_NS}}}encoded")
+    body = ""
+    if encoded_el is not None and encoded_el.text:
+        body = encoded_el.text
+    elif desc_el is not None and desc_el.text:
+        body = desc_el.text
+    if not body:
+        return False
+
+    # Theme-neutral generated links, wherever an older stage coloured them.
+    cleaned = _LABEL_COLOUR_RE.sub(r"\1\2", body)
+
+    title = (item.findtext("title") or "").strip()
+    img_match = _IMG_HTML_RE.search(cleaned)
+    poster_src = None
+    if img_match:
+        src_match = _IMG_SRC_RE.search(img_match.group(0))
+        if src_match:
+            candidate = _html_unescape(src_match.group(1)).strip()
+            if candidate.lower().startswith(("http://", "https://")):
+                poster_src = candidate
+        # Alt text on the lead image; readers and screen readers both use it.
+        if title and not re.search(r"\balt\s*=", img_match.group(0), re.IGNORECASE):
+            alt = title.replace('"', "&quot;")
+            tag = img_match.group(0)
+            # Alt goes right after src: the poster-style pass strips and
+            # re-appends style/width/loading at the end of the tag, so an
+            # alt appended last would move one position on the next run
+            # and the item would take two runs to settle.
+            src_end = _IMG_SRC_RE.search(tag)
+            if src_end:
+                new_tag = tag[: src_end.end()] + f' alt="{alt} poster"' + tag[src_end.end():]
+            else:
+                new_tag = tag[:-1].rstrip("/ ").rstrip() + f' alt="{alt} poster">'
+            cleaned = cleaned[: img_match.start()] + new_tag + cleaned[img_match.end():]
+            img_match = _IMG_HTML_RE.search(cleaned)
+
+    # The poster is the natural click target: wrap it in the player link
+    # when the item has one and it is not already wrapped.
+    player = _PLAYER_HREF_RE.search(cleaned)
+    if player and img_match:
+        before = cleaned[: img_match.start()].rstrip()
+        if not re.search(r'<a\b[^>]*href="[^"]*/player/\?[^"]*"[^>]*>$', before, re.IGNORECASE):
+            href = player.group(1)
+            cleaned = (
+                cleaned[: img_match.start()]
+                + f'<a href="{href}" target="_blank" rel="noopener noreferrer">'
+                + cleaned[img_match.start(): img_match.end()]
+                + "</a>"
+                + cleaned[img_match.end():]
+            )
+
+    if encoded_el is None:
+        encoded_el = ET.SubElement(item, f"{{{CONTENT_NS}}}encoded")
+        changed = True
+    if encoded_el.text != cleaned:
+        encoded_el.text = cleaned
+        changed = True
+    if desc_el is None:
+        desc_el = ET.SubElement(item, "description")
+        changed = True
+    new_summary = summary if summary is not None else summary_from_html(cleaned)
+    if new_summary and desc_el.text != new_summary:
+        desc_el.text = new_summary
+        changed = True
+
+    if poster_src:
+        thumb_url, content_url = _media_url_variants(poster_src)
+        for tag, url, extra in (
+            ("thumbnail", thumb_url, {"width": "342", "height": "513"}),
+            ("content", content_url, {"medium": "image", "type": "image/jpeg"}),
+        ):
+            el = item.find(f"{{{MEDIA_NS}}}{tag}")
+            if el is None:
+                el = ET.SubElement(item, f"{{{MEDIA_NS}}}{tag}")
+                changed = True
+            # TMDb posters are 2:3; a non-TMDb lead image keeps no invented
+            # dimensions.
+            attrs = {"url": url, **(extra if "image.tmdb.org" in url else {})}
+            if tag == "content":
+                attrs = {"url": url, "medium": "image"}
+                if url.lower().split("?")[0].endswith((".jpg", ".jpeg")):
+                    attrs["type"] = "image/jpeg"
+                elif url.lower().split("?")[0].endswith(".png"):
+                    attrs["type"] = "image/png"
+                elif url.lower().split("?")[0].endswith(".webp"):
+                    attrs["type"] = "image/webp"
+            if dict(el.attrib) != attrs:
+                el.attrib.clear()
+                el.attrib.update(attrs)
+                changed = True
+    return changed
 
 
 def _feed_self_link_href(output_path: Path) -> str:
@@ -857,6 +1054,39 @@ def _normalize_description_html(description: str, poster_width: int | None = Non
     return wrapper.decode_contents()
 
 
+def _previous_pub_dates(output_path: Path) -> dict[str, datetime]:
+    """guid/link -> pubDate from the feed currently published at output_path.
+
+    The committed feed file is the only record that survives between CI
+    runs, so it is also the first-seen store: an item that was published
+    last hour keeps that pubDate this hour instead of being stamped "now"
+    again (which would make it perpetually unread in every reader).
+    """
+    dates: dict[str, datetime] = {}
+    try:
+        root = ET.parse(output_path).getroot()
+    except (OSError, ET.ParseError):
+        return dates
+    channel = root.find("channel")
+    if channel is None:
+        return dates
+    for item in channel.findall("item"):
+        raw = item.findtext("pubDate")
+        if not raw:
+            continue
+        try:
+            parsed = parsedate_to_datetime(raw.strip())
+        except (TypeError, ValueError):
+            continue
+        if parsed is None:
+            continue
+        parsed = _ensure_timezone(parsed)
+        for key in (item.findtext("guid"), item.findtext("link")):
+            if key and key.strip():
+                dates.setdefault(key.strip(), parsed)
+    return dates
+
+
 def generate_rss(
     items: Iterable[ParsedItem],
     site_name: str,
@@ -865,6 +1095,8 @@ def generate_rss(
     output_path: Path,
     source_url: str | None = None,
     content_modules: tuple[str, ...] | None = None,
+    language: str = "en",
+    pub_date_policy: str = "source",
 ) -> None:
     """
     Generate RSS 2.0 feed into `feeds/`.
@@ -879,6 +1111,14 @@ def generate_rss(
     that predates the registry) keeps the old behaviour and writes it. The
     streaming enricher then places the paragraph above the poster, where the
     item's identity is.
+
+    ``pub_date_policy``: ``"source"`` trusts the scraped date as the publish
+    date (articles); ``"first-seen"`` treats the scraped date as the
+    air/release date -- kept as the body line and ``dc:date`` -- and stamps
+    ``pubDate`` with when the item first appeared in this feed, persisted
+    through the previously published file. Either way every item gets a
+    pubDate: dateless items are stamped by fetch time in readers, which
+    breaks ordering, Today and expiry.
     """
     output_path.parent.mkdir(parents=True, exist_ok=True)
     generated_at = _now_utc()
@@ -897,7 +1137,10 @@ def generate_rss(
         output_path=output_path,
         description=f"Feed generated for {site_name}",
         generated_at=generated_at,
+        language=language,
     )
+    previous_dates = _previous_pub_dates(output_path)
+    release_dates: dict[str, str] = {}
 
     for item in items:
         item_link = strip_xml_illegal_chars(item.link or "")
@@ -931,14 +1174,32 @@ def generate_rss(
                 if wrapper is not None:
                     wrapper.append(BeautifulSoup(date_line, "html.parser"))
                     desc = wrapper.decode_contents()
-            fe.description(desc)
+            # Summary in description, full HTML only in content:encoded.
+            fe.description(summary_from_html(desc) or strip_xml_illegal_chars(item.title or ""))
             fe.content(desc, type="html")
-        if item.pub_date:
-            published_at = _ensure_timezone(item.pub_date)
-            fe.pubDate(published_at)
-            fe.updated(published_at)
-        if category:
-            fe.category(term=category)
+        scraped = _ensure_timezone(item.pub_date) if item.pub_date else None
+        previous = previous_dates.get(absolute_link)
+        # A previous pubDate in the future is a release date an older build
+        # published as pubDate, not a first-seen stamp; it must not pin the
+        # item to that future date forever.
+        if previous is not None and previous > generated_at:
+            previous = None
+        if pub_date_policy == "first-seen":
+            published_at = previous or generated_at
+            if scraped is not None:
+                release_dates[absolute_link] = scraped.date().isoformat()
+        elif scraped is not None and scraped <= generated_at:
+            published_at = scraped
+        else:
+            published_at = previous or generated_at
+        fe.pubDate(published_at)
+        fe.updated(published_at)
+        seen_categories: set[str] = set()
+        for term in [category, *(item.categories or [])]:
+            term = strip_xml_illegal_chars(str(term)).strip() if term else ""
+            if term and term.lower() not in seen_categories:
+                seen_categories.add(term.lower())
+                fe.category(term=term)
 
     _write_feed(
         fg,
@@ -947,6 +1208,7 @@ def generate_rss(
         link_href=link_href,
         generated_at=generated_at,
         failure=False,
+        release_dates=release_dates,
     )
 
 
@@ -961,6 +1223,7 @@ def _build_feed(
     output_path: Path,
     description: str,
     generated_at: datetime,
+    language: str = "en",
 ) -> FeedGenerator:
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -970,7 +1233,7 @@ def _build_feed(
     fg.link(href=strip_xml_illegal_chars(link_href), rel="alternate")
     fg.link(href=_feed_self_link_href(output_path), rel="self")
     fg.description(strip_xml_illegal_chars(description))
-    fg.language("en")
+    fg.language(strip_xml_illegal_chars(language) or "en")
     fg.pubDate(generated_at)
     fg.updated(generated_at)
     fg.ttl(str(FEED_TTL_MINUTES))
@@ -984,6 +1247,7 @@ def _write_feed(
     link_href: str,
     generated_at: datetime,
     failure: bool,
+    release_dates: dict[str, str] | None = None,
 ) -> None:
     # Build beside the target, never on top of it: if the generated document
     # does not parse, the previous feed stays published (keep-last-good) and
@@ -1001,6 +1265,7 @@ def _write_feed(
             tmp_path,
             link_href=link_href,
             generated_at=generated_at,
+            release_dates=release_dates,
         )
         error = feed_xml_error(tmp_path)
         if error is not None:
@@ -1030,6 +1295,7 @@ def _decorate_rss_file(
     output_path: Path,
     link_href: str,
     generated_at: datetime,
+    release_dates: dict[str, str] | None = None,
 ) -> None:
     tree = ET.parse(output_path)
     root = tree.getroot()
@@ -1052,6 +1318,15 @@ def _decorate_rss_file(
     )
 
     _ensure_hub_link(channel)
+
+    for item in channel.findall("item"):
+        finalise_item(item)
+        release = (release_dates or {}).get((item.findtext("guid") or "").strip())
+        if release:
+            dc_date = item.find(f"{{{DC_NS}}}date")
+            if dc_date is None:
+                dc_date = ET.SubElement(item, f"{{{DC_NS}}}date")
+            dc_date.text = release
 
     write_feed_tree(tree, output_path)
 

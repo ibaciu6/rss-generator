@@ -42,7 +42,7 @@ def test_tmdb_link_is_below_imdb_and_idempotent(tmp_path):
 
     _run(feed, info)
     text = feed.read_text(encoding="utf-8")
-    description = ET.parse(feed).getroot().find("channel/item/description").text
+    description = ET.parse(feed).getroot().find("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded").text
     assert "https://www.themoviedb.org/movie/12345" in text
     assert description.index("IMDb</b>") < description.index("TMDb</b>")
 
@@ -55,7 +55,7 @@ def test_missing_tmdb_id_uses_search_link_below_existing_imdb(tmp_path):
     feed = tmp_path / "movie.xml"
     imdb = (
         '<a href="https://www.imdb.com/title/tt1010101/">'
-        '<b style="color:#6600cc;">IMDb</b></a>'
+        '<b>IMDb</b></a>'
     )
     _feed(feed, f'<img src="https://image.tmdb.org/p/t.jpg">{imdb}')
     info = MovieInfo(
@@ -68,7 +68,7 @@ def test_missing_tmdb_id_uses_search_link_below_existing_imdb(tmp_path):
     )
 
     _run(feed, info)
-    description = ET.parse(feed).getroot().find("channel/item/description").text
+    description = ET.parse(feed).getroot().find("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded").text
     assert "https://www.themoviedb.org/search?query=The%20Show" in description
     assert description.index("IMDb</b>") < description.index("TMDb</b>")
 
@@ -80,11 +80,11 @@ def test_tmdb_above_imdb_is_moved_underneath_and_converges(tmp_path):
     feed = tmp_path / "movie.xml"
     tmdb = (
         '<a href="https://www.themoviedb.org/movie/12345" target="_blank" '
-        'rel="noopener noreferrer"><b style="color:#01b4e4;">TMDb</b></a>'
+        'rel="noopener noreferrer"><b>TMDb</b></a>'
     )
     imdb = (
         '<a href="https://www.imdb.com/title/tt1010101/">'
-        '<b style="color:#6600cc;">IMDb</b></a>'
+        '<b>IMDb</b></a>'
     )
     _feed(feed, f'<img src="https://image.tmdb.org/p/t.jpg">{tmdb}<br>{imdb}')
     info = MovieInfo(
@@ -97,7 +97,7 @@ def test_tmdb_above_imdb_is_moved_underneath_and_converges(tmp_path):
     )
 
     _run(feed, info)
-    description = ET.parse(feed).getroot().find("channel/item/description").text
+    description = ET.parse(feed).getroot().find("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded").text
     assert description.index("IMDb</b>") < description.index("TMDb</b>")
     assert description.count("TMDb</b>") == 1
 
@@ -117,11 +117,11 @@ def test_order_is_repaired_without_a_lookup(tmp_path):
     feed = tmp_path / "movie.xml"
     tmdb = (
         '<a href="https://www.themoviedb.org/movie/12345" target="_blank" '
-        'rel="noopener noreferrer"><b style="color:#01b4e4;">TMDb</b></a>'
+        'rel="noopener noreferrer"><b>TMDb</b></a>'
     )
     imdb = (
         '<a href="https://www.imdb.com/title/tt1010101/" '
-        'rel="noopener noreferrer"><b style="color:#6600cc;">IMDb</b></a>'
+        'rel="noopener noreferrer"><b>IMDb</b></a>'
     )
     player = (
         '<a href="https://ibaciu6.github.io/rss-generator/player/?tmdb=12345" '
@@ -129,7 +129,7 @@ def test_order_is_repaired_without_a_lookup(tmp_path):
     )
     trailer = (
         '<a href="https://www.youtube.com/results?search_query=The%20Show%20(2025)%20preview" '
-        'rel="noopener noreferrer"><b style="color:#6600cc;">Trailer</b></a>'
+        'rel="noopener noreferrer"><b>Trailer</b></a>'
     )
     _feed(
         feed,
@@ -153,10 +153,11 @@ def test_order_is_repaired_without_a_lookup(tmp_path):
     tree.write(feed, encoding="utf-8", xml_declaration=True)
 
     changed, stats = unresolved(feed)
-    description = ET.parse(feed).getroot().find("channel/item/description").text
+    description = ET.parse(feed).getroot().find("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded").text
     order = [
-        re.sub("<[^>]+>", "", a).strip()
+        label
         for a in re.findall(r"<a\b[^>]*>(.*?)</a>", description, re.S)
+        if (label := re.sub("<[^>]+>", "", a).strip())
     ]
     assert order == ["▶ Play", "Trailer", "IMDb", "TMDb"], order
     assert stats["skipped"] == 0, "a position repair is not a skipped item"
@@ -175,11 +176,11 @@ def test_unresolvable_item_is_still_repaired(tmp_path):
     feed = tmp_path / "movie.xml"
     tmdb = (
         '<a href="https://www.themoviedb.org/movie/12345" '
-        'rel="noopener noreferrer"><b style="color:#01b4e4;">TMDb</b></a>'
+        'rel="noopener noreferrer"><b>TMDb</b></a>'
     )
     imdb = (
         '<a href="https://www.imdb.com/title/tt1010101/" '
-        'rel="noopener noreferrer"><b style="color:#6600cc;">IMDb</b></a>'
+        'rel="noopener noreferrer"><b>IMDb</b></a>'
     )
     _feed(feed, f'<img src="https://image.tmdb.org/p/t.jpg">{tmdb}<br>{imdb}')
 
@@ -195,7 +196,7 @@ def test_unresolvable_item_is_still_repaired(tmp_path):
 
     assert stats["skipped"] == 1, "the lookup must still have failed"
     assert changed, "a failed lookup must not suppress the position repair"
-    description = ET.parse(feed).getroot().find("channel/item/description").text
+    description = ET.parse(feed).getroot().find("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded").text
     assert description.index("IMDb</b>") < description.index("TMDb</b>")
 
 
@@ -213,10 +214,11 @@ def test_fresh_block_is_written_in_the_canonical_order(tmp_path):
     )
 
     _run(feed, info)
-    description = ET.parse(feed).getroot().find("channel/item/description").text
+    description = ET.parse(feed).getroot().find("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded").text
     order = [
-        re.sub("<[^>]+>", "", a).strip()
+        label
         for a in re.findall(r"<a\b[^>]*>(.*?)</a>", description, re.S)
+        if (label := re.sub("<[^>]+>", "", a).strip())
     ]
     assert order == ["▶ Play", "Trailer", "IMDb", "TMDb"], order
 
@@ -228,7 +230,7 @@ def test_published_item_converges_to_the_canonical_order(tmp_path):
     feed = tmp_path / "show.xml"
     tmdb = (
         '<a href="https://www.themoviedb.org/tv/58841" '
-        'rel="noopener noreferrer"><b style="color:#01b4e4;">TMDb</b></a>'
+        'rel="noopener noreferrer"><b>TMDb</b></a>'
     )
     play = (
         '<a href="https://ibaciu6.github.io/rss-generator/player/?tmdb=58841" '
@@ -236,11 +238,11 @@ def test_published_item_converges_to_the_canonical_order(tmp_path):
     )
     trailer = (
         '<a href="https://www.youtube.com/results?search_query=The%20Show%20preview" '
-        'rel="noopener noreferrer"><b style="color:#6600cc;">Trailer</b></a>'
+        'rel="noopener noreferrer"><b>Trailer</b></a>'
     )
     imdb = (
         '<a href="https://www.imdb.com/title/tt2805096/" '
-        'rel="noopener noreferrer"><b style="color:#6600cc;">IMDb</b></a>'
+        'rel="noopener noreferrer"><b>IMDb</b></a>'
     )
     epguides = (
         '<a href="https://epguides.com/TheShow/" '
@@ -264,10 +266,11 @@ def test_published_item_converges_to_the_canonical_order(tmp_path):
     )
 
     _run(feed, info)
-    description = ET.parse(feed).getroot().find("channel/item/description").text
+    description = ET.parse(feed).getroot().find("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded").text
     order = [
-        re.sub("<[^>]+>", "", a).strip()
+        label
         for a in re.findall(r"<a\b[^>]*>(.*?)</a>", description, re.S)
+        if (label := re.sub("<[^>]+>", "", a).strip())
     ]
     assert order == ["▶ Play", "Trailer", "IMDb", "TMDb", "EpGuides"], order
     assert "<br><br>" not in description
@@ -292,9 +295,9 @@ class TestMoveTrailerAboveImdb:
     def test_moves_the_anchor_under_a_label_spanning_tag(self):
         """The published spelling wraps the label in <b style=...>.</b>"""
         text = (
-            '<a href="https://www.imdb.com/title/tt1/"><b style="color:#6600cc;">IMDb</b></a>'
+            '<a href="https://www.imdb.com/title/tt1/"><b>IMDb</b></a>'
             '<br><a href="https://www.youtube.com/results?search_query=x" target="_blank" '
-            'rel="noopener noreferrer"><b style="color:#6600cc;">Trailer</b></a>'
+            'rel="noopener noreferrer"><b>Trailer</b></a>'
             '<br>Body prose'
         )
         moved = se._move_trailer_above_imdb(text)
@@ -386,11 +389,11 @@ class TestMoveTmdbUnderImdb:
 def test_tmdb_link_builder_rejects_invalid_ids_and_media_types():
     assert se._build_tmdb_link("<script>", "movie", "The Show") == (
         '<a href="https://www.themoviedb.org/search?query=The%20Show" target="_blank" '
-        'rel="noopener noreferrer"><b style="color:#01b4e4;">TMDb</b></a>'
+        'rel="noopener noreferrer"><b>TMDb</b></a>'
     )
     assert se._build_tmdb_link(123, "person", "The Show") == (
         '<a href="https://www.themoviedb.org/search?query=The%20Show" target="_blank" '
-        'rel="noopener noreferrer"><b style="color:#01b4e4;">TMDb</b></a>'
+        'rel="noopener noreferrer"><b>TMDb</b></a>'
     )
 
 
@@ -455,6 +458,6 @@ class TestEpguidesPassKeepsTheOrder:
 
         assert added == 1
         text = (
-            ET.parse(feed).getroot().find("channel").find("item").findtext("description")
+            ET.parse(feed).getroot().find("channel").find("item").findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
         )
         assert text.index("IMDb") < text.index("TMDb") < text.index("EpGuides")

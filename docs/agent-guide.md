@@ -2138,6 +2138,21 @@ These are the things that will silently corrupt output if you get them wrong.
     what make that publishable. See §9.2 for the full rationale.
 
 
+39. **Description is the summary, content:encoded is the body.** Every
+    stage that writes an item ends with `core.feed.finalise_item()`: the
+    full HTML lives only in `content:encoded`, `description` is a plain
+    summary derived from it, and the poster is mirrored as
+    `media:thumbnail`/`media:content` (never `<enclosure>` -- podcast
+    clients would download it). Guards that ask "does this item already
+    carry X" must read the body (`_item_body()`), not `description`: the
+    summary carries none of the marker classes, so a guard reading it
+    fires again every run and the item never settles. Transforms write
+    the body element only, for the same reason. `pubDate` on
+    streaming/torrent feeds is first-seen (persisted through the
+    previously published feed file in `generate_rss`); the air/release
+    date is `dc:date` plus the body line, and must never be rebuilt
+    from `pubDate`.
+
 ---
 
 ## 14. Adding or changing a site

@@ -6,6 +6,8 @@ import argparse
 import re
 import sys
 import xml.etree.ElementTree as ET
+from datetime import UTC, datetime
+from email.utils import format_datetime
 from html import escape, unescape
 from pathlib import Path
 from urllib.parse import unquote
@@ -16,6 +18,7 @@ from core.config import load_config, resolve_feed_files
 from core.feed import (
     downscale_image_src,
     feed_xml_error,
+    finalise_item,
     poster_style_for,
     poster_width_for_category,
     sanitise_article_html,
@@ -237,16 +240,20 @@ def fix_poster_style(desc: str, feed_name: str = "") -> str:
 
     def _replace(m):
         tag = m.group(0)
+        # Backdrop/still banners are wide images, not posters: full column
+        # width, no 300px pin, and the w780 source stays (downscaling to
+        # poster width would blur the banner it exists to be).
+        banner = 'class="feed-backdrop"' in tag or 'class="feed-episode-still"' in tag
         # Downscale the source URL so readers fetch small poster bytes, not the
         # full-resolution originals the sources stamp into descriptions.
         src_m = IMG_SRC_RE.search(tag)
-        if src_m:
+        if src_m and not banner:
             old_src = src_m.group(0)[6:-1]
             new_src = downscale_image_src(old_src, width)
             tag = tag.replace(src_m.group(0), f' src="{new_src}"')
         # Remove any existing style attribute
         tag = re.sub(r'\sstyle="[^"]*"', '', tag)
-        if poster_feed:
+        if poster_feed or banner:
             # Only posters are re-pinned to a fixed width; an article feed keeps
             # whatever width the site chose, minus the attribute we just set.
             tag = IMG_WIDTH_RE.sub('', tag)
@@ -257,11 +264,15 @@ def fix_poster_style(desc: str, feed_name: str = "") -> str:
         # in front of it, and poster_style already starts with a space, so each
         # pass added one more and every <img> in the feed grew a byte per run.
         # fix_feeds re-runs on every deploy, so this compounded silently.
+        chosen_style = (
+            'style="width:100%;max-width:780px;height:auto;display:block;'
+            'border-radius:4px;" loading="lazy"'
+            if banner
+            else poster_style
+        )
         tag = tag.rstrip()
-        if tag.endswith("/>"):
-            tag = tag[:-2].rstrip() + f" {poster_style} />"
-        else:
-            tag = tag[:-1].rstrip() + f" {poster_style}>"
+        closing = " />" if tag.endswith("/>") else ">"
+        tag = tag[: -len(closing.strip())].rstrip() + f" {chosen_style}{closing}"
         return tag
     return IMG_TAG_RE.sub(_replace, desc)
 
@@ -443,14 +454,19 @@ def fix_magnet_download_link(desc: str, link: str) -> str:
     href = escape(link, quote=True)
     anchor = (
         f'<a href="{href}" target="_blank" rel="noopener noreferrer">'
-        f'<b style="color:#6600cc;">{MAGNET_LABEL}</b></a>'
+        f'<b>{MAGNET_LABEL}</b></a>'
     )
     # Under the poster when there is one -- the composer leaves the poster at the
     # head of an enabled poster module -- so this slot survives the layout pass
     # around it.
     img_m = IMG_TAG_RE.search(desc)
     if img_m:
-        return desc[: img_m.end()] + "<br>" + anchor + desc[img_m.end():]
+        end = img_m.end()
+        # The poster may be wrapped in the player link; the button goes
+        # after the wrap, not inside the anchor.
+        if desc[end:end + 4].lower() == "</a>":
+            end += 4
+        return desc[:end] + "<br>" + anchor + desc[end:]
     return anchor + "<br>" + desc
 
 
@@ -629,10 +645,6 @@ def _process_feed(path: Path) -> tuple[bool, str | None]:
         # `add_year_from_url` and the description pass below needs it to know
         # whether this item *is* a magnet download (see fix_magnet_download_link).
         link = link_el.text if link_el is not None and link_el.text else ""
-        # The composer can build the air date from the item's own <pubDate> when
-        # the generated paragraph is missing (an item from before the module
-        # existed), so read it once per item rather than once per pass.
-        pub_date = item.findtext("pubDate")
 
         current_title = ""
         if title_el is not None and title_el.text:
@@ -665,8 +677,13 @@ def _process_feed(path: Path) -> tuple[bool, str | None]:
                         item.remove(extra)
                 changed = True
 
-        for tag in ["description", "{http://purl.org/rss/1.0/modules/content/}encoded"]:
-            el = item.find(tag)
+        # The body lives in content:encoded; description is its plain
+        # summary and is re-derived by finalise_item below. Running the
+        # HTML passes over the summary would re-inject poster/links into it.
+        body_el = item.find("{http://purl.org/rss/1.0/modules/content/}encoded")
+        if body_el is None or not body_el.text:
+            body_el = item.find("description")
+        for el in [body_el]:
             if el is not None and el.text:
                 old = el.text
                 # Run the enabled repairs to a fixed point before writing.
@@ -687,11 +704,26 @@ def _process_feed(path: Path) -> tuple[bool, str | None]:
                     feed_name,
                     title=current_title,
                     link=link,
-                    pub_date=pub_date,
+                    # pubDate is first-seen, not the air date; the air-date
+                    # paragraph is written from the scraped/TMDb date by
+                    # generation/enrichment, never rebuilt from pubDate.
+                    pub_date=None,
                 )
                 el.text = text
                 if el.text != old:
                     changed = True
+        if finalise_item(item):
+            changed = True
+        # Generation stamps first-seen pubDates; a kept-last-good feed from
+        # before that (or a native feed) can still be dateless. Stamp it
+        # once here -- the next generation reads it back as first-seen, so
+        # it stays stable instead of refreshing hourly.
+        if not (item.findtext("pubDate") or "").strip():
+            pub_el = item.find("pubDate")
+            if pub_el is None:
+                pub_el = ET.SubElement(item, "pubDate")
+            pub_el.text = format_datetime(datetime.now(UTC))
+            changed = True
 
     if changed:
         try:

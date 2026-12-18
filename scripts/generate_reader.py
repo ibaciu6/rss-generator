@@ -132,8 +132,12 @@ const ADAPTER = {
     for (const item of channel.getElementsByTagName('item')) {
       const encoded = item.getElementsByTagNameNS(
         'http://purl.org/rss/1.0/modules/content/', 'encoded')[0];
+      const summary = text(item, 'description');
       const desc = (encoded && encoded.textContent ? encoded.textContent
-                    : text(item, 'description')) || '';
+                    : summary) || '';
+      const mediaThumb = item.getElementsByTagNameNS(
+        'http://search.yahoo.com/mrss/', 'thumbnail')[0];
+      const thumbUrl = mediaThumb ? (mediaThumb.getAttribute('url') || '').trim() : '';
       const raw = text(item, 'pubDate');
       const guid = text(item, 'guid') || text(item, 'link');
       const creator = item.getElementsByTagNameNS(
@@ -147,8 +151,8 @@ const ADAPTER = {
         guid: guid,
         author: creator ? (creator.textContent || '').trim() : text(item, 'author'),
         desc_html: desc.trim(),
-        snippet: bodyText.slice(0, 320),
-        thumb: thumbOf(desc),
+        snippet: (summary && !summary.includes('<') ? summary : bodyText).slice(0, 320),
+        thumb: /^https?:\/\//i.test(thumbUrl) ? thumbUrl : thumbOf(desc),
         words: bodyText ? bodyText.split(/\s+/).length : 0,
         tags: boldLabels(desc),
       });

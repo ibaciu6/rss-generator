@@ -424,6 +424,16 @@ class GenerationEngine:
                 category=site.category,
                 output_path=output_path,
                 content_modules=site.enabled_content_modules,
+                language=site.language,
+                # Streaming/torrent items are dated by release/air date or
+                # not at all; pubDate must mean "appeared in this feed".
+                pub_date_policy=(
+                    "first-seen"
+                    if site.kind == "series"
+                    or (site.category or "").strip().lower()
+                    in {"movies", "episodes", "series", "cinema", "torrents", "releases"}
+                    else "source"
+                ),
             )
             self._remove_legacy_sidecar_outputs(output_path)
             logger.info("site.done", site=site.name, items=len(items))

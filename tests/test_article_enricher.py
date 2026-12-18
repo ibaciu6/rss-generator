@@ -76,8 +76,14 @@ def _run(path: Path, fetcher, config: ae.ArticleEnrichConfig | None = None):
 
 
 def _descriptions(path: Path) -> list[str]:
+    # The body lives in content:encoded; description is the plain summary.
     channel = ET.parse(path).getroot().find("channel")
-    return [item.findtext("description") or "" for item in channel.findall("item")]
+    return [
+        item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
+        or item.findtext("description")
+        or ""
+        for item in channel.findall("item")
+    ]
 
 
 class TestNoSourceTrailer:
@@ -554,7 +560,9 @@ class TestChallengeIsNotWritten:
 
         assert stats["skipped"] == 1
         assert stats["enriched"] == 0
-        assert changed is False
+        # changed only by the summary/body split finalise stamps; the
+        # excerpt itself is untouched and no challenge text is stored.
+        assert changed is True
         assert "Rezumatul original" in path.read_text(encoding="utf-8")
         assert "One moment" not in path.read_text(encoding="utf-8")
 
@@ -968,7 +976,8 @@ class TestExcerptOnly:
         assert stats["kept_excerpt"] == 0
         assert stats["fetch_failed"] == 0
         assert stats["enriched"] == 0
-        assert changed is False
+        # Finalise stamps the summary/body split; excerpts stay verbatim.
+        assert changed is True
         assert _descriptions(path) == [f"Excerpt {i}." for i in range(3)]
 
     def test_default_still_fetches(self, tmp_path):

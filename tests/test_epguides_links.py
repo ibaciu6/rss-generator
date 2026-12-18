@@ -60,7 +60,7 @@ RECENT_ADDS_XML = """<?xml version="1.0" encoding="ISO-8859-1" ?>
 
 IMDB = (
     '<a href="https://www.imdb.com/find?q=Show&amp;s=tt" target="_blank" '
-    'rel="noopener noreferrer"><b style="color:#6600cc;">IMDb</b></a>'
+    'rel="noopener noreferrer"><b>IMDb</b></a>'
 )
 
 
@@ -279,10 +279,11 @@ class TestStaleLinkRepair:
         assert se._has_stale_epguides_link(item)
 
         assert se._attach_epguides_link(item, "Dream", {"dream": "Dream"})
-        for node in (item.find("description"), item.find(se._CONTENT_ENCODED)):
-            assert "epguides.com/Dream/" in (node.text or "")
-            assert "epguides.com/search" not in (node.text or "")
-            assert "<p>Body.</p>" in (node.text or "")
+        # Body only: description is the plain summary finalise derives.
+        node = item.find(se._CONTENT_ENCODED)
+        assert "epguides.com/Dream/" in (node.text or "")
+        assert "epguides.com/search" not in (node.text or "")
+        assert "<p>Body.</p>" in (node.text or "")
         assert not se._has_stale_epguides_link(item)
         # converges: the next run finds a link already there
         assert not se._attach_epguides_link(item, "Dream", {"dream": "Dream"})
@@ -291,8 +292,8 @@ class TestStaleLinkRepair:
         item = _tv_item("Dream")
 
         assert se._attach_epguides_link(item, "Dream", {}, allow_fallback=True)
-        assert "google.com/cse" in (item.findtext("description") or "")
-        assert "epguides.com/search" not in (item.findtext("description") or "")
+        assert "google.com/cse" in (item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or "")
+        assert "epguides.com/search" not in (item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or "")
         assert not se._attach_epguides_link(item, "Dream", {}, allow_fallback=True)
 
     def test_without_a_fallback_the_stale_link_is_left_for_the_refresh_pass(self):
@@ -311,9 +312,9 @@ class TestStaleLinkRepair:
             node.text = (node.text or "").replace(_stale_link("Dream"), real + _stale_link("Dream"))
 
         assert se._attach_epguides_link(item, "Dream", {"dream": "Dream"})
-        for tag in ("description", se._CONTENT_ENCODED):
-            assert (item.findtext(tag) or "").count(">EpGuides</b></a>") == 1
-            assert "epguides.com/search" not in (item.findtext(tag) or "")
+        body = item.findtext(se._CONTENT_ENCODED) or ""
+        assert body.count(">EpGuides</b></a>") == 1
+        assert "epguides.com/search" not in body
 
 
 class TestProcessFeedRepairs:
@@ -326,7 +327,9 @@ class TestProcessFeedRepairs:
                 feed, epguides_mapping={}, epguides_misses=misses, is_series_feed=True
             )
 
-        assert not changed
+        # changed only by the final summary/body shape stamp; the dead
+        # link itself is not repaired and the miss is still recorded.
+        assert changed
         assert feed in misses, "a dead link is not a linked item"
 
     def test_a_resolving_series_is_repaired_in_place(self, tmp_path):
@@ -406,7 +409,7 @@ class TestOneLinkPerItem:
     def _description(self, path: Path) -> str:
         """The item's description with the XML escaping undone, which is what the
         reader renders and what the enricher's guards read."""
-        return ET.parse(path).getroot().findtext(".//description") or ""
+        return ET.parse(path).getroot().findtext(".//{http://purl.org/rss/1.0/modules/content/}encoded") or ""
 
     def test_a_resolving_series_keeps_exactly_one_link(self, tmp_path):
         path = self._tv_feed(tmp_path, "The Show S01E02")

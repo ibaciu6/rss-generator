@@ -1,3 +1,30 @@
+# [2026-12-18] - Feed items: metadata, episode facts, summary/body split
+
+- **Streaming items carry the facts that decide a watch:** a
+  `★ rating (votes) · runtime · genres · year` line with cast and
+  director/creator, a backdrop banner, genre (and season) `<category>`
+  tags, and the official trailer as a direct YouTube link instead of a
+  search (search remains the fallback). Episode items publish the
+  episode name in the title plus its own overview, air date, runtime
+  and still image instead of repeating the series synopsis.
+- **Summary vs body:** `<description>` is now a short plain-text
+  summary and the full HTML lives only in `<content:encoded>` (they
+  were byte-identical duplicates, ~6 MB/hour). The poster is also
+  published as `media:thumbnail`/`media:content` (never an enclosure),
+  links read as one horizontal colour-free row, the poster itself links
+  to the player, and posters carry alt text. Reader snippets use the
+  summary and thumbnails prefer `media:thumbnail`.
+- **Dates:** every item gets a `<pubDate>`. Streaming/torrent items are
+  stamped with when they first appeared in the feed (persisted through
+  the previously published file, so it is stable across hourly runs);
+  the air/release date moves to `dc:date` and the body line. Expect one
+  unread reshuffle in external readers when this lands. GUIDs are
+  unchanged.
+- **Articles** publish `dc:creator` bylines when the page carries one,
+  scraped categories reach `<category>`, and channel `<language>`
+  follows the site config instead of hard-coded `en`. TMDb cache
+  schema bumped to 5 for the new fields.
+
 # [2026-12-18] - Reader redesign, Phase 4: optional sync + PWA
 
 - **Optional cross-device sync, off by default:** connect a private

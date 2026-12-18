@@ -86,7 +86,7 @@ class TestGenerateRssValidity:
             category="news",
             output_path=out,
         )
-        desc = ET.parse(out).getroot().findtext("channel/item/description") or ""
+        desc = ET.parse(out).getroot().findtext("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded") or ""
         assert "onclick" not in desc
         assert "onerror" not in desc
         assert "https://example.com/x.jpg" in desc

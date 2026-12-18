@@ -630,7 +630,7 @@ class TestDuplicateDescription:
         ff.main([])
 
         text = ff.ET.parse(feeds_dir / "reddit.xml").getroot().findtext(
-            "channel/item/description"
+            "channel/item/{http://purl.org/rss/1.0/modules/content/}encoded"
         )
         assert 'width="300"' in text
         assert "second-longer" in text
@@ -673,7 +673,7 @@ class TestDuplicateSearchLinks:
             "Trailer</b></a>"
             "<br>"
             '<a href="https://www.imdb.com/find?q=Odiseea&amp;s=tt">'
-            '<b style="color:#6600cc;">IMDb</b></a>'
+            '<b>IMDb</b></a>'
             "<br/><b>Premiera:</b> 03.07.2015<br/><b>Gen:</b> Actiune"
         )
 
@@ -685,7 +685,7 @@ class TestDuplicateSearchLinks:
             '+trailer%7Cpromo%7Cpreview+-fake+-fan"><b style="color:#6600cc;">'
             "Trailer</b></a>"
             '<br><a href="https://www.imdb.com/find/?q=Odiseea&amp;s=tt'
-            '&amp;ttype=ft"><b style="color:#6600cc;">IMDb</b></a>'
+            '&amp;ttype=ft"><b>IMDb</b></a>'
         )
 
     def test_a_second_pair_is_removed(self) -> None:
@@ -813,7 +813,7 @@ ENRICHED_DESC = (
     '<img src="https://image.tmdb.org/t/p/w500/x.jpg" style="max-width:300px;">'
     "<br>"
     '<a href="https://www.imdb.com/title/tt26545992/">'
-    '<b style="color:#6600cc;">IMDb</b></a>'
+    '<b>IMDb</b></a>'
     "<br>New episode: Lanterns S01E02 1080p HMAX WEBRip"
 )
 
@@ -942,7 +942,9 @@ class TestMagnetLinkThroughTheFullPass:
 
         assert ff.main([]) == 0
         feed = feeds_dir / "showrss-personal.xml"
-        text = ff.ET.parse(feed).getroot().findtext("channel/item/description")
+        text = ff.ET.parse(feed).getroot().findtext(
+            "channel/item/{http://purl.org/rss/1.0/modules/content/}encoded"
+        )
 
         assert text.count('href="magnet:') == 1
         assert text.index("<img") < text.index("magnet:") < text.index("New episode")
@@ -968,7 +970,9 @@ class TestMagnetLinkThroughTheFullPass:
         # A second run is a no-op, which is what makes the fixed-point loop
         # terminate rather than adding a second button.
         assert ff.process_feed(feed) is False
-        again = ff.ET.parse(feed).getroot().findtext("channel/item/description")
+        again = ff.ET.parse(feed).getroot().findtext(
+            "channel/item/{http://purl.org/rss/1.0/modules/content/}encoded"
+        )
         assert again == text
 
     def test_a_feed_whose_items_link_pages_is_untouched(

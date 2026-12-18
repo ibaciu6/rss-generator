@@ -217,7 +217,8 @@ def parse_feed(path: Path, *, with_items: bool = True) -> dict:
                 return el.text.strip() if el is not None and el.text else ""
 
             guid = _txt("guid") or _txt("link")
-            desc = _txt("description")
+            summary = _txt("description")
+            desc = summary
             enc = item.find("{http://purl.org/rss/1.0/modules/content/}encoded")
             if enc is not None and enc.text:
                 desc = enc.text.strip()
@@ -228,6 +229,17 @@ def parse_feed(path: Path, *, with_items: bool = True) -> dict:
                 else _txt("author")
             )
             text = plain_text(desc)
+            # The plain-text summary is the list snippet when present; the
+            # body text opens with air-date/link furniture on streaming items.
+            snippet = summary if summary and "<" not in summary else text
+            media_thumb = item.find(
+                "{http://search.yahoo.com/mrss/}thumbnail"
+            )
+            thumb = ""
+            if media_thumb is not None:
+                candidate = (media_thumb.get("url") or "").strip()
+                if re.match(r"https?://", candidate, re.I):
+                    thumb = candidate
             items.append(
                 {
                     # Stable across hourly regeneration: the read/starred
@@ -240,8 +252,8 @@ def parse_feed(path: Path, *, with_items: bool = True) -> dict:
                     "author": author,
                     "desc_html": desc,
                     # Rows show two lines; the full text stays in desc_html.
-                    "snippet": text[:320],
-                    "thumb": extract_thumb(desc),
+                    "snippet": snippet[:320],
+                    "thumb": thumb or extract_thumb(desc),
                     "words": len(text.split()),
                     "tags": extract_tags(desc),
                 }

@@ -544,9 +544,9 @@ class TestEpguidesLinkPlacement:
 
     IMDB = (
         '<a href="https://www.imdb.com/find?q=Show%20%282026%29&amp;s=tt" target="_blank" '
-        'rel="noopener noreferrer"><b style="color:#6600cc;">IMDb</b></a>'
+        'rel="noopener noreferrer"><b>IMDb</b></a>'
     )
-    TRAILER = '<a href="#"><b style="color:#6600cc;">Trailer</b></a>'
+    TRAILER = '<a href="#"><b>Trailer</b></a>'
 
     def _out(self, body: str) -> str:
         from scripts.enrichers.streaming_enricher import (
@@ -944,7 +944,7 @@ class TestSingleDescriptionPerItem:
     def test_the_created_description_carries_the_poster(self, tmp_path, monkeypatch):
         item = self._run(tmp_path, monkeypatch)
         from urllib.parse import urlsplit
-        desc = item.findtext("description") or ""
+        desc = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
         hosts = {urlsplit(m).hostname for m in __import__('re').findall(r'https?://[^"\s]+', desc)}
         assert any(h == "image.tmdb.org" for h in hosts)
 
@@ -952,7 +952,7 @@ class TestSingleDescriptionPerItem:
         """An item that already has one keeps exactly one, and keeps its body."""
         item = self._run(tmp_path, monkeypatch, "body")
         assert len(item.findall("description")) == 1
-        assert "body" in item.findtext("description")
+        assert "body" in item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
 
 
 class TestKeepTitles:
@@ -1074,7 +1074,7 @@ class TestMixedSceneFeedNotKindLocked:
                         is_series_feed=None, feed_category="releases",
                         keep_titles=True)
         item = ET.parse(path).getroot().find("channel").findall("item")[0]
-        desc = item.findtext("description") or ""
+        desc = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
         from urllib.parse import urlsplit
         hosts = {urlsplit(m).hostname for m in __import__('re').findall(r'https?://[^"\s]+', desc)}
         assert any(h == "image.tmdb.org" for h in hosts)

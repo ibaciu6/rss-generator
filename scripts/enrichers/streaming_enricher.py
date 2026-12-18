@@ -20,9 +20,18 @@ from urllib.parse import parse_qs, quote, urlsplit
 import httpx
 import PTN
 
-from core.feed import write_feed_tree
-from core.tmdb import MovieInfo, find_by_imdb, movie_lookup, search_movie, search_tv, tv_lookup
-from scripts.enrichers.content_modules import module_enabled
+from core.feed import DC_NS, finalise_item, write_feed_tree
+from core.tmdb import (
+    EpisodeInfo,
+    MovieInfo,
+    episode_lookup,
+    find_by_imdb,
+    movie_lookup,
+    search_movie,
+    search_tv,
+    tv_lookup,
+)
+from scripts.enrichers.content_modules import MODULE_NAMES, compose_description, module_enabled
 from scripts.enrichers.player_servers import (
     DEFAULT_TORRENT_SERVERS,
     LEGACY_PLAYER_PAGE_BASE_URLS,
@@ -823,7 +832,7 @@ def _build_epguides_link(slug: str) -> str:
     """Build the EpGuides link matching the existing trailer/IMDb link style."""
     return (
         f'<br><a href="https://epguides.com/{slug}/" target="_blank" '
-        f'rel="noopener noreferrer"><b style="color:#6600cc;">EpGuides</b></a>'
+        f'rel="noopener noreferrer"><b>EpGuides</b></a>'
     )
 
 
@@ -838,7 +847,7 @@ def _build_epguides_search_link(series_title: str) -> str:
     q = quote(series_title, safe="")
     return (
         f'<br><a href="{EPGUIDES_CSE_URL}?cx={EPGUIDES_CSE_CX}&amp;q={q}" target="_blank" '
-        f'rel="noopener noreferrer"><b style="color:#6600cc;">EpGuides</b></a>'
+        f'rel="noopener noreferrer"><b>EpGuides</b></a>'
     )
 
 
@@ -889,10 +898,7 @@ _CONTENT_ENCODED = "{http://purl.org/rss/1.0/modules/content/}encoded"
 
 def _has_stale_epguides_link(item: ET.Element) -> bool:
     """True when an item still carries the dead EpGuides site-search link."""
-    return any(
-        _STALE_EPGUIDES_SEARCH_RE.search(item.findtext(tag) or "")
-        for tag in ("description", _CONTENT_ENCODED)
-    )
+    return bool(_STALE_EPGUIDES_SEARCH_RE.search(_item_body(item)))
 
 
 def _attach_epguides_link(
@@ -924,12 +930,14 @@ def _attach_epguides_link(
         eg_link = _build_epguides_search_link(cleaned)
     else:
         return False
-    target = item.find("description")
+    target = item.find(_CONTENT_ENCODED)
+    if target is None or not target.text:
+        target = item.find("description")
     if target is None:
         target = ET.SubElement(item, "description")
         target.text = ""
     added = False
-    for node in (target, item.find(_CONTENT_ENCODED)):
+    for node in (target,):
         if node is None:
             continue
         text = node.text or ""
@@ -1118,13 +1126,172 @@ def _synopsis_html(overview: str | None) -> str:
     return f'<p class="feed-synopsis">{escape(text)}</p>' if text else ""
 
 
+def _item_body(item: ET.Element) -> str:
+    """The item's full HTML body: content:encoded, else description.
+
+    Since the summary/body split, ``description`` is plain text; every
+    "does it already carry X" guard must read the body or it will
+    re-enrich (and duplicate) on every run.
+    """
+    encoded = item.find(_CONTENT_ENCODED)
+    if encoded is not None and encoded.text:
+        return encoded.text
+    return item.findtext("description", "") or ""
+
+
+def _format_runtime(minutes: int | None) -> str:
+    if not minutes:
+        return ""
+    hours, mins = divmod(int(minutes), 60)
+    if hours and mins:
+        return f"{hours}h {mins}m"
+    return f"{hours}h" if hours else f"{mins}m"
+
+
+def _format_votes(count: int | None) -> str:
+    if not count:
+        return ""
+    if count >= 1000:
+        return f" ({count / 1000:.1f}k votes)"
+    return f" ({count} votes)"
+
+
+def _metadata_html(
+    info: MovieInfo,
+    episode: EpisodeInfo | None = None,
+    season: int | None = None,
+    episode_number: int | None = None,
+) -> str:
+    """The ★ rating · runtime · genres line, tagged for its own guard.
+
+    ``<strong>`` not ``<b>``: the reader's tag extraction reads bold link
+    labels, and a rating is not a tag. Cast/director ride on a second line
+    of the same paragraph; the summary derivation keeps only the first.
+    """
+    bits: list[str] = []
+    rating = (episode.vote_average if episode else None) or info.vote_average
+    if rating:
+        bits.append(f"<strong>★ {rating:.1f}</strong>{_format_votes(info.vote_count)}")
+    runtime = (episode.runtime_minutes if episode else None) or info.runtime_minutes
+    if runtime:
+        bits.append(_format_runtime(runtime))
+    if episode is not None and season is not None and episode_number is not None:
+        bits.append(f"S{season} E{episode_number}")
+        if episode.air_date:
+            bits.append(f"aired {episode.air_date}")
+    if info.genres:
+        bits.append(escape(", ".join(info.genres[:3])))
+    if info.year:
+        bits.append(escape(info.year))
+    people: list[str] = []
+    if info.cast:
+        people.append("Cast: " + escape(", ".join(info.cast)))
+    if info.director:
+        label = "Creator" if info.media_type == "tv" else "Director"
+        people.append(f"{label}: {escape(info.director)}")
+    if not bits and not people:
+        return ""
+    marker = ' data-feed-episode="1"' if episode is not None else ""
+    lines = []
+    if bits:
+        lines.append(" · ".join(bits))
+    if people:
+        lines.append(" · ".join(people))
+    return f'<p class="feed-meta"{marker}>' + "<br>".join(lines) + "</p>"
+
+
+def _has_metadata(blob: str) -> bool:
+    return 'class="feed-meta"' in (blob or "")
+
+
+def _has_episode_facts(blob: str) -> bool:
+    return "feed-episode" in (blob or "")
+
+
+_POSTER_UNIT_RE = re.compile(
+    r'<a\b[^>]*href="[^"]*/player/\?[^"]*"[^>]*>\s*<img\s[^>]*>\s*</a>'
+    r"|<img\s[^>]*>",
+    re.IGNORECASE,
+)
+
+
+def _insert_after_poster(text: str, fragment: str) -> str:
+    """Insert ``fragment`` right after the poster (or its player wrap)."""
+    if not fragment:
+        return text
+    match = _POSTER_UNIT_RE.search(text or "")
+    if match:
+        return text[: match.end()] + fragment + text[match.end():]
+    return fragment + (text or "")
+
+
+def _add_categories(item: ET.Element, terms: list[str]) -> bool:
+    existing = {
+        (el.text or "").strip().lower() for el in item.findall("category")
+    }
+    changed = False
+    for term in terms:
+        term = (term or "").strip()
+        if term and term.lower() not in existing:
+            el = ET.SubElement(item, "category")
+            el.text = term
+            existing.add(term.lower())
+            changed = True
+    return changed
+
+
+def _set_dc_date(item: ET.Element, value: str | None) -> bool:
+    if not value:
+        return False
+    el = item.find(f"{{{DC_NS}}}date")
+    if el is None:
+        el = ET.SubElement(item, f"{{{DC_NS}}}date")
+    if el.text != value:
+        el.text = value
+        return True
+    return False
+
+
+def _set_air_date(targets: list[ET.Element], value: str | None) -> bool:
+    """Create/refresh the generated air-date paragraph from TMDb's date."""
+    if not value or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return False
+    paragraph = f'<p id="feed-day"><strong>Air date:</strong> {value}</p>'
+    changed = False
+    for el in targets:
+        text = el.text or ""
+        if _FEED_DAY_RE.search(text):
+            updated = _FEED_DAY_RE.sub(paragraph, text, count=1)
+        elif text:
+            updated = paragraph + text
+        else:
+            updated = paragraph
+        if updated != text:
+            el.text = updated
+            changed = True
+    return changed
+
+
+_TRAILER_SEARCH_HREF_RE = re.compile(
+    r'(<a\s[^>]*href=")https?://(?:www\.)?youtube\.com/results\?[^"]*(")',
+    re.IGNORECASE,
+)
+
+
+def _upgrade_trailer_anchor(text: str, trailer_url: str | None) -> str:
+    """Rewrite a YouTube-search Trailer href to the direct watch URL."""
+    if not text or not trailer_url:
+        return text
+    return _TRAILER_SEARCH_HREF_RE.sub(rf"\g<1>{trailer_url}\g<2>", text)
+
+
 def _build_imdb_link(title: str, year: str | None) -> str:
     """Build an IMDb search link, matching the format used by site description selectors."""
     query = f"{title} ({year})" if year else title
     q = quote(query, safe="")
     return (
         f'<a href="https://www.imdb.com/find?q={q}&amp;s=tt" target="_blank" '
-        f'rel="noopener noreferrer"><b style="color:#6600cc;">IMDb</b></a>'
+        f'rel="noopener noreferrer"><b>IMDb</b></a>'
     )
 
 
@@ -1139,7 +1306,7 @@ def _build_tmdb_link(
         href = 'https://www.themoviedb.org/search?query=' + __import__('urllib').parse.quote(title, safe='')
     else:
         return ""
-    return '<a href="' + href + '" target="_blank" rel="noopener noreferrer"><b style="color:#01b4e4;">TMDb</b></a>'
+    return '<a href="' + href + '" target="_blank" rel="noopener noreferrer"><b>TMDb</b></a>'
 
 
 # An IMDb anchor in a description: site-provided (/find or /title) or the one
@@ -1287,6 +1454,16 @@ def _canonical_link_order(blob: str) -> str:
     measured from the same anchor, so the three sit together no matter which
     order the site shipped its own links in.
     """
+    # A composed link row already reads in canonical order; the <br>-based
+    # moves below would tear the row apart and never converge.
+    if 'class="feed-links"' in blob:
+        positions = [
+            blob.find(f">{label}</b>")
+            for label in ("▶ Play", "Trailer", "IMDb", "TMDb", "EpGuides")
+        ]
+        present = [pos for pos in positions if pos >= 0]
+        if present == sorted(present):
+            return blob
     if "Trailer" in blob:
         blob = _move_trailer_above_imdb(blob)
     if _TMDB_ANCHOR_RE.search(blob):
@@ -1303,7 +1480,10 @@ def _normalize_item_link_order(item: ET.Element) -> bool:
     has to be repaired afterwards.
     """
     changed = False
-    for el in (item.find(tag) for tag in DESC_TAGS):
+    body_el = item.find(_CONTENT_ENCODED)
+    if body_el is None or not body_el.text:
+        body_el = item.find("description")
+    for el in (body_el,):
         if el is None or not el.text:
             continue
         fixed = _canonical_link_order(el.text)
@@ -1333,7 +1513,7 @@ def _build_imdb_title_link(imdb_id: str) -> str:
     """Build a direct IMDb title link for a known IMDb id."""
     return (
         f'<a href="https://www.imdb.com/title/{imdb_id}/" target="_blank" '
-        f'rel="noopener noreferrer"><b style="color:#6600cc;">IMDb</b></a>'
+        f'rel="noopener noreferrer"><b>IMDb</b></a>'
     )
 
 
@@ -1461,6 +1641,14 @@ def _upgrade_player_anchor(
     return _PLAYER_PAGE_HREF_RE.sub(replace, text)
 
 
+def _build_direct_trailer_link(trailer_url: str) -> str:
+    """The official trailer, direct -- no YouTube search results page."""
+    return (
+        f'<a href="{escape(trailer_url, quote=True)}" target="_blank" '
+        f'rel="noopener noreferrer"><b>Trailer</b></a>'
+    )
+
+
 def _build_trailer_link(title: str, year: str | None) -> str:
     """Build a YouTube trailer search link, matching the format used by site description selectors."""
     # Always include year if available
@@ -1470,7 +1658,7 @@ def _build_trailer_link(title: str, year: str | None) -> str:
         f'<a href="https://www.youtube.com/results?search_query='
         f'{q}+preview%7Cpromo%7Ctrailer+-fake+-fan&amp;sp=EgIYAQ%253D%253D" '
         f'target="_blank" rel="noopener noreferrer">'
-        f'<b style="color:#6600cc;">Trailer</b></a>'
+        f'<b>Trailer</b></a>'
     )
 
 
@@ -2078,7 +2266,7 @@ def process_feed(
         # unresolved: it has no working link, so the refresh pass must get a
         # chance at the real page (and repairs it if it still cannot).
         has_stale_epguides = _has_stale_epguides_link(item)
-        description = item.findtext("description", "") or ""
+        description = _item_body(item)
         is_miss = (
             epguides_on
             and is_tv
@@ -2101,7 +2289,7 @@ def process_feed(
         # all 50 items every run -- the feed never gained the "(2001)" every
         # other feed shows. So the lookup is still skipped when there is nothing
         # left to add, and made when the year is missing.
-        existing_enriched = item.findtext("description", "") or ""
+        existing_enriched = _item_body(item)
         already_enriched = _has_host(existing_enriched, "image.tmdb.org") and (
             _has_path(existing_enriched, "imdb.com", "/find")
             or _has_imdb_title_link(existing_enriched)
@@ -2118,6 +2306,17 @@ def process_feed(
         # to spend the lookup: older feeds were published before this module
         # existed. Once the tagged paragraph is there, the guard settles.
         needs_synopsis = synopsis_on and not _has_synopsis(existing_enriched)
+        # Metadata/episode facts are one-time upgrades like the synopsis:
+        # their marker classes settle the guard once written. A title TMDb
+        # has no rating/genres for keeps asking the (disk-cached) lookup.
+        needs_metadata = synopsis_on and not _has_metadata(existing_enriched)
+        marker_for_episode = season_episode(title_text) if is_tv else None
+        needs_episode = bool(
+            is_tv and marker_for_episode and not _has_episode_facts(existing_enriched)
+        )
+        needs_trailer_upgrade = bool(
+            trailer_on and _TRAILER_SEARCH_HREF_RE.search(existing_enriched)
+        )
         # An item enriched when only the /find search link existed is upgraded
         # in place to a direct /title/tt…/ link once its IMDb id is known. Like
         # CineSrc, this is a one-time upgrade: the next run sees the title link
@@ -2177,6 +2376,9 @@ def process_feed(
             and not needs_imdb_title
             and not needs_player_upgrade
             and not needs_synopsis
+            and not needs_metadata
+            and not needs_episode
+            and not needs_trailer_upgrade
         ):
             continue
 
@@ -2249,12 +2451,21 @@ def process_feed(
         # fetch the details once to fill it -- the direct IMDb link depends on
         # it. Cache-backed, so the fetch is shared with every other item of the
         # same film or series.
-        if info.tmdb_id and not info.imdb_id:
+        if info.tmdb_id and (
+            not info.imdb_id or not info.genres or not info.trailer_url
+            or not info.cast or info.runtime_minutes is None
+        ):
             media_kind = info.media_type or ("tv" if is_tv else "movie")
             details = movie_lookup(info.tmdb_id) if media_kind == "movie" else tv_lookup(info.tmdb_id)
-            if details and details.imdb_id:
-                info.imdb_id = details.imdb_id
-            elif info.title:
+            if details:
+                for field_name in (
+                    "imdb_id", "genres", "cast", "director", "trailer_url",
+                    "backdrop_url", "runtime_minutes", "vote_average",
+                    "vote_count", "overview", "release_date",
+                ):
+                    if not getattr(info, field_name) and getattr(details, field_name):
+                        setattr(info, field_name, getattr(details, field_name))
+            if not info.imdb_id and info.title:
                 # TMDb's record holds no IMDb id: old entries keep an empty
                 # string in external_ids, brand-new ones none at all. Ask IMDb's
                 # index and re-enter TMDb via /find. The film it names must
@@ -2275,6 +2486,14 @@ def process_feed(
             omdb = _omdb_by_id(info.imdb_id)
             if omdb and omdb[3] and _title_matches(omdb[0], title_text or ""):
                 info.poster_url = omdb[3]
+
+        # Episode facts: name/overview/air date/still for this episode, so
+        # 1x3 and 1x4 stop publishing the identical series synopsis.
+        episode_info: EpisodeInfo | None = None
+        if is_tv and player_season is not None and info.tmdb_id:
+            fetched = episode_lookup(info.tmdb_id, player_season, player_episode)
+            if fetched.name or fetched.overview or fetched.still_url:
+                episode_info = fetched
 
         # Replace messy title with clean TMDb title when available. The final
         # text is compared to the original below: a source title that already
@@ -2308,21 +2527,25 @@ def process_feed(
             marker = EPISODE_TITLE_RE.search(title_text)
             if marker and not EPISODE_TITLE_RE.search(title_el.text or ""):
                 title_el.text = f"{title_el.text} - {marker.group(0)}"
+            if episode_info is not None and episode_info.name:
+                episode_name = episode_info.name.replace('"', "'")
+                if f'"{episode_name}"' not in (title_el.text or ""):
+                    title_el.text = f'{title_el.text} "{episode_name}"' 
         if (title_el.text if title_el is not None else None) != original_title:
             changed = True
 
         # Skip poster replacement if img already from TMDB (site-native thumbnails still get replaced)
-        desc_el = item.find("description")
         skip_poster = False
-        if desc_el is not None and desc_el.text:
-            existing_img = IMG_TAG_RE.search(desc_el.text)
+        body_now = _item_body(item)
+        if body_now:
+            existing_img = IMG_TAG_RE.search(body_now)
             if existing_img and _has_host(existing_img.group(0), "image.tmdb.org"):
                 skip_poster = True
 
         # IMDb/trailer search links are generated when we touch the item's
         # description. Each is decided on its own, so re-runs stay idempotent
         # and a site that already links one of them does not end up with two.
-        existing_desc = desc_el.text if desc_el is not None else ""
+        existing_desc = body_now
         want_trailer = trailer_on and not _has_trailer_link(existing_desc or "")
         want_imdb = imdb_on and not (
             _has_imdb_search_link(existing_desc or "")
@@ -2338,7 +2561,7 @@ def process_feed(
         parts = []
         # Add player link only if not already present
         try:
-            existing_desc_check = desc_el.text if desc_el is not None else ""
+            existing_desc_check = body_now
             has_player = _has_player_anchor(existing_desc_check or "")
             tmdb_id = getattr(info, "tmdb_id", None)
             imdb_id = getattr(info, "imdb_id", None)
@@ -2358,7 +2581,7 @@ def process_feed(
                     if m:
                         parts.append(
                             f'<a href="{m.group(1)}" target="_blank" rel="noopener noreferrer">'
-                            f'<b style="color:#007bff;">▶ Play</b></a>'
+                            f'<b>▶ Play</b></a>'
                         )
         except Exception:
             pass
@@ -2372,7 +2595,10 @@ def process_feed(
                 m = re.search(r'\b(19\d{2}|20\d{2})\b', link_title)
                 if m:
                     trailer_year = m.group(1)
-            parts.append(_build_trailer_link(link_title_clean, trailer_year))
+            if info.trailer_url:
+                parts.append(_build_direct_trailer_link(info.trailer_url))
+            else:
+                parts.append(_build_trailer_link(link_title_clean, trailer_year))
         if link_title and want_imdb:
             if info.imdb_id:
                 parts.append(_build_imdb_title_link(info.imdb_id))
@@ -2429,15 +2655,16 @@ def process_feed(
         # full-resolution poster -- so readers disagreed about which
         # description to render and the same item showed a 300px poster in
         # one and a 500px one in another.
-        targets = [
-            el for el in (item.find(tag) for tag in DESC_TAGS) if el is not None
-        ]
-        if not targets:
-            # Feed items without a description element get one created
-            # (e.g. native RSS/Atom feeds like Reddit).
-            created = ET.SubElement(item, "description")
-            created.text = ""
-            targets = [created]
+        # Transforms write the body only. Description is the plain summary
+        # finalise_item derives; writing fragments into it too made every
+        # re-run "change" the item (the summary never carries the markers
+        # the guards look for, so they fired again before being overwritten).
+        encoded_el = item.find(_CONTENT_ENCODED)
+        if encoded_el is None:
+            encoded_el = ET.SubElement(item, _CONTENT_ENCODED)
+            desc_el = item.find("description")
+            encoded_el.text = desc_el.text if desc_el is not None else ""
+        targets = [encoded_el]
 
         # Poster replacement (if poster available, enabled, and not skipped)
         if poster_on and info.poster_url and not skip_poster:
@@ -2516,8 +2743,8 @@ def process_feed(
         # which is the point of the upgrade. Adding a second IMDb link instead
         # would leave the item with two.
         if info.imdb_id:
-            for el in (item.find(tag) for tag in DESC_TAGS):
-                if el is not None and el.text:
+            for el in targets:
+                if el.text:
                     upgraded = _upgrade_imdb_anchor(el.text, info.imdb_id)
                     if upgraded != el.text:
                         el.text = upgraded
@@ -2526,8 +2753,8 @@ def process_feed(
         # Same for the ▶ Play link: an item enriched before the episode params
         # existed keeps its link and gains the parameters, rather than being
         # skipped by `has_player` and keeping a series-level player forever.
-        for el in (item.find(tag) for tag in DESC_TAGS):
-            if el is not None and _has_player_anchor(el.text or ""):
+        for el in targets:
+            if _has_player_anchor(el.text or ""):
                 upgraded = _upgrade_player_anchor(
                     el.text,
                     season=player_season,
@@ -2539,23 +2766,106 @@ def process_feed(
                     el.text = upgraded
                     changed = True
 
-        # Publish TMDb's plot summary as the item's synopsis. It goes in after
-        # the generated links so it lands between the poster and the link block
-        # (the stage-3 composer keeps body prose in that slot). For an episode
-        # item this is the series overview: no extra episode API call.
-        synopsis = _synopsis_html(getattr(info, "overview", None)) if synopsis_on else ""
+        # Direct trailer upgrade for items written with the search link.
+        if info.trailer_url:
+            for el in targets:
+                upgraded = _upgrade_trailer_anchor(el.text or "", info.trailer_url)
+                if upgraded != el.text:
+                    el.text = upgraded
+                    changed = True
+
+        # Real categories: genres (and the season) instead of only the
+        # feed's own folder name, which no filter can use.
+        category_terms = list(info.genres or [])
+        if is_tv and player_season is not None:
+            category_terms.append(f"S{player_season:02d}")
+        if _add_categories(item, category_terms):
+            changed = True
+
+        # Air/release date as dc:date + the body line; pubDate is first-seen
+        # (generation owns it), never the release date.
+        release_date = (
+            episode_info.air_date if episode_info else None
+        ) or info.release_date
+        if release_date and len(release_date) >= 10:
+            if _set_dc_date(item, release_date[:10]):
+                changed = True
+            if module_enabled(content_modules, "air-date") and _set_air_date(
+                targets, release_date[:10]
+            ):
+                changed = True
+
+        # Synopsis, backdrop/still and the metadata line, in that insertion
+        # order after the poster so they read metadata, banner, synopsis,
+        # then the link row the composer builds. An episode publishes its
+        # own overview; the series overview is only the fallback.
+        overview = (
+            episode_info.overview if episode_info and episode_info.overview
+            else getattr(info, "overview", None)
+        )
+        synopsis = _synopsis_html(overview) if synopsis_on else ""
         if synopsis:
             for el in targets:
-                if _has_synopsis(el.text or ""):
-                    continue
-                img_m = IMG_TAG_RE.search(el.text or "")
-                if img_m:
-                    el.text = el.text[: img_m.end()] + "<br>" + synopsis + el.text[img_m.end():]
-                elif el.text:
-                    el.text = synopsis + "<br>" + el.text
-                else:
-                    el.text = synopsis
+                text = el.text or ""
+                if _GENERATED_SYNOPSIS_RE.search(text) and overview not in text:
+                    # A series synopsis written before episode facts existed.
+                    el.text = re.sub(
+                        r'<p\s+class="feed-synopsis">.*?</p>',
+                        lambda _m, synopsis=synopsis: synopsis,
+                        text,
+                        count=1,
+                        flags=re.IGNORECASE | re.DOTALL,
+                    )
+                    changed = True
+                elif not _has_synopsis(text):
+                    el.text = _insert_after_poster(text, synopsis)
+                    changed = True
+        banner = ""
+        if episode_info is not None and episode_info.still_url:
+            banner = (
+                f'<p class="feed-episode"><img class="feed-episode-still" '
+                f'src="{escape(episode_info.still_url, quote=True)}" '
+                f'alt="{escape(title_el.text or "", quote=True)} still" '
+                f'loading="lazy"></p>'
+            )
+        elif info.backdrop_url:
+            banner = (
+                f'<p class="feed-backdrop-wrap"><img class="feed-backdrop" '
+                f'src="{escape(info.backdrop_url, quote=True)}" '
+                f'alt="{escape(title_el.text or "", quote=True)} backdrop" '
+                f'loading="lazy"></p>'
+            )
+        if banner:
+            for el in targets:
+                if "feed-backdrop" not in (el.text or "") and "feed-episode-still" not in (el.text or ""):
+                    el.text = _insert_after_poster(el.text or "", banner)
+                    changed = True
+        metadata = (
+            _metadata_html(info, episode_info, player_season, player_episode)
+            if synopsis_on
+            else ""
+        )
+        if metadata:
+            for el in targets:
+                if not _has_metadata(el.text or ""):
+                    el.text = _insert_after_poster(el.text or "", metadata)
+                    changed = True
+
+    # Final shape for every item, enriched or skipped: canonical module
+    # layout (link row), then summary/body split + media tags. This is what
+    # makes a re-run over published output converge instead of duplicating.
+    for item in channel.findall("item"):
+        body = _item_body(item)
+        if body and content_modules != ():
+            composed = compose_description(body, content_modules or MODULE_NAMES)
+            encoded_el = item.find(_CONTENT_ENCODED)
+            if encoded_el is None:
+                encoded_el = ET.SubElement(item, _CONTENT_ENCODED)
+            if encoded_el.text != composed:
+                encoded_el.text = composed
                 changed = True
+        if finalise_item(item):
+            changed = True
 
     if changed:
         write_feed_tree(tree, path)
@@ -2618,6 +2928,13 @@ def resolve_epguides_misses(
                 # order before the file is written, or the next run's repair and
                 # this pass trade the item between two shapes forever.
                 _normalize_item_link_order(node)
+                body = _item_body(node)
+                if body:
+                    encoded_el = node.find(_CONTENT_ENCODED)
+                    if encoded_el is None:
+                        encoded_el = ET.SubElement(node, _CONTENT_ENCODED)
+                    encoded_el.text = compose_description(body, MODULE_NAMES)
+                finalise_item(node)
                 if slug:
                     added += 1
                 else:
