@@ -8,251 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 06:41:11 +0000</lastBuildDate>
-    <pubDate>Fri, 18 Dec 2026 06:41:11 +0000</pubDate>
+    <lastBuildDate>Fri, 18 Dec 2026 07:11:54 +0000</lastBuildDate>
+    <pubDate>Fri, 18 Dec 2026 07:11:54 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks (2026)</title>
-      <link>https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html</link>
-      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_PpaL8ri1rTJcCPT-Hk2MCkiZI41bHlLtf4gerRf6g2cJ00lMKIfP9LSVZm3kPwfHcSo26NWls4TXYuSQ1miEzKZRvqtTLy5mJN-9d8d_5qCntoON9euv-gJXk5ylQ3ZDz725NDv434f0qKXgxAcRPh0W3Gb__7KCsE5eCAEYIcNzdlcDbdi6LBbsclWx/s1600/vmaware-onlyoffice.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_PpaL8ri1rTJcCPT-Hk2MCkiZI41bHlLtf4gerRf6g2cJ00lMKIfP9LSVZm3kPwfHcSo26NWls4TXYuSQ1miEzKZRvqtTLy5mJN-9d8d_5qCntoON9euv-gJXk5ylQ3ZDz725NDv434f0qKXgxAcRPh0W3Gb__7KCsE5eCAEYIcNzdlcDbdi6LBbsclWx/s1600/vmaware-onlyoffice.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;added&lt;/a&gt; two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;KEV&lt;/a&gt;) catalog, citing evidence of active exploitation.&lt;/p&gt;
-&lt;p&gt;The vulnerabilities are listed below -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-123903&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's Directory Service (vmdir) that could be exploited by an unauthenticated remote attacker with network access to the affected service to bypass authentication and perform unauthorized privileged directory operations, potentially allowing administrator account creation and access to sensitive vCenter SSO information. (Fixed in November 2026)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-142119&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.8) - An insufficient verification of data authenticity vulnerability in ONLYOFFICE Workspace affecting Linux deployments running on Mono that could allow an unauthenticated remote attacker to execute arbitrary commands with the privileges of the ONLYOFFICE service account by taking advantage of the fact that the affected authentication page does not validate the integrity of ViewState data. (Fixed in November 2026)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;vCenter Flaw Exploited in AI-Assisted Attack&lt;/h3&gt;
-&lt;p&gt;The addition of CVE-2026-123903 to the KEV catalog comes after Hive Pro revealed last week that it observed an unattributed artificial intelligence (AI)-assisted threat actor weaponizing the flaw five days after public disclosure to target an unpatched, internet-facing vCenter Server 8.0.0 appliance located in Japan.&lt;/p&gt;
-
-&lt;p&gt;"Using a public proof-of-concept, the actor gained unauthenticated administrator rights over the vCenter Single Sign-On directory of an internet-facing, unpatched vCenter appliance in under a second," Hive Pro &lt;a href="https://www.hivepro.com/threat-advisory/ai-driven-actor-hijacks-vcenter-sso-via-cve-2026-123903" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;"Within 69 seconds it planted a persistent rogue administrator, dumped the entire SSO directory and extracted the identity provider's SAML token-signing private key, enabling Golden SAML token forgery that survives patching and password resets."&lt;/p&gt;
-&lt;p&gt;Armed with the hijacked session, the threat actor is said to have created a new directory user named "Service Monitor" (svcmon) to blend in with legitimate service accounts and add it to the built-in Administrators group, thereby inheriting system configuration and licensing admin roles.&lt;/p&gt;
-&lt;p&gt;Subsequently, the attacker logged in with the account's own password so that they could maintain access even after the appliance was patched against the vulnerability. Some of the follow-up actions undertaken by the adversary are as follows -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Dumped the entire SSO directory over the same LDAP session, extracting more than 1,500 entries, including users, groups, service principals, access control lists, certificates, identity provider, relying party settings, and product license keys.&lt;/li&gt;
-&lt;li&gt;Extracted the raw bytes of the Security Token Service (STS) SAML signing private key and the Kerberos master key, and saved the STS key as a ready-to-use PEM file to forge SAML tokens for any vCenter user and bypass passwords and multi-factor authentication (MFA) until the signing certificate is rotated.&lt;/li&gt;
-&lt;li&gt;Harvested the Secure Remote Password (SRP) password verifiers of 28 accounts, including human administrators, service principals and machine accounts, and used its planted account's known password to guess the verifier format and then ran offline cracking with common wordlists. No passwords were recovered.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The attacker has also been attempting to obtain hands-on control through the vSphere Client, REST API and appliance management interface (VAMI), although those efforts were unsuccessful as the "appliance's clock and back-end services were already broken," Hive Pro said.&lt;/p&gt;
-&lt;p&gt;"Live SSH password guesses against the root and svcmon accounts also failed," it added. "The actor prepared further scripts to gain shell access and repoint the identity provider."&lt;/p&gt;
-&lt;p&gt;CVE-2026-123903 is the second VMware vCenter flaw to come under active exploitation after CVE-2026-123890 (CVSS score: 9.8), which Google &lt;a href="https://thehackernews.com/2026/11/china-linked-hackers-exploit-critical.html" rel="noopener noreferrer" target="_blank"&gt;disclosed&lt;/a&gt; as being exploited as a zero-day by a suspected China-nexus cyber espionage group called Armory Castle in early September 2026.&lt;/p&gt;
-&lt;h3&gt;CVE-2026-142119 Exploited as Zero-Day&lt;/h3&gt;
-&lt;p&gt;As for CVE-2026-142119, Barricade Cyber Solutions &lt;a href="https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; it discovered the flaw in early October 2026 while investigating a live intrusion as part of its incident response efforts.&lt;/p&gt;
-&lt;p&gt;"ONLYOFFICE Community Server versions before 12.9.0 contain a pre-authentication remote code execution vulnerability when running on Mono, which is the default runtime for Linux and the official Docker image," security researcher Eric J. Taylor said.&lt;/p&gt;
-&lt;p&gt;"The shipped Web.config turns off ASP.NET ViewState message authentication (enableViewStateMac='false') and defines no machineKey. Microsoft .NET Framework 4.5.2 and later ignore that setting and enforce signing anyway. Mono honors it."&lt;/p&gt;
-&lt;p&gt;An unauthenticated attacker can leverage this discrepancy to send a crafted __VIEWSTATE value to a WebForms page such as "/Auth.aspx," resulting in command execution as the ONLYOFFICE application user as the value is deserialized with BinaryFormatter.&lt;/p&gt;
-
-&lt;p&gt;It's worth noting that Microsoft has &lt;a href="https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-migration-guide/" rel="noopener noreferrer" target="_blank"&gt;emphasized&lt;/a&gt; the security risks with BinaryFormatter, urging users to switch to other safer alternatives. In February 2024, the company &lt;a href="https://github.com/dotnet/announcements/issues/293" rel="noopener noreferrer" target="_blank"&gt;announced&lt;/a&gt; plans to remove BinaryFormatter in .NET 9, while giving the option to opt-in via flags for backward compatibility.&lt;/p&gt;
-&lt;p&gt;In the attack detected by Barricade Cyber Solutions, the threat actor fingerprinted the internet-facing ONLYOFFICE Community Server 12.8.0.1971 instance, probing it for an older flaw (&lt;a href="https://www.cve.org/CVERecord?id=CVE-2023-34939" rel="noopener noreferrer" target="_blank"&gt;CVE-2023-34939&lt;/a&gt;, CVSS score: 9.8) and then exploiting the flaw to write test files and a web shell.&lt;/p&gt;
-&lt;p&gt;The attacker has also been observed copying system and web server configuration files into the web root directory, conducting reconnaissance for container escape options, and downloading and executing a reverse_ssh client, which established communications with threat actor infrastructure ("46.8.102[.]144") over TCP port 443.&lt;/p&gt;
-&lt;p&gt;ONLYOFFICE users who have their instances exposed to the internet while running a version before 12.9.0 are advised to hunt for signs of unexpected bursts of HTTPS POST requests to "/Auth.aspx," suspicious .aspx, .ashx, .txt, or .config files under /var/www/onlyoffice/, including WebStudio/bin, App_Data, and Products directories, and outbound connections to unfamiliar IP addresses.&lt;/p&gt;
-&lt;p&gt;If immediate patching to version 12.9.0 or later is not possible, it's advised to set enableViewStateMac="true" in "WebStudio/Web.config" and add a &amp;lt;machineKey&amp;gt; element with a randomly generated validation key and decryption key that is unique to the server, followed by restarting the service.&lt;/p&gt;
-&lt;p&gt;Federal Civilian Executive Branch (FCEB) agencies are being recommended to apply the necessary fixes by December 18, 2026, to safeguard their networks against the threat.&lt;/p&gt;
-&lt;h3&gt;Update&lt;/h3&gt;
-&lt;p&gt;According to new data published by Lupovis, exploitation attempts targeting CVE-2026-123903 were detected as early as November 27, 2026, at 0:11 a.m. UTC.&lt;/p&gt;
-&lt;p&gt;"Every one of the 13 sources sent the same 86-byte bind: LDAP message ID 1, an empty bind name, the SRP mechanism, and an SRP client message that names administrator@vsphere.local as both the user and the authorization identity, with no session ID and no nonce," Lupovis &lt;a href="https://www.lupovis.io/blog/vcenter-cve-2026-123903-exploitation-before-kev" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;"That is exactly what the public proofs of concept send as their first step. Two sources did not stop there: one sent the lower case name twice, then three binds in ten minutes with Administrator@vsphere.local, the way the account is often written in vCenter documentation, [and] another followed its first bind with admin@vsphere.local 16 seconds later."&lt;/p&gt;</description>
-      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_PpaL8ri1rTJcCPT-Hk2MCkiZI41bHlLtf4gerRf6g2cJ00lMKIfP9LSVZm3kPwfHcSo26NWls4TXYuSQ1miEzKZRvqtTLy5mJN-9d8d_5qCntoON9euv-gJXk5ylQ3ZDz725NDv434f0qKXgxAcRPh0W3Gb__7KCsE5eCAEYIcNzdlcDbdi6LBbsclWx/s1600/vmaware-onlyoffice.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_PpaL8ri1rTJcCPT-Hk2MCkiZI41bHlLtf4gerRf6g2cJ00lMKIfP9LSVZm3kPwfHcSo26NWls4TXYuSQ1miEzKZRvqtTLy5mJN-9d8d_5qCntoON9euv-gJXk5ylQ3ZDz725NDv434f0qKXgxAcRPh0W3Gb__7KCsE5eCAEYIcNzdlcDbdi6LBbsclWx/s1600/vmaware-onlyoffice.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;added&lt;/a&gt; two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;KEV&lt;/a&gt;) catalog, citing evidence of active exploitation.&lt;/p&gt;
-&lt;p&gt;The vulnerabilities are listed below -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-123903&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's Directory Service (vmdir) that could be exploited by an unauthenticated remote attacker with network access to the affected service to bypass authentication and perform unauthorized privileged directory operations, potentially allowing administrator account creation and access to sensitive vCenter SSO information. (Fixed in November 2026)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-142119&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.8) - An insufficient verification of data authenticity vulnerability in ONLYOFFICE Workspace affecting Linux deployments running on Mono that could allow an unauthenticated remote attacker to execute arbitrary commands with the privileges of the ONLYOFFICE service account by taking advantage of the fact that the affected authentication page does not validate the integrity of ViewState data. (Fixed in November 2026)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;vCenter Flaw Exploited in AI-Assisted Attack&lt;/h3&gt;
-&lt;p&gt;The addition of CVE-2026-123903 to the KEV catalog comes after Hive Pro revealed last week that it observed an unattributed artificial intelligence (AI)-assisted threat actor weaponizing the flaw five days after public disclosure to target an unpatched, internet-facing vCenter Server 8.0.0 appliance located in Japan.&lt;/p&gt;
-
-&lt;p&gt;"Using a public proof-of-concept, the actor gained unauthenticated administrator rights over the vCenter Single Sign-On directory of an internet-facing, unpatched vCenter appliance in under a second," Hive Pro &lt;a href="https://www.hivepro.com/threat-advisory/ai-driven-actor-hijacks-vcenter-sso-via-cve-2026-123903" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;"Within 69 seconds it planted a persistent rogue administrator, dumped the entire SSO directory and extracted the identity provider's SAML token-signing private key, enabling Golden SAML token forgery that survives patching and password resets."&lt;/p&gt;
-&lt;p&gt;Armed with the hijacked session, the threat actor is said to have created a new directory user named "Service Monitor" (svcmon) to blend in with legitimate service accounts and add it to the built-in Administrators group, thereby inheriting system configuration and licensing admin roles.&lt;/p&gt;
-&lt;p&gt;Subsequently, the attacker logged in with the account's own password so that they could maintain access even after the appliance was patched against the vulnerability. Some of the follow-up actions undertaken by the adversary are as follows -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Dumped the entire SSO directory over the same LDAP session, extracting more than 1,500 entries, including users, groups, service principals, access control lists, certificates, identity provider, relying party settings, and product license keys.&lt;/li&gt;
-&lt;li&gt;Extracted the raw bytes of the Security Token Service (STS) SAML signing private key and the Kerberos master key, and saved the STS key as a ready-to-use PEM file to forge SAML tokens for any vCenter user and bypass passwords and multi-factor authentication (MFA) until the signing certificate is rotated.&lt;/li&gt;
-&lt;li&gt;Harvested the Secure Remote Password (SRP) password verifiers of 28 accounts, including human administrators, service principals and machine accounts, and used its planted account's known password to guess the verifier format and then ran offline cracking with common wordlists. No passwords were recovered.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The attacker has also been attempting to obtain hands-on control through the vSphere Client, REST API and appliance management interface (VAMI), although those efforts were unsuccessful as the "appliance's clock and back-end services were already broken," Hive Pro said.&lt;/p&gt;
-&lt;p&gt;"Live SSH password guesses against the root and svcmon accounts also failed," it added. "The actor prepared further scripts to gain shell access and repoint the identity provider."&lt;/p&gt;
-&lt;p&gt;CVE-2026-123903 is the second VMware vCenter flaw to come under active exploitation after CVE-2026-123890 (CVSS score: 9.8), which Google &lt;a href="https://thehackernews.com/2026/11/china-linked-hackers-exploit-critical.html" rel="noopener noreferrer" target="_blank"&gt;disclosed&lt;/a&gt; as being exploited as a zero-day by a suspected China-nexus cyber espionage group called Armory Castle in early September 2026.&lt;/p&gt;
-&lt;h3&gt;CVE-2026-142119 Exploited as Zero-Day&lt;/h3&gt;
-&lt;p&gt;As for CVE-2026-142119, Barricade Cyber Solutions &lt;a href="https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; it discovered the flaw in early October 2026 while investigating a live intrusion as part of its incident response efforts.&lt;/p&gt;
-&lt;p&gt;"ONLYOFFICE Community Server versions before 12.9.0 contain a pre-authentication remote code execution vulnerability when running on Mono, which is the default runtime for Linux and the official Docker image," security researcher Eric J. Taylor said.&lt;/p&gt;
-&lt;p&gt;"The shipped Web.config turns off ASP.NET ViewState message authentication (enableViewStateMac='false') and defines no machineKey. Microsoft .NET Framework 4.5.2 and later ignore that setting and enforce signing anyway. Mono honors it."&lt;/p&gt;
-&lt;p&gt;An unauthenticated attacker can leverage this discrepancy to send a crafted __VIEWSTATE value to a WebForms page such as "/Auth.aspx," resulting in command execution as the ONLYOFFICE application user as the value is deserialized with BinaryFormatter.&lt;/p&gt;
-
-&lt;p&gt;It's worth noting that Microsoft has &lt;a href="https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-migration-guide/" rel="noopener noreferrer" target="_blank"&gt;emphasized&lt;/a&gt; the security risks with BinaryFormatter, urging users to switch to other safer alternatives. In February 2024, the company &lt;a href="https://github.com/dotnet/announcements/issues/293" rel="noopener noreferrer" target="_blank"&gt;announced&lt;/a&gt; plans to remove BinaryFormatter in .NET 9, while giving the option to opt-in via flags for backward compatibility.&lt;/p&gt;
-&lt;p&gt;In the attack detected by Barricade Cyber Solutions, the threat actor fingerprinted the internet-facing ONLYOFFICE Community Server 12.8.0.1971 instance, probing it for an older flaw (&lt;a href="https://www.cve.org/CVERecord?id=CVE-2023-34939" rel="noopener noreferrer" target="_blank"&gt;CVE-2023-34939&lt;/a&gt;, CVSS score: 9.8) and then exploiting the flaw to write test files and a web shell.&lt;/p&gt;
-&lt;p&gt;The attacker has also been observed copying system and web server configuration files into the web root directory, conducting reconnaissance for container escape options, and downloading and executing a reverse_ssh client, which established communications with threat actor infrastructure ("46.8.102[.]144") over TCP port 443.&lt;/p&gt;
-&lt;p&gt;ONLYOFFICE users who have their instances exposed to the internet while running a version before 12.9.0 are advised to hunt for signs of unexpected bursts of HTTPS POST requests to "/Auth.aspx," suspicious .aspx, .ashx, .txt, or .config files under /var/www/onlyoffice/, including WebStudio/bin, App_Data, and Products directories, and outbound connections to unfamiliar IP addresses.&lt;/p&gt;
-&lt;p&gt;If immediate patching to version 12.9.0 or later is not possible, it's advised to set enableViewStateMac="true" in "WebStudio/Web.config" and add a &amp;lt;machineKey&amp;gt; element with a randomly generated validation key and decryption key that is unique to the server, followed by restarting the service.&lt;/p&gt;
-&lt;p&gt;Federal Civilian Executive Branch (FCEB) agencies are being recommended to apply the necessary fixes by December 18, 2026, to safeguard their networks against the threat.&lt;/p&gt;
-&lt;h3&gt;Update&lt;/h3&gt;
-&lt;p&gt;According to new data published by Lupovis, exploitation attempts targeting CVE-2026-123903 were detected as early as November 27, 2026, at 0:11 a.m. UTC.&lt;/p&gt;
-&lt;p&gt;"Every one of the 13 sources sent the same 86-byte bind: LDAP message ID 1, an empty bind name, the SRP mechanism, and an SRP client message that names administrator@vsphere.local as both the user and the authorization identity, with no session ID and no nonce," Lupovis &lt;a href="https://www.lupovis.io/blog/vcenter-cve-2026-123903-exploitation-before-kev" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;"That is exactly what the public proofs of concept send as their first step. Two sources did not stop there: one sent the lower case name twice, then three binds in ten minutes with Administrator@vsphere.local, the way the account is often written in vCenter documentation, [and] another followed its first bind with admin@vsphere.local 16 seconds later."&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html</guid>
-      <category>cyber</category>
-      <pubDate>Wed, 16 Dec 2026 11:16:48 +0530</pubDate>
-    </item>
-    <item>
-      <title>24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login (2026)</title>
-      <link>https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html</link>
-      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHUlEmiInf514zv-mYPckv_rGCvE33quYX-VDRSeG1pUnTXU_HpQZONrj7gRYa72E7GZ2Wd3TbbdEJ_KjKe-oJExYwUgr2Q5Js75JTRYoqgX55SbG55Kw3IffS4JRFwLDagXTxL_Nlr-gmsm74xyc1mIWMbOQahINSEVXM9ORaCGNX-gxSKYfttjoNp7I/s1600/oracle24shell.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHUlEmiInf514zv-mYPckv_rGCvE33quYX-VDRSeG1pUnTXU_HpQZONrj7gRYa72E7GZ2Wd3TbbdEJ_KjKe-oJExYwUgr2Q5Js75JTRYoqgX55SbG55Kw3IffS4JRFwLDagXTxL_Nlr-gmsm74xyc1mIWMbOQahINSEVXM9ORaCGNX-gxSKYfttjoNp7I/s1600/oracle24shell.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;A flaw in &lt;strong&gt;Oracle Database&lt;/strong&gt; allows an attacker to run operating-system commands on the server that hosts it, with network access to the database but no account on the database.&lt;/p&gt;
-&lt;p&gt;Oracle fixed the flaw yesterday in its monthly security update, and &lt;strong&gt;Xint&lt;/strong&gt;, the security firm that discovered it, calls it &lt;strong&gt;"Oracle24Shell&lt;/strong&gt;".&lt;/p&gt;
-&lt;p&gt;It lives in XML DB, a built-in part of the database that handles web requests and reads the login a caller sends before checking it, which is why no login is required to reach the flaw.&lt;/p&gt;
-&lt;p&gt;The affected versions, under the identifier &lt;strong&gt;CVE-2026-127507&lt;/strong&gt;, are 19.3 to 19.32, 21.3 to 21.24, and 23.4.0 to 23.26.3. The fixed releases, the firm says, are 19.33 or later and 23.26.4 or later, with 21c covered by the update the vendor shipped yesterday.&lt;/p&gt;
-
-&lt;p&gt;The exact patched build numbers are not in the public advisory. They are in the vendor's customer patch document, listed by product and platform, so a version banner alone does not confirm the fix is installed.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;table style="border-collapse: collapse;width: 100%;border: 1px solid #ccc;"&gt;
-&lt;tbody&gt;
-&lt;tr style="background-color: #f2f2f2;"&gt;
-&lt;th scope="col" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        Release line
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        Affected versions
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        Fix
-      &lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        19c
-      &lt;/th&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;
-        19.3 to 19.32
-      &lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;
-        19.33 or later
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        21c
-      &lt;/th&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;
-        21.3 to 21.24
-      &lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;
-        December update (My Oracle Support CPU465)
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        23ai
-      &lt;/th&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;
-        23.4.0 to 23.26.3
-      &lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;
-        23.26.4 or later
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;&lt;a href="https://www.oracle.com/security-alerts/cspudec2026.html" rel="noopener noreferrer" target="_blank"&gt;Oracle's security advisory&lt;/a&gt; rates the flaw 9.8 out of 10, critical, and says an attacker needs no login and no user interaction.&lt;/p&gt;
-&lt;p&gt;Trend Micro's Zero Day Initiative, which received the report and passed it to the vendor, traces the flaw in its &lt;a href="https://www.zerodayinitiative.com/advisories/ZDI-26-1268/" rel="noopener noreferrer" target="_blank"&gt;technical advisory&lt;/a&gt; to the way XML DB reads the authorization header. Malformed input causes a length calculation to yield a negative value, and the database then writes a byte to memory outside the area set aside for it.&lt;/p&gt;
-&lt;p&gt;In the firm's &lt;a href="https://xint.io/blog/oracle24shell-remote-code-execution" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt;, that single write can be turned into a running command as the Oracle, the operating-system account that runs the database. The researchers showed this on one build, Oracle Database Free 23.26.3.0.0 on 64-bit Linux.&lt;/p&gt;
-&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjOZE4KFRZ5SwWovGANBwyOGUZqLcwuYfuiXZWyqpAy6y9dmCqOsCeGDeiMKPwD6gRo5sQoFJlRkZHT0k13TsiKnFg3eoyvBRyDz8vW2VJiw1S1TIHf8HSMqaHH9q08RbkFX7vCmhs7n83li1bZF4YpxOa__a7PklBMO5a2H5SCngkYCiNTN5BWaz8OQ44/s1600/Oracle24Shell.gif" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="582" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjOZE4KFRZ5SwWovGANBwyOGUZqLcwuYfuiXZWyqpAy6y9dmCqOsCeGDeiMKPwD6gRo5sQoFJlRkZHT0k13TsiKnFg3eoyvBRyDz8vW2VJiw1S1TIHf8HSMqaHH9q08RbkFX7vCmhs7n83li1bZF4YpxOa__a7PklBMO5a2H5SCngkYCiNTN5BWaz8OQ44/s1600/Oracle24Shell.gif" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;To reach the flaw, an attacker needs network access to the database and the name of a database on the server, which on the Free edition is set by default. The advisory lists the attack as arriving over HTTPS, but the researchers reached the same code through the ordinary database listener on TCP port 1521, so a server with no separate web port can still be exposed.&lt;/p&gt;
-&lt;p&gt;Xint says the same mistake has been present in Oracle Database since version 9.2.0.1, released in 2002, which is where the name "Oracle24Shell" comes from. The 2001 release did not have it. In older versions, the weak code was in a different login path that was enabled over a separate web port by default.&lt;/p&gt;
-&lt;p&gt;The flaw was found by &lt;strong&gt;Taisic Yun&lt;/strong&gt;, a researcher at the firm, while preparing for the &lt;strong&gt;Pwn2Own &lt;/strong&gt;hacking contest.&lt;/p&gt;
-&lt;p&gt;The flaw is separate from another &lt;a href="https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html" rel="noopener noreferrer" target="_blank"&gt;no-login route&lt;/a&gt; into Oracle Database reported in November, which chained a bug in Oracle Text with one in Oracle REST Data Services.&lt;/p&gt;
-&lt;p&gt;Moving to 19.33 or 23.26.4 also does not clear another Oracle Text flaw rated 9.9, CVE-2026-127506, which is fixed in the same update, but it still affects those builds and requires a database login to use.&lt;/p&gt;
-
-&lt;p&gt;To close the flaw, apply the fix for the version in use: move 19c and 23ai systems to a patched build and 21c systems to yesterday's update, following the vendor's instructions. The vendor lists only supported releases, so anyone on an older, unsupported version should plan to upgrade rather than wait for a fix.&lt;/p&gt;
-&lt;p&gt;Until the patch is in place, the researchers suggest two steps:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Restrict the database listener on TCP port 1521 to trusted clients.&lt;/li&gt;
-&lt;li&gt;Block the XML DB HTTP path if no application uses it.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;A web application firewall is not a substitute, the firm notes, because it may never see traffic aimed at the database listener.&lt;/p&gt;
-&lt;p&gt;Database login records cannot show whether the flaw was used, because the vulnerable code runs before any login. The researchers point to listener connections and host process logs instead.&lt;/p&gt;
-&lt;p&gt;As of today, Xint says it is not aware of any attack exploiting the flaw, and it has published a write-up and a demo rather than exploit code. A U.S. government assessment of the flaw also records no known exploitation.&lt;/p&gt;</description>
-      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHUlEmiInf514zv-mYPckv_rGCvE33quYX-VDRSeG1pUnTXU_HpQZONrj7gRYa72E7GZ2Wd3TbbdEJ_KjKe-oJExYwUgr2Q5Js75JTRYoqgX55SbG55Kw3IffS4JRFwLDagXTxL_Nlr-gmsm74xyc1mIWMbOQahINSEVXM9ORaCGNX-gxSKYfttjoNp7I/s1600/oracle24shell.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHUlEmiInf514zv-mYPckv_rGCvE33quYX-VDRSeG1pUnTXU_HpQZONrj7gRYa72E7GZ2Wd3TbbdEJ_KjKe-oJExYwUgr2Q5Js75JTRYoqgX55SbG55Kw3IffS4JRFwLDagXTxL_Nlr-gmsm74xyc1mIWMbOQahINSEVXM9ORaCGNX-gxSKYfttjoNp7I/s1600/oracle24shell.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;A flaw in &lt;strong&gt;Oracle Database&lt;/strong&gt; allows an attacker to run operating-system commands on the server that hosts it, with network access to the database but no account on the database.&lt;/p&gt;
-&lt;p&gt;Oracle fixed the flaw yesterday in its monthly security update, and &lt;strong&gt;Xint&lt;/strong&gt;, the security firm that discovered it, calls it &lt;strong&gt;"Oracle24Shell&lt;/strong&gt;".&lt;/p&gt;
-&lt;p&gt;It lives in XML DB, a built-in part of the database that handles web requests and reads the login a caller sends before checking it, which is why no login is required to reach the flaw.&lt;/p&gt;
-&lt;p&gt;The affected versions, under the identifier &lt;strong&gt;CVE-2026-127507&lt;/strong&gt;, are 19.3 to 19.32, 21.3 to 21.24, and 23.4.0 to 23.26.3. The fixed releases, the firm says, are 19.33 or later and 23.26.4 or later, with 21c covered by the update the vendor shipped yesterday.&lt;/p&gt;
-
-&lt;p&gt;The exact patched build numbers are not in the public advisory. They are in the vendor's customer patch document, listed by product and platform, so a version banner alone does not confirm the fix is installed.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;table style="border-collapse: collapse;width: 100%;border: 1px solid #ccc;"&gt;
-&lt;tbody&gt;
-&lt;tr style="background-color: #f2f2f2;"&gt;
-&lt;th scope="col" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        Release line
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        Affected versions
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        Fix
-      &lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        19c
-      &lt;/th&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;
-        19.3 to 19.32
-      &lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;
-        19.33 or later
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        21c
-      &lt;/th&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;
-        21.3 to 21.24
-      &lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;
-        December update (My Oracle Support CPU465)
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        23ai
-      &lt;/th&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;
-        23.4.0 to 23.26.3
-      &lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;
-        23.26.4 or later
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;&lt;a href="https://www.oracle.com/security-alerts/cspudec2026.html" rel="noopener noreferrer" target="_blank"&gt;Oracle's security advisory&lt;/a&gt; rates the flaw 9.8 out of 10, critical, and says an attacker needs no login and no user interaction.&lt;/p&gt;
-&lt;p&gt;Trend Micro's Zero Day Initiative, which received the report and passed it to the vendor, traces the flaw in its &lt;a href="https://www.zerodayinitiative.com/advisories/ZDI-26-1268/" rel="noopener noreferrer" target="_blank"&gt;technical advisory&lt;/a&gt; to the way XML DB reads the authorization header. Malformed input causes a length calculation to yield a negative value, and the database then writes a byte to memory outside the area set aside for it.&lt;/p&gt;
-&lt;p&gt;In the firm's &lt;a href="https://xint.io/blog/oracle24shell-remote-code-execution" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt;, that single write can be turned into a running command as the Oracle, the operating-system account that runs the database. The researchers showed this on one build, Oracle Database Free 23.26.3.0.0 on 64-bit Linux.&lt;/p&gt;
-&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjOZE4KFRZ5SwWovGANBwyOGUZqLcwuYfuiXZWyqpAy6y9dmCqOsCeGDeiMKPwD6gRo5sQoFJlRkZHT0k13TsiKnFg3eoyvBRyDz8vW2VJiw1S1TIHf8HSMqaHH9q08RbkFX7vCmhs7n83li1bZF4YpxOa__a7PklBMO5a2H5SCngkYCiNTN5BWaz8OQ44/s1600/Oracle24Shell.gif" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="582" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjOZE4KFRZ5SwWovGANBwyOGUZqLcwuYfuiXZWyqpAy6y9dmCqOsCeGDeiMKPwD6gRo5sQoFJlRkZHT0k13TsiKnFg3eoyvBRyDz8vW2VJiw1S1TIHf8HSMqaHH9q08RbkFX7vCmhs7n83li1bZF4YpxOa__a7PklBMO5a2H5SCngkYCiNTN5BWaz8OQ44/s1600/Oracle24Shell.gif" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;To reach the flaw, an attacker needs network access to the database and the name of a database on the server, which on the Free edition is set by default. The advisory lists the attack as arriving over HTTPS, but the researchers reached the same code through the ordinary database listener on TCP port 1521, so a server with no separate web port can still be exposed.&lt;/p&gt;
-&lt;p&gt;Xint says the same mistake has been present in Oracle Database since version 9.2.0.1, released in 2002, which is where the name "Oracle24Shell" comes from. The 2001 release did not have it. In older versions, the weak code was in a different login path that was enabled over a separate web port by default.&lt;/p&gt;
-&lt;p&gt;The flaw was found by &lt;strong&gt;Taisic Yun&lt;/strong&gt;, a researcher at the firm, while preparing for the &lt;strong&gt;Pwn2Own &lt;/strong&gt;hacking contest.&lt;/p&gt;
-&lt;p&gt;The flaw is separate from another &lt;a href="https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html" rel="noopener noreferrer" target="_blank"&gt;no-login route&lt;/a&gt; into Oracle Database reported in November, which chained a bug in Oracle Text with one in Oracle REST Data Services.&lt;/p&gt;
-&lt;p&gt;Moving to 19.33 or 23.26.4 also does not clear another Oracle Text flaw rated 9.9, CVE-2026-127506, which is fixed in the same update, but it still affects those builds and requires a database login to use.&lt;/p&gt;
-
-&lt;p&gt;To close the flaw, apply the fix for the version in use: move 19c and 23ai systems to a patched build and 21c systems to yesterday's update, following the vendor's instructions. The vendor lists only supported releases, so anyone on an older, unsupported version should plan to upgrade rather than wait for a fix.&lt;/p&gt;
-&lt;p&gt;Until the patch is in place, the researchers suggest two steps:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Restrict the database listener on TCP port 1521 to trusted clients.&lt;/li&gt;
-&lt;li&gt;Block the XML DB HTTP path if no application uses it.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;A web application firewall is not a substitute, the firm notes, because it may never see traffic aimed at the database listener.&lt;/p&gt;
-&lt;p&gt;Database login records cannot show whether the flaw was used, because the vulnerable code runs before any login. The researchers point to listener connections and host process logs instead.&lt;/p&gt;
-&lt;p&gt;As of today, Xint says it is not aware of any attack exploiting the flaw, and it has published a write-up and a demo rather than exploit code. A U.S. government assessment of the flaw also records no known exploitation.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html</guid>
-      <category>cyber</category>
-      <pubDate>Wed, 16 Dec 2026 11:56:32 +0530</pubDate>
-    </item>
     <item>
       <title>New RandReaper UEFI Wiper Targets Israeli Defense-Linked Firm to Destroy Disk Data (2026)</title>
       <link>https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html</link>
@@ -2922,6 +2680,150 @@
       <guid isPermaLink="false">https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html</guid>
       <category>cyber</category>
       <pubDate>Fri, 18 Dec 2026 10:51:43 +0530</pubDate>
+    </item>
+    <item>
+      <title>Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks (2026)</title>
+      <link>https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html</link>
+      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimgBem7SHlGWmeiqhEBWr414io5nzOYpwmHbHd8UP9CiioFv0tKd_D07RUXMSaooicsCCrZ3LMv1EPKldGvW7-cMrEuKKcV8-pHTEVvah5hgbAq2OROt6eRxA6kKc_M2Bf2tF-JCFhM-Fe_2eD7B6gF-UdofVU8_ieeMHGCT224L_wAv2mwXOfs_MggVg/s1600/cp.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimgBem7SHlGWmeiqhEBWr414io5nzOYpwmHbHd8UP9CiioFv0tKd_D07RUXMSaooicsCCrZ3LMv1EPKldGvW7-cMrEuKKcV8-pHTEVvah5hgbAq2OROt6eRxA6kKc_M2Bf2tF-JCFhM-Fe_2eD7B6gF-UdofVU8_ieeMHGCT224L_wAv2mwXOfs_MggVg/s1600/cp.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;Attackers have used two more flaws in the &lt;strong&gt;Acronis Backup&lt;/strong&gt; plugin for cPanel &amp;amp; WHM in "limited, targeted attacks," Acronis, the backup and data protection company, said this week.&lt;/p&gt;
+&lt;p&gt;Both are high-severity privilege escalation flaws, meaning an attacker who already holds a low-privileged account on an affected Linux hosting server could use them to gain more access. A fixed build, 1.9.3.1039, is available.&lt;/p&gt;
+&lt;p&gt;The plugin connects servers managed via cPanel and WHM to the company's cloud backup service, backing up and restoring hosting accounts, websites, databases, and mailboxes.&lt;/p&gt;
+&lt;p&gt;The two flaws received public CVE records yesterday, as &lt;strong&gt;CVE-2026-152070&lt;/strong&gt; and &lt;strong&gt;CVE-2026-152079&lt;/strong&gt;, each rated 8.8 out of 10 by the company. The Canadian Centre for Cyber Security issued an alert about them the same day.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;CVE-2026-152070&lt;/strong&gt; (&lt;a href="https://security-advisory.acronis.com/advisories/SEC-12765" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt;) comes from improper authorization in the plugin's system log collection. &lt;strong&gt;CVE-2026-152079&lt;/strong&gt; (&lt;a href="https://security-advisory.acronis.com/advisories/SEC-12778" rel="noopener noreferrer" target="_blank"&gt;advisory entry&lt;/a&gt;) is an operating system command injection flaw, a class of bug in which text an attacker controls ends up inside a command the server runs.&lt;/p&gt;
+
+&lt;p&gt;Both records classify the attack vector as local: the attacker needs existing access to the server, not just a network connection. They require only low privileges and no action from anyone else, but do not say which kind of account is enough. That detail matters on shared hosting servers, where customers usually hold low-privileged accounts.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;All plugin builds before 1.9.3.1039 are listed as affected. The current guidance, from the company's &lt;a href="https://security-advisory.acronis.com/updates/UPD-2612-a721-d5bc" rel="noopener noreferrer" target="_blank"&gt;update bulletin&lt;/a&gt; and &lt;a href="https://www.acronis.com/en-eu/support/updates/changes.html?p=41411" rel="noopener noreferrer" target="_blank"&gt;release notes&lt;/a&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Version 1.9.3:&lt;/strong&gt; update to build 1.9.3.1039 (HF5). The build requires the Acronis Cyber Cloud service and the protection agent to be on version C26.11.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Version 1.9.4 (a newer branch):&lt;/strong&gt; a fixed build is still being prepared. Until it is available, downgrade to version 1.9.3, which already has the fix.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Acronis Backup extension for Plesk:&lt;/strong&gt; a separate product with new flaws of its own, none reported exploited, fixed in build 1.8.13.666 (details below).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;After updating, check protection plans for unexpected changes and look for unknown pre- or post-commands configured in Backup Options. The bulletin does not say whether the update removes access an attacker has already gained.&lt;/p&gt;
+&lt;p&gt;Where a compromise is suspected, it says to replace the plugin's local API client credentials by deleting the existing client and registering a replacement with a new client ID and secret.&lt;/p&gt;
+&lt;p&gt;About the attacks themselves, the bulletin says that exploitation of the two flaws was detected in the wild. Victim numbers, attack dates, outcomes, and the attackers' identity have not been disclosed.&lt;/p&gt;
+&lt;p&gt;"Acronis indicates that CVE-2026-152070 and CVE-2026-152079 are exploited in the wild," the Canadian Centre for Cyber Security said in its &lt;a href="https://www.cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281" rel="noopener noreferrer" target="_blank"&gt;security alert&lt;/a&gt;, which encourages users to apply the updates. The U.S. Cybersecurity and Infrastructure Security Agency (CISA) had not added either flaw to its &lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;KEV catalog&lt;/a&gt; as of today.&lt;/p&gt;
+&lt;p&gt;These are the third and fourth flaws in the plugin that Acronis has reported as exploited since September. CVE-2026-87886, &lt;a href="https://thehackernews.com/2026/09/acronis-cpanel-backup-plugin.html" rel="noopener noreferrer" target="_blank"&gt;the September flaw&lt;/a&gt;, could allow a local attacker to escalate privileges via incorrect file permissions, and CISA added it to the KEV catalog on September 16.&lt;/p&gt;
+&lt;p&gt;CVE-2026-87887, a &lt;a href="https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html" rel="noopener noreferrer" target="_blank"&gt;second exploited flaw&lt;/a&gt; that can expose sensitive information, was added to the catalog on December 3, with a federal patching deadline that passed yesterday.&lt;/p&gt;
+
+&lt;p&gt;Nothing in the advisories or catalog records ties the four flaws to one attacker or one campaign.&lt;/p&gt;
+&lt;p&gt;Yesterday's records also covered four more flaws in the cPanel &amp;amp; WHM plugin, three of high severity and one medium, with no exploitation reported. The same 1.9.3.1039 build fixes all six.&lt;/p&gt;
+&lt;p&gt;The Backup extension for Plesk received a &lt;a href="https://security-advisory.acronis.com/updates/UPD-2612-2b75-effa" rel="noopener noreferrer" target="_blank"&gt;separate update&lt;/a&gt; fixing four high-severity flaws of its own, including an operating system command injection bug. "We see no signs of active exploitation of the vulnerabilities listed on this page," that bulletin says.&lt;/p&gt;
+&lt;p&gt;It tells Plesk users to update the extension to build 1.8.13.666 and gives command-line install instructions for cases where the build has not yet reached the Plesk Extension Catalog.&lt;/p&gt;</description>
+      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimgBem7SHlGWmeiqhEBWr414io5nzOYpwmHbHd8UP9CiioFv0tKd_D07RUXMSaooicsCCrZ3LMv1EPKldGvW7-cMrEuKKcV8-pHTEVvah5hgbAq2OROt6eRxA6kKc_M2Bf2tF-JCFhM-Fe_2eD7B6gF-UdofVU8_ieeMHGCT224L_wAv2mwXOfs_MggVg/s1600/cp.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimgBem7SHlGWmeiqhEBWr414io5nzOYpwmHbHd8UP9CiioFv0tKd_D07RUXMSaooicsCCrZ3LMv1EPKldGvW7-cMrEuKKcV8-pHTEVvah5hgbAq2OROt6eRxA6kKc_M2Bf2tF-JCFhM-Fe_2eD7B6gF-UdofVU8_ieeMHGCT224L_wAv2mwXOfs_MggVg/s1600/cp.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;Attackers have used two more flaws in the &lt;strong&gt;Acronis Backup&lt;/strong&gt; plugin for cPanel &amp;amp; WHM in "limited, targeted attacks," Acronis, the backup and data protection company, said this week.&lt;/p&gt;
+&lt;p&gt;Both are high-severity privilege escalation flaws, meaning an attacker who already holds a low-privileged account on an affected Linux hosting server could use them to gain more access. A fixed build, 1.9.3.1039, is available.&lt;/p&gt;
+&lt;p&gt;The plugin connects servers managed via cPanel and WHM to the company's cloud backup service, backing up and restoring hosting accounts, websites, databases, and mailboxes.&lt;/p&gt;
+&lt;p&gt;The two flaws received public CVE records yesterday, as &lt;strong&gt;CVE-2026-152070&lt;/strong&gt; and &lt;strong&gt;CVE-2026-152079&lt;/strong&gt;, each rated 8.8 out of 10 by the company. The Canadian Centre for Cyber Security issued an alert about them the same day.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;CVE-2026-152070&lt;/strong&gt; (&lt;a href="https://security-advisory.acronis.com/advisories/SEC-12765" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt;) comes from improper authorization in the plugin's system log collection. &lt;strong&gt;CVE-2026-152079&lt;/strong&gt; (&lt;a href="https://security-advisory.acronis.com/advisories/SEC-12778" rel="noopener noreferrer" target="_blank"&gt;advisory entry&lt;/a&gt;) is an operating system command injection flaw, a class of bug in which text an attacker controls ends up inside a command the server runs.&lt;/p&gt;
+
+&lt;p&gt;Both records classify the attack vector as local: the attacker needs existing access to the server, not just a network connection. They require only low privileges and no action from anyone else, but do not say which kind of account is enough. That detail matters on shared hosting servers, where customers usually hold low-privileged accounts.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;All plugin builds before 1.9.3.1039 are listed as affected. The current guidance, from the company's &lt;a href="https://security-advisory.acronis.com/updates/UPD-2612-a721-d5bc" rel="noopener noreferrer" target="_blank"&gt;update bulletin&lt;/a&gt; and &lt;a href="https://www.acronis.com/en-eu/support/updates/changes.html?p=41411" rel="noopener noreferrer" target="_blank"&gt;release notes&lt;/a&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Version 1.9.3:&lt;/strong&gt; update to build 1.9.3.1039 (HF5). The build requires the Acronis Cyber Cloud service and the protection agent to be on version C26.11.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Version 1.9.4 (a newer branch):&lt;/strong&gt; a fixed build is still being prepared. Until it is available, downgrade to version 1.9.3, which already has the fix.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Acronis Backup extension for Plesk:&lt;/strong&gt; a separate product with new flaws of its own, none reported exploited, fixed in build 1.8.13.666 (details below).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;After updating, check protection plans for unexpected changes and look for unknown pre- or post-commands configured in Backup Options. The bulletin does not say whether the update removes access an attacker has already gained.&lt;/p&gt;
+&lt;p&gt;Where a compromise is suspected, it says to replace the plugin's local API client credentials by deleting the existing client and registering a replacement with a new client ID and secret.&lt;/p&gt;
+&lt;p&gt;About the attacks themselves, the bulletin says that exploitation of the two flaws was detected in the wild. Victim numbers, attack dates, outcomes, and the attackers' identity have not been disclosed.&lt;/p&gt;
+&lt;p&gt;"Acronis indicates that CVE-2026-152070 and CVE-2026-152079 are exploited in the wild," the Canadian Centre for Cyber Security said in its &lt;a href="https://www.cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281" rel="noopener noreferrer" target="_blank"&gt;security alert&lt;/a&gt;, which encourages users to apply the updates. The U.S. Cybersecurity and Infrastructure Security Agency (CISA) had not added either flaw to its &lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;KEV catalog&lt;/a&gt; as of today.&lt;/p&gt;
+&lt;p&gt;These are the third and fourth flaws in the plugin that Acronis has reported as exploited since September. CVE-2026-87886, &lt;a href="https://thehackernews.com/2026/09/acronis-cpanel-backup-plugin.html" rel="noopener noreferrer" target="_blank"&gt;the September flaw&lt;/a&gt;, could allow a local attacker to escalate privileges via incorrect file permissions, and CISA added it to the KEV catalog on September 16.&lt;/p&gt;
+&lt;p&gt;CVE-2026-87887, a &lt;a href="https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html" rel="noopener noreferrer" target="_blank"&gt;second exploited flaw&lt;/a&gt; that can expose sensitive information, was added to the catalog on December 3, with a federal patching deadline that passed yesterday.&lt;/p&gt;
+
+&lt;p&gt;Nothing in the advisories or catalog records ties the four flaws to one attacker or one campaign.&lt;/p&gt;
+&lt;p&gt;Yesterday's records also covered four more flaws in the cPanel &amp;amp; WHM plugin, three of high severity and one medium, with no exploitation reported. The same 1.9.3.1039 build fixes all six.&lt;/p&gt;
+&lt;p&gt;The Backup extension for Plesk received a &lt;a href="https://security-advisory.acronis.com/updates/UPD-2612-2b75-effa" rel="noopener noreferrer" target="_blank"&gt;separate update&lt;/a&gt; fixing four high-severity flaws of its own, including an operating system command injection bug. "We see no signs of active exploitation of the vulnerabilities listed on this page," that bulletin says.&lt;/p&gt;
+&lt;p&gt;It tells Plesk users to update the extension to build 1.8.13.666 and gives command-line install instructions for cases where the build has not yet reached the Plesk Extension Catalog.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html</guid>
+      <category>cyber</category>
+      <pubDate>Fri, 18 Dec 2026 11:30:54 +0530</pubDate>
+    </item>
+    <item>
+      <title>1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft (2026)</title>
+      <link>https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html</link>
+      <description>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRgiJ31s_mFRow_oefACK3zkL8DMPMtD9kkcgQnfRGXzIoE-B7Xls8CzWefpbnQdOkMjvJwfLBO7nJgqk_QgoJeZF_1cenZswlpuStQPq5YdDl2vi_FdWCZAbuO6CbKVATzbW3j5w_v3oahc1WSG0twk00J4jvgfyKkxxpdMhmMfskEJwIesiaaQq4fH4/s1600/1PASS.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRgiJ31s_mFRow_oefACK3zkL8DMPMtD9kkcgQnfRGXzIoE-B7Xls8CzWefpbnQdOkMjvJwfLBO7nJgqk_QgoJeZF_1cenZswlpuStQPq5YdDl2vi_FdWCZAbuO6CbKVATzbW3j5w_v3oahc1WSG0twk00J4jvgfyKkxxpdMhmMfskEJwIesiaaQq4fH4/s1600/1PASS.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;An attacker used a stolen developer token to push unreviewed code to one of &lt;strong&gt;1Password&lt;/strong&gt;'s production services and download customer account records before responders rolled the service back, the password manager said in two reports published yesterday.&lt;/p&gt;
+&lt;p&gt;The company found no evidence that encrypted vaults or the keys that protect them were accessed or downloaded.&lt;/p&gt;
+&lt;p&gt;The company &lt;a href="https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html" rel="noopener noreferrer" target="_blank"&gt;disclosed the theft on November 25&lt;/a&gt; and said an employee's corporate GitHub account had been compromised, but not how. The new reports supply the answer, starting with a fake job interview.&lt;/p&gt;
+&lt;p&gt;The intrusion began on LinkedIn, where a fake recruiter approached one of the company's developers about a backend job at a large European financial technology company and sent a coding exercise. The developer ran it on a personal computer on November 14, and the exercise carried malicious code.&lt;/p&gt;
+&lt;p&gt;From that computer, "our investigation indicates," the attacker crossed an existing SSH connection to the developer's corporate Linux device and took a GitHub token for the company's internal repositories, the technical report says. The Linux machine was running only part of the required security tooling.&lt;/p&gt;
+&lt;p&gt;The token was first used on November 17 to list and copy private repositories, two days before any code shipped. Fake coding tests sent by fake recruiters have been used in &lt;a href="https://thehackernews.com/2026/07/north-korea-linked-hackers-hide.html" rel="noopener noreferrer" target="_blank"&gt;earlier campaigns&lt;/a&gt; against developers, though the company has not attributed this attack to any group.&lt;/p&gt;
+&lt;p&gt;Merging code at the company required a second person's review. Shipping it did not: tag and release rules were set repository by repository, with gaps, and the deployment pipeline assumed that any release tag pointed to approved code.&lt;/p&gt;
+&lt;p&gt;On November 19, the attacker tagged their own unreviewed commit as a release, and the pipeline built and deployed it. Five pushes produced three live deployments in 21 minutes, all to one backend service.&lt;/p&gt;
+&lt;p&gt;The first malicious version went live at 13:46:49 UTC and wrote its first export files one second later, per the timeline in the company's &lt;a href="https://1password.com/blog/security-incident-technical-analysis-nov-2026" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt;. The first files were downloaded via the content delivery network at about 13:53, and responders rolled back the service at 14:11, 24 minutes after the code went live.&lt;/p&gt;
+
+&lt;p&gt;Revoking the stolen token did not end the intrusion because the attacker had also rewritten workflows on unprotected branches, causing CI runs to log repository secrets.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;Those logs exposed three GitHub App private keys with write access to code and releases, which the attacker turned to after the revocation, the report says, trying 11 times in two minutes to unsuspend one of the Apps. No later release reached production, and the last trace of the attacker's activity is dated November 26.&lt;/p&gt;
+&lt;p&gt;The attacker has not been identified. The company says several traits of the operation, including its speed, its detailed commit messages, and user agents tied to an AI coding tool called &lt;strong&gt;OpenCode&lt;/strong&gt;, make AI assistance plausible rather than proven.&lt;/p&gt;
+&lt;h3&gt;What Was Taken, and What Was Not&lt;/h3&gt;
+&lt;p&gt;1Password traced the downloads to rows from two database tables, users and file_references, in its U.S. hosting environment. Accounts hosted in its Canadian, European, and other regions were not affected, and not every user record was taken.&lt;/p&gt;
+&lt;p&gt;The user rows held names, email addresses, language settings, account identifiers, and metadata such as permissions and preferences, along with sign-in material: public keys, Secure Remote Password (SRP) parameters, the non-secret format and identifier at the start of a Secret Key, and tokens used in verification emails. The file rows connect item and vault identifiers and carry no file names or contents.&lt;/p&gt;
+&lt;p&gt;The last-sign-in timestamps in the stolen rows stopped updating in early 2023, although the company's &lt;a href="https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html" rel="noopener noreferrer" target="_blank"&gt;November disclosure&lt;/a&gt; had listed last sign-in times as among the data taken.&lt;/p&gt;
+&lt;p&gt;The SRP verifier alone cannot sign someone in or read a vault. SRP proves a user's account password and Secret Key without sending either over the network, and neither is ever stored on the company's servers, per its &lt;a href="https://support.1password.com/secure-remote-password/" rel="noopener noreferrer" target="_blank"&gt;SRP documentation&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;In its root cause report, the company writes: "We have concluded that encrypted vaults were not taken." The conclusion rests on its review of access logs, the attacker's activity, and the malicious code itself.&lt;/p&gt;
+&lt;p&gt;Some rows also held tokens from emailed invitation and recovery links. A token alone cannot open an account, the company says, and it has found no evidence of attempts to abuse the flows that use them.&lt;/p&gt;
+&lt;p&gt;Completing an invitation or recovery also requires a single sign-on login or a code sent to the user's email, and those codes were lengthened in November from six digits to ten letters and numbers.&lt;/p&gt;
+&lt;p&gt;A review found no tampering with the web app, the client apps, the browser extensions, the command-line tool, the SCIM Bridge, or software updates, staff wrote in &lt;a href="https://www.1password.community/announcements-52/update-on-a-security-incident-involving-1password-s-backend-systems-customer-vaults-were-not-affected-and-all-vault-contents-remain-secure-26259/index2.html" rel="noopener noreferrer" target="_blank"&gt;community responses&lt;/a&gt;, and no production code-signing or release keys were exposed.&lt;/p&gt;
+&lt;p&gt;Users do not need to change anything in their accounts under the company's &lt;a href="https://1password.com/blog/update-on-nov-2026-security-incident" rel="noopener noreferrer" target="_blank"&gt;November guidance&lt;/a&gt;, but should not act on any unexpected invitation or recovery emails; instead, they should open the official app or website directly.&lt;/p&gt;
+&lt;p&gt;The company finished notifying affected customers on December 1. It has not said how many users or organizations are affected.&lt;/p&gt;
+&lt;p&gt;CrowdStrike, the security firm engaged to validate the investigation, was still at work as of yesterday's reports. The company said it has found no evidence so far that contradicts its conclusions and will update the report if that changes.&lt;/p&gt;
+&lt;p&gt;The fixes, set out in the company's &lt;a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026" rel="noopener noreferrer" target="_blank"&gt;root-cause report&lt;/a&gt;, close each gap in turn: inbound remote access to corporate devices, already against company policy, is now blocked by a technical control, and Linux work machines must run the full security stack.&lt;/p&gt;
+&lt;p&gt;In the pipeline, only approved release automation can create release tags, every change needs pull-request approval, and publishing credentials are now issued per job, tied to reviewed code and a single repository.&lt;/p&gt;
+&lt;p&gt;For other engineering teams, the gap raises one concrete check: whether every path to production verifies that the exact commit being shipped was reviewed.&lt;/p&gt;
+&lt;p&gt;Separately, a customer, Mark De Santis, filed a proposed class action against AgileBits Inc., the Toronto company that does business as 1Password, in federal court in Texas on December 2.&lt;/p&gt;
+&lt;p&gt;The court-stamped &lt;a href="https://www.hallattorneys.com/dockets/1password/01-complaint.pdf" rel="noopener noreferrer" target="_blank"&gt;class action complaint&lt;/a&gt;, hosted by his lawyers, alleges negligence, pleads his own exposure on information and belief, and gives no count of affected people.&lt;/p&gt;
+
+&lt;p&gt;In a separate development, any web page opened while a user's vault was unlocked could pull their saved name, email addresses, and the first and last four digits of stored cards from the 1Password browser extension, the security company Terra showed in &lt;a href="https://www.terra.security/blog/1leak-1password-autofill-leak" rel="noopener noreferrer" target="_blank"&gt;autofill research&lt;/a&gt; published yesterday. The flaw, called &lt;strong&gt;1Leak&lt;/strong&gt;, is unrelated to the breach.&lt;/p&gt;
+&lt;p&gt;A demo page measured the extension's hidden autofill menu as its suggestions filtered, guessing one character at a time with a trick from earlier &lt;a href="https://thehackernews.com/2025/08/dom-based-extension-clickjacking.html" rel="noopener noreferrer" target="_blank"&gt;clickjacking research&lt;/a&gt;, and the research reports no real-world attacks.&lt;/p&gt;
+&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgGLaKc2V4H9PrrOVKcGNVScGgH2OTTE3muAYHF4x8-JFPbuJu6tfO0osONTRrqfgOzuzB_9oUSy1WR61rwwDSS-WNtIYg8QLvWYol91K7IcpZHtPLcb6QVkoCrZIZSW_1q_CUPfrL2qJt0_9KcmU48yWL8l0us2A5xspGq0xPi-6k6YQf4le1drQQC7_0/s1600/web.png" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="1999" data-original-width="1999" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgGLaKc2V4H9PrrOVKcGNVScGgH2OTTE3muAYHF4x8-JFPbuJu6tfO0osONTRrqfgOzuzB_9oUSy1WR61rwwDSS-WNtIYg8QLvWYol91K7IcpZHtPLcb6QVkoCrZIZSW_1q_CUPfrL2qJt0_9KcmU48yWL8l0us2A5xspGq0xPi-6k6YQf4le1drQQC7_0/s1600/web.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;The researchers reported the flaw through a bug bounty program in October, and the company confirmed a page could use the suggestions to infer saved information.&lt;/p&gt;
+&lt;p&gt;Card digits were fixed on December 1, name matching was removed this week in version 8.12.50.20, and email addresses still leak under default settings, the research says.&lt;/p&gt;
+&lt;p&gt;An advisory from the company, quoted in the research, says no webpage can access saved information "without interaction with the browser extension's autofill element," which the researchers dispute. The practical fix is to update the extension and turn off the setting that shows emails and usernames in autofill suggestions.&lt;/p&gt;</description>
+      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRgiJ31s_mFRow_oefACK3zkL8DMPMtD9kkcgQnfRGXzIoE-B7Xls8CzWefpbnQdOkMjvJwfLBO7nJgqk_QgoJeZF_1cenZswlpuStQPq5YdDl2vi_FdWCZAbuO6CbKVATzbW3j5w_v3oahc1WSG0twk00J4jvgfyKkxxpdMhmMfskEJwIesiaaQq4fH4/s1600/1PASS.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRgiJ31s_mFRow_oefACK3zkL8DMPMtD9kkcgQnfRGXzIoE-B7Xls8CzWefpbnQdOkMjvJwfLBO7nJgqk_QgoJeZF_1cenZswlpuStQPq5YdDl2vi_FdWCZAbuO6CbKVATzbW3j5w_v3oahc1WSG0twk00J4jvgfyKkxxpdMhmMfskEJwIesiaaQq4fH4/s1600/1PASS.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;An attacker used a stolen developer token to push unreviewed code to one of &lt;strong&gt;1Password&lt;/strong&gt;'s production services and download customer account records before responders rolled the service back, the password manager said in two reports published yesterday.&lt;/p&gt;
+&lt;p&gt;The company found no evidence that encrypted vaults or the keys that protect them were accessed or downloaded.&lt;/p&gt;
+&lt;p&gt;The company &lt;a href="https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html" rel="noopener noreferrer" target="_blank"&gt;disclosed the theft on November 25&lt;/a&gt; and said an employee's corporate GitHub account had been compromised, but not how. The new reports supply the answer, starting with a fake job interview.&lt;/p&gt;
+&lt;p&gt;The intrusion began on LinkedIn, where a fake recruiter approached one of the company's developers about a backend job at a large European financial technology company and sent a coding exercise. The developer ran it on a personal computer on November 14, and the exercise carried malicious code.&lt;/p&gt;
+&lt;p&gt;From that computer, "our investigation indicates," the attacker crossed an existing SSH connection to the developer's corporate Linux device and took a GitHub token for the company's internal repositories, the technical report says. The Linux machine was running only part of the required security tooling.&lt;/p&gt;
+&lt;p&gt;The token was first used on November 17 to list and copy private repositories, two days before any code shipped. Fake coding tests sent by fake recruiters have been used in &lt;a href="https://thehackernews.com/2026/07/north-korea-linked-hackers-hide.html" rel="noopener noreferrer" target="_blank"&gt;earlier campaigns&lt;/a&gt; against developers, though the company has not attributed this attack to any group.&lt;/p&gt;
+&lt;p&gt;Merging code at the company required a second person's review. Shipping it did not: tag and release rules were set repository by repository, with gaps, and the deployment pipeline assumed that any release tag pointed to approved code.&lt;/p&gt;
+&lt;p&gt;On November 19, the attacker tagged their own unreviewed commit as a release, and the pipeline built and deployed it. Five pushes produced three live deployments in 21 minutes, all to one backend service.&lt;/p&gt;
+&lt;p&gt;The first malicious version went live at 13:46:49 UTC and wrote its first export files one second later, per the timeline in the company's &lt;a href="https://1password.com/blog/security-incident-technical-analysis-nov-2026" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt;. The first files were downloaded via the content delivery network at about 13:53, and responders rolled back the service at 14:11, 24 minutes after the code went live.&lt;/p&gt;
+
+&lt;p&gt;Revoking the stolen token did not end the intrusion because the attacker had also rewritten workflows on unprotected branches, causing CI runs to log repository secrets.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;Those logs exposed three GitHub App private keys with write access to code and releases, which the attacker turned to after the revocation, the report says, trying 11 times in two minutes to unsuspend one of the Apps. No later release reached production, and the last trace of the attacker's activity is dated November 26.&lt;/p&gt;
+&lt;p&gt;The attacker has not been identified. The company says several traits of the operation, including its speed, its detailed commit messages, and user agents tied to an AI coding tool called &lt;strong&gt;OpenCode&lt;/strong&gt;, make AI assistance plausible rather than proven.&lt;/p&gt;
+&lt;h3&gt;What Was Taken, and What Was Not&lt;/h3&gt;
+&lt;p&gt;1Password traced the downloads to rows from two database tables, users and file_references, in its U.S. hosting environment. Accounts hosted in its Canadian, European, and other regions were not affected, and not every user record was taken.&lt;/p&gt;
+&lt;p&gt;The user rows held names, email addresses, language settings, account identifiers, and metadata such as permissions and preferences, along with sign-in material: public keys, Secure Remote Password (SRP) parameters, the non-secret format and identifier at the start of a Secret Key, and tokens used in verification emails. The file rows connect item and vault identifiers and carry no file names or contents.&lt;/p&gt;
+&lt;p&gt;The last-sign-in timestamps in the stolen rows stopped updating in early 2023, although the company's &lt;a href="https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html" rel="noopener noreferrer" target="_blank"&gt;November disclosure&lt;/a&gt; had listed last sign-in times as among the data taken.&lt;/p&gt;
+&lt;p&gt;The SRP verifier alone cannot sign someone in or read a vault. SRP proves a user's account password and Secret Key without sending either over the network, and neither is ever stored on the company's servers, per its &lt;a href="https://support.1password.com/secure-remote-password/" rel="noopener noreferrer" target="_blank"&gt;SRP documentation&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;In its root cause report, the company writes: "We have concluded that encrypted vaults were not taken." The conclusion rests on its review of access logs, the attacker's activity, and the malicious code itself.&lt;/p&gt;
+&lt;p&gt;Some rows also held tokens from emailed invitation and recovery links. A token alone cannot open an account, the company says, and it has found no evidence of attempts to abuse the flows that use them.&lt;/p&gt;
+&lt;p&gt;Completing an invitation or recovery also requires a single sign-on login or a code sent to the user's email, and those codes were lengthened in November from six digits to ten letters and numbers.&lt;/p&gt;
+&lt;p&gt;A review found no tampering with the web app, the client apps, the browser extensions, the command-line tool, the SCIM Bridge, or software updates, staff wrote in &lt;a href="https://www.1password.community/announcements-52/update-on-a-security-incident-involving-1password-s-backend-systems-customer-vaults-were-not-affected-and-all-vault-contents-remain-secure-26259/index2.html" rel="noopener noreferrer" target="_blank"&gt;community responses&lt;/a&gt;, and no production code-signing or release keys were exposed.&lt;/p&gt;
+&lt;p&gt;Users do not need to change anything in their accounts under the company's &lt;a href="https://1password.com/blog/update-on-nov-2026-security-incident" rel="noopener noreferrer" target="_blank"&gt;November guidance&lt;/a&gt;, but should not act on any unexpected invitation or recovery emails; instead, they should open the official app or website directly.&lt;/p&gt;
+&lt;p&gt;The company finished notifying affected customers on December 1. It has not said how many users or organizations are affected.&lt;/p&gt;
+&lt;p&gt;CrowdStrike, the security firm engaged to validate the investigation, was still at work as of yesterday's reports. The company said it has found no evidence so far that contradicts its conclusions and will update the report if that changes.&lt;/p&gt;
+&lt;p&gt;The fixes, set out in the company's &lt;a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026" rel="noopener noreferrer" target="_blank"&gt;root-cause report&lt;/a&gt;, close each gap in turn: inbound remote access to corporate devices, already against company policy, is now blocked by a technical control, and Linux work machines must run the full security stack.&lt;/p&gt;
+&lt;p&gt;In the pipeline, only approved release automation can create release tags, every change needs pull-request approval, and publishing credentials are now issued per job, tied to reviewed code and a single repository.&lt;/p&gt;
+&lt;p&gt;For other engineering teams, the gap raises one concrete check: whether every path to production verifies that the exact commit being shipped was reviewed.&lt;/p&gt;
+&lt;p&gt;Separately, a customer, Mark De Santis, filed a proposed class action against AgileBits Inc., the Toronto company that does business as 1Password, in federal court in Texas on December 2.&lt;/p&gt;
+&lt;p&gt;The court-stamped &lt;a href="https://www.hallattorneys.com/dockets/1password/01-complaint.pdf" rel="noopener noreferrer" target="_blank"&gt;class action complaint&lt;/a&gt;, hosted by his lawyers, alleges negligence, pleads his own exposure on information and belief, and gives no count of affected people.&lt;/p&gt;
+
+&lt;p&gt;In a separate development, any web page opened while a user's vault was unlocked could pull their saved name, email addresses, and the first and last four digits of stored cards from the 1Password browser extension, the security company Terra showed in &lt;a href="https://www.terra.security/blog/1leak-1password-autofill-leak" rel="noopener noreferrer" target="_blank"&gt;autofill research&lt;/a&gt; published yesterday. The flaw, called &lt;strong&gt;1Leak&lt;/strong&gt;, is unrelated to the breach.&lt;/p&gt;
+&lt;p&gt;A demo page measured the extension's hidden autofill menu as its suggestions filtered, guessing one character at a time with a trick from earlier &lt;a href="https://thehackernews.com/2025/08/dom-based-extension-clickjacking.html" rel="noopener noreferrer" target="_blank"&gt;clickjacking research&lt;/a&gt;, and the research reports no real-world attacks.&lt;/p&gt;
+&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgGLaKc2V4H9PrrOVKcGNVScGgH2OTTE3muAYHF4x8-JFPbuJu6tfO0osONTRrqfgOzuzB_9oUSy1WR61rwwDSS-WNtIYg8QLvWYol91K7IcpZHtPLcb6QVkoCrZIZSW_1q_CUPfrL2qJt0_9KcmU48yWL8l0us2A5xspGq0xPi-6k6YQf4le1drQQC7_0/s1600/web.png" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="1999" data-original-width="1999" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgGLaKc2V4H9PrrOVKcGNVScGgH2OTTE3muAYHF4x8-JFPbuJu6tfO0osONTRrqfgOzuzB_9oUSy1WR61rwwDSS-WNtIYg8QLvWYol91K7IcpZHtPLcb6QVkoCrZIZSW_1q_CUPfrL2qJt0_9KcmU48yWL8l0us2A5xspGq0xPi-6k6YQf4le1drQQC7_0/s1600/web.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;The researchers reported the flaw through a bug bounty program in October, and the company confirmed a page could use the suggestions to infer saved information.&lt;/p&gt;
+&lt;p&gt;Card digits were fixed on December 1, name matching was removed this week in version 8.12.50.20, and email addresses still leak under default settings, the research says.&lt;/p&gt;
+&lt;p&gt;An advisory from the company, quoted in the research, says no webpage can access saved information "without interaction with the browser extension's autofill element," which the researchers dispute. The practical fix is to update the extension and turn off the setting that shows emails and usernames in autofill suggestions.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html</guid>
+      <category>cyber</category>
+      <pubDate>Fri, 18 Dec 2026 11:34:58 +0530</pubDate>
     </item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
