@@ -1348,6 +1348,70 @@ class TestNxshaServer:
 
 
 
+class TestPlayerThemes:
+    """The theme picker: five palettes behind data-theme, persisted, with
+    Dark (a step darker than the old chrome) as the dark default."""
+
+    THEMES = ("dark", "midnight", "slate", "catppuccin", "light")
+
+    @staticmethod
+    def _page() -> str:
+        return PLAYER_PAGE.read_text(encoding="utf-8")
+
+    def test_every_theme_has_a_palette_and_a_picker_option(self):
+        page = self._page()
+        for theme in self.THEMES:
+            assert f':root[data-theme="{theme}"]' in page, theme
+            assert f'<option value="{theme}">' in page, theme
+        assert 'id="themeSelect"' in page
+        assert 'for="themeSelect"' in page
+
+    def test_catppuccin_is_mocha(self):
+        page = self._page()
+        block = re.search(
+            r':root\[data-theme="catppuccin"\] \{(.*?)\n        \}', page, re.S
+        ).group(1)
+        for hex_value in ("#11111b", "#181825", "#1e1e2e", "#313244",
+                          "#cdd6f4", "#a6adc8", "#cba6f7", "#89b4fa"):
+            assert hex_value in block, hex_value
+
+    def test_the_theme_is_applied_before_first_paint(self):
+        page = self._page()
+        # The early script must precede the stylesheet, or a stored theme
+        # flashes the default before it applies.
+        assert page.index("rss-player-theme") < page.index("<style>")
+        assert "localStorage.setItem('rss-player-theme'" in page
+
+
+@requires_chromium
+class TestPlayerThemesInBrowser:
+    def test_the_choice_persists_across_reloads(self, page):
+        # Headless Chromium reports a light system scheme; pin dark so the
+        # first-visit default under test is Dark, not Light.
+        page.emulate_media(color_scheme="dark")
+        _open(page, MOVIE)
+        assert page.evaluate("document.documentElement.dataset.theme") == "dark"
+        page.select_option("#themeSelect", "catppuccin")
+        assert page.evaluate("document.documentElement.dataset.theme") == "catppuccin"
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_selector("#externalLinks > *")
+        assert page.evaluate("document.documentElement.dataset.theme") == "catppuccin"
+        assert page.eval_on_selector("#themeSelect", "el => el.value") == "catppuccin"
+        chrome_top = page.evaluate(
+            "getComputedStyle(document.documentElement)"
+            ".getPropertyValue('--chrome-top').trim()"
+        )
+        assert chrome_top == "#181825"
+
+    def test_a_bogus_stored_theme_falls_back_to_dark(self, page):
+        page.emulate_media(color_scheme="dark")
+        _open(page, MOVIE)
+        page.evaluate("localStorage.setItem('rss-player-theme', 'neon')")
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_selector("#externalLinks > *")
+        assert page.evaluate("document.documentElement.dataset.theme") == "dark"
+
+
 class TestPlayerAccessibility:
     """Static guards for the header's accessibility contract; the browser
     class below proves the parts that only exist once the page runs."""
