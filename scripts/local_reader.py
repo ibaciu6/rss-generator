@@ -35,6 +35,8 @@ try:
         THEME_PICKER_JS,
         theme_css,
     )
+    from scripts.reader_pwa import icon_png, sw_source, version_stamp
+    from scripts.reader_pwa import manifest as pwa_manifest
 except ImportError:  # run as scripts/local_reader.py, scripts/ is sys.path[0]
     from page_themes import (  # type: ignore[no-redef]
         THEME_HEAD_SCRIPT,
@@ -43,6 +45,8 @@ except ImportError:  # run as scripts/local_reader.py, scripts/ is sys.path[0]
         THEME_PICKER_JS,
         theme_css,
     )
+    from reader_pwa import icon_png, sw_source, version_stamp  # type: ignore[no-redef]
+    from reader_pwa import manifest as pwa_manifest  # type: ignore[no-redef]
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FEEDS_DIR = REPO_ROOT / "feeds"
@@ -386,6 +390,13 @@ HTML_PAGE = """<!DOCTYPE html>
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
 <title>Feed Reader</title>
+<link rel="manifest" href="feeds/reader-pwa/manifest.webmanifest">
+<meta name="theme-color" content="#1e1e2e">
+<link rel="icon" type="image/png" sizes="192x192" href="feeds/reader-pwa/icon-192.png">
+<link rel="apple-touch-icon" href="feeds/reader-pwa/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 __THEME_HEAD_SCRIPT__
 <style>
   /* Same five themes as the player/index (scripts/page_themes.py),
@@ -832,6 +843,14 @@ __THEME_PICKER_CSS__
   #settings-dialog .set-row { display: flex; flex-direction: column; gap: 10px; }
   #settings-dialog .theme-picker { font-size: 0.85rem; }
   #settings-dialog .danger { color: var(--unread); }
+  #settings-dialog .set-sep { border: none; border-top: 1px solid var(--line); margin: 4px 0; width: 100%; }
+  #settings-dialog .set-head { font-size: 0.85rem; font-weight: 700; margin: 0; }
+  #settings-dialog .set-note { font-size: 0.78rem; color: var(--muted); margin: 0; line-height: 1.45; }
+  #settings-dialog input[type="password"] { font: inherit; font-size: 0.85rem;
+    padding: 8px 10px; color: var(--text); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 8px; width: 100%; box-sizing: border-box; }
+  #sync-status, #pwa-status { font-size: 0.8rem; color: var(--muted); margin: 0; min-height: 1.1em; }
+  #sync-status.bad, #pwa-status.bad { color: var(--error); }
   @media (max-width: 1400px) {
     .toolbar { flex-wrap: wrap; height: auto; min-height: var(--head-h); flex-basis: auto; padding-top: 6px; padding-bottom: 6px; }
   }
@@ -971,6 +990,29 @@ __THEME_PICKER_CSS__
       <button class="btn" id="text-bigger" aria-label="Larger article text">A+ text</button>
       <button class="btn" id="reset-widths">Reset column widths</button>
     </div>
+    <hr class="set-sep">
+    <p class="set-head">Sync (optional, off by default)</p>
+    <p class="set-note">Sync read/starred state and settings between devices via a
+      <strong>private GitHub Gist</strong> you own. Paste a token with <strong>only</strong>
+      Gist read/write access (fine-grained: account permission &ldquo;Gists&rdquo;; no repository
+      access). It is stored only in this browser, sent only to api.github.com, and never
+      put in the synced file. Disconnect wipes it from this device.</p>
+    <label class="visually-hidden" for="sync-token">GitHub token with Gist access only</label>
+    <input type="password" id="sync-token" placeholder="GitHub token (Gist access only)"
+           autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="state-btns" style="display:flex;gap:6px">
+      <button class="btn" id="sync-connect">Connect sync</button>
+      <button class="btn" id="sync-now" hidden>Sync now</button>
+      <button class="btn" id="sync-disconnect" hidden>Disconnect</button>
+    </div>
+    <p id="sync-status" role="status" aria-live="polite"></p>
+    <hr class="set-sep">
+    <p class="set-head">App / offline</p>
+    <div class="state-btns" style="display:flex;gap:6px">
+      <button class="btn" id="pwa-install" hidden>Install reader app</button>
+      <button class="btn" id="pwa-update" hidden>Update available — reload</button>
+    </div>
+    <p id="pwa-status" role="status" aria-live="polite"></p>
     <button class="btn danger" id="clear-read" title="Mark every article unread">Set all as unread (reset read)</button>
     <button class="btn" id="close-settings">Close</button>
   </div>
@@ -1066,7 +1108,11 @@ const ADAPTER = {
 
 /* ---------- persistence ---------- */
 function readSet() { try { return new Set(JSON.parse(localStorage.getItem(KEY + 'set') || '[]')); } catch (e) { return new Set(); } }
-function saveSet(s) { localStorage.setItem(KEY + 'set', JSON.stringify([...s])); }
+function saveSet(s) {
+  trackStateDiff('read', readSet(), s);
+  localStorage.setItem(KEY + 'set', JSON.stringify([...s]));
+  scheduleSync();
+}
 let READ = readSet();
 
 /* Starred state, same key shape as READ (feed file + guid) so Phase 2
@@ -1074,7 +1120,11 @@ let READ = readSet();
    alike. */
 const STAR_KEY = 'localreader.starred';
 function starSet() { try { return new Set(JSON.parse(localStorage.getItem(STAR_KEY) || '[]')); } catch (e) { return new Set(); } }
-function saveStars() { try { localStorage.setItem(STAR_KEY, JSON.stringify([...STARRED])); } catch (e) {} }
+function saveStars() {
+  trackStateDiff('starred', starSet(), STARRED);
+  try { localStorage.setItem(STAR_KEY, JSON.stringify([...STARRED])); } catch (e) {}
+  scheduleSync();
+}
 let STARRED = starSet();
 
 const SEEN_KEY = 'localreader.seen';
@@ -1114,6 +1164,8 @@ function saveView(view) {
   try {
     localStorage.setItem(VIEW_KEY, JSON.stringify({ global: cleanView(view) }));
   } catch (e) {}
+  touchSettings();
+  scheduleSync();
 }
 const MODE_KEY = 'localreader.mode';
 function storedMode() {
@@ -1134,25 +1186,338 @@ function isExpiredDate(dateStr, nowMs) {
   if (Number.isNaN(t)) return false;
   return (nowMs || Date.now()) - t > EXPIRY_DAYS * 86400000;
 }
-function exportState() {
+/* ---------- sync (optional, off by default) ----------
+   Cross-device state via a private GitHub Gist the user owns. No backend
+   of ours exists; the token the user pastes in Options is stored only in
+   this browser's localStorage, sent only to api.github.com as an
+   Authorization header, and never written into the synced snapshot, a
+   URL, or a log. Merge semantics: read/starred are per-key
+   last-event-wins -- every add/remove records a timestamp (tombstones),
+   so marking unread on the phone un-marks it on the desktop instead of
+   the union resurrecting it. Legacy keys with no timestamp count as
+   time 0. Settings (theme/mode/view/text size/scroll-mark) are
+   last-write-wins by their settings timestamp. */
+const SYNC_KEY = 'localreader.sync';
+const EVENTS_KEY = 'localreader.stateEvents';
+const SETTINGS_AT_KEY = 'localreader.settingsAt';
+const SYNC_FILE = 'reader-state.json';
+const SYNC_MAX_KEYS = 200000;
+let syncTimer = null;
+let syncInFlight = false;
+let syncDirty = false;
+
+function stateEvents() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(EVENTS_KEY) || '{}') || {};
+    const clean = (m) => {
+      const out = {};
+      if (m && typeof m === 'object') {
+        for (const [k, v] of Object.entries(m)) {
+          if (typeof k === 'string' && k.includes('::') && Number.isFinite(v)) out[k] = v;
+        }
+      }
+      return out;
+    };
+    return { read: clean(raw.read), starred: clean(raw.starred) };
+  } catch (e) { return { read: {}, starred: {} }; }
+}
+function saveStateEvents(ev) {
+  // Prune tombstones/adds older than 90 days: the item has aged out of
+  // every feed long before that, and the map must not grow without bound.
+  const cutoff = Date.now() - 90 * 86400000;
+  for (const kind of ['read', 'starred']) {
+    for (const k of Object.keys(ev[kind])) {
+      if (Math.abs(ev[kind][k]) < cutoff) delete ev[kind][k];
+    }
+  }
+  try { localStorage.setItem(EVENTS_KEY, JSON.stringify(ev)); } catch (e) {}
+}
+/* Record adds/removes with timestamps. Called from saveSet/saveStars with
+   the previously stored set, so every mutation path (toggle, mark-all,
+   undo, pruning, import) is captured without touching each call site.
+   Pruning an aged-out key records a remove -- harmless, it only stops a
+   stale device resurrecting a mark for an item that no longer exists. */
+function trackStateDiff(kind, before, after) {
+  const ev = stateEvents();
+  const now = Date.now();
+  let changed = false;
+  after.forEach(k => {
+    if (!before.has(k)) { ev[kind][k] = now; changed = true; }
+  });
+  before.forEach(k => {
+    if (!after.has(k)) { ev[kind][k] = -now; changed = true; }
+  });
+  if (changed) saveStateEvents(ev);
+}
+function settingsAt() {
+  try { return Number(localStorage.getItem(SETTINGS_AT_KEY)) || 0; }
+  catch (e) { return 0; }
+}
+function touchSettings() {
+  try { localStorage.setItem(SETTINGS_AT_KEY, String(Date.now())); } catch (e) {}
+}
+function currentSettings() {
+  let theme = 'catppuccin';
+  try {
+    const t = localStorage.getItem('rss-player-theme');
+    if (['dark', 'midnight', 'slate', 'catppuccin', 'light'].includes(t)) theme = t;
+  } catch (e) {}
+  let textSize = 16;
+  try { textSize = Math.min(22, Math.max(13, parseInt(localStorage.getItem('localreader.textsize'), 10) || 16)); } catch (e) {}
   return {
-    version: 1, exported: new Date().toISOString(),
-    read: [...READ], starred: [...STARRED], views: loadViews(),
+    theme: theme, mode: storedMode(), view: viewFor(),
+    scrollMark: scrollMarkPref(), textSize: textSize,
   };
 }
+function exportState() {
+  return {
+    version: 2, exported: new Date().toISOString(),
+    read: [...READ], starred: [...STARRED], views: loadViews(),
+    events: stateEvents(), settings: currentSettings(),
+    settingsAt: settingsAt(),
+  };
+}
+/* Validate an untrusted snapshot (gist content, imported file). Returns a
+   cleaned copy or null. Caps keep a hostile/corrupt gist from wedging
+   localStorage; keys must look like feed::guid. The token is never part
+   of a snapshot, and a snapshot carrying one is treated as junk. */
+function cleanSyncState(data, strict) {
+  strict = strict !== false;
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+  if (strict && ('token' in data || 'sync' in data)) return null;
+  const cleanKeys = (arr) => {
+    if (!Array.isArray(arr)) return strict ? null : [];
+    if (arr.length > SYNC_MAX_KEYS) return null;
+    const out = [];
+    for (const k of arr) {
+      if (typeof k !== 'string' || k.length > 600 || !k.includes('::')) {
+        if (strict) return null;
+        continue;  // import filters junk entries, gist sync rejects the file
+      }
+      out.push(k);
+    }
+    return out;
+  };
+  const read = cleanKeys(data.read || []);
+  const starred = cleanKeys(data.starred || []);
+  if (!read || !starred) return null;
+  const cleanEvents = (m) => {
+    const out = {};
+    if (!m || typeof m !== 'object' || Array.isArray(m)) return out;
+    const entries = Object.entries(m);
+    if (entries.length > SYNC_MAX_KEYS) return null;
+    for (const [k, v] of entries) {
+      if (typeof k !== 'string' || k.length > 600 || !k.includes('::')
+          || !Number.isFinite(v)) return null;
+      out[k] = v;
+    }
+    return out;
+  };
+  const evRaw = (data.events && typeof data.events === 'object') ? data.events : {};
+  const evRead = cleanEvents(evRaw.read);
+  const evStar = cleanEvents(evRaw.starred);
+  if (!evRead || !evStar) return null;
+  let settings = null;
+  if (data.settings && typeof data.settings === 'object') {
+    const st = data.settings;
+    settings = {
+      theme: ['dark', 'midnight', 'slate', 'catppuccin', 'light'].includes(st.theme)
+        ? st.theme : 'catppuccin',
+      mode: st.mode === 'all' ? 'all' : 'unread',
+      view: cleanView(st.view),
+      scrollMark: typeof st.scrollMark === 'boolean' ? st.scrollMark : null,
+      textSize: Math.min(22, Math.max(13, parseInt(st.textSize, 10) || 16)),
+    };
+  }
+  return {
+    version: 2, read: read, starred: starred,
+    events: { read: evRead, starred: evStar },
+    settings: settings,
+    settingsAt: Number.isFinite(data.settingsAt) ? data.settingsAt : 0,
+  };
+}
+/* Merge two cleaned snapshots. Per key, the latest event wins: a positive
+   timestamp is an add, negative is a remove (tombstone). A key present in
+   a set with no event counts as added at time 0 (legacy state), so any
+   real event beats it. Settings: newer settingsAt wins wholesale. */
+function mergeSyncStates(local, remote) {
+  const mergeKind = (lKeys, rKeys, lEv, rEv) => {
+    const events = {};
+    const keys = new Set([...lKeys, ...rKeys,
+      ...Object.keys(lEv), ...Object.keys(rEv)]);
+    const present = [];
+    keys.forEach(k => {
+      const lt = k in lEv ? lEv[k] : (lKeys.includes(k) ? 0 : null);
+      const rt = k in rEv ? rEv[k] : (rKeys.includes(k) ? 0 : null);
+      let winner;
+      if (lt === null) winner = rt;
+      else if (rt === null) winner = lt;
+      else winner = Math.abs(lt) >= Math.abs(rt) ? lt : rt;
+      if (winner !== 0) events[k] = winner;
+      if (winner >= 0) present.push(k);
+    });
+    return { keys: present.sort(), events: events };
+  };
+  const read = mergeKind(local.read, remote.read,
+    local.events.read, remote.events.read);
+  const starred = mergeKind(local.starred, remote.starred,
+    local.events.starred, remote.events.starred);
+  const remoteSettingsNewer = remote.settings
+    && remote.settingsAt > local.settingsAt;
+  return {
+    version: 2, exported: new Date().toISOString(),
+    read: read.keys, starred: starred.keys,
+    events: { read: read.events, starred: starred.events },
+    settings: remoteSettingsNewer ? remote.settings : local.settings,
+    settingsAt: Math.max(local.settingsAt, remote.settingsAt),
+    views: { global: (remoteSettingsNewer ? remote.settings : local.settings)
+      ? (remoteSettingsNewer ? remote.settings : local.settings).view
+      : viewFor() },
+  };
+}
+function applySyncState(state) {
+  READ = new Set(state.read);
+  STARRED = new Set(state.starred);
+  saveStateEvents(state.events);
+  try {
+    localStorage.setItem(KEY + 'set', JSON.stringify([...READ]));
+    localStorage.setItem(STAR_KEY, JSON.stringify([...STARRED]));
+  } catch (e) {}
+  if (state.settings) {
+    const st = state.settings;
+    try {
+      localStorage.setItem('rss-player-theme', st.theme);
+      localStorage.setItem(MODE_KEY, st.mode);
+      localStorage.setItem(VIEW_KEY, JSON.stringify({ global: cleanView(st.view) }));
+      if (st.scrollMark === null) localStorage.removeItem(SCROLL_KEY);
+      else localStorage.setItem(SCROLL_KEY, st.scrollMark ? '1' : '0');
+      localStorage.setItem('localreader.textsize', String(st.textSize));
+      localStorage.setItem(SETTINGS_AT_KEY, String(state.settingsAt || 0));
+    } catch (e) {}
+    if (typeof document !== 'undefined') {
+      document.documentElement.dataset.theme = st.theme;
+      const sel = document.getElementById('themeSelect');
+      if (sel) sel.value = st.theme;
+    }
+  }
+}
 function importState(data) {
-  if (!data || typeof data !== 'object') throw new Error('not a state file');
-  const clean = (arr) => Array.isArray(arr)
-    ? arr.filter(k => typeof k === 'string' && k.includes('::')) : [];
-  clean(data.read).forEach(k => READ.add(k));
-  clean(data.starred).forEach(k => STARRED.add(k));
-  if (data.views && typeof data.views === 'object') {
+  const remote = cleanSyncState(data, false);
+  if (!remote) throw new Error('not a state file');
+  // A v1 export has no events/settings: union semantics via time-0 adds,
+  // and local settings survive (remote settingsAt is 0).
+  if (!data.events && data.views && typeof data.views === 'object') {
     const imported = data.views.global
       || data.views['section:newsfeed'] || Object.values(data.views)[0];
-    if (imported) saveView(imported);
+    if (imported) {
+      remote.settings = { ...currentSettings(), view: cleanView(imported) };
+      remote.settingsAt = settingsAt() + 1;
+    }
   }
-  saveSet(READ); saveStars();
+  const merged = mergeSyncStates(cleanSyncState(exportState()), remote);
+  applySyncState(merged);
+  scheduleSync();
   return { read: READ.size, starred: STARRED.size };
+}
+function syncConfig() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SYNC_KEY) || 'null');
+    if (!raw || typeof raw.token !== 'string' || !raw.token) return null;
+    return {
+      token: raw.token,
+      gistId: typeof raw.gistId === 'string' ? raw.gistId : '',
+      lastSync: Number(raw.lastSync) || 0,
+    };
+  } catch (e) { return null; }
+}
+function saveSyncConfig(cfg) {
+  try {
+    if (!cfg) localStorage.removeItem(SYNC_KEY);
+    else localStorage.setItem(SYNC_KEY, JSON.stringify(cfg));
+  } catch (e) {}
+}
+function scheduleSync() {
+  if (!syncConfig()) return;
+  syncDirty = true;
+  if (syncTimer) clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => { syncNow('change').catch(() => {}); }, 4000);
+}
+async function gistRequest(cfg, method, path, body) {
+  const res = await fetch('https://api.github.com' + path, {
+    method: method,
+    headers: {
+      'Authorization': 'Bearer ' + cfg.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+    cache: 'no-store',
+  });
+  if (!res.ok) {
+    const hint = res.status === 401 || res.status === 403
+      ? 'token rejected -- check it has Gist read/write access and has not expired'
+      : res.status === 404 ? 'gist not found (deleted?)'
+      : 'GitHub API HTTP ' + res.status;
+    throw new Error(hint);
+  }
+  return res.json();
+}
+async function findSyncGist(cfg) {
+  if (cfg.gistId) return cfg.gistId;
+  const gists = await gistRequest(cfg, 'GET', '/gists?per_page=100');
+  const hit = (Array.isArray(gists) ? gists : [])
+    .find(g => g && g.files && g.files[SYNC_FILE]);
+  return hit ? hit.id : '';
+}
+/* Pull, merge, push. Returns a status string for the Options dialog.
+   Never throws the token into an error message or the snapshot. */
+async function syncNow(reason) {
+  const cfg = syncConfig();
+  if (!cfg) return 'off';
+  if (syncInFlight) { syncDirty = true; return 'busy'; }
+  syncInFlight = true;
+  try {
+    let gistId = await findSyncGist(cfg);
+    let remote = null;
+    if (gistId) {
+      const gist = await gistRequest(cfg, 'GET', '/gists/' + encodeURIComponent(gistId));
+      const file = gist && gist.files && gist.files[SYNC_FILE];
+      if (file && typeof file.content === 'string') {
+        remote = cleanSyncState(JSON.parse(file.content));
+        if (!remote) throw new Error('synced file is not valid reader state');
+      }
+    }
+    const local = cleanSyncState(exportState());
+    const merged = remote ? mergeSyncStates(local, remote) : local;
+    const changed = JSON.stringify(merged.read) !== JSON.stringify(local.read)
+      || JSON.stringify(merged.starred) !== JSON.stringify(local.starred)
+      || merged.settingsAt !== local.settingsAt;
+    if (changed) {
+      applySyncState(merged);
+      if (typeof renderTree === 'function' && STATE.toc) {
+        applyMode(storedMode()); applyView(); renderTree(); renderNews();
+      }
+    }
+    const payload = {
+      description: 'Feed Reader state (read/starred/settings) -- managed by the reader, do not edit by hand',
+      files: { [SYNC_FILE]: { content: JSON.stringify(merged, null, 1) } },
+    };
+    if (gistId) {
+      await gistRequest(cfg, 'PATCH', '/gists/' + encodeURIComponent(gistId), payload);
+    } else {
+      const created = await gistRequest(cfg, 'POST', '/gists',
+        { ...payload, public: false });
+      gistId = created.id;
+    }
+    saveSyncConfig({ token: cfg.token, gistId: gistId, lastSync: Date.now() });
+    syncDirty = false;
+    if (typeof refreshSyncUi === 'function') refreshSyncUi();
+    return 'ok';
+  } finally {
+    syncInFlight = false;
+    if (syncDirty && syncConfig()) scheduleSync();
+  }
 }
 function feedOfKey(k) { const i = k.indexOf('::'); return i < 0 ? '' : k.slice(0, i); }
 
@@ -1999,6 +2364,7 @@ function applyTextSize() {
 function bumpTextSize(delta) {
   const px = Math.min(22, Math.max(13, applyTextSize() + delta));
   try { localStorage.setItem(TEXTSIZE_KEY, String(px)); } catch (e) {}
+  touchSettings(); scheduleSync();
   applyTextSize();
 }
 
@@ -2073,6 +2439,7 @@ document.getElementById('mode-seg').addEventListener('click', (e) => {
   if (!e.target.dataset.mode) return;
   STATE.mode = e.target.dataset.mode;
   try { localStorage.setItem(MODE_KEY, STATE.mode); } catch (err) {}
+  touchSettings(); scheduleSync();
   STATE.limit = 200;
   document.querySelectorAll('#mode-seg button').forEach(b => {
     b.classList.toggle('on', b.dataset.mode === STATE.mode);
@@ -2095,6 +2462,7 @@ for (const [id, field] of [['layout-select', 'layout'], ['density-select', 'dens
 }
 document.getElementById('scroll-mark').addEventListener('change', (e) => {
   try { localStorage.setItem(SCROLL_KEY, e.target.checked ? '1' : '0'); } catch (err) {}
+  touchSettings(); scheduleSync();
   renderNews();
 });
 document.getElementById('export-state').addEventListener('click', () => {
@@ -2120,7 +2488,144 @@ document.getElementById('import-file').addEventListener('change', async (e) => {
   } catch (err) { flashNote('Import failed: ' + (err.message || 'bad file')); }
   e.target.value = '';
 });
+/* ---------- sync + PWA wiring (Options) ---------- */
+function syncStatus(text, bad) {
+  const el = document.getElementById('sync-status');
+  if (el) { el.textContent = text; el.className = bad ? 'bad' : ''; }
+}
+function refreshSyncUi() {
+  const cfg = syncConfig();
+  const connect = document.getElementById('sync-connect');
+  const now = document.getElementById('sync-now');
+  const disc = document.getElementById('sync-disconnect');
+  const input = document.getElementById('sync-token');
+  if (!connect) return;
+  connect.hidden = !!cfg;
+  input.hidden = !!cfg;
+  now.hidden = !cfg;
+  disc.hidden = !cfg;
+  if (cfg) {
+    syncStatus('Sync on via private Gist' + (cfg.gistId ? ' ' + cfg.gistId.slice(0, 8) + '…' : '')
+      + (cfg.lastSync ? ' · last synced ' + new Date(cfg.lastSync).toLocaleString() : ''));
+  } else {
+    syncStatus('Sync is off. State stays in this browser (export/import still works).');
+  }
+}
+document.getElementById('sync-connect').addEventListener('click', async () => {
+  const input = document.getElementById('sync-token');
+  const token = input.value.trim();
+  if (!token) { syncStatus('Paste a token with Gist access only first.', true); return; }
+  input.value = '';
+  saveSyncConfig({ token: token, gistId: '', lastSync: 0 });
+  syncStatus('Connecting…');
+  try {
+    await syncNow('connect');
+    syncStatus('Connected and synced.');
+  } catch (e) {
+    saveSyncConfig(null);
+    syncStatus('Connect failed: ' + (e.message || 'network error'), true);
+  }
+  refreshSyncUi();
+});
+document.getElementById('sync-now').addEventListener('click', async () => {
+  syncStatus('Syncing…');
+  try { await syncNow('manual'); syncStatus('Synced just now.'); }
+  catch (e) { syncStatus('Sync failed: ' + (e.message || 'network error'), true); }
+  refreshSyncUi();
+});
+document.getElementById('sync-disconnect').addEventListener('click', () => {
+  // Wipe token and gist id from this device; the gist itself is left
+  // untouched on GitHub (delete it there if you want it gone).
+  saveSyncConfig(null);
+  syncDirty = false;
+  refreshSyncUi();
+  syncStatus('Disconnected. Token wiped from this browser.');
+});
+const themeSelectEl = document.getElementById('themeSelect');
+if (themeSelectEl) themeSelectEl.addEventListener('change', () => {
+  touchSettings(); scheduleSync();
+});
+window.addEventListener('online', () => { if (syncDirty) scheduleSync(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && syncDirty) {
+    syncNow('hide').catch(() => {});
+  }
+});
+
+/* ---------- PWA: install + service worker ---------- */
+let deferredInstall = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstall = e;
+  const btn = document.getElementById('pwa-install');
+  if (btn) btn.hidden = false;
+});
+document.getElementById('pwa-install').addEventListener('click', async () => {
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  const choice = await deferredInstall.userChoice.catch(() => null);
+  deferredInstall = null;
+  document.getElementById('pwa-install').hidden = true;
+  pwaStatus(choice && choice.outcome === 'accepted'
+    ? 'Installed. The reader now opens as an app and works offline.'
+    : 'Install dismissed; the reader still works offline in the browser.');
+});
+function pwaStatus(text, bad) {
+  const el = document.getElementById('pwa-status');
+  if (el) { el.textContent = text; el.className = bad ? 'bad' : ''; }
+}
+let swRegistration = null;
+let swReloading = false;
+async function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) {
+    pwaStatus('Offline app mode is not supported in this browser.');
+    return;
+  }
+  if (!window.isSecureContext) {
+    pwaStatus('Offline app mode needs https (or localhost).');
+    return;
+  }
+  try {
+    // sw.js must sit next to reader.html: a worker only controls pages at
+    // or below its own path. Relative URL keeps the GitHub Pages subpath
+    // scope correct.
+    swRegistration = await navigator.serviceWorker.register('sw.js');
+    const showUpdate = () => {
+      const btn = document.getElementById('pwa-update');
+      if (btn) btn.hidden = false;
+      pwaStatus('A reader update is ready.');
+    };
+    if (swRegistration.waiting && navigator.serviceWorker.controller) showUpdate();
+    swRegistration.addEventListener('updatefound', () => {
+      const worker = swRegistration.installing;
+      if (!worker) return;
+      worker.addEventListener('statechange', () => {
+        if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+          showUpdate();
+        }
+      });
+    });
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (swReloading) return;
+      swReloading = true;
+      window.location.reload();
+    });
+    pwaStatus(navigator.serviceWorker.controller
+      ? 'Offline ready: last synced articles stay readable without a connection.'
+      : 'Offline cache is being prepared for the next visit.');
+  } catch (e) {
+    // Expected until the publish workflow copies sw.js to the site root;
+    // the reader itself is unaffected.
+    pwaStatus('Offline app mode unavailable (service worker not published yet).');
+  }
+}
+document.getElementById('pwa-update').addEventListener('click', () => {
+  if (swRegistration && swRegistration.waiting) {
+    swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+  }
+});
 function openSettings() {
+  refreshSyncUi();
   const dlg = document.getElementById('settings-dialog');
   if (dlg && !dlg.open) dlg.showModal();
 }
@@ -2310,6 +2815,7 @@ document.addEventListener('keydown', (e) => {
   else if (key === '-') bumpTextSize(-1);
   else if (key === '0') {
     try { localStorage.setItem(TEXTSIZE_KEY, '16'); } catch (err) {}
+    touchSettings(); scheduleSync();
     applyTextSize();
   }
   else if (key === 'j' || key === 'n') { e.preventDefault(); moveSelection(1); }
@@ -2548,7 +3054,12 @@ if (window.matchMedia('(max-width: 640px)').matches) {
   document.body.classList.add('sidebar-hidden');
 }
 applyMode(storedMode());
-boot(false);
+refreshSyncUi();
+registerServiceWorker();
+boot(false).then(() => {
+  if (syncConfig()) syncNow('load').catch((e) =>
+    syncStatus('Sync failed: ' + (e.message || 'network error'), true));
+});
 </script>
 </body>
 </html>
@@ -2569,8 +3080,25 @@ HTML_PAGE = (
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
-        if parsed.path in ("/", "/reader"):
+        if parsed.path in ("/", "/reader", "/reader.html"):
             self._send(200, "text/html; charset=utf-8", HTML_PAGE)
+        elif parsed.path == "/sw.js":
+            # Same generated worker the published site carries at its root;
+            # served from the template so local PWA behaviour matches.
+            self._send(200, "text/javascript; charset=utf-8",
+                       sw_source(version_stamp(HTML_PAGE)))
+        elif parsed.path == "/feeds/reader-pwa/manifest.webmanifest":
+            self._send(200, "application/manifest+json",
+                       json.dumps(pwa_manifest()))
+        elif parsed.path in ("/feeds/reader-pwa/icon-192.png",
+                             "/feeds/reader-pwa/icon-512.png",
+                             "/feeds/reader-pwa/icon-maskable-512.png"):
+            # Fixed allowlist of icon names; nothing off the request
+            # reaches a filesystem path (icons are generated in memory).
+            name = parsed.path.rsplit("/", 1)[-1]
+            size = 192 if "192" in name else 512
+            self._send_bytes(200, "image/png",
+                             icon_png(size, maskable="maskable" in name))
         elif parsed.path == "/index.html":
             self._serve_index()
         elif parsed.path == "/api":
@@ -2637,6 +3165,14 @@ class Handler(BaseHTTPRequestHandler):
                 for item in feed["items"]
             ]}
         self._send(200, "application/json", json.dumps(feed))
+
+    def _send_bytes(self, code: int, ctype: str, data: bytes) -> None:
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
 
     def _send(self, code: int, ctype: str, body: str) -> None:
         data = body.encode("utf-8")

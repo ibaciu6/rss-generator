@@ -61,6 +61,7 @@ from local_reader import (
 # root (the same PYTHONPATH=. that generate_index.py already requires).
 from scripts.feed_icons import fetch_icon, site_urls
 from scripts.pages_gate import inject as inject_gate
+from scripts.reader_pwa import sw_source, version_stamp, write_pwa_assets
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FEEDS_DIR = REPO_ROOT / "feeds"
@@ -390,6 +391,15 @@ def generate_reader(
         )
 
     write_meta_files(feeds_dir)
+    # PWA: manifest + icons under feeds/reader-pwa/ (published with feeds/),
+    # service worker at the site root next to reader.html -- a worker only
+    # controls pages at/below its own path, so sw.js must live there. The
+    # publish workflow copies it into the Pages artifact.
+    page = build_page()
+    write_pwa_assets(feeds_dir, page)
+    (output_file.parent / "sw.js").write_text(
+        sw_source(version_stamp(page)), encoding="utf-8"
+    )
     # Icon fetching is for the real publish only: a tmp feeds_dir (tests,
     # previews) must not hit the network for 57 sites.
     icons = resolve_icons(manifest_file) if feeds_dir == FEEDS_DIR else {}
@@ -399,7 +409,7 @@ def generate_reader(
         json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
 
-    output_file.write_text(build_page(), encoding="utf-8")
+    output_file.write_text(page, encoding="utf-8")
 
     n_feeds = sum(len(f["feeds"]) for f in manifest["folders"])
     n_items = sum(f["item_count"] for f in manifest["folders"] for f in f["feeds"])
