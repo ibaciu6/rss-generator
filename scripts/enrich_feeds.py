@@ -19,8 +19,9 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from core.config import load_config, resolve_feed_files
+from core.config import CATEGORY_ENRICHMENT_MODES, load_config, resolve_feed_files
 from core.feed import feed_xml_error
+from core.feed_quality import write_feed_stats
 from core.logging_utils import get_logger
 from scripts.enrichers.article_enricher import ArticleEnrichConfig, enrich_article_feed
 from scripts.enrichers.streaming_enricher import _feed_kinds, resolve_epguides_misses
@@ -54,22 +55,11 @@ _ARTICLE_CFG = {
     "replace_summary": True,
 }
 
+# Derived from the single routing table in core.config (generation reads
+# it too, for the body cache); kept in this shape for existing importers.
 CATEGORY_ENRICHMENT: dict[str, dict] = {
-    # --- streaming / TMDb ---
-    "movies": _STREAMING_CFG,
-    "episodes": _STREAMING_CFG,
-    "series": _STREAMING_CFG,
-    "cinema": _STREAMING_CFG,  # showtimes feeds also carry film titles worth a poster
-    "torrents": _STREAMING_CFG,  # release titles resolve via TMDb search
-    "releases": _STREAMING_CFG,  # r/SceneReleases - torrent release announcements
-    # --- full-article body ---
-    "blogs": _ARTICLE_CFG,
-    "news": _ARTICLE_CFG,
-    "cyber": _ARTICLE_CFG,
-    "tech": _ARTICLE_CFG,
-    "education": _ARTICLE_CFG,
-    "economy": _ARTICLE_CFG,
-    "local": _ARTICLE_CFG,
+    category: (_ARTICLE_CFG if mode == "article" else _STREAMING_CFG)
+    for category, mode in CATEGORY_ENRICHMENT_MODES.items()
 }
 
 
@@ -230,6 +220,11 @@ async def main(argv: list[str] | None = None) -> int:
             "base_url": _base_url(site.url),
             "enhance_mode": getattr(site, "enhance_mode", None),
             "excerpt_only": bool(getattr(site, "excerpt_only", False)),
+            "body": getattr(
+                site,
+                "resolved_body",
+                "excerpt" if getattr(site, "excerpt_only", False) else "article",
+            ),
             "detail_method": getattr(site, "detail_method", None),
             "detail_article_selector": getattr(site, "detail_article_selector", None),
             "ad_selectors": list(getattr(site, "ad_selectors", []) or []),
@@ -277,6 +272,11 @@ async def main(argv: list[str] | None = None) -> int:
     total_kept_excerpt = 0
     total_fetch_failed = 0
     total_excerpt_only = 0
+    total_fetch_attempts = 0
+    total_reused = 0
+    total_syndicated = 0
+    # Per-feed counters for feeds/feed-stats.json (quality + fetch stats).
+    per_feed_stats: dict[str, dict] = {}
     # Feeds where *every* article fetch failed. A partial failure is a site
     # being flaky; a total one is a pattern, and the useful question is which.
     blocked_hosts: list[str] = []
@@ -333,6 +333,14 @@ async def main(argv: list[str] | None = None) -> int:
                     content_selectors = []
                     if site_cfg.get("detail_article_selector"):
                         content_selectors.append(site_cfg["detail_article_selector"])
+                    # A configured proxy changes the egress address, so the
+                    # 403 `body: excerpt` exists to avoid may not happen:
+                    # attempt the fetch and let the result speak. Syndicated
+                    # is not bypassed -- the full text is already here, so
+                    # a fetch gains nothing from any address.
+                    body_mode = site_cfg.get("body") or "article"
+                    if body_mode == "excerpt" and proxy:
+                        body_mode = "article"
                     article_cfg = ArticleEnrichConfig(
                         content_selectors=content_selectors,
                         ad_selectors=site_cfg.get("ad_selectors", []),
@@ -340,10 +348,7 @@ async def main(argv: list[str] | None = None) -> int:
                         replace_summary=enrich_cfg.get("replace_summary", True),
                         removals=site_cfg.get("removals", []),
                         fetch_method=site_cfg.get("detail_method") or "http",
-                        # A configured proxy changes the egress address, so
-                        # the 403 the flag exists to avoid may not happen:
-                        # attempt the fetch and let the result speak.
-                        excerpt_only=bool(site_cfg.get("excerpt_only")) and not proxy,
+                        body_mode=body_mode,
                     )
                     changed, stats = await _enrich_with_article_content(
                         path,
@@ -355,6 +360,9 @@ async def main(argv: list[str] | None = None) -> int:
                     total_kept_excerpt += stats.get("kept_excerpt", 0)
                     total_fetch_failed += stats.get("fetch_failed", 0)
                     total_excerpt_only += stats.get("excerpt_only", 0)
+                    total_fetch_attempts += stats.get("fetch_attempts", 0)
+                    total_reused += stats.get("reused", 0)
+                    total_syndicated += stats.get("syndicated_skipped", 0)
                     if (
                         stats.get("fetch_failed")
                         and stats.get("fetch_failed", 0) >= stats.get("items", 0)
@@ -367,6 +375,7 @@ async def main(argv: list[str] | None = None) -> int:
 
                 if changed:
                     total_enriched += 1
+                per_feed_stats[path.name] = stats
 
                 # Counted once per feed, after the branch, so no mode can
                 # double-count its items into the run total. Branches therefore
@@ -385,6 +394,10 @@ async def main(argv: list[str] | None = None) -> int:
                     parts += f" epguides={stats['epguides']}"
                 if stats.get("enriched"):
                     parts += f" rich={stats['enriched']}"
+                if stats.get("reused"):
+                    parts += f" reused={stats['reused']}"
+                if stats.get("syndicated_skipped"):
+                    parts += f" syndicated={stats['syndicated_skipped']}"
                 if stats.get("excerpt_only"):
                     parts += f" excerpt-only={stats['excerpt_only']}"
                 if stats.get("skipped"):
@@ -425,6 +438,16 @@ async def main(argv: list[str] | None = None) -> int:
     if epguides_misses:
         total_epguides += resolve_epguides_misses(epguides_misses, feed_kinds)
 
+    # Per-feed quality + fetch stats, committed as feeds/feed-stats.json.
+    # The file is tracked, so the publish workflow's existing
+    # `git add -u feeds` stages this rewrite -- no workflow change needed
+    # -- and the health summary reads the alerts embedded in it. A stats
+    # failure must never fail enrichment itself.
+    try:
+        write_feed_stats(FEEDS_DIR, per_feed_stats)
+    except OSError as exc:
+        print(f"WARN  could not write feed stats: {exc}")
+
     summary = f"Enriched {total_enriched}/{total_feeds} feeds | {total_items} items"
     if total_posters:
         summary += f" | {total_posters} posters"
@@ -436,6 +459,11 @@ async def main(argv: list[str] | None = None) -> int:
         summary += f" | {total_epguides} epguides"
     if total_articles:
         summary += f" | {total_articles} article bodies"
+    if total_fetch_attempts or total_reused or total_syndicated:
+        summary += (
+            f" | article fetches {total_fetch_attempts},"
+            f" reused {total_reused}, syndicated {total_syndicated}"
+        )
     if total_excerpt_only:
         # Informational, not a warning: these feeds are excerpt-only by
         # config because the host 403s this network. Kept out of the

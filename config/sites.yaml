@@ -378,6 +378,9 @@ sites:
     method: rss
     feed_file: securityaffairs.xml
     category: cyber
+    # Source feed syndicates full text (measured 2026-12-19):
+    # article fetch off, body comes from the feed itself.
+    body: syndicated
     language: en
     max_items: 25
     detail_article_selector: .article-details-block
@@ -395,10 +398,10 @@ sites:
     category: cyber
     language: en
     max_items: 30
-    # Article pages 403 the CI address (bot wall, measured 2026-12-17);
-    # keep the site excerpt instead of fetching. Bypassed automatically
-    # when RSS_GENERATOR_PROXY_URL is set.
-    excerpt_only: true
+    # Source feed already carries full text (measured 2026-12-19);
+    # article pages also 403 the CI address, but that is no longer
+    # the reason to skip the fetch -- there is nothing to fetch.
+    body: syndicated
     removals:
     - cosmetic-filters
   hackread:
@@ -562,6 +565,7 @@ sites:
     method: rss
     feed_file: krebs-on-security.xml
     category: cyber
+    body: syndicated
     language: en
     removals:
     - cosmetic-filters
@@ -574,6 +578,7 @@ sites:
     method: rss
     feed_file: malwarebytes-unpacked.xml
     category: cyber
+    body: syndicated
     language: en
     max_items: 30
     fallback_urls:
@@ -602,6 +607,7 @@ sites:
     method: rss
     feed_file: securelist.xml
     category: cyber
+    body: syndicated
     language: en
     max_items: 30
     detail_article_selector: .c-article__wrapper
@@ -635,6 +641,7 @@ sites:
     method: rss
     feed_file: rapid7-cybersecurity-blog.xml
     category: cyber
+    body: syndicated
     language: en
     max_items: 30
     removals:
@@ -694,6 +701,7 @@ sites:
     method: rss
     feed_file: the-register-security.xml
     category: cyber
+    body: syndicated
     language: en
     max_items: 30
     detail_article_selector: div.bodytext
@@ -749,6 +757,7 @@ sites:
     method: rss
     feed_file: torrentfreak.xml
     category: tech
+    body: syndicated
     language: en
     max_items: 30
     fallback_urls:
@@ -765,10 +774,10 @@ sites:
     category: tech
     language: en
     max_items: 30
-    # Article pages 403 the CI address (bot wall, measured 2026-12-17);
-    # keep the site excerpt instead of fetching. Bypassed automatically
-    # when RSS_GENERATOR_PROXY_URL is set.
-    excerpt_only: true
+    # Source feed already carries full text (measured 2026-12-19);
+    # article pages also 403 the CI address, but that is no longer
+    # the reason to skip the fetch -- there is nothing to fetch.
+    body: syndicated
     removals:
     - cosmetic-filters
     - gnews-banner
@@ -847,6 +856,7 @@ sites:
     method: rss
     feed_file: snoop.xml
     category: news
+    body: syndicated
     language: ro
     max_items: 30
     fallback_urls:
@@ -897,7 +907,7 @@ sites:
     # Article pages 403 the CI address (bot wall, measured 2026-12-17);
     # keep the site excerpt instead of fetching. Bypassed automatically
     # when RSS_GENERATOR_PROXY_URL is set.
-    excerpt_only: true
+    body: excerpt
     removals:
     - cosmetic-filters
     - start-up-footer
@@ -934,6 +944,7 @@ sites:
     method: rss
     feed_file: amar-de-zi.xml
     category: blogs
+    body: syndicated
     language: ro
     max_items: 20
     removals:
@@ -978,6 +989,7 @@ sites:
     method: rss
     feed_file: manafu.xml
     category: blogs
+    body: syndicated
     language: ro
     max_items: 20
     detail_article_selector: .entry
@@ -1055,6 +1067,7 @@ sites:
     method: rss
     feed_file: nwradu.xml
     category: blogs
+    body: syndicated
     language: ro
     max_items: 20
     detail_article_selector: .main_content_text
@@ -1140,6 +1153,7 @@ sites:
     method: rss
     feed_file: edupedu.xml
     category: education
+    body: syndicated
     language: ro
     max_items: 30
     detail_article_selector: .entry-container

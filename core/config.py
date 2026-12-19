@@ -11,6 +11,36 @@ import yaml
 
 FetchMethod = Literal["http", "httpx", "cloudscraper", "playwright", "rss"]
 
+# Category -> enrichment mode, the single routing table. It lives here (not
+# in scripts/enrich_feeds.py) because generation also needs it: whether a
+# feed's article bodies are carried forward from the previous published
+# copy depends on the mode enrichment will run. An unknown category falls
+# back to "streaming" at the call sites, so a newly added site keeps the
+# enrichment it had before per-category routing existed rather than
+# silently losing it. Every category in config/sites.yaml must appear here
+# (agent-guide gotcha 5); a test enforces that.
+CATEGORY_ENRICHMENT_MODES: dict[str, str] = {
+    "movies": "streaming",
+    "episodes": "streaming",
+    "series": "streaming",
+    "cinema": "streaming",
+    "torrents": "streaming",
+    "releases": "streaming",
+    "blogs": "article",
+    "news": "article",
+    "cyber": "article",
+    "tech": "article",
+    "education": "article",
+    "economy": "article",
+    "local": "article",
+}
+
+# Where an article feed's body comes from (the `body:` config key):
+#   "article"    fetch each new/changed article page and extract it
+#   "syndicated" the source feed already carries the full text; never fetch
+#   "excerpt"    keep the site excerpt; article pages refuse this network
+BODY_MODES = ("article", "syndicated", "excerpt")
+
 
 @dataclass(frozen=True)
 class SiteConfig:
@@ -125,10 +155,18 @@ class SiteConfig:
     # - "article": Full article content extraction with ad removal
     # - "none": No additional enrichment
     enhance_mode: str | None = None
-    # Article enrichment keeps the site's own excerpt and never fetches the
-    # article page. For hosts that refuse the CI address outright (instant
-    # HTTP 403 bot-wall on every article URL): fetching anyway only floods
-    # the log with warnings and changes nothing published. Bypassed when
+    # Where the article body comes from; see BODY_MODES above. None means
+    # "article" (fetch and extract), unless the legacy flag below says
+    # otherwise. "syndicated" is for feeds that already carry full text
+    # (measured 2026-12-19: 14 sites): fetching the article page there is
+    # pure waste and risk, and unlike "excerpt" it is NOT bypassed by a
+    # proxy, because there is nothing to gain from the fetch either way.
+    body: str | None = None
+    # Legacy spelling of `body: excerpt`, kept working: article enrichment
+    # keeps the site's own excerpt and never fetches the article page. For
+    # hosts that refuse the CI address outright (instant HTTP 403 bot-wall
+    # on every article URL): fetching anyway only floods the log with
+    # warnings and changes nothing published. Bypassed when
     # RSS_GENERATOR_PROXY_URL is set, since the fetch then leaves from the
     # proxy's address instead. See docs/agent-guide.md (blocked hosts).
     excerpt_only: bool = False
@@ -185,6 +223,20 @@ class SiteConfig:
         if parsed.scheme and parsed.netloc:
             return f"{parsed.scheme}://{parsed.netloc}/"
         return self.url
+
+    @property
+    def resolved_body(self) -> str:
+        """The effective body mode: `body:` wins, legacy flag maps across."""
+        if self.body is not None:
+            return self.body
+        return "excerpt" if self.excerpt_only else "article"
+
+    @property
+    def enrichment_mode(self) -> str:
+        """The enrichment mode this site runs (override, else category)."""
+        if self.enhance_mode:
+            return self.enhance_mode
+        return CATEGORY_ENRICHMENT_MODES.get(self.category or "", "streaming")
 
     @property
     def enabled_content_modules(self) -> tuple[str, ...]:
@@ -287,7 +339,19 @@ class SiteConfig:
             raise ValueError(
                 f"enhance_mode must be None, 'streaming', 'article', or 'none', got: {self.enhance_mode}"
             )
-                
+
+        if self.body is not None and self.body not in BODY_MODES:
+            raise ValueError(
+                f"body must be None or one of {list(BODY_MODES)}, got: {self.body!r}"
+            )
+        if self.excerpt_only and self.body is not None and self.body != "excerpt":
+            # Two switches saying different things about the same fetch:
+            # refuse rather than guess which one the author meant.
+            raise ValueError(
+                f"{self.name}: excerpt_only: true conflicts with body: {self.body}; "
+                "keep only one (body: excerpt is the current spelling)"
+            )
+
         # Validate title_transform
         if self.title_transform is not None and self.title_transform not in {"title_case"}:
             raise ValueError(f"title_transform must be None or 'title_case', got: {self.title_transform}")
@@ -568,6 +632,7 @@ def load_config(path: Path) -> Config:
                 pages=int(cfg.get("pages", 1)),
                 enabled=bool(cfg.get("enabled", True)),
                 enhance_mode=cfg.get("enhance_mode"),
+                body=cfg.get("body"),
                 excerpt_only=bool(cfg.get("excerpt_only", False)),
                 detail_article_selector=cfg.get("detail_article_selector"),
                 ad_selectors=[str(s) for s in cfg.get("ad_selectors", [

@@ -27,6 +27,32 @@ class ParsedItem:
     description: str | None
     pub_date: datetime | None
     categories: list[str] = field(default_factory=list)
+    # Byline as the source feed states it (dc:creator / author), when it
+    # does. Dropping it here is how author went 100% -> 0% on 14 sites:
+    # the article enricher then had to re-derive it from the article page,
+    # and for syndicated feeds there is no article fetch at all.
+    author: str | None = None
+
+
+_DC_CREATOR_TAG = "{http://purl.org/dc/elements/1.1/}creator"
+# RSS <author> is specified as an email, conventionally "mail (Name)".
+_AUTHOR_EMAIL_RE = re.compile(r"^[^()\s]+@[^()\s]+\s*\((.+)\)$")
+
+
+def clean_author(raw: str | None) -> str | None:
+    """A publishable byline from a source-feed author string, else None.
+
+    Rejects bare emails and profile URLs (not bylines), unwraps the
+    "mail (Name)" RSS convention, and caps the length like the article
+    enricher's extractor does.
+    """
+    value = re.sub(r"\s+", " ", (raw or "")).strip()
+    match = _AUTHOR_EMAIL_RE.match(value)
+    if match:
+        value = match.group(1).strip()
+    if not value or "@" in value or value.lower().startswith(("http://", "https://")):
+        return None
+    return value[:120]
 
 
 class ParserError(Exception):
@@ -133,6 +159,9 @@ class Parser:
             description = node.findtext(content_tag) or node.findtext("description")
             pub_date_text = self._normalize_text(node.findtext("pubDate") or "")
             pub_date = self._try_parse_date(pub_date_text) if pub_date_text else None
+            author = clean_author(
+                node.findtext(_DC_CREATOR_TAG) or node.findtext("author")
+            )
 
             if not title or not link:
                 continue
@@ -143,6 +172,7 @@ class Parser:
                     link=link,
                     description=description.strip() if description else None,
                     pub_date=pub_date,
+                    author=author,
                 )
             )
 
@@ -174,6 +204,7 @@ class Parser:
                 node.findtext(f"{ns}published") or node.findtext(f"{ns}updated") or ""
             )
             pub_date = self._try_parse_date(pub_text) if pub_text else None
+            author = clean_author(node.findtext(f"{ns}author/{ns}name"))
 
             if not title or not link:
                 continue
@@ -184,6 +215,7 @@ class Parser:
                     link=link,
                     description=description,
                     pub_date=pub_date,
+                    author=author,
                 )
             )
 
@@ -231,6 +263,13 @@ class Parser:
             description = self._wordpress_description(post)
             date_value = self._normalize_text(str(post.get("date_gmt") or post.get("date") or ""))
             pub_date = self._try_parse_date(date_value) if date_value else None
+            embedded = post.get("_embedded") if isinstance(post.get("_embedded"), dict) else {}
+            authors = embedded.get("author") if isinstance(embedded, dict) else None
+            author = clean_author(
+                str(authors[0].get("name") or "")
+                if isinstance(authors, list) and authors and isinstance(authors[0], dict)
+                else None
+            )
 
             if not title or not link:
                 continue
@@ -241,6 +280,7 @@ class Parser:
                     link=link,
                     description=description,
                     pub_date=pub_date,
+                    author=author,
                 )
             )
 

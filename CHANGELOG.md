@@ -1,3 +1,29 @@
+# [2026-12-19] - Modules Phase 1: body cache, syndicated feeds, quality stats
+
+- **Fetch each article once:** generation carries the previous enriched
+  body forward by GUID/link when the source title/date/excerpt are
+  unchanged (7-day TTL refresh, old body kept as fallback on a failed
+  refresh), so enrichment fetches only new/changed items instead of
+  every article item every hour (~449 fetches/run before).
+- **`body:` config:** `syndicated` for the 14 feeds that already carry
+  full text (securityaffairs, doublepulsar, krebs, malwarebytes,
+  securelist, rapid7, the-register, torrentfreak, ghacks, snoop,
+  amar-de-zi, manafu, nwradu, edupedu) — article fetch off, not
+  re-enabled by a proxy; `excerpt` for start-up, whose article pages
+  refuse the CI address. Legacy `excerpt_only: true` still loads as
+  `body: excerpt`. Onboarding prints a mechanical syndicated
+  suggestion (median content ≥1500 chars and ≥3× description) and
+  never applies it automatically.
+- **Authors preserved:** source `dc:creator`/`author` is parsed and
+  published, and the previous byline is carried forward when the
+  source is silent, so syndicated feeds do not lose bylines.
+- **Per-feed quality stats:** committed `feeds/feed-stats.json`
+  (items, body median, image/author %, fetch attempts/success/reused/
+  syndicated-skipped) with regression alerts vs the previous run;
+  body-median collapse and author/image drops surface in the
+  feed-health summary and open the health issue, staleness >14d stays
+  summary-only. GUIDs unchanged.
+
 # [2026-12-18] - Hermetic tests under the publish workflow env
 
 - **Test suite isolation:** `tests/conftest.py` scrubs the pipeline

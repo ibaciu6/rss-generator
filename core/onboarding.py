@@ -18,6 +18,7 @@ from lxml import etree, html
 
 from core.config import FetchMethod, SiteConfig, load_config
 from core.feed import generate_rss
+from core.feed_quality import detect_syndicated_xml
 from scraper.fetcher import Fetcher
 from scraper.parser import ParsedItem, Parser
 
@@ -114,6 +115,10 @@ class PreviewOption:
     preview_items: tuple[ParsedItem, ...]
     score: float
     preview_path: Path | None = None
+    # Mechanical full-text detection over the fetched source (when it is
+    # a feed): a suggestion for `body: syndicated`, printed for the human
+    # and never written into config automatically.
+    body_suggestion: str = ""
 
 
 @dataclass(frozen=True)
@@ -403,6 +408,8 @@ def dispatch_update_workflow(workflow_name: str) -> str | None:
 def _discover_options_from_snapshot(snapshot: FetchSnapshot, parser: Parser) -> list[PreviewOption]:
     root = _parse_html(snapshot.content)
     selectors = _candidate_item_selectors(root)
+    verdict = detect_syndicated_xml(snapshot.content)
+    body_suggestion = verdict.suggestion() if verdict is not None else ""
 
     base_options: list[PreviewOption] = []
     for selector in selectors:
@@ -433,6 +440,7 @@ def _discover_options_from_snapshot(snapshot: FetchSnapshot, parser: Parser) -> 
                 item_count=len(items),
                 preview_items=items[:MAX_PREVIEW_ITEMS],
                 score=score,
+                body_suggestion=body_suggestion,
             )
         )
 
@@ -462,6 +470,7 @@ def _discover_options_from_snapshot(snapshot: FetchSnapshot, parser: Parser) -> 
                     item_count=len(items),
                     preview_items=poster_items[:MAX_PREVIEW_ITEMS],
                     score=score + 0.5,
+                    body_suggestion=body_suggestion,
                 )
             )
 
@@ -491,6 +500,7 @@ def _discover_options_from_snapshot(snapshot: FetchSnapshot, parser: Parser) -> 
                     item_count=len(items),
                     preview_items=rich_items[:MAX_PREVIEW_ITEMS],
                     score=score + 1.0,
+                    body_suggestion=body_suggestion,
                 )
             )
 
@@ -728,6 +738,8 @@ def _print_preview_options(options: Sequence[PreviewOption]) -> None:
         )
         if option.preview_path is not None:
             print(f"    preview file: {option.preview_path}")
+        if option.body_suggestion:
+            print(f"    {option.body_suggestion}")
         for item in option.preview_items[:3]:
             print(f"    - {item.title}")
             print(f"      {item.link}")

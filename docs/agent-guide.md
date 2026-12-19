@@ -232,6 +232,12 @@ there is no window where a feed is missing.
   `method: rss`.
 - `kind` ∈ {`None`, `movie`, `series`}; `enhance_mode` ∈ {`None`, `streaming`,
   `article`, `none`}; `title_transform` ∈ {`None`, `title_case`}.
+- `body` ∈ {`None`, `article`, `syndicated`, `excerpt`} says where an article
+  feed's body comes from: fetch new/changed article pages, take the full text
+  the source feed already syndicates (no fetch, ever), or keep the excerpt
+  because article pages refuse this network. The legacy `excerpt_only: true`
+  still loads as `body: excerpt`; setting both to different things is a config
+  error. `SiteConfig.resolved_body` is the effective value.
 - `language` must match `^[a-z]{2}(-[A-Z]{2})?$`.
 - `method: httpx` is normalised to `http` on load.
 
@@ -496,7 +502,7 @@ feed to a mode.
 ### 6.1 Mode routing
 
 `_resolve_mode(category, override)`: a per-site `enhance_mode` wins; otherwise the
-category default comes from `CATEGORY_ENRICHMENT`.
+category default comes from `CATEGORY_ENRICHMENT_MODES` (core/config.py).
 
 | Mode | Categories |
 |---|---|
@@ -775,6 +781,40 @@ An extraction whose visible text is under `MIN_BODY_TEXT = 200` is treated as a
 fetch failure: the item keeps the feed's own description and counts as `skipped`.
 See invariant 14, "An extraction with no visible text must not be written" —
 named rather than numbered because the list has two entries numbered 14.
+
+**Only new/changed articles are fetched (body cache, 2026-12-19).** Generation
+carries the previous published enriched body forward by GUID/link when the
+source item's fingerprint (title + date + excerpt text) is unchanged and the
+body is within a 7-day TTL, stamping the item `rssgen:body state="reused"` so
+enrichment skips the fetch (it flips the stamp back to `cached`). A changed or
+expired body is carried as `state="refresh"`: enrichment refetches, and a failed
+refresh keeps the carried body rather than downgrading to the excerpt, with the
+retry a day out. No usable cached body is `state="fetch"`, published as-is when
+the fetch fails so the next run retries instead of mistaking the excerpt for a
+cached article. The stamp lives in the item because the committed feed file is
+the only state that survives between CI runs. A standalone enrich run sees
+`cached`, not `reused`, and refetches — that is how a selector fix is applied on
+demand. Before this, every article item was refetched every hour (~449 fetches
+per run); now it is new/changed/expired items only.
+
+**`body: syndicated` feeds fetch nothing.** Fourteen source feeds already carry
+full text (measured 2026-12-19; `core/feed_quality.detect_syndicated` is the
+mechanical rule — median `content:encoded` ≥1500 visible chars and ≥3× the
+description — and onboarding prints it as a suggestion, never auto-applies it).
+Their bodies still go through removals + sanitiser in enrichment. Unlike
+`body: excerpt`, syndicated is not bypassed by `RSS_GENERATOR_PROXY_URL`: there
+is nothing to gain from the fetch at any address. The source byline
+(`dc:creator`/`author`) is parsed and published for every feed now, and
+generation carries the previous byline forward when the source is silent, so
+switching a feed to syndicated does not regress its authors.
+
+**Per-feed quality stats** land in the committed `feeds/feed-stats.json`
+(items, body median, image/author %, newest age, fetch
+attempts/success/reused/syndicated-skipped), written by the enrich step with
+regression alerts vs the previous run embedded. The file is tracked, so the
+publish workflow's existing `git add -u feeds` commits each rewrite with no
+workflow change. The health summary renders the alerts; body-collapse and
+author/image drops open the health issue, staleness stays summary-only.
 
 ### 6.7 Ad removal (`enrichers/ad_remover.py`)
 
@@ -1741,7 +1781,7 @@ These are the things that will silently corrupt output if you get them wrong.
    exact keys are indexed first and can never be displaced by a bare one.
 4. **Series-ness is `kind`, not `category`.** `showrss` is `category: torrents`,
    `kind: series`.
-5. **Every category in `sites.yaml` needs a `CATEGORY_ENRICHMENT` entry**, or it
+5. **Every category in `sites.yaml` needs a `CATEGORY_ENRICHMENT_MODES` entry (core/config.py)**, or it
    silently gets `streaming`. `cinema` once fell through to an
    undispatched `catalog` mode; `releases` once got `{"mode": "none"}`.
 6. **The aggressive ad set must not contain content containers** — see §6.7. The
@@ -2054,6 +2094,13 @@ These are the things that will silently corrupt output if you get them wrong.
     since the fetch then leaves from the proxy's address; remove the flag if
     a site stops refusing the CI address.
 
+    Update (2026-12-19): the flag split by reason into `body:` (§6.6).
+    `doublepulsar` and `ghacks` are `body: syndicated` — their source feeds
+    already carry full text, so the fetch is skipped because it is
+    unnecessary, not because it is refused, and a proxy does not re-enable
+    it. `start-up` alone is `body: excerpt` (the legacy `excerpt_only: true`
+    spelling still loads as that), bypassed by a proxy as before.
+
 37. **An item carries one description, never two.** `process_feed` visits
     `description` and `content:encoded` in one loop, and its "item has neither"
     fallback named a `<description>`. On the second iteration the second tag was
@@ -2153,6 +2200,38 @@ These are the things that will silently corrupt output if you get them wrong.
     date is `dc:date` plus the body line, and must never be rebuilt
     from `pubDate`.
 
+40. **The body-cache stamp is state, and its states are not interchangeable.**
+    `cached` (fetched, fingerprint + fetch time recorded), `reused`
+    (generation carried it forward unchanged; enrichment must not fetch),
+    `refresh` (carried as fallback; enrichment fetches and keeps the carried
+    body on failure), `fetch` (no usable body; retry next run). Collapsing
+    `fetch` into `cached` freezes an excerpt stub for the 7-day TTL;
+    collapsing `reused` into `cached` makes every hourly run refetch
+    everything, which is the defect the cache exists to remove. The
+    carry-forward reads `content:encoded`, never `description` (39), and a
+    pre-stamp body is only inferred enriched when it is plainly longer than
+    the excerpt it replaced — a stub stays fetchable. Syndicated/excerpt
+    feeds carry no stamp and always publish the fresh source body.
+
+41. **`body: syndicated` is not `body: excerpt` with a nicer name.** Syndicated
+    means the publisher already sent the full text: no fetch at any address,
+    proxy included, and the body still passes removals + sanitiser. Excerpt
+    means the fetch is refused from this network: a proxy re-enables it.
+    Detection (`core/feed_quality.detect_syndicated`) is a suggestion for a
+    human to put in config, never an auto-applied switch — a feed that
+    truncates its `content:encoded` next month must fail visibly in the
+    quality stats, not silently change mode.
+
+42. **`feeds/feed-stats.json` publishes because it is tracked.** The enrich
+    step rewrites it, the publish step's existing `git add -u feeds` stages
+    the modification, and `cp -R feeds` ships it to Pages. Delete the
+    committed file and the stats silently stop publishing (an untracked
+    file in `feeds/` is not added) while everything stays green. Alerts are
+    computed at write time against the previous entry and embedded, because
+    the health summary runs after the previous copy is overwritten; stats
+    older than three hours are ignored there so a skipped enrich cannot
+    reopen the health issue with last run's regressions.
+
 ---
 
 ## 14. Adding or changing a site
@@ -2163,7 +2242,7 @@ These are the things that will silently corrupt output if you get them wrong.
 4. `PYTHONPATH=. python3 scripts/fix_feeds.py` and `generate_index.py`.
 5. `PYTHONPATH=. python3 -m pytest tests/ -q` and `python3 -m ruff check .`.
 
-If you introduce a **new category**, add it to `CATEGORY_ENRICHMENT` (gotcha 5).
+If you introduce a **new category**, add it to `CATEGORY_ENRICHMENT_MODES` in core/config.py (gotcha 5).
 If you add a site whose feed duplicates another, verify the overlap against real
 generated output before setting `enabled: false` — check which feed is the
 *superset* and keep that one.

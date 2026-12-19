@@ -7,6 +7,7 @@ import os
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
 from html import escape, unescape
 from pathlib import Path
 from urllib.parse import urljoin
@@ -14,7 +15,14 @@ from urllib.parse import urljoin
 import httpx
 from bs4 import BeautifulSoup
 
-from core.feed import DC_NS, finalise_item, sanitise_article_html, write_feed_tree
+from core.feed import (
+    BODY_CACHE_TAG,
+    BODY_CACHE_TTL,
+    DC_NS,
+    finalise_item,
+    sanitise_article_html,
+    write_feed_tree,
+)
 from core.logging_utils import get_logger
 from scripts.enrichers.ad_remover import (
     extract_featured_image,
@@ -256,12 +264,22 @@ class ArticleEnrichConfig:
     # implemented once in removal_modules.py and shared across feeds.
     removals: list[str] = field(default_factory=list)
 
-    # Keep the site's excerpt; do not fetch article pages at all. Set from
-    # the site's `excerpt_only` config flag for hosts that 403 the CI
-    # address on every article URL. Counted as `excerpt_only`, never as a
-    # fetch failure, so the run summary does not flag a deliberate skip as
-    # a problem.
+    # Where the body comes from: "article" (fetch new/changed items,
+    # reuse the carried-forward body for the rest), "syndicated" (the
+    # source feed already carries full text; never fetch), or "excerpt"
+    # (keep the site's excerpt; article pages refuse this network).
+    # Counted separately, never as fetch failures, so the run summary
+    # does not flag a deliberate skip as a problem.
+    body_mode: str = "article"
+
+    # Legacy spelling of body_mode="excerpt", kept for existing callers.
     excerpt_only: bool = False
+
+    def __post_init__(self) -> None:
+        if self.excerpt_only and self.body_mode == "article":
+            self.body_mode = "excerpt"
+        elif self.body_mode == "excerpt":
+            self.excerpt_only = True
 
 
 # An optional proxy for article fetches, from the same environment variable the
@@ -523,6 +541,99 @@ def extract_author(html: str) -> str | None:
     return None
 
 
+_CONTENT_TAG = "{http://purl.org/rss/1.0/modules/content/}encoded"
+
+
+def _item_body(item: ET.Element) -> str:
+    """The item's body: content:encoded, never the summary (gotcha 39)."""
+    encoded = item.find(_CONTENT_TAG)
+    if encoded is not None and encoded.text:
+        return encoded.text
+    desc = item.find("description")
+    return desc.text if desc is not None and desc.text else ""
+
+
+def _set_item_body(item: ET.Element, body: str) -> None:
+    encoded = item.find(_CONTENT_TAG)
+    if encoded is None:
+        encoded = ET.SubElement(item, _CONTENT_TAG)
+    encoded.text = body
+
+
+def _stamp(item: ET.Element) -> ET.Element | None:
+    return item.find(BODY_CACHE_TAG)
+
+
+def _set_stamp(
+    item: ET.Element,
+    state: str,
+    *,
+    fetched: datetime | None = None,
+    source: str | None = None,
+) -> None:
+    element = _stamp(item)
+    if element is None:
+        element = ET.SubElement(item, BODY_CACHE_TAG)
+    attrs = {"state": state}
+    if fetched is not None:
+        attrs["fetched"] = fetched.astimezone(UTC).isoformat(timespec="seconds")
+    elif element.get("fetched"):
+        attrs["fetched"] = element.get("fetched") or ""
+    if source:
+        attrs["source"] = source
+    elif element.get("source"):
+        attrs["source"] = element.get("source") or ""
+    element.attrib.clear()
+    element.attrib.update(attrs)
+
+
+def _drop_stamp(item: ET.Element) -> None:
+    element = _stamp(item)
+    if element is not None:
+        item.remove(element)
+
+
+def _clean_existing_body(item: ET.Element, config: ArticleEnrichConfig) -> bool:
+    """Removal modules + sanitiser over the body already in the item.
+
+    For syndicated and reused bodies there is no fetch to clean, but the
+    body still has to pass the same gates a fetched one does -- and a
+    removal module added since the body was fetched should land without
+    waiting for the cache TTL. Reads and writes the body element only.
+    """
+    body = _item_body(item)
+    if not body:
+        return False
+    cleaned = body
+    if config.removals:
+        cleaned = apply_modules(cleaned, config.removals)
+    cleaned = sanitise_article_html(cleaned)
+    if len(cleaned) > MAX_DESCRIPTION_LENGTH:
+        cleaned = _cap_output(cleaned, MAX_DESCRIPTION_LENGTH)
+    if cleaned != body:
+        _set_item_body(item, cleaned)
+        return True
+    return False
+
+
+def _keep_carried_body(item: ET.Element, stats: dict) -> bool:
+    """A failed refresh keeps the carried body instead of the excerpt.
+
+    The stamp goes back to ``cached`` with the fetch time rewound so the
+    next refresh attempt is a day away, not an hour (a host that just
+    refused will refuse again) and not a full TTL away either.
+    """
+    stamp = _stamp(item)
+    if stamp is None or stamp.get("state") != "refresh":
+        return False
+    if visible_text_length(_item_body(item)) < MIN_BODY_TEXT:
+        return False
+    retry_at = datetime.now(UTC) - (BODY_CACHE_TTL - timedelta(days=1))
+    _set_stamp(item, "cached", fetched=retry_at)
+    stats["reused"] += 1
+    return True
+
+
 async def enrich_article_feed(
     path: Path,
     *,
@@ -532,8 +643,10 @@ async def enrich_article_feed(
 ) -> tuple[bool, dict]:
     """Enrich an article/blog feed with full content and media.
 
-    Fetches each item's URL, extracts the main article content,
-    removes ads/boilerplate, and updates the description.
+    Fetches only new/changed items (generation stamps unchanged ones
+    ``reused`` with the previous body carried forward; syndicated and
+    excerpt feeds fetch nothing), extracts the main article content,
+    removes ads/boilerplate, and updates the body.
 
     Args:
         path: Path to the RSS feed XML file
@@ -567,6 +680,15 @@ async def enrich_article_feed(
         # Items deliberately left on the excerpt by config (`excerpt_only`),
         # as opposed to kept_excerpt, where a fetch was attempted and failed.
         "excerpt_only": 0,
+        # Body-cache counters, published in feeds/feed-stats.json:
+        # attempts/success are article-page fetches this run, reused is
+        # bodies carried forward without a fetch (including a failed
+        # refresh that kept the carried body), syndicated_skipped is
+        # full-text source items that needed no fetch at all.
+        "fetch_attempts": 0,
+        "fetch_success": 0,
+        "reused": 0,
+        "syndicated_skipped": 0,
         "challenge": 0,
         # Extraction returned something long enough to pass the length gate and
         # made of nothing but page furniture. Distinct from the other three
@@ -603,11 +725,36 @@ async def enrich_article_feed(
         if _shrink_stale_description(item):
             changed = True
 
-        if config.excerpt_only:
+        if config.body_mode == "syndicated":
+            # The source feed already syndicates the full text; fetching
+            # the article page would only re-download what we have. The
+            # body still goes through removals + sanitiser, exactly as a
+            # fetched one does.
+            if _clean_existing_body(item, config):
+                changed = True
+            _drop_stamp(item)
+            stats["syndicated_skipped"] += 1
+            continue
+
+        if config.body_mode == "excerpt":
             # Deliberate skip: the host refuses this network's address, so
             # the fetch would only log a 403 per item. The excerpt the site
             # shipped is what publishes, exactly as after a failed fetch.
+            _drop_stamp(item)
             stats["excerpt_only"] += 1
+            continue
+
+        stamp = _stamp(item)
+        if stamp is not None and stamp.get("state") == "reused":
+            # Generation carried the previous enriched body forward and
+            # the source item is unchanged within TTL: no fetch. A
+            # standalone enrich run sees state="cached" instead and
+            # refetches, which is how a selector fix is applied on demand.
+            if _clean_existing_body(item, config):
+                changed = True
+            _set_stamp(item, "cached")
+            stats["reused"] += 1
+            changed = True
             continue
 
         link_el = item.find("link")
@@ -624,6 +771,7 @@ async def enrich_article_feed(
                 continue
 
         # Fetch the article page
+        stats["fetch_attempts"] += 1
         html = await _fetch_article_page(
             url,
             client=client,
@@ -633,8 +781,13 @@ async def enrich_article_feed(
         if not html:
             stats["skipped"] += 1
             stats["fetch_failed"] += 1
-            stats["kept_excerpt"] += 1
+            if _keep_carried_body(item, stats):
+                changed = True
+            else:
+                _set_stamp(item, "fetch")
+                stats["kept_excerpt"] += 1
             continue
+        stats["fetch_success"] += 1
 
         # A bot-challenge page is a 200-OK response that is not the article.
         # MIN_BODY_TEXT cannot catch it: the Cloudflare interstitial carries a
@@ -645,7 +798,11 @@ async def enrich_article_feed(
         if looks_like_challenge(html):
             stats["skipped"] += 1
             stats["challenge"] += 1
-            stats["kept_excerpt"] += 1
+            if _keep_carried_body(item, stats):
+                changed = True
+            else:
+                _set_stamp(item, "fetch")
+                stats["kept_excerpt"] += 1
             continue
 
         # Extract main content with ad removal
@@ -769,6 +926,12 @@ async def enrich_article_feed(
                     creator = ET.SubElement(item, f"{{{DC_NS}}}creator")
                 if creator.text != author:
                     creator.text = author
+            # The body-cache stamp: generation compares `source` against
+            # the next run's source fingerprint to decide reuse. The
+            # fingerprint itself was computed by generation (it saw the
+            # excerpt; here description is already the summary), so it is
+            # carried through untouched.
+            _set_stamp(item, "cached", fetched=datetime.now(UTC))
             stats["enriched"] += 1
             changed = True
         else:
@@ -776,9 +939,15 @@ async def enrich_article_feed(
             # an excerpt written by the site is always better than an empty
             # document shell. See MIN_BODY_TEXT. Counted separately because
             # from a reader's side this is indistinguishable from a full
-            # article: the item is a stub, and nothing else says so.
+            # article: the item is a stub, and nothing else says so. A
+            # carried refresh body is the exception: it is a full article,
+            # so it stays and does not count as kept excerpt.
             stats["skipped"] += 1
-            stats["kept_excerpt"] += 1
+            if _keep_carried_body(item, stats):
+                changed = True
+            else:
+                _set_stamp(item, "fetch")
+                stats["kept_excerpt"] += 1
             if cleaned_html and is_chrome_only(cleaned_html):
                 stats["chrome_only"] = stats.get("chrome_only", 0) + 1
 
