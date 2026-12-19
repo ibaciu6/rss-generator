@@ -1,3 +1,15 @@
+# [2026-12-19] - Scene Releases feed renamed, omission-proofed
+
+- **Feed file renamed** `reddit-scenereleases.xml` ->
+  `predb-releases.xml` (orphan sweep removes the old file; reader
+  subscription updated manually).
+- **Cap/limit raised after measuring omission risk:** ~73 curated
+  items/day meant cap 25 covered only ~10h, while scheduled runs
+  often gap 3-20h (hourly cron dropped/delayed by GitHub), so items
+  could fall out before ever publishing. API `limit=100` per section
+  + `max_items: 90` covers ~33h; the API window itself (100 X265
+  rows ~= 35h) is now the bound.
+
 # [2026-12-19] - Scene Releases returns via PreDB.net API
 
 - **predb-releases replaces reddit-scenereleases:** the documented

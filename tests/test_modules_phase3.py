@@ -327,13 +327,14 @@ class TestExtractionFixes:
 class TestRedditDisabled:
     def test_config_replaced_by_predb(self):
         # Reddit stayed disabled only until the PreDB.net source landed
-        # the same day; the site key changed, the feed file did not.
+        # the same day; site key and feed file both renamed (Ionut
+        # updates his reader subscription himself).
         sites = _sites()
         assert "reddit-scenereleases" not in sites
         site = sites["predb-releases"]
         assert site.enabled is True
         assert site.json_parser == "predb"
-        assert site.feed_file == "reddit-scenereleases.xml"
+        assert site.feed_file == "predb-releases.xml"
 
     def test_enrich_full_sweep_skips_the_stale_file(self, tmp_path):
         for name in ("blog.xml", "reddit-scenereleases.xml"):

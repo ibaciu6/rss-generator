@@ -192,10 +192,15 @@ def test_config_site_shape():
     assert "reddit-scenereleases" not in sites
     site = sites["predb-releases"]
     assert site.enabled and site.json_parser == "predb"
-    assert site.feed_file == "reddit-scenereleases.xml"
+    assert site.feed_file == "predb-releases.xml"
     assert site.display_name == "Scene Releases"
     assert site.source_link() == "https://predb.net/"
     assert len(site.fallback_urls) == 2
     assert all(urlparse(u).netloc == "api.predb.net"
                for u in [site.url, *site.fallback_urls])
     assert all("tag=-foreign" in u for u in [site.url, *site.fallback_urls])
+    # Omission headroom (measured 2026-12-19): ~73 curated/day and
+    # scheduled-run gaps up to ~20h, so the API window and cap must
+    # cover well over a day or items fall out unpublished.
+    assert all("limit=100" in u for u in [site.url, *site.fallback_urls])
+    assert site.max_items == 90
