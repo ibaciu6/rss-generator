@@ -298,6 +298,8 @@
             white-space: nowrap;
             transition: all 0.2s;
         }
+        /* .external-link sets display, which would override [hidden]. */
+        #openInNewWindow[hidden] { display: none; }
         .external-link:hover {
             background: var(--control-hover-bg);
             border-color: var(--control-hover-border);
@@ -496,6 +498,7 @@
             </div>
         </div>
         <div class="server-buttons" id="serverButtons" role="group" aria-label="Embed servers"></div>
+        <a class="external-link" id="openInNewWindow" href="#" target="_blank" rel="noopener noreferrer" title="Open the current embed in a new window" hidden>Open in new window &#8599;</a>
         <div class="external-links" id="externalLinks" role="group" aria-label="Title information links"></div>
         <form class="manual" id="manual" method="get" autocomplete="off">
             <div class="status">
@@ -530,15 +533,15 @@
         </form>
     </header>
     <main class="player-container">
-        <!-- Sandboxed to what playback needs: scripts, the embed's own
-             origin/storage, forms and presentation. No allow-popups and
-             no allow-top-navigation, so an ad script inside an embed
-             cannot open windows or navigate this page away -- the two
-             abuses the popup sweep measured. A server that truly needs
-             a popup login still has "Open in new tab". The referrer
-             policy sends the origin (which embed hosts check) without
-             the query string (which carries the title and ids). -->
-        <iframe id="player" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <!-- No sandbox: the embeds need scripts, popups-for-login on some
+             servers and same-origin storage of their own, and several
+             servers detect sandboxing and refuse playback outright
+             ("please disable sandbox", measured 2026-12-19 after Phase D
+             added one). What can be tightened is: only the permissions
+             playback needs, and a referrer policy that sends the origin
+             (which embed hosts check) without the query string (which
+             carries the title and ids). -->
+        <iframe id="player" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         <div class="loading" id="loading" role="status" aria-live="polite">Loading...</div>
         <div class="error" id="error" role="alert">
             <div>No player servers available or missing parameters.</div>
@@ -1120,6 +1123,12 @@
                 // A framed page that refuses to be framed is indistinguishable
                 // from a blank one, so the metadata buttons always offer the same
                 // destination in a new tab.
+                // Always offer the framed URL in a new window (some
+                // servers only play top-level); updated on every load,
+                // so it tracks server/title/episode changes.
+                const openWindow = document.getElementById('openInNewWindow');
+                openWindow.href = url;
+                openWindow.hidden = false;
                 const fallback = document.getElementById('openFallback');
                 if (isExternal) {
                     fallback.href = url;
