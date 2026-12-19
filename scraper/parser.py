@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from collections.abc import Iterable
 from contextlib import suppress
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from html import unescape
 
 import elementpath
@@ -594,6 +594,145 @@ class Parser:
 
         logger.info("parser.tvmaze_items_parsed", count=len(parsed_items))
         return parsed_items
+
+    # Release-name tags that mark a row as not a watchable release:
+    # internal encodes and NFO-only reposts. Matched as whole tokens so a
+    # title containing the letters does not trip the filter.
+    _PREDB_DROP_TAGS = (
+        "INTERNAL", "READNFO", "DIRFIX", "NFOFIX", "SAMPLEFIX",
+        # Cinema captures are not the curated signal this feed carries.
+        "CAM", "HDCAM", "HDTS", "TELESYNC", "TELECINE",
+    )
+
+    def parse_predb(self, json_content: str) -> list[ParsedItem]:
+        """Parse a PreDB.net API response into ParsedItems.
+
+        Metadata only: title is the scene release name, link is the
+        predb.net info page, description is section/group/size. No
+        download, magnet or NFO links are carried. Nuked rows
+        (status != 0) and INTERNAL/READNFO-style tags are dropped here;
+        cross-section dedupe/capping is `curate_predb_items`.
+        """
+        try:
+            payload = json.loads(json_content)
+        except json.JSONDecodeError as exc:
+            raise ParserError("Failed to parse PreDB JSON") from exc
+        if not isinstance(payload, dict):
+            raise ParserError("Unexpected PreDB payload: not an object")
+        if payload.get("status") != "success":
+            # "No results found" is a legitimate empty section, not a
+            # failure; anything else is an API error worth surfacing.
+            if payload.get("results") == 0:
+                return []
+            raise ParserError(f"PreDB API error: {payload.get('message')!r}")
+        rows = payload.get("data") or []
+        if not isinstance(rows, list):
+            raise ParserError("PreDB API data is not a list")
+
+        parsed: list[ParsedItem] = []
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            release = self._normalize_text(str(row.get("release") or ""))
+            if not release:
+                continue
+            if row.get("status") not in (0, "0", None):
+                continue  # nuked / otherwise flagged
+            tokens = {t.upper() for t in re.split(r"[.\-_ ]+", release)}
+            if tokens & set(self._PREDB_DROP_TAGS):
+                continue
+            # Info-page link only, and only the documented /rls/ path:
+            # a hostile or drifted payload must not turn the feed into
+            # a link farm.
+            url = str(row.get("url") or "")
+            if not url.startswith("/rls/") or '"' in url or " " in url:
+                continue
+            link = f"https://predb.net{url}"
+            pretime = row.get("pretime")
+            pub_date = None
+            if isinstance(pretime, (int, float)) and pretime > 0:
+                pub_date = datetime.fromtimestamp(pretime, tz=UTC)
+            section = self._normalize_text(str(row.get("section") or ""))
+            group = self._normalize_text(str(row.get("group") or ""))
+            size_mb = row.get("size")
+            parts = [p for p in (section, group) if p]
+            if isinstance(size_mb, (int, float)) and size_mb > 0:
+                parts.append(
+                    f"{size_mb / 1024:.1f} GB" if size_mb >= 1024
+                    else f"{size_mb:.0f} MB"
+                )
+            parsed.append(ParsedItem(
+                title=release,
+                link=link,
+                description=" · ".join(parts) or None,
+                pub_date=pub_date,
+                categories=clean_categories([section]),
+            ))
+        logger.info("parser.predb_items_parsed", count=len(parsed))
+        return parsed
+
+    @staticmethod
+    def _predb_dedupe_key(title: str) -> str:
+        """Normalised title+year (movies) / title+season-episode (TV).
+
+        Everything from the year or SxxExx marker on is release
+        furniture (quality/source/codec/group) that differs between
+        dupes of the same title; the marker itself stays in the key so
+        distinct episodes and remakes survive.
+        """
+        flat = re.sub(r"[._\-]+", " ", title).lower()
+        match = re.search(r"\b(s\d{1,2}(?:e\d{1,3})?)\b", flat)
+        if match:
+            return f"{flat[:match.start()].strip()} {match.group(1)}"
+        match = re.search(r"\b(19|20)\d{2}\b", flat)
+        if match:
+            return flat[:match.end()].strip()
+        return flat.strip()
+
+    @staticmethod
+    def _predb_quality_rank(title: str) -> int:
+        upper = title.upper()
+        rank = 0
+        for marker, score in (("2160P", 40), ("1080P", 30), ("720P", 20)):
+            if marker in upper:
+                rank += score
+                break
+        for marker, score in (("BLURAY", 8), ("REMUX", 7), ("WEB-DL", 6),
+                              ("WEBRIP", 4), ("HDTV", 2)):
+            if marker in upper:
+                rank += score
+                break
+        return rank
+
+    @classmethod
+    def curate_predb_items(
+        cls, items: list[ParsedItem], cap: int = 25
+    ) -> list[ParsedItem]:
+        """Merge section results into the curated feed list.
+
+        Dedupe by title+year/season keeping the best quality (newest
+        wins ties), then newest-first capped at `cap` -- the old
+        subreddit feed's ~25-item shape instead of the raw firehose.
+        """
+        best: dict[str, ParsedItem] = {}
+        for item in items:
+            key = cls._predb_dedupe_key(item.title)
+            current = best.get(key)
+            if current is None:
+                best[key] = item
+                continue
+            rank_new = (cls._predb_quality_rank(item.title),
+                        item.pub_date or datetime.min.replace(tzinfo=UTC))
+            rank_cur = (cls._predb_quality_rank(current.title),
+                        current.pub_date or datetime.min.replace(tzinfo=UTC))
+            if rank_new > rank_cur:
+                best[key] = item
+        curated = sorted(
+            best.values(),
+            key=lambda i: i.pub_date or datetime.min.replace(tzinfo=UTC),
+            reverse=True,
+        )
+        return curated[:cap] if cap > 0 else curated
 
     def extract_first(self, html_content: str, selector: str) -> str | None:
         try:

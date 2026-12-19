@@ -298,28 +298,28 @@ sites:
     category: movies
     max_items: 24
     language: en
-  reddit-scenereleases:
-    # DISABLED 2026-12-19: the .rss endpoint answers 404 (newest
-    # published item 32d stale) and reddit.com/robots.txt is
-    # `User-agent: * / Disallow: /`. The only legitimate route left is
-    # the official OAuth API under Reddit's terms, which needs an app
-    # registration this pipeline does not have; scraping around the
-    # robots rule is not an option. Re-enable only with an official
-    # API credential. The publish orphan sweep removes the stale
-    # feed file; index/OPML/reader already exclude disabled sites.
-    enabled: false
-    display_name: r/SceneReleases
-    url: https://www.reddit.com/r/SceneReleases/.rss
+  predb-releases:
+    # Replaces reddit-scenereleases (disabled 2026-12-19: .rss 404,
+    # robots disallow, API app creation closed). PreDB.net's documented
+    # public JSON API welcomes API use (30 req/60s); url + fallback_urls
+    # are section queries, ALL fetched and merged/deduped per run
+    # (json_parser: predb). TV-HD alone is stale (newest 2026-10-13 when
+    # probed 2026-12-19), so TV-X264 carries fresh TV. Metadata only:
+    # items link the predb.net info page, never download links.
+    # feed_file keeps the old name so reader subscriptions/state carry
+    # over; item GUIDs are new (info-page links), a one-time reshuffle.
+    display_name: Scene Releases
+    url: https://api.predb.net/?section=X265&tag=-foreign&limit=50
     fallback_urls:
-    - https://www.reddit.com/r/SceneReleases.rss
-    - https://www.reddit.com/r/SceneReleases/top/.rss?t=month&limit=25
-    method: rss
+    - https://api.predb.net/?section=TV-X264&tag=-foreign&limit=50
+    - https://api.predb.net/?section=TV-HD&tag=-foreign&limit=50
+    source_url: https://predb.net/
+    method: http
+    json_parser: predb
     feed_file: reddit-scenereleases.xml
-    # No `kind`: the feed mixes film releases and TV episode packs, so the
-    # per-item marker heuristic (enhancer `_is_tv_title`) decides media type
-    # per item. A declared kind would force every item into one TMDb index;
-    # with `kind: movie`, "Time.2021.S03.…" hit the film index, got rejected
-    # by the title guard, and the series was never enriched.
+    # kind release: the feed mixes film releases and TV packs, so the
+    # per-item marker heuristic decides media type per item (a declared
+    # movie/series kind would force every item into one TMDb index).
     category: releases
     kind: release
     language: en

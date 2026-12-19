@@ -146,6 +146,9 @@ class SiteConfig:
     #                       currently configures it; retained for future TVmaze
     #                       schedule feeds.
     #   "ical" — an iCal document fetched over http.
+    #   "predb" — PreDB.net API section queries: url + fallback_urls are
+    #             ALL fetched and merged/deduped (see engine), metadata
+    #             only, info-page links.
     json_parser: str | None = None
     # For JSON API feeds: name of an environment variable holding the API key.
     # The engine appends it to the *fetch* URL only (never to site.url, which the
@@ -361,7 +364,7 @@ class SiteConfig:
             self, "ad_selectors", list(dict.fromkeys(self.ad_selectors))
         )
 
-        _KNOWN_JSON_PARSERS = {"tvmaze_schedule", "ical"}
+        _KNOWN_JSON_PARSERS = {"tvmaze_schedule", "ical", "predb"}
         if self.json_parser is not None and self.json_parser not in _KNOWN_JSON_PARSERS:
             raise ValueError(
                 f"json_parser must be None or one of {sorted(_KNOWN_JSON_PARSERS)}, "

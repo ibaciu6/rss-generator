@@ -132,6 +132,7 @@ class Fetcher:
         playwright_wait_until: str = "load",
         referer: str | None = None,
         allow_playwright: bool = True,
+        user_agent: str | None = None,
     ) -> FetchResult:
         """
         Fetch a URL using the configured strategy with fallback.
@@ -149,6 +150,7 @@ class Fetcher:
             method, playwright_wait_selector, playwright_scroll_to,
             playwright_wait_until, referer=referer,
             allow_playwright=allow_playwright,
+            user_agent=user_agent,
         )
 
         last_error: Exception | None = None
@@ -186,9 +188,11 @@ class Fetcher:
         playwright_wait_until: str = "load",
         referer: str | None = None,
         allow_playwright: bool = True,
+        user_agent: str | None = None,
     ):
         async def fetch_http(url: str) -> FetchResult:
-            return await self._fetch_http(url, referer=referer)
+            return await self._fetch_http(url, referer=referer,
+                                          user_agent=user_agent)
 
         async def fetch_cloudscraper(url: str) -> FetchResult:
             return await self._fetch_cloudscraper(url, referer=referer)
@@ -263,8 +267,14 @@ class Fetcher:
         return any(marker in lowered for marker in markers)
 
     @staticmethod
-    def _headers_for(url: str, referer: str | None) -> dict:
+    def _headers_for(url: str, referer: str | None,
+                     user_agent: str | None = None) -> dict:
         headers = _get_random_headers()
+        if user_agent:
+            # Documented public APIs (PreDB) get an honest UA instead of
+            # browser imitation; they welcome API use and the operator
+            # can see who is calling.
+            headers["User-Agent"] = user_agent
         if referer:
             from urllib.parse import urlsplit
 
@@ -277,10 +287,11 @@ class Fetcher:
         return headers
 
     @retry(wait=wait_random_exponential(multiplier=1, min=1, max=15), stop=stop_after_attempt(3))
-    async def _fetch_http(self, url: str, referer: str | None = None) -> FetchResult:
+    async def _fetch_http(self, url: str, referer: str | None = None,
+                          user_agent: str | None = None) -> FetchResult:
         # Add random delay before request (0.5-2s jitter)
         await anyio.sleep(random.uniform(0.5, 2.0))
-        headers = self._headers_for(url, referer)
+        headers = self._headers_for(url, referer, user_agent=user_agent)
         resp = await self._client.get(url, headers=headers)
         resp.raise_for_status()
         return FetchResult(url=str(resp.url), content=resp.text, status_code=resp.status_code)
