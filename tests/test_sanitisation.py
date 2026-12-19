@@ -321,6 +321,79 @@ class TestTriggerScanMirrorsCleaner:
         assert "<tr>" in out and "onclick" not in out
 
 
+class TestBareCssLeak:
+    """Malwarebytes' Kadence blocks arrive as bare CSS text with no
+    <style> element around them (upstream strips the tag, leaves the
+    rules), so they rendered as article text in every reader."""
+
+    KADENCE = (
+        ".kadence-column499827_016182-c9 &gt; .kt-inside-inner-col"
+        "{padding-top:20px;padding-right:20px;padding-bottom:10px;"
+        "padding-left:20px;}"
+        ".kadence-column499827_016182-c9 &gt; .kt-inside-inner-col"
+        "{column-gap:var(--global-kb-gap-sm, 1rem);}"
+        ".kadence-column499827_016182-c9 &gt; .kt-inside-inner-col:before"
+        "{opacity:0.3;}"
+        ".kadence-column499827_016182-c9{position:relative;}"
+        "@media all and (max-width: 1024px)"
+        "{.kadence-column499827_016182-c9 &gt; .kt-inside-inner-col"
+        "{flex-direction:column;justify-content:center;}}"
+        "@media all and (max-width: 767px)"
+        "{.kadence-column499827_016182-c9 &gt; .kt-inside-inner-col"
+        "{flex-direction:column;}}"
+    )
+
+    def test_kadence_run_before_article_is_dropped(self) -> None:
+        html = (
+            self.KADENCE
+            + "\n<div><h2><strong>In this article</strong></h2>"
+            "<p>Body text.</p></div>"
+        )
+        out = sanitise_article_html(html)
+        assert "kadence" not in out
+        assert "@media" not in out
+        assert "In this article" in out and "Body text." in out
+        assert sanitise_article_html(out) == out
+
+    def test_bare_media_block_alone_is_dropped(self) -> None:
+        html = (
+            "@media all and (max-width: 767px)"
+            "{.kt-inside-inner-col{flex-direction:column;}}<p>Body</p>"
+        )
+        assert sanitise_article_html(html) == "<p>Body</p>"
+
+    def test_bare_run_between_paragraphs_is_dropped(self) -> None:
+        html = "<p>Intro.</p>.a{color:red;}.b{margin:0;}<p>After.</p>"
+        assert sanitise_article_html(html) == "<p>Intro.</p><p>After.</p>"
+
+    def test_style_and_script_contents_are_dropped(self) -> None:
+        assert sanitise_article_html(
+            "<style>.a{color:red;}</style><p>x</p>"
+        ) == "<p>x</p>"
+        assert sanitise_article_html(
+            "<script>alert(1)</script><p>x</p>"
+        ) == "<p>x</p>"
+
+    @pytest.mark.parametrize(
+        "html",
+        [
+            # Prose mentioning rules inline is content, not a leak.
+            "<p>Use .foo { color: red; } for errors, and "
+            ".bar { margin: 0; } for layout.</p>",
+            "<p>body { margin: 0; } resets the page.</p>",
+            "<p>The config { host: example.com; } is shown.</p>",
+            "<p>Math: f(x) { return x; } done.</p>",
+            # Quoted CSS in code blocks is legitimate content.
+            "<pre>.foo{color:red;}.bar{margin:0;}</pre><p>x</p>",
+            "<p>Try <code>.foo{color:red;}</code> here.</p>",
+        ],
+    )
+    def test_prose_and_quoted_css_survive_byte_for_byte(
+        self, html: str
+    ) -> None:
+        assert sanitise_article_html(html) == html
+
+
 def test_css_escaped_url_and_expression_are_stripped() -> None:
     # Browsers decode CSS escapes; a literal marker check does not.
     bs = chr(92)
