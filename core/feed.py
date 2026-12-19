@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import os
 import re
 import tempfile
 import xml.etree.ElementTree as ET
 from collections.abc import Iterable
-from datetime import UTC, datetime
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
 from email.utils import format_datetime, parsedate_to_datetime
 from html import unescape as _html_unescape
 from html.parser import HTMLParser
@@ -805,12 +807,40 @@ CONTENT_NS = "http://purl.org/rss/1.0/modules/content/"
 SYNDICATION_NS = "http://purl.org/rss/1.0/modules/syndication/"
 MEDIA_NS = "http://search.yahoo.com/mrss/"
 DC_NS = "http://purl.org/dc/elements/1.1/"
+# Body-cache stamp: one element per article item recording where its body
+# came from, so the next run can carry an unchanged enriched body forward
+# instead of refetching the article page every hour. The committed feed
+# file is the only state that survives between CI runs (the same reason
+# first-seen pubDate lives there), so the stamp lives in the item.
+#   state="cached"  body was fetched/extracted at `fetched` from a source
+#                   item whose fingerprint is `source`
+#   state="reused"  generation carried the cached body forward unchanged;
+#                   enrichment must not fetch (it flips back to "cached")
+#   state="refresh" generation carried the cached body forward but it is
+#                   past TTL or the source changed; enrichment fetches,
+#                   and keeps the carried body if the fetch fails
+#   state="fetch"   no usable cached body; enrichment fetches. Published
+#                   as-is when the fetch fails, so the next run retries
+#                   instead of mistaking the excerpt for a cached body.
+BODY_CACHE_NS = "https://ibaciu6.github.io/rss-generator/ns/body-cache"
+BODY_CACHE_TAG = f"{{{BODY_CACHE_NS}}}body"
+# A cached body is refreshed after a week even when the source excerpt,
+# title and date are unchanged, so edits deep in an article (which never
+# touch the excerpt) still land eventually.
+BODY_CACHE_TTL = timedelta(days=7)
+# Migration gate for bodies published before the stamp existed: only a
+# body plainly longer than the excerpt it replaced is inferred enriched.
+# A stub (fetch failed last run) must stay fetchable, not freeze for a TTL.
+_BODY_CACHE_MIN_VISIBLE = 200
+_BODY_CACHE_MIGRATION_MIN_VISIBLE = 800
+_BODY_CACHE_MIGRATION_RATIO = 1.5
 
 ET.register_namespace("atom", ATOM_NS)
 ET.register_namespace("content", CONTENT_NS)
 ET.register_namespace("sy", SYNDICATION_NS)
 ET.register_namespace("media", MEDIA_NS)
 ET.register_namespace("dc", DC_NS)
+ET.register_namespace("rssgen", BODY_CACHE_NS)
 
 # ---------------------------------------------------------------------------
 # Item finalisation: summary vs body, media tags, poster affordances
@@ -1092,6 +1122,164 @@ def _previous_pub_dates(output_path: Path) -> dict[str, datetime]:
     return dates
 
 
+def source_fingerprint(
+    title: str, pub_date: datetime | None, description: str | None
+) -> str:
+    """Fingerprint of a source item as generation saw it.
+
+    Title + date + excerpt text: the three things that move when an
+    article is edited in a way the feed can see. Stored in the body-cache
+    stamp so the next run can tell "unchanged, reuse the body" from
+    "changed, refetch" without keeping the excerpt itself.
+    """
+    parts = [
+        _WS_NORMALISE_RE.sub(" ", title or "").strip().lower(),
+        pub_date.astimezone(UTC).isoformat() if pub_date else "",
+        _html_to_text(description or "").lower(),
+    ]
+    return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()[:32]
+
+
+_WS_NORMALISE_RE = re.compile(r"\s+")
+
+
+@dataclass(frozen=True)
+class _PreviousItem:
+    title: str
+    pub_date: datetime | None
+    body: str
+    author: str | None
+    stamp_state: str | None
+    stamp_fetched: datetime | None
+    stamp_source: str | None
+
+
+def _previous_items(output_path: Path) -> dict[str, _PreviousItem]:
+    """guid/link -> item from the feed currently published at output_path."""
+    previous: dict[str, _PreviousItem] = {}
+    try:
+        root = ET.parse(output_path).getroot()
+    except (OSError, ET.ParseError):
+        return previous
+    channel = root.find("channel")
+    if channel is None:
+        return previous
+    for item in channel.findall("item"):
+        # The body is content:encoded, never the summary (gotcha 39): a
+        # carry-forward that read description would republish the 320-char
+        # summary as the article and mark it cached.
+        body = item.findtext(f"{{{CONTENT_NS}}}encoded") or ""
+        stamp = item.find(BODY_CACHE_TAG)
+        fetched = None
+        if stamp is not None and stamp.get("fetched"):
+            try:
+                fetched = datetime.fromisoformat(stamp.get("fetched") or "")
+            except ValueError:
+                fetched = None
+            if fetched is not None:
+                fetched = _ensure_timezone(fetched)
+        pub_date = None
+        raw_date = item.findtext("pubDate")
+        if raw_date:
+            try:
+                pub_date = parsedate_to_datetime(raw_date.strip())
+            except (TypeError, ValueError):
+                pub_date = None
+            if pub_date is not None:
+                pub_date = _ensure_timezone(pub_date)
+        entry = _PreviousItem(
+            title=(item.findtext("title") or "").strip(),
+            pub_date=pub_date,
+            body=body,
+            author=(item.findtext(f"{{{DC_NS}}}creator") or "").strip() or None,
+            stamp_state=stamp.get("state") if stamp is not None else None,
+            stamp_fetched=fetched,
+            stamp_source=stamp.get("source") if stamp is not None else None,
+        )
+        for key in (item.findtext("guid"), item.findtext("link")):
+            if key and key.strip():
+                previous.setdefault(key.strip(), entry)
+    return previous
+
+
+def _body_cache_decision(
+    previous: _PreviousItem | None,
+    *,
+    title: str,
+    pub_date: datetime | None,
+    description: str | None,
+    fingerprint: str,
+    now: datetime,
+) -> tuple[str, datetime | None]:
+    """(state, fetched) for this item: reused / refresh / fetch.
+
+    ``reused`` carries the previous body and skips the article fetch;
+    ``refresh`` carries it as a fallback while enrichment refetches;
+    ``fetch`` publishes the source excerpt and enrichment fetches.
+    """
+    if previous is None or len(_html_to_text(previous.body)) < _BODY_CACHE_MIN_VISIBLE:
+        return "fetch", None
+    if previous.stamp_state in ("cached", "reused", "refresh"):
+        fetched = previous.stamp_fetched
+        unchanged = (
+            previous.stamp_source == fingerprint
+            if previous.stamp_source
+            else _looks_unchanged(previous, title, pub_date, description)
+        )
+        if unchanged and fetched is not None and now - fetched < BODY_CACHE_TTL:
+            return "reused", fetched
+        # Changed or past TTL: refetch, but keep the old body as the
+        # fallback so a failed refresh never downgrades a full article
+        # to the excerpt.
+        return "refresh", fetched
+    if previous.stamp_state == "fetch":
+        # Last run could not fetch this item; the published body is the
+        # excerpt, not a cached article. Retry the fetch.
+        return "fetch", None
+    # No stamp: a body published before the cache existed. Infer "this was
+    # enriched" only when it is plainly more than the excerpt, and start
+    # its TTL now.
+    if _looks_unchanged(previous, title, pub_date, description) and _inferred_enriched(
+        previous, description
+    ):
+        return "reused", now
+    return "fetch", None
+
+
+def _looks_unchanged(
+    previous: _PreviousItem,
+    title: str,
+    pub_date: datetime | None,
+    description: str | None,
+) -> bool:
+    """Title/date/excerpt agreement between source item and previous item."""
+    if _WS_NORMALISE_RE.sub(" ", title).strip().lower() != _WS_NORMALISE_RE.sub(
+        " ", previous.title
+    ).strip().lower():
+        return False
+    if (
+        pub_date is not None
+        and previous.pub_date is not None
+        and abs((pub_date - previous.pub_date).total_seconds()) > 60
+    ):
+        return False
+    excerpt = _html_to_text(description or "").lower()
+    if len(excerpt) < 40:
+        return True
+    body_text = _html_to_text(previous.body).lower()
+    # The excerpt is normally the article's opening; an edit at the top
+    # breaks the overlap and forces a refetch.
+    return excerpt[:80] in body_text or body_text[:80] in excerpt
+
+
+def _inferred_enriched(previous: _PreviousItem, description: str | None) -> bool:
+    body_len = len(_html_to_text(previous.body))
+    excerpt_len = len(_html_to_text(description or ""))
+    if body_len < _BODY_CACHE_MIGRATION_MIN_VISIBLE:
+        return False
+    return excerpt_len == 0 or body_len >= _BODY_CACHE_MIGRATION_RATIO * excerpt_len
+
+
 def generate_rss(
     items: Iterable[ParsedItem],
     site_name: str,
@@ -1102,6 +1290,7 @@ def generate_rss(
     content_modules: tuple[str, ...] | None = None,
     language: str = "en",
     pub_date_policy: str = "source",
+    body_mode: str | None = None,
 ) -> None:
     """
     Generate RSS 2.0 feed into `feeds/`.
@@ -1124,6 +1313,19 @@ def generate_rss(
     through the previously published file. Either way every item gets a
     pubDate: dateless items are stamped by fetch time in readers, which
     breaks ordering, Today and expiry.
+
+    ``body_mode`` is the site's resolved body mode for article feeds
+    (``"article"`` / ``"syndicated"`` / ``"excerpt"``; ``None`` for
+    streaming and direct callers). For ``"article"`` the previously
+    published enriched body is carried forward by GUID/link when the
+    source item is unchanged and within ``BODY_CACHE_TTL``, stamped
+    ``reused`` so enrichment fetches only new/changed items; a changed
+    or expired body is carried as a ``refresh`` fallback. Syndicated and
+    excerpt feeds always publish the fresh source body -- carrying the
+    old one would freeze publisher edits. The previous ``dc:creator``
+    is carried for every article mode when the source states no author
+    and the title is unchanged, so switching a feed to syndicated does
+    not regress its bylines.
     """
     output_path.parent.mkdir(parents=True, exist_ok=True)
     generated_at = _now_utc()
@@ -1145,7 +1347,10 @@ def generate_rss(
         language=language,
     )
     previous_dates = _previous_pub_dates(output_path)
+    previous_items = _previous_items(output_path) if body_mode else {}
     release_dates: dict[str, str] = {}
+    authors: dict[str, str] = {}
+    body_stamps: dict[str, dict[str, str]] = {}
 
     for item in items:
         item_link = strip_xml_illegal_chars(item.link or "")
@@ -1159,7 +1364,58 @@ def generate_rss(
         fe.id(absolute_link)
         fe.title(strip_xml_illegal_chars(item.title or ""))
         fe.link(href=absolute_link)
-        if item.description:
+        # Body cache: decide before the source description is written, so
+        # a reused/refresh body replaces the excerpt generation would
+        # otherwise publish (and enrichment then refetch over).
+        carried_body: str | None = None
+        # A byline the source states is always published; article modes
+        # additionally carry the previous byline when the source is silent.
+        author = strip_xml_illegal_chars(item.author or "").strip() or None
+        if author:
+            authors[absolute_link] = author
+        if body_mode:
+            previous_item = previous_items.get(absolute_link)
+            scraped_for_fp = _ensure_timezone(item.pub_date) if item.pub_date else None
+            fingerprint = source_fingerprint(
+                item.title or "", scraped_for_fp, item.description
+            )
+            if (
+                author is None
+                and previous_item is not None
+                and previous_item.author
+                and _looks_unchanged(
+                    previous_item, item.title or "", scraped_for_fp, item.description
+                )
+            ):
+                authors[absolute_link] = previous_item.author
+            if body_mode == "article":
+                state, fetched = _body_cache_decision(
+                    previous_item,
+                    title=item.title or "",
+                    pub_date=scraped_for_fp,
+                    description=item.description,
+                    fingerprint=fingerprint,
+                    now=generated_at,
+                )
+                stamp = {"state": state, "source": fingerprint}
+                if fetched is not None:
+                    stamp["fetched"] = fetched.astimezone(UTC).isoformat(
+                        timespec="seconds"
+                    )
+                body_stamps[absolute_link] = stamp
+                if state in ("reused", "refresh") and previous_item is not None:
+                    # Sanitise, but do not re-normalise: the carried body
+                    # already went through enrich+fix, and poster-width
+                    # normalisation would re-pin article illustrations
+                    # the fix stage deliberately un-pinned.
+                    carried_body = sanitise_article_html(previous_item.body)
+        if carried_body:
+            fe.description(
+                summary_from_html(carried_body)
+                or strip_xml_illegal_chars(item.title or "")
+            )
+            fe.content(carried_body, type="html")
+        elif item.description:
             poster_width = poster_width_for_category(category)
             desc = _normalize_description_html(item.description, poster_width)
             # Append air date as a new line inside the description body, so feeds
@@ -1214,6 +1470,8 @@ def generate_rss(
         generated_at=generated_at,
         failure=False,
         release_dates=release_dates,
+        authors=authors,
+        body_stamps=body_stamps,
     )
 
 
@@ -1253,6 +1511,8 @@ def _write_feed(
     generated_at: datetime,
     failure: bool,
     release_dates: dict[str, str] | None = None,
+    authors: dict[str, str] | None = None,
+    body_stamps: dict[str, dict[str, str]] | None = None,
 ) -> None:
     # Build beside the target, never on top of it: if the generated document
     # does not parse, the previous feed stays published (keep-last-good) and
@@ -1271,6 +1531,8 @@ def _write_feed(
             link_href=link_href,
             generated_at=generated_at,
             release_dates=release_dates,
+            authors=authors,
+            body_stamps=body_stamps,
         )
         error = feed_xml_error(tmp_path)
         if error is not None:
@@ -1301,6 +1563,8 @@ def _decorate_rss_file(
     link_href: str,
     generated_at: datetime,
     release_dates: dict[str, str] | None = None,
+    authors: dict[str, str] | None = None,
+    body_stamps: dict[str, dict[str, str]] | None = None,
 ) -> None:
     tree = ET.parse(output_path)
     root = tree.getroot()
@@ -1326,12 +1590,26 @@ def _decorate_rss_file(
 
     for item in channel.findall("item"):
         finalise_item(item)
-        release = (release_dates or {}).get((item.findtext("guid") or "").strip())
+        guid = (item.findtext("guid") or "").strip()
+        release = (release_dates or {}).get(guid)
         if release:
             dc_date = item.find(f"{{{DC_NS}}}date")
             if dc_date is None:
                 dc_date = ET.SubElement(item, f"{{{DC_NS}}}date")
             dc_date.text = release
+        author = (authors or {}).get(guid)
+        if author:
+            creator = item.find(f"{{{DC_NS}}}creator")
+            if creator is None:
+                creator = ET.SubElement(item, f"{{{DC_NS}}}creator")
+            creator.text = author
+        stamp = (body_stamps or {}).get(guid)
+        if stamp:
+            element = item.find(BODY_CACHE_TAG)
+            if element is None:
+                element = ET.SubElement(item, BODY_CACHE_TAG)
+            element.attrib.clear()
+            element.attrib.update(stamp)
 
     write_feed_tree(tree, output_path)
 

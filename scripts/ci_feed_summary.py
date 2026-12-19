@@ -26,7 +26,9 @@ Three small jobs, all offline and unit-tested in
 
 Issue threshold: any failed feed (``site.error`` lines only -- transient
 failures never reach ``failed_feeds.txt``), any configured-but-missing feed,
-any invalid/quarantined feed, or a generation crash opens/updates the issue.
+any invalid/quarantined feed, a generation crash, or a per-feed quality
+regression from ``feeds/feed-stats.json`` (body-median collapse, author or
+image coverage drop vs the previous run) opens/updates the issue.
 Staleness (newest item older than ``--stale-days``) is reported in the
 summary only: quiet-but-healthy feeds legitimately go weeks between items,
 and a permanently-open issue would mask new failures.
@@ -62,6 +64,11 @@ class FeedHealth:
     failed: list[str] = field(default_factory=list)  # "site: error" lines
     invalid: list[dict] = field(default_factory=list)  # {file, error, action}
     stale: list[dict] = field(default_factory=list)  # {file, age_days, newest}
+    # Per-feed quality regressions from feeds/feed-stats.json:
+    # {file, kind, detail}. Stale-kind alerts are summary-only (below).
+    quality_alerts: list[dict] = field(default_factory=list)
+    # Fleet fetch totals from the same stats file, when present.
+    fetch_totals: dict = field(default_factory=dict)
     stale_days: int = DEFAULT_STALE_DAYS
     audit_outcome: str = ""
     generate_outcome: str = ""
@@ -72,6 +79,8 @@ class FeedHealth:
     @property
     def needs_issue(self) -> bool:
         if self.failed or self.missing or self.invalid:
+            return True
+        if any(alert.get("kind") != "stale" for alert in self.quality_alerts):
             return True
         return any(
             outcome not in ("", "success", "skipped")
@@ -85,6 +94,11 @@ class FeedHealth:
         lines = [f"failed: {line.split(':', 1)[0].strip()}" for line in self.failed]
         lines += [f"missing: {name}" for name in self.missing]
         lines += [f"invalid: {entry['file']}" for entry in self.invalid]
+        lines += [
+            f"quality: {alert['file']}:{alert.get('kind')}"
+            for alert in self.quality_alerts
+            if alert.get("kind") != "stale"
+        ]
         for label, outcome in (
             ("generate", self.generate_outcome),
             ("enrich", self.enrich_outcome),
@@ -169,12 +183,56 @@ def validate_feed_bytes(data: bytes) -> str | None:
     return None
 
 
+def _read_quality_stats(
+    stats_path: Path, *, now: datetime
+) -> tuple[list[dict], dict]:
+    """Quality alerts + fetch totals from feeds/feed-stats.json.
+
+    The stats file is rewritten by the enrich step of the same run; a
+    copy older than three hours belongs to a previous run (enrich was
+    skipped or crashed) and its alerts must not reopen the issue.
+    """
+    try:
+        document = json.loads(stats_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return [], {}
+    if not isinstance(document, dict):
+        return [], {}
+    generated = _parse_date(str(document.get("generated_at") or ""))
+    if generated is None or now - generated > timedelta(hours=3):
+        return [], {}
+    feeds = document.get("feeds")
+    if not isinstance(feeds, dict):
+        return [], {}
+    alerts: list[dict] = []
+    totals = {"fetch_attempts": 0, "reused": 0, "syndicated_skipped": 0}
+    for filename in sorted(feeds):
+        entry = feeds[filename]
+        if not isinstance(entry, dict):
+            continue
+        for key in totals:
+            value = entry.get(key)
+            if isinstance(value, int):
+                totals[key] += value
+        for alert in entry.get("alerts") or []:
+            if isinstance(alert, dict) and alert.get("kind"):
+                alerts.append(
+                    {
+                        "file": filename,
+                        "kind": alert["kind"],
+                        "detail": str(alert.get("detail") or ""),
+                    }
+                )
+    return alerts, totals
+
+
 def collect_health(
     *,
     config_path: Path,
     feeds_dir: Path,
     failed_file: Path | None,
     invalid_report: Path | None = None,
+    stats_file: Path | None = None,
     stale_days: int = DEFAULT_STALE_DAYS,
     now: datetime | None = None,
     audit_outcome: str = "",
@@ -214,6 +272,9 @@ def collect_health(
                 {"file": path.name, "age_days": (now - newest).days, "newest": newest.date().isoformat()}
             )
 
+    quality_alerts, fetch_totals = _read_quality_stats(
+        stats_file or (feeds_dir / "feed-stats.json"), now=now
+    )
     return FeedHealth(
         configured=configured,
         present=present,
@@ -221,6 +282,8 @@ def collect_health(
         failed=failed,
         invalid=[invalid[name] for name in sorted(invalid)],
         stale=sorted(stale, key=lambda entry: -entry["age_days"]),
+        quality_alerts=quality_alerts,
+        fetch_totals=fetch_totals,
         stale_days=stale_days,
         audit_outcome=audit_outcome,
         generate_outcome=generate_outcome,
@@ -255,8 +318,17 @@ def render_health_markdown(health: FeedHealth, *, heading: str) -> str:
         f"| Missing (configured, no file) | {len(health.missing)} |",
         f"| Invalid XML (quarantined) | {len(health.invalid)} |",
         f"| Stale (newest item > {health.stale_days}d) | {len(health.stale)} |",
+        f"| Quality regressions (vs previous run) | "
+        f"{sum(1 for a in health.quality_alerts if a.get('kind') != 'stale')} |",
         "",
     ]
+    if health.fetch_totals:
+        totals = health.fetch_totals
+        lines.append(
+            f"- Article fetches this run: {totals.get('fetch_attempts', 0)}"
+            f" | bodies reused from cache: {totals.get('reused', 0)}"
+            f" | syndicated (no fetch): {totals.get('syndicated_skipped', 0)}"
+        )
     if health.generate_outcome:
         lines.append(f"- Generate step outcome: `{health.generate_outcome}`")
     if health.fix_outcome:
@@ -284,6 +356,15 @@ def render_health_markdown(health: FeedHealth, *, heading: str) -> str:
             ),
             "",
         ]
+    regressions = [a for a in health.quality_alerts if a.get("kind") != "stale"]
+    if regressions:
+        lines += [
+            "### Quality regressions (vs previous run)",
+            *_bullets(
+                [f"{a['file']}: {a.get('kind')} -- {a.get('detail')}" for a in regressions]
+            ),
+            "",
+        ]
     if health.stale:
         lines += [
             "### Stale feeds (summary only, no issue)",
@@ -291,7 +372,7 @@ def render_health_markdown(health: FeedHealth, *, heading: str) -> str:
             "",
         ]
     if not health.needs_issue:
-        lines += ["No failed, missing or invalid feeds this run. ✅", ""]
+        lines += ["No failed, missing, invalid or regressed feeds this run. ✅", ""]
     return "\n".join(lines)
 
 
@@ -398,6 +479,7 @@ def _cmd_summary(args: argparse.Namespace) -> int:
         feeds_dir=args.feeds_dir,
         failed_file=args.failed_file,
         invalid_report=args.invalid_report,
+        stats_file=args.stats_file,
         stale_days=args.stale_days,
         audit_outcome=args.audit_outcome,
         generate_outcome=args.generate_outcome,
@@ -453,6 +535,8 @@ def main(argv: list[str] | None = None) -> int:
     summary.add_argument("--feeds-dir", type=Path, default=Path("feeds"))
     summary.add_argument("--failed-file", type=Path, default=Path("logs/failed_feeds.txt"))
     summary.add_argument("--invalid-report", type=Path, default=Path("logs/invalid_feeds.json"))
+    summary.add_argument("--stats-file", type=Path, default=None,
+                         help="feed-stats.json (default: <feeds-dir>/feed-stats.json)")
     summary.add_argument("--stale-days", type=int, default=DEFAULT_STALE_DAYS)
     summary.add_argument("--audit-outcome", default="")
     summary.add_argument("--generate-outcome", default="")

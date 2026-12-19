@@ -434,6 +434,12 @@ class GenerationEngine:
                     in {"movies", "episodes", "series", "cinema", "torrents", "releases"}
                     else "source"
                 ),
+                # Article feeds carry the previous enriched body forward
+                # (body cache); streaming bodies are rebuilt by the TMDb
+                # enricher's own idempotency guards and must not freeze.
+                body_mode=(
+                    site.resolved_body if site.enrichment_mode == "article" else None
+                ),
             )
             self._remove_legacy_sidecar_outputs(output_path)
             logger.info("site.done", site=site.name, items=len(items))
