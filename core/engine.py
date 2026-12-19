@@ -759,7 +759,7 @@ class GenerationEngine:
         require_listing_markers: bool = True,
     ):
         last_error: Exception | None = None
-        fetch_method = method or site.method
+        fetch_method = method or site.profile.fetch_method
         for url in urls:
             try:
                 return await fetcher.fetch(
@@ -841,7 +841,7 @@ class GenerationEngine:
         fetcher: Fetcher,
     ) -> list[ParsedItem]:
         enriched_items: list[ParsedItem] = []
-        detail_method = site.detail_method or site.method
+        detail_method = site.detail_method or site.profile.fetch_method
 
         for item in items:
             title = item.title
@@ -1081,9 +1081,12 @@ class GenerationEngine:
 
     @staticmethod
     def _candidate_fetch_methods(site: SiteConfig) -> list[str]:
+        # The resolved fetch profile decides the preference: an SSR
+        # listing (fetch: ssr) tries http first, and Playwright stays
+        # in the order as the fallback -- a chain, not a hard switch.
         methods: list[str] = []
         seen: set[str] = set()
-        for method in (site.method, *FETCH_METHOD_ORDER):
+        for method in (site.profile.fetch_method, *FETCH_METHOD_ORDER):
             if method in seen:
                 continue
             seen.add(method)

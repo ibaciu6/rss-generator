@@ -4,13 +4,15 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import random
 import re
+import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from html import escape, unescape
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import quote, unquote, urljoin, urlsplit
 
 import httpx
 from bs4 import BeautifulSoup
@@ -275,6 +277,29 @@ class ArticleEnrichConfig:
     # Legacy spelling of body_mode="excerpt", kept for existing callers.
     excerpt_only: bool = False
 
+    # Primary body source when fetching: None = the article page;
+    # "wp-rest" = the publisher's WordPress REST API first (see
+    # core.config.BODY_SOURCES), article page as fallback.
+    body_source: str | None = None
+
+    # The site's own origin, sent as Referer on article fetches (the
+    # way following a link from the listing would) and used as the
+    # WP REST base. None derives it from each item link.
+    site_origin: str | None = None
+
+    # Shared unified fetcher (generate's Fetcher chain: browser
+    # headers, pacing/jitter, retry, cloudscraper -> Playwright
+    # fallback, one session for the run). enrich_feeds supplies one
+    # for the whole run; None keeps the legacy bare-client path for
+    # direct callers and tests.
+    article_fetcher: object | None = None
+
+    # Cap on Playwright article fetches per feed. The browser is the
+    # expensive strategy and a challenged host will challenge every
+    # item; three rendered pages prove the route, the rest keep the
+    # excerpt until the next run instead of burning the CI budget.
+    playwright_budget: int = 3
+
     def __post_init__(self) -> None:
         if self.excerpt_only and self.body_mode == "article":
             self.body_mode = "excerpt"
@@ -363,7 +388,209 @@ def _sanitise_existing_description(item: ET.Element) -> bool:
     return changed
 
 
-async def _fetch_with_cloudscraper(url: str, timeout: float) -> str | None:
+# ---------------------------------------------------------------------------
+# Unified article fetching (Phase 3)
+#
+# Article enrichment used to fetch with a bare httpx client: no browser
+# headers, no pacing, no retry, no session, and cloudscraper only when a
+# site declared detail_method (none did). Generation had the real chain
+# all along (scraper.fetcher.Fetcher). The measured cost: razvanbb,
+# hoinaru and computerblog fetched 200 in CI and still enriched 0 items
+# -- the page a bare python-httpx client gets from a datacenter address
+# is not the article. ArticleFetcher is the one shared instance enrich
+# runs with: same chain, same headers/pacing/retry/session as generate,
+# a Referer from the site's own origin, and a per-feed cap on the
+# Playwright strategy. A challenge page is rejected by the validator so
+# the chain escalates; if every strategy is challenged the item keeps
+# its excerpt -- nothing here solves a CAPTCHA or crosses a paywall.
+# ---------------------------------------------------------------------------
+
+# Minimum gap between article fetches to one host, on top of the
+# Fetcher's own per-strategy jitter.
+_HOST_PACING_SECONDS = 1.0
+
+
+class ArticleFetcher:
+    """Generate's Fetcher chain, shared across one enrich run.
+
+    Playwright is capped twice: per feed by the caller
+    (``playwright_budget``) and per run here, so a fleet of challenged
+    hosts cannot spend the whole CI budget launching browsers. A
+    failed fetch with the browser allowed also spends from the cap:
+    the chain only fails after the browser strategy ran (or was
+    unavailable), and a challenged host challenges every item.
+    """
+
+    def __init__(
+        self, fetcher=None, *, timeout: float = 20.0,
+        playwright_total_budget: int = 12,
+    ):
+        if fetcher is None:
+            from scraper.fetcher import Fetcher
+
+            fetcher = Fetcher(timeout=timeout)
+        self._fetcher = fetcher
+        self._last_fetch_at: dict[str, float] = {}
+        self._playwright_left = max(0, playwright_total_budget)
+
+    async def close(self) -> None:
+        await self._fetcher.close()
+
+    async def fetch(
+        self,
+        url: str,
+        *,
+        method: str = "http",
+        referer: str | None = None,
+        allow_playwright: bool = True,
+    ) -> tuple[str, str] | None:
+        """(content, strategy) or None when every strategy failed.
+
+        A bot-challenge 200 is a failure here, not a page: the
+        validator raises so the next strategy runs, and a challenge
+        from the last strategy returns None (keep the excerpt).
+        """
+        host = urlsplit(url).netloc.lower()
+        wait = self._last_fetch_at.get(host, 0.0) + _HOST_PACING_SECONDS - time.monotonic()
+        if wait > 0:
+            await asyncio.sleep(wait + random.uniform(0, 0.5))
+
+        def _validator(result) -> None:
+            if looks_like_challenge(result.content):
+                raise ValueError("bot-challenge interstitial")
+
+        browser_allowed = allow_playwright and self._playwright_left > 0
+        try:
+            result = await self._fetcher.fetch(
+                url,
+                method=method if method in {"http", "cloudscraper", "playwright"} else "http",
+                validator=_validator,
+                referer=referer,
+                allow_playwright=browser_allowed,
+            )
+        except Exception as exc:
+            if browser_allowed:
+                self._playwright_left -= 1
+            logger.warning(
+                "enrich.fetch_failed", url=url[:120], reason=_reason(exc)
+            )
+            return None
+        finally:
+            self._last_fetch_at[host] = time.monotonic()
+        if browser_allowed and result.strategy == "playwright":
+            self._playwright_left -= 1
+        if result.status_code != 200 or not result.content:
+            logger.warning(
+                "enrich.fetch_status", url=url[:120], status=result.status_code
+            )
+            return None
+        return result.content, result.strategy or method
+
+
+def _origin_of(url: str) -> str:
+    parts = urlsplit(url)
+    return f"{parts.scheme}://{parts.netloc}/" if parts.scheme and parts.netloc else ""
+
+
+def _wp_rest_url(site_origin: str, article_url: str) -> str | None:
+    """The WP REST slug lookup for an article URL, or None.
+
+    The slug is the last path segment (``.../claudia-vs-gemini/`` and
+    ``.../dan/epson-....html`` both reduce to it). A root URL has no
+    slug and no post to look up.
+    """
+    slug = urlsplit(article_url).path.rstrip("/").rsplit("/", 1)[-1]
+    slug = unquote(slug).removesuffix(".html").removesuffix(".htm")
+    if not slug or not site_origin:
+        return None
+    base = site_origin if site_origin.endswith("/") else site_origin + "/"
+    return (
+        f"{base}wp-json/wp/v2/posts?slug={quote(slug)}"
+        "&_embed=wp:featuredmedia"
+        "&_fields=link,content,_links"
+    )
+
+
+def _same_article(rest_link: str, article_url: str) -> bool:
+    """True when the REST post is the item's article, not a slug twin.
+
+    Host may differ by a leading ``www.`` (feedburner-fronted sites
+    link the bare host, REST answers with www); the path must match.
+    """
+    a, b = urlsplit(rest_link), urlsplit(article_url)
+    host_a = a.netloc.lower().removeprefix("www.")
+    host_b = b.netloc.lower().removeprefix("www.")
+    return host_a == host_b and a.path.rstrip("/") == b.path.rstrip("/")
+
+
+def parse_wp_rest_body(payload: str, article_url: str) -> tuple[str, str | None] | None:
+    """(body_html, featured_image) from a WP REST slug response.
+
+    None when the payload is not a post list, the post is not this
+    article, the content is password-protected, or the body is empty.
+    The body still goes through removals/sanitiser/cap downstream,
+    exactly like an extracted one.
+    """
+    try:
+        data = json.loads(payload)
+    except (ValueError, TypeError):
+        return None
+    if not isinstance(data, list) or not data or not isinstance(data[0], dict):
+        return None
+    post = data[0]
+    if not _same_article(str(post.get("link") or ""), article_url):
+        return None
+    content = post.get("content") or {}
+    if content.get("protected"):
+        return None
+    body = content.get("rendered") or ""
+    if not body.strip():
+        return None
+    featured = None
+    embedded = (post.get("_embedded") or {}).get("wp:featuredmedia") or []
+    if embedded and isinstance(embedded[0], dict):
+        featured = embedded[0].get("source_url") or None
+    return body, featured
+
+
+# Lazy video embeds that ship as a button plus the real iframe escaped
+# into a data attribute (gabriel-ursan's `.incorporare`): without JS
+# the reader gets a dead "load this content" button and no video.
+_LAZY_EMBED_ATTRS = ("data-incorporare", "data-embed", "data-lazy-embed")
+_LAZY_IFRAME_SRC_RE = re.compile(
+    r'<iframe[^>]+src=["\'](https://(?:www\.)?youtube(?:-nocookie)?\.com/embed/[^"\']+)',
+    re.IGNORECASE,
+)
+
+
+def unwrap_lazy_embeds(html: str) -> str:
+    """Replace lazy-embed placeholders with the iframe they carry.
+
+    Only a YouTube embed URL is unwrapped, and the result still passes
+    the sanitiser (which sandboxes iframes and allowlists hosts), so
+    this cannot smuggle arbitrary markup into the feed.
+    """
+    if "data-" not in html:
+        return html
+    soup = BeautifulSoup(html, "html.parser")
+    changed = False
+    for attr in _LAZY_EMBED_ATTRS:
+        for el in soup.select(f"[{attr}]"):
+            match = _LAZY_IFRAME_SRC_RE.search(unescape(el.get(attr) or ""))
+            if not match:
+                continue
+            iframe = soup.new_tag(
+                "iframe", src=match.group(1), title="YouTube video",
+                loading="lazy", allowfullscreen="",
+            )
+            el.replace_with(iframe)
+            changed = True
+    return str(soup) if changed else html
+
+
+async def _fetch_with_cloudscraper(
+    url: str, timeout: float, referer: str | None = None
+) -> str | None:
     """Fetch an article page through cloudscraper.
 
     Some article hosts sit behind a Cloudflare interstitial that answers the
@@ -384,6 +611,10 @@ async def _fetch_with_cloudscraper(url: str, timeout: float) -> str | None:
         proxy = (os.environ.get("RSS_GENERATOR_PROXY_URL") or "").strip()
         if proxy:
             session.proxies = {"http": proxy, "https": proxy}
+        from scraper.fetcher import Fetcher
+
+        for key, value in Fetcher._headers_for(url, referer).items():
+            session.headers[key] = value
         return session.get(url, timeout=timeout)
 
     try:
@@ -399,6 +630,7 @@ async def _fetch_article_page(
     client: httpx.AsyncClient | None = None,
     timeout: float = 15.0,
     method: str = "http",
+    referer: str | None = None,
 ) -> str | None:
     """Fetch an article page and return the HTML content.
 
@@ -413,7 +645,7 @@ async def _fetch_article_page(
         HTML content string or None if fetch failed
     """
     if method == "cloudscraper":
-        return await _fetch_with_cloudscraper(url, timeout)
+        return await _fetch_with_cloudscraper(url, timeout, referer=referer)
 
     if client is None:
         # `httpx.get` is synchronous: awaiting it raises TypeError, which the
@@ -429,7 +661,11 @@ async def _fetch_article_page(
                 trust_env=False,
                 **_proxy_kwargs(),
             ) as one_shot:
-                resp = await one_shot.get(url)
+                from scraper.fetcher import Fetcher
+
+                resp = await one_shot.get(
+                    url, headers=Fetcher._headers_for(url, referer)
+                )
         except Exception as exc:
             logger.warning(
                 "enrich.fetch_failed", url=url[:120], reason=_reason(exc)
@@ -438,7 +674,12 @@ async def _fetch_article_page(
         return _page_or_report(resp, url)
 
     try:
-        resp = await client.get(url, timeout=timeout, follow_redirects=True)
+        from scraper.fetcher import Fetcher
+
+        resp = await client.get(
+            url, timeout=timeout, follow_redirects=True,
+            headers=Fetcher._headers_for(url, referer),
+        )
     except Exception as exc:
         logger.warning("enrich.fetch_failed", url=url[:120], reason=_reason(exc))
         return None
@@ -695,6 +936,12 @@ async def enrich_article_feed(
         # causes because it is the one a reader would have to see the defect to
         # notice: the item is not a stub, it is the wrong content.
         "chrome_only": 0,
+        # Phase 3 fetch provenance: browser-strategy fetches spent
+        # (capped per feed) and bodies read from WP REST instead of
+        # the article page. Published in feed-stats.json so the SSR/
+        # unified-fetcher A/B is visible per feed in CI.
+        "fetch_playwright": 0,
+        "wp_rest_success": 0,
     }
     changed = False
 
@@ -709,6 +956,43 @@ async def enrich_article_feed(
     if channel is None:
         stats["errors"] = 1
         return False, stats
+
+    playwright_left = [max(0, config.playwright_budget)]
+
+    async def fetch_one(
+        target: str, *, referer: str | None, allow_playwright: bool = True
+    ) -> str | None:
+        """One fetch through the unified chain when enrich supplied
+        it, else the legacy client path. Playwright spends from the
+        per-feed budget only when the browser strategy actually ran."""
+        if config.article_fetcher is not None:
+            result = await config.article_fetcher.fetch(  # type: ignore[attr-defined]
+                target,
+                method=config.fetch_method,
+                referer=referer,
+                allow_playwright=allow_playwright and playwright_left[0] > 0,
+            )
+            if result is None:
+                if allow_playwright and playwright_left[0] > 0:
+                    # The chain failed with the browser allowed, so
+                    # the browser strategy ran (or was unavailable):
+                    # spend the budget either way, or a challenged
+                    # host launches a browser for every item.
+                    playwright_left[0] -= 1
+                    stats["fetch_playwright"] += 1
+                return None
+            content, strategy = result
+            if strategy == "playwright":
+                playwright_left[0] -= 1
+                stats["fetch_playwright"] += 1
+            return content
+        return await _fetch_article_page(
+            target,
+            client=client,
+            timeout=config.fetch_timeout,
+            method=config.fetch_method,
+            referer=referer,
+        )
 
     for item in channel.findall("item"):
         stats["items"] += 1
@@ -778,47 +1062,63 @@ async def enrich_article_feed(
                 stats["skipped"] += 1
                 continue
 
-        # Fetch the article page
+        # Fetch the body. WP REST first where the site declares it
+        # (body_source: wp-rest): content.rendered is the article
+        # without theme chrome, and the API path is not the page that
+        # challenges the CI address. The article page -- unified
+        # Fetcher chain, or the legacy client for direct callers -- is
+        # the fallback either way. fetch_attempts counts items that
+        # needed a fetch, not individual requests.
         stats["fetch_attempts"] += 1
-        html = await _fetch_article_page(
-            url,
-            client=client,
-            timeout=config.fetch_timeout,
-            method=config.fetch_method,
-        )
-        if not html:
-            stats["skipped"] += 1
-            stats["fetch_failed"] += 1
-            if _keep_carried_body(item, stats):
-                changed = True
-            else:
-                _set_stamp(item, "fetch")
-                stats["kept_excerpt"] += 1
-            continue
+        origin = config.site_origin or _origin_of(url)
+        html: str | None = None
+        article_html: str | None = None
+        rest_featured: str | None = None
+        if config.body_source == "wp-rest":
+            rest_url = _wp_rest_url(origin, url)
+            if rest_url:
+                payload = await fetch_one(
+                    rest_url, referer=origin, allow_playwright=False
+                )
+                parsed = parse_wp_rest_body(payload, url) if payload else None
+                if parsed and visible_text_length(parsed[0]) >= MIN_BODY_TEXT:
+                    article_html, rest_featured = parsed
+                    stats["wp_rest_success"] += 1
+        if article_html is None:
+            html = await fetch_one(url, referer=origin)
+            if not html:
+                stats["skipped"] += 1
+                stats["fetch_failed"] += 1
+                if _keep_carried_body(item, stats):
+                    changed = True
+                else:
+                    _set_stamp(item, "fetch")
+                    stats["kept_excerpt"] += 1
+                continue
+            # A bot-challenge page is a 200-OK response that is not
+            # the article. MIN_BODY_TEXT cannot catch it: the
+            # Cloudflare interstitial carries a spinner, keyframes and
+            # several sentences, so it sails past the emptiness check
+            # and overwrites a perfectly good RSS excerpt (hoinaru and
+            # razvanbb served nothing but "One moment, please..." for
+            # 15 items). The unified fetcher already rejects these in
+            # its validator; this guards the legacy client path.
+            if looks_like_challenge(html):
+                stats["skipped"] += 1
+                stats["challenge"] += 1
+                if _keep_carried_body(item, stats):
+                    changed = True
+                else:
+                    _set_stamp(item, "fetch")
+                    stats["kept_excerpt"] += 1
+                continue
+            # Extract main content with ad removal
+            article_html = extract_main_content(
+                html,
+                article_selectors=config.content_selectors or None,
+                max_length=config.max_content_length,
+            )
         stats["fetch_success"] += 1
-
-        # A bot-challenge page is a 200-OK response that is not the article.
-        # MIN_BODY_TEXT cannot catch it: the Cloudflare interstitial carries a
-        # spinner, keyframes and several sentences, so it sails past the
-        # emptiness check and overwrites a perfectly good RSS excerpt (hoinaru
-        # and razvanbb served nothing but "One moment, please..." for 15 items).
-        # Refuse it before extraction so the feed keeps what it already had.
-        if looks_like_challenge(html):
-            stats["skipped"] += 1
-            stats["challenge"] += 1
-            if _keep_carried_body(item, stats):
-                changed = True
-            else:
-                _set_stamp(item, "fetch")
-                stats["kept_excerpt"] += 1
-            continue
-
-        # Extract main content with ad removal
-        article_html = extract_main_content(
-            html,
-            article_selectors=config.content_selectors or None,
-            max_length=config.max_content_length,
-        )
 
         # Apply ad removal
         cleaned_html = remove_ads_and_boilerplate(
@@ -833,6 +1133,10 @@ async def enrich_article_feed(
 
         # Remove placeholder SVGs
         cleaned_html = remove_placeholder_svgs(cleaned_html)
+
+        # Lazy video placeholders (button + escaped iframe in a data
+        # attribute) become the iframe itself; sanitiser sandboxes it.
+        cleaned_html = unwrap_lazy_embeds(cleaned_html)
 
         # Apply the named removal modules. These target chrome that CSS
         # selectors cannot: comment sections, the Akismet notice, sponsor
@@ -872,7 +1176,9 @@ async def enrich_article_feed(
 
         # Add featured image if configured
         if config.add_featured_image:
-            featured_img = extract_featured_image(html)
+            featured_img = rest_featured or (
+                extract_featured_image(html) if html else None
+            )
             if featured_img and not body_contains_image(cleaned_html, featured_img):
                 new_parts.append(_build_featured_image_tag(featured_img))
 
@@ -938,7 +1244,7 @@ async def enrich_article_feed(
             # fills a missing one.
             creator = item.find(f"{{{DC_NS}}}creator")
             if creator is None or not (creator.text or "").strip():
-                author = extract_author(html)
+                author = extract_author(html) if html else None
                 if author:
                     if creator is None:
                         creator = ET.SubElement(item, f"{{{DC_NS}}}creator")

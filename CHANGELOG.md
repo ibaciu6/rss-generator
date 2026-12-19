@@ -1,3 +1,36 @@
+# [2026-12-19] - Modules Phase 3: SSR listings, unified fetcher, WP REST bodies, reddit off
+
+- **SSR fetch profile:** fsonline (x2), filmehd (x2), serialeonline
+  (x2) and hydrahd were measured complete on a plain GET (30/30,
+  40/40, 24 items with posters), so they declare `fetch: ssr` +
+  `method: http`: http first, cloudscraper/Playwright still the chain
+  fallback. The resolved profile carries the fetch axis
+  (`core/profiles.py`); `fetch: ssr` with `method: playwright` is a
+  config error. CI A/B is via publish + `feed-stats.json`/health.
+- **Unified article fetcher:** enrichment now shares generate's
+  `Fetcher` chain (browser headers, pacing/jitter, retry, session,
+  Referer from the site origin, cloudscraper -> Playwright fallback
+  capped at 3 browser fetches per feed) instead of a bare httpx
+  client. A challenge page escalates the chain and otherwise keeps
+  the excerpt; no CAPTCHA/paywall bypass. `fetch_playwright` is
+  counted per feed in `feed-stats.json`.
+- **Five broken extractions:** razvanbb, hoinaru, computerblog and
+  schneier read the body from the publisher's WP REST API
+  (`body_source: wp-rest`, slug lookup, link verified, article page +
+  selector as fallback); computerblog also gained the
+  `detail_article_selector: .post-content` it never had. gabriel-ursan's
+  selector was already right (its 996-char median is the post minus a
+  704-char promo); its lazy YouTube placeholder now unwraps to the
+  real iframe. A rotted `detail_article_selector` (matches nothing)
+  falls back to the generic ladder instead of cleaning the whole page.
+- **reddit-scenereleases disabled:** `.rss` answers 404 (newest item
+  32d stale) and reddit.com/robots.txt disallows all crawling; the
+  only legitimate route is the official OAuth API, which needs an
+  app registration the pipeline does not have. `enabled: false` with
+  the reason in config; enrich/fix/reader now skip disabled sites'
+  stale files and the publish orphan sweep removes the feed.
+  GUIDs unchanged everywhere else.
+
 # [2026-12-19] - Modules Phase 2: profile registry, preservation gate
 
 - **One profile registry** (`core/profiles.py`): category/kind/folder

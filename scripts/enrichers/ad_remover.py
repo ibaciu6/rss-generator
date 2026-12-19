@@ -306,6 +306,72 @@ def _candidate_yield(el: Tag) -> int:
     return _visible_text(_truncate_at_footer(probe.decode_contents()))
 
 
+# Generic article containers, tried when a site declares no selector --
+# and, since Phase 3, when its declared selector has rotted and
+# matches nothing at all. Before that, a rotted selector fell back to
+# cleaning the whole page, which is how the original chrome defect
+# returned silently after a redesign. A selector that still matches
+# is trusted however short the post: schneier's short posts are real
+# articles whose comments outweigh them in #content, and the
+# enricher's MIN_BODY_TEXT gate already decides publish-vs-excerpt.
+GENERIC_ARTICLE_SELECTORS = [
+    "article",
+    ".article-content",
+    ".post-content",
+    ".entry-content",
+    ".content",
+    "#content",
+    ".main-content",
+    ".blog-post-content",
+    ".post-body",
+    ".article-body",
+    ".the-content",
+    ".postText",
+    ".txt",
+    ".article-text",
+    ".article",
+    "[itemprop='articleBody']",
+]
+
+def _best_candidate(soup, selectors) -> tuple[int, int, Tag] | None:
+    """The candidate that holds the prose, ranked by yield.
+
+    `elements[0]` is wrong whenever a page has several elements a
+    selector fits: hackread's 13 `<article>` tags are sidebar and
+    related-post cards of ~290 characters each, while `.entry-content`
+    holds the 3,833-character article. Taking the first match returned
+    the card, `.entry-content` was never reached, and every item stayed
+    a 68-character excerpt.
+
+    Ranked on what each candidate *yields* -- ad selectors applied,
+    footer truncated, visible text counted -- because every one of
+    those steps can empty a candidate that looks large going in. Two
+    separate mistakes came from ranking on the raw subtree:
+
+      apador-ch, raw text. `.content` is the theme's outer wrapper and
+        scored 9,348 against the article's 8,795 on the strength of a
+        "Citeste si" related-posts block, then truncated to 464 chars.
+      apador-ch, post-truncation. Same winner, still wrong: the ad
+        selectors then removed the article out of it and left the
+        related posts, which is worse than what it replaced.
+
+    So the probe runs the same pipeline the winner will. Selector
+    order breaks ties, so a page whose first-choice selector is also
+    its largest is unaffected.
+    """
+    best: tuple[int, int, Tag] | None = None
+    for order, selector in enumerate(selectors):
+        try:
+            elements = soup.select(selector)
+        except Exception:
+            continue
+        for el in elements:
+            weight = _candidate_yield(el)
+            if best is None or weight > best[0]:
+                best = (weight, order, el)
+    return best
+
+
 def extract_main_content(
     html: str,
     article_selectors: list[str] | None = None,
@@ -323,61 +389,11 @@ def extract_main_content(
     """
     soup = BeautifulSoup(html, "html.parser")
 
-    # Common selectors for article content
-    default_article_selectors = article_selectors or [
-        "article",
-        ".article-content",
-        ".post-content",
-        ".entry-content",
-        ".content",
-        "#content",
-        ".main-content",
-        ".blog-post-content",
-        ".post-body",
-        ".article-body",
-        ".the-content",
-        ".postText",
-        ".txt",
-        ".article-text",
-        ".article",
-        "[itemprop='articleBody']",
-    ]
-
-    best: tuple[int, int, Tag] | None = None
-    for order, selector in enumerate(default_article_selectors):
-        try:
-            elements = soup.select(selector)
-        except Exception:
-            continue
-        if not elements:
-            continue
-        # The candidate that holds the prose, not the first that matched.
-        # `elements[0]` is wrong whenever a page has several elements a
-        # selector fits: hackread's 13 `<article>` tags are sidebar and
-        # related-post cards of ~290 characters each, while `.entry-content`
-        # holds the 3,833-character article. Taking the first match returned
-        # the card, `.entry-content` was never reached, and every item stayed
-        # a 68-character excerpt.
-        #
-        # Ranked on what each candidate *yields* -- ad selectors applied,
-        # footer truncated, visible text counted -- because every one of those
-        # steps can empty a candidate that looks large going in. Two separate
-        # mistakes came from ranking on the raw subtree:
-        #
-        #   apador-ch, raw text. `.content` is the theme's outer wrapper and
-        #     scored 9,348 against the article's 8,795 on the strength of a
-        #     "Citeste si" related-posts block, then truncated to 464 chars.
-        #   apador-ch, post-truncation. Same winner, still wrong: the ad
-        #     selectors then removed the article out of it and left the
-        #     related posts, which is worse than what it replaced.
-        #
-        # So the probe runs the same pipeline the winner will. Selector order
-        # breaks ties, so a page whose first-choice selector is also its
-        # largest is unaffected.
-        for el in elements:
-            weight = _candidate_yield(el)
-            if best is None or weight > best[0]:
-                best = (weight, order, el)
+    best = _best_candidate(soup, article_selectors or GENERIC_ARTICLE_SELECTORS)
+    if article_selectors and best is None:
+        # The declared selector rotted (site redesign): generic ladder
+        # instead of cleaning the whole page.
+        best = _best_candidate(soup, GENERIC_ARTICLE_SELECTORS)
 
     if best is not None:
         content = best[2]

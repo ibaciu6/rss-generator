@@ -42,7 +42,11 @@ sites:
   fsonline-episoade:
     display_name: Fsonline episodes
     url: https://www3.fsonline.app/episoade/
-    method: playwright
+    # SSR listing (measured 2026-12-19): complete listing HTML on a
+    # plain GET, parsed equivalent to the browser DOM. http first;
+    # cloudscraper/Playwright remain the chain fallback.
+    method: http
+    fetch: ssr
     required_content_marker_groups:
     - - item se
       - ep-title
@@ -71,7 +75,11 @@ sites:
   fsonline-film:
     display_name: FSOnline
     url: https://www3.fsonline.app/film/
-    method: playwright
+    # SSR listing (measured 2026-12-19): complete listing HTML on a
+    # plain GET, parsed equivalent to the browser DOM. http first;
+    # cloudscraper/Playwright remain the chain fallback.
+    method: http
+    fetch: ssr
     required_content_marker_groups:
     - - item movies
     - - article
@@ -96,7 +104,11 @@ sites:
   filmehd-cc-filme:
     display_name: FilmeHD.cc
     url: https://filmehd.cc/filme/
-    method: playwright
+    # SSR listing (measured 2026-12-19): complete listing HTML on a
+    # plain GET, parsed equivalent to the browser DOM. http first;
+    # cloudscraper/Playwright remain the chain fallback.
+    method: http
+    fetch: ssr
     required_content_marker_groups:
     - - flw-item
       - film-name
@@ -131,7 +143,11 @@ sites:
   filmehd-cc-seriale:
     display_name: FilmeHD.cc Episodes
     url: https://filmehd.cc/seriale/
-    method: playwright
+    # SSR listing (measured 2026-12-19): complete listing HTML on a
+    # plain GET, parsed equivalent to the browser DOM. http first;
+    # cloudscraper/Playwright remain the chain fallback.
+    method: http
+    fetch: ssr
     required_content_marker_groups:
     - - flw-item
       - film-name
@@ -158,7 +174,11 @@ sites:
   serialeonline-movies:
     display_name: SerialeOnline.live
     url: https://serialeonline.live/filme/
-    method: playwright
+    # SSR listing (measured 2026-12-19): complete listing HTML on a
+    # plain GET, parsed equivalent to the browser DOM. http first;
+    # cloudscraper/Playwright remain the chain fallback.
+    method: http
+    fetch: ssr
     required_content_marker_groups:
     - - flw-item
       - film-name
@@ -193,7 +213,11 @@ sites:
   serialeonline-episodes:
     display_name: SerialeOnline.live Episodes
     url: https://serialeonline.live/seriale/
-    method: playwright
+    # SSR listing (measured 2026-12-19): complete listing HTML on a
+    # plain GET, parsed equivalent to the browser DOM. http first;
+    # cloudscraper/Playwright remain the chain fallback.
+    method: http
+    fetch: ssr
     required_content_marker_groups:
     - - flw-item
       - film-name
@@ -248,7 +272,11 @@ sites:
   hydrahd-movies:
     display_name: HydraHD
     url: https://hydrahd.com/movies
-    method: playwright
+    # SSR listing (measured 2026-12-19): complete listing HTML on a
+    # plain GET, parsed equivalent to the browser DOM. http first;
+    # cloudscraper/Playwright remain the chain fallback.
+    method: http
+    fetch: ssr
     required_content_marker_groups:
     - - browse-grid
       - figured
@@ -271,6 +299,15 @@ sites:
     max_items: 24
     language: en
   reddit-scenereleases:
+    # DISABLED 2026-12-19: the .rss endpoint answers 404 (newest
+    # published item 32d stale) and reddit.com/robots.txt is
+    # `User-agent: * / Disallow: /`. The only legitimate route left is
+    # the official OAuth API under Reddit's terms, which needs an app
+    # registration this pipeline does not have; scraping around the
+    # robots rule is not an option. Re-enable only with an official
+    # API credential. The publish orphan sweep removes the stale
+    # feed file; index/OPML/reader already exclude disabled sites.
+    enabled: false
     display_name: r/SceneReleases
     url: https://www.reddit.com/r/SceneReleases/.rss
     fallback_urls:
@@ -676,6 +713,9 @@ sites:
     # won and the feed published readers' replies instead of the article.
     # `article.post` scopes extraction to the post body itself.
     detail_article_selector: article.post
+    # Body from the publisher's WP REST API (content.rendered: the post
+    # without the comment thread); article page + selector is fallback.
+    body_source: wp-rest
   thehackernews:
     display_name: The Hacker News
     url: https://thehackernews.com/feeds/posts/default
@@ -726,6 +766,11 @@ sites:
     kind: article
     language: ro
     max_items: 30
+    # Was selector-less: the generic ladder took the whole page (62
+    # gallery/sidebar images) and CI kept 15/15 items on the excerpt.
+    # .post-content is the article; WP REST is the primary body source.
+    detail_article_selector: .post-content
+    body_source: wp-rest
     removals:
     - cosmetic-filters
     - head-meta
@@ -1041,6 +1086,7 @@ sites:
     language: ro
     max_items: 20
     detail_article_selector: div.w-post-elm.post_content
+    body_source: wp-rest
     ad_selectors:
     - .ad
     - .ad-container
@@ -1099,6 +1145,7 @@ sites:
     language: ro
     max_items: 20
     detail_article_selector: .post-content
+    body_source: wp-rest
     removals:
     - cosmetic-filters
     - comments

@@ -301,6 +301,20 @@ order depends on the requested method:
 | `playwright` | playwright → http → cloudscraper |
 
 If Playwright isn't importable it is stripped from the chain.
+`allow_playwright=False` strips it too (article enrichment caps browser
+fetches per feed), and `referer=` sends a Referer header / navigation
+referer. `FetchResult.strategy` names the strategy that answered.
+
+**SSR listings (`fetch: ssr`, Phase 3).** Seven listings measured complete
+on a plain GET on 2026-12-19 -- fsonline x2 (30 items each),
+filmehd/serialeonline x2 (40 each), hydrahd (24), all with posters --
+declare `fetch: ssr` + `method: http` in `sites.yaml`. The resolved
+profile (`profile.fetch_profile`/`fetch_method`) makes http the
+preference; cloudscraper and Playwright remain in the chain, so a site
+that starts challenging plain HTTP still generates, just slower. It is
+a preference, never a hard switch, and `fetch: ssr` alongside
+`method: playwright` is a config error. Whether http actually wins in
+CI is read off the publish run + `feed-stats.json`/health, not assumed.
 
 **The `validator` callback is what drives escalation.** If a strategy returns 200
 but the content fails validation (Cloudflare interstitial, missing listing
@@ -400,8 +414,9 @@ One registry decides what a feed runs. A `category` names exactly one
 section, poster pinning/width, play/torrent links, first-seen pubDate);
 `SiteConfig.profile` resolves it **once** with per-site overrides
 (`enhance_mode`, `content_modules`, `postprocess`, `player_servers`,
-`folder`, `body`) winning over the category profile, capability
-defaults (`body: syndicated`/`excerpt`, `kind`) next, global defaults
+`folder`, `body`, `fetch`) winning over the category profile, capability
+defaults (`body: syndicated`/`excerpt`, `kind`, the SSR fetch profile)
+next, global defaults
 last. The three axes are separate: `folder` (reader/index grouping,
 defaults from the category), `kind` (`movie`/`series`/`article`/
 `release`, required and validated), and `category` (display-only
@@ -816,9 +831,37 @@ is nothing to gain from the fetch at any address. The source byline
 generation carries the previous byline forward when the source is silent, so
 switching a feed to syndicated does not regress its authors.
 
+**Article fetches use generate's chain (Phase 3).** Enrichment shares one
+`ArticleFetcher` for the run -- `scraper.fetcher.Fetcher` with browser
+headers, pacing/jitter, tenacity retry, one session, a Referer from the
+site's own origin, and cloudscraper -> Playwright fallback capped at 3
+browser fetches per feed (`ArticleEnrichConfig.playwright_budget`).
+Before this it was a bare httpx client, and razvanbb/hoinaru/computerblog
+fetched 200 in CI while enriching 0 items: the page a `python-httpx`
+client gets from a datacenter address is not the article. A challenge
+200 is rejected by the chain validator so the next strategy runs; if
+every strategy is challenged the item keeps its excerpt. Nothing solves
+a CAPTCHA or crosses a paywall. Body-cache stamps are respected exactly
+as before -- only new/changed/expired items fetch at all.
+
+**`body_source: wp-rest` reads the publisher's WordPress API first.**
+razvanbb, hoinaru, computerblog and schneier declare it: the slug lookup
+(`/wp-json/wp/v2/posts?slug=...&_embed=wp:featuredmedia`) returns
+`content.rendered` -- the post without theme chrome, comments or
+related blocks -- with the featured image embedded. The returned
+`link` must match the item (www-insensitive) and protected/empty
+content is refused; any failure falls back to the article page +
+`detail_article_selector`, and removals/sanitiser/cap apply identically.
+computerblog also gained `detail_article_selector: .post-content` (it
+had none, so the ladder took the whole page). gabriel-ursan's selector
+was already correct -- its short median is the post minus a 704-char
+promo -- and its lazy YouTube placeholder (`data-incorporare`) now
+unwraps to the real iframe, which the sanitiser sandboxes.
+
 **Per-feed quality stats** land in the committed `feeds/feed-stats.json`
 (items, body median, image/author %, newest age, fetch
-attempts/success/reused/syndicated-skipped), written by the enrich step with
+attempts/success/reused/syndicated-skipped, plus Phase 3 provenance:
+`fetch_playwright`, `wp_rest_success`), written by the enrich step with
 regression alerts vs the previous run embedded. The file is tracked, so the
 publish workflow's existing `git add -u feeds` commits each rewrite with no
 workflow change. The health summary renders the alerts; body-collapse and
@@ -1808,8 +1851,13 @@ These are the things that will silently corrupt output if you get them wrong.
    id selectors, never a bare tag. Two tests enforce it
    (`test_aggressive_set_contains_no_content_containers`,
    `test_site_selectors_are_compound_not_bare_tags`).
-7. **`enabled: false` removes a site everywhere**: generation, enrichment, index,
-   OPML, and the WebSub ping. `--site <disabled>` reports it as unmatched.
+7. **`enabled: false` removes a site everywhere**: generation, enrichment,
+   fix, reader manifest/meta, index, OPML, and the WebSub ping. Enrich/fix
+   reject `--site <disabled>` and skip its stale file in a full sweep; the
+   publish orphan sweep then removes the feed file from `main`. First user:
+   reddit-scenereleases (2026-12-19) -- `.rss` 404, robots.txt disallows
+   all, and the only legitimate route (official OAuth API) needs an app
+   registration the pipeline does not have. Do not scrape around robots.
 8. **`patch.object` on `enrich_feeds.FEEDS_DIR` does not affect a
    `runpy.run_module` execution** — the module is re-imported fresh. To sandbox the
    orchestrator in a test, copy feeds to a tmp dir and patch there, or patch the

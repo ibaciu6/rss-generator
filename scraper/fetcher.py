@@ -77,6 +77,10 @@ class FetchResult:
     url: str
     content: str
     status_code: int
+    # Which strategy produced this result ("http" / "cloudscraper" /
+    # "playwright"), filled in by Fetcher.fetch. Callers that cap the
+    # expensive strategy (article enrichment) count on this.
+    strategy: str = ""
 
 
 class FetchError(Exception):
@@ -126,18 +130,32 @@ class Fetcher:
         playwright_wait_selector: str | None = None,
         playwright_scroll_to: str | None = None,
         playwright_wait_until: str = "load",
+        referer: str | None = None,
+        allow_playwright: bool = True,
     ) -> FetchResult:
         """
         Fetch a URL using the configured strategy with fallback.
         If `validator` raises, the next strategy is attempted.
+
+        `method` is a preference, not a hard switch: the chain always
+        carries the other strategies behind it. `allow_playwright=False`
+        strips the browser from the chain (article enrichment caps how
+        many browser fetches one feed may spend). `referer` is sent as
+        the Referer header / navigation referer, the way following a
+        link from the site's own listing would.
         """
         logger.info("fetch.start", url=url, method=method)
-        strategies = self._build_strategy_chain(method, playwright_wait_selector, playwright_scroll_to, playwright_wait_until)
+        strategies = self._build_strategy_chain(
+            method, playwright_wait_selector, playwright_scroll_to,
+            playwright_wait_until, referer=referer,
+            allow_playwright=allow_playwright,
+        )
 
         last_error: Exception | None = None
         for strategy in strategies:
             try:
                 result = await strategy(url)
+                result.strategy = getattr(strategy, "strategy_name", strategy.__name__)
                 if validator is not None:
                     validator(result)
                 logger.info(
@@ -166,20 +184,34 @@ class Fetcher:
         playwright_wait_selector: str | None = None,
         playwright_scroll_to: str | None = None,
         playwright_wait_until: str = "load",
+        referer: str | None = None,
+        allow_playwright: bool = True,
     ):
-        async def fetch_playwright(url: str) -> FetchResult:
-            return await self._fetch_playwright(url, playwright_wait_selector, playwright_scroll_to, playwright_wait_until)
+        async def fetch_http(url: str) -> FetchResult:
+            return await self._fetch_http(url, referer=referer)
 
-        chain: list = []
+        async def fetch_cloudscraper(url: str) -> FetchResult:
+            return await self._fetch_cloudscraper(url, referer=referer)
+
+        async def fetch_playwright(url: str) -> FetchResult:
+            return await self._fetch_playwright(
+                url, playwright_wait_selector, playwright_scroll_to,
+                playwright_wait_until, referer=referer,
+            )
+
+        fetch_http.strategy_name = "http"  # type: ignore[attr-defined]
+        fetch_cloudscraper.strategy_name = "cloudscraper"  # type: ignore[attr-defined]
+        fetch_playwright.strategy_name = "playwright"  # type: ignore[attr-defined]
+
         if method in {"http", "httpx"}:
-            chain = [self._fetch_http, self._fetch_cloudscraper, fetch_playwright]
+            chain = [fetch_http, fetch_cloudscraper, fetch_playwright]
         elif method == "cloudscraper":
-            chain = [self._fetch_cloudscraper, self._fetch_http, fetch_playwright]
+            chain = [fetch_cloudscraper, fetch_http, fetch_playwright]
         elif method == "playwright":
-            chain = [fetch_playwright, self._fetch_http, self._fetch_cloudscraper]
+            chain = [fetch_playwright, fetch_http, fetch_cloudscraper]
         else:
-            chain = [self._fetch_http, self._fetch_cloudscraper, fetch_playwright]
-        if self._playwright_available:
+            chain = [fetch_http, fetch_cloudscraper, fetch_playwright]
+        if self._playwright_available and allow_playwright:
             return chain
         return [strategy for strategy in chain if strategy is not fetch_playwright]
 
@@ -230,17 +262,31 @@ class Fetcher:
         )
         return any(marker in lowered for marker in markers)
 
+    @staticmethod
+    def _headers_for(url: str, referer: str | None) -> dict:
+        headers = _get_random_headers()
+        if referer:
+            from urllib.parse import urlsplit
+
+            headers["Referer"] = referer
+            headers["Sec-Fetch-Site"] = (
+                "same-origin"
+                if urlsplit(referer).netloc == urlsplit(url).netloc
+                else "cross-site"
+            )
+        return headers
+
     @retry(wait=wait_random_exponential(multiplier=1, min=1, max=15), stop=stop_after_attempt(3))
-    async def _fetch_http(self, url: str) -> FetchResult:
+    async def _fetch_http(self, url: str, referer: str | None = None) -> FetchResult:
         # Add random delay before request (0.5-2s jitter)
         await anyio.sleep(random.uniform(0.5, 2.0))
-        headers = _get_random_headers()
+        headers = self._headers_for(url, referer)
         resp = await self._client.get(url, headers=headers)
         resp.raise_for_status()
         return FetchResult(url=str(resp.url), content=resp.text, status_code=resp.status_code)
 
     @retry(wait=wait_random_exponential(multiplier=1, min=1, max=15), stop=stop_after_attempt(3))
-    async def _fetch_cloudscraper(self, url: str) -> FetchResult:
+    async def _fetch_cloudscraper(self, url: str, referer: str | None = None) -> FetchResult:
         # cloudscraper is synchronous; run in thread.
         def _run() -> FetchResult:
             import time
@@ -256,7 +302,7 @@ class Fetcher:
             )
             # Same rule as the httpx client: no ambient proxy environment.
             session.trust_env = False
-            headers = _get_random_headers()
+            headers = self._headers_for(url, referer)
             for key, value in headers.items():
                 session.headers[key] = value
             if self._proxy_url:
@@ -277,6 +323,7 @@ class Fetcher:
         playwright_wait_selector: str | None = None,
         playwright_scroll_to: str | None = None,
         playwright_wait_until: str = "load",
+        referer: str | None = None,
     ) -> FetchResult:
         def _run() -> FetchResult:
             import time
@@ -321,7 +368,13 @@ window.chrome = { runtime: {} };
                 )
                 page = context.new_page()
                 nav_timeout_ms = max(25000, min(90000, int(self._timeout * 2500)))
-                response = page.goto(url, wait_until=playwright_wait_until, timeout=nav_timeout_ms)
+                goto_kwargs: dict = {
+                    "wait_until": playwright_wait_until,
+                    "timeout": nav_timeout_ms,
+                }
+                if referer:
+                    goto_kwargs["referer"] = referer
+                response = page.goto(url, **goto_kwargs)
 
                 # If networkidle was requested, also wait for network idle after initial load
                 # to capture post-load API calls that load dynamic content

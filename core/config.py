@@ -23,6 +23,17 @@ FetchMethod = Literal["http", "httpx", "cloudscraper", "playwright", "rss"]
 #   "excerpt"    keep the site excerpt; article pages refuse this network
 BODY_MODES = ("article", "syndicated", "excerpt")
 
+# Where an article body is read from when it is fetched (the
+# `body_source:` config key). None = the article page itself, extracted
+# with detail_article_selector. "wp-rest" = the publisher's own
+# WordPress REST API (`/wp-json/wp/v2/posts?slug=...`), whose
+# content.rendered is the body without theme chrome, comments or
+# related-post blocks; the article page remains the fallback when the
+# API does not answer or does not carry the post. Measured 2026-12-19
+# on razvanbb/hoinaru/computerblog/schneier, whose HTML pages are the
+# part that fails from the CI address while their feeds generate.
+BODY_SOURCES = ("wp-rest",)
+
 
 @dataclass(frozen=True)
 class SiteConfig:
@@ -72,6 +83,13 @@ class SiteConfig:
     # Supported values: "title_case" (converts ALL-CAPS site titles to Title Case).
     title_transform: str | None = None
     detail_method: FetchMethod | None = None
+    # Fetch capability profile (core/profiles.FETCH_PROFILES). Only
+    # "ssr" is declared in sites.yaml: the listing was measured
+    # complete on a plain GET, so http is tried first and Playwright
+    # remains the chain fallback. None derives from `method`.
+    fetch: str | None = None
+    # Article-body source override; see BODY_SOURCES. None = article page.
+    body_source: str | None = None
     detail_title_selector: str | None = None
     detail_description_selector: str | None = None
     max_items: int | None = None
@@ -236,6 +254,8 @@ class SiteConfig:
             content_modules=self.content_modules,
             postprocess=self.postprocess,
             player_servers=self.player_servers,
+            fetch=self.fetch,
+            method=self.method,
         )
 
     @property
@@ -364,6 +384,16 @@ class SiteConfig:
                 f"{self.name}: excerpt_only: true conflicts with body: {self.body}; "
                 "keep only one (body: excerpt is the current spelling)"
             )
+
+        if self.body_source is not None and self.body_source not in BODY_SOURCES:
+            raise ValueError(
+                f"{self.name}: body_source must be None or one of "
+                f"{list(BODY_SOURCES)}, got: {self.body_source!r}"
+            )
+        if self.fetch is not None:
+            # Resolving the profile validates the value (and the
+            # ssr/playwright contradiction) at load, not mid-run.
+            _ = self.profile
 
         # Validate title_transform
         if self.title_transform is not None and self.title_transform not in {"title_case"}:
@@ -625,6 +655,8 @@ def load_config(path: Path) -> Config:
                 allow_empty_title=bool(cfg.get("allow_empty_title", False)),
                 title_transform=cfg.get("title_transform"),
                 detail_method=cfg.get("detail_method"),
+                fetch=cfg.get("fetch"),
+                body_source=cfg.get("body_source"),
                 detail_title_selector=cfg.get("detail_title_selector"),
                 detail_description_selector=cfg.get("detail_description_selector"),
                 max_items=cfg.get("max_items"),

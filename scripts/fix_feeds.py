@@ -685,7 +685,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.sites and not wanted:
         return 1
 
-    xml_files = [p for p in sorted(FEEDS_DIR.glob("*.xml")) if not args.sites or p.name in wanted]
+    disabled_files = {site.feed_file for site in config.sites if not site.enabled}
+    if args.sites and wanted & disabled_files:
+        for feed_file in sorted(wanted & disabled_files):
+            print(f"ERROR site is disabled in config: {feed_file}", file=sys.stderr)
+        return 1
+    # Disabled sites are not post-processed in a full sweep either:
+    # their stale file is removed by the publish orphan sweep.
+    xml_files = [
+        p for p in sorted(FEEDS_DIR.glob("*.xml"))
+        if (not args.sites or p.name in wanted) and p.name not in disabled_files
+    ]
     if args.sites:
         missing = sorted(wanted - {p.name for p in xml_files})
         for feed_file in missing:

@@ -268,10 +268,34 @@ def _item_guids(path: Path) -> list[str]:
     return guids
 
 
+def _disabled_feed_files() -> set[str]:
+    """Feed files whose site is `enabled: false` in sites.yaml.
+
+    The reader is generated before the publish orphan sweep removes a
+    disabled site's stale file, so without this the manifest would
+    list a feed whose XML the same run then deletes from main
+    (reddit-scenereleases, disabled 2026-12-19). Orphan files with no
+    config entry are not disabled and stay listed.
+    """
+    try:
+        from core.config import load_config
+
+        return {
+            site.feed_file
+            for site in load_config(CONFIG_FILE).sites
+            if not site.enabled
+        }
+    except Exception:
+        return set()
+
+
 def build_manifest(feeds_dir: Path = FEEDS_DIR, icons: dict[str, str] | None = None) -> dict:
     """The sidebar TOC: one small request instead of parsing every feed."""
+    disabled = _disabled_feed_files()
     folders: dict[str, list[dict]] = {}
     for path in sorted(feeds_dir.glob("*.xml")):
+        if path.name in disabled:
+            continue
         feed = parse_feed(path, with_items=False)
         folders.setdefault(feed["folder"], []).append(
             {
@@ -353,7 +377,10 @@ def write_meta_files(feeds_dir: Path = FEEDS_DIR) -> int:
     meta_dir.mkdir(parents=True, exist_ok=True)
     live = set()
     total = 0
+    disabled = _disabled_feed_files()
     for path in sorted(feeds_dir.glob("*.xml")):
+        if path.name in disabled:
+            continue
         feed = parse_feed(path)
         meta = {
             **{k: feed[k] for k in ("file", "name", "folder", "title", "link",
