@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <opml version="2.0">
-  <head><title>FMHY Streaming Feeds</title></head>
+  <head><title>RSS Generator Feeds</title></head>
   <body>
     <outline text="Movies" title="Movies">
       <outline type="rss" text="Seriale-Online.net" title="Seriale-Online.net" xmlUrl="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/feeds/seriale-online-movies.xml" htmlUrl="https://seriale-online.net/"/>

@@ -347,7 +347,9 @@ def _cap_output(html: str, cap: int) -> str:
     return head[:last_open] if last_open > cap * 0.9 else head
 
 
-def _shrink_stale_description(item: ET.Element) -> bool:
+def _shrink_stale_description(
+    item: ET.Element, cap: int = MAX_DESCRIPTION_LENGTH
+) -> bool:
     """Cap a description an earlier run left in the item, in place.
 
     Returns True when the description was over ``MAX_DESCRIPTION_LENGTH`` and
@@ -362,8 +364,8 @@ def _shrink_stale_description(item: ET.Element) -> bool:
     changed = False
     for tag in ("description", "{http://purl.org/rss/1.0/modules/content/}encoded"):
         el = item.find(tag)
-        if el is not None and el.text and len(el.text) > MAX_DESCRIPTION_LENGTH:
-            el.text = _cap_output(el.text, MAX_DESCRIPTION_LENGTH)
+        if el is not None and el.text and len(el.text) > cap:
+            el.text = _cap_output(el.text, cap)
             changed = True
     return changed
 
@@ -892,13 +894,22 @@ def _clean_existing_body(item: ET.Element, config: ArticleEnrichConfig) -> bool:
     if not body:
         return False
     cleaned = body
+    # The site's ad_selectors apply to bodies already in the item too
+    # (syndicated text, reused cache, and -- via the excerpt branch --
+    # the excerpt itself). They used to run only on fetched bodies, so
+    # start-up's 23 selectors were dead config until a proxy flipped
+    # the mode and they suddenly activated.
+    if config.ad_selectors:
+        cleaned = remove_ads_and_boilerplate(
+            cleaned, extra_selectors=config.ad_selectors, aggressive=False
+        )
     if config.removals:
         cleaned = apply_modules(cleaned, config.removals)
     link = (item.findtext("link") or "").strip()
     cleaned = absolutise_html_urls(cleaned, link)
     cleaned = sanitise_article_html(cleaned)
-    if len(cleaned) > MAX_DESCRIPTION_LENGTH:
-        cleaned = _cap_output(cleaned, MAX_DESCRIPTION_LENGTH)
+    if len(cleaned) > config.max_content_length:
+        cleaned = _cap_output(cleaned, config.max_content_length)
     if cleaned != body:
         _set_item_body(item, cleaned)
         return True
@@ -1071,7 +1082,7 @@ async def enrich_article_feed(
         # idempotent.
         if _sanitise_existing_description(item):
             changed = True
-        if _shrink_stale_description(item):
+        if _shrink_stale_description(item, config.max_content_length):
             changed = True
 
         if config.body_mode == "syndicated":
@@ -1088,7 +1099,11 @@ async def enrich_article_feed(
         if config.body_mode == "excerpt":
             # Deliberate skip: the host refuses this network's address, so
             # the fetch would only log a 403 per item. The excerpt the site
-            # shipped is what publishes, exactly as after a failed fetch.
+            # shipped is what publishes -- but cleaned like any other
+            # body: the site's ad_selectors/removals were declared for
+            # this text, not only for a hypothetical fetched one.
+            if _clean_existing_body(item, config):
+                changed = True
             _drop_stamp(item)
             stats["excerpt_only"] += 1
             continue
@@ -1207,8 +1222,8 @@ async def enrich_article_feed(
         )
 
         # Truncate if still too long
-        if len(cleaned_html) > MAX_DESCRIPTION_LENGTH:
-            cleaned_html = truncate_content(cleaned_html, MAX_DESCRIPTION_LENGTH)
+        if len(cleaned_html) > config.max_content_length:
+            cleaned_html = truncate_content(cleaned_html, config.max_content_length)
 
         # Remove placeholder SVGs
         cleaned_html = remove_placeholder_svgs(cleaned_html)
@@ -1248,8 +1263,8 @@ async def enrich_article_feed(
         # a text-bounded body came back at 50,005 bytes. So the bound has to be
         # applied to the output as well, and the only way to do that without
         # throwing the article away is to cut it.
-        if len(cleaned_html) > MAX_DESCRIPTION_LENGTH:
-            cleaned_html = _cap_output(cleaned_html, MAX_DESCRIPTION_LENGTH)
+        if len(cleaned_html) > config.max_content_length:
+            cleaned_html = _cap_output(cleaned_html, config.max_content_length)
 
         # Build new description
         new_parts = []
@@ -1301,8 +1316,8 @@ async def enrich_article_feed(
             # 50,253 bytes against a 50,000 cap with a 253-byte featured image
             # on the front. Capping the body and then declaring the item
             # in-bounds measures the wrong string.
-            if len(full_description) > MAX_DESCRIPTION_LENGTH:
-                full_description = _cap_output(full_description, MAX_DESCRIPTION_LENGTH)
+            if len(full_description) > config.max_content_length:
+                full_description = _cap_output(full_description, config.max_content_length)
 
             # No "Read more at source" trailer, and no source link in the reader
             # panel either: the full body is already inline, and there is
@@ -1367,7 +1382,7 @@ async def enrich_article_feed(
         # finalise stamps alt text/media after the cap was applied; re-cap
         # the body so the published item still respects it, then re-derive
         # the summary from the capped body.
-        if _shrink_stale_description(item):
+        if _shrink_stale_description(item, config.max_content_length):
             finalise_item(item)
             changed = True
 

@@ -14,8 +14,12 @@ from a server id + metadata.
 
 Servers that share a backend are listed separately so that per-feed
 toggling works independently. (vidnest was removed 2026-12-19: dead
-since 2026-10, 404. The player page list is still its own copy --
-single-sourcing the two registries is Phase 4.)
+since 2026-10, 404.)
+
+This module is the single source of truth for the registry: the player
+page's copy is generated from it by ``scripts/generate_player.py``
+between GENERATED markers in ``player/index.html``, and a test fails
+when the two drift. Edit here, regenerate there.
 
 Supported / confirmed working (2026-10-24; extended 2026-10-26 via HAR
 analysis; popup sweep 2026-11-11 — every server but medmedia03 and cdnm.ink
@@ -34,6 +38,13 @@ dropped 2026-12-11 after its domain stopped resolving):
   medmedia03    medmedia03.wiki   — TMDB only; S/E as path segments  (popup-free; numbered subdomains 1./2.)
   cdnm          share.cdnm.ink    — IMDb only, and movies only: no TV embed exists  (popup-free)
   vidapi        vidapi.xyz        — IMDb only; S/E as path segments  (ads; HAR-verified 2026-10-26)
+  embedo        embedo.cc         — TMDB only; S/E as path segments  (measured 2026-12-10)
+  yapgrid       yapgrid.com       — TMDB only; S/E as path segments  (ads; measured 2026-12-10)
+  nxsha         web.nxsha.app     — TMDB only; S/E as path segments  (measured 2026-12-10)
+
+Plus the metadata entries (imdb/tmdb/epguides) the player page renders
+as information links; they are not embed servers and never appear in
+a feed's ``player_servers`` list.
 """
 from __future__ import annotations
 
@@ -43,7 +54,7 @@ from typing import Literal
 from urllib.parse import quote
 
 # ID types a server accepts
-IdType = Literal["tmdb", "imdb", "imdb_or_tmdb"]
+IdType = Literal["tmdb", "imdb", "imdb_or_tmdb", "epguides"]
 
 
 @dataclass(frozen=True)
@@ -75,6 +86,11 @@ class PlayerServer:
     #: fallback is a phantom id there, so items without an IMDb id get no
     #: link at all rather than one that cannot play.
     needs_imdb: bool = False
+
+    #: Metadata page rather than an embed (imdb/tmdb/epguides): the
+    #: player renders it as an information link/button, feeds never
+    #: offer it as a playable server.
+    is_external: bool = False
 
 
 def season_episode(title: str) -> tuple[int, int] | None:
@@ -138,8 +154,14 @@ def build_player_page_url(
     episode: int | None = None,
     year: str | None = None,
     epguides_slug: str | None = None,
+    servers: tuple[str, ...] | None = None,
 ) -> str:
     """The player page URL for this item, or "" when no id is known.
+
+    ``servers`` is the feed's configured per-site server list: when
+    given (non-empty), it rides along as ``servers=a,b,c`` so the
+    player page offers exactly those embeds, in that order. ``None``
+    means "no per-site list" and the page shows its defaults.
 
     Parameter order is the published contract, and every value is quoted: the
     ids and the type arrive from a scraped page or a third-party API, and the
@@ -166,6 +188,10 @@ def build_player_page_url(
         params.append(f"episode={episode}")
     if epguides_slug:
         params.append(f"epguides={quote(str(epguides_slug), safe='')}")
+    if servers:
+        # Ids are registry keys validated at config load; quote anyway
+        # so a direct caller cannot smuggle a second parameter in.
+        params.append("servers=" + ",".join(quote(str(s), safe="") for s in servers))
     if title:
         display = f"{title} ({year})" if year and not _HAS_YEAR_RE.search(title) else title
         params.append(f"title={quote(display, safe='')}")
@@ -182,6 +208,7 @@ def build_player_page_link(
     episode: int | None = None,
     year: str | None = None,
     epguides_slug: str | None = None,
+    servers: tuple[str, ...] | None = None,
 ) -> str:
     """Build an HTML anchor that opens the standalone player page.
 
@@ -206,6 +233,7 @@ def build_player_page_link(
         episode=episode,
         year=year,
         epguides_slug=epguides_slug,
+        servers=servers,
     )
     if not url:
         return ""
@@ -238,7 +266,7 @@ def build_player_link(
     in each ``PlayerServer`` is the check used by :func:`streaming_enricher._append_player_links`).
     """
     server = PLAYER_SERVERS.get(server_id)
-    if not server:
+    if not server or server.is_external:
         return None
 
     # A server that maps only real IMDb ids (cdnm.ink) gets nothing from the
@@ -284,6 +312,8 @@ def build_player_link(
         )
 
     # Movie
+    if not server.movie_url:
+        return None
     url = server.movie_url.format(imdb=ident, tmdb=ident)
     return (
         f'<a href="{url}" target="_blank" '
@@ -316,6 +346,10 @@ PLAYER_SERVERS: dict[str, PlayerServer] = {
         tv_url="https://vidsrc.to/embed/tv/{imdb}/{season}/{episode}",
         tv_series_url="https://vidsrc.to/embed/tv/{imdb}",
         id_type="imdb_or_tmdb",
+        # The player page always treated vidsrc as IMDb-only; the
+        # Python copy did not, so feeds published phantom tt<tmdb>
+        # anchors. One registry now, and it says needs_imdb.
+        needs_imdb=True,
     ),
 
     "vidsrc_buzz": PlayerServer(
@@ -408,6 +442,76 @@ PLAYER_SERVERS: dict[str, PlayerServer] = {
         tv_url="https://vidapi.xyz/embed/tv/{imdb}/{season}/{episode}",
         tv_series_url="https://vidapi.xyz/embed/tv/{imdb}",
         id_type="imdb",
+        needs_imdb=True,
+    ),
+
+    "embedo": PlayerServer(
+        guard="Embedo</b>",
+        label="Embedo",
+        # The player StreameX's "Nova" source frames (measured
+        # 2026-12-10): TMDB ids in the path for both shapes.
+        movie_url="https://embedo.cc/embed/movie/{tmdb}",
+        tv_url="https://embedo.cc/embed/tv/{tmdb}/{season}/{episode}",
+        tv_series_url="https://embedo.cc/embed/tv/{tmdb}",
+        id_type="tmdb",
+    ),
+
+    "yapgrid": PlayerServer(
+        guard="YapGrid</b>",
+        label="YapGrid",
+        # Measured 2026-12-10 across movies and episodes. Its series
+        # page 502s, so no tv_series_url; the bundle loads a monetag
+        # ad script.
+        movie_url="https://yapgrid.com/embed/movie/{tmdb}",
+        tv_url="https://yapgrid.com/embed/tv/{tmdb}/{season}/{episode}",
+        id_type="tmdb",
+    ),
+
+    "nxsha": PlayerServer(
+        guard="Nxsha</b>",
+        label="Nxsha",
+        # web.nxsha.app is the player EmbedWave frames (measured
+        # 2026-12-10); the bare host 404s the embed path. The series
+        # page stalls on "Loading...", so no tv_series_url.
+        movie_url="https://web.nxsha.app/embed/movie/{tmdb}",
+        tv_url="https://web.nxsha.app/embed/tv/{tmdb}/{season}/{episode}",
+        id_type="tmdb",
+    ),
+
+    # ------------------------------------------------------------------
+    # Metadata pages (player information row; not embed servers)
+    # ------------------------------------------------------------------
+
+    "imdb": PlayerServer(
+        guard="IMDb</b>",
+        label="IMDb",
+        # IMDb cannot be framed (AWS WAF challenge loop, measured
+        # 2026-10-28), so the page renders this as a new-tab link.
+        movie_url="https://www.imdb.com/title/{imdb}/",
+        tv_url="https://www.imdb.com/title/{imdb}/",
+        tv_series_url="https://www.imdb.com/title/{imdb}/",
+        id_type="imdb",
+        is_external=True,
+    ),
+
+    "tmdb": PlayerServer(
+        guard="TMDB</b>",
+        label="TMDB",
+        movie_url="https://www.themoviedb.org/movie/{tmdb}",
+        tv_url="https://www.themoviedb.org/tv/{tmdb}/season/{season}/episode/{episode}",
+        tv_series_url="https://www.themoviedb.org/tv/{tmdb}",
+        id_type="tmdb",
+        is_external=True,
+    ),
+
+    "epguides": PlayerServer(
+        guard="EpGuides</b>",
+        label="EpGuides",
+        movie_url="",
+        tv_url="https://epguides.com/{epguides}/",
+        tv_series_url="https://epguides.com/{epguides}/",
+        id_type="epguides",
+        is_external=True,
     ),
 
 }
@@ -417,3 +521,20 @@ PLAYER_SERVERS: dict[str, PlayerServer] = {
 # Ordered by reliability: CineSrc + VidSrc Pro are most stable; VidLink is the
 # best fallback for newer releases; the rest have ads but are verified working.
 DEFAULT_TORRENT_SERVERS = ("cinesrc", "vidsrc", "vidlink", "2embed", "medmedia03", "vidapi")
+
+
+#: Embed servers only (no metadata entries): what a feed's
+#: ``player_servers`` list may name.
+EMBED_SERVERS: dict[str, PlayerServer] = {
+    sid: server for sid, server in PLAYER_SERVERS.items() if not server.is_external
+}
+
+#: The player page's default server row, in display order: vidfast
+#: leads, then the popup-free cdnm/medmedia03/flicky, the ad-bearing
+#: embeds, and the IMDb-keyed pair with vidlink last. Generated into
+#: player/index.html alongside the registry.
+PLAYER_DEFAULT_SERVERS: tuple[str, ...] = (
+    "vidfast", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "medmedia03",
+    "2embed", "flicky", "embedo", "yapgrid", "nxsha", "vidsrc",
+    "vidapi", "vidlink",
+)

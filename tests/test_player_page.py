@@ -367,6 +367,19 @@ class TestMetadataRow:
             second.text_content()
         ]
 
+    def test_open_in_new_window_tracks_the_current_embed(self, page):
+        _open(page, TV)
+        link = page.locator("#openInNewWindow")
+        assert link.is_visible()
+        assert link.get_attribute("target") == "_blank"
+        assert "noopener" in (link.get_attribute("rel") or "")
+        first = link.get_attribute("href")
+        assert first and first == page.get_attribute("#player", "src")
+
+        page.click("#serverButtons > button:nth-child(2)")
+        assert link.get_attribute("href") == page.get_attribute("#player", "src")
+        assert link.get_attribute("href") != first
+
     def test_the_info_bar_shows_the_folded_title_and_the_episode(self, page):
         _open(page, TV)
 
@@ -1426,10 +1439,21 @@ class TestPlayerAccessibility:
         assert '<meta name="description"' in page
         assert 'id="player" title="Video player"' in page
         assert 'referrerpolicy="strict-origin-when-cross-origin"' in page
-        # Only the permissions playback needs; no sandbox (the embeds need
-        # scripts and their own storage, so a permissive one would be theatre).
+        # Only the permissions playback needs; NO sandbox (regression
+        # guard): several media servers detect sandboxing and refuse
+        # playback ("please disable sandbox", 2026-12-19), and the
+        # embeds need popups-for-login / own-origin storage anyway.
         assert 'allow="autoplay; fullscreen; encrypted-media"' in page
-        assert "sandbox" not in page.split('id="player"')[1].split(">")[0]
+        iframe = page.split('id="player"')[1].split(">")[0]
+        assert "sandbox" not in iframe
+
+    def test_open_in_new_window_link_is_present_and_safe(self):
+        page = self._page()
+        assert 'id="openInNewWindow"' in page
+        assert "Open in new window" in page
+        link = page.split('id="openInNewWindow"')[1].split(">")[0]
+        assert 'target="_blank"' in link
+        assert "noopener" in link
 
     def test_every_manual_input_has_a_label(self):
         page = self._page()

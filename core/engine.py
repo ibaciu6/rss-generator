@@ -13,7 +13,7 @@ from urllib.parse import urlencode, urljoin, urlparse
 
 import anyio
 
-from core.config import Config, SiteConfig
+from core.config import Config, SiteConfig, effective_body_mode
 from core.feed import generate_rss
 from core.first_seen import FirstSeenStore
 from core.logging_utils import get_logger
@@ -446,8 +446,19 @@ class GenerationEngine:
                 # Article feeds carry the previous enriched body forward
                 # (body cache); streaming bodies are rebuilt by the TMDb
                 # enricher's own idempotency guards and must not freeze.
+                # Generation and enrichment must agree on the mode:
+                # with a proxy configured, excerpt flips to article in
+                # both, so stamps/carried bodies exist and enrichment
+                # fetches only new items instead of all of them.
                 body_mode=(
-                    site.profile.body if site.profile.enrich_mode == "article" else None
+                    effective_body_mode(
+                        site.profile.body,
+                        proxy_configured=bool(
+                            os.environ.get("RSS_GENERATOR_PROXY_URL", "").strip()
+                        ),
+                    )
+                    if site.profile.enrich_mode == "article"
+                    else None
                 ),
                 first_seen=self._first_seen,
             )

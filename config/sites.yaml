@@ -820,7 +820,9 @@ sites:
     - blank-embeds
   torrentfreak:
     display_name: TorrentFreak
-    url: https://feeds.feedburner.com/Torrentfreak
+    # Origin first (Phase D): GUID == link and origin links match the
+    # FeedBurner ones, so no reshuffle; FeedBurner stays as fallback.
+    url: https://torrentfreak.com/feed/
     source_url: https://torrentfreak.com/
     method: rss
     feed_file: torrentfreak.xml
@@ -830,7 +832,7 @@ sites:
     language: en
     max_items: 30
     fallback_urls:
-    - https://torrentfreak.com/feed/
+    - https://feeds.feedburner.com/Torrentfreak
     removals:
     - cosmetic-filters
     - head-meta
@@ -1024,7 +1026,11 @@ sites:
     kind: article
     body: syndicated
     language: ro
-    max_items: 20
+    # Long-form essays, syndicated whole (~192 KB file measured
+    # 2026-12-19), posting rarely (20 items span ~9 months): 12 items
+    # still covers months of window and trims the file by ~40%.
+    max_items: 12
+    body_cap_chars: 12000
     removals:
     - shortcodes
     - cosmetic-filters
@@ -1063,6 +1069,9 @@ sites:
     - cosmetic-filters
   manafu:
     display_name: M A N A F U *
+    # FeedBurner stays primary: the origin /feed/ refused the Phase D
+    # probe outright, and its links carry utm parameters the origin
+    # spelling would change (GUID churn). Revisit if origin answers.
     url: https://feeds.feedburner.com/blogspot/manafu?format=xml
     source_url: https://www.manafu.ro/
     method: rss
@@ -1087,7 +1096,11 @@ sites:
     - cosmetic-filters
   printesa-urbana:
     display_name: Printesa Urbana
-    url: https://feeds.feedburner.com/PrintesaUrbana?format=xml
+    # Origin first (Phase D, GUID == link, same link shape measured);
+    # the FeedBurner copy was months staler than the origin feed.
+    url: https://www.printesaurbana.ro/feed/
+    fallback_urls:
+    - https://feeds.feedburner.com/PrintesaUrbana?format=xml
     source_url: https://www.printesaurbana.ro/
     method: rss
     feed_file: printesa-urbana.xml
@@ -1104,7 +1117,9 @@ sites:
     - author-box
   hoinaru:
     display_name: hoinaru
-    url: https://feeds.feedburner.com/hoinaru
+    url: https://www.hoinaru.ro/feed/
+    fallback_urls:
+    - https://feeds.feedburner.com/hoinaru
     source_url: https://www.hoinaru.ro/
     method: rss
     feed_file: hoinaru.xml
@@ -1146,7 +1161,9 @@ sites:
     - the-tags
   nwradu:
     display_name: nwradu blog
-    url: https://feeds.feedburner.com/NwraduBlog?format=xml
+    url: https://www.nwradu.ro/feed/
+    fallback_urls:
+    - https://feeds.feedburner.com/NwraduBlog?format=xml
     source_url: https://www.nwradu.ro/
     method: rss
     feed_file: nwradu.xml
@@ -1163,7 +1180,9 @@ sites:
     - head-meta
   razvanbb:
     display_name: razvanbb
-    url: https://feeds.feedburner.com/razvanbb?format=xml
+    url: https://razvanbb.ro/feed/
+    fallback_urls:
+    - https://feeds.feedburner.com/razvanbb?format=xml
     source_url: https://razvanbb.ro/
     method: rss
     feed_file: razvanbb.xml
@@ -1247,6 +1266,10 @@ sites:
     body: syndicated
     language: ro
     max_items: 30
+    # 30 items span only ~2 days (~15/day), so the window cannot
+    # shrink; trim the longest syndicated bodies instead (median
+    # 11 KB, max 37 KB measured 2026-12-19; file was ~475 KB).
+    body_cap_chars: 16000
     detail_article_selector: .entry-container
     removals:
     - cosmetic-filters

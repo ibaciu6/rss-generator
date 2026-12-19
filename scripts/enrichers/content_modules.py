@@ -43,10 +43,10 @@ def _player_labels() -> tuple[str, ...]:
     # its label stays claimable so an old item's anchor still layouts.
     labels = ["▶ Play", "VidNest"]
     try:
-        from scripts.enrichers.player_servers import PLAYER_SERVERS
+        from scripts.enrichers.player_servers import EMBED_SERVERS
     except ImportError:  # pragma: no cover - direct module use without the package
         return tuple(labels)
-    labels.extend(server.guard.removesuffix("</b>") for server in PLAYER_SERVERS.values())
+    labels.extend(server.guard.removesuffix("</b>") for server in EMBED_SERVERS.values())
     return tuple(dict.fromkeys(labels))
 
 

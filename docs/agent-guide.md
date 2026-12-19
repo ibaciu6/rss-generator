@@ -666,9 +666,11 @@ Per item, in order:
    `title_el.text` after the episode re-attach, never on the clean series name),
    `epguides` is the resolved slug, and the year is **folded into `title`** as
    `Best Medicine (2026)` rather than sent as a `year=` parameter the player would
-   ignore. The player page renders the embed servers itself
-   (`player/index.html`'s own list), so per-server anchors are no longer written
-   into items and `player_servers` no longer changes what a feed publishes;
+   ignore. The player page renders the embed servers itself (its registry is
+   generated from `scripts/enrichers/player_servers.py` by
+   `scripts/generate_player.py`), so per-server anchors are no longer written
+   into items; an explicit per-feed `player_servers` list rides in the href as
+   `servers=a,b,c` and the page offers exactly those, while `[]` disables Play;
    `build_player_link()` and its `CineSrc</b>` / `VidSrc</b>` guards remain for
    the `scripts/e2e_player_servers.py` health check. They are deliberately *not*
    an exception at step 2 any more: while they were, an already-enriched torrent
@@ -1189,9 +1191,11 @@ plus a `/api` JSON endpoint that returns parsed feeds.
 
   When absent (`player_servers:` not in YAML) the enricher uses the profile
   default: the torrent server set when the profile's `torrent_links` is on
-  (torrents/releases), and none otherwise. `vidnest` was removed 2026-12-19
-  (dead since 2026-10) from both this registry and the player page; the two
-  lists are still separate copies — single-sourcing is Phase 4.
+  (torrents/releases), and none otherwise. This module is the single source
+  of truth: `scripts/generate_player.py` regenerates the player page's copy
+  between GENERATED markers and a test fails on drift. An explicit list is
+  carried in the Play URL as `servers=...`; `[]` disables Play even when an
+  explicit `content_modules` list names it.
 
   Server catalogue (all confirmed working, 2026-10-23; popup sweep 2026-11-11):
 
@@ -1208,6 +1212,9 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   | `flicky` | Flicky | TMDB | popup-free; path segments; 301s to player.vidzee.wtf | no |
   | `cdnm` | cdnm.ink | IMDB | popup-free; movies only | no |
   | `vidapi` | VidAPI | IMDB | ads; path S/E | yes |
+  | `embedo` | Embedo | TMDB | path S/E | yes |
+  | `yapgrid` | YapGrid | TMDB | ads; path S/E | no |
+  | `nxsha` | Nxsha | TMDB | path S/E | no |
 
   "ID" is the slot the embed path reads: a `TMDB` server is given the TMDb id,
   an `IMDB` server the IMDb one. `vidsrc` is declared `imdb_or_tmdb` because
@@ -1234,13 +1241,13 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   Unknown server names raise `ValueError` at config load.
 
   **The player page** (`player/index.html`) is what the ▶ Play link opens. Feeds
-  no longer publish per-server anchors: the page keeps its own copy of the
-  catalogue, builds every embed URL in the browser and renders one button per
-  server, so `player_servers` is inert for feed output today — the Play link is
-  written whenever an id resolves and the feed's `play` content module is
-  enabled (see `scripts/enrichers/content_modules.py`; the `effective_servers`
-  branch only tries to add the same link a second time, and the `▶ Play</b>`
-  guard refuses it). The `play` module is on by default for every streaming
+  no longer publish per-server anchors: the page's catalogue is generated from
+  the Python registry, it builds every embed URL in the browser and renders one
+  button per server (the feed's explicit `servers=` list when present, else
+  `PLAYER_DEFAULT_SERVERS`). The iframe must NOT be sandboxed — several
+  servers detect it and refuse playback ("please disable sandbox",
+  2026-12-19). A load that never finishes
+  surfaces a fallback after 15s, and the chosen server is remembered. The `play` module is on by default for every streaming
   section the index publishes — `movies`, `episodes`, `series`, `torrents` and
   the `releases` alias — and off for article feeds. The Python per-server
   builders stay alive for `scripts/e2e_player_servers.py`, the health check

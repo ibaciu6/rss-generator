@@ -263,7 +263,7 @@ def test_content_modules_cover_every_player_server_label() -> None:
     from scripts.enrichers.content_modules import MODULE_BY_NAME
 
     labels = set(MODULE_BY_NAME["play"].labels)
-    registered = {s.guard.removesuffix("</b>") for s in ps.PLAYER_SERVERS.values()}
+    registered = {s.guard.removesuffix("</b>") for s in ps.EMBED_SERVERS.values()}
     assert registered <= labels
     assert "\u25b6 Play" in labels
 

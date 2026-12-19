@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from datetime import UTC
+from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from html import escape
 from pathlib import Path
@@ -200,6 +200,7 @@ def generate_index(
         "    .inoreader-na { color: var(--muted); }",
         "    .status { font-weight: 700; }",
         "    .status-available { color: var(--ok); }",
+        "    .status-stale, .status-empty { color: var(--warn); }",
         "    .status-unavailable { color: var(--warn); }",
         "    .status-missing, .status-invalid-xml { color: var(--error); }",
         "    .col-updated { white-space: nowrap; color: var(--muted); font-size: 0.88rem; }",
@@ -316,7 +317,10 @@ def generate_index(
           "      button.disabled = true;",
           "      button.textContent = 'Downloading\u2026';",
           "      status.textContent = '';",
-          "      fetch('https://raw.githubusercontent.com/ibaciu6/rss-generator/main/feeds.opml')",
+          # Adjacent file, not the raw-GitHub copy: the page and its
+          # OPML publish together, so the download matches this page
+          # even before raw's CDN catches up.
+          "      fetch('feeds.opml')",
           "        .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.blob(); })",
           "        .then(blob => {",
           "          const url = window.URL.createObjectURL(blob);",
@@ -418,7 +422,7 @@ def _write_opml(
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<opml version="2.0">',
-        "  <head><title>FMHY Streaming Feeds</title></head>",
+        "  <head><title>RSS Generator Feeds</title></head>",
         "  <body>",
     ]
     total = 0
@@ -427,7 +431,9 @@ def _write_opml(
             continue
         lines.append(f"    <outline text={quoteattr(folder)} title={quoteattr(folder)}>")
         for f in feeds:
-            if not f.has_feed:
+            # No file, or a file that is not valid XML: subscribing to
+            # either from the OPML imports a broken feed.
+            if not f.has_feed or f.status == "Invalid XML":
                 continue
             total += 1
             absolute_feed = f"{GITHUB_PAGES_FEED_BASE.rstrip('/')}/{f.href.lstrip('/')}"
@@ -447,7 +453,9 @@ def _write_opml(
 # Shown as the status cell's tooltip; the status word itself stays short
 # because the column is measured for it (see _MEASURED_COLUMN_NEEDS).
 _STATUS_HELP = {
-    "Available": "Feed file published and readable",
+    "Available": "Feed file published, readable and current",
+    "Stale": "Feed file published but its newest item is over 45 days old",
+    "Empty": "Feed file published but contains no items",
     "Unavailable": "The last generation failed; the previous feed is kept",
     "Missing": "No feed file has been published yet, so there is nothing to link to",
     "Invalid XML": "The published feed file is not valid XML",
@@ -572,6 +580,26 @@ def _feed_section_html(title: str, feeds: list[FeedInfo]) -> list[str]:
     return lines
 
 
+def _newest_item_age(items: list) -> timedelta | None:
+    """Age of the newest parseable item pubDate, or None if none parse."""
+    newest = None
+    for item in items:
+        raw = (item.findtext("pubDate") or "").strip()
+        if not raw:
+            continue
+        try:
+            dt = parsedate_to_datetime(raw)
+        except Exception:
+            continue
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=UTC)
+        if newest is None or dt > newest:
+            newest = dt
+    if newest is None:
+        return None
+    return datetime.now(UTC) - newest
+
+
 def _get_feed_info(site: SiteConfig, feeds_dir: Path) -> FeedInfo:
     feed_path = feeds_dir / site.feed_file
     href = f"feeds/{site.feed_file}"
@@ -611,8 +639,18 @@ def _get_feed_info(site: SiteConfig, feeds_dir: Path) -> FeedInfo:
         )
 
     title = _safe_text(channel.findtext("title"), fallback_title)
-    items_count = len(channel.findall("item"))
-    status = "Unavailable" if is_failure_feed_title(title) else "Available"
+    items = channel.findall("item")
+    items_count = len(items)
+    if is_failure_feed_title(title):
+        status = "Unavailable"
+    elif items_count == 0:
+        # A readable file with nothing in it is not "Available" in any
+        # sense a subscriber cares about.
+        status = "Empty"
+    elif _newest_item_age(items) is not None and _newest_item_age(items) > timedelta(days=45):
+        status = "Stale"
+    else:
+        status = "Available"
     last_build_date = _parse_feed_date(channel.findtext("lastBuildDate"))
 
     return FeedInfo(
