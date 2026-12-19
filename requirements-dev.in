@@ -1,0 +1,10 @@
+# Development/test dependencies. requirements.txt is compiled from
+# this file, so it is the runtime+dev lock CI installs (tests.yml and
+# update.yml's internal test step need pytest in the same env).
+# Production installs requirements-runtime.txt instead -- no pytest,
+# no ruff, no coverage tooling ships in the Docker image.
+-r requirements.in
+-r requirements-lint.in
+pytest>=9.2.0,<10
+pytest-asyncio>=1.5.0,<2
+pytest-cov>=7.1.0,<8

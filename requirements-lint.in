@@ -1,0 +1,4 @@
+# The linter, pinned exactly: an unpinned ruff in lint.yml meant a
+# new ruff release could turn every PR red (or silently change what
+# "clean" means) with no PR of its own. Bump deliberately.
+ruff==0.17.8

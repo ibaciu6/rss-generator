@@ -81,7 +81,7 @@ class TestReaderNavigation:
             assert "STATE.open = null" in chunk, fn
 
     def test_refresh_clears_body_cache(self):
-        assert "ADAPTER._xmlCache = {}" in lr.HTML_PAGE
+        assert "ADAPTER.clearBodyCache()" in lr.HTML_PAGE
 
     def test_keyboard_quick_wins(self):
         page = lr.HTML_PAGE

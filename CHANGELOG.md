@@ -1,3 +1,56 @@
+# [2026-12-19] - Phase C supply-chain/perf (full-review fixes)
+
+- **Hashed lockfiles + runtime/dev split.** Direct deps live in
+  `requirements.in` / `requirements-dev.in` / `requirements-lint.in`
+  (floor + next-major ceiling) and compile via
+  `scripts/compile_requirements.sh` (uv, Python 3.11) to hashed
+  `requirements-runtime.txt` (production/Docker), `requirements.txt`
+  (runtime+dev, what CI installs -- the publish job runs the suite
+  in the same env) and `requirements-lint.txt`. `pytest`/`ruff`/
+  coverage no longer ship in the Docker image; unused `pydantic`
+  dropped; ruff pinned exactly (0.17.8). The current workflows keep
+  working unchanged (`pip install -r requirements.txt` now installs
+  the pinned, hashed set); `--require-hashes`, SHA-pinned actions
+  and the coverage upload join the pending workflow patch.
+  Dependabot groups weekly minor/patch (pip + github-actions);
+  a test asserts the three locks agree so a one-lock bump fails
+  its PR instead of drifting.
+- **Coverage baseline (report-only):** 77% total (core/scraper/
+  scripts), 3 skipped (`.pages_pass.txt` local-only), measured
+  2026-12-19. No fail-under gate yet; CI will upload
+  `coverage.xml` and print skip reasons (`-rs`) once the workflow
+  patch lands.
+- **Reader perf:** metadata JSON drops unused `id`/`tags`
+  (1.17 MB -> 837 KB across 57 feeds, measured on the live corpus);
+  body/feed loads are promise-cached with a bounded 8-feed LRU in
+  both adapters (expanded layout no longer fetches/parses the same
+  feed XML per row, and bodies are not retained forever); expanded
+  bodies fill lazily near the viewport; search input debounced
+  (150 ms); folder collapse state persists across re-renders and
+  reloads.
+- **TMDb cache:** search keys fold diacritics and keep CJK (no more
+  one shared entry for every CJK title); disk entries validated
+  (malformed/future-stamped/wrong-type degrade, never crash or live
+  forever), pruned on flush and capped at 5,000; cached `MovieInfo`
+  handed out as copies; 401/403 keys are dead for the run, 429 keys
+  cool down per `Retry-After` (capped); search prefers exact-title
+  hits over first-with-poster.
+- **Extraction/engine:** declared article selector matching only a
+  shell falls back to the generic ladder (short real posts still
+  trusted); `[class*='ad-']` substring matching replaced with
+  token-boundary selectors (`read-more`/`download-*` survive);
+  items filter before `max_items` truncation (and re-filter after
+  detail enrichment); `_enrich_items` uses `dataclasses.replace`
+  so future `ParsedItem` fields cannot be silently dropped.
+- **Config validation:** bool fields must be bools
+  (`enabled: "false"` is an error, not True), numeric fields must
+  be ints, and inert combinations are refused at load
+  (`blocked_categories` without `category_selector`,
+  `api_key_param` without `api_key_env`, `json_*_field` without a
+  JSON parser, `body_source` with `body: syndicated`,
+  allowed+blocked host overlap, `min_items > max_items`, invalid
+  title-filter regex, non-http fallback/source URLs).
+
 # [2026-12-19] - Phase B durability (full-review fixes)
 
 - **Starred articles survive aging out.** Starring captures a snapshot

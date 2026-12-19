@@ -1,0 +1,29 @@
+# Direct runtime dependencies -- the human-edited input.
+#
+# requirements.txt (runtime+dev, what CI installs today),
+# requirements-runtime.txt (runtime only: Docker/production) and
+# requirements-lint.txt (ruff only) are compiled from the .in files
+# with hashes; never edit them by hand. Regenerate after changing
+# this file (docs/development.md "Dependencies"):
+#
+#   scripts/compile_requirements.sh
+#
+# Bounds are floor + next-major ceiling: the lockfile pins the exact
+# set, and a major bump is a deliberate Dependabot PR a human merges,
+# never whatever PyPI serves the publish run that hour.
+httpx[http2]>=0.29.0,<0.30
+fake-useragent>=2.2.0,<3
+parse-torrent-title>=2.8.2,<3
+cloudscraper>=1.2.71,<2
+playwright>=1.66.0,<2
+beautifulsoup4>=4.15.0,<5
+lxml>=6.2.1,<7
+feedgen>=1.0.0,<2
+PyYAML>=6.0.4,<7
+tenacity>=9.2.1,<10
+structlog>=26.1.0,<27
+anyio>=4.16.0,<5
+python-dateutil>=4.0.0,<5
+cssselect>=1.6.0,<2
+elementpath>=5.1.4,<6
+icalendar>=7.3.3,<8

@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import atexit
 import json
+import math
 import os
 import re
 import time
-from dataclasses import dataclass, field
+import unicodedata
+from dataclasses import dataclass, field, replace
 
 import httpx
 
@@ -28,6 +30,14 @@ TMDB_CACHE_FILE = os.path.join(
 )
 HIT_TTL_SECONDS = 30 * 24 * 3600
 MISS_TTL_SECONDS = 5 * 24 * 3600
+# The disk cache is restored from CI cache every run and only ever
+# grew: expired/schema-stale entries were skipped on read but never
+# removed, and every title ever searched stayed forever. Prune on
+# flush and cap the entry count (oldest first).
+MAX_CACHE_ENTRIES = 5000
+# A stamp this far in the future is clock skew/corruption, not a
+# fresh entry: without the clamp it would be immortal (age < 0 < TTL).
+FUTURE_STAMP_SKEW_SECONDS = 3600
 
 # Bump when MovieInfo gains a field the enricher depends on, or when the cache
 # *semantics* change in a way stale entries would fight. imdb_id is why this is
@@ -114,25 +124,54 @@ class MovieInfo:
         }
 
     @classmethod
-    def _from_dict(cls, raw: dict) -> MovieInfo:
+    def _from_dict(cls, raw: object) -> MovieInfo:
+        # The disk cache is restored CI state, not trusted input: a
+        # hand-edited or half-written entry must degrade to "no info",
+        # never crash the enrich step or poison fields with wrong types.
+        if not isinstance(raw, dict):
+            return cls()
+
+        def _str(value: object) -> str | None:
+            return value if isinstance(value, str) and value else None
+
+        def _num(value: object) -> float | None:
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                return None
+            return float(value) if math.isfinite(value) else None
+
+        def _int(value: object) -> int | None:
+            num = _num(value)
+            return int(num) if num is not None else None
+
+        def _str_list(value: object) -> list[str]:
+            if not isinstance(value, list):
+                return []
+            return [v for v in value if isinstance(v, str)]
+
         return cls(
-            poster_url=raw.get("poster_url"),
-            year=raw.get("year"),
-            title=raw.get("title"),
-            release_date=raw.get("release_date"),
-            tmdb_id=raw.get("tmdb_id"),
-            media_type=raw.get("media_type"),
-            overview=raw.get("overview"),
-            imdb_id=raw.get("imdb_id"),
-            vote_average=raw.get("vote_average"),
-            vote_count=raw.get("vote_count"),
-            runtime_minutes=raw.get("runtime_minutes"),
-            genres=list(raw.get("genres") or []),
-            cast=list(raw.get("cast") or []),
-            director=raw.get("director"),
-            backdrop_url=raw.get("backdrop_url"),
-            trailer_url=raw.get("trailer_url"),
+            poster_url=_str(raw.get("poster_url")),
+            year=_str(raw.get("year")),
+            title=_str(raw.get("title")),
+            release_date=_str(raw.get("release_date")),
+            tmdb_id=_int(raw.get("tmdb_id")),
+            media_type=_str(raw.get("media_type")),
+            overview=_str(raw.get("overview")),
+            imdb_id=_str(raw.get("imdb_id")),
+            vote_average=_num(raw.get("vote_average")),
+            vote_count=_int(raw.get("vote_count")),
+            runtime_minutes=_int(raw.get("runtime_minutes")),
+            genres=_str_list(raw.get("genres")),
+            cast=_str_list(raw.get("cast")),
+            director=_str(raw.get("director")),
+            backdrop_url=_str(raw.get("backdrop_url")),
+            trailer_url=_str(raw.get("trailer_url")),
         )
+
+    def copy(self) -> MovieInfo:
+        """An independent copy: cached instances are shared across feeds,
+        and a caller mutating one (enrichers fill fields in) must not
+        rewrite what every other feed then reads from the cache."""
+        return replace(self, genres=list(self.genres), cast=list(self.cast))
 
 
 @dataclass
@@ -157,14 +196,34 @@ class EpisodeInfo:
         }
 
     @classmethod
-    def _from_dict(cls, raw: dict) -> EpisodeInfo:
+    def _from_dict(cls, raw: object) -> EpisodeInfo:
+        if not isinstance(raw, dict):
+            return cls()
+
+        def _str(value: object) -> str | None:
+            return value if isinstance(value, str) and value else None
+
+        runtime = raw.get("runtime_minutes")
+        vote = raw.get("vote_average")
         return cls(
-            name=raw.get("name"),
-            overview=raw.get("overview"),
-            air_date=raw.get("air_date"),
-            runtime_minutes=raw.get("runtime_minutes"),
-            vote_average=raw.get("vote_average"),
-            still_url=raw.get("still_url"),
+            name=_str(raw.get("name")),
+            overview=_str(raw.get("overview")),
+            air_date=_str(raw.get("air_date")),
+            runtime_minutes=(
+                int(runtime)
+                if isinstance(runtime, (int, float))
+                and not isinstance(runtime, bool)
+                and math.isfinite(runtime)
+                else None
+            ),
+            vote_average=(
+                float(vote)
+                if isinstance(vote, (int, float))
+                and not isinstance(vote, bool)
+                and math.isfinite(vote)
+                else None
+            ),
+            still_url=_str(raw.get("still_url")),
         )
 
 
@@ -184,8 +243,16 @@ def _cache_key(media_type: str, tmdb_id: int) -> str:
 
 
 def _normalize_search_title(title: str) -> str:
-    """Fold title to a cache key: lower-case, keep only letters/digits."""
-    return re.sub(r"[^a-z0-9]", "", title.lower())
+    """Fold title to a cache key.
+
+    Diacritics fold to their base letters (Amélie == Amelie) instead
+    of being deleted (the old [^a-z0-9] strip turned Amélie into
+    "amlie"), and non-Latin scripts keep their letters: every CJK
+    title used to fold to the empty string, so all of them shared
+    one cache entry for 30 days.
+    """
+    folded = unicodedata.normalize("NFKD", title.casefold())
+    return "".join(ch for ch in folded if ch.isalnum())
 
 
 def _search_key(media_type: str, title: str, year: str | None = None) -> str:
@@ -221,10 +288,43 @@ def _load_disk_cache() -> dict[str, dict]:
         if not _cache_disabled():
             try:
                 with open(TMDB_CACHE_FILE, encoding="utf-8") as f:
-                    _disk_cache = json.load(f)
+                    raw = json.load(f)
+                # A valid-JSON non-object (list/str/number) used to be
+                # kept as-is and crash the first .get() on it.
+                if isinstance(raw, dict):
+                    _disk_cache = {
+                        str(k): v for k, v in raw.items() if isinstance(v, dict)
+                    }
             except (OSError, ValueError):
                 _disk_cache = {}
     return _disk_cache
+
+
+def _entry_fresh(entry: object, now: float | None = None) -> bool:
+    """Whether a disk entry is well-formed, current-schema and in TTL."""
+    if not isinstance(entry, dict) or entry.get("schema") != CACHE_SCHEMA:
+        return False
+    ts = entry.get("ts")
+    if isinstance(ts, bool) or not isinstance(ts, (int, float)):
+        return False
+    if not math.isfinite(ts):
+        return False
+    now = time.time() if now is None else now
+    if ts > now + FUTURE_STAMP_SKEW_SECONDS:
+        return False
+    ttl = HIT_TTL_SECONDS if entry.get("is_hit", True) else MISS_TTL_SECONDS
+    return now - ts <= ttl
+
+
+def _prune_disk_cache(disk: dict[str, dict]) -> None:
+    """Drop expired/stale/malformed entries and cap the cache size."""
+    now = time.time()
+    for key in [k for k, v in disk.items() if not _entry_fresh(v, now)]:
+        del disk[key]
+    if len(disk) > MAX_CACHE_ENTRIES:
+        by_age = sorted(disk, key=lambda k: disk[k].get("ts") or 0)
+        for key in by_age[: len(disk) - MAX_CACHE_ENTRIES]:
+            del disk[key]
 
 
 def _flush_disk_cache() -> None:
@@ -232,6 +332,7 @@ def _flush_disk_cache() -> None:
     if not _disk_dirty or _cache_disabled():
         return
     try:
+        _prune_disk_cache(_load_disk_cache())
         os.makedirs(os.path.dirname(TMDB_CACHE_FILE), exist_ok=True)
         tmp = TMDB_CACHE_FILE + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
@@ -251,8 +352,10 @@ def _store_cache(key: str, info: MovieInfo, *, is_hit: bool, ts: float | None = 
     global _disk_dirty
     if _cache_disabled():
         return
-    id_cache[key] = info
-    search_cache[key] = info
+    # Store a copy: the caller keeps (and may mutate) `info`.
+    stored = info.copy()
+    id_cache[key] = stored
+    search_cache[key] = stored
 
     disk = _load_disk_cache()
     disk[key] = {
@@ -272,25 +375,19 @@ def _lookup_cache(key: str) -> MovieInfo | None:
     if key in id_cache or key in search_cache:
         _COUNTERS["cache_hits"] += 1
         info = id_cache.get(key) or search_cache.get(key)
-        return info
+        # Hand out a copy: the cached instance is shared across feeds
+        # and callers mutate what they are given.
+        return info.copy() if info is not None else None
 
     disk = _load_disk_cache()
     entry = disk.get(key)
-    if not entry or key not in disk:
-        return None
-    if entry.get("schema") != CACHE_SCHEMA:
-        return None
-
-    ts = entry.get("ts") or 0
-    is_hit = entry.get("is_hit", True)
-    ttl = HIT_TTL_SECONDS if is_hit else MISS_TTL_SECONDS
-    if time.time() - ts > ttl:
+    if not _entry_fresh(entry):
         return None
 
     _COUNTERS["cache_hits"] += 1
-    info = MovieInfo._from_dict(entry.get("info", {}))
+    info = MovieInfo._from_dict(entry.get("info"))
     search_cache[key] = info
-    return info
+    return info.copy()
 
 
 def _rate_limit() -> None:
@@ -302,14 +399,44 @@ def _rate_limit() -> None:
     _last_request = time.monotonic()
 
 
-def _api_get(path: str, params: dict[str, str]) -> httpx.Response | None:
-    """GET a TMDb endpoint, rotating to the next key on rate-limit (429).
+# Per-key run state. A 401/403 key is dead for the whole run (revoked
+# or wrong): retrying it on every item multiplied calls and log noise
+# without ever succeeding. A 429 key cools down until its Retry-After
+# (capped) instead of being hammered by the next item immediately.
+_dead_keys: set[str] = set()
+_key_cooldown_until: dict[str, float] = {}
+MAX_COOLDOWN_SECONDS = 120.0
+DEFAULT_COOLDOWN_SECONDS = 30.0
 
-    Returns the first non-429 response, or None when every key was
-    rate-limited / errored. Callers keep their existing 404 / raise_for_status
-    handling, so this only adds the key rotation.
+
+def _reset_key_state() -> None:
+    """Forget dead/cooled keys (tests; a fresh process starts clean)."""
+    _dead_keys.clear()
+    _key_cooldown_until.clear()
+
+
+def _retry_after_seconds(resp: httpx.Response) -> float:
+    headers = getattr(resp, "headers", None)
+    raw = headers.get("Retry-After") if headers else None
+    try:
+        seconds = float(raw) if raw else DEFAULT_COOLDOWN_SECONDS
+    except (TypeError, ValueError):
+        seconds = DEFAULT_COOLDOWN_SECONDS
+    return max(0.0, min(seconds, MAX_COOLDOWN_SECONDS))
+
+
+def _api_get(path: str, params: dict[str, str]) -> httpx.Response | None:
+    """GET a TMDb endpoint, rotating keys on 429/401/403.
+
+    Returns the first usable response, or None when every key is
+    dead, cooling down, rate-limited or errored. Callers keep their
+    existing 404 / raise_for_status handling.
     """
     for api_key in _get_api_keys():
+        if api_key in _dead_keys:
+            continue
+        if _key_cooldown_until.get(api_key, 0.0) > time.monotonic():
+            continue
         _rate_limit()
         _COUNTERS["calls"] += 1
         try:
@@ -327,7 +454,19 @@ def _api_get(path: str, params: dict[str, str]) -> httpx.Response | None:
             continue
         if resp.status_code == 429:
             _COUNTERS["rate_limited"] += 1
+            _key_cooldown_until[api_key] = (
+                time.monotonic() + _retry_after_seconds(resp)
+            )
             logger.warning("tmdb.rate_limited", key_suffix=api_key[-4:])
+            continue
+        if resp.status_code in (401, 403):
+            _COUNTERS["errors"] += 1
+            _dead_keys.add(api_key)
+            logger.warning(
+                "tmdb.key_rejected",
+                status=resp.status_code,
+                key_suffix=api_key[-4:],
+            )
             continue
         if resp.status_code >= 400:
             _COUNTERS["errors"] += 1
@@ -435,10 +574,8 @@ def episode_lookup(tv_id: int, season: int, episode: int) -> EpisodeInfo:
     if not _cache_disabled():
         disk = _load_disk_cache()
         entry = disk.get(key)
-        if entry and entry.get("schema") == CACHE_SCHEMA:
-            ttl = HIT_TTL_SECONDS if entry.get("is_hit", True) else MISS_TTL_SECONDS
-            if time.time() - (entry.get("ts") or 0) <= ttl:
-                return EpisodeInfo._from_dict(entry.get("info", {}))
+        if _entry_fresh(entry):
+            return EpisodeInfo._from_dict(entry.get("info"))
     if not _get_api_keys():
         return EpisodeInfo()
     resp = _api_get(f"/tv/{tv_id}/season/{season}/episode/{episode}", {})
@@ -629,16 +766,37 @@ def find_by_imdb(imdb_id: str) -> MovieInfo:
     return result
 
 
-def _pick_search_result(results: list[dict]) -> dict | None:
-    """First search hit that actually carries a poster, else the top hit.
+def _pick_search_result(
+    results: list[dict], title: str | None = None
+) -> dict | None:
+    """The search hit to trust: exact title first, then poster, then top.
 
     TMDb regularly returns a thin partial match (no ``poster_path``) above a
     fuller one, so taking ``results[0]`` alone loses the poster for a title we
-    did in fact match. Falling back to ``results[0]`` keeps the year/title
-    fields usable when no hit has artwork.
+    did in fact match. But "first with a poster" alone is relevance-blind:
+    a same-franchise sequel with artwork beat the exact-title hit without
+    one. Exact normalized title (title/name/original_*) outranks poster
+    presence; among exact hits, one with a poster wins.
     """
     if not results:
         return None
+    if title:
+        wanted = _normalize_search_title(title)
+        exact = [
+            entry
+            for entry in results
+            if wanted
+            and wanted
+            in {
+                _normalize_search_title(str(entry.get(field) or ""))
+                for field in ("title", "name", "original_title", "original_name")
+            }
+        ]
+        for entry in exact:
+            if entry.get("poster_path"):
+                return entry
+        if exact:
+            return exact[0]
     for entry in results:
         if entry.get("poster_path"):
             return entry
@@ -666,7 +824,7 @@ def search_movie(title: str, year: str | None = None) -> MovieInfo:
         resp.raise_for_status()
         data = resp.json()
         results = data.get("results") or []
-        entry = _pick_search_result(results)
+        entry = _pick_search_result(results, title)
         if entry is None:
             _store_cache(key, MovieInfo(), is_hit=False)
             return MovieInfo()
@@ -738,7 +896,7 @@ def search_tv(title: str, year: str | None = None) -> MovieInfo:
         resp.raise_for_status()
         data = resp.json()
         results = data.get("results") or []
-        entry = _pick_search_result(results)
+        entry = _pick_search_result(results, title)
         if entry is None:
             _store_cache(key, MovieInfo(), is_hit=False)
             return MovieInfo()

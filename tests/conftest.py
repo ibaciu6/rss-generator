@@ -42,8 +42,10 @@ def _hermetic_env(monkeypatch, tmp_path):
     tmdb.search_cache.clear()
     tmdb._disk_cache = None
     tmdb._disk_dirty = False
+    tmdb._reset_key_state()
     yield
     tmdb.id_cache.clear()
     tmdb.search_cache.clear()
     tmdb._disk_cache = None
     tmdb._disk_dirty = False
+    tmdb._reset_key_state()

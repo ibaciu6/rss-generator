@@ -1,4 +1,12 @@
 # Dependabot configuration
+#
+# Python deps are locked with hashes (requirements*.in -> compiled
+# requirements*.txt, see docs/development.md "Dependencies").
+# Dependabot's pip updater understands the pip-compile layout and
+# proposes lock updates as PRs; patch/minor PRs auto-merge once the
+# pytest/ruff/gitleaks checks pass (auto-merge.yml), majors wait for
+# a human. Grouping keeps the weekly minor/patch churn to one PR
+# instead of one per package.
 version: 2
 updates:
   - package-ecosystem: pip
@@ -8,10 +16,29 @@ updates:
       day: monday
       time: "04:00"
       timezone: Europe/Bucharest
-    open-pull-requests-limit: 20
+    open-pull-requests-limit: 10
+    groups:
+      python-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
 
+  # Actions are SHA-pinned in the workflows; Dependabot updates the
+  # SHA (and its version comment) so pinning does not mean rotting.
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+      day: monday
+      time: "04:30"
+      timezone: Europe/Bucharest
     open-pull-requests-limit: 10
+    groups:
+      actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
