@@ -346,6 +346,10 @@ def write_feed_stats(
             "excerpt_only": counters.get("excerpt_only"),
             "kept_excerpt": counters.get("kept_excerpt"),
             "enriched": counters.get("enriched"),
+            # Phase 3 fetch provenance (additive; schema stays 1):
+            # browser-strategy fetches and WP REST bodies per feed.
+            "fetch_playwright": counters.get("fetch_playwright"),
+            "wp_rest_success": counters.get("wp_rest_success"),
             "previous": (
                 {
                     key: previous.get(key)

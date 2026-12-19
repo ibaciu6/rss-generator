@@ -59,7 +59,7 @@ class _StubFetcher:
         self.html = html
         self.urls: list[str] = []
 
-    async def __call__(self, url, client=None, timeout=15.0, method="http"):
+    async def __call__(self, url, client=None, timeout=15.0, method="http", **_kw):
         self.urls.append(url)
         return self.html
 
@@ -545,7 +545,7 @@ class TestChallengeIsNotWritten:
             "being verified</p></body></html>"
         )
 
-        async def fake_fetch(url, client=None, timeout=None, method="http"):
+        async def fake_fetch(url, client=None, timeout=None, method="http", **_kw):
             return challenge
 
         original = ae._fetch_article_page
@@ -730,7 +730,7 @@ class TestFetchingWithoutASharedClient:
             async def __aexit__(self, *exc):
                 return False
 
-            async def get(self, url):
+            async def get(self, url, **_kw):
                 return _Resp()
 
         seen = {}
@@ -901,7 +901,7 @@ class TestCloudscraperArticleFetch:
         a site's detail_method is honoured with no per-site code."""
         seen = {}
 
-        async def fake_fetch(url, client=None, timeout=0, method="http"):
+        async def fake_fetch(url, client=None, timeout=0, method="http", **_kw):
             seen["method"] = method
             return None
 

@@ -181,7 +181,7 @@ class TestEnricherBodyModes:
     def _run(self, path, config, monkeypatch, fetch=None):
         calls = []
 
-        async def fake_fetch(url, client=None, timeout=15.0, method="http"):
+        async def fake_fetch(url, client=None, timeout=15.0, method="http", **_kw):
             calls.append(url)
             return fetch
 

@@ -22,7 +22,11 @@ from core.config import load_config, resolve_feed_files
 from core.feed import feed_xml_error
 from core.feed_quality import feed_stats_xml, write_feed_stats
 from core.logging_utils import get_logger
-from scripts.enrichers.article_enricher import ArticleEnrichConfig, enrich_article_feed
+from scripts.enrichers.article_enricher import (
+    ArticleEnrichConfig,
+    ArticleFetcher,
+    enrich_article_feed,
+)
 from scripts.enrichers.streaming_enricher import _feed_kinds, resolve_epguides_misses
 from scripts.enrichers.streaming_enricher import process_feed as process_streaming_feed
 
@@ -187,6 +191,14 @@ async def main(argv: list[str] | None = None) -> int:
             "keep_titles": site.keep_titles,
             "player_servers": site.player_servers,
             "content_modules": profile.content_modules,
+            "enabled": site.enabled,
+            "body_source": site.body_source,
+            # Referer / WP REST base: the site's own origin, not the
+            # feed endpoint (feedburner-fronted sites link the origin).
+            "site_origin": (
+                f"{urlsplit(site.source_link()).scheme}://"
+                f"{urlsplit(site.source_link()).netloc}/"
+            ),
         }
 
     # Restrict to the requested sites, if any. Done before globbing so a typo
@@ -197,7 +209,28 @@ async def main(argv: list[str] | None = None) -> int:
     if args.sites and not wanted:
         return 1
 
-    xml_files = [p for p in sorted(FEEDS_DIR.glob("*.xml")) if not args.sites or p.name in wanted]
+    if args.sites:
+        disabled = sorted(
+            name for name in wanted
+            if not feed_config.get(name, {}).get("enabled", True)
+        )
+        for feed_file in disabled:
+            print(
+                f"ERROR site is disabled in config: {feed_file} "
+                "(enrichment would only polish a stale feed file)",
+                file=sys.stderr,
+            )
+        if disabled:
+            return 1
+    # A disabled site's stale feed file (reddit-scenereleases) is not
+    # enriched in a full sweep either: generation skips it, the index
+    # excludes it, and the publish orphan sweep removes the file.
+    # Orphan files with no config entry keep the historical treatment.
+    xml_files = [
+        p for p in sorted(FEEDS_DIR.glob("*.xml"))
+        if (not args.sites or p.name in wanted)
+        and feed_config.get(p.name, {}).get("enabled", True)
+    ]
     if args.sites:
         # A configured site whose feed file was never generated is a real
         # problem for a targeted run, unlike in a full sweep.
@@ -239,6 +272,11 @@ async def main(argv: list[str] | None = None) -> int:
 
     if _proxy_url():
         print("  (article fetches via the configured proxy)")
+    # One unified fetcher for the whole run: generate's chain (browser
+    # headers, pacing/jitter, retry, cloudscraper -> Playwright capped
+    # per feed, one session). The bare httpx client remains only as
+    # the legacy fallback seam for direct enrich_article_feed callers.
+    article_fetcher = ArticleFetcher(timeout=15.0)
     async with httpx.AsyncClient(**_client_kwargs()) as client:
         for idx, path in enumerate(xml_files, 1):
             feed_name = path.stem
@@ -307,6 +345,9 @@ async def main(argv: list[str] | None = None) -> int:
                         removals=site_cfg.get("removals", []),
                         fetch_method=site_cfg.get("detail_method") or "http",
                         body_mode=body_mode,
+                        body_source=site_cfg.get("body_source"),
+                        site_origin=site_cfg.get("site_origin"),
+                        article_fetcher=article_fetcher,
                     )
                     changed, stats = await _enrich_with_article_content(
                         path,
@@ -393,6 +434,8 @@ async def main(argv: list[str] | None = None) -> int:
                 parts += f" INVALID-XML: {problem}"
 
             print(f"[{status}] {parts}")
+
+    await article_fetcher.close()
 
     # Second pass: TV series missing from the local EpGuides mirror get a fresh
     # allshows.txt and one more attempt (exact page, else a site-search link).

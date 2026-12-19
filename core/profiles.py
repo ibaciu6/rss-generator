@@ -47,6 +47,14 @@ from dataclasses import dataclass
 
 KINDS = ("movie", "series", "article", "release")
 ENRICH_MODES = ("streaming", "article", "none")
+# Fetch capability profiles (Phase 3). ``ssr`` is the measured one: the
+# listing is complete server-rendered HTML on a plain GET, so the fetch
+# preference is http first and Playwright is only the fallback at the
+# end of the chain -- a preference, never a hard switch. The other
+# values are derived from ``method`` when a site does not declare a
+# capability: rss feeds, browser-first (SPA/challenged) listings, and
+# plain http/cloudscraper listings.
+FETCH_PROFILES = ("ssr", "browser", "rss", "http")
 
 # Canonical content-module order (layout order). The registry with
 # slots/labels lives in scripts/enrichers/content_modules.py; a test
@@ -191,6 +199,8 @@ class ResolvedProfile:
     poster_width: int
     torrent_links: bool
     first_seen_pubdate: bool
+    fetch_profile: str = "http"  # ssr | browser | rss | http
+    fetch_method: str = "http"  # first strategy of the fetch chain
 
 
 def _default_content_modules(
@@ -233,6 +243,8 @@ def resolve_profile(
     content_modules: tuple[str, ...] | None = None,
     postprocess: tuple[str, ...] | None = None,
     player_servers: tuple[str, ...] | None = None,
+    fetch: str | None = None,
+    method: str | None = None,
 ) -> ResolvedProfile:
     """Resolve one site's profile. Raises on unknown category/kind."""
     profile = category_profile(category)
@@ -253,6 +265,7 @@ def resolve_profile(
         if postprocess is None
         else tuple(s for s in POSTPROCESS_STEP_NAMES if s in postprocess)
     )
+    fetch_profile, fetch_method = _resolve_fetch(fetch, method)
     return ResolvedProfile(
         category=profile.category,
         kind=resolved_kind,
@@ -263,6 +276,8 @@ def resolve_profile(
         index_order=profile.index_order,
         enrich_mode=(enhance_mode or profile.enrich_mode).strip().lower(),
         body=body,
+        fetch_profile=fetch_profile,
+        fetch_method=fetch_method,
         content_modules=modules,
         postprocess=steps,
         player_servers=player_servers,
@@ -272,3 +287,39 @@ def resolve_profile(
         torrent_links=profile.torrent_links,
         first_seen_pubdate=profile.first_seen_pubdate or resolved_kind == "series",
     )
+
+
+def _resolve_fetch(fetch: str | None, method: str | None) -> tuple[str, str]:
+    """(fetch_profile, first chain strategy) for one site.
+
+    ``fetch: ssr`` is a capability claim, measured per site: the listing
+    parses complete from a plain GET. It only reorders the preference
+    (http -> cloudscraper -> playwright); the browser stays in the
+    chain, so a site that later starts challenging plain HTTP still
+    generates, just slower. Declaring ``ssr`` alongside
+    ``method: playwright`` is a contradiction and an error, so the
+    config cannot say both things at once.
+    """
+    declared = (fetch or "").strip().lower() or None
+    if declared is not None and declared not in FETCH_PROFILES:
+        raise ValueError(
+            f"fetch must be one of {', '.join(FETCH_PROFILES)}, got {fetch!r}"
+        )
+    base_method = (method or "http").strip().lower()
+    if base_method == "httpx":
+        base_method = "http"
+    if declared == "ssr":
+        if base_method == "playwright":
+            raise ValueError(
+                "fetch: ssr contradicts method: playwright; an SSR "
+                "listing is fetched http-first (Playwright stays as "
+                "the chain fallback), so set method: http"
+            )
+        return "ssr", "http"
+    if declared is not None:
+        return declared, base_method
+    derived = {
+        "rss": "rss",
+        "playwright": "browser",
+    }.get(base_method, "http")
+    return derived, base_method
