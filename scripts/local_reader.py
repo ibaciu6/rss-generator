@@ -485,6 +485,12 @@ __THEME_PICKER_CSS__
   }
   .star-btn:hover { color: var(--accent); }
   .star-btn.on { color: var(--accent); }
+  .saved-badge {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em;
+    border: 1px solid var(--line); border-radius: 999px; padding: 0 6px;
+    color: var(--muted); white-space: nowrap;
+  }
+  .panel-saved-note { color: var(--muted); font-size: 0.85rem; margin: 0 0 10px; }
   .art .thumb {
     flex: 0 0 72px; width: 72px; height: 56px; border-radius: 8px;
     object-fit: cover; background: var(--accent-soft);
@@ -1054,6 +1060,7 @@ __THEME_PICKER_CSS__
 const STATE = {
   toc: null, mode: 'unread', query: '', current: null, section: 'newsfeed', folder: null, navGen: 0,
   feeds: {}, art: {}, open: null, limit: 200, unreadOnly: false,
+  entriesByKey: {},
   layout: 'magazine', density: 'comfort', sort: 'newest', group: 'none',
 };
 const SECTIONS = [
@@ -1106,31 +1113,185 @@ const ADAPTER = {
 /* ADAPTER:END */
 
 /* ---------- persistence ---------- */
+function feedOfKey(k) { const i = k.indexOf('::'); return i < 0 ? '' : k.slice(0, i); }
+function guidKey(feedFile, guid) { return feedFile + '::' + guid; }
+function itemKey(feedFile, it) { return guidKey(feedFile, it.guid || it.link || it.title); }
+
+/* Feed-file renames. Read/starred keys embed the feed file, so a rename
+   orphans every mark unless the keys migrate. This map is the migration
+   record: old file -> current file. Add an entry here whenever a feed
+   file is renamed (the reader subscription itself is the user's to
+   update; their marks are ours to keep). */
+const FEED_ALIASES = {
+  'reddit-scenereleases.xml': 'predb-releases.xml',
+};
+function aliasFeedFile(file) { return FEED_ALIASES[file] || file; }
+function aliasKey(k) {
+  const file = feedOfKey(k);
+  const mapped = FEED_ALIASES[file];
+  return mapped ? mapped + k.slice(file.length) : k;
+}
+
+/* Multi-tab safety: each tab remembers the set it last saw (its
+   baseline). A save applies only this tab's intended adds/removes --
+   the diff against the baseline -- onto whatever is currently stored,
+   so a stale tab can no longer turn another tab's fresh marks into
+   tombstoned removals. The storage listener below keeps baselines
+   honest when another tab writes. */
+let readBaseline = null;
+let starBaseline = null;
+function applyIntendedDiff(stored, baseline, next) {
+  const result = new Set(stored);
+  next.forEach(k => { if (!baseline.has(k)) result.add(k); });
+  baseline.forEach(k => { if (!next.has(k)) result.delete(k); });
+  return result;
+}
 function readSet() { try { return new Set(JSON.parse(localStorage.getItem(KEY + 'set') || '[]')); } catch (e) { return new Set(); } }
 function saveSet(s) {
-  trackStateDiff('read', readSet(), s);
-  localStorage.setItem(KEY + 'set', JSON.stringify([...s]));
+  const stored = readSet();
+  const result = readBaseline
+    ? applyIntendedDiff(stored, readBaseline, s) : new Set(s);
+  trackStateDiff('read', stored, result);
+  READ = result;
+  readBaseline = new Set(result);
+  try { localStorage.setItem(KEY + 'set', JSON.stringify([...result])); } catch (e) {}
   scheduleSync();
 }
 let READ = readSet();
+readBaseline = new Set(READ);
 
-/* Starred state, same key shape as READ (feed file + guid) so Phase 2
-   state work (pruning, export/import, 30-day unread expiry) treats both
-   alike. */
+/* Starred state, same key shape as READ (feed file + guid). Unlike READ,
+   STARRED is never pruned against the current feed contents: a star is
+   a save, and the snapshot below is what makes the save durable. */
 const STAR_KEY = 'localreader.starred';
 function starSet() { try { return new Set(JSON.parse(localStorage.getItem(STAR_KEY) || '[]')); } catch (e) { return new Set(); } }
 function saveStars() {
-  trackStateDiff('starred', starSet(), STARRED);
-  try { localStorage.setItem(STAR_KEY, JSON.stringify([...STARRED])); } catch (e) {}
+  const stored = starSet();
+  const result = starBaseline
+    ? applyIntendedDiff(stored, starBaseline, STARRED) : new Set(STARRED);
+  trackStateDiff('starred', stored, result);
+  STARRED = result;
+  starBaseline = new Set(result);
+  try { localStorage.setItem(STAR_KEY, JSON.stringify([...result])); } catch (e) {}
   scheduleSync();
 }
 let STARRED = starSet();
+starBaseline = new Set(STARRED);
+
+/* Starred-item snapshots: feed/guid/title/link/date/snippet/thumb
+   captured when an item is starred (or first seen starred), stored and
+   synced alongside the star keys. When the item ages out of its feed --
+   or the feed itself is renamed/removed -- the Starred section renders
+   the snapshot instead of deleting the save. Unstarring deletes the
+   snapshot. Writes are read-modify-write per key so two tabs starring
+   different items cannot overwrite each other's snapshots. */
+const SNAP_KEY = 'localreader.starredSnapshots';
+const SNAP_MAX = 5000;
+function cleanSnapshot(key, raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const str = (v, cap) => (typeof v === 'string' ? v.slice(0, cap) : '');
+  const httpUrl = (v) => {
+    const s = str(v, 2000);
+    return /^https?:\/\//i.test(s) ? s : '';
+  };
+  const feed = str(raw.feed, 200) || feedOfKey(key);
+  const title = str(raw.title, 500);
+  if (!feed || !title) return null;
+  let starredAt = Number(raw.starredAt);
+  if (!Number.isFinite(starredAt) || starredAt < 0) starredAt = 0;
+  starredAt = Math.min(starredAt, Date.now());
+  return {
+    feed: aliasFeedFile(feed),
+    guid: str(raw.guid, 600),
+    title: title,
+    link: httpUrl(raw.link),
+    date: str(raw.date, 40),
+    snippet: str(raw.snippet, 1000),
+    thumb: httpUrl(raw.thumb),
+    author: str(raw.author, 200),
+    feedName: str(raw.feedName, 200),
+    starredAt: starredAt,
+  };
+}
+function cleanSnapshots(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (const [k, v] of Object.entries(raw)) {
+    if (Object.keys(out).length >= SNAP_MAX) break;
+    if (typeof k !== 'string' || k.length > 600 || !k.includes('::')) continue;
+    const snap = cleanSnapshot(aliasKey(k), v);
+    if (snap) out[aliasKey(k)] = snap;
+  }
+  return out;
+}
+function loadSnapshots() {
+  try { return cleanSnapshots(JSON.parse(localStorage.getItem(SNAP_KEY) || '{}')); }
+  catch (e) { return {}; }
+}
+let STARRED_SNAPSHOTS = loadSnapshots();
+function persistSnapshots() {
+  try { localStorage.setItem(SNAP_KEY, JSON.stringify(STARRED_SNAPSHOTS)); }
+  catch (e) {}
+}
+function snapshotFromItem(feed, it) {
+  return cleanSnapshot(itemKey(feed.file, it), {
+    feed: feed.file,
+    guid: it.guid || it.link || it.title,
+    title: it.title || '',
+    link: it.link || '',
+    date: it.date || '',
+    snippet: it.snippet || '',
+    thumb: it.thumb || '',
+    author: it.author || '',
+    feedName: feed.name || feed.title || feed.file,
+    starredAt: Date.now(),
+  });
+}
+function rememberStarred(feed, it) {
+  const key = itemKey(feed.file, it);
+  const snap = snapshotFromItem(feed, it);
+  if (!snap) return;
+  // Read-modify-write: merge into the stored map so a concurrent tab's
+  // snapshots survive this write.
+  const stored = loadSnapshots();
+  const existing = stored[key];
+  stored[key] = existing && existing.starredAt
+    ? { ...snap, starredAt: existing.starredAt } : snap;
+  STARRED_SNAPSHOTS = stored;
+  persistSnapshots();
+  scheduleSync();
+}
+function forgetStarred(key) {
+  const stored = loadSnapshots();
+  delete stored[key];
+  STARRED_SNAPSHOTS = stored;
+  persistSnapshots();
+  scheduleSync();
+}
+/* Backfill snapshots for stars recorded before snapshots existed (or
+   synced from a device that had none): any starred item a loaded feed
+   still contains gets its snapshot captured before it can age out. */
+function backfillSnapshots(feed) {
+  if (!feed || !feed.items) return;
+  let changed = false;
+  const stored = loadSnapshots();
+  for (const it of feed.items) {
+    const key = itemKey(feed.file, it);
+    if (STARRED.has(key) && !stored[key]) {
+      const snap = snapshotFromItem(feed, it);
+      if (snap) { stored[key] = snap; changed = true; }
+    }
+  }
+  if (changed) {
+    STARRED_SNAPSHOTS = stored;
+    persistSnapshots();
+    scheduleSync();
+  }
+}
 
 const SEEN_KEY = 'localreader.seen';
 function seenMap() { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || 'null'); } catch (e) { return null; } }
 function saveSeen(m) { try { localStorage.setItem(SEEN_KEY, JSON.stringify(m)); } catch (e) {} }
-
-function guidKey(feedFile, guid) { return feedFile + '::' + guid; }
 
 const LAYOUTS = ['list', 'expanded', 'column', 'card', 'magazine'];
 /* Layout/density/sort/group are GLOBAL sticky preferences: changing one
@@ -1204,7 +1365,19 @@ const SYNC_MAX_KEYS = 200000;
 let syncTimer = null;
 let syncInFlight = false;
 let syncDirty = false;
+/* Bumped on connect/disconnect. An in-flight sync captures the
+   generation it started in; if it changed (the user disconnected, or
+   reconnected with another token) the sync aborts instead of writing
+   the old token/config back over the wipe. */
+let syncGeneration = 0;
 
+/* A timestamp from a device with a fast clock would win every merge
+   until real time caught up. Clamp future stamps to now (sign kept:
+   negative is a tombstone), with a small skew allowance. */
+function clampStamp(v) {
+  const cap = Date.now() + 5 * 60000;
+  return Math.abs(v) > cap ? Math.sign(v) * Date.now() : v;
+}
 function stateEvents() {
   try {
     const raw = JSON.parse(localStorage.getItem(EVENTS_KEY) || '{}') || {};
@@ -1212,7 +1385,14 @@ function stateEvents() {
       const out = {};
       if (m && typeof m === 'object') {
         for (const [k, v] of Object.entries(m)) {
-          if (typeof k === 'string' && k.includes('::') && Number.isFinite(v)) out[k] = v;
+          if (typeof k === 'string' && k.includes('::') && Number.isFinite(v)) {
+            const key = aliasKey(k);
+            const stamp = clampStamp(v);
+            // Alias migration can collide two keys; latest event wins.
+            if (!(key in out) || Math.abs(stamp) >= Math.abs(out[key])) {
+              out[key] = stamp;
+            }
+          }
         }
       }
       return out;
@@ -1231,11 +1411,14 @@ function saveStateEvents(ev) {
   }
   try { localStorage.setItem(EVENTS_KEY, JSON.stringify(ev)); } catch (e) {}
 }
-/* Record adds/removes with timestamps. Called from saveSet/saveStars with
-   the previously stored set, so every mutation path (toggle, mark-all,
-   undo, pruning, import) is captured without touching each call site.
-   Pruning an aged-out key records a remove -- harmless, it only stops a
-   stale device resurrecting a mark for an item that no longer exists. */
+/* Record adds/removes with timestamps. Called from saveSet/saveStars
+   with the stored set and the merged result, so only this tab's
+   intended changes (see applyIntendedDiff) become events -- another
+   tab's marks are neither re-stamped nor tombstoned. Pruning an
+   aged-out READ key records a remove -- harmless, it only stops a
+   stale device resurrecting a mark for an item that no longer exists.
+   STARRED keys are never pruned, so no star tombstone is ever written
+   by anything but an explicit unstar. */
 function trackStateDiff(kind, before, after) {
   const ev = stateEvents();
   const now = Date.now();
@@ -1249,8 +1432,10 @@ function trackStateDiff(kind, before, after) {
   if (changed) saveStateEvents(ev);
 }
 function settingsAt() {
-  try { return Number(localStorage.getItem(SETTINGS_AT_KEY)) || 0; }
-  catch (e) { return 0; }
+  try {
+    const v = Number(localStorage.getItem(SETTINGS_AT_KEY)) || 0;
+    return v > 0 ? clampStamp(v) : 0;
+  } catch (e) { return 0; }
 }
 function touchSettings() {
   try { localStorage.setItem(SETTINGS_AT_KEY, String(Date.now())); } catch (e) {}
@@ -1270,8 +1455,9 @@ function currentSettings() {
 }
 function exportState() {
   return {
-    version: 2, exported: new Date().toISOString(),
+    version: 3, exported: new Date().toISOString(),
     read: [...READ], starred: [...STARRED], views: loadViews(),
+    starredSnapshots: STARRED_SNAPSHOTS,
     events: stateEvents(), settings: currentSettings(),
     settingsAt: settingsAt(),
   };
@@ -1293,9 +1479,12 @@ function cleanSyncState(data, strict) {
         if (strict) return null;
         continue;  // import filters junk entries, gist sync rejects the file
       }
-      out.push(k);
+      // Feed-alias migration applies to synced/imported keys too, so a
+      // device still holding pre-rename keys converges instead of
+      // resurrecting the old feed file's marks.
+      out.push(aliasKey(k));
     }
-    return out;
+    return [...new Set(out)];
   };
   const read = cleanKeys(data.read || []);
   const starred = cleanKeys(data.starred || []);
@@ -1308,7 +1497,11 @@ function cleanSyncState(data, strict) {
     for (const [k, v] of entries) {
       if (typeof k !== 'string' || k.length > 600 || !k.includes('::')
           || !Number.isFinite(v)) return null;
-      out[k] = v;
+      const key = aliasKey(k);
+      const stamp = clampStamp(v);
+      if (!(key in out) || Math.abs(stamp) >= Math.abs(out[key])) {
+        out[key] = stamp;
+      }
     }
     return out;
   };
@@ -1329,10 +1522,15 @@ function cleanSyncState(data, strict) {
     };
   }
   return {
-    version: 2, read: read, starred: starred,
+    version: 3, read: read, starred: starred,
+    // Invalid snapshot entries are dropped, not fatal: the star keys
+    // still merge, and a snapshot can be recaptured while the item is
+    // still in its feed.
+    starredSnapshots: cleanSnapshots(data.starredSnapshots),
     events: { read: evRead, starred: evStar },
     settings: settings,
-    settingsAt: Number.isFinite(data.settingsAt) ? data.settingsAt : 0,
+    settingsAt: Number.isFinite(data.settingsAt) && data.settingsAt > 0
+      ? clampStamp(data.settingsAt) : 0,
   };
 }
 /* Merge two cleaned snapshots. Per key, the latest event wins: a positive
@@ -1351,7 +1549,14 @@ function mergeSyncStates(local, remote) {
       let winner;
       if (lt === null) winner = rt;
       else if (rt === null) winner = lt;
-      else winner = Math.abs(lt) >= Math.abs(rt) ? lt : rt;
+      else if (Math.abs(lt) !== Math.abs(rt)) {
+        winner = Math.abs(lt) > Math.abs(rt) ? lt : rt;
+      } else {
+        // Same-millisecond add vs remove on two devices: the remove
+        // wins deterministically on every device, so merges converge
+        // instead of depending on which side was "local".
+        winner = Math.min(lt, rt);
+      }
       if (winner !== 0) events[k] = winner;
       if (winner >= 0) present.push(k);
     });
@@ -1361,11 +1566,29 @@ function mergeSyncStates(local, remote) {
     local.events.read, remote.events.read);
   const starred = mergeKind(local.starred, remote.starred,
     local.events.starred, remote.events.starred);
+  // Snapshots union by key (newer starredAt wins; ties keep the richer
+  // snippet), then drop snapshots whose star did not survive the merge
+  // -- an unstar on any device deletes the saved copy everywhere.
+  const snapshots = {};
+  for (const source of [local.starredSnapshots, remote.starredSnapshots]) {
+    for (const [k, snap] of Object.entries(source || {})) {
+      const existing = snapshots[k];
+      if (!existing || snap.starredAt > existing.starredAt
+          || (snap.starredAt === existing.starredAt
+              && (snap.snippet || '').length > (existing.snippet || '').length)) {
+        snapshots[k] = snap;
+      }
+    }
+  }
+  for (const k of Object.keys(snapshots)) {
+    if (!starred.keys.includes(k)) delete snapshots[k];
+  }
   const remoteSettingsNewer = remote.settings
     && remote.settingsAt > local.settingsAt;
   return {
-    version: 2, exported: new Date().toISOString(),
+    version: 3, exported: new Date().toISOString(),
     read: read.keys, starred: starred.keys,
+    starredSnapshots: snapshots,
     events: { read: read.events, starred: starred.events },
     settings: remoteSettingsNewer ? remote.settings : local.settings,
     settingsAt: Math.max(local.settingsAt, remote.settingsAt),
@@ -1377,10 +1600,14 @@ function mergeSyncStates(local, remote) {
 function applySyncState(state) {
   READ = new Set(state.read);
   STARRED = new Set(state.starred);
+  readBaseline = new Set(READ);
+  starBaseline = new Set(STARRED);
+  STARRED_SNAPSHOTS = cleanSnapshots(state.starredSnapshots);
   saveStateEvents(state.events);
   try {
     localStorage.setItem(KEY + 'set', JSON.stringify([...READ]));
     localStorage.setItem(STAR_KEY, JSON.stringify([...STARRED]));
+    localStorage.setItem(SNAP_KEY, JSON.stringify(STARRED_SNAPSHOTS));
   } catch (e) {}
   if (state.settings) {
     const st = state.settings;
@@ -1441,7 +1668,7 @@ function scheduleSync() {
   if (syncTimer) clearTimeout(syncTimer);
   syncTimer = setTimeout(() => { syncNow('change').catch(() => {}); }, 4000);
 }
-async function gistRequest(cfg, method, path, body) {
+async function gistRequestFull(cfg, method, path, body, extraHeaders) {
   const res = await fetch('https://api.github.com' + path, {
     method: method,
     headers: {
@@ -1449,10 +1676,12 @@ async function gistRequest(cfg, method, path, body) {
       'Accept': 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
       ...(body ? { 'Content-Type': 'application/json' } : {}),
+      ...(extraHeaders || {}),
     },
     body: body ? JSON.stringify(body) : undefined,
     cache: 'no-store',
   });
+  if (res.status === 304) return { status: 304, data: null, etag: null };
   if (!res.ok) {
     const hint = res.status === 401 || res.status === 403
       ? 'token rejected -- check it has Gist read/write access and has not expired'
@@ -1460,37 +1689,102 @@ async function gistRequest(cfg, method, path, body) {
       : 'GitHub API HTTP ' + res.status;
     throw new Error(hint);
   }
-  return res.json();
+  return {
+    status: res.status,
+    data: await res.json(),
+    etag: res.headers && res.headers.get ? res.headers.get('ETag') : null,
+  };
 }
-async function findSyncGist(cfg) {
-  if (cfg.gistId) return cfg.gistId;
+async function gistRequest(cfg, method, path, body) {
+  return (await gistRequestFull(cfg, method, path, body)).data;
+}
+/* Every gist carrying the sync file. Two devices connecting at the same
+   moment can each create one (split-brain); the caller merges all of
+   them and converges on the oldest as canonical. */
+async function findSyncGists(cfg) {
   const gists = await gistRequest(cfg, 'GET', '/gists?per_page=100');
-  const hit = (Array.isArray(gists) ? gists : [])
-    .find(g => g && g.files && g.files[SYNC_FILE]);
-  return hit ? hit.id : '';
+  return (Array.isArray(gists) ? gists : [])
+    .filter(g => g && g.id && g.files && g.files[SYNC_FILE])
+    .sort((a, b) => String(a.created_at || '').localeCompare(
+      String(b.created_at || '')) || String(a.id).localeCompare(String(b.id)));
+}
+/* One gist's synced state, or null when it carries no usable file yet.
+   A truncated file (GitHub caps inline content at 1 MB) is fetched via
+   its raw_url -- host-validated, and WITHOUT the Authorization header:
+   the token only ever goes to api.github.com. Unparseable content is an
+   error, never an excuse to overwrite the remote with local state. */
+async function fetchGistState(cfg, gistId) {
+  const full = await gistRequestFull(
+    cfg, 'GET', '/gists/' + encodeURIComponent(gistId));
+  const gist = full.data;
+  const file = gist && gist.files && gist.files[SYNC_FILE];
+  if (!file) return { state: null, etag: full.etag };
+  let content = typeof file.content === 'string' ? file.content : null;
+  if (file.truncated) {
+    const raw = String(file.raw_url || '');
+    let host = '';
+    try { host = new URL(raw).hostname; } catch (e) {}
+    if (host !== 'gist.githubusercontent.com') {
+      throw new Error('synced file is truncated and its raw URL is untrusted');
+    }
+    const res = await fetch(raw, { cache: 'no-store' });
+    if (!res.ok) throw new Error('could not fetch the full synced file');
+    content = await res.text();
+  }
+  if (content === null) return { state: null, etag: full.etag };
+  let parsed;
+  try { parsed = JSON.parse(content); }
+  catch (e) { throw new Error('synced file is not valid reader state'); }
+  const state = cleanSyncState(parsed);
+  if (!state) throw new Error('synced file is not valid reader state');
+  return { state: state, etag: full.etag };
 }
 /* Pull, merge, push. Returns a status string for the Options dialog.
-   Never throws the token into an error message or the snapshot. */
+   Never throws the token into an error message or the snapshot.
+
+   Race handling: before pushing, the canonical gist is revalidated
+   with its ETag; if another device wrote in between, the fresh remote
+   is merged and the push retried (bounded), instead of the PATCH
+   silently overwriting that device's marks. Split-brain gists found on
+   connect/load/manual sync are all merged and all rewritten with the
+   merged state, so whichever one a device still points at converges. */
 async function syncNow(reason) {
   const cfg = syncConfig();
   if (!cfg) return 'off';
   if (syncInFlight) { syncDirty = true; return 'busy'; }
+  const generation = syncGeneration;
+  const stillCurrent = () => {
+    const now = syncConfig();
+    return generation === syncGeneration && now && now.token === cfg.token;
+  };
   syncInFlight = true;
   try {
-    let gistId = await findSyncGist(cfg);
-    let remote = null;
-    if (gistId) {
-      const gist = await gistRequest(cfg, 'GET', '/gists/' + encodeURIComponent(gistId));
-      const file = gist && gist.files && gist.files[SYNC_FILE];
-      if (file && typeof file.content === 'string') {
-        remote = cleanSyncState(JSON.parse(file.content));
-        if (!remote) throw new Error('synced file is not valid reader state');
+    let gistIds = cfg.gistId ? [cfg.gistId] : [];
+    if (!cfg.gistId || reason !== 'change') {
+      const found = await findSyncGists(cfg);
+      if (!stillCurrent()) return 'aborted';
+      if (found.length) {
+        // Canonical first (oldest); a stored id that still exists stays
+        // in the list so it gets the merged rewrite too.
+        gistIds = found.map(g => g.id);
+        if (cfg.gistId && !gistIds.includes(cfg.gistId)) {
+          gistIds.push(cfg.gistId);
+        }
       }
     }
+    let merged = cleanSyncState(exportState());
+    let canonicalEtag = null;
+    for (const gistId of gistIds) {
+      const remote = await fetchGistState(cfg, gistId);
+      if (!stillCurrent()) return 'aborted';
+      if (gistId === gistIds[0]) canonicalEtag = remote.etag;
+      if (remote.state) merged = mergeSyncStates(merged, remote.state);
+    }
     const local = cleanSyncState(exportState());
-    const merged = remote ? mergeSyncStates(local, remote) : local;
     const changed = JSON.stringify(merged.read) !== JSON.stringify(local.read)
       || JSON.stringify(merged.starred) !== JSON.stringify(local.starred)
+      || JSON.stringify(merged.starredSnapshots)
+        !== JSON.stringify(local.starredSnapshots)
       || merged.settingsAt !== local.settingsAt;
     if (changed) {
       applySyncState(merged);
@@ -1498,18 +1792,43 @@ async function syncNow(reason) {
         applyMode(storedMode()); applyView(); renderTree(); renderNews();
       }
     }
-    const payload = {
+    const payloadFor = (state) => ({
       description: 'Feed Reader state (read/starred/settings) -- managed by the reader, do not edit by hand',
-      files: { [SYNC_FILE]: { content: JSON.stringify(merged, null, 1) } },
-    };
-    if (gistId) {
-      await gistRequest(cfg, 'PATCH', '/gists/' + encodeURIComponent(gistId), payload);
-    } else {
+      files: { [SYNC_FILE]: { content: JSON.stringify(state, null, 1) } },
+    });
+    if (!gistIds.length) {
       const created = await gistRequest(cfg, 'POST', '/gists',
-        { ...payload, public: false });
-      gistId = created.id;
+        { ...payloadFor(merged), public: false });
+      if (!stillCurrent()) return 'aborted';
+      gistIds = [created.id];
+    } else {
+      // ETag revalidation loop on the canonical gist.
+      for (let attempt = 0; attempt < 3 && canonicalEtag; attempt++) {
+        const check = await gistRequestFull(
+          cfg, 'GET', '/gists/' + encodeURIComponent(gistIds[0]), null,
+          { 'If-None-Match': canonicalEtag });
+        if (!stillCurrent()) return 'aborted';
+        if (check.status === 304) break;
+        const fresh = await fetchGistState(cfg, gistIds[0]);
+        if (!stillCurrent()) return 'aborted';
+        canonicalEtag = fresh.etag;
+        if (fresh.state) {
+          merged = mergeSyncStates(
+            cleanSyncState(exportState()), fresh.state);
+          applySyncState(merged);
+          if (typeof renderTree === 'function' && STATE.toc) {
+            applyMode(storedMode()); applyView(); renderTree(); renderNews();
+          }
+        }
+      }
+      for (const gistId of gistIds) {
+        await gistRequest(cfg, 'PATCH',
+          '/gists/' + encodeURIComponent(gistId), payloadFor(merged));
+        if (!stillCurrent()) return 'aborted';
+      }
     }
-    saveSyncConfig({ token: cfg.token, gistId: gistId, lastSync: Date.now() });
+    if (!stillCurrent()) return 'aborted';
+    saveSyncConfig({ token: cfg.token, gistId: gistIds[0], lastSync: Date.now() });
     syncDirty = false;
     if (typeof refreshSyncUi === 'function') refreshSyncUi();
     return 'ok';
@@ -1518,17 +1837,70 @@ async function syncNow(reason) {
     if (syncDirty && syncConfig()) scheduleSync();
   }
 }
-function feedOfKey(k) { const i = k.indexOf('::'); return i < 0 ? '' : k.slice(0, i); }
+/* Rewrite read/starred/event/snapshot keys for renamed feed files
+   (FEED_ALIASES). Only when the new file is live and the old one is not:
+   if both exist the rename has not happened (or was reverted) and the
+   keys must stay put. Event timestamps are preserved exactly -- a
+   migration that re-stamped "now" would beat a genuine unstar/unread
+   recorded on another device after the rename. Writes go directly to
+   storage (no diff/tombstone) and baselines reset to the migrated sets. */
+function migrateFeedAliases(live) {
+  const active = Object.entries(FEED_ALIASES)
+    .filter(([oldFile, newFile]) => live.has(newFile) && !live.has(oldFile));
+  if (!active.length) return false;
+  const mapKey = (k) => {
+    const file = feedOfKey(k);
+    const hit = active.find(([oldFile]) => oldFile === file);
+    return hit ? hit[1] + k.slice(file.length) : k;
+  };
+  const touches = (keys) => keys.some(k => mapKey(k) !== k);
+  const ev = stateEvents();
+  const snapKeys = Object.keys(STARRED_SNAPSHOTS);
+  if (!touches([...READ]) && !touches([...STARRED])
+      && !touches(Object.keys(ev.read)) && !touches(Object.keys(ev.starred))
+      && !touches(snapKeys)) {
+    return false;
+  }
+  READ = new Set([...READ].map(mapKey));
+  STARRED = new Set([...STARRED].map(mapKey));
+  readBaseline = new Set(READ);
+  starBaseline = new Set(STARRED);
+  for (const kind of ['read', 'starred']) {
+    const next = {};
+    for (const [k, v] of Object.entries(ev[kind])) {
+      const key = mapKey(k);
+      if (!(key in next) || Math.abs(v) >= Math.abs(next[key])) next[key] = v;
+    }
+    ev[kind] = next;
+  }
+  const snapshots = {};
+  for (const [k, snap] of Object.entries(STARRED_SNAPSHOTS)) {
+    snapshots[mapKey(k)] = { ...snap, feed: aliasFeedFile(snap.feed) };
+  }
+  STARRED_SNAPSHOTS = snapshots;
+  saveStateEvents(ev);
+  try {
+    localStorage.setItem(KEY + 'set', JSON.stringify([...READ]));
+    localStorage.setItem(STAR_KEY, JSON.stringify([...STARRED]));
+    localStorage.setItem(SNAP_KEY, JSON.stringify(STARRED_SNAPSHOTS));
+  } catch (e) {}
+  scheduleSync();
+  return true;
+}
 
 /* Reconcile stored read state with the feed list the backend just returned.
    Returns the number of feeds whose read state was reset, so the caller can say so.
 
    Two independent jobs, and the order matters:
 
-   1. Prune. Keys for feeds that no longer exist, and -- when the backend
-      supplies `guids` -- keys for items that have aged out of a feed that does,
-      are dropped. Without this localStorage grows without bound as feeds are
-      renamed and old items fall off the end of a feed.
+   0. Migrate. Keys for renamed feed files move to the new file
+      (FEED_ALIASES) before anything judges them against the live list.
+
+   1. Prune READ keys for feeds that no longer exist, and -- when the
+      backend supplies `guids` -- keys for items that have aged out of a
+      feed that does. Without this localStorage grows without bound as
+      old items fall off the end of a feed. STARRED keys are never
+      pruned: the snapshot keeps an aged-out save renderable.
 
    2. Reset, only for stamped feeds. A `token` is a build stamp: when it moves,
       the feed was regenerated and its marks no longer refer to anything, so
@@ -1546,6 +1918,7 @@ function syncReadState(feeds) {
   // when a deploy produces a manifest with zero folders.
   if (!feeds.length) return 0;
   const live = new Set(feeds.map(f => f.file));
+  migrateFeedAliases(live);
   // Only a feed that actually supplied `guids` can have its keys judged
   // against them. A feed without them keeps everything it has: treating "no
   // list" as "no items" would silently wipe the read marks of any feed the
@@ -1565,16 +1938,11 @@ function syncReadState(feeds) {
     READ = next;
     saveSet(READ);
   }
-  const starPruned = [...STARRED].filter(k => {
-    const file = feedOfKey(k);
-    if (!live.has(file)) return true;
-    const guids = known.get(file);
-    return guids ? !guids.has(k.slice(file.length + 2)) : false;
-  });
-  if (starPruned.length) {
-    starPruned.forEach(k => STARRED.delete(k));
-    saveStars();
-  }
+  // STARRED is deliberately NOT pruned here. A star is a save: when the
+  // item ages out of its feed (or the feed is renamed/removed) the
+  // snapshot keeps it in the Starred section, and only an explicit
+  // unstar removes it. Pruning here used to delete the save and write a
+  // tombstone that propagated the deletion to every synced device.
   // A missing or empty token means "no usable build stamp" -- keep the marks.
   // Falsiness, not `== null`: a backend that emits "" is saying it cannot
   // stamp, and reading that as a changed build would wipe read state.
@@ -1618,7 +1986,6 @@ function feedItems(feed) {
     expired: isExpiredDate(i.date),
     read: READ.has(guidKey(feed.file, i.guid || i.link || i.title)) || isExpiredDate(i.date) }));
 }
-function itemKey(feedFile, it) { return guidKey(feedFile, it.guid || it.link || it.title); }
 function isStarred(feedFile, it) { return STARRED.has(itemKey(feedFile, it)); }
 /* Deterministic letter-tile colour per feed name (favicon substitute until
    build-time favicon caching lands; no third-party hotlinking). */
@@ -1851,6 +2218,9 @@ async function loadFeedAny(file) {
   if (STATE.feeds[file]) return STATE.feeds[file];
   const feed = await ADAPTER.feed(file);
   STATE.feeds[file] = feed;
+  // Capture snapshots for pre-snapshot stars while their items are
+  // still in the feed to be captured from.
+  backfillSnapshots(feed);
   return feed;
 }
 
@@ -1885,7 +2255,9 @@ async function selectFeed(file) {
    every feed (cached in STATE.feeds after first open); Starred only loads
    feeds that actually hold a starred item. Bounded concurrency so the
    static reader does not fire 57 raw.githubusercontent fetches at once. */
-async function loadMany(files) {
+async function loadMany(files, gen) {
+  // Progress writes are generation-guarded: a slow boot/newsfeed load
+  // must not paint its loader over a section the user already opened.
   const queue = files.filter(f => !STATE.feeds[f]);
   let done = 0;
   const news = document.getElementById('news');
@@ -1894,7 +2266,7 @@ async function loadMany(files) {
       const file = queue.shift();
       try { await loadFeedAny(file); } catch (e) { /* one dead feed must not sink the section */ }
       done++;
-      if (news && queue.length) {
+      if (news && queue.length && gen === STATE.navGen) {
         news.innerHTML = '<div class="loader" role="status">Loading feeds… ' +
           done + ' / ' + (done + queue.length) + '</div>';
       }
@@ -1916,7 +2288,7 @@ async function selectFolder(name) {
   const news = document.getElementById('news');
   news.innerHTML = '<div class="loader" role="status">Loading…</div>';
   const group = (STATE.toc || []).find(g => g.folder === name);
-  await loadMany(group ? group.feeds.map(f => f.file) : []);
+  await loadMany(group ? group.feeds.map(f => f.file) : [], gen);
   if (gen !== STATE.navGen) return;
   renderTree();
   renderNews();
@@ -1942,7 +2314,7 @@ async function selectSection(id) {
   } else {
     files = allFeedMetas().map(f => f.file);
   }
-  await loadMany(files);
+  await loadMany(files, gen);
   if (gen !== STATE.navGen) return;
   renderTree();
   renderNews();
@@ -1971,6 +2343,44 @@ function currentItems() {
         if (!STATE.folder && STATE.section === 'starred' &&
             !isStarred(feed.file, it)) continue;
         entries.push({ feed, it });
+      }
+    }
+    if (!STATE.folder && STATE.section === 'starred') {
+      // Saved copies for stars whose item aged out of its feed (or whose
+      // feed is gone): the snapshot renders in place of the live item.
+      // A star with neither a live item nor a snapshot (recorded before
+      // snapshots existed, item already gone) still lists, titled by its
+      // link/guid, so it can be opened or unstarred instead of being
+      // silently deleted.
+      const liveKeys = new Set(entries.map(e => itemKey(e.feed.file, e.it)));
+      for (const key of STARRED) {
+        if (liveKeys.has(key)) continue;
+        const snap = STARRED_SNAPSHOTS[key];
+        const file = snap ? snap.feed : feedOfKey(key);
+        const meta = metaFor(file);
+        const guid = snap ? snap.guid : key.slice(file.length + 2);
+        entries.push({
+          feed: {
+            file: file,
+            name: (snap && snap.feedName) || (meta && meta.name) || file,
+            folder: metaFolder(file),
+            items: [],
+          },
+          it: snap ? {
+            guid: snap.guid, title: snap.title, link: snap.link,
+            date: snap.date, snippet: snap.snippet, thumb: snap.thumb,
+            author: snap.author, desc_html: '', words: 0,
+            snapshot: true, read: READ.has(key),
+          } : {
+            guid: guid,
+            title: /^https?:\/\//i.test(guid) ? guid : '(saved article)',
+            link: /^https?:\/\//i.test(guid) ? guid : '',
+            date: '', snippet: 'Saved before snapshots existed; ' +
+              'the original may still open from the title link.',
+            thumb: '', author: '', desc_html: '', words: 0,
+            snapshot: true, read: READ.has(key),
+          },
+        });
       }
     }
   }
@@ -2028,6 +2438,12 @@ function renderNews() {
     return;
   }
   news.innerHTML = '';
+  // Registry for keyboard/swipe lookups: a snapshot entry's feed may not
+  // be loaded (or may no longer exist), so STATE.feeds cannot answer.
+  STATE.entriesByKey = {};
+  for (const entry of entries) {
+    STATE.entriesByKey[itemKey(entry.feed.file, entry.it)] = entry;
+  }
   let lastGroup = null;
   for (const entry of entries.slice(0, STATE.limit)) {
     const label = groupLabel(entry);
@@ -2080,6 +2496,9 @@ function setupScrollTracking(news) {
 
 async function ensureBody(feed, it) {
   if (it.desc_html) return it.desc_html;
+  // A saved copy has no body to fetch: the item left its feed, and
+  // asking the adapter would fetch a feed that no longer contains it.
+  if (it.snapshot) return '';
   const cached = (STATE.feeds[feed.file] || {}).items || [];
   const hit = cached.find(i => itemKey(feed.file, i) === itemKey(feed.file, it));
   if (hit && hit.desc_html) { it.desc_html = hit.desc_html; return hit.desc_html; }
@@ -2094,8 +2513,10 @@ async function fillInline(el) {
   el.dataset.filled = '1';
   el.innerHTML = '<div class="panel-desc">' + h(row.dataset.snippet || '') + '</div>';
   try {
-    const feed = STATE.feeds[row.dataset.feed];
-    const it = feed && feed.items.find(i => itemKey(feed.file, i) === row.dataset.key);
+    const registered = STATE.entriesByKey[row.dataset.key];
+    const feed = registered ? registered.feed : STATE.feeds[row.dataset.feed];
+    const it = registered ? registered.it
+      : feed && feed.items.find(i => itemKey(feed.file, i) === row.dataset.key);
     if (!it) return;
     const body = await ensureBody(feed, it);
     el.innerHTML = '<div class="panel-desc">' +
@@ -2124,6 +2545,7 @@ function articleRow(feed, it) {
       (it.snippet ? '<div class="snippet">' + h(it.snippet) + '</div>' : '') +
       '<div class="meta"><span class="src">' + h(source) + '</span>' +
         (it.date ? '<span aria-hidden="true">·</span><span>' + h(relTime(it.date)) + '</span>' : '') +
+        (it.snapshot ? '<span class="saved-badge" title="Saved copy: this article has aged out of its feed">saved copy</span>' : '') +
         '<button class="star-btn' + (starred ? ' on' : '') + '" title="Star (F)" ' +
           'aria-label="' + (starred ? 'Unstar' : 'Star') + ' article" aria-pressed="' + starred + '">' +
           (starred ? '★' : '☆') + '</button>' +
@@ -2168,8 +2590,17 @@ function tileNode(name) {
 
 function toggleStar(feed, it) {
   const key = itemKey(feed.file, it);
-  if (STARRED.has(key)) STARRED.delete(key); else STARRED.add(key);
-  saveStars();
+  if (STARRED.has(key)) {
+    STARRED.delete(key);
+    saveStars();
+    forgetStarred(key);
+  } else {
+    STARRED.add(key);
+    saveStars();
+    // Capture the snapshot now, while the item is in front of us; after
+    // it ages out there is nothing left to capture from.
+    if (!it.snapshot) rememberStarred(feed, it);
+  }
   renderTree();
   renderNews();
   if (STATE.open && STATE.open.key === key) openPanel(feed, it);
@@ -2417,6 +2848,10 @@ function openPanel(feed, it) {
       '<button class="btn" data-act="smaller" aria-label="Smaller article text">A−</button>' +
       '<button class="btn" data-act="bigger" aria-label="Larger article text">A+</button>' +
     '</div>' +
+    (it.snapshot
+      ? '<p class="panel-saved-note">Saved copy — this article has aged out of its feed. ' +
+        'The summary below is what was captured when you starred it; open the original for the full text.</p>'
+      : '') +
     '<div class="panel-desc" data-body>' + (it.desc_html ? safeDescHtml(it.desc_html) : h(it.snippet)) + '</div>' +
     '</div>';
   panel.querySelector('[data-act="star"]').onclick = () => toggleStar(feed, it);
@@ -2537,6 +2972,7 @@ document.getElementById('sync-connect').addEventListener('click', async () => {
   const token = input.value.trim();
   if (!token) { syncStatus('Paste a token with Gist access only first.', true); return; }
   input.value = '';
+  syncGeneration++;
   saveSyncConfig({ token: token, gistId: '', lastSync: 0 });
   syncStatus('Connecting…');
   try {
@@ -2556,11 +2992,38 @@ document.getElementById('sync-now').addEventListener('click', async () => {
 });
 document.getElementById('sync-disconnect').addEventListener('click', () => {
   // Wipe token and gist id from this device; the gist itself is left
-  // untouched on GitHub (delete it there if you want it gone).
+  // untouched on GitHub (delete it there if you want it gone). Bumping
+  // the generation aborts any in-flight sync before it can write the
+  // wiped config back; cancelling the timer stops a queued one.
+  syncGeneration++;
+  if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
   saveSyncConfig(null);
   syncDirty = false;
   refreshSyncUi();
   syncStatus('Disconnected. Token wiped from this browser.');
+});
+/* Another tab of this reader wrote state: adopt it instead of letting
+   this tab go stale (its next save would diff against a baseline the
+   other tab already moved). Baselines reset to the stored sets, the
+   list re-renders, and a sync-config change refreshes the Options UI.
+   This tab's own writes do not fire the event, so there is no loop. */
+window.addEventListener('storage', (e) => {
+  if (!e.key) return;
+  if (e.key === KEY + 'set' || e.key === STAR_KEY || e.key === SNAP_KEY) {
+    READ = readSet();
+    readBaseline = new Set(READ);
+    STARRED = starSet();
+    starBaseline = new Set(STARRED);
+    STARRED_SNAPSHOTS = loadSnapshots();
+    if (STATE.toc) { renderTree(); renderNews(); }
+  } else if (e.key === VIEW_KEY || e.key === MODE_KEY
+      || e.key === 'rss-player-theme') {
+    applyMode(storedMode());
+    applyView();
+    if (STATE.toc) renderNews();
+  } else if (e.key === SYNC_KEY) {
+    refreshSyncUi();
+  }
 });
 const themeSelectEl = document.getElementById('themeSelect');
 if (themeSelectEl) themeSelectEl.addEventListener('change', () => {
@@ -2722,18 +3185,23 @@ document.getElementById('mark-all').addEventListener('click', markAllRead);
 function selectedRow() {
   return document.querySelector('#news .art.selected');
 }
+function entryForKey(key, feedFile) {
+  const registered = STATE.entriesByKey[key];
+  if (registered) return registered;
+  const feed = STATE.feeds[feedFile];
+  const it = feed && feed.items.find(i => itemKey(feed.file, i) === key);
+  return it ? { feed, it } : null;
+}
 function selectedEntry() {
   const row = selectedRow();
   if (!row) return null;
-  const feed = STATE.feeds[row.dataset.feed];
-  const it = feed && feed.items.find(i => itemKey(feed.file, i) === row.dataset.key);
-  return it ? { feed, it, row } : null;
+  const entry = entryForKey(row.dataset.key, row.dataset.feed);
+  return entry ? { ...entry, row } : null;
 }
 function openEntry() {
   if (STATE.open) {
-    const feed = STATE.feeds[STATE.open.feedFile];
-    const it = feed && feed.items.find(i => itemKey(feed.file, i) === STATE.open.key);
-    if (it) return { feed, it };
+    const entry = entryForKey(STATE.open.key, STATE.open.feedFile);
+    if (entry) return entry;
   }
   return selectedEntry();
 }
@@ -2916,9 +3384,9 @@ document.addEventListener('touchend', (e) => {
   swipeSuppressClickUntil = Date.now() + 400;
   if (start.panel && dx > 0) { closePanel(); return; }
   if (!start.row) return;
-  const feed = STATE.feeds[start.row.dataset.feed];
-  const it = feed && feed.items.find(i => itemKey(feed.file, i) === start.row.dataset.key);
-  if (!it) return;
+  const entry = entryForKey(start.row.dataset.key, start.row.dataset.feed);
+  if (!entry) return;
+  const { feed, it } = entry;
   if (dx > 0) {
     if (!READ.has(itemKey(feed.file, it))) {
       markRead(feed, it, start.row);

@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from core import tmdb
 from core.config import load_config, resolve_feed_files
 from core.feed import feed_xml_error
 from core.feed_quality import feed_stats_xml, write_feed_stats
@@ -191,6 +192,7 @@ async def main(argv: list[str] | None = None) -> int:
             "keep_titles": site.keep_titles,
             "player_servers": site.player_servers,
             "content_modules": profile.content_modules,
+            "max_items": site.max_items,
             "enabled": site.enabled,
             "body_source": site.body_source,
             # Referer / WP REST base: the site's own origin, not the
@@ -303,6 +305,7 @@ async def main(argv: list[str] | None = None) -> int:
             # feed-stats.json (core/feed_quality.preservation_alerts).
             source_quality = feed_stats_xml(snapshot) if snapshot else None
 
+            tmdb_before = tmdb.counters_snapshot()
             try:
                 if mode == "streaming":
                     if not api_key:
@@ -374,6 +377,17 @@ async def main(argv: list[str] | None = None) -> int:
 
                 if changed:
                     total_enriched += 1
+                # feed-stats context: which mode produced these counters
+                # (stale thresholds + "n/a" semantics), the item cap
+                # (omission-window alert), and this feed's TMDb traffic.
+                stats["mode"] = mode
+                stats["max_items"] = site_cfg.get("max_items")
+                if mode == "streaming" and api_key:
+                    delta = tmdb.counters_delta(tmdb_before)
+                    stats["tmdb_calls"] = delta["calls"]
+                    stats["tmdb_cache_hits"] = delta["cache_hits"]
+                    stats["tmdb_429"] = delta["rate_limited"]
+                    stats["tmdb_errors"] = delta["errors"]
                 if source_quality:
                     stats["source_author_pct"] = source_quality["author_pct"]
                     stats["source_img_pct"] = source_quality["img_pct"]

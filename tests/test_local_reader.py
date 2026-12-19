@@ -311,14 +311,17 @@ class TestClientWiring:
     def test_the_page_has_no_fetch_outside_the_adapter(self):
         """Every feed request has to go through ADAPTER, or the static build
         would still try to reach the local server's api? endpoints. The one
-        sanctioned exception is Phase 4 Gist sync, which talks only to
-        api.github.com and is off by default. String checks rather than a
+        sanctioned exceptions are Gist sync (api.github.com, off by
+        default) and its truncated-file raw_url fetch (host-validated to
+        gist.githubusercontent.com, no Authorization header). String
+        checks rather than a
         DOM test, but they catch a stray hardcoded fetch."""
         start = lr.HTML_PAGE.index(lr.ADAPTER_BEGIN)
         end = lr.HTML_PAGE.index(lr.ADAPTER_END)
         outside = lr.HTML_PAGE[:start] + lr.HTML_PAGE[end:]
-        assert outside.count("fetch(") == 1, "only the Gist sync fetch may live outside"
+        assert outside.count("fetch(") == 2, "only the Gist sync fetches may live outside"
         assert "fetch('https://api.github.com' + path" in outside
+        assert "host !== 'gist.githubusercontent.com'" in outside
         # ...and the adapter is where the two live calls belong.
         assert lr.HTML_PAGE[start:end].count("fetch(") == 3  # toc, meta, body
 

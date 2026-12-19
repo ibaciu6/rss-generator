@@ -48,6 +48,21 @@ CACHE_SCHEMA = 5
 
 _last_request = 0.0
 
+# Run counters, published per feed in feed-stats.json (the enrich step
+# diffs a snapshot around each streaming feed). Before these existed a
+# 429 storm or a dead key looked exactly like "no posters today".
+_COUNTERS = {"calls": 0, "cache_hits": 0, "rate_limited": 0, "errors": 0}
+
+
+def counters_snapshot() -> dict[str, int]:
+    """Copy of the TMDb run counters (calls/cache_hits/rate_limited/errors)."""
+    return dict(_COUNTERS)
+
+
+def counters_delta(before: dict[str, int]) -> dict[str, int]:
+    """Counter movement since ``before`` (a counters_snapshot())."""
+    return {key: _COUNTERS[key] - before.get(key, 0) for key in _COUNTERS}
+
 
 @dataclass
 class MovieInfo:
@@ -255,6 +270,7 @@ def _lookup_cache(key: str) -> MovieInfo | None:
         return None
 
     if key in id_cache or key in search_cache:
+        _COUNTERS["cache_hits"] += 1
         info = id_cache.get(key) or search_cache.get(key)
         return info
 
@@ -271,6 +287,7 @@ def _lookup_cache(key: str) -> MovieInfo | None:
     if time.time() - ts > ttl:
         return None
 
+    _COUNTERS["cache_hits"] += 1
     info = MovieInfo._from_dict(entry.get("info", {}))
     search_cache[key] = info
     return info
@@ -294,6 +311,7 @@ def _api_get(path: str, params: dict[str, str]) -> httpx.Response | None:
     """
     for api_key in _get_api_keys():
         _rate_limit()
+        _COUNTERS["calls"] += 1
         try:
             resp = httpx.get(
                 f"{TMDB_BASE}{path}",
@@ -305,10 +323,14 @@ def _api_get(path: str, params: dict[str, str]) -> httpx.Response | None:
                 trust_env=False,
             )
         except httpx.HTTPError:
+            _COUNTERS["errors"] += 1
             continue
         if resp.status_code == 429:
+            _COUNTERS["rate_limited"] += 1
             logger.warning("tmdb.rate_limited", key_suffix=api_key[-4:])
             continue
+        if resp.status_code >= 400:
+            _COUNTERS["errors"] += 1
         return resp
     return None
 

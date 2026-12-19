@@ -22,6 +22,13 @@ Two jobs, both mechanical and offline:
     Pages with the feeds. Alerts compare this run against the previous
     committed stats and are embedded in the file, because by the time the
     health summary runs the previous copy has been overwritten.
+
+Durability rules (Phase B): entries for feed files that no longer exist
+are pruned instead of lingering as zombies; a counter a mode does not
+produce is the explicit string ``"n/a"``, never an ambiguous ``null``;
+staleness escalates past 30 days from summary-only to issue-worthy; and
+every run appends one compact line to ``feeds/feed-stats-history.jsonl``
+(90-day retention) so trends survive the one-run baseline reset.
 """
 from __future__ import annotations
 
@@ -30,7 +37,7 @@ import re
 import statistics
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from html import unescape
 from pathlib import Path
@@ -39,6 +46,44 @@ CONTENT_TAG = "{http://purl.org/rss/1.0/modules/content/}encoded"
 DC_CREATOR_TAG = "{http://purl.org/dc/elements/1.1/}creator"
 STATS_FILENAME = "feed-stats.json"
 STATS_SCHEMA = 1
+HISTORY_FILENAME = "feed-stats-history.jsonl"
+HISTORY_RETENTION_DAYS = 90
+HISTORY_MAX_LINES = 500
+# Explicit "this mode does not produce this counter" marker. JSON null
+# read as "unknown / broken"; "n/a" is a statement.
+NOT_APPLICABLE = "n/a"
+# Counter keys copied from the enrich stats into each feed's entry.
+# A key the enrich mode never sets (streaming feeds have no article
+# fetches, article feeds have no TMDb lookups) publishes as "n/a".
+COUNTER_KEYS = (
+    "fetch_attempts",
+    "fetch_success",
+    "reused",
+    "syndicated_skipped",
+    "excerpt_only",
+    "kept_excerpt",
+    "enriched",
+    "fetch_playwright",
+    "wp_rest_attempts",
+    "wp_rest_success",
+    "wp_rest_miss_no_url",
+    "wp_rest_miss_fetch",
+    "wp_rest_miss_parse",
+    "wp_rest_miss_short",
+    "wp_rest_miss_gate",
+    "refresh_ttl",
+    "refresh_changed",
+    "refresh_short",
+    "tmdb_calls",
+    "tmdb_cache_hits",
+    "tmdb_429",
+    "tmdb_errors",
+    "tmdb_miss",
+    "posters",
+    "years",
+    "links",
+    "epguides",
+)
 
 # Detection thresholds (see module docstring).
 SYNDICATED_MIN_MEDIAN = 1500
@@ -54,6 +99,18 @@ BODY_COLLAPSE_RATIO = 0.5
 PCT_DROP_MIN_PREVIOUS = 40.0
 PCT_DROP_POINTS = 30.0
 STALE_DAYS = 14
+# Streaming listings rotate daily; a week without a new item means the
+# listing froze, not that the source is quiet. Article blogs get the
+# longer leash. Past STALE_CRITICAL_DAYS either kind escalates from
+# summary-only to the health issue: a month of silence needs a human
+# decision (disable the feed, or accept it), not another quiet line.
+STALE_DAYS_STREAMING = 7
+STALE_CRITICAL_DAYS = 30
+# A feed at its item cap whose published window spans less than this is
+# one long cron gap away from omitting items entirely (the PreDB lesson,
+# generalised). Summary-only: the fix is a cap/source change or an
+# external trigger, and the alert is the standing reminder.
+OMISSION_WINDOW_HOURS = 24.0
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
@@ -219,6 +276,7 @@ def feed_stats_xml(data: bytes | None, *, now: datetime | None = None) -> dict |
             dates.append(parsed)
     count = len(items)
     newest = max(dates) if dates else None
+    oldest = min(dates) if dates else None
     return {
         "items": count,
         "body_median_chars": int(_median([visible_length(b) for b in bodies])),
@@ -227,21 +285,66 @@ def feed_stats_xml(data: bytes | None, *, now: datetime | None = None) -> dict |
         "newest_age_days": (
             round((now - newest).total_seconds() / 86400, 1) if newest else None
         ),
+        # Published window: how much history one fetch of this feed
+        # covers. With the item cap this is the omission-risk measure --
+        # a window shorter than a cron gap loses items between runs.
+        "window_hours": (
+            round((newest - oldest).total_seconds() / 3600, 1)
+            if newest and oldest and len(dates) > 1
+            else None
+        ),
     }
 
 
-def quality_alerts(previous: dict | None, current: dict) -> list[dict]:
+def quality_alerts(
+    previous: dict | None,
+    current: dict,
+    *,
+    mode: str | None = None,
+    max_items: int | None = None,
+) -> list[dict]:
     """Regression alerts for one feed: this run vs the previous stats.
 
-    Staleness is reported here too (newest item > 14d) so it travels with
-    the stats; the health summary keeps it summary-only for issue
-    purposes, as before.
+    Staleness is reported here too so it travels with the stats; the
+    health summary keeps plain ``stale`` summary-only, while
+    ``stale-critical`` (> 30d) and the omission-window warning are
+    distinguished so the summary can escalate the former and merely
+    list the latter.
     """
     alerts: list[dict] = []
     age = current.get("newest_age_days")
-    if age is not None and age > STALE_DAYS:
+    stale_days = STALE_DAYS_STREAMING if mode == "streaming" else STALE_DAYS
+    if age is not None and age > STALE_CRITICAL_DAYS:
         alerts.append(
-            {"kind": "stale", "detail": f"newest item {age:.0f}d old (> {STALE_DAYS}d)"}
+            {
+                "kind": "stale-critical",
+                "detail": (
+                    f"newest item {age:.0f}d old (> {STALE_CRITICAL_DAYS}d): "
+                    "disable the feed or confirm the source is alive"
+                ),
+            }
+        )
+    elif age is not None and age > stale_days:
+        alerts.append(
+            {"kind": "stale", "detail": f"newest item {age:.0f}d old (> {stale_days}d)"}
+        )
+    window = current.get("window_hours")
+    items = current.get("items") or 0
+    if (
+        window is not None
+        and max_items
+        and items >= max_items
+        and window < OMISSION_WINDOW_HOURS
+    ):
+        alerts.append(
+            {
+                "kind": "omission-risk",
+                "detail": (
+                    f"at cap {max_items} with a {window:.0f}h window "
+                    f"(< {OMISSION_WINDOW_HOURS:.0f}h): a long schedule gap "
+                    "omits items before they publish"
+                ),
+            }
         )
     if not previous:
         return alerts
@@ -324,14 +427,31 @@ def write_feed_stats(
     ``enrich_stats`` maps feed filename -> the enrich counters for this
     run (fetch attempts/success, reused, syndicated-skipped, ...). Feeds
     not in the map keep their previous entry, so a ``--site`` run does not
-    wipe the rest of the fleet's stats. Alerts are computed against the
-    previous entry and embedded, with the previous quality numbers kept
-    alongside for the health summary to quote.
+    wipe the rest of the fleet's stats -- unless the feed file itself is
+    gone, in which case the entry is a zombie (a renamed/removed feed)
+    and is pruned. Alerts are computed against the previous entry and
+    embedded, with the previous quality numbers kept alongside for the
+    health summary to quote. One compact history line is appended per
+    call (see ``append_stats_history``).
     """
     now = now or datetime.now(UTC)
     stats_path = feeds_dir / STATS_FILENAME
     previous_doc = load_feed_stats(stats_path)
     feeds: dict[str, dict] = dict(previous_doc.get("feeds") or {})
+    # Zombie prune: an entry whose feed file no longer exists (renamed
+    # or removed feed, e.g. reddit-scenereleases.xml) must not linger
+    # forever reporting a stale age for a feed nobody publishes. A feed
+    # in this run's enrich map is exempt -- its file is being written.
+    present = (
+        {path.name for path in feeds_dir.glob("*.xml")}
+        if feeds_dir.is_dir()
+        else set()
+    )
+    feeds = {
+        filename: entry
+        for filename, entry in feeds.items()
+        if filename in present or filename in enrich_stats
+    }
     for filename, counters in sorted(enrich_stats.items()):
         quality = feed_stats(feeds_dir / filename, now=now)
         if quality is None:
@@ -339,20 +459,15 @@ def write_feed_stats(
         previous = feeds.get(filename)
         entry = {
             **quality,
-            "fetch_attempts": counters.get("fetch_attempts"),
-            "fetch_success": counters.get("fetch_success"),
-            "reused": counters.get("reused"),
-            "syndicated_skipped": counters.get("syndicated_skipped"),
-            "excerpt_only": counters.get("excerpt_only"),
-            "kept_excerpt": counters.get("kept_excerpt"),
-            "enriched": counters.get("enriched"),
-            # Phase 3 fetch provenance (additive; schema stays 1):
-            # browser-strategy fetches and WP REST bodies per feed.
-            "fetch_playwright": counters.get("fetch_playwright"),
-            "wp_rest_success": counters.get("wp_rest_success"),
-            "refresh_ttl": counters.get("refresh_ttl"),
-            "refresh_changed": counters.get("refresh_changed"),
-            "refresh_short": counters.get("refresh_short"),
+            # Counters this feed's enrich mode does not produce are
+            # "n/a", not null: streaming feeds have no article fetches,
+            # article feeds have no TMDb lookups, and a reader of the
+            # file should not have to guess which nulls are broken.
+            **{
+                key: counters[key] if counters.get(key) is not None else NOT_APPLICABLE
+                for key in COUNTER_KEYS
+            },
+            "mode": counters.get("mode") or NOT_APPLICABLE,
             "previous": (
                 {
                     key: previous.get(key)
@@ -361,9 +476,22 @@ def write_feed_stats(
                 if previous
                 else None
             ),
-            "source_author_pct": counters.get("source_author_pct"),
-            "source_img_pct": counters.get("source_img_pct"),
-            "alerts": quality_alerts(previous, quality)
+            "source_author_pct": (
+                counters["source_author_pct"]
+                if counters.get("source_author_pct") is not None
+                else NOT_APPLICABLE
+            ),
+            "source_img_pct": (
+                counters["source_img_pct"]
+                if counters.get("source_img_pct") is not None
+                else NOT_APPLICABLE
+            ),
+            "alerts": quality_alerts(
+                previous,
+                quality,
+                mode=counters.get("mode"),
+                max_items=counters.get("max_items"),
+            )
             + preservation_alerts(
                 {
                     "author_pct": counters.get("source_author_pct"),
@@ -386,4 +514,79 @@ def write_feed_stats(
         json.dumps(document, indent=1, sort_keys=True) + "\n", encoding="utf-8"
     )
     tmp_path.replace(stats_path)
+    append_stats_history(feeds_dir, document, now=now)
     return stats_path
+
+
+def append_stats_history(
+    feeds_dir: Path, document: dict, *, now: datetime | None = None
+) -> Path:
+    """Append one compact trend line to ``feed-stats-history.jsonl``.
+
+    ``feed-stats.json`` only ever holds the latest run, so a one-run
+    alert resets its own baseline and no trend is visible. The history
+    keeps per-feed items/body-median/newest-age/alert-kinds plus fleet
+    fetch totals, pruned to 90 days / 500 lines. The file is tracked
+    like the stats file, so ``git add -u feeds`` publishes each append.
+    A corrupt existing line is dropped rather than wedging the append.
+    """
+    now = now or datetime.now(UTC)
+    history_path = feeds_dir / HISTORY_FILENAME
+    feeds = document.get("feeds") or {}
+    totals: dict[str, int] = {}
+    for key in (
+        "fetch_attempts", "reused", "syndicated_skipped",
+        "wp_rest_success", "tmdb_calls", "tmdb_429",
+    ):
+        totals[key] = sum(
+            entry[key]
+            for entry in feeds.values()
+            if isinstance(entry, dict) and isinstance(entry.get(key), int)
+        )
+    line = {
+        "generated_at": document.get("generated_at")
+        or now.astimezone(UTC).isoformat(timespec="seconds"),
+        "totals": totals,
+        "feeds": {
+            filename: {
+                "items": entry.get("items"),
+                "body_median_chars": entry.get("body_median_chars"),
+                "newest_age_days": entry.get("newest_age_days"),
+                "alerts": [
+                    alert.get("kind")
+                    for alert in entry.get("alerts") or []
+                    if isinstance(alert, dict)
+                ],
+            }
+            for filename, entry in sorted(feeds.items())
+            if isinstance(entry, dict)
+        },
+    }
+    cutoff = now - timedelta(days=HISTORY_RETENTION_DAYS)
+    kept: list[str] = []
+    try:
+        existing = history_path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        existing = []
+    for raw in existing:
+        if not raw.strip():
+            continue
+        try:
+            stamp = datetime.fromisoformat(
+                str(json.loads(raw).get("generated_at") or "").replace(
+                    "Z", "+00:00"
+                )
+            )
+        except (ValueError, AttributeError):
+            continue
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=UTC)
+        if stamp >= cutoff:
+            kept.append(raw)
+    kept.append(json.dumps(line, sort_keys=True, separators=(",", ":")))
+    kept = kept[-HISTORY_MAX_LINES:]
+    feeds_dir.mkdir(parents=True, exist_ok=True)
+    tmp_path = history_path.with_suffix(".jsonl.tmp")
+    tmp_path.write_text("\n".join(kept) + "\n", encoding="utf-8")
+    tmp_path.replace(history_path)
+    return history_path

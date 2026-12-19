@@ -160,7 +160,10 @@ class TestEnginePredb:
             "Show.S01E01.1080p.WEB.H264-GRP",
         }
 
-    def test_one_section_down_still_publishes(self):
+    def test_one_section_down_raises_for_keep_previous(self):
+        # Phase B: publishing the surviving sections would silently
+        # truncate the feed (every TV item vanishes, then reappears
+        # unread). Any section failure keeps the last good copy whole.
         engine = GenerationEngine.__new__(GenerationEngine)
         engine._parser = Parser()
 
@@ -174,8 +177,8 @@ class TestEnginePredb:
 
         fetcher = MagicMock()
         fetcher.fetch = AsyncMock(side_effect=fake_fetch)
-        items = asyncio.run(engine._extract_predb_items(_site(), fetcher))
-        assert len(items) == 1
+        with pytest.raises(RuntimeError, match="PreDB section failed"):
+            asyncio.run(engine._extract_predb_items(_site(), fetcher))
 
     def test_all_sections_down_raises_for_keep_previous(self):
         engine = GenerationEngine.__new__(GenerationEngine)

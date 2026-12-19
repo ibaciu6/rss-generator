@@ -531,7 +531,10 @@ class TestSidebarCounts:
         """Lift guidKey, countUnread and unreadFor out of the page with a stub
         STATE and READ, so the counting can be driven directly."""
         page = lr.HTML_PAGE
-        guid = page[page.index("function guidKey") : page.index("function feedOfKey")]
+        guid = page[page.index("function guidKey") : page.index("function itemKey")]
+        expiry = page[
+            page.index("const EXPIRY_DAYS") : page.index("/* ---------- sync")
+        ]
         count = page[page.index("function countUnread") : page.index("function feedItems")]
         unread = page[page.index("function unreadFor") : page.index("function renderTree")]
         return textwrap.dedent(
@@ -539,6 +542,7 @@ class TestSidebarCounts:
             const STATE = {{ feeds: {{}} }};
             let READ = new Set();
             {guid}
+            {expiry}
             {count}
             {unread}
 
@@ -1217,10 +1221,13 @@ class TestPhase2StateUnderNode:
         assert got["marks"] == ["a.xml::g1", "b.xml::g9"]
         assert got["stars"] == ["a.xml::g2"]
 
-    def test_starred_pruned_with_read(self):
+    def test_starred_survives_aging_out(self):
+        # Phase B: a star is a save. Pruning it when the item aged out
+        # deleted the save and tombstoned it to every synced device;
+        # the snapshot now keeps it renderable in Starred.
         out = _run_node(_read_state_harness("""
             STARRED.add(guidKey('a.xml', 'gone')); saveStars();
             syncReadState([feed('a.xml', undefined, ['g1'])]);
             console.log(JSON.stringify([...STARRED]));
         """))
-        assert json.loads(out) == []
+        assert json.loads(out) == ["a.xml::gone"]

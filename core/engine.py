@@ -15,6 +15,7 @@ import anyio
 
 from core.config import Config, SiteConfig
 from core.feed import generate_rss
+from core.first_seen import FirstSeenStore
 from core.logging_utils import get_logger
 from scraper.fetcher import Fetcher
 from scraper.parser import ParsedItem, Parser
@@ -153,6 +154,11 @@ class GenerationEngine:
         self._feeds_dir = feeds_dir
         self._only_sites = set(only_sites) if only_sites else None
         self._parser = Parser()
+        # One first-seen tombstone store per run, shared across the
+        # concurrent site tasks and saved once at the end (see
+        # core/first_seen.py). Loaded here so a --site run still prunes
+        # and preserves the rest of the fleet's entries.
+        self._first_seen = FirstSeenStore.load(feeds_dir)
 
     def _select_sites(self) -> tuple[list[SiteConfig], list[str]]:
         """Return the sites to generate, honouring an optional name/feed_file filter.
@@ -286,6 +292,16 @@ class GenerationEngine:
                 self._drop_failed_feed(site, result.detail, event="site.error")
         finally:
             await fetcher.close()
+            # Persist first-seen tombstones even when some sites failed:
+            # the feeds that did publish recorded stamps the next run
+            # needs. A save failure is logged, never fatal -- the
+            # previous-feed lookup remains as the fallback.
+            try:
+                self._first_seen.save()
+            except OSError as exc:
+                logger.warning(
+                    "engine.first_seen_save_failed", error=str(exc)[:160]
+                )
             if by_name:
                 self._log_run_summary(enabled_sites, by_name)
             logger.info("engine.done")
@@ -426,6 +442,7 @@ class GenerationEngine:
                 body_mode=(
                     site.profile.body if site.profile.enrich_mode == "article" else None
                 ),
+                first_seen=self._first_seen,
             )
             self._remove_legacy_sidecar_outputs(output_path)
             logger.info("site.done", site=site.name, items=len(items))
@@ -583,9 +600,13 @@ class GenerationEngine:
         Unlike the fallback semantics elsewhere, `url` + `fallback_urls`
         are the section queries (X265 movies, TV-X264, TV-HD) and ALL of
         them are fetched and merged -- 3 calls per hourly run, far under
-        the API's 30/60s limit. A section failing does not sink the feed
-        if another answered; every section failing raises, so the
-        keep-previous-feed path preserves the last good copy.
+        the API's 30/60s limit. ANY section failing raises: publishing
+        the surviving sections would silently truncate the feed (every
+        TV item vanishes, then reappears unread when the section
+        recovers), while keep-last-good preserves the whole previous
+        copy and the retry pass / next run heals a transient failure.
+        A permanently dead section surfaces in the health issue instead
+        of quietly shrinking the feed.
         """
         collected: list[ParsedItem] = []
         errors: list[str] = []
@@ -605,8 +626,10 @@ class GenerationEngine:
                 logger.warning("site.predb_section_failed", site=site.name,
                                url=url, error=str(exc))
                 errors.append(f"PreDB section failed ({url}): {exc}")
+        if errors:
+            raise RuntimeError("; ".join(errors))
         if not collected:
-            raise RuntimeError("; ".join(errors) or "No items from PreDB API")
+            raise RuntimeError("No items from PreDB API")
         return self._parser.curate_predb_items(
             collected, cap=site.max_items or 25
         )

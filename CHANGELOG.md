@@ -1,3 +1,50 @@
+# [2026-12-19] - Phase B durability (full-review fixes)
+
+- **Starred articles survive aging out.** Starring captures a snapshot
+  (feed/title/link/date/snippet/thumb) stored locally and synced via
+  the Gist/export (state v3); STARRED keys are no longer pruned against
+  current feed contents, so an aged-out save renders in Starred as a
+  "saved copy" instead of being deleted and tombstoned to every
+  device. Only an explicit unstar removes it. Pre-snapshot stars are
+  backfilled when their feed loads; a star with no snapshot and no
+  live item still lists (titled by its link) rather than vanishing.
+- **Feed-alias migration:** `FEED_ALIASES` in the reader rewrites
+  read/starred/event/snapshot keys on a feed-file rename
+  (`reddit-scenereleases.xml` -> `predb-releases.xml` seeded), in local
+  state and in synced/imported snapshots, preserving event timestamps.
+- **First-seen tombstones:** `feeds/first-seen.json`
+  (`core/first_seen.py`, hashed guid/link, 30-day prune, seeded from
+  the published feeds) so an item that falls out of a feed and returns
+  keeps its original `pubDate` instead of reappearing unread. PreDB:
+  any section failing now keeps the last good feed whole instead of
+  publishing a silently truncated one.
+- **Multi-tab / sync races:** saves apply only the tab's intended diff
+  (a stale tab cannot tombstone another tab's marks) and a `storage`
+  listener adopts other tabs' writes; disconnect aborts an in-flight
+  sync instead of resurrecting the wiped token; split-brain gists are
+  merged and rewritten converging on the oldest; ETag revalidation
+  re-merges before pushing over another device's write; truncated
+  gist files are fetched via the raw URL (host-checked, token never
+  sent there); future timestamps are clamped; merge ties resolve
+  deterministically to the remove.
+- **Stats:** `feed-stats-history.jsonl` appends one trend line per run
+  (90-day retention); zombie entries for deleted feeds are pruned;
+  staleness escalates past 30 days to the health issue
+  (`stale-critical`), with per-mode thresholds (7d streaming / 14d
+  article); counters a mode does not produce are explicit `"n/a"`, not
+  `null`; new counters for TMDb (calls/cache-hits/429/errors/miss) and
+  WP REST miss reasons, with REST success counted only after the
+  publish gate. Each feed records `window_hours`; at-cap feeds with a
+  <24h window raise a summary-only `omission-risk` alert.
+- **Heartbeat:** `scripts/heartbeat.py` (healthchecks-style,
+  env-gated `RSS_HEARTBEAT_URL`, never logs the URL) pinged from the
+  health-summary step; setup + external-trigger instructions and the
+  omission-window audit are in `docs/operations.md`. The workflow env
+  pass-through joins the pending workflow patch for Ionut. Audit
+  outcome: article feeds cover >24h (start-up cap 20 -> 30); streaming
+  windows are bounded by source listing pages, so the external hourly
+  trigger -- not bigger caps -- is the fix there.
+
 # [2026-12-19] - Phase A correctness (full-review fixes)
 
 - **Service worker:** navigation caching is reader-only (index/player

@@ -859,13 +859,24 @@ promo -- and its lazy YouTube placeholder (`data-incorporare`) now
 unwraps to the real iframe, which the sanitiser sandboxes.
 
 **Per-feed quality stats** land in the committed `feeds/feed-stats.json`
-(items, body median, image/author %, newest age, fetch
-attempts/success/reused/syndicated-skipped, plus Phase 3 provenance:
-`fetch_playwright`, `wp_rest_success`), written by the enrich step with
-regression alerts vs the previous run embedded. The file is tracked, so the
-publish workflow's existing `git add -u feeds` commits each rewrite with no
-workflow change. The health summary renders the alerts; body-collapse and
-author/image drops open the health issue, staleness stays summary-only.
+(items, body median, image/author %, newest age, published
+`window_hours`, fetch attempts/success/reused/syndicated-skipped, plus
+provenance: `fetch_playwright`, WP REST attempts/success/miss-reasons,
+TMDb calls/cache-hits/429/errors and per-feed `tmdb_miss`), written by
+the enrich step with regression alerts vs the previous run embedded.
+Counters a feed's enrich mode does not produce publish as the explicit
+string `"n/a"`, never `null`; entries for feed files that no longer
+exist are pruned (no zombies). Each run also appends one compact line
+to the tracked `feeds/feed-stats-history.jsonl` (90-day retention) so
+trends survive the one-run baseline. The files are tracked, so the
+publish workflow's existing `git add -u feeds` commits each rewrite
+with no workflow change. The health summary renders the alerts;
+body-collapse, author/image drops and `stale-critical` (newest item
+>30d) open the health issue, plain staleness and `omission-risk`
+(at cap, <24h window) stay summary-only. Stale thresholds are per mode:
+7d streaming, 14d article, 30d critical for both. The summary step
+also sends the dead-man's-switch heartbeat when `RSS_HEARTBEAT_URL` is
+set (see `docs/operations.md`).
 
 ### 6.7 Ad removal (`enrichers/ad_remover.py`)
 
@@ -1552,12 +1563,32 @@ with add/remove timestamps, settings, theme). The token lives only in that
 browser's `localStorage` (`localreader.sync`), is sent only as an
 `Authorization` header to `api.github.com`, and is never written into the
 snapshot, a URL, or a log; Disconnect wipes it from the device (the gist
-itself stays until deleted on GitHub). Merge is per-key last-event-wins
-(tombstones), so marking unread on one device un-marks it on another;
-settings are last-write-wins by timestamp. Pushes are debounced after any
-state change; a pull-merge runs on load and on demand. Export/import JSON
-remains the no-token fallback and shares the same merge code
+itself stays until deleted on GitHub) and aborts any in-flight sync so
+the wiped token cannot be written back. Merge is per-key
+last-event-wins (tombstones; same-millisecond ties resolve to the
+remove on every device; future timestamps from a fast clock are
+clamped to now), so marking unread on one device un-marks it on
+another; settings are last-write-wins by timestamp. Pushes are
+debounced after any state change; a pull-merge runs on load and on
+demand. Before pushing, the gist is ETag-revalidated and re-merged if
+another device wrote meanwhile; split-brain gists (two devices
+connecting at once) are all merged and rewritten, converging on the
+oldest; a truncated gist file is fetched via its raw URL (host-checked,
+no Authorization header). Export/import JSON remains the no-token
+fallback and shares the same merge code
 (`cleanSyncState`/`mergeSyncStates` in the page, node-tested).
+
+**Starred items are durable saves.** Starring captures a snapshot
+(feed/guid/title/link/date/snippet/thumb) stored in
+`localreader.starredSnapshots` and synced/exported with the state;
+STARRED keys are never pruned against current feed contents, so an
+item that ages out (or whose feed is renamed/removed) renders in
+Starred as a "saved copy" instead of being deleted and tombstoned.
+Only an explicit unstar removes it. Feed-file renames migrate
+read/starred/event/snapshot keys via `FEED_ALIASES` in the page (add
+an entry there on every rename). Multi-tab: saves apply only the
+tab's intended diff onto stored state, and a `storage` listener adopts
+other tabs' writes, so a stale tab cannot tombstone fresh marks.
 
 **PWA.** `scripts/reader_pwa.py` generates the web app manifest and
 Catppuccin icons (pure-Python PNGs, no external assets) into
@@ -2269,7 +2300,12 @@ These are the things that will silently corrupt output if you get them wrong.
     fires again every run and the item never settles. Transforms write
     the body element only, for the same reason. `pubDate` on
     streaming/torrent feeds is first-seen (persisted through the
-    previously published feed file in `generate_rss`); the air/release
+    previously published feed file in `generate_rss` plus the
+    first-seen tombstone store `feeds/first-seen.json`,
+    `core/first_seen.py`: hashed guid/link -> stamp, 30-day retention,
+    tracked like `feed-stats.json` so `git add -u feeds` publishes it;
+    an item that fell out of the feed and returns keeps its original
+    `pubDate` instead of reappearing unread); the air/release
     date is `dc:date` plus the body line, and must never be rebuilt
     from `pubDate`.
 

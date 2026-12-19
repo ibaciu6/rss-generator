@@ -2159,7 +2159,11 @@ def process_feed(
     ``tmdb`` and ``epguides``. ``None`` keeps the pre-registry behaviour (all
     bits on) for direct callers.
     """
-    stats: dict = {"items": 0, "posters": 0, "years": 0, "future": 0, "errors": 0, "skipped": 0, "links": 0, "epguides": 0}
+    # tmdb_miss: items TMDb (and the IMDb/OMDb fallback) could not match
+    # to a poster -- published in feed-stats.json so a matching collapse
+    # is a number, not a vibe. Distinct from skipped, which also counts
+    # request posts and title-guard rejections.
+    stats: dict = {"items": 0, "posters": 0, "years": 0, "future": 0, "errors": 0, "skipped": 0, "links": 0, "epguides": 0, "tmdb_miss": 0}
     poster_on = module_enabled(content_modules, "poster")
     synopsis_on = module_enabled(content_modules, "synopsis")
     play_on = module_enabled(content_modules, "play")
@@ -2431,10 +2435,12 @@ def process_feed(
                         "tv" if is_tv else "movie",
                     )
                 if not info or not info.poster_url:
+                    stats["tmdb_miss"] += 1
                     if miss_is_a_skip:
                         stats["skipped"] += 1
                     continue
             else:
+                stats["tmdb_miss"] += 1
                 if miss_is_a_skip:
                     stats["skipped"] += 1
                 continue
