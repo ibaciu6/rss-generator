@@ -8,15 +8,15 @@
     }
    ],
    "author_pct": 100.0,
-   "body_median_chars": 6456,
+   "body_median_chars": 6392,
    "enriched": 0,
    "epguides": "n/a",
    "excerpt_only": 0,
    "fetch_attempts": 0,
    "fetch_playwright": 0,
    "fetch_success": 0,
-   "img_pct": 5.0,
-   "items": 20,
+   "img_pct": 8.3,
+   "items": 12,
    "kept_excerpt": 0,
    "links": "n/a",
    "mode": "article",
@@ -33,14 +33,14 @@
    "refresh_ttl": 0,
    "reused": 0,
    "source_author_pct": 100.0,
-   "source_img_pct": 5.0,
-   "syndicated_skipped": 20,
+   "source_img_pct": 8.3,
+   "syndicated_skipped": 12,
    "tmdb_429": "n/a",
    "tmdb_cache_hits": "n/a",
    "tmdb_calls": "n/a",
    "tmdb_errors": "n/a",
    "tmdb_miss": "n/a",
-   "window_hours": 6238.2,
+   "window_hours": 4560.5,
    "wp_rest_attempts": 0,
    "wp_rest_miss_fetch": 0,
    "wp_rest_miss_gate": 0,
@@ -155,7 +155,7 @@
    "kept_excerpt": 0,
    "links": "n/a",
    "mode": "article",
-   "newest_age_days": 0.1,
+   "newest_age_days": 0.2,
    "posters": "n/a",
    "previous": {
     "author_pct": 100.0,
@@ -463,7 +463,7 @@
   "edupedu.xml": {
    "alerts": [],
    "author_pct": 100.0,
-   "body_median_chars": 6262,
+   "body_median_chars": 5946,
    "enriched": 0,
    "epguides": "n/a",
    "excerpt_only": 0,
@@ -529,7 +529,7 @@
    "posters": 24,
    "previous": {
     "author_pct": 0.0,
-    "body_median_chars": 346,
+    "body_median_chars": 359,
     "img_pct": 100.0,
     "items": 24
    },
@@ -579,7 +579,7 @@
    "posters": 24,
    "previous": {
     "author_pct": 0.0,
-    "body_median_chars": 367,
+    "body_median_chars": 371,
     "img_pct": 100.0,
     "items": 24
    },
@@ -591,8 +591,8 @@
    "source_img_pct": 100.0,
    "syndicated_skipped": "n/a",
    "tmdb_429": 0,
-   "tmdb_cache_hits": 70,
-   "tmdb_calls": 5,
+   "tmdb_cache_hits": 74,
+   "tmdb_calls": 0,
    "tmdb_errors": 0,
    "tmdb_miss": 0,
    "window_hours": 13.7,
@@ -615,7 +615,7 @@
    "author_pct": 0.0,
    "body_median_chars": 323,
    "enriched": "n/a",
-   "epguides": 8,
+   "epguides": 0,
    "excerpt_only": "n/a",
    "fetch_attempts": "n/a",
    "fetch_playwright": "n/a",
@@ -623,7 +623,7 @@
    "img_pct": 100.0,
    "items": 24,
    "kept_excerpt": "n/a",
-   "links": 48,
+   "links": 0,
    "mode": "streaming",
    "newest_age_days": 0.6,
    "posters": 0,
@@ -641,7 +641,7 @@
    "source_img_pct": 100.0,
    "syndicated_skipped": "n/a",
    "tmdb_429": 0,
-   "tmdb_cache_hits": 63,
+   "tmdb_cache_hits": 48,
    "tmdb_calls": 0,
    "tmdb_errors": 0,
    "tmdb_miss": 0,
@@ -673,7 +673,7 @@
    "img_pct": 100.0,
    "items": 24,
    "kept_excerpt": "n/a",
-   "links": 48,
+   "links": 0,
    "mode": "streaming",
    "newest_age_days": 0.6,
    "posters": 0,
@@ -1127,12 +1127,12 @@
    "enriched": 0,
    "epguides": "n/a",
    "excerpt_only": 0,
-   "fetch_attempts": 0,
-   "fetch_playwright": 0,
+   "fetch_attempts": 11,
+   "fetch_playwright": 3,
    "fetch_success": 0,
    "img_pct": 100.0,
    "items": 11,
-   "kept_excerpt": 0,
+   "kept_excerpt": 11,
    "links": "n/a",
    "mode": "article",
    "newest_age_days": 0.4,
@@ -1146,7 +1146,7 @@
    "refresh_changed": 0,
    "refresh_short": 0,
    "refresh_ttl": 0,
-   "reused": 11,
+   "reused": 0,
    "source_author_pct": 100.0,
    "source_img_pct": 100.0,
    "syndicated_skipped": 0,
@@ -1241,7 +1241,7 @@
    "source_img_pct": 100.0,
    "syndicated_skipped": "n/a",
    "tmdb_429": 0,
-   "tmdb_cache_hits": 20,
+   "tmdb_cache_hits": 0,
    "tmdb_calls": 0,
    "tmdb_errors": 0,
    "tmdb_miss": 0,
@@ -1253,7 +1253,7 @@
    "wp_rest_miss_parse": "n/a",
    "wp_rest_miss_short": "n/a",
    "wp_rest_success": "n/a",
-   "years": 20
+   "years": 0
   },
   "naked-security.xml": {
    "alerts": [],
@@ -1393,7 +1393,7 @@
   "predb-releases.xml": {
    "alerts": [
     {
-     "detail": "at cap 90 with a 1h window (< 24h): a long schedule gap omits items before they publish",
+     "detail": "at cap 90 with a 2h window (< 24h): a long schedule gap omits items before they publish",
      "kind": "omission-risk"
     }
    ],
@@ -1414,7 +1414,7 @@
    "posters": 81,
    "previous": {
     "author_pct": 0.0,
-    "body_median_chars": 411,
+    "body_median_chars": 416,
     "img_pct": 90.0,
     "items": 90
    },
@@ -1426,11 +1426,11 @@
    "source_img_pct": 0.0,
    "syndicated_skipped": "n/a",
    "tmdb_429": 0,
-   "tmdb_cache_hits": 175,
-   "tmdb_calls": 0,
+   "tmdb_cache_hits": 173,
+   "tmdb_calls": 2,
    "tmdb_errors": 0,
    "tmdb_miss": 1,
-   "window_hours": 1.3,
+   "window_hours": 1.7,
    "wp_rest_attempts": "n/a",
    "wp_rest_miss_fetch": "n/a",
    "wp_rest_miss_gate": "n/a",
@@ -1500,7 +1500,7 @@
    "kept_excerpt": 0,
    "links": "n/a",
    "mode": "article",
-   "newest_age_days": 3.4,
+   "newest_age_days": 3.5,
    "posters": "n/a",
    "previous": {
     "author_pct": 100.0,
@@ -1728,10 +1728,10 @@
    "img_pct": 100.0,
    "items": 24,
    "kept_excerpt": "n/a",
-   "links": 44,
+   "links": 0,
    "mode": "streaming",
    "newest_age_days": 0.0,
-   "posters": 22,
+   "posters": 0,
    "previous": {
     "author_pct": 0.0,
     "body_median_chars": 361,
@@ -1746,8 +1746,8 @@
    "source_img_pct": 100.0,
    "syndicated_skipped": "n/a",
    "tmdb_429": 0,
-   "tmdb_cache_hits": 44,
-   "tmdb_calls": 3,
+   "tmdb_cache_hits": 47,
+   "tmdb_calls": 0,
    "tmdb_errors": 0,
    "tmdb_miss": 1,
    "window_hours": 13.3,
@@ -2009,7 +2009,7 @@
    "posters": 24,
    "previous": {
     "author_pct": 0.0,
-    "body_median_chars": 367,
+    "body_median_chars": 371,
     "img_pct": 100.0,
     "items": 24
    },
@@ -2059,7 +2059,7 @@
    "posters": 24,
    "previous": {
     "author_pct": 0.0,
-    "body_median_chars": 346,
+    "body_median_chars": 359,
     "img_pct": 100.0,
     "items": 24
    },
@@ -2100,7 +2100,7 @@
    "kept_excerpt": "n/a",
    "links": 88,
    "mode": "streaming",
-   "newest_age_days": 1.4,
+   "newest_age_days": 1.5,
    "posters": 44,
    "previous": {
     "author_pct": 0.0,
@@ -2453,7 +2453,7 @@
   "uindex-movies.xml": {
    "alerts": [
     {
-     "detail": "at cap 50 with a 10h window (< 24h): a long schedule gap omits items before they publish",
+     "detail": "at cap 50 with a 14h window (< 24h): a long schedule gap omits items before they publish",
      "kind": "omission-risk"
     }
    ],
@@ -2470,7 +2470,7 @@
    "kept_excerpt": "n/a",
    "links": 94,
    "mode": "streaming",
-   "newest_age_days": 0.2,
+   "newest_age_days": 0.0,
    "posters": 47,
    "previous": {
     "author_pct": 0.0,
@@ -2486,11 +2486,11 @@
    "source_img_pct": 0.0,
    "syndicated_skipped": "n/a",
    "tmdb_429": 0,
-   "tmdb_cache_hits": 97,
-   "tmdb_calls": 0,
+   "tmdb_cache_hits": 96,
+   "tmdb_calls": 1,
    "tmdb_errors": 0,
    "tmdb_miss": 0,
-   "window_hours": 10.1,
+   "window_hours": 14.1,
    "wp_rest_attempts": "n/a",
    "wp_rest_miss_fetch": "n/a",
    "wp_rest_miss_gate": "n/a",
@@ -2503,12 +2503,12 @@
   "uindex-tv.xml": {
    "alerts": [
     {
-     "detail": "at cap 50 with a 12h window (< 24h): a long schedule gap omits items before they publish",
+     "detail": "at cap 50 with a 14h window (< 24h): a long schedule gap omits items before they publish",
      "kind": "omission-risk"
     }
    ],
    "author_pct": 0.0,
-   "body_median_chars": 394,
+   "body_median_chars": 392,
    "enriched": "n/a",
    "epguides": 47,
    "excerpt_only": "n/a",
@@ -2520,7 +2520,7 @@
    "kept_excerpt": "n/a",
    "links": 100,
    "mode": "streaming",
-   "newest_age_days": 0.1,
+   "newest_age_days": 0.0,
    "posters": 50,
    "previous": {
     "author_pct": 0.0,
@@ -2536,11 +2536,11 @@
    "source_img_pct": 0.0,
    "syndicated_skipped": "n/a",
    "tmdb_429": 0,
-   "tmdb_cache_hits": 100,
-   "tmdb_calls": 0,
+   "tmdb_cache_hits": 98,
+   "tmdb_calls": 4,
    "tmdb_errors": 0,
    "tmdb_miss": 0,
-   "window_hours": 12.4,
+   "window_hours": 14.1,
    "wp_rest_attempts": "n/a",
    "wp_rest_miss_fetch": "n/a",
    "wp_rest_miss_gate": "n/a",
@@ -2626,7 +2626,7 @@
    "source_img_pct": 100.0,
    "syndicated_skipped": "n/a",
    "tmdb_429": 0,
-   "tmdb_cache_hits": 21,
+   "tmdb_cache_hits": 0,
    "tmdb_calls": 0,
    "tmdb_errors": 0,
    "tmdb_miss": 0,
@@ -2638,9 +2638,9 @@
    "wp_rest_miss_parse": "n/a",
    "wp_rest_miss_short": "n/a",
    "wp_rest_success": "n/a",
-   "years": 20
+   "years": 0
   }
  },
- "generated_at": "2026-12-19T19:05:09+00:00",
+ "generated_at": "2026-12-19T19:29:24+00:00",
  "schema": 1
 }
