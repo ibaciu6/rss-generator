@@ -1,3 +1,11 @@
+# [2026-12-18] - Hermetic tests under the publish workflow env
+
+- **Test suite isolation:** `tests/conftest.py` scrubs the pipeline
+  secrets/public-base/proxy env and redirects the TMDb disk cache to a
+  per-test tmp file, so the publish job's test step (real secrets +
+  restored cache) runs the same suite as `tests.yml`. The 2026-12-18
+  publish run failed its test step on a SHA that passed `tests.yml`.
+
 # [2026-12-18] - Feed items: metadata, episode facts, summary/body split
 
 - **Streaming items carry the facts that decide a watch:** a
