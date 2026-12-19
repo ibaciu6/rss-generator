@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Regenerate the hashed lockfiles from the .in inputs.
 #
-# uv resolves for Python 3.11 (CI/Docker truth, pyproject
-# requires-python) regardless of the interpreter running this script,
+# uv resolves for Python 3.11.5 (CI/Docker truth is latest 3.11;
+# 3.11.5 is the floor soupsieve 4 requires) regardless of the interpreter running this script,
 # and --generate-hashes makes pip refuse any artifact whose bytes do
 # not match the lock. Run after editing requirements*.in, or to take
 # in-range updates deliberately; commit .in and .txt together.
@@ -17,7 +17,7 @@ command -v "$UV" >/dev/null || {
 
 compile() {
   "$UV" pip compile "$1" \
-    --python-version 3.11 \
+    --python-version 3.11.5 \
     --generate-hashes \
     --output-file "$2"
 }
