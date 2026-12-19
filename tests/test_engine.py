@@ -39,38 +39,30 @@ class _FallbackFetcher:
 
 
 class _HtmlRetryFetcher:
+    """One chain call per URL: strategy escalation happens inside
+    Fetcher.fetch, so the engine sees the recovered page directly."""
+
+    def __init__(self) -> None:
+        self.calls = 0
+
     async def fetch(self, url: str, method: str = "http", validator=None, **kwargs):
         if "wp-json/wp/v2/posts" in url or url.endswith("/feed/"):
             raise RuntimeError("unexpected fallback source")
-
-        if method == "http":
-            return type(
-                "FetchResult",
-                (),
-                {
-                    "url": url,
-                    "content": "<html><body><p>No matching cards yet</p></body></html>",
-                    "status_code": 200,
-                },
-            )()
-
-        if method == "cloudscraper":
-            return type(
-                "FetchResult",
-                (),
-                {
-                    "url": url,
-                    "content": (
-                        '<html><body><article class="item">'
-                        '<h2>Recovered From Alternate HTML</h2>'
-                        '<a href="https://example.com/recovered">Read more</a>'
-                        "</article></body></html>"
-                    ),
-                    "status_code": 200,
-                },
-            )()
-
-        raise RuntimeError(f"unexpected method {method}")
+        self.calls += 1
+        return type(
+            "FetchResult",
+            (),
+            {
+                "url": url,
+                "content": (
+                    '<html><body><article class="item">'
+                    "<h2>Recovered From Alternate HTML</h2>"
+                    '<a href="https://example.com/recovered">Read more</a>'
+                    "</article></body></html>"
+                ),
+                "status_code": 200,
+            },
+        )()
 
 
 class _FallbackUrlFetcher:

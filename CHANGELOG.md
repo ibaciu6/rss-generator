@@ -1,3 +1,46 @@
+# [2026-12-19] - Phase A correctness (full-review fixes)
+
+- **Service worker:** navigation caching is reader-only (index/player
+  visits no longer poison the offline shell), activation deletes only
+  `reader-*` caches, and the data cache is bounded (160 entries,
+  oldest-first trim).
+- **Reader navigation:** folder clicks reset the virtual section
+  (Starred/Today no longer filter folder aggregates), navigation
+  generation tokens stop slow selections rendering over newer ones,
+  `STATE.open` clears on navigation/refresh, and Refresh clears the
+  adapter body cache. Keyboard: no shortcuts while typing (Ctrl+M
+  included) or through modal dialogs; Space on a focused row opens it
+  instead of also advancing. Article `class` attributes are stripped
+  at render and at sanitise time (generated `feed-*` markers kept).
+- **Body cache:** per-item TTL jitter (7d +/- 2d by GUID hash, no
+  thundering herd), 1-day TTL for <1,000-char stub bodies, future
+  `fetched` stamps clamped to now, and refresh-reason counters
+  (`refresh_ttl/changed/short`) in `feed-stats.json` + health summary.
+- **Fetch chain:** SSR listings declare `min_items: 10` and a
+  below-minimum parse falls through to the next URL/fallback instead
+  of publishing a stub; one Fetcher chain call per URL (no
+  methods x markers multiplication); retries are status-aware
+  (429/5xx/transport only, not 404/403).
+- **SSRF/size:** shared literal-host guard (`core/url_safety.py`,
+  reused by favicon fetch) on initial and final URLs across the
+  Fetcher chain and article fetching, with a streamed 5 MB response
+  cap.
+- **PreDB stable GUID:** `predb:<dedupe-key hash>` instead of the
+  representative release's link, so re-posts/quality upgrades no
+  longer reappear unread. One-time reshuffle of that feed on adoption.
+- **URLs:** relative href/src/srcset absolutised against the article
+  URL at generation/enrichment; relative featured images resolve
+  against the article (never `example.com`).
+- **Local reader** binds `127.0.0.1` by default (`--host` to widen).
+- **Docs/hygiene:** AGENTS.md now describes the branch+PR process,
+  `.githooks/pre-push` exists (Reviewed-by + feeds checks),
+  agent-guide CI/test tables de-drifted, Docker build context fixed.
+  Workflow hardening (secrets to step env, docs paths-ignore, deploy
+  timeout/no pip install, persist-credentials off on read-only jobs)
+  ships as a separate patch for Ionut to apply, as the GitHub App
+  cannot push workflow files; `git rm --cached index.html runs/`
+  likewise needs a local commit (snapshot pushes cannot delete).
+
 # [2026-12-19] - Scene Releases feed renamed, omission-proofed
 
 - **Feed file renamed** `reddit-scenereleases.xml` ->

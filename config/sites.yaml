@@ -71,6 +71,9 @@ sites:
     kind: series
     category: episodes
     max_items: 24
+    # SSR degradation guard: below this the listing fell
+    # through to fallbacks instead of publishing a stub.
+    min_items: 10
     language: ro
   fsonline-film:
     display_name: FSOnline
@@ -100,6 +103,9 @@ sites:
     kind: movie
     category: movies
     max_items: 24
+    # SSR degradation guard: below this the listing fell
+    # through to fallbacks instead of publishing a stub.
+    min_items: 10
     language: ro
   filmehd-cc-filme:
     display_name: FilmeHD.cc
@@ -139,6 +145,9 @@ sites:
     kind: movie
     category: movies
     max_items: 24
+    # SSR degradation guard: below this the listing fell
+    # through to fallbacks instead of publishing a stub.
+    min_items: 10
     language: ro
   filmehd-cc-seriale:
     display_name: FilmeHD.cc Episodes
@@ -170,6 +179,9 @@ sites:
     kind: series
     category: episodes
     max_items: 24
+    # SSR degradation guard: below this the listing fell
+    # through to fallbacks instead of publishing a stub.
+    min_items: 10
     language: ro
   serialeonline-movies:
     display_name: SerialeOnline.live
@@ -209,6 +221,9 @@ sites:
     kind: movie
     category: movies
     max_items: 24
+    # SSR degradation guard: below this the listing fell
+    # through to fallbacks instead of publishing a stub.
+    min_items: 10
     language: ro
   serialeonline-episodes:
     display_name: SerialeOnline.live Episodes
@@ -240,6 +255,9 @@ sites:
     kind: series
     category: episodes
     max_items: 24
+    # SSR degradation guard: below this the listing fell
+    # through to fallbacks instead of publishing a stub.
+    min_items: 10
     language: ro
   ridomovies-movies:
     display_name: RidoMovies
@@ -297,6 +315,9 @@ sites:
     kind: movie
     category: movies
     max_items: 24
+    # SSR degradation guard: below this the listing fell
+    # through to fallbacks instead of publishing a stub.
+    min_items: 10
     language: en
   predb-releases:
     # Replaces reddit-scenereleases (disabled 2026-12-19: .rss 404,

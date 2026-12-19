@@ -19,13 +19,15 @@ from bs4 import BeautifulSoup
 
 from core.feed import (
     BODY_CACHE_TAG,
-    BODY_CACHE_TTL,
     DC_NS,
+    absolutise_html_urls,
+    body_cache_ttl,
     finalise_item,
     sanitise_article_html,
     write_feed_tree,
 )
 from core.logging_utils import get_logger
+from core.url_safety import MAX_RESPONSE_BYTES, url_is_public
 from scripts.enrichers.ad_remover import (
     extract_featured_image,
     extract_main_content,
@@ -600,6 +602,10 @@ async def _fetch_with_cloudscraper(
     generated its feed and then kept the RSS excerpt for every item. Runs in a
     thread because cloudscraper is synchronous.
     """
+    if not url_is_public(url):
+        logger.warning("enrich.fetch_refused", url=url[:120])
+        return None
+
     def _run():
         import cloudscraper
 
@@ -615,7 +621,16 @@ async def _fetch_with_cloudscraper(
 
         for key, value in Fetcher._headers_for(url, referer).items():
             session.headers[key] = value
-        return session.get(url, timeout=timeout)
+        resp = session.get(url, timeout=timeout, stream=True)
+        if not url_is_public(resp.url):
+            raise ValueError(f"refusing redirect to {resp.url}")
+        body = bytearray()
+        for chunk in resp.iter_content(chunk_size=65536):
+            body += chunk
+            if len(body) > MAX_RESPONSE_BYTES:
+                raise ValueError("response exceeds size cap")
+        resp._content = bytes(body)  # _page_or_report reads resp.text
+        return resp
 
     try:
         resp = await asyncio.to_thread(_run)
@@ -623,6 +638,22 @@ async def _fetch_with_cloudscraper(
         logger.warning("enrich.fetch_failed", url=url[:120], reason=_reason(exc))
         return None
     return _page_or_report(resp, url)
+
+
+async def _get_capped(client, url, headers, timeout):
+    """(status, final_url, text) with SSRF guard + streamed 5 MB cap."""
+    async with client.stream(
+        "GET", url, timeout=timeout, follow_redirects=True, headers=headers
+    ) as resp:
+        if not url_is_public(str(resp.url)):
+            raise ValueError(f"refusing redirect to {resp.url}")
+        body = bytearray()
+        async for chunk in resp.aiter_bytes():
+            body += chunk
+            if len(body) > MAX_RESPONSE_BYTES:
+                raise ValueError("response exceeds size cap")
+        text = bytes(body).decode(resp.encoding or "utf-8", "replace")
+        return resp.status_code, str(resp.url), text
 
 
 async def _fetch_article_page(
@@ -644,6 +675,9 @@ async def _fetch_article_page(
     Returns:
         HTML content string or None if fetch failed
     """
+    if not url_is_public(url):
+        logger.warning("enrich.fetch_refused", url=url[:120])
+        return None
     if method == "cloudscraper":
         return await _fetch_with_cloudscraper(url, timeout, referer=referer)
 
@@ -663,27 +697,30 @@ async def _fetch_article_page(
             ) as one_shot:
                 from scraper.fetcher import Fetcher
 
-                resp = await one_shot.get(
-                    url, headers=Fetcher._headers_for(url, referer)
+                status, _final, text = await _get_capped(
+                    one_shot, url, Fetcher._headers_for(url, referer), timeout
+                )
+                return _page_or_report(
+                    type("R", (), {"status_code": status, "text": text})(), url
                 )
         except Exception as exc:
             logger.warning(
                 "enrich.fetch_failed", url=url[:120], reason=_reason(exc)
             )
             return None
-        return _page_or_report(resp, url)
 
     try:
         from scraper.fetcher import Fetcher
 
-        resp = await client.get(
-            url, timeout=timeout, follow_redirects=True,
-            headers=Fetcher._headers_for(url, referer),
+        status, _final, text = await _get_capped(
+            client, url, Fetcher._headers_for(url, referer), timeout
         )
     except Exception as exc:
         logger.warning("enrich.fetch_failed", url=url[:120], reason=_reason(exc))
         return None
-    return _page_or_report(resp, url)
+    return _page_or_report(
+        type("R", (), {"status_code": status, "text": text})(), url
+    )
 
 
 def _reason(exc: Exception) -> str:
@@ -726,13 +763,22 @@ def _page_or_report(resp, url: str) -> str | None:
     return None
 
 
-def _build_featured_image_tag(img_url: str) -> str:
-    """Build an HTML img tag for a featured image."""
+def _build_featured_image_tag(img_url: str, base_url: str | None = None) -> str:
+    """Build an HTML img tag for a featured image.
+
+    A relative featured URL resolves against the article URL; with no
+    base to resolve against it is dropped, never rewritten onto a
+    placeholder host (the old example.com behaviour published a broken
+    image on every such item).
+    """
     if not img_url:
         return ""
-    # Normalize URL
-    if not img_url.startswith("http"):
-        img_url = f"https://example.com{img_url}"
+    if not img_url.startswith(("http://", "https://")):
+        if not base_url:
+            return ""
+        img_url = urljoin(base_url, img_url)
+        if not img_url.startswith(("http://", "https://")):
+            return ""
     return (
         f'<img src="{escape(img_url, quote=True)}" '
         f'style="max-width:300px;max-height:450px;width:auto;'
@@ -848,6 +894,8 @@ def _clean_existing_body(item: ET.Element, config: ArticleEnrichConfig) -> bool:
     cleaned = body
     if config.removals:
         cleaned = apply_modules(cleaned, config.removals)
+    link = (item.findtext("link") or "").strip()
+    cleaned = absolutise_html_urls(cleaned, link)
     cleaned = sanitise_article_html(cleaned)
     if len(cleaned) > MAX_DESCRIPTION_LENGTH:
         cleaned = _cap_output(cleaned, MAX_DESCRIPTION_LENGTH)
@@ -869,7 +917,9 @@ def _keep_carried_body(item: ET.Element, stats: dict) -> bool:
         return False
     if visible_text_length(_item_body(item)) < MIN_BODY_TEXT:
         return False
-    retry_at = datetime.now(UTC) - (BODY_CACHE_TTL - timedelta(days=1))
+    guid = (item.findtext("guid") or item.findtext("link") or "").strip()
+    ttl = body_cache_ttl(guid, visible_text_length(_item_body(item)))
+    retry_at = datetime.now(UTC) - (ttl - timedelta(days=1))
     _set_stamp(item, "cached", fetched=retry_at)
     stats["reused"] += 1
     return True
@@ -942,6 +992,11 @@ async def enrich_article_feed(
         # unified-fetcher A/B is visible per feed in CI.
         "fetch_playwright": 0,
         "wp_rest_success": 0,
+        # Why bodies refreshed this run (generation stamps the reason):
+        # ttl expiry vs source change vs short-stub short TTL.
+        "refresh_ttl": 0,
+        "refresh_changed": 0,
+        "refresh_short": 0,
     }
     changed = False
 
@@ -1046,8 +1101,6 @@ async def enrich_article_feed(
         # is carried rather than publishing an imageless article.
         _source_img = _IMG_SRC_RE.search(_item_body(item))
         source_image = _source_img.group(1) if _source_img else None
-        if source_image and not source_image.lower().startswith(("http://", "https://")):
-            source_image = None
 
         link_el = item.find("link")
         if link_el is None or not link_el.text:
@@ -1070,6 +1123,11 @@ async def enrich_article_feed(
         # the fallback either way. fetch_attempts counts items that
         # needed a fetch, not individual requests.
         stats["fetch_attempts"] += 1
+        if stamp is not None and stamp.get("state") == "refresh":
+            reason = stamp.get("reason") or "ttl"
+            key = f"refresh_{reason}"
+            if key in stats:
+                stats[key] += 1
         origin = config.site_origin or _origin_of(url)
         html: str | None = None
         article_html: str | None = None
@@ -1149,6 +1207,7 @@ async def enrich_article_feed(
         # and forms survived into the reader's innerHTML. This also strips
         # XML-illegal characters from the article body, which is how a
         # vertical tab in scraped text made a published feed unparseable.
+        cleaned_html = absolutise_html_urls(cleaned_html, url)
         cleaned_html = sanitise_article_html(cleaned_html)
 
         # Cap again, after every transform rather than only before them, and this
@@ -1180,7 +1239,7 @@ async def enrich_article_feed(
                 extract_featured_image(html) if html else None
             )
             if featured_img and not body_contains_image(cleaned_html, featured_img):
-                new_parts.append(_build_featured_image_tag(featured_img))
+                new_parts.append(_build_featured_image_tag(featured_img, url))
 
         # Length is no longer a gate: the body was capped immediately above, so
         # anything still over the limit has been truncated to it rather than
@@ -1212,7 +1271,7 @@ async def enrich_article_feed(
                 # Sanitised again with the carried tag: the source URL
                 # is third-party text interpolated into markup.
                 full_description = sanitise_article_html(
-                    _build_featured_image_tag(source_image) + full_description
+                    _build_featured_image_tag(source_image, url) + full_description
                 )
             # The cap binds the description the reader actually loads, which is
             # the assembled string, not `cleaned_html`. The featured image and

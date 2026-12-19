@@ -205,7 +205,10 @@ def _read_quality_stats(
     if not isinstance(feeds, dict):
         return [], {}
     alerts: list[dict] = []
-    totals = {"fetch_attempts": 0, "reused": 0, "syndicated_skipped": 0}
+    totals = {
+        "fetch_attempts": 0, "reused": 0, "syndicated_skipped": 0,
+        "refresh_ttl": 0, "refresh_changed": 0, "refresh_short": 0,
+    }
     for filename in sorted(feeds):
         entry = feeds[filename]
         if not isinstance(entry, dict):
@@ -328,6 +331,8 @@ def render_health_markdown(health: FeedHealth, *, heading: str) -> str:
             f"- Article fetches this run: {totals.get('fetch_attempts', 0)}"
             f" | bodies reused from cache: {totals.get('reused', 0)}"
             f" | syndicated (no fetch): {totals.get('syndicated_skipped', 0)}"
+            f" | refreshes (ttl/changed/short): {totals.get('refresh_ttl', 0)}"
+            f"/{totals.get('refresh_changed', 0)}/{totals.get('refresh_short', 0)}"
         )
     if health.generate_outcome:
         lines.append(f"- Generate step outcome: `{health.generate_outcome}`")

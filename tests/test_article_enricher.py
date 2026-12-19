@@ -718,7 +718,17 @@ class TestFetchingWithoutASharedClient:
     def test_it_fetches_when_no_client_is_supplied(self, monkeypatch):
         class _Resp:
             status_code = 200
-            text = "<html><body><article>the article</article></body></html>"
+            url = "https://example.com/a"
+            encoding = "utf-8"
+
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *exc):
+                return False
+
+            async def aiter_bytes(self):
+                yield b"<html><body><article>the article</article></body></html>"
 
         class _OneShot:
             def __init__(self, **kw):
@@ -730,7 +740,7 @@ class TestFetchingWithoutASharedClient:
             async def __aexit__(self, *exc):
                 return False
 
-            async def get(self, url, **_kw):
+            def stream(self, method, url, **_kw):
                 return _Resp()
 
         seen = {}
@@ -822,10 +832,26 @@ class TestPageFetchFailuresSayWhy:
         async def __aexit__(self, *exc):
             return False
 
-        async def get(self, url, **kw):
-            if self.raises:
-                raise self.raises
-            return type("R", (), {"status_code": self.status, "text": self.text})()
+        def stream(self, method, url, **kw):
+            outer = self
+
+            class _R:
+                status_code = outer.status
+                encoding = "utf-8"
+                url = "https://x.test/a"
+
+                async def __aenter__(self):
+                    if outer.raises:
+                        raise outer.raises
+                    return self
+
+                async def __aexit__(self, *exc):
+                    return False
+
+                async def aiter_bytes(self):
+                    yield outer.text.encode()
+
+            return _R()
 
     def test_a_200_returns_the_body(self, monkeypatch):
         c = self._C()
@@ -875,12 +901,21 @@ class TestCloudscraperArticleFetch:
 
         class _Resp:
             status_code = 200
-            text = "<html><body><p>the body</p></body></html>"
+            url = "https://x.test/a"
+            encoding = "utf-8"
+            _content = b""
+
+            @property
+            def text(self):
+                return self._content.decode()
+
+            def iter_content(self, chunk_size=65536):
+                yield b"<html><body><p>the body</p></body></html>"
 
         class _Session:
             headers: dict = {}
 
-            def get(self, url, timeout=None):
+            def get(self, url, timeout=None, stream=False):
                 return _Resp()
 
         seen = {}

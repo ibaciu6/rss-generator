@@ -8,9 +8,16 @@ from os import getenv
 import anyio
 import cloudscraper
 import httpx
-from tenacity import RetryError, retry, stop_after_attempt, wait_random_exponential
+from tenacity import (
+    RetryError,
+    retry,
+    retry_if_exception,
+    stop_after_attempt,
+    wait_random_exponential,
+)
 
 from core.logging_utils import get_logger
+from core.url_safety import MAX_RESPONSE_BYTES, url_is_public
 
 logger = get_logger(__name__)
 
@@ -87,6 +94,37 @@ class FetchError(Exception):
     pass
 
 
+class _NonRetryableFetchError(FetchError):
+    """Guard/size refusal: another strategy/retry would fetch the same
+    refused target, so the chain aborts instead of multiplying."""
+
+
+def _is_retryable(exc: BaseException) -> bool:
+    """Status-aware retries: transport failures and 429/5xx only.
+
+    A 404/403 will still be a 404/403 after backoff; retrying it three
+    times per strategy multiplied a failing site's chain for nothing.
+    """
+    if isinstance(exc, _NonRetryableFetchError):
+        return False
+    status = getattr(getattr(exc, "response", None), "status_code", None)
+    if status is not None:
+        return status == 429 or status >= 500
+    return True
+
+
+def _check_url(url: str) -> None:
+    if not url_is_public(url):
+        raise _NonRetryableFetchError(f"refusing non-public URL {url!r}")
+
+
+def _check_content(url: str, content: str) -> None:
+    if len(content.encode("utf-8", "ignore")) > MAX_RESPONSE_BYTES:
+        raise _NonRetryableFetchError(
+            f"response from {url!r} exceeds {MAX_RESPONSE_BYTES} bytes"
+        )
+
+
 class Fetcher:
     """
     Multi‑strategy fetcher with automatic fallback:
@@ -145,6 +183,7 @@ class Fetcher:
         the Referer header / navigation referer, the way following a
         link from the site's own listing would.
         """
+        _check_url(url)
         logger.info("fetch.start", url=url, method=method)
         strategies = self._build_strategy_chain(
             method, playwright_wait_selector, playwright_scroll_to,
@@ -157,6 +196,8 @@ class Fetcher:
         for strategy in strategies:
             try:
                 result = await strategy(url)
+                _check_url(result.url)
+                _check_content(result.url, result.content)
                 result.strategy = getattr(strategy, "strategy_name", strategy.__name__)
                 if validator is not None:
                     validator(result)
@@ -168,6 +209,8 @@ class Fetcher:
                     strategy=strategy.__name__,
                 )
                 return result
+            except _NonRetryableFetchError:
+                raise
             except Exception as exc:
                 logger.warning(
                     "fetch.strategy_failed",
@@ -286,17 +329,28 @@ class Fetcher:
             )
         return headers
 
-    @retry(wait=wait_random_exponential(multiplier=1, min=1, max=15), stop=stop_after_attempt(3))
+    @retry(wait=wait_random_exponential(multiplier=1, min=1, max=15), stop=stop_after_attempt(3), retry=retry_if_exception(_is_retryable), reraise=True)
     async def _fetch_http(self, url: str, referer: str | None = None,
                           user_agent: str | None = None) -> FetchResult:
         # Add random delay before request (0.5-2s jitter)
         await anyio.sleep(random.uniform(0.5, 2.0))
         headers = self._headers_for(url, referer, user_agent=user_agent)
-        resp = await self._client.get(url, headers=headers)
-        resp.raise_for_status()
-        return FetchResult(url=str(resp.url), content=resp.text, status_code=resp.status_code)
+        async with self._client.stream("GET", url, headers=headers) as resp:
+            _check_url(str(resp.url))
+            resp.raise_for_status()
+            body = bytearray()
+            async for chunk in resp.aiter_bytes():
+                body += chunk
+                if len(body) > MAX_RESPONSE_BYTES:
+                    raise _NonRetryableFetchError(
+                        f"response from {url!r} exceeds {MAX_RESPONSE_BYTES} bytes"
+                    )
+            content = bytes(body).decode(resp.encoding or "utf-8", "replace")
+            return FetchResult(
+                url=str(resp.url), content=content, status_code=resp.status_code
+            )
 
-    @retry(wait=wait_random_exponential(multiplier=1, min=1, max=15), stop=stop_after_attempt(3))
+    @retry(wait=wait_random_exponential(multiplier=1, min=1, max=15), stop=stop_after_attempt(3), retry=retry_if_exception(_is_retryable), reraise=True)
     async def _fetch_cloudscraper(self, url: str, referer: str | None = None) -> FetchResult:
         # cloudscraper is synchronous; run in thread.
         def _run() -> FetchResult:
@@ -318,16 +372,25 @@ class Fetcher:
                 session.headers[key] = value
             if self._proxy_url:
                 session.proxies = {"http": self._proxy_url, "https": self._proxy_url}
-            resp = session.get(url, timeout=self._timeout)
+            resp = session.get(url, timeout=self._timeout, stream=True)
+            _check_url(resp.url)
             resp.raise_for_status()
-            return FetchResult(url=str(resp.url), content=resp.text, status_code=resp.status_code)
+            body = bytearray()
+            for chunk in resp.iter_content(chunk_size=65536):
+                body += chunk
+                if len(body) > MAX_RESPONSE_BYTES:
+                    raise _NonRetryableFetchError(
+                        f"response from {url!r} exceeds {MAX_RESPONSE_BYTES} bytes"
+                    )
+            content = bytes(body).decode(resp.encoding or "utf-8", "replace")
+            return FetchResult(url=resp.url, content=content, status_code=resp.status_code)
 
         try:
             return await anyio.to_thread.run_sync(_run)
         except RetryError as exc:  # pragma: no cover - defensive
             raise exc
 
-    @retry(wait=wait_random_exponential(multiplier=1, min=2, max=20), stop=stop_after_attempt(2))
+    @retry(wait=wait_random_exponential(multiplier=1, min=2, max=20), stop=stop_after_attempt(2), retry=retry_if_exception(_is_retryable), reraise=True)
     async def _fetch_playwright(
         self,
         url: str,
@@ -377,6 +440,7 @@ Object.defineProperty(navigator, 'plugins', {get: () => [1, 2, 3, 4, 5]});
 window.chrome = { runtime: {} };
 """
                 )
+                _check_url(url)
                 page = context.new_page()
                 nav_timeout_ms = max(25000, min(90000, int(self._timeout * 2500)))
                 goto_kwargs: dict = {
@@ -459,6 +523,8 @@ window.chrome = { runtime: {} };
                 content = page.content()
                 status_code = response.status if response else 200
                 final_url = page.url
+                _check_url(final_url)
+                _check_content(final_url, content)
 
                 if self._looks_like_browser_challenge(content):
                     logger.warning("fetch.playwright.challenge_unsolved", url=url)

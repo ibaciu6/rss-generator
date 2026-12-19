@@ -1052,7 +1052,7 @@ __THEME_PICKER_CSS__
 </dialog>
 <script>
 const STATE = {
-  toc: null, mode: 'unread', query: '', current: null, section: 'newsfeed', folder: null,
+  toc: null, mode: 'unread', query: '', current: null, section: 'newsfeed', folder: null, navGen: 0,
   feeds: {}, art: {}, open: null, limit: 200, unreadOnly: false,
   layout: 'magazine', density: 'comfort', sort: 'newest', group: 'none',
 };
@@ -1855,18 +1855,22 @@ async function loadFeedAny(file) {
 }
 
 async function selectFeed(file) {
+  const gen = ++STATE.navGen;
   STATE.current = file;
   STATE.folder = null;
+  STATE.open = null;
   applyView();
   STATE.limit = 200;
   const news = document.getElementById('news');
   if (!STATE.feeds[file]) news.innerHTML = '<div class="loader" role="status">Loading…</div>';
   try { await loadFeedAny(file); } catch (e) {
+    if (gen !== STATE.navGen) return;
     renderTree();
     news.innerHTML = '<div class="error" role="alert">Could not load this feed. ' +
       h(e.message || '') + '<br>Pick another feed, or refresh to try again.</div>';
     return;
   }
+  if (gen !== STATE.navGen) return;
   // Rebuild the tree rather than toggling .active by hand: only now is the real
   // unread count of this feed known, and the tree draws the current feed as
   // active from STATE.current itself. Without this the sidebar keeps the count
@@ -1900,14 +1904,20 @@ async function loadMany(files) {
 }
 
 async function selectFolder(name) {
+  const gen = ++STATE.navGen;
   STATE.folder = name;
   STATE.current = null;
+  // A folder is an aggregate of its feeds, not a filter over the last
+  // virtual section: Starred/Today must not leak into it.
+  STATE.section = 'newsfeed';
+  STATE.open = null;
   STATE.limit = 200;
   renderTree();
   const news = document.getElementById('news');
   news.innerHTML = '<div class="loader" role="status">Loading…</div>';
   const group = (STATE.toc || []).find(g => g.folder === name);
   await loadMany(group ? group.feeds.map(f => f.file) : []);
+  if (gen !== STATE.navGen) return;
   renderTree();
   renderNews();
   if (window.matchMedia('(max-width: 640px)').matches) {
@@ -1916,9 +1926,11 @@ async function selectFolder(name) {
 }
 
 async function selectSection(id) {
+  const gen = ++STATE.navGen;
   STATE.section = id;
   STATE.current = null;
   STATE.folder = null;
+  STATE.open = null;
   applyView();
   STATE.limit = 200;
   renderTree();
@@ -1931,6 +1943,7 @@ async function selectSection(id) {
     files = allFeedMetas().map(f => f.file);
   }
   await loadMany(files);
+  if (gen !== STATE.navGen) return;
   renderTree();
   renderNews();
 }
@@ -1953,8 +1966,10 @@ function currentItems() {
       const feed = STATE.feeds[meta.file];
       if (!feed) continue;
       for (const it of feedItems(feed)) {
-        if (STATE.section === 'today' && !(it.date || '').startsWith(todayStr)) continue;
-        if (STATE.section === 'starred' && !isStarred(feed.file, it)) continue;
+        if (!STATE.folder && STATE.section === 'today' &&
+            !(it.date || '').startsWith(todayStr)) continue;
+        if (!STATE.folder && STATE.section === 'starred' &&
+            !isStarred(feed.file, it)) continue;
         entries.push({ feed, it });
       }
     }
@@ -1968,7 +1983,7 @@ function currentItems() {
         ? (a.it.date || '').localeCompare(b.it.date || '')
         : (b.it.date || '').localeCompare(a.it.date || '')));
   }
-  if (STATE.mode === 'unread' && STATE.section !== 'starred') {
+  if (STATE.mode === 'unread' && (STATE.folder || STATE.section !== 'starred')) {
     entries = entries.filter(e => !e.it.read);
   }
   const q = STATE.query.toLowerCase();
@@ -2246,6 +2261,7 @@ function safeDescHtml(html) {
     }
   });
   const DROP_ATTRS = new Set([
+    'class',
     'srcdoc', 'formaction', 'ping', 'background', 'manifest', 'codebase',
     'classid', 'archive', 'usemap', 'longdesc', 'dynsrc', 'lowsrc',
     'autoplay', 'contenteditable', 'accesskey', 'autofocus', 'tabindex',
@@ -2282,6 +2298,12 @@ function safeDescHtml(html) {
       const name = attr.name.toLowerCase();
       const value = attr.value;
       let drop = name.startsWith('on') || DROP_ATTRS.has(name);
+      // Article classes can invoke reader UI classes; only the
+      // pipeline's own generated markers survive.
+      if (name === 'class' && el.tagName === 'P' &&
+          ['feed-links', 'feed-meta', 'feed-synopsis'].includes(value.trim())) {
+        drop = false;
+      }
       if (!drop && (name === 'href' || name === 'cite' ||
                     name === 'data-href' || name === 'data-url')) {
         drop = !linkOk(value);
@@ -2780,16 +2802,20 @@ document.addEventListener('keydown', (e) => {
   const tag = (e.target.tagName || '').toLowerCase();
   const typing = tag === 'input' || tag === 'select' || tag === 'textarea' || e.target.isContentEditable;
   if (e.key === 'Escape') {
-    const help = document.getElementById('help-dialog');
-    if (help && help.open) { help.close(); return; }
+    const openDlg = document.querySelector('dialog[open]');
+    if (openDlg) { openDlg.close(); return; }
     if (typing) { e.target.blur(); return; }
     closePanel();
     return;
   }
+  if (typing) return;
+  // A modal dialog owns the keyboard; reader shortcuts must not leak
+  // through it (Escape above is the one exception).
+  if (document.querySelector('dialog[open]')) return;
   if (e.ctrlKey && (e.key === 'm' || e.key === 'M')) {
     e.preventDefault(); markRange('above'); return;
   }
-  if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
   const key = e.key;
   if (Date.now() < gPendingUntil) {
     gPendingUntil = 0;
@@ -2820,7 +2846,7 @@ document.addEventListener('keydown', (e) => {
   else if (key === 'j' || key === 'n') { e.preventDefault(); moveSelection(1); }
   else if (key === 'k' || key === 'p') { e.preventDefault(); moveSelection(-1); }
   else if (key === ' ') {
-    if (e.target.closest && e.target.closest('button, a')) return;
+    if (e.target.closest && e.target.closest('button, a, .art')) return;
     e.preventDefault();
     if (!moveSelection(e.shiftKey ? -1 : 1) && !e.shiftKey) advanceToNextFeed();
   }
@@ -3029,7 +3055,13 @@ async function boot(reload) {
     STATE.toc = await ADAPTER.toc();
     // Before rendering: a regenerated feed's items are all unread again.
     const reset = syncReadState(STATE.toc.flatMap(g => g.feeds));
-    if (reload) STATE.feeds = {};
+    if (reload) {
+      STATE.feeds = {};
+      // Bodies live in the adapter's XML cache (static build); without
+      // clearing it Refresh re-served the previous generation's bodies.
+      if (ADAPTER._xmlCache) ADAPTER._xmlCache = {};
+      STATE.open = null;
+    }
     renderTree();
     if (!allFeedMetas().length) {
       news.innerHTML = '<div class="empty" role="status">No feeds found.' +
@@ -3190,6 +3222,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Local Inoreader-style feed reader")
     parser.add_argument("port", nargs="?", type=int, default=8080)
     parser.add_argument("--no-browser", action="store_true", help="Do not open a browser tab")
+    parser.add_argument(
+        "--host", default="127.0.0.1",
+        help="Bind address (default loopback; the reader is unauthenticated, "
+             "so only widen this on a trusted network)",
+    )
     args = parser.parse_args()
 
     if not any(FEEDS_DIR.glob("*.xml")):
@@ -3197,7 +3234,7 @@ def main() -> int:
         print(f"    PYTHONPATH=. python3 {REPO_ROOT / 'scripts' / 'generate_feeds.py'}")
         return 1
 
-    server = ThreadingHTTPServer(("0.0.0.0", args.port), Handler)
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
     url = f"http://localhost:{args.port}/reader"
     print(f"\nServing feed reader at {url}")
     print("Press Ctrl+C to stop.\n")
