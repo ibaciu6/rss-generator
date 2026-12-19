@@ -20,6 +20,7 @@ sites:
     url: "https://gabrielursan.ro/"
     method: "rss"
     category: "blogs"
+    kind: "article"
     item_selector: "//item"
     title_selector: "./title"
     link_selector: "./link"
@@ -28,6 +29,7 @@ sites:
     url: "https://showrss.info/"
     method: "rss"
     category: "torrents"
+    kind: "series"
     item_selector: "//item"
     title_selector: "./title"
     link_selector: "./link"
@@ -36,6 +38,7 @@ sites:
     url: "https://retired.example/"
     method: "rss"
     category: "blogs"
+    kind: "article"
     item_selector: "//item"
     title_selector: "./title"
     link_selector: "./link"
@@ -95,7 +98,6 @@ def fake_repo(tmp_path, monkeypatch):
     monkeypatch.setattr(rf, "REPO_ROOT", root)
     monkeypatch.setattr(rf, "FEEDS_DIR", root / "feeds")
     monkeypatch.setattr(rf, "CONFIG_FILE", root / "config" / "sites.yaml")
-    monkeypatch.setattr(rf, "CACHE_FILE", root / "data" / "cache.json")
     monkeypatch.setattr(rf, "cli_main", fake_cli)
     monkeypatch.setattr(rf, "enrich_main", fake_enrich)
     monkeypatch.setattr(rf, "fix_main", fake_fix)

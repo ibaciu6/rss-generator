@@ -9,31 +9,13 @@ from urllib.parse import urlparse
 
 import yaml
 
-FetchMethod = Literal["http", "httpx", "cloudscraper", "playwright", "rss"]
+# Category -> module profile lives in core/profiles.py, the single
+# registry every stage resolves through (see its docstring for the
+# resolution order). An unknown category is a config error there, not
+# a silent streaming fallback.
+from core.profiles import KINDS, ResolvedProfile, resolve_profile
 
-# Category -> enrichment mode, the single routing table. It lives here (not
-# in scripts/enrich_feeds.py) because generation also needs it: whether a
-# feed's article bodies are carried forward from the previous published
-# copy depends on the mode enrichment will run. An unknown category falls
-# back to "streaming" at the call sites, so a newly added site keeps the
-# enrichment it had before per-category routing existed rather than
-# silently losing it. Every category in config/sites.yaml must appear here
-# (agent-guide gotcha 5); a test enforces that.
-CATEGORY_ENRICHMENT_MODES: dict[str, str] = {
-    "movies": "streaming",
-    "episodes": "streaming",
-    "series": "streaming",
-    "cinema": "streaming",
-    "torrents": "streaming",
-    "releases": "streaming",
-    "blogs": "article",
-    "news": "article",
-    "cyber": "article",
-    "tech": "article",
-    "education": "article",
-    "economy": "article",
-    "local": "article",
-}
+FetchMethod = Literal["http", "httpx", "cloudscraper", "playwright", "rss"]
 
 # Where an article feed's body comes from (the `body:` config key):
 #   "article"    fetch each new/changed article page and extract it
@@ -65,8 +47,14 @@ class SiteConfig:
     date_selector: str | None = None
     feed_file: str = "feed.xml"
     category: str | None = None
-    # Content type of the feed: "movie" or "series". Drives TV-only enrichments
-    # such as the EpGuides link. When unset, a per-item title heuristic is used.
+    # Reader/index grouping. None = the category profile's folder, which
+    # preserves the historical grouping exactly; set it to move a feed
+    # between folders without touching its modules.
+    folder: str | None = None
+    # Content type of the feed: "movie", "series", "article" or
+    # "release". Required in sites.yaml (load_config enforces it);
+    # drives TV-only enrichments such as the EpGuides link. A direct
+    # SiteConfig() caller may omit it and gets the category default.
     kind: str | None = None
     fallback_urls: list[str] = field(default_factory=list)
     blocked_content_markers: list[str] = field(default_factory=list)
@@ -149,8 +137,8 @@ class SiteConfig:
     # Defaults to "api_key" (TMDB style). Set to "token" for TVmaze personal feeds.
     api_key_param: str = "api_key"
 
-    # Per-site override of the enrichment mode chosen from the site's category
-    # by scripts/enrich_feeds.py. None means "use the category default".
+    # Per-site profile override of the enrichment mode chosen from the
+    # site's category profile (core/profiles.py). None = category default.
     # - "streaming": TMDb poster lookup, IMDb links, trailer links, EpGuides
     # - "article": Full article content extraction with ad removal
     # - "none": No additional enrichment
@@ -184,12 +172,12 @@ class SiteConfig:
     # Ordered list of streaming embed server ids to add to each item in this feed.
     # None = use per-category default (all-confirmed-working for torrents/releases,
     # none for other categories). [] = disable entirely for this feed.
-    # Known ids: cinesrc, vidsrc, vidsrc_buzz, vidlink, vembed, vidnest, vidfast
+    # Known ids: see scripts/enrichers/player_servers.py PLAYER_SERVERS.
     # See scripts/enrichers/player_servers.py PLAYER_SERVERS.
     player_servers: tuple[str, ...] | None = None
     # Ordered content modules to apply to each item, e.g.
-    # ``[air-date, poster, play]``. None = derive from `kind`/`category` (see
-    # scripts/enrichers/content_modules.default_modules). [] = run none.
+    # ``[air-date, poster, play]``. None = the category profile's modules
+    # (core/profiles.py). [] = run none.
     # Known modules: air-date, poster, play, trailer, imdb, tmdb, epguides.
     content_modules: tuple[str, ...] | None = None
     # Ordered post-processing steps for the fix stage, e.g.
@@ -232,40 +220,48 @@ class SiteConfig:
         return "excerpt" if self.excerpt_only else "article"
 
     @property
-    def enrichment_mode(self) -> str:
-        """The enrichment mode this site runs (override, else category)."""
-        if self.enhance_mode:
-            return self.enhance_mode
-        return CATEGORY_ENRICHMENT_MODES.get(self.category or "", "streaming")
+    def profile(self) -> ResolvedProfile:
+        """This site's modules, resolved once (core/profiles.py).
 
-    @property
-    def enabled_content_modules(self) -> tuple[str, ...]:
-        """The content modules this feed runs, with defaults filled in.
-
-        Imported lazily so ``core`` does not depend on the enrichers package at
-        module load; the registry is the single source of truth for the names
-        and for the kind/category defaults.
+        Per-site override > category profile > capability default >
+        global default. Raises ValueError on an unknown category, so a
+        typo fails at load instead of silently streaming.
         """
-        from scripts.enrichers.content_modules import resolve_modules
-
-        return resolve_modules(
-            self.content_modules,
-            kind=self.kind,
+        return resolve_profile(
             category=self.category,
+            kind=self.kind,
+            folder=self.folder,
             enhance_mode=self.enhance_mode,
+            body=self.resolved_body,
+            content_modules=self.content_modules,
+            postprocess=self.postprocess,
             player_servers=self.player_servers,
         )
 
     @property
+    def enrichment_mode(self) -> str:
+        """The enrichment mode this site runs (override, else profile)."""
+        return self.profile.enrich_mode
+
+    @property
+    def resolved_kind(self) -> str:
+        """The effective kind (explicit, else the category default)."""
+        return self.profile.kind
+
+    @property
+    def resolved_folder(self) -> str:
+        """The reader/index folder (explicit, else the profile's)."""
+        return self.profile.folder
+
+    @property
+    def enabled_content_modules(self) -> tuple[str, ...]:
+        """The content modules this feed runs, defaults filled in."""
+        return self.profile.content_modules
+
+    @property
     def enabled_postprocess_steps(self) -> tuple[str, ...]:
-        """The fix-stage steps this feed runs, with the all-steps default filled in.
-
-        Imported lazily so ``core`` does not depend on the enrichers package at
-        module load; the registry is the single source of truth for the names.
-        """
-        from scripts.enrichers.postprocess_steps import resolve_steps
-
-        return resolve_steps(self.postprocess)
+        """The fix-stage steps this feed runs, defaults filled in."""
+        return self.profile.postprocess
 
     def __post_init__(self):
         """Validate configuration after initialization."""
@@ -325,8 +321,25 @@ class SiteConfig:
         ):
             raise ValueError(f"Invalid language format: {self.language}. Expected format like 'en' or 'ro'")
 
-        if self.kind is not None and self.kind not in {"movie", "series"}:
-            raise ValueError(f"kind must be None, 'movie', or 'series', got: {self.kind}")
+        if self.kind is not None and self.kind not in KINDS:
+            raise ValueError(
+                f"kind must be one of {', '.join(KINDS)}, got: {self.kind}"
+            )
+
+        # Category selects the module profile; unknown = config error.
+        # Resolving here fails the load, not the hourly run. A direct
+        # caller may omit category (unit fixtures do); load_config
+        # requires it, and any profile access then raises.
+        if self.category is not None:
+            _ = self.profile
+
+        # Duplicate removal/ad entries are dead config (the second run
+        # of a delete-only module is a no-op); fold them away so the
+        # published behaviour and the config say the same thing.
+        object.__setattr__(self, "removals", list(dict.fromkeys(self.removals)))
+        object.__setattr__(
+            self, "ad_selectors", list(dict.fromkeys(self.ad_selectors))
+        )
 
         _KNOWN_JSON_PARSERS = {"tvmaze_schedule", "ical"}
         if self.json_parser is not None and self.json_parser not in _KNOWN_JSON_PARSERS:
@@ -564,7 +577,6 @@ def load_config(path: Path) -> Config:
 
     accepted_keys = {field.name for field in fields(SiteConfig)} | {
         "required_content_markers",
-        "detail_url_transform",
     }
     sites: list[SiteConfig] = []
     feed_files: set[str] = set()
@@ -576,6 +588,15 @@ def load_config(path: Path) -> Config:
         if unknown_keys:
             unknown = ", ".join(sorted(map(str, unknown_keys)))
             raise ValueError(f"Unknown configuration key(s) for site {name!r}: {unknown}")
+        # kind and category are the two required axes (folder defaults
+        # from the category profile). Missing either used to mean
+        # "guess streaming"; now it is a config error naming the site.
+        for required in ("category", "kind"):
+            if not cfg.get(required):
+                raise ValueError(
+                    f"Site {name!r} is missing required {required!r} "
+                    "(see core/profiles.py for the known values)"
+                )
         site = SiteConfig(
                 name=name,
                 url=str(cfg["url"]),
@@ -589,6 +610,7 @@ def load_config(path: Path) -> Config:
                 date_selector=cfg.get("date_selector"),
                 feed_file=str(cfg.get("feed_file", f"{name}.xml")),
                 category=cfg.get("category"),
+                folder=cfg.get("folder"),
                 kind=cfg.get("kind"),
                 fallback_urls=[str(url) for url in cfg.get("fallback_urls", [])],
                 blocked_content_markers=[

@@ -12,8 +12,10 @@ type it accepts, the TV episode encoding style, and a guard tag used for
 idempotent re-runs.  :func:`build_player_link` assembles an HTML anchor string
 from a server id + metadata.
 
-Servers that share a backend (e.g. VidNest ≈ VidLink) are listed separately so
-that per-feed toggling works independently.
+Servers that share a backend are listed separately so that per-feed
+toggling works independently. (vidnest was removed 2026-12-19: dead
+since 2026-10, 404. The player page list is still its own copy --
+single-sourcing the two registries is Phase 4.)
 
 Supported / confirmed working (2026-10-24; extended 2026-10-26 via HAR
 analysis; popup sweep 2026-11-11 — every server but medmedia03 and cdnm.ink
@@ -26,7 +28,6 @@ dropped 2026-12-11 after its domain stopped resolving):
   vidsrc_buzz   vidsrc.buzz       — TMDB only; S/E as path segments  (ads, multi-sub)
   vidlink       vidlink.pro       — TMDB only; S/E as path segments  (ads; 1080p, good for new titles)
   vembed        vsembed.ru        — TMDB only; S/E as path segments  (ads, reliable-ish)
-  vidnest       vidnest.fun       — TMDB only; S/E as path segments  (ads) [NOTE: appears dead as of 2026-10, 404]
   vidfast       vidfast.vc        — TMDB only; S/E as path segments  (ads)
   2embed        2embed.cc         — TMDB only; S/E as path segments  (ads)
   flicky        flicky.host       — TMDB only; S/E as path segments; episode-only TV, no series page  (popup-free)
@@ -341,13 +342,6 @@ PLAYER_SERVERS: dict[str, PlayerServer] = {
         id_type="tmdb",
     ),
 
-    "vidnest": PlayerServer(
-        guard="VidNest</b>",
-        label="VidNest",
-        movie_url="https://vidnest.fun/movie/{tmdb}?autoplay=1",
-        tv_url="https://vidnest.fun/tv/{tmdb}/{season}/{episode}?autoplay=1",
-        id_type="tmdb",
-    ),
 
     "vidfast": PlayerServer(
         guard="VidFast</b>",

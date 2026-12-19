@@ -672,3 +672,48 @@ def test_parse_ical_invalid_content():
     with pytest.raises(ParserError):
         Parser().parse_ical("not valid ical content at all")
 
+
+
+class TestSourcePreservation:
+    """Author/image/categories the source states are carried, not dropped."""
+
+    RSS = """<?xml version="1.0"?>
+    <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"
+         xmlns:media="http://search.yahoo.com/mrss/"><channel>
+    <item><title>Post</title><link>https://example.com/p</link>
+      <description>Excerpt without an image.</description>
+      <dc:creator>Jane Doe</dc:creator>
+      <category>Security</category><category>security</category>
+      <category>  Threat   Intel </category>
+      <media:thumbnail url="https://example.com/lead.jpg"/>
+    </item></channel></rss>"""
+
+    def test_rss_categories_author_and_media_image_survive(self):
+        (item,) = Parser().parse_rss_items(self.RSS)
+        assert item.author == "Jane Doe"
+        assert item.categories == ["Security", "Threat Intel"]
+        assert '<img src="https://example.com/lead.jpg">' in (item.description or "")
+
+    def test_body_image_is_not_duplicated_by_media_thumbnail(self):
+        rss = self.RSS.replace(
+            "Excerpt without an image.",
+            '&lt;img src="https://example.com/in-body.jpg"&gt; text',
+        )
+        (item,) = Parser().parse_rss_items(rss)
+        assert "in-body.jpg" in (item.description or "")
+        assert "lead.jpg" not in (item.description or "")
+
+    def test_non_http_media_image_is_not_carried(self):
+        rss = self.RSS.replace("https://example.com/lead.jpg", "javascript:alert(1)")
+        (item,) = Parser().parse_rss_items(rss)
+        assert "<img" not in (item.description or "")
+
+    def test_atom_categories_survive(self):
+        atom = """<?xml version="1.0"?>
+        <feed xmlns="http://www.w3.org/2005/Atom">
+        <entry><title>Post</title><link href="https://example.com/p"/>
+          <id>https://example.com/p</id><summary>Excerpt</summary>
+          <category term="tech" label="Technology"/><category term="ai"/>
+        </entry></feed>"""
+        (item,) = Parser().parse_rss_items(atom)
+        assert item.categories == ["Technology", "ai"]

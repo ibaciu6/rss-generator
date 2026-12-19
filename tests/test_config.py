@@ -27,6 +27,8 @@ sites:
     link_selector: ".//h2/a/@href"
     description_selector: ".//p/text()"
     feed_file: "sitefilme.xml"
+    category: "blogs"
+    kind: "article"
     fallback_urls:
       - "https://www.sitefilme.com/"
     blocked_final_hosts:
@@ -73,6 +75,8 @@ sites:
     title_selector: ".//a/text()"
     link_selector: ".//a/@href"
     feed_file: "uindex.xml"
+    category: "blogs"
+    kind: "article"
 """
     cfg_path = tmp_path / "sites.yaml"
     cfg_path.write_text(base, encoding="utf-8")
@@ -92,6 +96,8 @@ sites:
     title_selector: ""
     link_selector: ""
     feed_file: "tvmaze.xml"
+    category: "blogs"
+    kind: "article"
     json_parser: "ical"
 """
     cfg_path = tmp_path / "sites.yaml"
@@ -111,6 +117,8 @@ sites:
     url: "https://www.ghacks.net/feed/"
     method: "rss"
     feed_file: "ghacks.xml"
+    category: "blogs"
+    kind: "article"
 """
     cfg_path = tmp_path / "sites.yaml"
     cfg_path.write_text(base, encoding="utf-8")
@@ -130,6 +138,8 @@ sites:
     item_selector: "//a"
     title_selector: "text()"
     link_selector: "@href"
+    category: "blogs"
+    kind: "article"
     required_content_marker_groups:
       - ["a", "b"]
       - ["c"]
@@ -152,6 +162,8 @@ sites:
     item_selector: "//tr"
     title_selector: ".//a/text()"
     link_selector: ".//a/@href"
+    category: "blogs"
+    kind: "article"
 """,
         encoding="utf-8",
     )
@@ -171,6 +183,7 @@ sites:
     method: "rss"
     feed_file: "scenereleases.xml"
     category: "torrents"
+    kind: "series"
     language: "en"
     max_items: 25
 """,
@@ -197,6 +210,8 @@ sites:
     item_selector: "//article"
     title_selector: ".//h2/text()"
     link_selector: ".//a/@href"
+    category: "blogs"
+    kind: "article"
 """,
         encoding="utf-8",
     )
@@ -216,6 +231,8 @@ sites:
     item_selector: "//article"
     title_selector: ".//h2/text()"
     link_selector: ".//a/@href"
+    category: "blogs"
+    kind: "article"
     max_itemz: 24
 """,
         encoding="utf-8",
@@ -237,6 +254,8 @@ sites:
     title_selector: ".//h2/text()"
     link_selector: ".//a/@href"
     feed_file: "shared.xml"
+    category: "blogs"
+    kind: "article"
   second:
     url: "https://second.example/"
     method: "http"
@@ -244,6 +263,8 @@ sites:
     title_selector: ".//h2/text()"
     link_selector: ".//a/@href"
     feed_file: "shared.xml"
+    category: "blogs"
+    kind: "article"
 """,
         encoding="utf-8",
     )
@@ -253,7 +274,6 @@ sites:
 
 
 def test_production_sites_yaml_has_trailer_and_imdb_without_quoted_youtube_query() -> None:
-    from scripts.enrich_feeds import _resolve_mode
 
     cfg = load_config(Path("config/sites.yaml"))
     for site in cfg.sites:
@@ -271,10 +291,7 @@ def test_production_sites_yaml_has_trailer_and_imdb_without_quoted_youtube_query
             # so generation reads the site excerpt and the article enricher
             # fetches the body. Either way a selector-less site must be one the
             # enricher covers, never an oversight.
-            assert _resolve_mode(site.category, site.enhance_mode) in (
-                "streaming",
-                "article",
-            ), site.name
+            assert site.profile.enrich_mode in ("streaming", "article"), site.name
             continue
         assert "youtube.com/results" in blob, site.name
         assert "imdb.com/find" in blob, site.name
@@ -698,6 +715,7 @@ sites:
     title_selector: ".//h2/text()"
     link_selector: ".//a/@href"
     category: "movies"
+    kind: "movie"
     content_modules: [poster, play]
 """,
         encoding="utf-8",
@@ -742,6 +760,8 @@ def test_postprocess_absent_runs_every_step() -> None:
         item_selector="//article",
         title_selector=".//h2/text()",
         link_selector=".//a/@href",
+        category="blogs",
+        kind="article",
     )
     assert site.postprocess is None
     assert site.enabled_postprocess_steps == (
@@ -764,6 +784,8 @@ def test_postprocess_empty_list_runs_nothing() -> None:
         item_selector="//article",
         title_selector=".//h2/text()",
         link_selector=".//a/@href",
+        category="blogs",
+        kind="article",
         postprocess=[],
     )
     assert site.postprocess == ()
@@ -778,6 +800,8 @@ def test_postprocess_normalizes_to_run_order() -> None:
         item_selector="//article",
         title_selector=".//h2/text()",
         link_selector=".//a/@href",
+        category="blogs",
+        kind="article",
         postprocess=["layout", "images"],
     )
     assert site.enabled_postprocess_steps == ("images", "layout")
@@ -807,6 +831,8 @@ sites:
     item_selector: "//article"
     title_selector: ".//h2/text()"
     link_selector: ".//a/@href"
+    category: "blogs"
+    kind: "article"
     postprocess: [images, layout]
 """,
         encoding="utf-8",
@@ -962,6 +988,8 @@ class TestDuplicateKeysAreRejected:
             "    url: https://example.com/\n"
             "    feed_file: a.xml\n"
             "    method: rss\n"
+            "    category: blogs\n"
+            "    kind: article\n"
             "    removals:\n"
             "    - cosmetic-filters\n"
             "    max_items: 5\n",

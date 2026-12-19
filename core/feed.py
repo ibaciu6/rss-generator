@@ -772,11 +772,6 @@ POSTER_IMG_STYLE = (
     "object-fit:contain;display:block;border-radius:4px;"
 )
 
-# Cinema showtime cards are denser (many rows with time grids), so their posters
-# pin to a smaller column than regular movie/series posters.
-POSTER_IMG_WIDTH_CINEMA = 150
-
-
 def poster_style_for(width: int) -> str:
     """Poster <img> style for a given width, keeping the 2:3 max-height ratio."""
     return (
@@ -786,10 +781,8 @@ def poster_style_for(width: int) -> str:
     )
 
 
-def poster_width_for_category(category: str | None) -> int:
-    if (category or "").strip().lower() == "cinema":
-        return POSTER_IMG_WIDTH_CINEMA
-    return POSTER_IMG_WIDTH
+# Poster width is a profile property (core/profiles.py poster_width);
+# generation receives it explicitly instead of re-reading the category.
 
 # Generation no longer produces a placeholder feed -- a site that cannot be
 # built has its feed file deleted (invariant 20). The suffix is still recognised
@@ -1291,6 +1284,7 @@ def generate_rss(
     language: str = "en",
     pub_date_policy: str = "source",
     body_mode: str | None = None,
+    poster_width: int = POSTER_IMG_WIDTH,
 ) -> None:
     """
     Generate RSS 2.0 feed into `feeds/`.
@@ -1416,7 +1410,6 @@ def generate_rss(
             )
             fe.content(carried_body, type="html")
         elif item.description:
-            poster_width = poster_width_for_category(category)
             desc = _normalize_description_html(item.description, poster_width)
             # Append air date as a new line inside the description body, so feeds
             # that surface the date in <pubDate> also surface it in the item body.

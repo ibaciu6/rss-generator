@@ -284,6 +284,7 @@ sites:
     # with `kind: movie`, "Time.2021.S03.…" hit the film index, got rejected
     # by the title guard, and the series was never enriched.
     category: releases
+    kind: release
     language: en
     max_items: 25
     keep_titles: true
@@ -378,6 +379,7 @@ sites:
     method: rss
     feed_file: securityaffairs.xml
     category: cyber
+    kind: article
     # Source feed syndicates full text (measured 2026-12-19):
     # article fetch off, body comes from the feed itself.
     body: syndicated
@@ -396,6 +398,7 @@ sites:
     method: rss
     feed_file: doublepulsar.xml
     category: cyber
+    kind: article
     language: en
     max_items: 30
     # Source feed already carries full text (measured 2026-12-19);
@@ -408,12 +411,7 @@ sites:
     display_name: HackRead
     url: https://www.hackread.com/feed/
     method: rss
-    item_selector: //div[contains(@class, "post-item")] | //article[contains(@class,
-      "post")]
-    title_selector: normalize-space(.//h2/a/text() | .//h3/a/text() | .//h1/a/text())
-    link_selector: normalize-space(.//h2/a/@href | .//h3/a/@href | .//h1/a/@href)
     detail_article_selector: .entry-content
-    detail_method: http
     ad_selectors:
     - .sharedaddy
     - .sd-sharing
@@ -431,9 +429,7 @@ sites:
     - .entry-tags
     - .tags
     - .cat-links
-    - .entry-tags
     - .tagcloud
-    - .sharedaddy
     - .addtoany
     - .social-share
     - .share-buttons
@@ -445,23 +441,19 @@ sites:
     - .post-share
     - .social-sharing
     - .social-buttons
-    - .share-buttons
     - .newsletter-signup
     - .email-signup
     - .subscription-form
     - .popup-modal
     - .popup-container
-    - .related-posts
     - .similar-posts
     - .more-posts
     - .you-may-like
     - .related-content
-    - .similar-posts
     - .also-like
     - .comment-section
     - .comments
     - '#comments'
-    - .comment-section
     - .comment-outer
     - .comment-respond
     - .breadcrumbs
@@ -492,8 +484,6 @@ sites:
     - .amp-ad
     - .amp-auto-ads
     - .amp-ad-container
-    - .ad-sense
-    - .ad-slot
     - .wp-block-button
     - .wp-block-button__link
     - .btn
@@ -521,17 +511,16 @@ sites:
     - emoji-images
     - related-posts
     - social-share
-    - head-meta
     - blank-embeds
     - the-tags
     - post-navigation
     - promo-footer
     - author-box
     - theme-icons
-    - blank-embeds
     - subscribe-forms
     feed_file: hackread.xml
     category: cyber
+    kind: article
     language: en
     max_items: 30
   hackingpassion:
@@ -540,6 +529,7 @@ sites:
     method: rss
     feed_file: hackingpassion.xml
     category: cyber
+    kind: article
     language: en
     removals:
     - cosmetic-filters
@@ -565,6 +555,7 @@ sites:
     method: rss
     feed_file: krebs-on-security.xml
     category: cyber
+    kind: article
     body: syndicated
     language: en
     removals:
@@ -578,6 +569,7 @@ sites:
     method: rss
     feed_file: malwarebytes-unpacked.xml
     category: cyber
+    kind: article
     body: syndicated
     language: en
     max_items: 30
@@ -591,6 +583,7 @@ sites:
     method: rss
     feed_file: naked-security.xml
     category: cyber
+    kind: article
     language: en
     max_items: 30
     detail_article_selector: .rich-text-wrapper
@@ -607,6 +600,7 @@ sites:
     method: rss
     feed_file: securelist.xml
     category: cyber
+    kind: article
     body: syndicated
     language: en
     max_items: 30
@@ -641,6 +635,7 @@ sites:
     method: rss
     feed_file: rapid7-cybersecurity-blog.xml
     category: cyber
+    kind: article
     body: syndicated
     language: en
     max_items: 30
@@ -666,6 +661,7 @@ sites:
     method: rss
     feed_file: schneier-on-security.xml
     category: cyber
+    kind: article
     language: en
     removals:
     - cosmetic-filters
@@ -686,6 +682,7 @@ sites:
     method: rss
     feed_file: thehackernews.xml
     category: cyber
+    kind: article
     language: en
     max_items: 30
     fallback_urls:
@@ -701,6 +698,7 @@ sites:
     method: rss
     feed_file: the-register-security.xml
     category: cyber
+    kind: article
     body: syndicated
     language: en
     max_items: 30
@@ -719,13 +717,13 @@ sites:
     - article.column
     removals:
     - cosmetic-filters
-    detail_method: http
   computerblog:
     display_name: ComputerBlog
     url: https://www.computerblog.ro/feed
     method: rss
     feed_file: computerblog.xml
     category: tech
+    kind: article
     language: ro
     max_items: 30
     removals:
@@ -739,6 +737,7 @@ sites:
     method: rss
     feed_file: digital-citizen.xml
     category: tech
+    kind: article
     language: ro
     max_items: 30
     detail_article_selector: .single-content
@@ -757,6 +756,7 @@ sites:
     method: rss
     feed_file: torrentfreak.xml
     category: tech
+    kind: article
     body: syndicated
     language: en
     max_items: 30
@@ -772,6 +772,7 @@ sites:
     method: rss
     feed_file: ghacks.xml
     category: tech
+    kind: article
     language: en
     max_items: 30
     # Source feed already carries full text (measured 2026-12-19);
@@ -787,6 +788,7 @@ sites:
     method: rss
     feed_file: apador-ch.xml
     category: news
+    kind: article
     language: ro
     removals:
     - cosmetic-filters
@@ -799,6 +801,7 @@ sites:
     method: rss
     feed_file: pressone.xml
     category: news
+    kind: article
     language: ro
     max_items: 30
     detail_article_selector: article
@@ -842,6 +845,7 @@ sites:
     method: rss
     feed_file: recorder.xml
     category: news
+    kind: article
     language: ro
     max_items: 30
     detail_article_selector: .single-content-content
@@ -856,6 +860,7 @@ sites:
     method: rss
     feed_file: snoop.xml
     category: news
+    kind: article
     body: syndicated
     language: ro
     max_items: 30
@@ -881,6 +886,7 @@ sites:
     method: rss
     feed_file: vedem-just.xml
     category: news
+    kind: article
     language: ro
     max_items: 30
     removals:
@@ -902,6 +908,7 @@ sites:
     method: rss
     feed_file: start-up.xml
     category: economy
+    kind: article
     language: ro
     max_items: 20
     # Article pages 403 the CI address (bot wall, measured 2026-12-17);
@@ -935,8 +942,6 @@ sites:
     - .social-share
     - .comments
     - .related-posts
-    - .small-bold-title
-    - .text-center.small-bold-title
     - .container .ideal-width h6
   amar-de-zi:
     display_name: Amar de Zi
@@ -944,6 +949,7 @@ sites:
     method: rss
     feed_file: amar-de-zi.xml
     category: blogs
+    kind: article
     body: syndicated
     language: ro
     max_items: 20
@@ -956,6 +962,7 @@ sites:
     method: rss
     feed_file: gabriel-ursan.xml
     category: blogs
+    kind: article
     language: ro
     max_items: 20
     fallback_urls:
@@ -989,6 +996,7 @@ sites:
     method: rss
     feed_file: manafu.xml
     category: blogs
+    kind: article
     body: syndicated
     language: ro
     max_items: 20
@@ -1012,6 +1020,7 @@ sites:
     method: rss
     feed_file: printesa-urbana.xml
     category: blogs
+    kind: article
     language: ro
     max_items: 20
     detail_article_selector: .entry-content
@@ -1028,6 +1037,7 @@ sites:
     method: rss
     feed_file: hoinaru.xml
     category: blogs
+    kind: article
     language: ro
     max_items: 20
     detail_article_selector: div.w-post-elm.post_content
@@ -1049,6 +1059,7 @@ sites:
     method: rss
     feed_file: mihai-vasilescu.xml
     category: blogs
+    kind: article
     language: ro
     max_items: 20
     detail_article_selector: .post-content
@@ -1067,6 +1078,7 @@ sites:
     method: rss
     feed_file: nwradu.xml
     category: blogs
+    kind: article
     body: syndicated
     language: ro
     max_items: 20
@@ -1083,6 +1095,7 @@ sites:
     method: rss
     feed_file: razvanbb.xml
     category: blogs
+    kind: article
     language: ro
     max_items: 20
     detail_article_selector: .post-content
@@ -1099,6 +1112,7 @@ sites:
     method: rss
     feed_file: revoblog.xml
     category: blogs
+    kind: article
     language: ro
     max_items: 20
     detail_article_selector: .entry-content
@@ -1114,6 +1128,7 @@ sites:
     method: rss
     feed_file: b365.xml
     category: local
+    kind: article
     language: ro
     max_items: 30
     fallback_urls:
@@ -1127,6 +1142,7 @@ sites:
     method: rss
     feed_file: buletin-de-bucuresti.xml
     category: local
+    kind: article
     language: ro
     max_items: 30
     removals:
@@ -1153,6 +1169,7 @@ sites:
     method: rss
     feed_file: edupedu.xml
     category: education
+    kind: article
     body: syndicated
     language: ro
     max_items: 30
@@ -1168,6 +1185,7 @@ sites:
     method: rss
     feed_file: ministerul-educatiei.xml
     category: education
+    kind: article
     language: ro
     max_items: 30
     removals:
@@ -1314,13 +1332,6 @@ sites:
     json_link_base: https://atlantic.st/title
     json_poster_field: poster_path
     json_date_field: release_date
-    description_selector: concat('<img src="', normalize-space(concat('https://image.tmdb.org/t/p/w500',
-      .//json_poster)), '" style="max-width:300px;max-height:450px;width:auto;height:auto;object-fit:contain;display:block;border-radius:4px;">',
-      '<br><a href="https://www.youtube.com/results?search_query=', encode-for-uri(normalize-space(.//json_title)),
-      '+preview%7Cpromo%7Ctrailer+-fake+-fan&sp=EgIYAQ%253D%253D" target="_blank"
-      rel="noopener noreferrer"><b style="color:#6600cc;">Trailer</b></a><br>', '<a
-      href="https://www.imdb.com/find?q=', encode-for-uri(normalize-space(.//json_title)),
-      '&s=tt" target="_blank" rel="noopener noreferrer"><b style="color:#6600cc;">IMDb</b></a>')
 
   cinejoy-movies:
     display_name: Cinejoy Movies

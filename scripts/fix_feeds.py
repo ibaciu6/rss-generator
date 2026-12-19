@@ -12,19 +12,17 @@ from html import escape, unescape
 from pathlib import Path
 from urllib.parse import unquote
 
-import yaml
-
 from core.config import load_config, resolve_feed_files
 from core.feed import (
     downscale_image_src,
     feed_xml_error,
     finalise_item,
     poster_style_for,
-    poster_width_for_category,
     sanitise_article_html,
     strip_xml_illegal_chars,
     write_feed_tree,
 )
+from core.profiles import ResolvedProfile
 from scripts.enrichers.content_modules import compose_description
 from scripts.enrichers.postprocess_steps import step_enabled
 
@@ -35,33 +33,9 @@ NEXT_IMAGE_RE = re.compile(r'/_next/image\?url=([^&"\' >]+)')
 STREAM_PREFIX_RE = re.compile(r'^\s*Stream\s+', re.IGNORECASE)
 DUBLAT_IN_ROMANA_RE = re.compile(r'\s+dublat\s*în\s*română\s*$', re.IGNORECASE)
 
-# Happy Cinema glues its presentation flags onto the movie title with underscores
-# ("Răzbunătorii: Sfârșitul jocului_SUB_3D", "Resident Evil_UCRAINIANA
-# /Обитель зла"). The information is not lost by removing it -- the description's
-# "Formate:" field already carries the same data ("3d, SUB (ro)"), so the title
-# was the redundant copy plus a stray original-language title.
-#
-# Anchored on a run of *known* flag tokens so it cannot bite a title that merely
-# contains an underscore ("snake_case_identifier in a tech post"), and a trailing
-# (YYYY) is captured and put back so fix_title_year still sees it.
-FORMAT_FLAGS_RE = re.compile(
-    r'[\s_]+(?:2D|3D|DUBLAT|DUB|SUB|UCRAINIANA)'
-    r'(?:[\s_]+(?:2D|3D|DUBLAT|DUB|SUB|UCRAINIANA))*'
-    r'(?:\s*/\s*.*?)?'
-    r'(\s*\(\d{4}\))?\s*$',
-    re.IGNORECASE,
-)
-YEAR_AT_END_RE = re.compile(r'\b(\d{4})\s*$')
-YEAR_IN_URL_RE = re.compile(r'-(\d{4})-')
-
-FIXES = {
-    "next_image": True,
-    "year_format": True,
-    "stream_prefix": {"hydrahd-movies.xml"},
-    "year_from_url": {"hydrahd-movies.xml"},
-    "dublat_in_romana": {"deseneledublate-desene.xml"},
-    "format_flags": {"happy-cinema-colosseum.xml", "happy-cinema-vitantis.xml"},
-}
+# Feeds whose titles carry a "Stream " prefix the reader should not see.
+STREAM_PREFIX_FEEDS = {"hydrahd-movies.xml"}
+YEAR_AT_END_RE = re.compile(r"\b(\d{4})\s*$")
 
 def fix_next_image_url(url: str) -> str:
     m = NEXT_IMAGE_RE.search(url)
@@ -77,84 +51,37 @@ IMG_WIDTH_RE = re.compile(r'\s(width="[^"]*")')
 IMG_SRC_RE = re.compile(r'\ssrc="[^"]*"')
 
 
-def _category_by_feed_file() -> dict[str, str]:
-    """Map feed_file -> category so re-normalization keeps per-category poster sizes."""
-    try:
-        data = yaml.safe_load(SITES_CONFIG.read_text(encoding="utf-8"))
-    except Exception:
-        return {}
-    return {
-        feed_file: (site.get("category") or "")
-        for site in (data.get("sites") or {}).values()
-        if (feed_file := site.get("feed_file"))
-    }
+def _site_maps() -> tuple[
+    dict[str, ResolvedProfile],
+    dict[str, tuple[str, ...]],
+    dict[str, tuple[str, ...]],
+    dict[str, tuple[str, ...]],
+]:
+    """Per-feed profile/removals/modules/steps, resolved once from config.
 
-
-FEED_CATEGORIES = _category_by_feed_file()
-
-
-def _removals_by_feed_file() -> dict[str, tuple[str, ...]]:
-    """Map feed_file -> the site's configured chrome-removal modules.
-
-    Only sites that list ``removals:`` appear here, which in practice means the
-    article-mode feeds. Streaming feeds have none and are never touched.
-    """
-    try:
-        data = yaml.safe_load(SITES_CONFIG.read_text(encoding="utf-8"))
-    except Exception:
-        return {}
-    out: dict[str, tuple[str, ...]] = {}
-    for site in (data.get("sites") or {}).values():
-        feed_file = site.get("feed_file")
-        mods = site.get("removals") or []
-        if feed_file and mods:
-            out[feed_file] = tuple(mods)
-    return out
-
-
-FEED_REMOVALS = _removals_by_feed_file()
-
-
-def _content_modules_by_feed_file() -> dict[str, tuple[str, ...]]:
-    """Map feed_file -> the site's resolved content modules.
-
-    Resolved through ``SiteConfig`` so an absent ``content_modules:`` key keeps
-    the kind/category defaults while an explicit ``[]`` really means "run no
-    modules". Only feeds named in the config get an entry: an unknown file in
-    ``feeds/`` is left exactly as it is rather than guessed at.
+    Only feeds named in the config get an entry: an unknown file in
+    ``feeds/`` keeps the historical defaults (poster-pinned, every
+    postprocess step) rather than being guessed at.
     """
     try:
         config = load_config(SITES_CONFIG)
     except Exception:
-        return {}
-    return {
-        site.feed_file: site.enabled_content_modules
-        for site in config.sites
-    }
+        return {}, {}, {}, {}
+    profiles: dict[str, ResolvedProfile] = {}
+    removals: dict[str, tuple[str, ...]] = {}
+    modules: dict[str, tuple[str, ...]] = {}
+    steps: dict[str, tuple[str, ...]] = {}
+    for site in config.sites:
+        profile = site.profile
+        profiles[site.feed_file] = profile
+        if site.removals:
+            removals[site.feed_file] = tuple(site.removals)
+        modules[site.feed_file] = profile.content_modules
+        steps[site.feed_file] = profile.postprocess
+    return profiles, removals, modules, steps
 
 
-FEED_CONTENT_MODULES = _content_modules_by_feed_file()
-
-
-def _postprocess_by_feed_file() -> dict[str, tuple[str, ...]]:
-    """Map feed_file -> the fix-stage steps the site enables.
-
-    Resolved through ``SiteConfig`` so an absent ``postprocess:`` key means
-    "every step" while an explicit ``[]`` really means "run none". Only feeds
-    named in the config get an entry; an unknown file in ``feeds/`` keeps the
-    full pass list rather than being guessed at.
-    """
-    try:
-        config = load_config(SITES_CONFIG)
-    except Exception:
-        return {}
-    return {
-        site.feed_file: site.enabled_postprocess_steps
-        for site in config.sites
-    }
-
-
-FEED_POSTPROCESS = _postprocess_by_feed_file()
+FEED_PROFILES, FEED_REMOVALS, FEED_CONTENT_MODULES, FEED_POSTPROCESS = _site_maps()
 
 
 def strip_configured_chrome(desc: str, removals: tuple[str, ...]) -> str:
@@ -197,27 +124,16 @@ def strip_label_fields(desc: str, feed_name: str) -> str:
     )
     return pattern.sub("", desc)
 
-# Categories whose images really are posters, where a fixed width is the point
-# and the reader shows them as uniform cards. Article feeds are the other case:
-# their images are illustrations, and clamping every one of them to the poster
-# width left a 300px photo stranded in a 534px column with 234px of dead space
-# beside it (measured on securelist, on every article illustration). The reader's
-# own `max-width: 100%` already scales them sensibly.
-_POSTER_CATEGORIES = frozenset(
-    {"cinema", "episodes", "movies", "releases", "torrents"}
-)
-
-
 def _is_poster_feed(feed_name: str) -> bool:
     """Whether this feed's images should be pinned to the poster width.
 
-    An unknown feed name keeps the old pinned behaviour rather than silently
-    switching to article sizing: a site added today is more likely a poster feed
-    than not, and a surprise in either direction is worse than the status quo.
+    The profile decides (core/profiles.py ``poster_feed``): poster
+    feeds show uniform cards, article illustrations keep their own
+    sizing. An unknown feed name keeps the old pinned behaviour rather
+    than silently switching to article sizing.
     """
-    if not feed_name or feed_name not in FEED_CATEGORIES:
-        return True
-    return (FEED_CATEGORIES.get(feed_name) or "").strip().lower() in _POSTER_CATEGORIES
+    profile = FEED_PROFILES.get(feed_name)
+    return True if profile is None else profile.poster_feed
 
 
 def fix_poster_style(desc: str, feed_name: str = "") -> str:
@@ -229,7 +145,8 @@ def fix_poster_style(desc: str, feed_name: str = "") -> str:
     illustrations to a size chosen for movie cards.
     """
     poster_feed = _is_poster_feed(feed_name)
-    width = poster_width_for_category(FEED_CATEGORIES.get(feed_name, ""))
+    profile = FEED_PROFILES.get(feed_name)
+    width = profile.poster_width if profile is not None else 300
     if poster_feed:
         poster_style = f'style="{poster_style_for(width)}" width="{width}" loading="lazy"'
     else:
@@ -559,15 +476,8 @@ def fix_title(
         return title
 
     t = title
-    if feed_name in FIXES.get("stream_prefix", set()):
+    if feed_name in STREAM_PREFIX_FEEDS:
         t = STREAM_PREFIX_RE.sub("", t).strip()
-    if feed_name in FIXES.get("dublat_in_romana", set()):
-        t = DUBLAT_IN_ROMANA_RE.sub("", t).strip()
-    if feed_name in FIXES.get("format_flags", set()):
-        # Put a captured trailing (YYYY) back before continuing.
-        m = FORMAT_FLAGS_RE.search(t)
-        if m:
-            t = (t[: m.start()] + (m.group(1) or "")).strip()
     t = fix_title_year(t)
     return add_year_from_url(t, link)
 

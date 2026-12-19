@@ -120,7 +120,7 @@ def _write_feed(path, title: str, description: str) -> None:
     ET.ElementTree(root).write(path, encoding="UTF-8", xml_declaration=True)
 
 
-def _process(path, feed_category: str = "streaming"):
+def _process(path, torrent_links: bool = False):
     info = MovieInfo(
         poster_url="https://image.tmdb.org/t/p/w342/x.jpg",
         title="The Show",
@@ -138,7 +138,7 @@ def _process(path, feed_category: str = "streaming"):
         patch.object(se, "_fallback_lookup", return_value=None),
     ):
         return se.process_feed(
-            path, epguides_mapping={}, is_series_feed=True, feed_category=feed_category
+            path, epguides_mapping={}, is_series_feed=True, torrent_links=torrent_links
         )
 
 
@@ -332,7 +332,7 @@ class TestUnresolvableItem:
                     path,
                     epguides_mapping={},
                     is_series_feed=True,
-                    feed_category="streaming",
+                    torrent_links=False,
                 )
 
         unresolvable(feed)
@@ -383,13 +383,13 @@ class TestTorrentFeedConvergence:
             "The Show S02E03",
             '<img src="https://image.tmdb.org/t/p/w342/x.jpg">',
         )
-        _process(feed, feed_category="torrents")
+        _process(feed, torrent_links=True)
 
         with (
             patch.object(se, "tv_lookup", return_value=None) as lookup,
             patch.object(se, "search_tv", return_value=None) as search,
         ):
-            changed, _stats = _process(feed, feed_category="torrents")
+            changed, _stats = _process(feed, torrent_links=True)
 
         assert not changed
         lookup.assert_not_called()

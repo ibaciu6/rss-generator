@@ -119,8 +119,8 @@ def test_generate_rss_enforces_poster_img_bounds_and_tmdb_size(tmp_path: Path) -
     assert "object-fit:contain" in item_desc
 
 
-def test_generate_rss_cinema_posts_smaller_posters(tmp_path: Path) -> None:
-    """Cinema showtime cards keep shorter posters than the default movie feeds."""
+def test_generate_rss_profile_poster_width_posts_smaller_posters(tmp_path: Path) -> None:
+    """A profile poster_width below the default pins a narrower column."""
     desc = '<img src="https://image.tmdb.org/t/p/w780/foo.jpg" width="800">'
     out = tmp_path / "cinema.xml"
     generate_rss(
@@ -134,8 +134,9 @@ def test_generate_rss_cinema_posts_smaller_posters(tmp_path: Path) -> None:
         ],
         site_name="cinema",
         site_url="https://example.com/",
-        category="cinema",
+        category="movies",
         output_path=out,
+        poster_width=150,
     )
     item_desc = out.read_text(encoding="utf-8")
     assert "width:150px" in item_desc
@@ -168,8 +169,9 @@ def test_generate_rss_downscales_cinemagia_webservice_poster(tmp_path: Path) -> 
         ],
         site_name="cinema",
         site_url="https://example.com/",
-        category="cinema",
+        category="movies",
         output_path=out,
+        poster_width=150,
     )
     item_desc = out.read_text(encoding="utf-8")
     assert "width=150" in item_desc

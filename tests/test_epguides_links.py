@@ -403,7 +403,7 @@ class TestOneLinkPerItem:
                 epguides_mapping=mapping,
                 epguides_misses={},
                 is_series_feed=True,
-                feed_category="streaming",
+                torrent_links=False,
             )
 
     def _description(self, path: Path) -> str:

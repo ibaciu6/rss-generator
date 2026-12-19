@@ -10,8 +10,6 @@ from core.feed import generate_rss
 from scraper.parser import ParsedItem
 from scripts import pages_gate
 from scripts.generate_index import (
-    _CATEGORY_GROUP_ALIASES,
-    _CATEGORY_SECTIONS,
     _COLUMN_WIDTHS,
     _MEASURED_COLUMN_NEEDS,
     _TABLE_MIN_WIDTH,
@@ -46,6 +44,7 @@ sites:
     link_selector: ".//a/@href"
     feed_file: "example-ok.xml"
     category: "episodes"
+    kind: "series"
   example-fail:
     url: "https://fail.example.com/"
     method: "http"
@@ -53,6 +52,8 @@ sites:
     title_selector: ".//h2/text()"
     link_selector: ".//a/@href"
     feed_file: "example-fail.xml"
+    category: "blogs"
+    kind: "article"
   example-missing:
     url: "https://missing.example.com/"
     method: "http"
@@ -60,6 +61,8 @@ sites:
     title_selector: ".//h2/text()"
     link_selector: ".//a/@href"
     feed_file: "example-missing.xml"
+    category: "blogs"
+    kind: "article"
   example-movie:
     url: "https://movie.example.com/"
     method: "http"
@@ -68,6 +71,7 @@ sites:
     link_selector: ".//a/@href"
     feed_file: "example-movie.xml"
     category: "movies"
+    kind: "movie"
   example-release:
     url: "https://release.example.com/"
     method: "http"
@@ -76,6 +80,7 @@ sites:
     link_selector: ".//a/@href"
     feed_file: "example-release.xml"
     category: "releases"
+    kind: "release"
   example-other:
     url: "https://other.example.com/"
     method: "http"
@@ -83,7 +88,8 @@ sites:
     title_selector: ".//h2/text()"
     link_selector: ".//a/@href"
     feed_file: "example-other.xml"
-    category: "other"
+    category: "blogs"
+    kind: "article"
   example-cinema:
     url: "https://cinema.example.com/"
     method: "http"
@@ -91,7 +97,8 @@ sites:
     title_selector: ".//h2/text()"
     link_selector: ".//a/@href"
     feed_file: "example-cinema.xml"
-    category: "cinema"
+    category: "movies"
+    kind: "movie"
 """,
         encoding="utf-8",
     )
@@ -156,8 +163,7 @@ sites:
     assert "<h2 class='section-title'>Movies</h2>" in html
     assert "<h2 class='section-title'>Episodes</h2>" in html
     assert "<h2 class='section-title'>Torrents</h2>" in html
-    assert "<h2 class='section-title'>Cinema</h2>" in html
-    assert "<h2 class='section-title'>Other</h2>" in html
+    assert "<h2 class='section-title'>Blogs</h2>" in html
     assert "feeds/example-movie.xml" in html
     assert "feeds/example-ok.xml" in html
     assert "feeds/example-other.xml" in html
@@ -190,9 +196,8 @@ sites:
     assert "example-release.xml" in opml
     assert 'title="Movies"' in opml
     assert "example-movie.xml" in opml
-    assert 'title="Other"' in opml
+    assert 'title="Blogs"' in opml
     assert "example-other.xml" in opml
-    assert 'title="Cinema"' in opml
     assert "example-cinema.xml" in opml
     assert 'title="Releases"' not in opml
 
@@ -213,18 +218,21 @@ def test_a_section_with_no_live_feeds_is_omitted_entirely(tmp_path: Path) -> Non
         "    method: rss\n"
         "    feed_file: live.xml\n"
         "    category: movies\n"
+        "    kind: movie\n"
         "  deadone:\n"
         "    display_name: Dead One\n"
         "    url: https://dead1.example/\n"
         "    method: rss\n"
         "    feed_file: deadone.xml\n"
-        "    category: cinema\n"
+        "    category: series\n"
+        "    kind: series\n"
         "  deadtwo:\n"
         "    display_name: Dead Two\n"
         "    url: https://dead2.example/\n"
         "    method: rss\n"
         "    feed_file: deadtwo.xml\n"
-        "    category: cinema\n",
+        "    category: series\n"
+        "    kind: series\n",
         encoding="utf-8",
     )
     generate_rss(
@@ -246,9 +254,9 @@ def test_a_section_with_no_live_feeds_is_omitted_entirely(tmp_path: Path) -> Non
     html = output_file.read_text(encoding="utf-8")
 
     assert "<h2 class='section-title'>Movies</h2>" in html
-    # All feeds are shown, even dead ones. The Cinema section renders with its
+    # All feeds are shown, even dead ones. The Series section renders with its
     # unavailable members rather than being omitted.
-    assert "Cinema" in html
+    assert "Series" in html
     assert "Dead One" in html
     assert "Dead Two" in html
     assert "Unavailable" in html
@@ -443,12 +451,14 @@ class TestSiteLabelShortening:
             "    method: rss\n"
             "    feed_file: loud.xml\n"
             "    category: cyber\n"
+            "    kind: article\n"
             "  quiet:\n"
             "    display_name: B365\n"
             "    url: https://b365.example/\n"
             "    method: rss\n"
             "    feed_file: quiet.xml\n"
-            "    category: cyber\n",
+            "    category: cyber\n"
+            "    kind: article\n",
             encoding="utf-8",
         )
         for feed_file in ("loud.xml", "quiet.xml"):
@@ -496,7 +506,8 @@ class TestSiteLabelShortening:
             "    url: https://securelist.example/\n"
             "    method: rss\n"
             "    feed_file: loud.xml\n"
-            "    category: cyber\n",
+            "    category: cyber\n"
+            "    kind: article\n",
             encoding="utf-8",
         )
         generate_rss(
@@ -570,6 +581,7 @@ class TestSectionGrid:
                         "method": "rss",
                         "feed_file": f"{slug}.xml",
                         "category": category,
+                        "kind": "article",
                     }
                     for slug, display, category in rows
                 }
@@ -599,7 +611,7 @@ class TestSectionGrid:
             tmp_path,
             [
                 ("movies-one", "A", "movies"),
-                ("cinema-one", "Cinema City Afi Cotroceni", "cinema"),
+                ("cinema-one", "Cinema City Afi Cotroceni", "series"),
                 ("cyber-one", "Securelist - Information about Viruses, Hackers and Spam", "cyber"),
             ],
         )
@@ -708,14 +720,12 @@ class TestShippedLabels:
     def _shipped_labels() -> dict[str, str]:
         from core.config import load_config
 
-        titles = {category: title for category, title, _folder in _CATEGORY_SECTIONS}
         config = load_config(CONFIG_FILE)
         labels: dict[str, str] = {}
         for site in config.sites:
             if not site.enabled:
                 continue
-            category = _CATEGORY_GROUP_ALIASES.get(site.category, site.category)
-            title = titles.get(category, "")
+            title = site.profile.index_title
             full = _site_display_name(site, title)
             label = _short_display_name(full)
             labels[full] = label if label and any(ch.isalnum() for ch in label) else full
@@ -759,7 +769,8 @@ class TestTheIndexIsGated:
             "    url: https://gated.example/\n"
             "    method: rss\n"
             "    feed_file: gated.xml\n"
-            "    category: movies\n",
+            "    category: movies\n"
+            "    kind: movie\n",
             encoding="utf-8",
         )
         generate_rss(
@@ -829,12 +840,14 @@ class TestIndexAccessibilityAndMissingFeeds:
             "    method: rss\n"
             "    feed_file: live.xml\n"
             "    category: movies\n"
+            "    kind: movie\n"
             "  ghost:\n"
             "    display_name: Ghost Site\n"
             "    url: https://ghost.example/\n"
             "    method: rss\n"
             "    feed_file: ghost.xml\n"
-            "    category: movies\n",
+            "    category: movies\n"
+            "    kind: movie\n",
             encoding="utf-8",
         )
         generate_rss(

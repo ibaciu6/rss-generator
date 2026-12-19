@@ -163,7 +163,7 @@ GitHub Actions (cron @:19 hourly)
        ├─ Fetcher (http → cloudscraper → Playwright fallback)
        ├─ Parser (elementpath XPath 2.0 → lxml XPath 1.0)
        │   └─ category_selector — extract page‑level category classes
-       ├─ DedupStore (URL‑based dedup, 500 URLs/site cap)
+       ├─ Module profiles (category/kind/folder, resolved once)
        ├─ Feed writer (feedgen — RSS 2.0)
        ├─ _fetch_extra_pages — multi‑page pagination
        └─ _filter_items — blocked_categories + title_filter_patterns
@@ -196,7 +196,9 @@ GitHub Actions (cron @:19 hourly)
 | `link_selector` | Yes* | XPath for item link (relative to item) |
 | `feed_file` | No | Output filename (default: `{name}.xml`) |
 | `enabled` | No | `false` skips the site during generation while keeping its config (default: `true`). Use it to park duplicate or fallback feeds. Disabled sites are excluded from `index.html`/`feeds.opml` and from enrichment, and `--site <name>` reports them as unmatched. |
-| `category` | No | Feed category (`movies`, `episodes`, `torrents`, `cinema`, `releases`, `blogs`, `news`, `cyber`, `tech`, `education`, `economy`, `local`). Determines enrichment mode. |
+| `category` | Yes | Profile selector (`movies`, `episodes`, `series`, `torrents`, `releases`, `blogs`, `news`, `cyber`, `tech`, `education`, `economy`, `local`); unknown values are a config error. See `core/profiles.py`. |
+| `kind` | Yes | `movie`, `series`, `article` or `release` — what the items are, independent of category. |
+| `folder` | No | Reader/index grouping; defaults from the category profile. |
 | `kind` | No | Content type: `movie` or `series`. When `series`, items route to TMDb TV search and receive EpGuides links. If unset, title-based heuristics (SxxEyy markers) are used. |
 | `language` | No | Language code (`ro` or `en`, default: `ro`) |
 | `max_items` | No | Maximum items per feed |
@@ -207,7 +209,7 @@ GitHub Actions (cron @:19 hourly)
 | `removals` | No | Named chrome-removal modules applied to article bodies (e.g. `comments`, `head-meta`, `blank-embeds`). The catalogue is in [`docs/agent-guide.md`](docs/agent-guide.md). |
 | `excerpt_only` | No | Article enrichment keeps the site's excerpt and never fetches article pages (default: `false`). For hosts that 403 the CI address on every article URL (currently `doublepulsar`, `ghacks`, `start-up`); bypassed automatically when `RSS_GENERATOR_PROXY_URL` is set. |
 | `keep_titles` | No | Publish titles exactly as scraped — no TMDb title replacement and no appended year (default: `false`). Use it for torrent feeds whose names already carry the year and release tags. |
-| `player_servers` | No | Ordered list of streaming embed server ids for this feed. A feed publishes only the single ▶ **Play** link into the `player/` page (season/episode, `epguides` slug and a year‑folded `title` travel in its query string); the page keeps its own server list and renders one iframe button per server, so this option no longer changes feed output — it is kept for `scripts/e2e_player_servers.py`, which exercises each server against a live TMDb key. `None` (default) = per‑category default (cinesrc + vidsrc + vidlink + 2embed + medmedia03 + vidapi for torrents/releases, none for other categories); `[]` = disabled, currently equivalent to the default for what reaches the feed. Known ids: `cinesrc`, `vidsrc`, `vidsrc_buzz`, `vidlink`, `vembed`, `vidnest`, `vidfast`, `2embed`, `medmedia03`, `vidapi`. See `scripts/enrichers/player_servers.py`. |
+| `player_servers` | No | Ordered list of streaming embed server ids for this feed. A feed publishes only the single ▶ **Play** link into the `player/` page (season/episode, `epguides` slug and a year‑folded `title` travel in its query string); the page keeps its own server list and renders one iframe button per server, so this option no longer changes feed output — it is kept for `scripts/e2e_player_servers.py`, which exercises each server against a live TMDb key. `None` (default) = per‑category default (cinesrc + vidsrc + vidlink + 2embed + medmedia03 + vidapi for torrents/releases, none for other categories); `[]` = disabled, currently equivalent to the default for what reaches the feed. Known ids: `cinesrc`, `vidsrc`, `vidsrc_buzz`, `vidlink`, `vembed`, `vidfast`, `2embed`, `medmedia03`, `vidapi`. See `scripts/enrichers/player_servers.py`. |
 
 \*Required for `http`, `cloudscraper`, and `playwright` methods. Native RSS/Atom feeds (`method: rss`) don't need XPath selectors.
 
@@ -215,7 +217,7 @@ GitHub Actions (cron @:19 hourly)
 
 | Source Category | Enrichment Mode | Description |
 |-----------------|-----------------|-------------|
-| `movies`, `episodes`, `cinema`, `torrents`, `releases` | `streaming` | TMDb posters, years, IMDb links, trailer links, EpGuides |
+| `movies`, `episodes`, `series`, `torrents`, `releases` | `streaming` | TMDb posters, years, IMDb links, trailer links, EpGuides |
 | `blogs`, `news`, `cyber`, `tech`, `education`, `economy`, `local` | `article` | Full article content extraction with ad removal |
 | any | `none` | No enrichment (pass through) |
 

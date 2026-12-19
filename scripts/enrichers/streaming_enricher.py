@@ -956,7 +956,13 @@ def _attach_epguides_link(
 
 
 def _feed_kinds() -> dict[str, str]:
-    """Map feed filename → site config ``kind`` ("movie"/"series") when declared."""
+    """Map feed filename → ``kind`` for movie/series feeds.
+
+    Article/release kinds are omitted on purpose: the caller maps
+    movie->False / series->True and anything else keeps the per-item
+    heuristic, exactly as an undeclared kind did before kind became
+    required for every site.
+    """
     try:
         from core.config import load_config  # local import: module may run standalone
     except ImportError:
@@ -967,22 +973,11 @@ def _feed_kinds() -> dict[str, str]:
         return {}
 
     config = load_config(config_path)
-    return {site.feed_file: site.kind for site in config.sites if site.kind}
-
-
-def _feed_categories() -> dict[str, str]:
-    """Map feed filename → site config ``category`` when declared."""
-    try:
-        from core.config import load_config  # local import: module may run standalone
-    except ImportError:
-        return {}
-
-    config_path = REPO_ROOT / "config" / "sites.yaml"
-    if not config_path.exists():
-        return {}
-
-    config = load_config(config_path)
-    return {site.feed_file: site.category for site in config.sites if site.category}
+    return {
+        site.feed_file: site.kind
+        for site in config.sites
+        if site.kind in ("movie", "series")
+    }
 
 
 def _host_of(url: str) -> str:
@@ -2133,7 +2128,7 @@ def process_feed(
     epguides_mapping: dict[str, str] | None = None,
     epguides_misses: dict | None = None,
     is_series_feed: bool | None = None,
-    feed_category: str | None = None,
+    torrent_links: bool | None = None,
     keep_titles: bool = False,
     player_servers: tuple[str, ...] | None = None,
     content_modules: tuple[str, ...] | None = None,
@@ -2155,8 +2150,8 @@ def process_feed(
     reader wants.
 
     ``player_servers`` controls which streaming embed links are appended to each
-    item. ``None`` applies the per-category default (cinesrc + vidsrc + vidlink
-    for torrents/releases; none for other categories). ``[]`` disables player links
+    item. ``None`` applies the profile default (the torrent server set
+    when ``torrent_links``; none otherwise). ``[]`` disables player links
     for this feed regardless of category. A tuple of server ids overrides the default.
 
     ``content_modules`` is the feed's resolved module list. Each bit is written
@@ -2177,15 +2172,16 @@ def process_feed(
     # skipped for every item - the documented default has to actually load it.
     if epguides_mapping is None:
         epguides_mapping = _epguides_map()
-    # Determine if this is a torrent/release feed that should get player links
-    is_torrent_feed = False
-    if feed_category:
-        is_torrent_feed = feed_category in ("torrents", "releases")
-    else:
-        # Fallback: check common names
+    # Per-server player anchors are a profile property
+    # (core/profiles.py torrent_links: torrents/releases categories).
+    # None is the direct-caller fallback: guess from the file name.
+    if torrent_links is None:
         fname = path.name.lower()
-        if "torrent" in fname or "scene" in fname or "release" in fname or "uindex" in fname:
-            is_torrent_feed = True
+        is_torrent_feed = any(
+            token in fname for token in ("torrent", "scene", "release", "uindex")
+        )
+    else:
+        is_torrent_feed = torrent_links
     # Resolve the effective player server list:
     # None → per-category default; [] → disable entirely; explicit tuple → override
     if player_servers is None:

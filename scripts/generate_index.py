@@ -30,30 +30,10 @@ OUTPUT_OPML = REPO_ROOT / "feeds.opml"
 GITHUB_PAGES_FEED_BASE = "https://raw.githubusercontent.com/ibaciu6/rss-generator/main"
 INOREADER_FEED_PREFIX = "https://www.inoreader.com/search/feeds/"
 
-# Ordered (category, section title, OPML folder) for known categories. Unknown
-# categories render at the end, humanized, so new feeds surface without code edits.
-_CATEGORY_SECTIONS: tuple[tuple[str, str, str], ...] = (
-    ("movies", "Movies", "Movies"),
-    ("episodes", "Episodes", "Episodes"),
-    ("cinema", "Cinema", "Cinema"),
-    ("torrents", "Torrents", "Torrents"),
-    ("cyber", "Cyber Security", "Cyber"),
-    ("tech", "Tech", "Tech"),
-    ("news", "News", "News"),
-    ("economy", "Economy", "Economy"),
-    ("blogs", "Blogs", "Blogs"),
-    ("local", "Local", "Local"),
-    ("education", "Education", "Education"),
-    ("other", "Other", "Other"),
-)
-
-# Categories folded into another group's section and OPML folder.
-_CATEGORY_GROUP_ALIASES = {
-    "updates": "episodes",
-    "releases": "torrents",
-}
-
-_KNOWN_CATEGORIES = frozenset(cat for cat, _, _ in _CATEGORY_SECTIONS)
+# Section order/titles/OPML folders come from the category profiles
+# (core/profiles.py): index_order, index_title, index_folder, with
+# releases folding into the Torrents group and series after the ordered
+# sections -- exactly the grouping published before the registry.
 
 # Column widths as percentages, shared by every section table. The tables are
 # `table-layout: fixed`, so these percentages -- not the content -- decide each
@@ -400,42 +380,30 @@ def generate_index(
     _write_opml(sections, output_opml)
 
 
-def _category_key(site: SiteConfig) -> str:
-    """Feeds without a category land in the Other section; aliases fold into a group."""
-    category = (site.category or "other").strip().lower()
-    return _CATEGORY_GROUP_ALIASES.get(category, category)
+def _section_key(site: SiteConfig) -> tuple[int, str, str, str]:
+    """(sort order, group, section title, OPML folder) for one site.
 
-
-def _humanize_category(category: str) -> str:
-    return " ".join(word.capitalize() for word in category.replace("-", " ").split())
+    A per-site ``folder:`` override moves the feed to that section
+    (sorted after the profile sections); otherwise the category
+    profile's index fields decide, preserving the historical grouping.
+    """
+    if site.folder:
+        return (100, site.folder, site.folder, site.folder)
+    profile = site.profile
+    order = profile.index_order if profile.index_order is not None else 50
+    return (order, profile.index_group, profile.index_title, profile.index_folder)
 
 
 def _group_sections(feeds: list[FeedInfo]) -> list[tuple[str, str, list[FeedInfo]]]:
-    """Split feeds into ordered (title, OPML folder, feeds) sections.
-
-    Known categories follow the canonical order/titles above; anything else is
-    grouped under a humanized name appended in sorted order.
-    """
-    by_category: dict[str, list[FeedInfo]] = {}
+    """Split feeds into ordered (title, OPML folder, feeds) sections."""
+    groups: dict[tuple[int, str, str, str], list[FeedInfo]] = {}
     for feed in feeds:
-        by_category.setdefault(_category_key(feed.site), []).append(feed)
-
-    extras = sorted(c for c in by_category if c not in _KNOWN_CATEGORIES)
-    ordered: list[tuple[str, str, list[FeedInfo]]] = []
-    seen: set[str] = set()
-    for cat in [c for c, _, _ in _CATEGORY_SECTIONS] + extras:
-        if cat in seen:
-            continue
-        seen.add(cat)
-        if cat in by_category:
-            if cat in _KNOWN_CATEGORIES:
-                title = next(t for c, t, _ in _CATEGORY_SECTIONS if c == cat)
-                folder = next(f for c, _, f in _CATEGORY_SECTIONS if c == cat)
-            else:
-                title = _humanize_category(cat)
-                folder = title.replace(' ', '-')
-            ordered.append((title, folder, by_category[cat]))
-    return ordered
+        groups.setdefault(_section_key(feed.site), []).append(feed)
+    return [
+        (title, folder, groups[key])
+        for key in sorted(groups)
+        for _order, _group, title, folder in [key]
+    ]
 
 
 def _write_opml(

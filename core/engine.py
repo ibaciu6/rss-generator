@@ -14,7 +14,6 @@ from urllib.parse import urlencode, urljoin, urlparse
 import anyio
 
 from core.config import Config, SiteConfig
-from core.dedup import DedupStore
 from core.feed import generate_rss
 from core.logging_utils import get_logger
 from scraper.fetcher import Fetcher
@@ -147,12 +146,10 @@ class GenerationEngine:
     def __init__(
         self,
         config: Config,
-        cache_path: Path,
         feeds_dir: Path,
         only_sites: Sequence[str] | None = None,
     ) -> None:
         self._config = config
-        self._cache_path = cache_path
         self._feeds_dir = feeds_dir
         self._only_sites = set(only_sites) if only_sites else None
         self._parser = Parser()
@@ -214,11 +211,10 @@ class GenerationEngine:
             total_configured=len(self._config.sites),
             max_concurrent=MAX_CONCURRENT_SITES,
         )
-        dedup = DedupStore.load(self._cache_path)
         fetcher = Fetcher()
         by_name: dict[str, SiteResult] = {}
         try:
-            results = await self._run_pass(enabled_sites, fetcher, dedup)
+            results = await self._run_pass(enabled_sites, fetcher)
 
             failed = {r.site: r.detail for r in results if r.kind == "failed"}
             if failed:
@@ -235,7 +231,7 @@ class GenerationEngine:
                 )
                 await anyio.sleep(RETRY_PASS_DELAY_SECONDS)
                 failed_sites = [s for s in enabled_sites if s.name in failed]
-                retry_results = await self._run_pass(failed_sites, fetcher, dedup)
+                retry_results = await self._run_pass(failed_sites, fetcher)
                 # Keep first-pass successes; overlay retry outcomes.
                 by_name = {r.site: r for r in results}
                 by_name.update({r.site: r for r in retry_results})
@@ -290,7 +286,6 @@ class GenerationEngine:
                 self._drop_failed_feed(site, result.detail, event="site.error")
         finally:
             await fetcher.close()
-            dedup.save()
             if by_name:
                 self._log_run_summary(enabled_sites, by_name)
             logger.info("engine.done")
@@ -299,7 +294,6 @@ class GenerationEngine:
         self,
         sites: Sequence[SiteConfig],
         fetcher: Fetcher,
-        dedup: DedupStore,
     ) -> list[SiteResult]:
         """Generate every site once, returning one result per site."""
         if not sites:
@@ -320,7 +314,6 @@ class GenerationEngine:
                     self._process_site_with_delay,
                     site,
                     fetcher,
-                    dedup,
                     stagger_delay,
                     semaphore,
                     results,
@@ -331,7 +324,6 @@ class GenerationEngine:
         self,
         site: SiteConfig,
         fetcher: Fetcher,
-        dedup: DedupStore,
         delay: float,
         semaphore: anyio.Semaphore,
         results: list[SiteResult],
@@ -343,7 +335,7 @@ class GenerationEngine:
         result: SiteResult
         async with semaphore:
             with anyio.move_on_after(SITE_TIMEOUT_SECONDS) as cancel_scope:
-                result = await self._process_site(site, fetcher, dedup)
+                result = await self._process_site(site, fetcher)
             if cancel_scope.cancelled_caught:
                 result = SiteResult(
                     site=site.name,
@@ -358,7 +350,7 @@ class GenerationEngine:
         results.append(result)
 
     async def _process_site(
-        self, site: SiteConfig, fetcher: Fetcher, dedup: DedupStore
+        self, site: SiteConfig, fetcher: Fetcher
     ) -> SiteResult:
         """Generate one site's feed.
 
@@ -412,9 +404,6 @@ class GenerationEngine:
                     ),
                 )
 
-            # Record seen URLs for dedup; feed contains all items from this run.
-            list(dedup.filter_new(site.name, [item.link for item in items]))
-
             output_path = self._feeds_dir / site.feed_file
             generate_rss(
                 items,
@@ -423,22 +412,19 @@ class GenerationEngine:
                 source_url=site.source_link(),
                 category=site.category,
                 output_path=output_path,
-                content_modules=site.enabled_content_modules,
+                content_modules=site.profile.content_modules,
                 language=site.language,
                 # Streaming/torrent items are dated by release/air date or
                 # not at all; pubDate must mean "appeared in this feed".
                 pub_date_policy=(
-                    "first-seen"
-                    if site.kind == "series"
-                    or (site.category or "").strip().lower()
-                    in {"movies", "episodes", "series", "cinema", "torrents", "releases"}
-                    else "source"
+                    "first-seen" if site.profile.first_seen_pubdate else "source"
                 ),
+                poster_width=site.profile.poster_width,
                 # Article feeds carry the previous enriched body forward
                 # (body cache); streaming bodies are rebuilt by the TMDb
                 # enricher's own idempotency guards and must not freeze.
                 body_mode=(
-                    site.resolved_body if site.enrichment_mode == "article" else None
+                    site.profile.body if site.profile.enrich_mode == "article" else None
                 ),
             )
             self._remove_legacy_sidecar_outputs(output_path)

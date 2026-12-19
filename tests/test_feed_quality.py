@@ -415,3 +415,44 @@ class TestFeedStatsAndAlerts:
             quality_alerts=[{"file": "x.xml", "kind": "stale", "detail": "20d"}]
         )
         assert not health.needs_issue
+
+
+class TestPreservationGate:
+    """In-vs-out: metadata the source carried must survive enrichment."""
+
+    def test_author_and_image_collapse_alert(self):
+        from core.feed_quality import preservation_alerts
+
+        alerts = preservation_alerts(
+            {"author_pct": 100.0, "img_pct": 100.0},
+            {"author_pct": 0.0, "img_pct": 13.0},
+        )
+        assert [a["kind"] for a in alerts] == ["author-loss", "img-loss"]
+
+    def test_no_source_coverage_no_alert(self):
+        from core.feed_quality import preservation_alerts
+
+        assert preservation_alerts(
+            {"author_pct": 0.0, "img_pct": 10.0},
+            {"author_pct": 0.0, "img_pct": 0.0},
+        ) == []
+        assert preservation_alerts(None, {"author_pct": 0.0}) == []
+
+    def test_stats_embed_source_coverage_and_alerts(self, tmp_path):
+        from core.feed_quality import write_feed_stats
+
+        feeds = tmp_path / "feeds"
+        feeds.mkdir()
+        (feeds / "x.xml").write_text(
+            '<?xml version="1.0"?><rss><channel>'
+            "<item><title>i</title><description>body</description></item>"
+            "</channel></rss>",
+            encoding="utf-8",
+        )
+        write_feed_stats(
+            feeds,
+            {"x.xml": {"source_author_pct": 100.0, "source_img_pct": 100.0}},
+        )
+        entry = json.loads((feeds / "feed-stats.json").read_text())["feeds"]["x.xml"]
+        assert entry["source_author_pct"] == 100.0
+        assert {a["kind"] for a in entry["alerts"]} == {"author-loss", "img-loss"}

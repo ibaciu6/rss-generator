@@ -11,7 +11,7 @@ site-authoring handbook. This document is the architecture/wiring reference.
 
 ## 1. What this project does
 
-A config-driven feed generator. It scrapes streaming, torrent, cinema, blog and
+A config-driven feed generator. It scrapes streaming, torrent, blog and
 news sites and turns each into a valid RSS 2.0 feed in `feeds/`, then enriches
 those feeds with TMDb posters, release years, IMDb/trailer/EpGuides links and full
 article bodies, post-processes the HTML, and publishes everything (feeds +
@@ -99,7 +99,7 @@ core/
   config.py                SiteConfig / Config dataclasses, load_config, validation
   engine.py                GenerationEngine — orchestration, fetch ladder, filtering
   feed.py                  RSS writing (feedgen), poster sizing
-  dedup.py                 DedupStore — per-site URL history in data/cache.json
+  profiles.py              module-profile registry — category/kind/folder axes, resolved once
   tmdb.py                  TMDb client: lookup/search, 3-tier cache, rate limit
   logging_utils.py         structlog JSON configuration
   cli.py                   argparse entry: `generate`, `onboard-site`
@@ -109,7 +109,7 @@ scraper/
   parser.py                Parser — XPath 2.0, RSS/Atom, WordPress JSON, dates
 scripts/
   generate_feeds.py        wrapper: fixes sys.path, forwards argv -> core.cli
-  enrich_feeds.py          ORCHESTRATOR: category -> enrichment mode routing
+  enrich_feeds.py          ORCHESTRATOR: resolved profile -> enrichment mode dispatch
   enrichers/
     streaming_enricher.py  TMDb posters/years, IMDb/trailer links, EpGuides
     player_servers.py      embed server registry + build_player_link()
@@ -129,7 +129,6 @@ data/
   allshows.txt             EpGuides title->slug mirror (13.7k lines, 7-day TTL)
   epguides_recent.xml      EpGuides recent-adds mirror (6h TTL; shows missing from allshows.txt)
   tmdb_cache.json          TMDb result cache (30d hit / 5d miss TTL)
-  cache.json               DedupStore URL history
 feeds/                     generated XML (gitignored locally; CI commits it)
 index.html, feeds.opml     derived artifacts (gitignored; feeds.opml is CI-committed)
 tests/                     pytest suite, mirrors core/ and scraper/
@@ -230,7 +229,10 @@ there is no window where a feed is missing.
 - `url` must start with `http://` or `https://`.
 - `item_selector` / `title_selector` / `link_selector` must be non-empty **unless**
   `method: rss`.
-- `kind` ∈ {`None`, `movie`, `series`}; `enhance_mode` ∈ {`None`, `streaming`,
+- `category` and `kind` are **required** in `sites.yaml`: category must be a
+  `core/profiles.py` profile key, `kind` ∈ {`movie`, `series`, `article`,
+  `release`}; `folder` optionally overrides the profile's reader folder.
+  `enhance_mode` ∈ {`None`, `streaming`,
   `article`, `none`}; `title_transform` ∈ {`None`, `title_case`}.
 - `body` ∈ {`None`, `article`, `syndicated`, `excerpt`} says where an article
   feed's body comes from: fetch new/changed article pages, take the full text
@@ -254,12 +256,12 @@ single AND group.
    `only_sites` filter (matches site `name` **or** `feed_file` stem, with or
    without `.xml`; returns unmatched requests for a warning log).
 2. Raises `ValueError` if nothing is selected.
-3. Loads `DedupStore`, creates one `Fetcher` for the whole run.
+3. Creates one `Fetcher` for the whole run.
 4. **Shuffles** the site list, then starts each in its own anyio task with
    `stagger_delay = idx * random.uniform(0.5, 1.5)` so requests don't burst.
 5. Each site runs under an `anyio.Semaphore(MAX_CONCURRENT_SITES)` (= 6) and an
    `anyio.move_on_after(SITE_TIMEOUT_SECONDS)` (= 240 s) cancel scope.
-6. `finally:` closes the fetcher and **saves the dedup store** even on failure.
+6. `finally:` closes the fetcher even on failure.
 
 Shuffling matters: it spreads load so the same sites aren't always hit first.
 
@@ -376,9 +378,7 @@ Strictly ordered:
    1–4 s delay between fetches
 6. `_filter_items` — quality filters (below)
 7. drop items missing title or link; error if nothing is left
-8. `dedup.filter_new(site, links)` — **records** seen URLs (the return value is
-   deliberately discarded: the feed contains all items from this run)
-9. `generate_rss(...)`
+8. `generate_rss(...)` — the feed contains all items from this run
 
 `_filter_items` drops: titles containing "coming soon", titles **or links**
 matching any `title_filter_patterns` regex, and items whose `category_selector`
@@ -393,16 +393,25 @@ episodes newest-first — otherwise tomorrow's airing takes one of the 50 slots 
 an already-aired episode is pushed out. Undated items have no evidence of being
 future and are kept.
 
-### 5.8 Dedup store (`core/dedup.py`)
+### 5.8 Module profiles (`core/profiles.py`)
 
-`data/cache.json`, one `OrderedDict` of URLs per site, capped at
-`DEFAULT_MAX_URLS_PER_SITE = 500` with oldest-first eviction. The cap exists
-because a feed only carries its site's newest items; once a URL has rolled out it
-never returns.
-
-**It is a history recorder, not a feed filter.** `filter_new` returns new URLs but
-the engine discards them — the published feed always contains every item from the
-current run, so items don't vanish from a reader between runs.
+One registry decides what a feed runs. A `category` names exactly one
+`CategoryProfile` (enrich mode, content modules, reader folder, index
+section, poster pinning/width, play/torrent links, first-seen pubDate);
+`SiteConfig.profile` resolves it **once** with per-site overrides
+(`enhance_mode`, `content_modules`, `postprocess`, `player_servers`,
+`folder`, `body`) winning over the category profile, capability
+defaults (`body: syndicated`/`excerpt`, `kind`) next, global defaults
+last. The three axes are separate: `folder` (reader/index grouping,
+defaults from the category), `kind` (`movie`/`series`/`article`/
+`release`, required and validated), and `category` (display-only
+profile selector). An unknown category is a **config error** at load,
+never silent streaming — the old seven hardcoded category sets
+disagreed (`series` unpinned/unsectioned, `cinema` branches with zero
+sites, onboarding's `updates` silently streaming), and
+`tests/test_profiles.py` pins every site's resolved profile against
+the pre-registry snapshot. The record-only dedup store was deleted in
+the same phase: its result was always discarded.
 
 ### 5.9 Feed writing (`core/feed.py`)
 
@@ -415,10 +424,10 @@ Item links are resolved against `site_url` via `urljoin`.
 
 **Poster sizing is centralised here.** `_normalize_description_html()` rewrites
 `image.tmdb.org/t/p/{wNNN|original}` to a size chosen by `_tmdb_size_for()`, sets
-an explicit `width` attribute, and replaces the `style`. `POSTER_IMG_WIDTH = 300`
-(150 for `category: cinema`) and `poster_style_for()` are the single source of
-truth — **`scripts/fix_feeds.py` imports these same constants**, so change them in
-one place only.
+an explicit `width` attribute, and replaces the `style`. The width is the
+profile's `poster_width` (300 for every current category), passed in
+explicitly; `poster_style_for()` is the single style source, shared with
+`scripts/fix_feeds.py`.
 
 `RSS_FEED_PUBLIC_BASE` env var makes the `<link rel="self">` absolute in CI.
 
@@ -447,7 +456,7 @@ decides each survivor's fate:
 worth deleting: if the newest item is older than `STALE_FEED_MAX_AGE_DAYS` (90),
 the site has gone quiet and a feed of last month's news is worse than no feed.
 `_staleness_days()` returns `None` when *no* item carries a `pubDate`, and that
-case is deliberately **not** stale — the streaming and cinema listings write no
+case is deliberately **not** stale — the streaming listings write no
 date at all, and their only date signal is a release year in the title
 (`Star Wars: The Force Awakens (2015)` showing this week). Treating "no date" as
 "infinitely old" would delete every one of them. A stale site is not
@@ -494,25 +503,24 @@ listed at all. Nothing generates one now.
 
 ## 6. Stage 2 — Enrichment
 
-`scripts/enrich_feeds.py` is the orchestrator. It loads `sites.yaml`, builds a
-`feed_file → {category, url, base_url, enhance_mode, detail_article_selector,
-ad_selectors}` map, then walks `sorted(FEEDS_DIR.glob("*.xml"))` dispatching each
-feed to a mode.
+`scripts/enrich_feeds.py` is the orchestrator. It loads `sites.yaml`, resolves
+each site's profile once, then walks `sorted(FEEDS_DIR.glob("*.xml"))`
+dispatching each feed to its profile's mode.
 
 ### 6.1 Mode routing
 
-`_resolve_mode(category, override)`: a per-site `enhance_mode` wins; otherwise the
-category default comes from `CATEGORY_ENRICHMENT_MODES` (core/config.py).
+The mode is `site.profile.enrich_mode`: a per-site `enhance_mode` override
+wins; otherwise the category profile (core/profiles.py) decides.
 
 | Mode | Categories |
 |---|---|
-| `streaming` | `movies`, `episodes`, `cinema`, `torrents`, `releases` |
+| `streaming` | `movies`, `episodes`, `series`, `torrents`, `releases` |
 | `article` | `blogs`, `news`, `cyber`, `tech`, `education`, `economy`, `local` |
 | `none` | (only via explicit `enhance_mode: none`) |
 
-**An unknown category falls back to `streaming`, not `none`.** A newly added site
-keeps the enrichment it had before per-category routing existed rather than
-silently losing it. When you add a category to `sites.yaml`, add it here too.
+**An unknown category is a config error**, raised at load — it used to fall
+back to `streaming`, which is how onboarding's default `updates` category
+silently got TMDb enrichment. A new category needs a profile row first.
 
 ### 6.2 `TMDB_API_KEY` handling
 
@@ -1030,7 +1038,9 @@ what earlier rules already removed.
 uniformly, and that clamp used to apply to article illustrations too: a 300px
 photo stranded in a 534px panel left 234px of dead space beside it, on every
 illustration in securelist. The width is now only forced on the five poster
-categories (movies, episodes, cinema, torrents, releases); an article feed keeps
+poster feeds (profile `poster_feed`: movies, episodes, torrents, releases;
+the series feed is deliberately unpinned, preserving its published output);
+an article feed keeps
 the width the site chose and relies on the reader's `max-width: 100%`. The src
 downscale, lazy loading, border radius and `max-height` still apply to both, and
 an unknown feed name keeps the old pinned behaviour rather than guessing.
@@ -1114,7 +1124,7 @@ plus a `/api` JSON endpoint that returns parsed feeds.
 
   ```yaml
   # All confirmed-working servers (2026-10-23)
-  player_servers: [cinesrc, vidsrc, vidsrc_buzz, vidlink, vembed, vidnest, vidfast]
+  player_servers: [cinesrc, vidsrc, vidsrc_buzz, vidlink, vembed, vidfast]
 
   # Only the most reliable pair
   player_servers: [cinesrc, vidsrc]
@@ -1123,9 +1133,11 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   player_servers: []
   ```
 
-  When absent (`player_servers:` not in YAML) the enricher uses the default:
-  `cinesrc + vidsrc + vidlink` for `category: torrents` or `releases`, and none
-  for other categories.
+  When absent (`player_servers:` not in YAML) the enricher uses the profile
+  default: the torrent server set when the profile's `torrent_links` is on
+  (torrents/releases), and none otherwise. `vidnest` was removed 2026-12-19
+  (dead since 2026-10) from both this registry and the player page; the two
+  lists are still separate copies — single-sourcing is Phase 4.
 
   Server catalogue (all confirmed working, 2026-10-23; popup sweep 2026-11-11):
 
@@ -1136,7 +1148,6 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   | `vidsrc_buzz` | VidSrc.buzz | TMDB | ads, multi-sub; path segments | no |
   | `vidlink` | VidLink | TMDB | ads; 1080p; best for newer releases; the player row's last button | no |
   | `vembed` | VEmbed | TMDB | ads; query-param S/E | no |
-  | `vidnest` | VidNest | TMDB | ads; path S/E (VidLink backend) | no |
   | `vidfast` | VidFast | TMDB | ads; path S/E | no |
   | `2embed` | 2Embed | TMDB | ads; path S/E | yes |
   | `medmedia03` | MedMedia03 | TMDB | popup-free; movie and TV embeds come off different hosts | yes |
@@ -1357,10 +1368,11 @@ plus a `/api` JSON endpoint that returns parsed feeds.
     follows them, but they paint their poster from a stylesheet a reader never
     loads, so they draw nothing either. See
     `tests/test_removal_modules.py::TestBlankEmbeds`.
-- `build_toc()` — the feed tree, grouped by `FOLDER_BY_CAT_LANG` (category ×
-  language) with `FOLDER_FALLBACK = "Other"`. Each entry carries a `token`
+- `build_toc()` — the feed tree, grouped by the resolved folder (per-site
+  `folder:` override, else the category profile's folder) with
+  `FOLDER_FALLBACK = "Other"` for unconfigured feeds. Each entry carries a `token`
   (`feed_token()`) so the client can detect a regenerated feed.
-- `FOLDER_FALLBACK` catches unconfigured category/language combinations.
+- `FOLDER_FALLBACK` catches feeds with no config entry / unknown category.
 - **The TOC path is deliberately cheap.** It runs on every page load and every
   refresh, so it must not pay for per-item work it never uses: `build_toc()` calls
   `parse_feed(..., with_items=False)` and `_load_site_names()` is cached on the
@@ -1682,7 +1694,7 @@ a build (invariant 20).
 
 The suite is fully offline (no live site or TMDb dependency). `tests/` mirrors the
 source layout: `test_config`, `test_engine`, `test_engine_site_filter`,
-`test_fetcher`, `test_parser`, `test_feed`, `test_dedup`, `test_tmdb_cache`,
+`test_fetcher`, `test_parser`, `test_feed`, `test_profiles`, `test_tmdb_cache`,
 `test_fix_feeds`, `test_index`, `test_onboarding`, `test_enrich_feeds`,
 `test_ad_remover`, `test_local_reader`, `test_generate_reader`,
 `test_cosmetic_filters`, `test_removal_modules`, `test_pages_gate`,
@@ -1781,9 +1793,16 @@ These are the things that will silently corrupt output if you get them wrong.
    exact keys are indexed first and can never be displaced by a bare one.
 4. **Series-ness is `kind`, not `category`.** `showrss` is `category: torrents`,
    `kind: series`.
-5. **Every category in `sites.yaml` needs a `CATEGORY_ENRICHMENT_MODES` entry (core/config.py)**, or it
-   silently gets `streaming`. `cinema` once fell through to an
-   undispatched `catalog` mode; `releases` once got `{"mode": "none"}`.
+5. **Category/kind/folder are separate axes, resolved once in
+   `core/profiles.py`.** Category must be a profile key and `kind` one of
+   movie/series/article/release — both required in `sites.yaml`, unknown
+   values fail the load. Never re-derive behaviour from the category string
+   in a stage; read `site.profile`. `tests/test_profiles.py` pins all 57
+   resolved profiles; a deliberate change updates that snapshot in the
+   same commit. Source author/image/categories are preserved unless a
+   module explicitly replaces them, and the in-vs-out gate in
+   `feed-stats.json` (`author-loss`/`img-loss`) alerts when enrichment
+   damages what the source supplied.
 6. **The aggressive ad set must not contain content containers** — see §6.7. The
    same reasoning applies to a site's `ad_selectors` in `sites.yaml`: use class or
    id selectors, never a bare tag. Two tests enforce it
@@ -1923,7 +1942,7 @@ These are the things that will silently corrupt output if you get them wrong.
 
     A second removal rule covers feeds that generate fine but are dead: newest
     item older than 90 days. It is gated on the feed actually carrying dates,
-    because the streaming and cinema feeds carry none and a naive check would
+    because the streaming feeds carry none and a naive check would
     delete all of them (invariant 21).
 14. **The two reader gutters have opposite drag signs** (§9): sidebar `dir: +1`,
     panel `dir: -1`. Do not "simplify" them to one sign — that made the panel
@@ -2129,7 +2148,7 @@ These are the things that will silently corrupt output if you get them wrong.
     that fires once, not once per missing name.
 
 26. **A stale feed must be judged only when it carries dates.**
-    The streaming and cinema listings write no `pubDate`
+    The streaming listings write no `pubDate`
     at all; their only date signal is a release year in the title, which says
     nothing about when the listing was updated. `_staleness_days()` returns
     `None` for them and they are never removed, because "no date" is missing
@@ -2242,7 +2261,7 @@ These are the things that will silently corrupt output if you get them wrong.
 4. `PYTHONPATH=. python3 scripts/fix_feeds.py` and `generate_index.py`.
 5. `PYTHONPATH=. python3 -m pytest tests/ -q` and `python3 -m ruff check .`.
 
-If you introduce a **new category**, add it to `CATEGORY_ENRICHMENT_MODES` in core/config.py (gotcha 5).
+If you introduce a **new category**, add a profile row to `core/profiles.py` first (gotcha 5); onboarding prompts only for known categories and derives `kind` from the profile.
 If you add a site whose feed duplicates another, verify the overlap against real
 generated output before setting `enabled: false` — check which feed is the
 *superset* and keep that one.

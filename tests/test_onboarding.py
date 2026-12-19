@@ -67,7 +67,7 @@ def test_discover_options_from_snapshot_finds_repeated_cards() -> None:
 
 def test_append_site_config_writes_new_entry(tmp_path: Path) -> None:
     config_path = tmp_path / "sites.yaml"
-    config_path.write_text("sites:\n  existing:\n    url: https://example.com/\n    method: http\n    item_selector: //article\n    title_selector: .//h2/text()\n    link_selector: .//a/@href\n", encoding="utf-8")
+    config_path.write_text("sites:\n  existing:\n    url: https://example.com/\n    method: http\n    item_selector: //article\n    title_selector: .//h2/text()\n    link_selector: .//a/@href\n    category: blogs\n    kind: article\n", encoding="utf-8")
 
     append_site_config(
         config_path,
@@ -81,7 +81,8 @@ def test_append_site_config_writes_new_entry(tmp_path: Path) -> None:
             link_selector=".//a/@href",
             description_selector="concat('<p>', .//p[1], '</p>')",
             feed_file="new-site.xml",
-            category="updates",
+            category="blogs",
+            kind="article",
             max_items=24,
         ),
     )

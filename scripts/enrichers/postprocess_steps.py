@@ -72,6 +72,8 @@ POSTPROCESS_STEPS: tuple[PostprocessStep, ...] = (
 )
 
 STEP_NAMES: tuple[str, ...] = tuple(step.name for step in POSTPROCESS_STEPS)
+# core/profiles.py carries the same order for profile resolution; a
+# test holds POSTPROCESS_STEP_NAMES there to this registry.
 STEP_BY_NAME: dict[str, PostprocessStep] = {step.name: step for step in POSTPROCESS_STEPS}
 
 

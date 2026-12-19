@@ -9,7 +9,7 @@ GitHub Actions (cron @:19 hourly)
   └─ GenerationEngine
        ├─ Fetcher (http → cloudscraper → Playwright fallback)
        ├─ Parser (elementpath XPath 2.0 → lxml XPath 1.0)
-       ├─ DedupStore (URL-based dedup, 500 URLs/site cap)
+       ├─ Module profiles (core/profiles.py)
        ├─ RSS Feed writer (feedgen)
        └─ WordPress API reader (fallback)
 ```
@@ -70,8 +70,11 @@ Orchestrates scraping:
 - Failure feeds: preserves existing healthy feed; only overwrites if previous was also a failure
 - **Env**: `RSS_FEED_PUBLIC_BASE` for absolute self-link URLs (set in CI)
 
-### `core/dedup.py` — `DedupStore`
-URL-based dedup across runs. Persisted to `data/cache.json`. Caps at 500 URLs/site.
+### `core/profiles.py` — module profiles
+Category/kind/folder are separate axes; a category names one profile
+(enrich mode, modules, folder, index section, poster behaviour) and
+`SiteConfig.profile` resolves overrides once. Unknown category or
+missing `kind` is a config error.
 
 ### `core/tmdb.py` — TMDb poster enrichment
 - Rate-limited (0.25s between requests), in-memory cached
@@ -213,7 +216,8 @@ EOF
     link_selector: "normalize-space(.//a/@href)"
     description_selector: "concat('<img src=\"', normalize-space(.//img/@src), '\" style=\"max-width:300px;max-height:450px;width:auto;height:auto;object-fit:contain;display:block;border-radius:4px;\">', '<br><a href=\"https://www.youtube.com/results?search_query=', normalize-space(.//h3/text()), '+preview%7Cpromo%7Ctrailer+-fake+-fan&sp=EgIYAQ%253D%253D\" target=\"_blank\" rel=\"noopener noreferrer\"><b style=\"color:#6600cc;\">Trailer</b></a>', '<br><a href=\"https://www.imdb.com/find?q=', normalize-space(.//h3/text()), '&s=tt\" target=\"_blank\" rel=\"noopener noreferrer\"><b style=\"color:#6600cc;\">IMDb</b></a>')"
     feed_file: "site-name.xml"
-    category: "movies"  # movies | episodes | updates
+    category: "movies"  # profile key, see core/profiles.py
+    kind: "movie"       # movie | series | article | release (required)
     max_items: 24
     language: en  # ro | en
 ```
@@ -357,7 +361,9 @@ The fetcher chain: http → cloudscraper → playwright (automatic fallback).
 | `exclude_future_items` | `false` | Drop items dated after today (UTC), applied before `max_items`; undated items are kept |
 | `excerpt_only` | `false` | Article enrichment keeps the site excerpt and skips article-page fetches (hosts that 403 the CI address); bypassed when `RSS_GENERATOR_PROXY_URL` is set |
 | `feed_file` | `{name}.xml` | Output filename |
-| `category` | None | `movies`, `episodes`, `updates` |
+| `category` | required | a `core/profiles.py` profile key |
+| `kind` | required | `movie`, `series`, `article`, `release` |
+| `folder` | category default | reader/index grouping override |
 | `language` | `ro` | `ro` or `en` |
 | `fallback_urls` | [] | URLs to try if primary fails; keep keyless (see `api_key_env`) |
 | `api_key_env` | None | For JSON API feeds: env var the engine appends to the fetch URL as `api_key` at request time only |

@@ -19,6 +19,7 @@ from lxml import etree, html
 from core.config import FetchMethod, SiteConfig, load_config
 from core.feed import generate_rss
 from core.feed_quality import detect_syndicated_xml
+from core.profiles import CATEGORY_PROFILES, KNOWN_CATEGORIES
 from scraper.fetcher import Fetcher
 from scraper.parser import ParsedItem, Parser
 
@@ -31,7 +32,10 @@ CANDIDATE_TAGS = {"article", "div", "li", "section"}
 FETCH_METHODS: tuple[FetchMethod, ...] = ("cloudscraper", "http", "playwright")
 MAX_BASE_CANDIDATES = 3
 MAX_PREVIEW_ITEMS = 5
-DEFAULT_CATEGORY = "updates"
+# A known category with an article profile: the old default "updates"
+# was unknown to every routing table and silently got streaming/TMDb
+# enrichment with no content modules.
+DEFAULT_CATEGORY = "blogs"
 DEFAULT_MAX_ITEMS = 24
 
 GENERIC_TITLE_SELECTOR = (
@@ -163,7 +167,12 @@ def run_onboarding(
     site_name = _prompt_unique_site_name(default_slug, existing_sites)
     display_name = _prompt("Display name", default=_display_name_from_slug(site_name)).strip()
     feed_file = _prompt("Feed file", default=f"{site_name}.xml").strip() or f"{site_name}.xml"
-    category = _prompt("Category", default=DEFAULT_CATEGORY).strip() or DEFAULT_CATEGORY
+    category = _prompt(
+        f"Category ({', '.join(KNOWN_CATEGORIES)})", default=DEFAULT_CATEGORY
+    ).strip().lower() or DEFAULT_CATEGORY
+    while category not in CATEGORY_PROFILES:
+        print(f"Unknown category {category!r}; known: {', '.join(KNOWN_CATEGORIES)}")
+        category = _prompt("Category", default=DEFAULT_CATEGORY).strip().lower() or DEFAULT_CATEGORY
     max_items_text = _prompt("Max items", default=str(DEFAULT_MAX_ITEMS)).strip() or str(DEFAULT_MAX_ITEMS)
     max_items = int(max_items_text)
 
@@ -287,6 +296,7 @@ def append_site_config(config_path: Path, site: SiteConfig) -> None:
         "link_selector": site.link_selector,
         "feed_file": site.feed_file,
         "category": site.category,
+        "kind": site.kind,
         "max_items": site.max_items,
     }
 
@@ -716,6 +726,9 @@ def _site_config_from_option(
         description_selector=option.description_selector,
         feed_file=feed_file,
         category=category,
+        # kind is required in sites.yaml; the category profile's
+        # default is the right starting point for a new site.
+        kind=CATEGORY_PROFILES[category].default_kind if category else None,
         max_items=max_items,
     )
 

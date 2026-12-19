@@ -95,19 +95,13 @@ def extract_first_match(html: str, selectors: list[str], max_length: int) -> str
 
 
 def article_feeds() -> list[Path]:
-    import yaml
+    from core.config import load_config
 
-    from scripts.enrich_feeds import _resolve_mode
-
-    sites = yaml.safe_load(Path("config/sites.yaml").read_text(encoding="utf-8"))["sites"]
-    sites = sites.values() if isinstance(sites, dict) else sites
     out = []
-    for site in sites:
-        if not isinstance(site, dict):
+    for site in load_config(Path("config/sites.yaml")).sites:
+        if site.profile.enrich_mode != "article":
             continue
-        if _resolve_mode(site.get("category"), site.get("enhance_mode")) != "article":
-            continue
-        path = Path("feeds") / site["feed_file"]
+        path = Path("feeds") / site.feed_file
         if path.is_file():
             out.append(path)
     return sorted(out)

@@ -65,36 +65,25 @@ INDEX_FILE = REPO_ROOT / "index.html"
 ADAPTER_BEGIN = "/* ADAPTER:BEGIN */"
 ADAPTER_END = "/* ADAPTER:END */"
 
-FOLDER_BY_CAT_LANG = {
-    ("movies", "ro"): "Movies",
-    ("movies", "en"): "Movies",
-    ("episodes", "en"): "Episodes",
-    ("episodes", "ro"): "Episodes",
-    ("updates", "ro"): "Episodes",
-    ("releases", "en"): "Torrents",
-    ("releases", "ro"): "Torrents",
-    ("torrents", "en"): "Torrents",
-    ("torrents", "ro"): "Torrents",
-    ("cyber", "en"): "Cyber",
-    ("cyber", "ro"): "Cyber",
-    ("tech", "en"): "Tech",
-    ("tech", "ro"): "Tech",
-    ("news", "en"): "News",
-    ("news", "ro"): "News",
-    ("economy", "en"): "Economy",
-    ("economy", "ro"): "Economy",
-    ("blogs", "en"): "Blogs",
-    ("blogs", "ro"): "Blogs",
-    ("local", "en"): "Local",
-    ("local", "ro"): "Local",
-    ("education", "en"): "Education",
-    ("education", "ro"): "Education",
-    ("other", "en"): "Other",
-    ("other", "ro"): "Other",
-    ("series", "en"): "Series",
-    ("series", "ro"): "Series",
-}
+# Reader folders come from the category profiles (core/profiles.py),
+# with a per-site `folder:` override winning. Imported defensively:
+# this file also runs as a bare script with scripts/ on sys.path.
+try:
+    from core.profiles import CATEGORY_PROFILES
+except ImportError:  # pragma: no cover - bare-script run
+    sys.path.insert(0, str(REPO_ROOT))
+    from core.profiles import CATEGORY_PROFILES
+
 FOLDER_FALLBACK = "Other"
+
+
+def _folder_for_site(site: dict) -> str:
+    """Reader folder for one raw sites.yaml entry."""
+    if site.get("folder"):
+        return str(site["folder"])
+    profile = CATEGORY_PROFILES.get(str(site.get("category", "")).lower())
+    return profile.folder if profile is not None else FOLDER_FALLBACK
+
 
 def _folder_from_filename(file_name: str) -> str:
     """Infer a folder for orphan feeds (not in config) from their file name."""
@@ -128,9 +117,7 @@ def _load_site_names() -> dict[str, tuple[str, str]]:
         feed_file = site.get("feed_file")
         if not feed_file:
             continue
-        cat = site.get("category", "").lower()
-        lang = site.get("language", "").lower()
-        folder = FOLDER_BY_CAT_LANG.get((cat, lang), FOLDER_FALLBACK)
+        folder = _folder_for_site(site)
         out[feed_file] = (site.get("display_name") or feed_file, folder)
     _SITE_NAMES_CACHE = (st.st_mtime_ns, st.st_size, out)
     return out

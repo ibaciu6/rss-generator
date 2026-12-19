@@ -580,12 +580,6 @@
                 tv_url: "https://vsembed.ru/embed/tv/{tmdb}?s={season}&e={episode}&autoplay=1",
                 id_type: "tmdb"
             },
-            vidnest: {
-                label: "VidNest",
-                movie_url: "https://vidnest.fun/movie/{tmdb}?autoplay=1",
-                tv_url: "https://vidnest.fun/tv/{tmdb}/{season}/{episode}?autoplay=1",
-                id_type: "tmdb"
-            },
             // VidFast honours `?autoPlay=true` by calling play() as soon as the
             // source is ready. This page sets the first server's `src` on load,
             // so the frame has no user activation and the browser refuses the
@@ -726,7 +720,7 @@
         // vacated, then the two that read the id out of the IMDb slot
         // (`needs_imdb`), with VidLink — popup-bearing like the rest, back in
         // the row — as the final button.
-        const DEFAULT_SERVERS = ["vidfast", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "vidnest", "medmedia03", "2embed", "flicky", "embedo", "yapgrid", "nxsha", "vidsrc", "vidapi", "vidlink"];
+        const DEFAULT_SERVERS = ["vidfast", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "medmedia03", "2embed", "flicky", "embedo", "yapgrid", "nxsha", "vidsrc", "vidapi", "vidlink"];
 
         // Everything below goes into an iframe src or an href, so a value from
         // the query string is accepted only in the shape the ids really have:
