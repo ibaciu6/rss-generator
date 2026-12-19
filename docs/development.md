@@ -34,8 +34,11 @@ pytest
 
 Build and run:
 
+The Dockerfile lives in `docker/` but copies the whole tree, so the
+build context is the repository root:
+
 ```bash
-docker build -t rss-generator docker
+docker build -t rss-generator -f docker/Dockerfile .
 docker run --rm -v "$PWD/feeds:/app/feeds" rss-generator
 ```
 

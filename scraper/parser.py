@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import html as _html
 import json
 import re
@@ -32,6 +33,10 @@ class ParsedItem:
     # the article enricher then had to re-derive it from the article page,
     # and for syndicated feeds there is no article fetch at all.
     author: str | None = None
+    # Stable item identity when the link is not stable (PreDB: the
+    # representative release's info link changes as groups re-post).
+    # None = GUID is the link, as everywhere else.
+    guid: str | None = None
 
 
 _DC_CREATOR_TAG = "{http://purl.org/dc/elements/1.1/}creator"
@@ -667,9 +672,21 @@ class Parser:
                 description=" · ".join(parts) or None,
                 pub_date=pub_date,
                 categories=clean_categories([section]),
+                # Stable GUID from the dedupe key, not the representative
+                # release's link: a newer same-quality group (or a quality
+                # upgrade) changes the link, and GUID=link made the same
+                # film reappear unread. One-time reshuffle on adoption.
+                guid=self.predb_guid(release),
             ))
         logger.info("parser.predb_items_parsed", count=len(parsed))
         return parsed
+
+    @classmethod
+    def predb_guid(cls, title: str) -> str:
+        digest = hashlib.sha256(
+            cls._predb_dedupe_key(title).encode("utf-8")
+        ).hexdigest()[:32]
+        return f"predb:{digest}"
 
     @staticmethod
     def _predb_dedupe_key(title: str) -> str:

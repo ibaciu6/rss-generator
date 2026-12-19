@@ -1,0 +1,49 @@
+#!/bin/sh
+# Pre-push hook: (1) feeds/ changes are CI-generated only
+# (pre-push-feeds), (2) every pushed non-merge commit carries the
+# Reviewed-by trailer AGENTS.md mandates.
+#
+# Bypass the review check deliberately: SKIP_CODE_REVIEW=1 git push ...
+# Bypass the feeds check deliberately: SKIP_FEED_PUSH=1 git push ...
+#
+# Enable once per clone: git config core.hooksPath .githooks
+
+ZERO=0000000000000000000000000000000000000000
+HOOK_DIR=$(dirname "$0")
+
+# git feeds the ref list on stdin; both checks need it, so buffer it.
+REFS=$(cat)
+
+printf '%s\n' "$REFS" | "$HOOK_DIR/pre-push-feeds" "$@" || exit 1
+
+if [ "${SKIP_CODE_REVIEW:-}" = "1" ]; then
+    echo "[pre-push] SKIP_CODE_REVIEW=1 -- Reviewed-by check bypassed."
+    exit 0
+fi
+
+status=0
+printf '%s\n' "$REFS" | while read -r _local_ref local_oid _remote_ref remote_oid; do
+    [ -z "$local_oid" ] && continue
+    [ "$local_oid" = "$ZERO" ] && continue
+    if [ "$remote_oid" = "$ZERO" ]; then
+        # New branch: commits not already on origin/main.
+        range="origin/main..$local_oid"
+        git rev-parse --verify -q origin/main >/dev/null || range="$local_oid"
+    else
+        range="$remote_oid..$local_oid"
+    fi
+    for sha in $(git rev-list --no-merges "$range" 2>/dev/null); do
+        author=$(git log -1 --format='%an' "$sha")
+        case "$author" in
+            *github-actions*|*dependabot*) continue ;;
+        esac
+        if ! git log -1 --format='%B' "$sha" | grep -q '^Reviewed-by: talos-code-reviewer'; then
+            echo "[pre-push] BLOCKED: $sha lacks a Reviewed-by: talos-code-reviewer trailer."
+            echo "[pre-push] Review the diff (AGENTS.md), amend, or bypass with SKIP_CODE_REVIEW=1."
+            exit 1
+        fi
+    done
+done || status=1
+
+[ "$status" -eq 0 ] && echo "[pre-push] Reviewed-by check passed."
+exit "$status"

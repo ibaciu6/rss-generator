@@ -350,6 +350,9 @@ def write_feed_stats(
             # browser-strategy fetches and WP REST bodies per feed.
             "fetch_playwright": counters.get("fetch_playwright"),
             "wp_rest_success": counters.get("wp_rest_success"),
+            "refresh_ttl": counters.get("refresh_ttl"),
+            "refresh_changed": counters.get("refresh_changed"),
+            "refresh_short": counters.get("refresh_short"),
             "previous": (
                 {
                     key: previous.get(key)

@@ -1686,14 +1686,19 @@ a build (invariant 20).
 | `lint.yml` | push/PR | `ruff check .` |
 | `secret-scan.yml` | push/PR | Gitleaks |
 | `auto-merge.yml` | Dependabot PRs | auto-approve + merge, patch/minor only, after pytest/ruff/gitleaks pass; majors wait for a human |
+| `cleanup-old-artifacts.yml` | schedule/manual | prune old Actions artifacts |
 
 `update.yml` internals worth knowing:
 
-- `RSS_FEED_PUBLIC_BASE` and `TMDB_API_KEY` from secrets; optional
-  `TMDB_API_KEY2` (rate-limit failover), `OMDB_API_KEY` (IMDb/OMDb fallback),
-  `RSS_GENERATOR_PROXY_URL`, and optional `PLAYER_TMDB_API_KEY` (dedicated
-  quota-monitored key for the public player page; falls back to
-  `TMDB_API_KEY`).
+- `RSS_FEED_PUBLIC_BASE` is workflow-level env. Pipeline secrets
+  (`TMDB_API_KEY`, optional `TMDB_API_KEY2` rate-limit failover,
+  `OMDB_API_KEY` IMDb/OMDb fallback, `TVMAZE_TOKEN`) belong in the
+  generate/enrich step env only -- never workflow-wide, where pip
+  install, tests and every action step would inherit them.
+  `RSS_GENERATOR_PROXY_URL` is likewise step-scoped (generate + enrich),
+  and `PLAYER_TMDB_API_KEY` (dedicated quota-monitored key for the
+  public player page; falls back to `TMDB_API_KEY`) only in the
+  Pages-artifact step.
 - Caches the Playwright browser and `data/tmdb_cache.json` across runs.
 - **Runs the test suite before generating**, with Chromium installed first so
   browser tests cannot skip silently on a cold cache. The step retries itself
@@ -1735,13 +1740,9 @@ a build (invariant 20).
 
 ## 12. Tests
 
-The suite is fully offline (no live site or TMDb dependency). `tests/` mirrors the
-source layout: `test_config`, `test_engine`, `test_engine_site_filter`,
-`test_fetcher`, `test_parser`, `test_feed`, `test_profiles`, `test_tmdb_cache`,
-`test_fix_feeds`, `test_index`, `test_onboarding`, `test_enrich_feeds`,
-`test_ad_remover`, `test_local_reader`, `test_generate_reader`,
-`test_cosmetic_filters`, `test_removal_modules`, `test_pages_gate`,
-`test_pages_gate_browser`.
+The suite is fully offline (no live site or TMDb dependency) and mirrors the
+source layout; list the current files with `ls tests/test_*.py` rather than
+trusting a hand-maintained table here (it drifted).
 
 **The reader's own JavaScript is tested, not just grepped.**
 `test_generate_reader.py` lifts `syncReadState` and `unreadFor` out of the page

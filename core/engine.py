@@ -671,65 +671,85 @@ class GenerationEngine:
         raise RuntimeError("; ".join(errors))
 
     async def _extract_html_items(self, site: SiteConfig, fetcher: Fetcher) -> list[ParsedItem]:
-        method_errors: list[str] = []
-        marker_modes: list[bool] = [True]
-        if self._listing_marker_groups(site):
-            marker_modes.append(False)
+        """One Fetcher chain call per URL, count-aware acceptance.
 
-        for method in self._candidate_fetch_methods(site):
-            for require_markers in marker_modes:
-                try:
-                    result = await self._fetch_candidate_urls(
-                        site,
-                        [site.url, *site.fallback_urls],
-                        fetcher,
-                        source_name="HTML",
-                        method=method,
-                        require_listing_markers=require_markers,
-                    )
-                    items = self._parser.parse_items(
-                        result.content,
-                        item_selector=site.item_selector,
-                        title_selector=site.title_selector,
-                        link_selector=site.link_selector,
-                        description_selector=site.description_selector,
-                        date_selector=site.date_selector,
-                        allow_empty_title=site.allow_empty_title,
-                        title_transform=site.title_transform,
-                        category_selector=site.category_selector,
-                    )
-                    if items:
-                        if not require_markers and self._listing_marker_groups(site):
-                            logger.warning(
-                                "site.listing_relaxed_markers",
-                                site=site.name,
-                                method=method,
-                                note="accepted HTML after skipping listing marker checks (blocked/challenge rules still apply)",
-                            )
-                        # Multi-page: fetch pages 2..N to build a deeper pool before filtering
-                        if site.pages > 1:
-                            items = await self._fetch_extra_pages(
-                                site, fetcher, method, require_markers, items,
-                            )
-                        return items
-                    raise ValueError("No items parsed from validated HTML")
-                except Exception as exc:
-                    err = str(exc)
-                    if require_markers and self._listing_marker_groups(site) and (
-                        "Required content marker" in err or "no group matched" in err
-                    ):
-                        continue
+        The Fetcher already tries http -> cloudscraper -> Playwright
+        behind the preferred method, so looping methods x marker modes
+        x URLs here ran the whole chain up to 3x per URL. Acceptance is
+        count-aware: a listing that parses below ``min_items`` (an SSR
+        page degrading to a few cards) falls through to the next URL
+        and then to the RSS/WordPress fallbacks, instead of publishing
+        the stub or failing straight to keep-last-good. Listing markers
+        are advisory once items parse -- blocked/challenge markers and
+        host rules still reject inside the validator.
+        """
+        method = site.profile.fetch_method
+        errors: list[str] = []
+        best: list[ParsedItem] = []
+        for url in [site.url, *site.fallback_urls]:
+            try:
+                result = await fetcher.fetch(
+                    url,
+                    method=method,
+                    validator=lambda result, s=site: self._validate_fetch_result(
+                        s, result.url, result.content,
+                        require_listing_markers=False,
+                    ),
+                    playwright_wait_selector=site.playwright_wait_selector,
+                    playwright_scroll_to=site.playwright_scroll_to,
+                    playwright_wait_until=site.playwright_wait_until,
+                )
+            except Exception as exc:
+                logger.warning(
+                    "site.html_fetch_failed", site=site.name, url=url,
+                    method=method, error=str(exc),
+                )
+                errors.append(f"{url}: {exc}")
+                continue
+            items = self._parser.parse_items(
+                result.content,
+                item_selector=site.item_selector,
+                title_selector=site.title_selector,
+                link_selector=site.link_selector,
+                description_selector=site.description_selector,
+                date_selector=site.date_selector,
+                allow_empty_title=site.allow_empty_title,
+                title_transform=site.title_transform,
+                category_selector=site.category_selector,
+            )
+            if len(items) > len(best):
+                best = items
+            if items and len(items) >= site.min_items:
+                if self._listing_marker_groups(site) and not self._markers_match(
+                    site, result.content
+                ):
                     logger.warning(
-                        "site.html_method_failed",
+                        "site.listing_relaxed_markers",
                         site=site.name,
                         method=method,
-                        error=err,
+                        note="accepted HTML after skipping listing marker checks (blocked/challenge rules still apply)",
                     )
-                    method_errors.append(f"{method}: {err}")
-                    break
-
+                if site.pages > 1:
+                    items = await self._fetch_extra_pages(
+                        site, fetcher, method, False, items,
+                    )
+                return items
+            errors.append(
+                f"{url}: only {len(items)} items parsed"
+                + (f"; {site.min_items} required" if site.min_items else "")
+            )
         raise RuntimeError(
-            f"All HTML methods failed for {site.name}: {'; '.join(method_errors)}"
+            f"All HTML methods failed for {site.name}: {'; '.join(errors)}"
+        )
+
+    def _markers_match(self, site: SiteConfig, content: str) -> bool:
+        groups = self._listing_marker_groups(site)
+        if not groups:
+            return True
+        lowered = content.lower()
+        return any(
+            all(str(marker).lower() in lowered for marker in group)
+            for group in groups
         )
 
     async def _fetch_extra_pages(
@@ -922,6 +942,9 @@ class GenerationEngine:
                     link=item.link,
                     description=description,
                     pub_date=item.pub_date,
+                    categories=item.categories,
+                    author=item.author,
+                    guid=item.guid,
                 )
             )
 

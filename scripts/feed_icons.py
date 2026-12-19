@@ -15,12 +15,13 @@ homepages, and a failed refresh keeps the last good icon.
 from __future__ import annotations
 
 import base64
-import ipaddress
 import re
 import urllib.error
 import urllib.request
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
+
+from core.url_safety import host_is_public as _host_is_public
 
 # An icon is a few KB; anything bigger is not an icon. The cap also bounds
 # what a hostile or broken origin can make the manifest carry.
@@ -68,24 +69,6 @@ def origin_of(url: str) -> str:
     if parsed.scheme not in ("http", "https") or not parsed.netloc:
         return ""
     return f"{parsed.scheme}://{parsed.netloc}"
-
-
-def _host_is_public(host: str) -> bool:
-    """Reject literal private/loopback hosts.
-
-    Icon URLs come from our own config and the sites' own markup, but a
-    redirect or a declared icon href could still point the CI fetcher at
-    an internal address. Hostnames are not resolved here (that would be
-    its own TOCTOU); literal IPs and localhost are the cheap, exact part.
-    """
-    host = (host or "").strip("[]").lower()
-    if not host or host == "localhost" or host.endswith(".local"):
-        return False
-    try:
-        ip = ipaddress.ip_address(host)
-    except ValueError:
-        return True  # a name, not a literal address
-    return ip.is_global
 
 
 class _GuardedRedirects(urllib.request.HTTPRedirectHandler):

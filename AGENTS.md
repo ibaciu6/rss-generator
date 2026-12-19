@@ -67,18 +67,22 @@ Bypass it only deliberately, with `SKIP_CODE_REVIEW=1`.
 
 - **Review before you push** — see [Code Review](#code-review-mandatory-before-every-push)
   above; a push without a review is a bug in the process.
-- **Push directly to `main`. Keep exactly one branch in the repository.**
-  Do not open pull requests and do not create feature branches: commit to
-  `main` and `git push origin main`. If a branch is ever created, delete it
-  (local and remote) so `main` is the only branch.
+- **Work on a branch and open a pull request.** This is the process the
+  repository actually runs (PRs with the `tests.yml`/`lint.yml`/
+  `secret-scan.yml` gates, merged when green; delete the branch after
+  merge). Do not push directly to `main`: that bypasses the test gate.
+  The only direct-to-`main` writer is the `update.yml` bot publishing
+  generated feeds.
 - `main` also receives the hourly `chore(feeds)` commits, so it can move under
-  you: `git fetch origin` and rebase your commit onto `origin/main` before
+  you: `git fetch origin` and rebase your branch onto `origin/main` before
   pushing. Those commits touch only `feeds/`, so the rebase is normally clean.
-- **ALWAYS monitor GitHub Actions after pushing.** A push to `main` triggers     `lint.yml` (ruff), `secret-scan.yml` (gitleaks), CodeQL, and the long
-   `update.yml` generate/enrich/publish run. The pre-push hook no longer runs
-   ruff or the test suite locally — CI covers those. Immediately check the latest
-   runs (`gh run list --branch main --limit 5`) and follow up on any failure (view
-   logs, fix, push again). Never leave failing CI unattended.
+- **ALWAYS monitor GitHub Actions after pushing/merging.** A PR triggers
+  `tests.yml`, `lint.yml` (ruff) and `secret-scan.yml` (gitleaks); a merge
+  to `main` additionally triggers CodeQL and the long `update.yml`
+  generate/enrich/publish run, whose internal test step is a second gate.
+  Check the latest runs (`gh run list --limit 5`) and follow up on any
+  failure. Never leave failing CI unattended, and distinguish merged,
+  checks-green and published/live when reporting.
 - **Watch the CodeQL comments and fix what they find.** CodeQL alerts that are
   genuinely test-only can be dismissed as `used in tests` with a reason; do not
   contort a test to satisfy the rule. A failing CodeQL check may reflect an

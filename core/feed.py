@@ -171,9 +171,14 @@ _SANITISE_ALLOWED_TAGS = frozenset(
 # Attributes allowed on every kept tag. ``data-*`` and ``aria-*`` are handled
 # by prefix below: lazy-load attributes (data-src and friends) are how many
 # article images arrive, and they are inert unless reader JS acts on them.
+# ``class`` is deliberately absent: article markup rendered in the reader
+# must not invoke reader UI classes. The pipeline's own generated markers
+# (feed-links/feed-meta/feed-synopsis on <p>) are the sole exception,
+# enforced by value in the cleaner and the trigger scan.
 _SANITISE_GLOBAL_ATTRS = frozenset(
-    {"class", "id", "title", "lang", "dir", "style", "role", "translate"}
+    {"id", "title", "lang", "dir", "style", "role", "translate"}
 )
+_GENERATED_CLASSES = frozenset({"feed-links", "feed-meta", "feed-synopsis"})
 
 _SANITISE_TAG_ATTRS: dict[str, frozenset[str]] = {
     "a": frozenset({"href", "target", "rel", "hreflang", "type", "name"}),
@@ -221,7 +226,7 @@ _SANITISE_TAG_ATTRS: dict[str, frozenset[str]] = {
     "details": frozenset({"open"}),
     "font": frozenset({"color", "face", "size"}),
     "div": frozenset({"align"}),
-    "p": frozenset({"align"}),
+    "p": frozenset({"align", "class"}),
     "span": frozenset({"align"}),
     "h1": frozenset({"align"}),
     "h2": frozenset({"align"}),
@@ -536,6 +541,9 @@ class _SanitiseTriggerScan(HTMLParser):
             ):
                 self.dirty = True
                 return
+            if name == "class" and value.strip() not in _GENERATED_CLASSES:
+                self.dirty = True
+                return
             if name == "style" and not _style_allowed(value):
                 self.dirty = True
                 return
@@ -665,6 +673,8 @@ def sanitise_article_html(html: str) -> str:
                 or attr_name.startswith("aria-")
                 or attr_name.startswith("data-")
             )
+            if keep and attr_name == "class":
+                keep = value.strip() in _GENERATED_CLASSES
             if keep and attr_name == "style":
                 value = _clean_style(value)
                 keep = bool(value)
@@ -720,6 +730,61 @@ def sanitise_article_html(html: str) -> str:
                 tag["referrerpolicy"] = "strict-origin-when-cross-origin"
 
     return strip_xml_illegal_chars(str(soup))
+
+
+_ABSOLUTISE_ATTRS = ("href", "src", "poster", "cite", "data-src",
+                     "data-lazy-src", "data-original")
+
+
+def absolutise_html_urls(html: str, base_url: str | None) -> str:
+    """Resolve relative href/src/srcset URLs against ``base_url``.
+
+    A relative URL in a published body resolves against the *reader's*
+    origin, so ``/wp-content/x.jpg`` 404s (or worse, names a reader
+    path). Only http(s) bases and scheme-less values are rewritten;
+    absolute, protocol-relative (given the base scheme), fragment,
+    mailto/magnet/data values keep their meaning. Clean input with no
+    relative URL is returned byte for byte.
+    """
+    if not html or not base_url:
+        return html
+    base = base_url.strip()
+    if urlsplit(base).scheme not in ("http", "https"):
+        return html
+    if not re.search(r"""(?:href|src|poster|cite|data-src|data-lazy-src|data-original|srcset)\s*=""", html, re.I):
+        return html
+    soup = BeautifulSoup(html, "html.parser")
+    changed = False
+    for tag in soup.find_all(True):
+        for attr in _ABSOLUTISE_ATTRS:
+            value = tag.get(attr)
+            if not value or not isinstance(value, str):
+                continue
+            v = value.strip()
+            if not v or v.startswith(("#", "mailto:", "tel:", "magnet:", "data:", "javascript:")):
+                continue
+            if _url_scheme(v) is not None:
+                continue
+            resolved = urljoin(base, v)
+            if resolved != value:
+                tag[attr] = resolved
+                changed = True
+        srcset = tag.get("srcset")
+        if srcset and isinstance(srcset, str):
+            parts = []
+            for candidate in srcset.split(","):
+                bits = candidate.strip().split()
+                if not bits:
+                    continue
+                url = bits[0]
+                if _url_scheme(url) is None and not url.startswith(("data:", "#")):
+                    url = urljoin(base, url)
+                parts.append(" ".join([url, *bits[1:]]))
+            joined = ", ".join(parts)
+            if joined != srcset:
+                tag["srcset"] = joined
+                changed = True
+    return str(soup) if changed else html
 
 
 # Downscale any TMDB poster path segment to a reader-friendly width.
@@ -821,6 +886,15 @@ BODY_CACHE_TAG = f"{{{BODY_CACHE_NS}}}body"
 # title and date are unchanged, so edits deep in an article (which never
 # touch the excerpt) still land eventually.
 BODY_CACHE_TTL = timedelta(days=7)
+# Per-item TTL jitter (GUID/link hash, 7d +/- 2d): bodies migrated in one
+# run share a fetched stamp, so a flat TTL refreshes all of them in the
+# same run a week later -- a thundering herd through the fetch chain.
+BODY_CACHE_TTL_JITTER = timedelta(days=2)
+# A short cached body is a frozen stub (extraction yielded a fragment);
+# it earns a much shorter TTL so a better path (WP REST, selector fix)
+# gets its chance within a day instead of a week.
+BODY_CACHE_SHORT_VISIBLE = 1000
+BODY_CACHE_SHORT_TTL = timedelta(days=1)
 # Migration gate for bodies published before the stamp existed: only a
 # body plainly longer than the excerpt it replaced is inferred enriched.
 # A stub (fetch failed last run) must stay fetchable, not freeze for a TTL.
@@ -1195,6 +1269,21 @@ def _previous_items(output_path: Path) -> dict[str, _PreviousItem]:
     return previous
 
 
+def body_cache_ttl(key: str, body_visible_len: int) -> timedelta:
+    """TTL for one cached body: jittered, short for stubs.
+
+    Deterministic in ``key`` (the item GUID/link) so every run agrees
+    when this item refreshes, while different items spread across
+    5-9 days instead of expiring together.
+    """
+    if body_visible_len < BODY_CACHE_SHORT_VISIBLE:
+        return BODY_CACHE_SHORT_TTL
+    digest = hashlib.sha256((key or "").encode("utf-8")).digest()
+    span = int(BODY_CACHE_TTL_JITTER.total_seconds() * 2)
+    offset = int.from_bytes(digest[:4], "big") % (span + 1) - span // 2
+    return BODY_CACHE_TTL + timedelta(seconds=offset)
+
+
 def _body_cache_decision(
     previous: _PreviousItem | None,
     *,
@@ -1203,40 +1292,57 @@ def _body_cache_decision(
     description: str | None,
     fingerprint: str,
     now: datetime,
-) -> tuple[str, datetime | None]:
-    """(state, fetched) for this item: reused / refresh / fetch.
+    key: str = "",
+) -> tuple[str, datetime | None, str]:
+    """(state, fetched, reason) for this item: reused / refresh / fetch.
 
     ``reused`` carries the previous body and skips the article fetch;
     ``refresh`` carries it as a fallback while enrichment refetches;
     ``fetch`` publishes the source excerpt and enrichment fetches.
+    ``reason`` names why a refresh happens (changed/ttl/short/future)
+    so enrichment can count refresh causes in feed-stats.
     """
     if previous is None or len(_html_to_text(previous.body)) < _BODY_CACHE_MIN_VISIBLE:
-        return "fetch", None
+        return "fetch", None, "new"
     if previous.stamp_state in ("cached", "reused", "refresh"):
         fetched = previous.stamp_fetched
+        # A future stamp (clock skew, hand-edited feed) would otherwise
+        # be reused until real time catches up with it. Clamp it to now:
+        # the body is trusted once, then ages normally from here.
+        future = fetched is not None and fetched > now
+        if future:
+            fetched = now
         unchanged = (
             previous.stamp_source == fingerprint
             if previous.stamp_source
             else _looks_unchanged(previous, title, pub_date, description)
         )
-        if unchanged and fetched is not None and now - fetched < BODY_CACHE_TTL:
-            return "reused", fetched
+        body_len = len(_html_to_text(previous.body))
+        ttl = body_cache_ttl(key, body_len)
+        if unchanged and fetched is not None and now - fetched < ttl:
+            return "reused", fetched, "future-clamped" if future else ""
         # Changed or past TTL: refetch, but keep the old body as the
         # fallback so a failed refresh never downgrades a full article
         # to the excerpt.
-        return "refresh", fetched
+        if not unchanged:
+            reason = "changed"
+        elif body_len < BODY_CACHE_SHORT_VISIBLE:
+            reason = "short"
+        else:
+            reason = "ttl"
+        return "refresh", fetched, reason
     if previous.stamp_state == "fetch":
         # Last run could not fetch this item; the published body is the
         # excerpt, not a cached article. Retry the fetch.
-        return "fetch", None
+        return "fetch", None, "retry"
     # No stamp: a body published before the cache existed. Infer "this was
     # enriched" only when it is plainly more than the excerpt, and start
     # its TTL now.
     if _looks_unchanged(previous, title, pub_date, description) and _inferred_enriched(
         previous, description
     ):
-        return "reused", now
-    return "fetch", None
+        return "reused", now, "migrated"
+    return "fetch", None, "new"
 
 
 def _looks_unchanged(
@@ -1354,8 +1460,11 @@ def generate_rss(
             if item_link.lower().startswith("magnet:")
             else urljoin(site_url, item_link)
         )
+        # A declared GUID (PreDB dedupe-key hash) outlives link churn;
+        # everything else keeps GUID == link.
+        item_guid = strip_xml_illegal_chars(item.guid or "").strip() or absolute_link
         fe = fg.add_entry()
-        fe.id(absolute_link)
+        fe.id(item_guid)
         fe.title(strip_xml_illegal_chars(item.title or ""))
         fe.link(href=absolute_link)
         # Body cache: decide before the source description is written, so
@@ -1366,9 +1475,11 @@ def generate_rss(
         # additionally carry the previous byline when the source is silent.
         author = strip_xml_illegal_chars(item.author or "").strip() or None
         if author:
-            authors[absolute_link] = author
+            authors[item_guid] = author
         if body_mode:
-            previous_item = previous_items.get(absolute_link)
+            previous_item = (
+                previous_items.get(item_guid) or previous_items.get(absolute_link)
+            )
             scraped_for_fp = _ensure_timezone(item.pub_date) if item.pub_date else None
             fingerprint = source_fingerprint(
                 item.title or "", scraped_for_fp, item.description
@@ -1381,28 +1492,33 @@ def generate_rss(
                     previous_item, item.title or "", scraped_for_fp, item.description
                 )
             ):
-                authors[absolute_link] = previous_item.author
+                authors[item_guid] = previous_item.author
             if body_mode == "article":
-                state, fetched = _body_cache_decision(
+                state, fetched, reason = _body_cache_decision(
                     previous_item,
                     title=item.title or "",
                     pub_date=scraped_for_fp,
                     description=item.description,
                     fingerprint=fingerprint,
                     now=generated_at,
+                    key=item_guid,
                 )
                 stamp = {"state": state, "source": fingerprint}
+                if reason:
+                    stamp["reason"] = reason
                 if fetched is not None:
                     stamp["fetched"] = fetched.astimezone(UTC).isoformat(
                         timespec="seconds"
                     )
-                body_stamps[absolute_link] = stamp
+                body_stamps[item_guid] = stamp
                 if state in ("reused", "refresh") and previous_item is not None:
                     # Sanitise, but do not re-normalise: the carried body
                     # already went through enrich+fix, and poster-width
                     # normalisation would re-pin article illustrations
                     # the fix stage deliberately un-pinned.
-                    carried_body = sanitise_article_html(previous_item.body)
+                    carried_body = absolutise_html_urls(
+                        sanitise_article_html(previous_item.body), absolute_link
+                    )
         if carried_body:
             fe.description(
                 summary_from_html(carried_body)
@@ -1410,7 +1526,9 @@ def generate_rss(
             )
             fe.content(carried_body, type="html")
         elif item.description:
-            desc = _normalize_description_html(item.description, poster_width)
+            desc = _normalize_description_html(
+                absolutise_html_urls(item.description, absolute_link), poster_width
+            )
             # Append air date as a new line inside the description body, so feeds
             # that surface the date in <pubDate> also surface it in the item body.
             # Only when the feed's air-date module is enabled: a news feed has no
@@ -1432,7 +1550,7 @@ def generate_rss(
             fe.description(summary_from_html(desc) or strip_xml_illegal_chars(item.title or ""))
             fe.content(desc, type="html")
         scraped = _ensure_timezone(item.pub_date) if item.pub_date else None
-        previous = previous_dates.get(absolute_link)
+        previous = previous_dates.get(item_guid) or previous_dates.get(absolute_link)
         # A previous pubDate in the future is a release date an older build
         # published as pubDate, not a first-seen stamp; it must not pin the
         # item to that future date forever.
@@ -1441,7 +1559,7 @@ def generate_rss(
         if pub_date_policy == "first-seen":
             published_at = previous or generated_at
             if scraped is not None:
-                release_dates[absolute_link] = scraped.date().isoformat()
+                release_dates[item_guid] = scraped.date().isoformat()
         elif scraped is not None and scraped <= generated_at:
             published_at = scraped
         else:
