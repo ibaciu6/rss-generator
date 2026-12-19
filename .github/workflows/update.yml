@@ -6,6 +6,10 @@ name: Update RSS and Deploy Pages
 on:
   push:
     branches: [main]
+    # A docs-only merge must not queue a 22-minute scrape.
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
   schedule:
     # Inoreader documents ~hourly polling for most feeds (not faster than ~30 min);
     # WebSub (pinged after deploy) lets them fetch less often. One run/hour avoids
@@ -21,10 +25,9 @@ env:
   # the self link lands on the same raw URLs the OPML/index hand out, not on the
   # Pages copy behind its CDN cache.
   RSS_FEED_PUBLIC_BASE: https://raw.githubusercontent.com/ibaciu6/rss-generator/main
-  TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-  TMDB_API_KEY2: ${{ secrets.TMDB_API_KEY2 }}
-  OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
-  TVMAZE_TOKEN: ${{ secrets.TVMAZE_TOKEN }}
+  # Pipeline secrets are NOT workflow-wide env: pip install, the test
+  # step and every action step would inherit them. They live in the
+  # generate/enrich step env below (the proxy secret already did).
 
 permissions: {}
 
@@ -50,18 +53,19 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: 3.11
           cache: pip
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          # Hashed lockfile: the publish run installs exactly the
+          # reviewed set, never whatever PyPI serves that hour.
+          pip install --require-hashes -r requirements.txt
 
       # Avoid re-downloading Chromium (~170 MB) on every hourly run. The
       # cache key is the *resolved Playwright version*, not a hash of
@@ -76,7 +80,7 @@ jobs:
 
       - name: Cache Playwright browsers
         id: cache-playwright
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
@@ -85,7 +89,7 @@ jobs:
       # today serve tomorrow's feeds (same movies/series posted across sites)
       # without repeating API calls. Restored before enrich, saved at job end.
       - name: Cache TMDb lookups
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: data/tmdb_cache.json
           key: tmdb-${{ runner.os }}-${{ github.run_id }}
@@ -142,6 +146,9 @@ jobs:
         continue-on-error: true
         env:
           RSS_GENERATOR_PROXY_URL: ${{ secrets.RSS_GENERATOR_PROXY_URL }}
+          # api_key_env sites: TVMaze iCal + TMDb JSON.
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TVMAZE_TOKEN: ${{ secrets.TVMAZE_TOKEN }}
         run: |
           set -o pipefail
           PYTHONPATH=. python scripts/generate_feeds.py 2>&1 | tee feed_generation.log
@@ -156,6 +163,9 @@ jobs:
           # already had this; without it here, setting the secret only fixed
           # half the pipeline and the symptom was a feed full of site excerpts.
           RSS_GENERATOR_PROXY_URL: ${{ secrets.RSS_GENERATOR_PROXY_URL }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TMDB_API_KEY2: ${{ secrets.TMDB_API_KEY2 }}
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
         run: |
           # pipefail, so tee cannot swallow a real failure -- and the log is
           # kept because the one number worth watching run-over-run is how many
@@ -252,7 +262,7 @@ jobs:
 
       - name: Upload feed generation log
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: feed-generation-${{ github.run_id }}
           path: |
@@ -357,6 +367,8 @@ jobs:
           # Optional dedicated, quota-monitored key used ONLY by the public
           # player page; falls back to the pipeline TMDB_API_KEY when unset.
           PLAYER_TMDB_API_KEY: ${{ secrets.PLAYER_TMDB_API_KEY }}
+          # Fallback for the player key injection only.
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
           rm -rf .site
           mkdir -p .site
@@ -400,11 +412,11 @@ jobs:
 
       - name: Configure GitHub Pages
         if: steps.check_feeds.outputs.feed_files != '0'
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Upload Pages artifact
         if: steps.check_feeds.outputs.feed_files != '0'
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: .site
 
@@ -427,6 +439,10 @@ jobs:
         # Only when generation actually ran: a run that died at the test
         # step must not open a feed-health issue about the checkout's feeds.
         if: always() && steps.generate_feeds.outcome != 'skipped'
+        env:
+          # Dead-man's switch (docs/operations.md): healthchecks-style
+          # ping URL secret; unset = heartbeat disabled, no network call.
+          RSS_HEARTBEAT_URL: ${{ secrets.RSS_HEARTBEAT_URL }}
         continue-on-error: true
         run: |
           mkdir -p logs
@@ -501,6 +517,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     needs: generate-and-publish
+    timeout-minutes: 20
     permissions:
       contents: read
       pages: write
@@ -513,7 +530,9 @@ jobs:
 
     steps:
       - name: Checkout for feed list
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
       # deploy-pages can time out against the Pages API with the artifact
       # intact (run 42740617202, attempt 1) while the immediate re-run
@@ -526,28 +545,25 @@ jobs:
       - name: Deploy to GitHub Pages (attempt 1)
         id: deploy1
         continue-on-error: true
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: Deploy to GitHub Pages (attempt 2)
         id: deploy2
         if: steps.deploy1.outcome == 'failure'
         continue-on-error: true
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: Deploy to GitHub Pages (attempt 3)
         id: deploy3
         if: steps.deploy2.outcome == 'failure'
         continue-on-error: true
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: Fail the job when every deploy attempt failed
         if: steps.deploy3.outcome == 'failure'
         run: |
           echo "::error::Deploy to GitHub Pages failed on all 3 attempts."
           exit 1
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
+      # No full pip install here: the ping step needs only PyYAML
+      # (installed there), not the whole pipeline requirements.
       - name: Ping WebSub hub for real-time updates
         run: |
           # The OPML, index and reader all hand out the raw.githubusercontent.com
@@ -557,7 +573,8 @@ jobs:
           HUB_URL="https://pubsubhubbub.appspot.com/"
           
           echo "Notifying WebSub hub of updated feeds..."
-          python -m pip install --quiet --disable-pip-version-check PyYAML
+          # Pinned to the lockfile version (requirements.txt).
+          python -m pip install --quiet --disable-pip-version-check "PyYAML==6.0.5"
           for feed_name in $(PYTHONPATH=. python -c 'from core.config import load_config; from pathlib import Path; print(" ".join(site.feed_file for site in load_config(Path("config/sites.yaml")).sites if site.enabled))'); do
             feed_url="${FEED_BASE}/${feed_name}"
             echo "Pinging hub for: $feed_url"
