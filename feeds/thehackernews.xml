@@ -8,236 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 05:12:54 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 05:12:54 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 08:02:45 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 08:02:45 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself (2026)</title>
-      <link>https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html</link>
-      <description>Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu , a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets. The agency said it sends commands to the malware itself, over connections it…</description>
-      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMNIKsQhDTBTXvkjeRrwjB1ck4STFE_OFaTrIaBLU7aCP6LmUbb7F663JFcrjZQ4k8kQtqgHadsKnZHjrWo2GLeqrsRrgqanuXoFFTFSwsVEwNT7CHGoHeg6lGQbm_kxalhdK3XKZlGFtaI0S8VYPr4H_CD9el8QjfzqRZSP3fTqtMLUMNBYzQjkl_MIU/s1600/germany-malware.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMNIKsQhDTBTXvkjeRrwjB1ck4STFE_OFaTrIaBLU7aCP6LmUbb7F663JFcrjZQ4k8kQtqgHadsKnZHjrWo2GLeqrsRrgqanuXoFFTFSwsVEwNT7CHGoHeg6lGQbm_kxalhdK3XKZlGFtaI0S8VYPr4H_CD9el8QjfzqRZSP3fTqtMLUMNBYzQjkl_MIU/s1600/germany-malware.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with &lt;strong&gt;Keenadu&lt;/strong&gt;, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets.&lt;/p&gt;
-&lt;p&gt;The agency said it sends commands to the malware itself, over connections it has rerouted to its own servers, and the malware draws the warning on the screen.&lt;/p&gt;
-&lt;p&gt;The notices began appearing today. The agency says it has never before warned users directly on their devices, and it has not said how many devices the notice has reached. The warning also removes nothing: an infected device still needs a clean firmware update.&lt;/p&gt;
-&lt;p&gt;The genuine notice asks for nothing. It needs no tap on a link, no password, and no banking details, and a pop-up that asks for any of those is not the agency's.&lt;/p&gt;
-&lt;p&gt;In its English version, the banner opens with the words "Potential malware has been detected on this device!", according to the &lt;a href="https://github.com/BSI-Bund/keenadu-notification" rel="noopener noreferrer" target="_blank"&gt;notification code&lt;/a&gt; the agency has published. It cannot be closed for 15 seconds, and once it is closed a reminder stays in the status bar, in German or English depending on the device's language.&lt;/p&gt;
-&lt;p&gt;Its &lt;a href="https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/Steckbriefe/Keenadu/keenadu_node.html" rel="noopener noreferrer" target="_blank"&gt;botnet profile&lt;/a&gt; for Keenadu lists the steps to take and says the warning returns while the infection lasts, at the earliest 8 hours after the last one.&lt;/p&gt;
-&lt;p&gt;Until a warned device gets clean firmware, it should not be used for passwords, banking, or anything else sensitive.&lt;/p&gt;
-&lt;p&gt;The operation behind the warning began in May. Under Section 16 of the BSI Act, the BSI ordered German internet providers to reroute traffic between infected devices and the operators' control servers to servers operated by the agency, a technique called sinkholing.&lt;/p&gt;
-
-&lt;p&gt;The attackers can no longer reach those devices or push new malware over those connections, the agency said in its &lt;a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/260316_BSI_informiert_Betroffene_Keenadu.html" rel="noopener noreferrer" target="_blank"&gt;press release&lt;/a&gt;. Contact attempts that land in the sinkhole are routed to the devices' internet providers, which notify their customers.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The federal data protection commissioner (BfDI) approved the measure, stating in an &lt;a href="https://www.bfdi.bund.de/SharedDocs/Kurzmeldungen/DE/2026/27_BSI_Keenadu.html" rel="noopener noreferrer" target="_blank"&gt;approval notice&lt;/a&gt; that the malware can steal data and secretly enable cameras and microphones.&lt;/p&gt;
-&lt;p&gt;Deutsche Telekom Security GmbH is supporting the operation, and displaying the notice involves no access to the data stored on a device, according to the agency. The sinkhole keeps connection records, including device details the malware itself sends, and deletes them after up to 3 months.&lt;/p&gt;
-&lt;p&gt;The agency used the same technique in the &lt;a href="https://thehackernews.com/2024/12/germany-disrupts-badbox-malware-on.html" rel="noopener noreferrer" target="_blank"&gt;BADBOX takedown&lt;/a&gt; of December 2024, cutting at least 30,000 devices in Germany that had shipped with that malware off from their operators and urging their owners to disconnect them.&lt;/p&gt;
-&lt;p&gt;Keenadu came to light in a &lt;a href="https://thehackernews.com/2026/02/keenadu-firmware-backdoor-infects.html" rel="noopener noreferrer" target="_blank"&gt;February disclosure&lt;/a&gt; by Kaspersky, which believes the code was planted during the firmware build process as part of a supply-chain attack. Some infected firmware carried valid signatures and reached devices through over-the-air updates.&lt;/p&gt;
-&lt;p&gt;The code injects itself into Zygote, the process that starts every Android app, so a copy of the malware runs inside each app on the device. That position gives its operators what the researchers called "virtually unrestricted control over the victim's device." So far, it has mostly been used for advertising fraud and redirecting searches to engines controlled by the attackers.&lt;/p&gt;
-&lt;p&gt;The company said in a November &lt;a href="https://securelist.com/how-to-protect-against-preinstalled-android-malware/122093/" rel="noopener noreferrer" target="_blank"&gt;telemetry report&lt;/a&gt; that it found Keenadu on more than 220,000 devices in the first ten months of 2026. The figure comes from its own detections and is not a count of devices the German operation has reached.&lt;/p&gt;
-&lt;p&gt;A &lt;a href="https://www.sophos.com/en-us/blog/android-devices-ship-with-firmware-level-malware" rel="noopener noreferrer" target="_blank"&gt;separate analysis&lt;/a&gt; by Sophos counted more than 500 compromised Android devices across nearly 50 low-cost models in 40 countries as of March 4. Its detections found the backdoor in the system launcher apps of models from brands such as BLU and Ulefone.&lt;/p&gt;
-&lt;p&gt;None of these repairs an infected device. Keenadu sits in the firmware, where antivirus scans and factory resets do not reach it, the agency says. The infected system library cannot be removed with Android's standard tools, according to the February &lt;a href="https://securelist.com/keenadu-android-backdoor/118913/" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt;.&lt;/p&gt;
-
-&lt;p&gt;A tablet that shows no warning is not proven clean either: the notice reaches only devices whose malware actually contacts the rerouted servers.&lt;/p&gt;
-&lt;p&gt;For a device that shows the warning, or a model an owner suspects, the agency's advice is to:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Turn off Wi-Fi and mobile data.&lt;/li&gt;
-&lt;li&gt;Enter no passwords, banking details, or other sensitive information on the device.&lt;/li&gt;
-&lt;li&gt;Ask the manufacturer whether a clean firmware update exists for the exact model.&lt;/li&gt;
-&lt;li&gt;Change the passwords for email, Google, banking, and other accounts used on it, from a different, trusted device.&lt;/li&gt;
-&lt;li&gt;Install clean firmware, or replace the device if no update exists.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Once clean firmware is installed, the agency's guidance considers a device clean after 2 days have passed without a new warning. Alldocube, a tablet maker named in the February research, has issued new firmware versions, and Kaspersky says the ones the manufacturer shared with it are not infected.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html</guid>
-      <category>cyber</category>
-      <pubDate>Wed, 16 Dec 2026 22:30:55 +0530</pubDate>
-    <dc:creator>The Hacker News</dc:creator><media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMNIKsQhDTBTXvkjeRrwjB1ck4STFE_OFaTrIaBLU7aCP6LmUbb7F663JFcrjZQ4k8kQtqgHadsKnZHjrWo2GLeqrsRrgqanuXoFFTFSwsVEwNT7CHGoHeg6lGQbm_kxalhdK3XKZlGFtaI0S8VYPr4H_CD9el8QjfzqRZSP3fTqtMLUMNBYzQjkl_MIU/s1600/germany-malware.jpg" /><media:content url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMNIKsQhDTBTXvkjeRrwjB1ck4STFE_OFaTrIaBLU7aCP6LmUbb7F663JFcrjZQ4k8kQtqgHadsKnZHjrWo2GLeqrsRrgqanuXoFFTFSwsVEwNT7CHGoHeg6lGQbm_kxalhdK3XKZlGFtaI0S8VYPr4H_CD9el8QjfzqRZSP3fTqtMLUMNBYzQjkl_MIU/s1600/germany-malware.jpg" medium="image" type="image/jpeg" /></item>
-    <item>
-      <title>Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls (2026)</title>
-      <link>https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html</link>
-      <description>A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday. Tracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login access to run code as root or crash the device. It sits in the VPN web server, which runs when…</description>
-      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPJc81fzYeD-ugzaWDxjhbMFiuJ2wLTcL_GD7HnYWsJa_X1diFzdxM_tTQce6m9jZPBm51zZkPd7Qe4Nc0mjTaLaCZli3KiKacpwHkGIYyDeBShnReqcq_rkbanqxhBMq8Ik7uoQ2JosX9AgDAxmLLiUcIol3tR9PXtCtZRkN8KfQ8sApOQOaphqIBgek/s1600/cisco-score.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPJc81fzYeD-ugzaWDxjhbMFiuJ2wLTcL_GD7HnYWsJa_X1diFzdxM_tTQce6m9jZPBm51zZkPd7Qe4Nc0mjTaLaCZli3KiKacpwHkGIYyDeBShnReqcq_rkbanqxhBMq8Ik7uoQ2JosX9AgDAxmLLiUcIol3tR9PXtCtZRkN8KfQ8sApOQOaphqIBgek/s1600/cisco-score.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday.&lt;/p&gt;
-&lt;p&gt;Tracked as &lt;strong&gt;CVE-2026-131524&lt;/strong&gt; (CVSS score: 10.0), the bug could allow a remote attacker with no login access to run code as root or crash the device. It sits in the VPN web server, which runs when remote-access VPN is turned on.&lt;/p&gt;
-&lt;p&gt;The company said it learned of the attacks in November. The fix has existed since September 16: it shipped in a scheduled hardening release, where bug fixes share grouped CVEs instead of getting their own. The flaw received its own CVE and a public advisory, only yesterday.&lt;/p&gt;
-&lt;p&gt;Those September releases do not cover four more VPN flaws disclosed alongside them yesterday, one of which could allow an attacker to connect to a VPN without authentication. A firewall patched in September can therefore still need the newer updates.&lt;/p&gt;
-&lt;p&gt;A device is vulnerable if it runs an affected release and has SSL VPN enabled, or IKEv2 remote-access VPN with client services enabled. The &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-131524" rel="noopener noreferrer" target="_blank"&gt;CVE record&lt;/a&gt; lists 133 affected ASA releases and 60 FTD releases, the oldest being ASA 9.16.1 and FTD 7.0.0.&lt;/p&gt;
-&lt;p&gt;Secure FMC Software, the management product, is not affected by any of the five flaws disclosed yesterday.&lt;/p&gt;
-&lt;p&gt;In November, the company's Product Security Incident Response Team "became aware of active exploitation of this vulnerability," the advisory says. It does not say who is attacking, how many organizations were hit, when the attacks began, or what the attacks achieved.&lt;/p&gt;
-&lt;p&gt;The flaw is at least the third VPN flaw in ASA and FTD software reported as exploited this year, after &lt;a href="https://thehackernews.com/2026/08/cisco-asa-and-ftd-flaw-exploited-in.html" rel="noopener noreferrer" target="_blank"&gt;the August &lt;/a&gt;and &lt;a href="https://thehackernews.com/2026/10/cisco-patches-actively-exploited-asa.html" rel="noopener noreferrer" target="_blank"&gt;October flaws&lt;/a&gt;, both of which could only be used to crash or reload devices.&lt;/p&gt;
-&lt;p&gt;CISA added it to the &lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;Known Exploited Vulnerabilities&lt;/a&gt; catalog yesterday, giving U.S. federal civilian agencies until Saturday to apply the fixes, and flagged it for forensic triage.&lt;/p&gt;
-
-&lt;p&gt;The fix shipped in September's hardening releases, the &lt;a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt; says. A device that installed the releases listed in the &lt;a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-asaftdfmc-uvpPROhN" rel="noopener noreferrer" target="_blank"&gt;September hardening advisory&lt;/a&gt; is already protected against this flaw.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The flaw came to light during work on a customer support case, and it had no CVE of its own until yesterday: under the company's disclosure model, bugs fixed in hardening releases share grouped CVEs rather than getting individual ones.&lt;/p&gt;
-&lt;p&gt;Updating removes the flaw, not an intruder who already used it, so a firewall that sat exposed and unpatched needs a review as well as an update.&lt;/p&gt;
-&lt;p&gt;The four other flaws, described in a separate &lt;a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x" rel="noopener noreferrer" target="_blank"&gt;SSL VPN advisory&lt;/a&gt;, affect the remote-access SSL VPN login of ASA and FTD software. They apply only where SSL VPN is enabled and the tunnel group authenticates users interactively, such as by LDAP, RADIUS, or a local user database.&lt;/p&gt;
-&lt;p&gt;Deployments where every tunnel group, including the default one, uses certificate authentication with SCEP enrollment disabled are not affected. That exception applies to the four flaws only, not to the exploited one.&lt;/p&gt;
-&lt;p&gt;The most serious &lt;strong&gt;CVE-2026-131525&lt;/strong&gt;, rated 7.4, is an authentication bypass: a rejected login can leave a leftover authentication handle, and an attacker who reuses it could connect without authentication.&lt;/p&gt;
-&lt;p&gt;The others could let an attacker hijack another user's in-progress login and connect without a password (&lt;strong&gt;CVE-2026-131527&lt;/strong&gt;, rated 6.8), block another user's password or multi-factor challenge from completing (&lt;strong&gt;CVE-2026-131526&lt;/strong&gt;, 5.3), or take over another user's pending VPN session (&lt;strong&gt;CVE-2026-131529&lt;/strong&gt;, 5.3).&lt;/p&gt;
-&lt;p&gt;The flaws work independently of one another, and a release affected by one may not be affected by the others. The company said it is "not aware of any public announcements or malicious use of the vulnerabilities," and it credits &lt;strong&gt;Ilyass El Hadi&lt;/strong&gt; of &lt;strong&gt;Armadin &lt;/strong&gt;and &lt;strong&gt;Himanshu Anand&lt;/strong&gt; of &lt;strong&gt;watchTowr &lt;/strong&gt;with reporting them.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Cisco Secure Access&lt;/strong&gt;, the company's cloud service, was also affected but has been fixed in the cloud, with no user action needed. The cloud-delivered firewall and cloud management products are not affected.&lt;/p&gt;
-&lt;h3&gt;What to Install&lt;/h3&gt;
-&lt;p&gt;The advisories point to one set of releases for the most complete coverage of all five flaws. Release trains marked migrate have no fixed build listed, and devices on them must move to a release that does.&lt;/p&gt;
-&lt;table style="border-collapse: collapse;width: 100%;border: 1px solid #ccc;"&gt;
-&lt;caption&gt;Cisco Secure Firewall ASA Software&lt;/caption&gt;
-&lt;tbody&gt;
-&lt;tr style="background-color: #f2f2f2;"&gt;
-&lt;th scope="col" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        ASA release
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        First fixed release
-      &lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;9.18 and earlier&lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;Migrate to a fixed release&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;9.20&lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;9.20.4.54&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;9.22&lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;9.22.3.50&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;9.23&lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;Migrate to a fixed release&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;9.24&lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;9.24.10.3&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;table style="border-collapse: collapse;width: 100%;border: 1px solid #ccc;margin-top: 20px;"&gt;
-&lt;caption&gt;Cisco Secure FTD Software&lt;/caption&gt;
-&lt;tbody&gt;
-&lt;tr style="background-color: #f2f2f2;"&gt;
-&lt;th scope="col" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        FTD release
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid #ccc;padding: 10px;text-align: left;"&gt;
-        First fixed release
-      &lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;7.2 and earlier&lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;Migrate to a fixed release&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;7.4&lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;Hot fix 7.4.12-HZ-3 (7.4.13 planned, January 2027)&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;7.6&lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;Hot fix 7.6.10-ES-1 (7.6.11 planned, January 2027)&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;7.7&lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;Migrate to a fixed release&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;10.0&lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;Migrate to a fixed release&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;10.1&lt;/td&gt;
-&lt;td style="border: 1px solid #ccc;padding: 10px;"&gt;Hot fix 10.1.1-F-2 (Secure Firewall 200 Series), 10.1.1-E-1 (other platforms)&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;The January 2027 releases are planned, not out yet. The hot fixes can be installed now, but there is no workaround for any of the five flaws, so a device that cannot be updated remains exposed.&lt;/p&gt;
-
-&lt;p&gt;The &lt;a href="https://sec.cloudapps.cisco.com/security/center/softwarechecker.x" rel="noopener noreferrer" target="_blank"&gt;Cisco Software Checker&lt;/a&gt; maps a specific build to the advisories that affect it and the earliest releases that fix them.&lt;/p&gt;
-&lt;h3&gt;Why the Warning Came in December&lt;/h3&gt;
-&lt;p&gt;Cisco moved to this &lt;a href="https://blogs.cisco.com/security/strengthening-the-foundation-a-predictable-customer-focused-response-to-ai-accelerated-vulnerability-discovery" rel="noopener noreferrer" target="_blank"&gt;disclosure model&lt;/a&gt; in June: hardening releases on the first and third Wednesday of each month, with the bugs they fix grouped by weakness class and CVEs.&lt;/p&gt;
-&lt;p&gt;The announcement says the emergency process for actively exploited flaws is unchanged, and that a flaw known to be exploited still gets an individual CVE.&lt;/p&gt;
-&lt;p&gt;The same thing happened in October, when an exploited &lt;a href="https://thehackernews.com/2026/10/cisco-warns-of-active-attacks.html" rel="noopener noreferrer" target="_blank"&gt;email gateway flaw&lt;/a&gt; had been fixed weeks earlier in a September hardening release.&lt;/p&gt;
-&lt;p&gt;The advisories do not say when the flaw was found, whether one of September's grouped CVEs covered it, whether customers were privately warned beforehand, or what set the December disclosure date.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html</guid>
-      <category>cyber</category>
-      <pubDate>Thu, 17 Dec 2026 00:19:03 +0530</pubDate>
-    <dc:creator>The Hacker News</dc:creator><media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPJc81fzYeD-ugzaWDxjhbMFiuJ2wLTcL_GD7HnYWsJa_X1diFzdxM_tTQce6m9jZPBm51zZkPd7Qe4Nc0mjTaLaCZli3KiKacpwHkGIYyDeBShnReqcq_rkbanqxhBMq8Ik7uoQ2JosX9AgDAxmLLiUcIol3tR9PXtCtZRkN8KfQ8sApOQOaphqIBgek/s1600/cisco-score.jpg" /><media:content url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPJc81fzYeD-ugzaWDxjhbMFiuJ2wLTcL_GD7HnYWsJa_X1diFzdxM_tTQce6m9jZPBm51zZkPd7Qe4Nc0mjTaLaCZli3KiKacpwHkGIYyDeBShnReqcq_rkbanqxhBMq8Ik7uoQ2JosX9AgDAxmLLiUcIol3tR9PXtCtZRkN8KfQ8sApOQOaphqIBgek/s1600/cisco-score.jpg" medium="image" type="image/jpeg" /></item>
-    <item>
-      <title>New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions (2026)</title>
-      <link>https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html</link>
-      <description>A newly disclosed flaw in the Linux kernel, called Dirty Wrap , lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions. The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the…</description>
-      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjg1boKryzGTFBrxFtWmWJQUXURxTAfUUp4HljN7haAxZTPjCSe3zfw838VMBiHH41ctENCEzGtUoU_K7BmA8pzQsVDKq4ofinxwRM_A6rdWtMSHko99kF-rOEkOhbOUPy7_uhaqe8X85CdcXZ5C5wlfZv5i1OqlwNO8hnw4333Wczo2caFQM178kErdCs/s1600/dirty-linux.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjg1boKryzGTFBrxFtWmWJQUXURxTAfUUp4HljN7haAxZTPjCSe3zfw838VMBiHH41ctENCEzGtUoU_K7BmA8pzQsVDKq4ofinxwRM_A6rdWtMSHko99kF-rOEkOhbOUPy7_uhaqe8X85CdcXZ5C5wlfZv5i1OqlwNO8hnw4333Wczo2caFQM178kErdCs/s1600/dirty-linux.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;A newly disclosed flaw in the &lt;strong&gt;Linux &lt;/strong&gt;kernel, called &lt;strong&gt;Dirty Wrap&lt;/strong&gt;, lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions.&lt;/p&gt;
-&lt;p&gt;The flaw is tracked as &lt;strong&gt;CVE-2026-145930&lt;/strong&gt; and sits in kTLS, the part of the kernel that handles TLS encryption for programs. Its vulnerable code dates back to December 2018.&lt;/p&gt;
-&lt;p&gt;The Linux kernel project published the CVE yesterday, after fixes reached all supported stable kernels earlier this week, and a public exploit is now available.&lt;/p&gt;
-&lt;p&gt;Security researcher &lt;strong&gt;Juan Agustin Niccolini&lt;/strong&gt;, who released the exploit, reported that it gained root access on 6 major Linux distribution families in their default configurations, including Ubuntu, Debian, Red Hat Enterprise Linux, and Fedora.&lt;/p&gt;
-&lt;p&gt;Reaching root this way needs an attacker who can already run code on the machine, so it is not a remote, internet-based attack.&lt;/p&gt;
-&lt;p&gt;The bug matters most where people who are not fully trusted can run code: shared servers, build runners, and the hosts behind containers and Kubernetes nodes. No attacks using it have been reported in public sources as of publication.&lt;/p&gt;
-&lt;p&gt;In his &lt;a href="https://seclists.org/oss-sec/2026/q4/1214" rel="noopener noreferrer" target="_blank"&gt;oss-sec disclosure&lt;/a&gt;, Niccolini put the container risk at "host root at most, lateral movement between containers at least." The escape worked only where the host had already loaded the kTLS module, which some systems do on their own, and he reported as host root from a default Docker container with no added permissions on Ubuntu 22.04 and 24.04.&lt;/p&gt;
-&lt;p&gt;kTLS lets a program hand its TLS encryption to the kernel. The flaw, as set out in the researcher's &lt;a href="https://agus.red/DirtyWrap" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt;, allows a program that can only read a file to make the kernel overwrite that file's page cache, the shared in-memory copy that every program reads and runs from. Writing over the cached copy of /bin/su, which runs as root, lets an unprivileged user turn the next use of su into a root shell.&lt;/p&gt;
-
-&lt;p&gt;The change happens only in memory, so the file on disk is untouched, and a reboot or clearing the cache restores the original su. That also means disk-based integrity checks will not see the change on their own. The &lt;a href="https://github.com/agusnicco/DirtyWrap" rel="noopener noreferrer" target="_blank"&gt;proof-of-concept code&lt;/a&gt; is public.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;A &lt;a href="https://access.redhat.com/security/cve/CVE-2024-0646" rel="noopener noreferrer" target="_blank"&gt;related problem&lt;/a&gt; in the same kTLS code, tracked as CVE-2024-0646 and fixed in January 2024, was patched in a way that left the deeper flaw in place.&lt;/p&gt;
-&lt;p&gt;The &lt;a href="https://github.com/torvalds/linux/commit/80a141905909ae1f46938180e7fb8c7291363c9a" rel="noopener noreferrer" target="_blank"&gt;fix commit&lt;/a&gt; for Dirty Wrap names both the original 2018 code and that earlier, incomplete fix. Public kernel patches for the bug were posted starting on October 30, so it had not stayed hidden for eight years.&lt;/p&gt;
-&lt;p&gt;Niccolini wrote the fix. Two others, Kyle Zeng and Eddy Tsalolikhin, are credited with independently reporting the bug, and he has said he found it during an audit helped by a large language model.&lt;/p&gt;
-&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjFVjVql253c0rJ5VYbhzaO9HMyTgenOySyZ22dAbWcecQca1uKcs9arJ4384F4mbdgWAeH0_DVV8QmBCAJs6S7pAPzlvyiooD5a34qDl7j8y0rqxz0HAxvqC-BYluGfQVeftYvXMTZequOjxt7yzzr1quDAw898wsxn3R78W2E5r3Z0K8NEtFYbkhc7kM/s1600/linux.gif" style="clear: left;display: block;float: left;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="812" data-original-width="1280" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjFVjVql253c0rJ5VYbhzaO9HMyTgenOySyZ22dAbWcecQca1uKcs9arJ4384F4mbdgWAeH0_DVV8QmBCAJs6S7pAPzlvyiooD5a34qDl7j8y0rqxz0HAxvqC-BYluGfQVeftYvXMTZequOjxt7yzzr1quDAw898wsxn3R78W2E5r3Z0K8NEtFYbkhc7kM/s1600/linux.gif" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;Dirty Wrap is the latest of several page-cache-write flaws found in the Linux kernel this year, after Copy Fail and &lt;a href="https://thehackernews.com/2026/05/linux-kernel-dirty-frag-lpe-exploit.html" rel="noopener noreferrer" target="_blank"&gt;the Dirty Frag chain&lt;/a&gt;. Because this one sits in the kernel's TLS code, the mitigations for those earlier flaws do not stop it, and its own mitigation does not stop them.&lt;/p&gt;
-&lt;h3&gt;Patching and Mitigation&lt;/h3&gt;
-&lt;p&gt;The fix is in the mainline kernel and in &lt;a href="https://www.kernel.org/" rel="noopener noreferrer" target="_blank"&gt;stable releases&lt;/a&gt; that shipped earlier this week. The &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-145930" rel="noopener noreferrer" target="_blank"&gt;CVE record&lt;/a&gt; lists the affected range as every kernel from 4.20 up to the fixed versions below, though whether a given machine is exposed also depends on its build and on backported code.&lt;/p&gt;
-&lt;table style="border-collapse: collapse;border: 1px solid rgb(204, 204, 204);width: 100%;"&gt;
-&lt;tbody&gt;&lt;tr style="background-color: #f2f2f2;"&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Branch
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        First fixed version
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Released
-      &lt;/th&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;6.1.y&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;&lt;code&gt;6.1.195&lt;/code&gt;&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Dec 14, 2026&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;6.6.y&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;&lt;code&gt;6.6.165&lt;/code&gt;&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Dec 14, 2026&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;6.12.y&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;&lt;code&gt;6.12.122&lt;/code&gt;&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Dec 14, 2026&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;6.18.y&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;&lt;code&gt;6.18.68&lt;/code&gt;&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Dec 14, 2026&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;7.3.y&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;&lt;code&gt;7.3.9&lt;/code&gt;&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Dec 14, 2026&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;7.4 (mainline)&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;&lt;code&gt;7.4-rc6&lt;/code&gt;&lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Dec 6, 2026&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;The &lt;code&gt;7.4-rc6&lt;/code&gt; fix is in a development release. Production systems should move to a fixed stable kernel from their distributor.&lt;/p&gt;
-
-&lt;p&gt;Distributions ship the fix in their own kernel packages, and availability varies. The &lt;a href="https://security-tracker.debian.org/tracker/CVE-2026-145930"&gt;Debian tracker&lt;/a&gt; shows the fix in the unstable branch and in a trixie security update, while its bookworm packages are still marked vulnerable as of publication.&lt;/p&gt;
-&lt;p&gt;Red Hat rates the flaw Important and gave it a preliminary severity score of 7.8. It had not listed fixed packages when this article was published, and Ubuntu had not yet published a page for the CVE.&lt;/p&gt;
-&lt;p&gt;Until a fixed kernel is in place, the researcher's advice is to stop the kTLS module from loading, with a configuration entry and by then unloading it:&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;echo "install tls /bin/false" | sudo tee /etc/modprobe.d/dirtywrap.conf&lt;/code&gt;&lt;br/&gt;&lt;code&gt;sudo modprobe -r bonding tls&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Blocking the module with a blacklist is not enough, because the bonding module pulls it in, and limiting unprivileged user namespaces does not help on hosts that load kTLS on their own, as some Ubuntu and SLES systems on AWS do. The same block also turns off kernel TLS for programs that rely on it, so patching is the better fix where it is available.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html</guid>
-      <category>cyber</category>
-      <pubDate>Thu, 17 Dec 2026 00:56:51 +0530</pubDate>
-    <dc:creator>The Hacker News</dc:creator><media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjg1boKryzGTFBrxFtWmWJQUXURxTAfUUp4HljN7haAxZTPjCSe3zfw838VMBiHH41ctENCEzGtUoU_K7BmA8pzQsVDKq4ofinxwRM_A6rdWtMSHko99kF-rOEkOhbOUPy7_uhaqe8X85CdcXZ5C5wlfZv5i1OqlwNO8hnw4333Wczo2caFQM178kErdCs/s1600/dirty-linux.jpg" /><media:content url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjg1boKryzGTFBrxFtWmWJQUXURxTAfUUp4HljN7haAxZTPjCSe3zfw838VMBiHH41ctENCEzGtUoU_K7BmA8pzQsVDKq4ofinxwRM_A6rdWtMSHko99kF-rOEkOhbOUPy7_uhaqe8X85CdcXZ5C5wlfZv5i1OqlwNO8hnw4333Wczo2caFQM178kErdCs/s1600/dirty-linux.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching (2026)</title>
       <link>https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html</link>
@@ -444,7 +217,18 @@
 &lt;p&gt;CVE-2026-151754 is separate from the &lt;a href="https://thehackernews.com/2026/11/experts-demonstrate-barracuda-email.html" rel="noopener noreferrer" target="_blank"&gt;two ESG flaws&lt;/a&gt; Barracuda disclosed on November 2, and the patches for those do not fix it.&lt;/p&gt;
 &lt;p&gt;As of publication, the flaw is not listed in the &lt;a href="https://www.cisa.gov/kev" rel="noopener noreferrer" target="_blank"&gt;KEV catalog&lt;/a&gt; of exploited vulnerabilities kept by the U.S. Cybersecurity and Infrastructure Security Agency (CISA).&lt;/p&gt;
 &lt;p&gt;The agency's assessment attached to the CVE record also lists exploitation as none. The absence of either record is not evidence that the attacks did not happen.&lt;/p&gt;
-&lt;p&gt;ESG appliances were also hit by a zero-day campaign in 2023, prompting the company to urge affected customers to &lt;a href="https://thehackernews.com/2023/06/barracuda-urges-immediate-replacement.html" rel="noopener noreferrer" target="_blank"&gt;replace compromised appliances&lt;/a&gt; outright. Nothing in yesterday's disclosures links the new attacks to that campaign.&lt;/p&gt;</content:encoded>
+&lt;p&gt;ESG appliances were also hit by a zero-day campaign in 2023, prompting the company to urge affected customers to &lt;a href="https://thehackernews.com/2023/06/barracuda-urges-immediate-replacement.html" rel="noopener noreferrer" target="_blank"&gt;replace compromised appliances&lt;/a&gt; outright. Nothing in yesterday's disclosures links the new attacks to that campaign.&lt;/p&gt;
+&lt;h3&gt;Update: Barracuda Shares Six Attacker IP Addresses&lt;/h3&gt;
+&lt;p&gt;On December 18, the company shared six IP addresses linked to the attacks in an update to its &lt;a href="https://trust.barracuda.com/security/cve-2026-151754" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt;. Defenders can check them against retained logs.&lt;/p&gt;
+&lt;p&gt;Four of the addresses are attacker nodes in China and Hong Kong. The other two are operational relays, one associated with access to the web interface and the other with reconnaissance and port scanning, according to the company.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;58.241.7.174&lt;/code&gt; (attacker node, China)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;123.203.135.164&lt;/code&gt; (attacker node, Hong Kong)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;103.40.172.18&lt;/code&gt; (attacker node, Hong Kong)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;180.158.190.248&lt;/code&gt; (attacker node, China)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;45.76.52.198&lt;/code&gt; (operational relay, web interface access)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;149.54.250.15&lt;/code&gt; (operational relay, reconnaissance and port scanning)&lt;/li&gt;
+&lt;/ul&gt;</content:encoded>
       <guid isPermaLink="false">https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html</guid>
       <category>cyber</category>
       <pubDate>Thu, 17 Dec 2026 14:06:28 +0530</pubDate>
@@ -1046,10 +830,10 @@
     <item>
       <title>Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts (2026)</title>
       <link>https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html</link>
-      <description>Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code on the system. The vulnerabilities are listed below - CVE-2026-149556 (CVSS…</description>
+      <description>Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code on the system. Four of the 13 vulnerabilities can lead to code execution on the…</description>
       <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0m0O_3vZbG-BtOTGRibAnWhkTWs3OlIXkcY3n6rVhVzDGgHYxklvb-bq8fhZ8j2H60yL5nAibG4bKwu2HD1HVGJo6Foscb-O_Dl95wjUoJ6IneTJATQocVpehyphenhyphenuyibC5dC4AWRm3aLnpNQLK-j_n3XEeUXy3jnPma7Xp1DY4fYxyOt9SlOpaffkIB86on/s1600/vmware-flaws.png" style="clear: left;display: block;float: left;padding: 1em 0px;text-align: center;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0m0O_3vZbG-BtOTGRibAnWhkTWs3OlIXkcY3n6rVhVzDGgHYxklvb-bq8fhZ8j2H60yL5nAibG4bKwu2HD1HVGJo6Foscb-O_Dl95wjUoJ6IneTJATQocVpehyphenhyphenuyibC5dC4AWRm3aLnpNQLK-j_n3XEeUXy3jnPma7Xp1DY4fYxyOt9SlOpaffkIB86on/s1600/vmware-flaws.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
 &lt;p&gt;Broadcom on Thursday &lt;a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937" rel="noopener noreferrer" target="_blank"&gt;released&lt;/a&gt; updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code on the system.&lt;/p&gt;
-&lt;p&gt;The vulnerabilities are listed below -&lt;/p&gt;
+&lt;p&gt;Four of the 13 vulnerabilities can lead to code execution on the system running the affected VMware software&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;CVE-2026-149556&lt;/strong&gt; (CVSS score: 9.3) - A heap out-of-bounds memory access vulnerability in the SVGA device virtual PCI graphics adapter of VMware ESX, Workstation, and Fusion that could allow a malicious actor with local administrative privileges on a virtual machine that has 3D graphics acceleration enabled to execute code on the host. (Fixed in &lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;CVE-2026-149557&lt;/strong&gt; (CVSS score: 9.3) - A heap-overflow vulnerability in the shared folders feature supporting 9PFS of VMware Workstation and Fusion that could allow a malicious actor with local administrative privileges on a virtual machine that has shared folders enabled to execute code on the host. (The 9PFS feature is disabled by default.)&lt;/li&gt;
@@ -1078,14 +862,14 @@
 &lt;p&gt;The shortcoming affects the following products and versions -&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;VMware Cloud Foundation and VMware vSphere Foundation 9.1.x.x - 9.1.2.0100&lt;/li&gt;
-&lt;li&gt;VMware Cloud Foundation and VMware vSphere Foundation 9.0.x.x - Patch pending&lt;/li&gt;
+&lt;li&gt;VMware Cloud Foundation and VMware vSphere Foundation 9.0.x.x - Fixed in vCenter 9.0.2.0400&lt;/li&gt;
 &lt;li&gt;VMware vCenter 8.0 - 8.0 U3n&lt;/li&gt;
 &lt;li&gt;VMware Cloud Foundation 5.x (vCenter component) - Async patch to 8.0 U3n&lt;/li&gt;
 &lt;li&gt;VMware Telco Cloud Platform 3.0, 4.x, 5.0.x, 5.1.x, 5.2 (vCenter component) - &lt;a href="https://knowledge.broadcom.com/external/article/467817" rel="noopener noreferrer" target="_blank"&gt;KB467817&lt;/a&gt; (requires login)&lt;/li&gt;
 &lt;li&gt;VMware Telco Cloud Infrastructure 3.0 (vCenter component) - &lt;a href="https://knowledge.broadcom.com/external/article/467817" rel="noopener noreferrer" target="_blank"&gt;KB467817&lt;/a&gt; (requires login)&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;"Update vCenter. Restrict write access to the backup repository to the account that vCenter uses to store backups and to the administrators who manage the repository," Broadcom said.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;(The story has been updated after publication to reflect the correct CVSS score associated with CVE-2026-149568. It  is 8.8 and not 9.3 as previously stated. The error is regretted.)&lt;/em&gt;&lt;/p&gt;</content:encoded>
+&lt;p&gt;&lt;em&gt;(An earlier version assigned CVE-2026-149568 a CVSS score of 9.3 and counted it as the fourth Critical vulnerability. Its score is 8.8. Three of the 13 vulnerabilities are rated Critical. Update, December 19, 2026. Broadcom revised its advisory on December 18 to identify vCenter 9.0.2.0400 as the fixed release for VMware Cloud Foundation and VMware vSphere Foundation 9.0.x.x. The original version of this article listed that patch as pending.)&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html</guid>
       <category>cyber</category>
       <pubDate>Fri, 18 Dec 2026 10:48:19 +0530</pubDate>
@@ -1572,7 +1356,9 @@
 &lt;p&gt;Lupovis also noted that the threat actor's script hides the command in the uploaded file's name on the conference scheduling upload (vcs_conf_schedule) and then requests web shells written into /slides/ through a path traversal. This like&lt;/p&gt;
 &lt;p&gt;"Mitel describes CVE-2026-155111 as command injection through pre-staged content and an insecure web server configuration, and CVE-2026-146888 as unauthenticated command injection in AWV," Bellekens added. "Both fit what we saw better than the others, but that is our reading, not Mitel's mapping."&lt;/p&gt;
 &lt;p&gt;The threat intelligence company said it also detected a different operator attempting command injection through a NuPoint (NPM) DWR call on December 10, 2026. However, it bears noting these are exploitation attempts against its sensors and do not reflect successful exploitation in real-world attacks. According to Mitel, none of the NPM command injection flaws have come under active exploitation.&lt;/p&gt;
-&lt;p&gt;Given the severity of the vulnerabilities, users are advised to update to the latest versions, close AMW on port 80 as well as 443, and check /home/e-smith/awc/slides/ for unexpected .php, .sh, .log or .out files.&lt;/p&gt;</content:encoded>
+&lt;p&gt;Given the severity of the vulnerabilities, users are advised to update to the latest versions, close AMW on port 80 as well as 443, and check /home/e-smith/awc/slides/ for unexpected .php, .sh, .log or .out files.&lt;/p&gt;
+&lt;h3&gt;Update&lt;/h3&gt;
+&lt;p&gt;The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on December 18, 2026, &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;added&lt;/a&gt; all the eight vulnerabilities impacting Mitel MiCollab and MiVB SVI to its Known Exploited Vulnerabilities (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;KEV&lt;/a&gt;) catalog, requiring federal agencies to apply the patches by December 21, 2026.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html</guid>
       <category>cyber</category>
       <pubDate>Fri, 18 Dec 2026 23:14:35 +0530</pubDate>
@@ -1587,11 +1373,11 @@
 &lt;p&gt;"Observed samples abuse a legitimately signed Embarcadero binary as the host executable that runs the loader DLL."&lt;/p&gt;
 &lt;p&gt;The activity is being tracked by Elastic under the moniker &lt;strong&gt;REF1732&lt;/strong&gt;, describing the malware as an evolution of a DLL artifact that Palo Alto Networks Unit 42 first &lt;a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-08-12-ClickFix-Campaign-Abuses-Mozilla-Firefox-Binary.txt" rel="noopener noreferrer" target="_blank"&gt;documented&lt;/a&gt; in August 2026 as being distributed using ClickFix attacks and launched via DLL sideloading ("mozglue.dll") using legitimate signed Mozilla Firefox binaries ("plugin-container.exe").&lt;/p&gt;
 &lt;p&gt;The malware is designed to facilitate browser profile manipulation and command-and-control (C2) agent communication, as well as install a watchdog component that spawns and manages child processes, while configuring them to spoof their parent process.&lt;/p&gt;
-&lt;p&gt;Notably, it creates &lt;a href="https://www.baeldung.com/cs/what-is-mutex" rel="noopener noreferrer" target="_blank"&gt;mutexes&lt;/a&gt; called "suomi_com_guard_" and "suomi_wd_guard_" prefixed to the computer name to ensure that one instance of the malware is running at any given point in time. &lt;/p&gt;
+&lt;p&gt;Notably, it creates &lt;a href="https://www.baeldung.com/cs/what-is-mutex" rel="noopener noreferrer" target="_blank"&gt;mutexes&lt;/a&gt; called "suomi_com_guard_" and "suomi_wd_guard_" prefixed to the computer name to ensure that only one instance of the malware is running at any given point in time. &lt;/p&gt;
 &lt;p&gt;SUOMIRAT improves upon its predecessor by incorporating new capabilities, such as a worming module, a persistence management framework, and a Node.js monitoring component. The latest attacks also abuse a legitimately signed Embarcadero binary to sideload the rogue DLL.&lt;/p&gt;
 &lt;p&gt;What's more, the surveillance component appears to monitor running processes for implants related to &lt;a href="https://thehackernews.com/2026/07/threatsday-cloud-bucket-hijacking.html#ransomware-tooling-overlap" rel="noopener noreferrer" target="_blank"&gt;NodeSnake and Interlock RAT&lt;/a&gt;, both of which are malware families associated with an extortion threat actor tracked by IBM X-Force as &lt;a href="https://thehackernews.com/2026/03/hive0163-uses-ai-assisted-slopoly.html" rel="noopener noreferrer" target="_blank"&gt;Hive0163&lt;/a&gt;. It's worth noting that both NodeSnake and Interlock RAT have been delivered via ClickFix lures, with the hacking crew known to rely on &lt;a href="https://thehackernews.com/2026/06/operation-endgame-disrupts-socgholish.html" rel="noopener noreferrer" target="_blank"&gt;SocGholish&lt;/a&gt; and KongTuke for initial access.&lt;/p&gt;
 
-&lt;p&gt;"Our research into SUOMIRAT illustrates how quickly a previously undocumented malware can evolve in a short period of time," Stepanic, principal security research engineer, said in a statement shared with The Hacker News.&lt;/p&gt;
+&lt;p&gt;"Our research into SUOMIRAT illustrates how quickly a previously undocumented malware can evolve in a short period of time," Stepanic, principal security research engineer at Elastic, said in a statement shared with The Hacker News.&lt;/p&gt;
 &lt;a name="more"&gt;&lt;/a&gt;
 &lt;p&gt;"Within several months of its first appearance in ClickFix campaigns, the family branched out developing new features that include a persistence management framework, worming capability, and their own Node.js monitoring tied to NodeSnake / Interlock RAT. These additions suggest continued development around specific operational requirements."&lt;/p&gt;
 &lt;p&gt;The attack chain begins with KongTuke delivering ClickFix lures through compromised WordPress sites. KongTuke is the name given to a TDS that has pivoted from fake browser updates to ClickFix lures on infected websites. The kit is designed to fingerprint each visitor before loading the ClickFix element.&lt;/p&gt;
@@ -1643,5 +1429,108 @@
       <category>cyber</category>
       <pubDate>Fri, 18 Dec 2026 23:15:31 +0530</pubDate>
     <dc:creator>The Hacker News</dc:creator><media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgP4onPvPKbVn75Lyv9xAyoRqoyUyKE6xdLH4Lx0iK6JUzKbQPzZ78oueCtxMJ2yvlyy842D908kIuE0rPmD2SLaE4DLKkDtTWvNLGVSG9Z_zhkX5teQq100RGlgnRjejw8CHCTu77ja7PLtURU3ITWdV8_GxLNxsngiyY4NwxPOkm8F5IaO4c0Ijms2-9e/s1600/click.jpg" /><media:content url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgP4onPvPKbVn75Lyv9xAyoRqoyUyKE6xdLH4Lx0iK6JUzKbQPzZ78oueCtxMJ2yvlyy842D908kIuE0rPmD2SLaE4DLKkDtTWvNLGVSG9Z_zhkX5teQq100RGlgnRjejw8CHCTu77ja7PLtURU3ITWdV8_GxLNxsngiyY4NwxPOkm8F5IaO4c0Ijms2-9e/s1600/click.jpg" medium="image" type="image/jpeg" /></item>
+    <item>
+      <title>Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers (2026)</title>
+      <link>https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html</link>
+      <description>The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities ( KEV ) catalog, following reports of active exploitation. The pair of…</description>
+      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh6C_sZ2CzzYizrj3pXzfsG56pdn_O9BNXwI8LtgFoCEuSK_lqoWII3akszeDsuZ4xD4L_O_Vr5Btw0xpiSPsEbdUhpPXVdpH640En2yV-0dVMKQpSCxkySJ_9G9WHQPygmhU6Y94oTZgBAqpu2S0NN0Ve1yl2NPD0RI5KMTgfpGTyHwQg8QLFosGDH5uzT/s1600/whm.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh6C_sZ2CzzYizrj3pXzfsG56pdn_O9BNXwI8LtgFoCEuSK_lqoWII3akszeDsuZ4xD4L_O_Vr5Btw0xpiSPsEbdUhpPXVdpH640En2yV-0dVMKQpSCxkySJ_9G9WHQPygmhU6Y94oTZgBAqpu2S0NN0Ve1yl2NPD0RI5KMTgfpGTyHwQg8QLFosGDH5uzT/s1600/whm.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;added&lt;/a&gt; two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;KEV&lt;/a&gt;) catalog, following reports of active exploitation.&lt;/p&gt;
+&lt;p&gt;The pair of vulnerabilities affects the Acronis Backup plugin for cPanel and WHM for Linux before build 1.9.3.1039. They have been patched in version 1.9.3 HF5 released earlier this week.&lt;/p&gt;
+&lt;p&gt;CVE-2026-152070 (CVSS score: 8.8) has been described as an improper authorization vulnerability in the system log collection component that could lead to local privilege escalation. CVE-2026-152079 (CVSS score: 8.8) is an operating system command injection bug that also allows for local privilege escalation.&lt;/p&gt;
+&lt;p&gt;As previously &lt;a href="https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html" rel="noopener noreferrer" target="_blank"&gt;reported&lt;/a&gt; by The Hacker News, their addition to the KEV catalog comes after the Canadian Centre for Cyber Security noted in an advisory that "CVE-2026-152070 and CVE-2026-152079 are exploited in the wild."&lt;/p&gt;
+&lt;p&gt;There are currently no details on how the vulnerabilities are being exploited or who is behind these efforts. With the latest development, four different flaws in the product have been added to the KEV catalog since September 2026, the other two being &lt;a href="https://thehackernews.com/2026/09/acronis-cpanel-backup-plugin.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-87886&lt;/a&gt; (CVSS score: 7.8) and &lt;a href="https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-87887&lt;/a&gt; (CVSS score: 7.5).&lt;/p&gt;
+
+&lt;p&gt;Customers who are running version 1.9.4 are advised to downgrade to version 1.9.3 to apply the hotfix.&lt;/p&gt;
+&lt;p&gt;Federal Civilian Executive Branch (FCEB) agencies are being recommended to apply the fixes on January 1, 2027, pursuant to Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk.&lt;/p&gt;
+&lt;p&gt;The development comes as Acronis &lt;a href="https://security-advisory.acronis.com/updates/UPD-2612-c862-3fbe" rel="noopener noreferrer" target="_blank"&gt;released fixes&lt;/a&gt; for two more high- and one low-severity security vulnerabilities in the Acronis Backup plugin for cPanel and WHM on Friday -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://security-advisory.acronis.com/advisories/SEC-12799" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-155513&lt;/a&gt;&lt;/strong&gt; (CVSS score: 8.8) - Local privilege escalation due to missing authorization&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://security-advisory.acronis.com/advisories/SEC-12800" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-152080&lt;/a&gt;&lt;/strong&gt; (CVSS score: 8.8) - Local privilege escalation due to operating system command injection vulnerability&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://security-advisory.acronis.com/advisories/SEC-12777" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-155514&lt;/a&gt;&lt;/strong&gt; (CVSS score: 3.3) - Local information disclosure due to time-of-check to time-of-use (TOCTOU) race condition&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Patches for the flaws are available in version 1.9.3 HF6 (build 1.9.3.1040). "Before you install this update, update Acronis Cyber Cloud and the protection agent to version C26.11," Acronis &lt;a href="https://www.acronis.com/en-eu/support/updates/changes.html?p=41411" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html</guid>
+      <category>cyber</category>
+      <pubDate>Sat, 19 Dec 2026 12:19:06 +0530</pubDate>
+    <dc:creator>The Hacker News</dc:creator><media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh6C_sZ2CzzYizrj3pXzfsG56pdn_O9BNXwI8LtgFoCEuSK_lqoWII3akszeDsuZ4xD4L_O_Vr5Btw0xpiSPsEbdUhpPXVdpH640En2yV-0dVMKQpSCxkySJ_9G9WHQPygmhU6Y94oTZgBAqpu2S0NN0Ve1yl2NPD0RI5KMTgfpGTyHwQg8QLFosGDH5uzT/s1600/whm.jpg" /><media:content url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh6C_sZ2CzzYizrj3pXzfsG56pdn_O9BNXwI8LtgFoCEuSK_lqoWII3akszeDsuZ4xD4L_O_Vr5Btw0xpiSPsEbdUhpPXVdpH640En2yV-0dVMKQpSCxkySJ_9G9WHQPygmhU6Y94oTZgBAqpu2S0NN0Ve1yl2NPD0RI5KMTgfpGTyHwQg8QLFosGDH5uzT/s1600/whm.jpg" medium="image" type="image/jpeg" /></item>
+    <item>
+      <title>Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA (2026)</title>
+      <link>https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html</link>
+      <description>Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. "This will help personalise your experience and show you better content, including more relevant ads and shopping…</description>
+      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwoo4Wap-jwbcwy1IStNORHtrjfliSjkLrvdKoOZqfdkJCcMMbxAtjht0QEt5aD-3CUw2cKFgQEBGR6_UJ0ECE_K2mygff9o5wnkkaTnDz9jfM7lhGJ2dwfjHj3xP-L7TEESsFHNb7ighp6pICPDj66UMQeHl5hNmIVOgTJzFyHXQi8HUpidty6rS0w0E/s1600/muse-agen.png" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwoo4Wap-jwbcwy1IStNORHtrjfliSjkLrvdKoOZqfdkJCcMMbxAtjht0QEt5aD-3CUw2cKFgQEBGR6_UJ0ECE_K2mygff9o5wnkkaTnDz9jfM7lhGJ2dwfjHj3xP-L7TEESsFHNb7ighp6pICPDj66UMQeHl5hNmIVOgTJzFyHXQi8HUpidty6rS0w0E/s1600/muse-agen.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram.&lt;/p&gt;
+&lt;p&gt;"This will help personalise your experience and show you better content, including more relevant ads and shopping recommendations," the social media giant &lt;a href="https://muse.ai/blog/muse-interests-connector" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The company has described Interests as a summary of a user's conversations with Muse, noting that it's rolling out the feature to work with partners and solicit user feedback. It also stressed that the content will not be used to serve personalized ads before March 31, 2027.&lt;/p&gt;
+&lt;p&gt;The fundamental idea is that information gleaned from a user's chat with Muse will be used to deliver tailored content or ads they see on Facebook or Instagram. As an example, Meta said a user might see more Reels featuring scenic trails and ads about hiking gear if they have been chatting with Muse about hiking.&lt;/p&gt;
+&lt;p&gt;In addition, Meta noted that users are in the driving seat, and that they have full visibility to edit or set rules that decide what kind of data Interests may or may not share with its other apps. Users can manage Interests by opening the connector in Settings, or disconnect it entirely to stop sharing.&lt;/p&gt;
+&lt;p&gt;"Interests files are focused on tastes and preferences, and highly personal information is excluded," Meta added. "Interests is enabled for new users by default, but all users can choose to enable or disable Interests at any time."&lt;/p&gt;
+
+&lt;p&gt;The development comes as Meta has begun testing with outside users a more private version of Muse where even the company cannot access the contents of users' conversations, according to &lt;a href="https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy" rel="noopener noreferrer" target="_blank"&gt;Axios&lt;/a&gt;.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;h3&gt;Fake Meta Muse Apps Steal Facebook Credentials&lt;/h3&gt;
+&lt;p&gt;It also coincides with the discovery of five fake apps impersonating Meta Muse on Apple's App Store that are used to steal users' Facebook accounts, according to security researcher &lt;a href="https://husseinsaleh.com/2026/12/17/fake-meta-muse-ai-apps-steal-facebook-accounts/" rel="noopener noreferrer" target="_blank"&gt;Hussein Saleh&lt;/a&gt;. The activity mirrors a &lt;a href="https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html" rel="noopener noreferrer" target="_blank"&gt;prior wave&lt;/a&gt; that involved the use of iOS apps impersonating Meta's Ad Manager to steal Facebook account data.&lt;/p&gt;
+&lt;p&gt;The apps, which all &lt;a href="https://husseinsaleh.com/fake-meta-apps-tracker/" rel="noopener noreferrer" target="_blank"&gt;run from the same backend&lt;/a&gt;, are listed below. They have all been removed from the App Store as of writing.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Muse Agent - Advertisers (Bundle ID: com.elinorfairmont.museagentchatads)&lt;/li&gt;
+&lt;li&gt;Agen AI – Profit Tracker (Bundle ID: com.dragon.agenprofit)&lt;/li&gt;
+&lt;li&gt;Business Manager Pilot AI (Bundle ID: com.businesspopup.pilot)&lt;/li&gt;
+&lt;li&gt;Muse: AI Agent - AI Assistant (Bundle ID: com.muse.companion)&lt;/li&gt;
+&lt;li&gt;Muse Ai Prompt Helper: Agent (Bundle ID: com.nine.mice.assistant)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;"Each app passes Apple's review looking like a harmless AI tool, then a server flips it into a Meta login that loads the real Facebook sign-in and keeps the session," Saleh said. "Search the App Store for 'Muse,' 'Facebook,' or 'ads manager' and the paid result at the top can be one of them, carrying Meta's real Muse logo but published by someone who is not Meta."&lt;/p&gt;
+&lt;p&gt;The fact that the Meta login is a remote configuration is why it's able to bypass Apple's app review process. Once it lands on the App Store, it switches its behavior in real-time to phone an external server ("support-url.fly.dev") and retrieve a Facebook login kit.&lt;/p&gt;
+&lt;p&gt;The login page features a "Log in to with Facebook" button that, when clicked, opens a real Facebook login page where users can enter their credentials. But because the login screen opens as a browser window within the app, the instant the user signs in, their session information is captured and sent to the operator's server.&lt;/p&gt;
+&lt;p&gt;"With that live session, the attacker is already logged into your Facebook on their own machine, without your password and without tripping two-factor again, because the session was minted after the genuine login," Saleh explained.&lt;/p&gt;
+&lt;p&gt;"From there they reach whatever the account controls: Pages, ad accounts and their budgets, and linked Instagram and WhatsApp through the Accounts Center. Two-factor does not stop this, because it is spent before the session is taken, which is also why simply changing your password may not be enough."&lt;/p&gt;
+
+&lt;p&gt;Evidence indicates that the activity is powered by an industrial phishing service that allows an operator to  register, add an app by bundle ID, upload a hosted screen, and turn it on in real-time from a centralized dashboard hosted at "support-url.fly.dev."&lt;/p&gt;
+&lt;p&gt;"Its own front-end, in Vietnamese, describes a product that other people can sign up for, as the control-panel pages above show: open registration, one dashboard per account, an app added by bundle id, a hosted screen per app, switched on in real time," according to Saleh.&lt;/p&gt;
+&lt;p&gt;"The admin interface is in Vietnamese, which lines up with Vietnamese seller names seen across the broader set of these apps."&lt;/p&gt;
+&lt;p&gt;The operation's possible Vietnamese origins once again highlight how &lt;a href="https://thehackernews.com/2021/07/facebook-sues-4-vietnamese-for-hacking.html" rel="noopener noreferrer" target="_blank"&gt;threat actors&lt;/a&gt; operating in the &lt;a href="https://thehackernews.com/2023/09/vietnamese-hackers-deploy-python-based.html" rel="noopener noreferrer" target="_blank"&gt;region&lt;/a&gt; orchestrate &lt;a href="https://thehackernews.com/2026/05/30000-facebook-accounts-hacked-via.html" rel="noopener noreferrer" target="_blank"&gt;various schemes&lt;/a&gt; to obtain unauthorized access to victims' Facebook accounts. Users who have downloaded one of the aforementioned apps are advised to uninstall them with immediate effect, sign out of other sessions from a trusted device, and change their account passwords.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html</guid>
+      <category>cyber</category>
+      <pubDate>Sat, 19 Dec 2026 12:27:04 +0530</pubDate>
+    <dc:creator>The Hacker News</dc:creator><media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwoo4Wap-jwbcwy1IStNORHtrjfliSjkLrvdKoOZqfdkJCcMMbxAtjht0QEt5aD-3CUw2cKFgQEBGR6_UJ0ECE_K2mygff9o5wnkkaTnDz9jfM7lhGJ2dwfjHj3xP-L7TEESsFHNb7ighp6pICPDj66UMQeHl5hNmIVOgTJzFyHXQi8HUpidty6rS0w0E/s1600/muse-agen.png" /><media:content url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwoo4Wap-jwbcwy1IStNORHtrjfliSjkLrvdKoOZqfdkJCcMMbxAtjht0QEt5aD-3CUw2cKFgQEBGR6_UJ0ECE_K2mygff9o5wnkkaTnDz9jfM7lhGJ2dwfjHj3xP-L7TEESsFHNb7ighp6pICPDj66UMQeHl5hNmIVOgTJzFyHXQi8HUpidty6rS0w0E/s1600/muse-agen.png" medium="image" type="image/png" /></item>
+    <item>
+      <title>Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP (2026)</title>
+      <link>https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html</link>
+      <description>A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw's reach just because Multipath TCP is switched off. A kernel fix has been…</description>
+      <content:encoded>&lt;div class="separator" style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1-f8jWAlpgO2yNXevoT48AZpPpg7bi8Ti4mrMpa2JB_amf2oHKqPnXxrIqvlLFe_5DtLWhTMKGJ5BGCsPyjvFcpax21IpFf5Yk4l3sA3ahcu7uo1AGapPjoVDmg2fpi1bg-_sfui7xqVsyje2rGLZv3MW0JdaXWqbVTUXbY116b_J0uJGfjr8wfd4F6c/s1600/linux-tcp%20%281%29.png" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1-f8jWAlpgO2yNXevoT48AZpPpg7bi8Ti4mrMpa2JB_amf2oHKqPnXxrIqvlLFe_5DtLWhTMKGJ5BGCsPyjvFcpax21IpFf5Yk4l3sA3ahcu7uo1AGapPjoVDmg2fpi1bg-_sfui7xqVsyje2rGLZv3MW0JdaXWqbVTUXbY116b_J0uJGfjr8wfd4F6c/s1600/linux-tcp%20%281%29.png" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;p&gt;A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that &lt;strong&gt;Google Project Zero&lt;/strong&gt; researcher Jann Horn published yesterday.&lt;/p&gt;
+&lt;p&gt;The result shows that a server is not out of the flaw's reach just because Multipath TCP is switched off.&lt;/p&gt;
+&lt;p&gt;A kernel fix has been available since October. Horn ran the test on a modified kernel that widened the flaw's timing window, and his report does not claim the technique is practical for real attacks.&lt;/p&gt;
+&lt;p&gt;The flaw, tracked as &lt;strong&gt;CVE-2026-98432&lt;/strong&gt;, is a race in the code that sets up new IPv4 TCP connections. The kernel hands a connection request's IP options to the new socket without copying them, and a badly timed retransmission can leave one processor core reading those options after another has freed them, a bug type called a use-after-free.&lt;/p&gt;
+&lt;p&gt;The bug has been present since kernel version 4.4, which means unpatched systems going back years carry it wherever they accept inbound IPv4 TCP connections. The kernel team rates it 9.8 out of 10 on the CVSS scale.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Multipath TCP&lt;/strong&gt;, or &lt;strong&gt;MPTCP&lt;/strong&gt;, is an optional feature that lets a single connection use multiple network paths at once, and until this week, it was the main publicly discussed route to the flaw.&lt;/p&gt;
+&lt;p&gt;In Anthropic's &lt;a href="https://thehackernews.com/2026/10/anthropics-unreleased-ai-model-chains.html" rel="noopener noreferrer" target="_blank"&gt;October demonstration&lt;/a&gt;, the AI company said on October 27 that an exploit built by one of its models used the flaw to run commands as root, without a login or user action, on a server with an MPTCP listener.&lt;/p&gt;
+&lt;p&gt;A broader warning came two days later. The Go programming language's security team said in its &lt;a href="https://groups.google.com/g/golang-announce/c/PCoQcdxoScw/m/aD-MgXEvAAAJ" rel="noopener noreferrer" target="_blank"&gt;October announcement&lt;/a&gt; that the "underlying bug is not specific to MPTCP" and that systems with no MPTCP listener may be open to similar attacks.&lt;/p&gt;
+
+&lt;p&gt;Red Hat says the same in stronger terms in a bulletin updated December 5: turning MPTCP off is not a complete defense, the feature is not needed to reach the bug, and Red Hat Enterprise Linux is still vulnerable even though it ships with MPTCP disabled.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;Horn's &lt;a href="https://projectzero.google/2026/12/linux-ip-concurrency.html" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt; shows how a single connection can end up handled by two processor cores at once, the condition the flaw needs.&lt;/p&gt;
+&lt;p&gt;Network cards spread incoming traffic across processor cores using receive-side scaling, or RSS, which normally keeps all of a connection's packets on one core by sorting them by their addresses and ports.&lt;/p&gt;
+&lt;p&gt;Fragmented packets carry no port numbers, and on the card he tested, a Broadcom model with two receive queues, they were sorted by address alone and could land on a different core.&lt;/p&gt;
+&lt;p&gt;His test program opened a connection to a server's SSH service, then sent a duplicate connection request split into IP fragments, putting two cores to work on the same connection simultaneously.&lt;/p&gt;
+&lt;p&gt;A memory-error detector called KASAN then recorded the kernel reading freed memory in its IPv4 options code, the same use-after-free the October patch fixes. The memory had been freed by an SSH server child process exiting, which had to happen inside the race window for the error to fire.&lt;/p&gt;
+&lt;p&gt;The setup was tuned to make the race easy to hit. He ran kernel 7.2.9, one release below the fixed 7.2.10, with KASAN enabled, and he patched a 200-millisecond delay into the vulnerable code to keep the race window open.&lt;/p&gt;
+&lt;p&gt;His goal was "not to explore how feasible it is to exploit this bug in practice," he wrote, and the report claims no attacks and no code execution.&lt;/p&gt;
+&lt;h3&gt;What to Do Now&lt;/h3&gt;
+&lt;p&gt;The answer has not changed since October: run a kernel that contains the &lt;a href="https://github.com/torvalds/linux/commit/e3f33b0a1d89d738e2b913dab519226eaf76e15b" rel="noopener noreferrer" target="_blank"&gt;kernel fix&lt;/a&gt;. The &lt;a href="https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/98xxx/CVE-2026-98432.json" rel="noopener noreferrer" target="_blank"&gt;CVE record&lt;/a&gt; lists the first fixed stable releases as 5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56, and 7.2.10, with the mainline fix in 7.3.&lt;/p&gt;
+&lt;p&gt;Distribution kernels carry the fix under their own version numbers:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Ubuntu:&lt;/strong&gt; 5.15.0-203.213 for 22.04 LTS, 6.8.0-149.149 for 24.04 LTS, and 7.0.0-43.43 for 26.04 LTS, per the distribution's &lt;a href="https://ubuntu.com/security/CVE-2026-98432" rel="noopener noreferrer" target="_blank"&gt;package status&lt;/a&gt; page and &lt;a href="https://ubuntu.com/security/notices/USN-9018-1" rel="noopener noreferrer" target="_blank"&gt;update notice&lt;/a&gt;. Older LTS releases get the fix through Ubuntu Pro.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Debian:&lt;/strong&gt; 6.1.190-1 for Debian 12 and 6.12.113-1 for Debian 13 first carried the fix, per the project's &lt;a href="https://security-tracker.debian.org/tracker/CVE-2026-98432" rel="noopener noreferrer" target="_blank"&gt;security tracker&lt;/a&gt;. On Debian 12 the fixed kernel comes from the security archive, not the base release.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Red Hat Enterprise Linux:&lt;/strong&gt; match the installed release to its kernel update through Red Hat's &lt;a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-016" rel="noopener noreferrer" target="_blank"&gt;security bulletin&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Installing the package is not enough on its own: the host must be rebooted into the new kernel. On Ubuntu, the fixed kernels carry a new version number, so third-party kernel modules need to be rebuilt, which a standard upgrade normally handles on its own.&lt;/p&gt;
+
+&lt;p&gt;A host that was marked safe because MPTCP was off, or because a scan found no MPTCP listener, is no safer than any other unpatched machine and needs the same kernel check.&lt;/p&gt;
+&lt;p&gt;Where a reboot cannot happen yet, Red Hat describes an nftables rule that drops incoming IPv4 TCP packets carrying IP header options. The rule reduces exposure without fully preventing exploitation, can break traffic that uses those options, and on OpenShift does not cover traffic between pods, so the kernel update remains the only complete fix.&lt;/p&gt;
+&lt;p&gt;What the test leaves open is how often this race fires on an unmodified kernel under real traffic, and whether an attacker could turn the route into code execution.&lt;/p&gt;
+&lt;p&gt;The kernel project, the distributors, or the researchers involved have reported no attacks using it.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html</guid>
+      <category>cyber</category>
+      <pubDate>Sat, 19 Dec 2026 12:53:54 +0530</pubDate>
+    <dc:creator>The Hacker News</dc:creator><media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1-f8jWAlpgO2yNXevoT48AZpPpg7bi8Ti4mrMpa2JB_amf2oHKqPnXxrIqvlLFe_5DtLWhTMKGJ5BGCsPyjvFcpax21IpFf5Yk4l3sA3ahcu7uo1AGapPjoVDmg2fpi1bg-_sfui7xqVsyje2rGLZv3MW0JdaXWqbVTUXbY116b_J0uJGfjr8wfd4F6c/s1600/linux-tcp%20%281%29.png" /><media:content url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1-f8jWAlpgO2yNXevoT48AZpPpg7bi8Ti4mrMpa2JB_amf2oHKqPnXxrIqvlLFe_5DtLWhTMKGJ5BGCsPyjvFcpax21IpFf5Yk4l3sA3ahcu7uo1AGapPjoVDmg2fpi1bg-_sfui7xqVsyje2rGLZv3MW0JdaXWqbVTUXbY116b_J0uJGfjr8wfd4F6c/s1600/linux-tcp%20%281%29.png" medium="image" type="image/png" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

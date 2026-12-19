@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 05:13:29 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 05:13:29 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 08:02:22 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 08:02:22 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Character.ai Wants to Sell Its Personal Data (2026)</title>
@@ -190,12 +190,22 @@
     <item>
       <title>AI Used to Recover Shredded Documents (2026)</title>
       <link>https://www.schneier.com/blog/archives/2026/12/ai-used-to-recover-shredded-documents.html</link>
-      <description>This technology isn’t new, but now it’s commonly available : 6.3 astra can reconstruct shredded documents given just an overhead scan of the shreds. i shredded four documents with a cross cut (secure) shredder. they were recovered perfectly in just 20 minutes. it had no prior context on the documents, or even how…</description>
-      <content:encoded>This technology isn’t new, but now it’s commonly available : 6.3 astra can reconstruct shredded documents given just an overhead scan of the shreds. i shredded four documents with a cross cut (secure) shredder. they were recovered perfectly in just 20 minutes. it had no prior context on the documents, or even how many! The way I know this is done is that all the documents are put in a large clear-sided box and blown around, while a strobe-light camera takes photos. That eliminates the step of separating the pieces. I’m sure the model can deal with a few thousand photos as input as well.</content:encoded>
+      <description>AI Used to Recover Shredded Documents This technology isn’t new, but now it’s commonly available : 6.3 astra can reconstruct shredded documents given just an overhead scan of the shreds. i shredded four documents with a cross cut (secure) shredder. they were recovered perfectly in just 20 minutes. it had no prior…</description>
+      <content:encoded>
+&lt;div class="article"&gt;
+&lt;h2 class="entry"&gt;AI Used to Recover Shredded Documents&lt;/h2&gt;
+&lt;p&gt;This technology isn’t new, but now it’s &lt;a href="https://archive.codenewsletter.ai/2132926162313920640"&gt;commonly available&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;6.3 astra can reconstruct shredded documents given just an overhead scan of the shreds. i shredded four documents with a cross cut (secure) shredder. they were recovered perfectly in just 20 minutes. it had no prior context on the documents, or even how many!&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;The way I know this is done is that all the documents are put in a large clear-sided box and blown around, while a strobe-light camera takes photos. That eliminates the step of separating the pieces. I’m sure the model can deal with a few thousand photos as input as well.&lt;/p&gt;
+&lt;p class="posted"&gt;
+&lt;a href="https://www.schneier.com/blog/archives/2026/12/ai-used-to-recover-shredded-documents.html" rel="bookmark"&gt;Posted on December 18, 2026 at 7:01 AM&lt;/a&gt;			•
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/ai-used-to-recover-shredded-documents.html#comments"&gt;9 Comments&lt;/a&gt; &lt;/p&gt;
+
+&lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/ai-used-to-recover-shredded-documents.html</guid>
       <category>cyber</category>
       <pubDate>Fri, 18 Dec 2026 12:01:55 +0000</pubDate>
-    </item>
+    <dc:creator>Bruce Schneier</dc:creator></item>
     <item>
       <title>Friday Squid Blogging: Two Hours of Squid (2026)</title>
       <link>https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-two-hours-of-squid.html</link>
@@ -209,7 +219,7 @@
 &lt;p&gt;&lt;a href="https://www.schneier.com/blog/archives/2024/06/new-blog-moderation-policy.html"&gt;Blog moderation policy.&lt;/a&gt;&lt;/p&gt;
 &lt;p class="posted"&gt;
 &lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-two-hours-of-squid.html" rel="bookmark"&gt;Posted on December 18, 2026 at 5:03 PM&lt;/a&gt;			•
-			&lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-two-hours-of-squid.html#comments"&gt;2 Comments&lt;/a&gt; &lt;/p&gt;
+			&lt;a href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-two-hours-of-squid.html#comments"&gt;3 Comments&lt;/a&gt; &lt;/p&gt;
 
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-two-hours-of-squid.html</guid>
