@@ -530,13 +530,15 @@
         </form>
     </header>
     <main class="player-container">
-        <!-- No sandbox: the embeds need scripts, popups-for-login on some
-             servers and same-origin storage of their own, and a sandbox
-             permissive enough for them would be decoration. What can be
-             tightened is: only the permissions playback needs, and a
-             referrer policy that sends the origin (which embed hosts check)
-             without the query string (which carries the title and ids). -->
-        <iframe id="player" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <!-- Sandboxed to what playback needs: scripts, the embed's own
+             origin/storage, forms and presentation. No allow-popups and
+             no allow-top-navigation, so an ad script inside an embed
+             cannot open windows or navigate this page away -- the two
+             abuses the popup sweep measured. A server that truly needs
+             a popup login still has "Open in new tab". The referrer
+             policy sends the origin (which embed hosts check) without
+             the query string (which carries the title and ids). -->
+        <iframe id="player" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         <div class="loading" id="loading" role="status" aria-live="polite">Loading...</div>
         <div class="error" id="error" role="alert">
             <div>No player servers available or missing parameters.</div>
@@ -546,6 +548,9 @@
     </main>
 
     <script>
+        /* GENERATED:BEGIN player-servers (scripts/generate_player.py) */
+        // Generated from scripts/enrichers/player_servers.py --
+        // edit there and run scripts/generate_player.py.
         const PLAYER_SERVERS = {
             cinesrc: {
                 label: "CineSrc",
@@ -580,12 +585,6 @@
                 tv_url: "https://vsembed.ru/embed/tv/{tmdb}?s={season}&e={episode}&autoplay=1",
                 id_type: "tmdb"
             },
-            // VidFast honours `?autoPlay=true` by calling play() as soon as the
-            // source is ready. This page sets the first server's `src` on load,
-            // so the frame has no user activation and the browser refuses the
-            // sound; VidFast then retries muted ("playback started muted").
-            // Without the parameter its own play button is the gesture that
-            // starts the video with sound.
             vidfast: {
                 label: "VidFast",
                 movie_url: "https://vidfast.vc/movie/{tmdb}",
@@ -599,76 +598,26 @@
                 tv_series_url: "https://2embed.cc/embed/tv/{tmdb}",
                 id_type: "tmdb"
             },
-            // flicky.host 301s to player.vidzee.wtf, which plays both shapes
-            // from TMDb ids in the path (measured 2026-12-11: Fight Club,
-            // Mission: Impossible — The Final Reckoning, Breaking Bad S1E1,
-            // each with currentTime advancing inside this page's frame, no
-            // popups). The host answers with X-Frame-Options: SAMEORIGIN *and*
-            // CSP frame-ancestors *, and browsers honour the CSP, so the frame
-            // loads; only the episode route exists — a series-level TV URL
-            // 404s, so no tv_series_url.
             flicky: {
                 label: "Flicky",
                 movie_url: "https://flicky.host/embed/movie/{tmdb}",
                 tv_url: "https://flicky.host/embed/tv/{tmdb}/{season}/{episode}",
                 id_type: "tmdb"
             },
-            // embedo.cc is the player StreameX's "Nova" source frames (measured
-            // 2026-12-10): TMDB ids in the path for both shapes, the series page
-            // carries the season/episode. Same URL family the site's own embed
-            // uses.
-            embedo: {
-                label: "Embedo",
-                movie_url: "https://embedo.cc/embed/movie/{tmdb}",
-                tv_url: "https://embedo.cc/embed/tv/{tmdb}/{season}/{episode}",
-                tv_series_url: "https://embedo.cc/embed/tv/{tmdb}",
-                id_type: "tmdb"
-            },
-            // yapgrid.com (measured 2026-12-10, playing across Fight Club,
-            // Interstellar, Inception, Game of Thrones and Breaking Bad): TMDb
-            // ids in the path for movies and episodes. Its own series-level page
-            // 502s, so there is no tv_series_url and an episode-less TV link
-            // falls back to S01E01. The bundle loads a monetag ad script, so it
-            // sits with the ad-bearing servers.
-            yapgrid: {
-                label: "YapGrid",
-                movie_url: "https://yapgrid.com/embed/movie/{tmdb}",
-                tv_url: "https://yapgrid.com/embed/tv/{tmdb}/{season}/{episode}",
-                id_type: "tmdb"
-            },
-            // web.nxsha.app is the player EmbedWave (embedwave.cc) frames
-            // (measured 2026-12-10: Fight Club, Interstellar, Game of Thrones,
-            // Breaking Bad). The bare nxsha.app host 404s the embed path, so
-            // `web.` is part of the address. Its series-level page loads the
-            // player shell but stalls on "Loading...", while the S01E01 episode
-            // address plays, so there is no tv_series_url.
-            nxsha: {
-                label: "Nxsha",
-                movie_url: "https://web.nxsha.app/embed/movie/{tmdb}",
-                tv_url: "https://web.nxsha.app/embed/tv/{tmdb}/{season}/{episode}",
-                id_type: "tmdb"
-            },
-            "medmedia03": {
+            medmedia03: {
                 label: "MedMedia03",
                 movie_url: "https://1.medmedia03.wiki/embed/movie/{tmdb}",
                 tv_url: "https://2.medmedia03.wiki/embed/tv/{tmdb}/{season}/{episode}",
                 tv_series_url: "https://1.medmedia03.wiki/embed/tv/{tmdb}",
                 id_type: "tmdb"
             },
-            // cdnm.ink is the embed backend the Romanian feed sites frame
-            // (HAR-verified 2026-11-11): share.cdnm.ink wraps a
-            // cdnmovies-stream.online inner player and serves the m3u8 from
-            // s1.cdnmvs.online. Popup-free, like medmedia03 — but movies only,
-            // keyed by a real IMDb id (its /embed/tmdb/ shape 200s and plays
-            // nothing, and no TV shape exists across all eight HARs), so it
-            // has no TV templates at all and hides on TV pages.
             cdnm: {
                 label: "cdnm.ink",
                 movie_url: "https://share.cdnm.ink/embed/imdb/{imdb}",
                 id_type: "imdb",
                 needs_imdb: true
             },
-            "vidapi": {
+            vidapi: {
                 label: "VidAPI",
                 movie_url: "https://vidapi.xyz/embed/movie/{imdb}",
                 tv_url: "https://vidapi.xyz/embed/tv/{imdb}/{season}/{episode}",
@@ -676,18 +625,32 @@
                 id_type: "imdb",
                 needs_imdb: true
             },
-            // Metadata pages. TMDB and EpGuides frame like the media servers.
-            // IMDb cannot: its AWS WAF challenge never completes inside a
-            // third-party iframe (measured 2026-10-28, from a real browser
-            // capture: 202 -> challenge.js -> verify -> 202 until "Max challenge
-            // attempts exceeded"), so the entry only supplies the href and the
-            // page renders it as a new-tab link.
+            embedo: {
+                label: "Embedo",
+                movie_url: "https://embedo.cc/embed/movie/{tmdb}",
+                tv_url: "https://embedo.cc/embed/tv/{tmdb}/{season}/{episode}",
+                tv_series_url: "https://embedo.cc/embed/tv/{tmdb}",
+                id_type: "tmdb"
+            },
+            yapgrid: {
+                label: "YapGrid",
+                movie_url: "https://yapgrid.com/embed/movie/{tmdb}",
+                tv_url: "https://yapgrid.com/embed/tv/{tmdb}/{season}/{episode}",
+                id_type: "tmdb"
+            },
+            nxsha: {
+                label: "Nxsha",
+                movie_url: "https://web.nxsha.app/embed/movie/{tmdb}",
+                tv_url: "https://web.nxsha.app/embed/tv/{tmdb}/{season}/{episode}",
+                id_type: "tmdb"
+            },
             imdb: {
                 label: "IMDb",
                 movie_url: "https://www.imdb.com/title/{imdb}/",
                 tv_url: "https://www.imdb.com/title/{imdb}/",
                 tv_series_url: "https://www.imdb.com/title/{imdb}/",
-                id_type: "imdb"
+                id_type: "imdb",
+                is_external: true
             },
             tmdb: {
                 label: "TMDB",
@@ -706,21 +669,14 @@
             }
         };
 
+        const DEFAULT_SERVERS = ["vidfast", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "medmedia03", "2embed", "flicky", "embedo", "yapgrid", "nxsha", "vidsrc", "vidapi", "vidlink"];
+        /* GENERATED:END player-servers */
+
         // EpGuides' own site search is a Google Custom Search; it is the link for
         // a series whose page the feed could not resolve. Never
         // `epguides.com/search/?q=` — that page ignores its `q` parameter.
         const EPGUIDES_CSE_URL = "https://www.google.com/cse";
         const EPGUIDES_CSE_CX = "006364566242780170875:hrcq-leun10";
-
-        // The row's order: vidfast leads, then cdnm.ink — popup-free, like
-        // medmedia03, the other server a real-browser sweep (2026-11-11) found
-        // opening no popups, which keeps the slot vidfast vacated — then the
-        // ad-bearing embeds in their previous order, with Flicky (popup-free in
-        // its 2026-12-11 framed probe) in the slot VidSpark's dead domain
-        // vacated, then the two that read the id out of the IMDb slot
-        // (`needs_imdb`), with VidLink — popup-bearing like the rest, back in
-        // the row — as the final button.
-        const DEFAULT_SERVERS = ["vidfast", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "medmedia03", "2embed", "flicky", "embedo", "yapgrid", "nxsha", "vidsrc", "vidapi", "vidlink"];
 
         // Everything below goes into an iframe src or an href, so a value from
         // the query string is accepted only in the shape the ids really have:
@@ -1154,9 +1110,11 @@
                 btn.setAttribute('aria-pressed', 'true');
             };
 
-            function loadUrl(url, isExternal) {
+            let loadTimer = null;
+            function loadUrl(url, isExternal, label) {
                 loading.style.display = 'block';
                 error.style.display = 'none';
+                if (loadTimer) clearTimeout(loadTimer);
                 // TMDb cannot be framed (cross-site iframe requests are blocked), so
                 // the manual TMDb URL row is only useful in browse/manual mode.
                 // A framed page that refuses to be framed is indistinguishable
@@ -1170,9 +1128,26 @@
                     fallback.style.display = 'none';
                 }
                 player.src = url;
+                let loaded = false;
                 player.onload = () => {
+                    loaded = true;
+                    if (loadTimer) clearTimeout(loadTimer);
                     loading.style.display = 'none';
                 };
+                // A framed page that refuses framing or hangs is
+                // indistinguishable from a blank one, and onload may
+                // never fire: after 15s say so and offer the same URL
+                // in a new tab instead of spinning forever.
+                loadTimer = setTimeout(() => {
+                    if (loaded) return;
+                    loading.style.display = 'none';
+                    error.querySelector('div').textContent =
+                        (label || 'The embed') + ' did not load in the frame. ' +
+                        'Try another server, or open it in a new tab.';
+                    error.style.display = 'block';
+                    fallback.href = url;
+                    fallback.style.display = 'block';
+                }, 15000);
             }
 
             function loadServer(serverId) {
@@ -1184,11 +1159,14 @@
                     error.querySelector('div').textContent = `Cannot build URL for ${PLAYER_SERVERS[serverId].label} with given parameters.`;
                     return;
                 }
-                loadUrl(url, PLAYER_SERVERS[serverId].is_external);
+                loadUrl(url, PLAYER_SERVERS[serverId].is_external, PLAYER_SERVERS[serverId].label);
             }
 
             const activate = (serverId, btn) => {
                 markActive(btn);
+                // Remember the choice: the next title opens on the
+                // server that worked last time, when it can serve it.
+                try { localStorage.setItem('rss-player-server', serverId); } catch (e) { /* storage unavailable */ }
                 loadServer(serverId);
             };
 
@@ -1275,18 +1253,21 @@
                 return;
             }
 
-            servers.forEach((serverId, idx) => {
+            let preferred = null;
+            try { preferred = localStorage.getItem('rss-player-server'); } catch (e) { /* storage unavailable */ }
+            const initial = servers.includes(preferred) ? preferred : servers[0];
+            servers.forEach((serverId) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'server-btn' + (idx === 0 ? ' active' : '');
-                btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+                btn.className = 'server-btn' + (serverId === initial ? ' active' : '');
+                btn.setAttribute('aria-pressed', serverId === initial ? 'true' : 'false');
                 btn.setAttribute('aria-label', 'Play on ' + PLAYER_SERVERS[serverId].label);
                 btn.textContent = PLAYER_SERVERS[serverId].label;
                 btn.onclick = () => activate(serverId, btn);
                 serverButtons.appendChild(btn);
             });
 
-            loadServer(servers[0]);
+            loadServer(initial);
         }
 
         window.onload = init;

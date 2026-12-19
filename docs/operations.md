@@ -119,3 +119,35 @@ Conclusions:
   feed's `window_hours`, and a feed at cap with a <24h window raises a
   summary-only `omission-risk` alert in the health summary, so a feed
   whose window shrinks is visible without re-auditing by hand.
+
+## 4. start-up.ro egress (decision needed; code ready)
+
+`start-up` is `body: excerpt`: its article pages 403 the CI egress
+address, so the feed publishes the site excerpt (cleaned by its
+declared `ad_selectors`/`removals` since Phase D). Three ways out,
+in order of preference:
+
+1. **Allowlist (best, free).** Ask start-up.ro to allowlist the
+   pipeline's user agent / GitHub Actions egress, or check whether
+   they offer a full-text feed endpoint. If article pages start
+   answering CI, flip `body: excerpt` to `body: article` in
+   `config/sites.yaml` in one commit and watch `feed-stats.json`
+   (`kept_excerpt` should fall to 0).
+2. **Proxy.** Set the repository secret `RSS_GENERATOR_PROXY_URL`
+   (Settings → Secrets and variables → Actions) to an HTTP(S) proxy
+   URL you control, e.g. `http://user:pass@host:port`. Since Phase D
+   generation and enrichment agree on the mode
+   (`core.config.effective_body_mode`): with the secret set, excerpt
+   flips to article in *both* stages, body-cache stamps are written,
+   and only new/changed items are fetched through the proxy — not
+   all 30 every run. The workflow patch passes the secret to the
+   generate/enrich steps only. Verify on the next run: start-up's
+   `fetch_attempts` ≈ new items, `reused` grows thereafter,
+   `kept_excerpt` = 0. If the proxy dies, unset the secret and the
+   feed falls back to clean excerpts automatically.
+3. **Accept excerpts.** No action; Inoreader's own full-text fetch
+   covers reading, and the excerpt is now ad-cleaned.
+
+Do not set the proxy secret before the workflow patch lands: the
+steps must receive it in their env, and a workflow-wide secret would
+also reach `pip install` and the test step.

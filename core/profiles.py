@@ -260,6 +260,14 @@ def resolve_profile(
         )
     else:
         modules = tuple(content_modules)
+        # An explicit player_servers list is the more specific
+        # statement about Play than an explicit module list: [] turns
+        # it off, a named list turns it on.
+        if player_servers is not None:
+            if player_servers and "play" not in modules:
+                modules = (*modules, "play")
+            elif not player_servers and "play" in modules:
+                modules = tuple(m for m in modules if m != "play")
     steps = (
         POSTPROCESS_STEP_NAMES
         if postprocess is None

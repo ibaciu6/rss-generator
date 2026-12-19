@@ -1426,10 +1426,14 @@ class TestPlayerAccessibility:
         assert '<meta name="description"' in page
         assert 'id="player" title="Video player"' in page
         assert 'referrerpolicy="strict-origin-when-cross-origin"' in page
-        # Only the permissions playback needs; no sandbox (the embeds need
-        # scripts and their own storage, so a permissive one would be theatre).
+        # Only the permissions playback needs, sandboxed to scripts +
+        # the embed's own origin/forms/presentation: no popups and no
+        # top-navigation for ad scripts to abuse (Phase D).
         assert 'allow="autoplay; fullscreen; encrypted-media"' in page
-        assert "sandbox" not in page.split('id="player"')[1].split(">")[0]
+        iframe = page.split('id="player"')[1].split(">")[0]
+        assert 'sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"' in iframe
+        assert "allow-popups" not in iframe
+        assert "allow-top-navigation" not in iframe
 
     def test_every_manual_input_has_a_label(self):
         page = self._page()
