@@ -9,6 +9,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock
+from urllib.parse import urlparse
 
 import pytest
 
@@ -195,5 +196,6 @@ def test_config_site_shape():
     assert site.display_name == "Scene Releases"
     assert site.source_link() == "https://predb.net/"
     assert len(site.fallback_urls) == 2
-    assert all("api.predb.net" in u for u in [site.url, *site.fallback_urls])
+    assert all(urlparse(u).netloc == "api.predb.net"
+               for u in [site.url, *site.fallback_urls])
     assert all("tag=-foreign" in u for u in [site.url, *site.fallback_urls])
