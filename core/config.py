@@ -23,6 +23,22 @@ FetchMethod = Literal["http", "httpx", "cloudscraper", "playwright", "rss"]
 #   "excerpt"    keep the site excerpt; article pages refuse this network
 BODY_MODES = ("article", "syndicated", "excerpt")
 
+
+def effective_body_mode(body: str, *, proxy_configured: bool) -> str:
+    """The body mode both pipeline stages must agree on.
+
+    ``body: excerpt`` exists because the host refuses the CI egress
+    address. With a proxy configured the fetch leaves from the proxy's
+    address, so the mode becomes ``article`` -- in generation *and*
+    enrichment alike. Before Phase D only enrichment flipped, so
+    generation wrote no body-cache stamps and every run refetched
+    every item (the start-up trap). Syndicated never flips: the full
+    text is already in the source feed.
+    """
+    if body == "excerpt" and proxy_configured:
+        return "article"
+    return body
+
 # Where an article body is read from when it is fetched (the
 # `body_source:` config key). None = the article page itself, extracted
 # with detail_article_selector. "wp-rest" = the publisher's own
@@ -179,6 +195,12 @@ class SiteConfig:
     # RSS_GENERATOR_PROXY_URL is set, since the fetch then leaves from the
     # proxy's address instead. See docs/agent-guide.md (blocked hosts).
     excerpt_only: bool = False
+    # Per-site cap on the published article body, in characters of
+    # HTML. None = the global 50k cap. For syndicated feeds whose
+    # full text makes the file huge (edupedu: 30 items, ~475 KB):
+    # trimming the longest bodies keeps the item window (which the
+    # schedule gaps need) while bounding the payload.
+    body_cap_chars: int | None = None
     # XPaths for extracting article content from detail pages (for non-RSS feeds)
     detail_article_selector: str | None = None
     # CSS selectors for removing ads and boilerplate (for article enrichment)
@@ -317,6 +339,15 @@ class SiteConfig:
         ):
             raise ValueError(
                 f"{self.name}: max_items must be an integer, got {self.max_items!r}"
+            )
+        if self.body_cap_chars is not None and (
+            isinstance(self.body_cap_chars, bool)
+            or not isinstance(self.body_cap_chars, int)
+            or self.body_cap_chars < 2000
+        ):
+            raise ValueError(
+                f"{self.name}: body_cap_chars must be an integer >= 2000, "
+                f"got {self.body_cap_chars!r}"
             )
         if self.min_items < 0:
             raise ValueError(f"{self.name}: min_items cannot be negative")
@@ -521,13 +552,13 @@ class SiteConfig:
         # enricher always sees a tuple regardless of how the config was built.
         object.__setattr__(self, "player_servers", _parse_player_servers(self.player_servers))
         if self.player_servers is not None:
-            from scripts.enrichers.player_servers import PLAYER_SERVERS
+            from scripts.enrichers.player_servers import EMBED_SERVERS
 
-            unknown_servers = set(self.player_servers) - set(PLAYER_SERVERS)
+            unknown_servers = set(self.player_servers) - set(EMBED_SERVERS)
             if unknown_servers:
                 raise ValueError(
                     f"{self.name}: unknown player_server(s) {sorted(unknown_servers)}; "
-                    f"known: {sorted(PLAYER_SERVERS)}"
+                    f"known: {sorted(EMBED_SERVERS)}"
                 )
 
         # Validate content module names against the registry, and normalize the
@@ -792,6 +823,7 @@ def load_config(path: Path) -> Config:
                 enhance_mode=cfg.get("enhance_mode"),
                 body=cfg.get("body"),
                 excerpt_only=cfg.get("excerpt_only", False),
+                body_cap_chars=cfg.get("body_cap_chars"),
                 detail_article_selector=cfg.get("detail_article_selector"),
                 ad_selectors=[str(s) for s in cfg.get("ad_selectors", [
                     ".ad", ".ad-container", ".advertisement", "#sidebar", ".sidebar",

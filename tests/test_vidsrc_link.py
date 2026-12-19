@@ -1,6 +1,6 @@
 """Player embed links added to torrent/release feeds.
 
-VidSrc accepts a TMDb *or* IMDb id and takes the season/episode as path
+VidSrc takes an IMDb id and the season/episode as path
 segments (``/embed/tv/{id}/{season}/{episode}``), and unlike CineSrc it also
 reads the "4x3" episode marker. These tests pin the link shapes and the
 idempotency guards that keep hourly CI from duplicating the links.
@@ -41,11 +41,11 @@ class TestBuildVidsrcLink:
         assert build_player_link("vidsrc", None, None, "movie") is None
         assert build_player_link("vidsrc", None, "", "tv") is None
 
-    def test_movie_uses_tmdb_id(self):
-        # VidSrc.to wants "tt" ids; a bare TMDb number would point nowhere.
-        link = build_player_link("vidsrc", 927085, None, "movie")
-        assert "https://vidsrc.to/embed/movie/tt927085" in link
-        assert "https://vidsrc.to/embed/movie/927085" not in link
+    def test_movie_without_imdb_id_is_none(self):
+        # Phase D single-sourcing: the player page always treated
+        # vidsrc as IMDb-only; the Python copy published phantom
+        # tt<tmdb> links. No IMDb id, no link.
+        assert build_player_link("vidsrc", 927085, None, "movie") is None
 
     def test_imdb_id_is_preferred(self):
         link = build_player_link("vidsrc", 12345, "tt17048514", "movie")
@@ -58,13 +58,12 @@ class TestBuildVidsrcLink:
         assert "https://vidsrc.to/embed/tv/tt18382028/2/3" in link
 
     def test_tv_episode_from_nxm(self):
-        link = build_player_link("vidsrc", 158876, None, "tv", "The Show - 4x3")
-        assert "https://vidsrc.to/embed/tv/tt158876/4/3" in link
-        assert "https://vidsrc.to/embed/tv/158876/4/3" not in link
+        link = build_player_link("vidsrc", 158876, "tt1588760", "tv", "The Show - 4x3")
+        assert "https://vidsrc.to/embed/tv/tt1588760/4/3" in link
 
     def test_tv_series_without_marker_gets_series_link(self):
-        link = build_player_link("vidsrc", 158876, None, "tv", "The Show")
-        assert 'href="https://vidsrc.to/embed/tv/tt158876"' in link
+        link = build_player_link("vidsrc", 158876, "tt1588760", "tv", "The Show")
+        assert 'href="https://vidsrc.to/embed/tv/tt1588760"' in link
 
     def test_unknown_server_is_none(self):
         assert build_player_link("nope", 12345, None, "movie") is None

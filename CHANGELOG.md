@@ -1,3 +1,53 @@
+# [2026-12-19] - Phase D features (full-review fixes)
+
+Feed quality first (the reader is a fallback; Inoreader is primary):
+
+- **Player registry single-source.** `scripts/enrichers/player_servers.py`
+  is the truth (14 embed servers incl. embedo/yapgrid/nxsha, plus the
+  imdb/tmdb/epguides metadata entries); `scripts/generate_player.py`
+  regenerates the page copy between GENERATED markers and a test fails
+  on drift. `needs_imdb` is unified (vidsrc/vidapi/cdnm): no more
+  phantom `tt<tmdb>` links. An explicit per-feed `player_servers` list
+  rides in the Play URL as `servers=a,b,c` and the page offers exactly
+  those; `[]` disables Play even with explicit `content_modules`.
+  Player iframe is sandboxed (no popups/top-navigation), a hung load
+  surfaces a fallback after 15s, and the chosen server is remembered.
+- **FeedBurner -> origin** for torrentfreak, printesa-urbana, hoinaru,
+  nwradu, razvanbb (GUID == link, origin link shapes measured
+  identical 2026-12-19, FeedBurner kept as fallback). manafu stays on
+  FeedBurner: its origin refused the probe and its utm-carrying links
+  would churn GUIDs.
+- **Trimming:** `body_cap_chars` per site (edupedu 16000 — 30 items
+  span ~2 days so the window stays; file ~475 KB -> ~414 KB measured
+  on the published corpus; amar-de-zi 12 items + 12000 cap, its 20
+  items spanned ~9 months).
+- **start-up egress:** generation and enrichment now agree on the
+  body mode (`core.config.effective_body_mode`): with
+  `RSS_GENERATOR_PROXY_URL` set, excerpt flips to article in both
+  stages, so body-cache stamps exist and only new items fetch through
+  the proxy instead of all 30 every run. Excerpt mode now applies the
+  site's `ad_selectors`/`removals` to the excerpt itself (they were
+  dead config). Decision + setup steps: `docs/operations.md` §4; no
+  secret was set.
+- **Index/OPML honesty:** zero-item feeds are `Empty` and >45-day
+  feeds `Stale`, not `Available`; OPML title is "RSS Generator Feeds",
+  invalid/missing feeds are excluded from it, and the download fetches
+  the adjacent `feeds.opml` that published with the page. OPML shape
+  verified for Inoreader import (opml 2.0, folder outlines, type=rss,
+  absolute xmlUrl/htmlUrl, no duplicates).
+- **Reader (fallback, kept minimal):** hash routing
+  (`#/feed/…`, `#/folder/…`, `#/section/…`, `#/search?q=…`, `mode` +
+  open-article params) so reload/Back/deep links/SW-update recovery
+  restore place and scroll; global multi-term search with saved
+  searches and mutes; custom folders, feed rename/hide — all synced
+  through the existing Gist snapshot (state v4, library
+  last-write-wins) and applied as a view over the published manifest.
+  Options dialog scrolls and fits small screens. Catppuccin/Unread
+  defaults and global sticky view settings unchanged.
+- `process_feed` setup split: server-list resolution/validation is
+  `_effective_player_servers` (the 743-line body itself is left alone;
+  a deeper split was not safe to bundle with behaviour changes).
+
 # [2026-12-19] - Phase C supply-chain/perf (full-review fixes)
 
 - **Hashed lockfiles + runtime/dev split.** Direct deps live in

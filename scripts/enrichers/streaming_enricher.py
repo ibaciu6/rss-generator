@@ -34,9 +34,9 @@ from core.tmdb import (
 from scripts.enrichers.content_modules import MODULE_NAMES, compose_description, module_enabled
 from scripts.enrichers.player_servers import (
     DEFAULT_TORRENT_SERVERS,
+    EMBED_SERVERS,
     LEGACY_PLAYER_PAGE_BASE_URLS,
     PLAYER_PAGE_BASE_URL,
-    PLAYER_SERVERS,
     build_player_page_link,
     build_player_page_url,
     season_episode,
@@ -1567,6 +1567,7 @@ def _player_page_href(
     episode: int | None,
     year: str | None,
     epguides_slug: str | None,
+    servers: tuple[str, ...] | None = None,
 ) -> str:
     """The player-page href `href` should carry, rebuilt in the current spelling.
 
@@ -1603,6 +1604,10 @@ def _player_page_href(
         episode=episode,
         year=year,
         epguides_slug=slug,
+        # The feed's current configured list wins over whatever the
+        # published href carries, so adding/removing a per-site list
+        # converges on the next run instead of sticking forever.
+        servers=servers or None,
     ) or href
 
 
@@ -1613,6 +1618,7 @@ def _upgrade_player_anchor(
     episode: int | None = None,
     year: str | None = None,
     epguides_slug: str | None = None,
+    servers: tuple[str, ...] | None = None,
 ) -> str:
     """Rewrite every ▶ Play href in `text` to the current base URL and spelling.
 
@@ -2123,6 +2129,31 @@ def _lookup_link(link: str):
     return None
 
 
+def _effective_player_servers(
+    player_servers: tuple[str, ...] | None, *, is_torrent_feed: bool
+) -> tuple[str, ...]:
+    """Resolve + validate the feed's player server list.
+
+    ``None`` applies the profile default (the torrent set for torrent
+    feeds, none otherwise); ``()`` disables Play entirely; an explicit
+    tuple is the per-site list that rides in the ▶ Play URL as
+    ``servers=...``. Unknown (or metadata-only) ids fail loudly rather
+    than silently emitting no links; configured ids are validated at
+    config load, so this only fires on a direct caller.
+    """
+    effective = (
+        (DEFAULT_TORRENT_SERVERS if is_torrent_feed else ())
+        if player_servers is None else player_servers
+    )
+    unknown = {sid for sid in effective if sid not in EMBED_SERVERS}
+    if unknown:
+        raise ValueError(
+            f"unknown player_server(s) {sorted(unknown)}; known: "
+            f"{sorted(EMBED_SERVERS)}"
+        )
+    return effective
+
+
 def process_feed(
     path: Path,
     epguides_mapping: dict[str, str] | None = None,
@@ -2166,7 +2197,10 @@ def process_feed(
     stats: dict = {"items": 0, "posters": 0, "years": 0, "future": 0, "errors": 0, "skipped": 0, "links": 0, "epguides": 0, "tmdb_miss": 0}
     poster_on = module_enabled(content_modules, "poster")
     synopsis_on = module_enabled(content_modules, "synopsis")
-    play_on = module_enabled(content_modules, "play")
+    # An explicit empty player_servers list disables Play even when an
+    # explicit content_modules list still names it: [] is the stronger,
+    # more specific statement.
+    play_on = module_enabled(content_modules, "play") and player_servers != ()
     trailer_on = module_enabled(content_modules, "trailer")
     imdb_on = module_enabled(content_modules, "imdb")
     tmdb_on = module_enabled(content_modules, "tmdb")
@@ -2186,23 +2220,12 @@ def process_feed(
         )
     else:
         is_torrent_feed = torrent_links
-    # Resolve the effective player server list:
-    # None → per-category default; [] → disable entirely; explicit tuple → override
-    if player_servers is None:
-        effective_servers: tuple[str, ...] = (
-            DEFAULT_TORRENT_SERVERS if is_torrent_feed else ()
-        )
-    else:
-        effective_servers = player_servers
-    # Fail loudly on a server id that does not exist in the registry rather
-    # than silently emitting no links for it. Configured ids are validated at
-    # load time (core/config.py), so this only fires on a direct caller.
-    unknown_servers = {sid for sid in effective_servers if sid not in PLAYER_SERVERS}
-    if unknown_servers:
-        raise ValueError(
-            f"unknown player_server(s) {sorted(unknown_servers)}; known: "
-            f"{sorted(PLAYER_SERVERS)}"
-        )
+    effective_servers = _effective_player_servers(
+        player_servers, is_torrent_feed=is_torrent_feed
+    )
+    # Only an explicit per-site list rides in the Play URL; the
+    # category default leaves the player page on its own defaults.
+    configured_servers = player_servers or None
     try:
         tree = ET.parse(path)
     except ET.ParseError:
@@ -2348,6 +2371,7 @@ def process_feed(
                 episode=player_episode,
                 year=player_year,
                 epguides_slug=epguides_slug,
+                servers=configured_servers,
             )
             != existing_enriched
         )
@@ -2577,6 +2601,7 @@ def process_feed(
                     episode=player_episode,
                     year=getattr(info, "year", None) or player_year,
                     epguides_slug=epguides_slug,
+                    servers=configured_servers,
                 )
                 if page_link:
                     m = re.search(r'href="([^"]+)"', page_link)
@@ -2643,6 +2668,7 @@ def process_feed(
                     episode=player_episode,
                     year=getattr(info, "year", None) or player_year,
                     epguides_slug=epguides_slug,
+                    servers=configured_servers,
                 )
                 if page_link:
                     player_links.append((page_link, "▶ Play</b>"))
@@ -2763,6 +2789,7 @@ def process_feed(
                     episode=player_episode,
                     year=getattr(info, "year", None) or player_year,
                     epguides_slug=epguides_slug,
+                    servers=configured_servers,
                 )
                 if upgraded != el.text:
                     el.text = upgraded

@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from core import tmdb
-from core.config import load_config, resolve_feed_files
+from core.config import effective_body_mode, load_config, resolve_feed_files
 from core.feed import feed_xml_error
 from core.feed_quality import feed_stats_xml, write_feed_stats
 from core.logging_utils import get_logger
@@ -184,6 +184,7 @@ async def main(argv: list[str] | None = None) -> int:
             "base_url": _base_url(site.url),
             "mode": profile.enrich_mode,
             "body": profile.body,
+            "body_cap_chars": site.body_cap_chars,
             "torrent_links": profile.torrent_links,
             "detail_method": site.detail_method,
             "detail_article_selector": site.detail_article_selector,
@@ -337,15 +338,22 @@ async def main(argv: list[str] | None = None) -> int:
                     # attempt the fetch and let the result speak. Syndicated
                     # is not bypassed -- the full text is already here, so
                     # a fetch gains nothing from any address.
-                    body_mode = site_cfg.get("body") or "article"
-                    if body_mode == "excerpt" and proxy:
-                        body_mode = "article"
+                    # Same agreement as generation (core.config.
+                    # effective_body_mode): excerpt flips to article
+                    # only when a proxy changes the egress address.
+                    body_mode = effective_body_mode(
+                        site_cfg.get("body") or "article",
+                        proxy_configured=bool(proxy),
+                    )
                     article_cfg = ArticleEnrichConfig(
                         content_selectors=content_selectors,
                         ad_selectors=site_cfg.get("ad_selectors", []),
                         add_featured_image=True,
                         replace_summary=True,
                         removals=site_cfg.get("removals", []),
+                        max_content_length=(
+                            site_cfg.get("body_cap_chars") or 50_000
+                        ),
                         fetch_method=site_cfg.get("detail_method") or "http",
                         body_mode=body_mode,
                         body_source=site_cfg.get("body_source"),

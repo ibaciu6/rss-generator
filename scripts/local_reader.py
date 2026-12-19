@@ -830,7 +830,23 @@ __THEME_PICKER_CSS__
   .sidebar-foot .state-btns .btn { flex: 1; }
   #settings-dialog { border: 1px solid var(--line); border-radius: 14px;
     background: var(--panel); color: var(--text); padding: 20px;
-    width: min(380px, 92vw); }
+    width: min(440px, 94vw); max-height: min(90dvh, 900px); overflow-y: auto;
+    overscroll-behavior: contain; }
+  #settings-dialog .lib-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  #settings-dialog .lib-row input[type="text"], #settings-dialog .lib-row select {
+    font: inherit; font-size: 0.85rem; padding: 7px 9px; color: var(--text);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+    min-width: 0; flex: 1 1 130px; }
+  #settings-dialog .lib-list { display: flex; flex-direction: column; gap: 4px; }
+  #settings-dialog .lib-item { display: flex; gap: 6px; align-items: center;
+    font-size: 0.85rem; }
+  #settings-dialog .lib-item span { flex: 1; min-width: 0; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 640px) {
+    #settings-dialog, #help-dialog { width: calc(100vw - 24px);
+      max-height: calc(100dvh - 24px); padding: 16px; }
+    #settings-dialog .btn, #help-dialog .btn { min-height: 44px; }
+  }
   #settings-dialog::backdrop { background: rgba(0,0,0,0.55); }
   #settings-dialog h2 { margin: 0 0 14px; font-size: 1.05rem; }
   #settings-dialog .set-row { display: flex; flex-direction: column; gap: 10px; }
@@ -921,7 +937,8 @@ __THEME_PICKER_CSS__
       <button data-mode="all" id="mode-all" aria-pressed="false">All</button>
     </div>
     <label class="visually-hidden" for="search">Search articles</label>
-    <input id="search" type="search" placeholder="Search articles…" autocomplete="off">
+    <input id="search" type="search" placeholder="Search all feeds…" autocomplete="off">
+    <button class="btn" id="save-search" title="Save this search" hidden>☆ Save</button>
     <span id="gen-note" role="status" aria-live="polite"></span>
     <div class="spacer"></div>
     <button class="btn" id="mark-all" title="Mark everything in this section as read">✓ Mark all read</button>
@@ -983,6 +1000,37 @@ __THEME_PICKER_CSS__
       <button class="btn" id="text-bigger" aria-label="Larger article text">A+ text</button>
       <button class="btn" id="reset-widths">Reset column widths</button>
     </div>
+    <hr class="set-sep">
+    <p class="set-head">Library</p>
+    <p class="set-note">Custom folders, feed renames and hidden feeds are
+      yours, not the publisher's: they live in this browser and sync with
+      your read state. Hiding a feed removes it from the sidebar and
+      aggregates; its read/starred marks are kept.</p>
+    <div class="lib-row">
+      <input type="text" id="lib-folder-name" placeholder="New folder name" aria-label="New folder name">
+      <button class="btn" id="lib-folder-create">Create folder</button>
+    </div>
+    <div class="lib-list" id="lib-folder-list"></div>
+    <div class="lib-row">
+      <select id="lib-feed" aria-label="Feed to customise"></select>
+    </div>
+    <div class="lib-row">
+      <input type="text" id="lib-feed-name" placeholder="Display name (blank = original)" aria-label="Feed display name">
+      <select id="lib-feed-folder" aria-label="Feed folder"></select>
+      <label class="unread-only"><input type="checkbox" id="lib-feed-hidden"> Hide</label>
+      <button class="btn" id="lib-feed-apply">Apply</button>
+    </div>
+    <hr class="set-sep">
+    <p class="set-head">Saved searches &amp; mutes</p>
+    <p class="set-note">Saved searches appear under the sections. Muted
+      terms hide matching articles everywhere except Starred and search
+      itself, so a muted topic can still be found on purpose.</p>
+    <div class="lib-list" id="lib-saved-list"></div>
+    <div class="lib-row">
+      <input type="text" id="lib-mute-term" placeholder="Mute a term…" aria-label="Term to mute">
+      <button class="btn" id="lib-mute-add">Mute</button>
+    </div>
+    <div class="lib-list" id="lib-mute-list"></div>
     <hr class="set-sep">
     <p class="set-head">Sync (optional, off by default)</p>
     <p class="set-note">Sync read/starred state and settings between devices via a
@@ -1375,6 +1423,118 @@ function isExpiredDate(dateStr, nowMs) {
   if (Number.isNaN(t)) return false;
   return (nowMs || Date.now()) - t > EXPIRY_DAYS * 86400000;
 }
+/* ---------- library: custom folders / rename / hide / saved / mutes ----------
+   The reader's own organisation layer over the published folders.
+   Static and local: stored in localStorage, synced through the same
+   Gist snapshot as read state (last-write-wins by libraryAt, like
+   settings), and applied as a view over STATE.toc -- the published
+   manifest is never rewritten, so a feed rename/hide cannot corrupt
+   read/starred keys (they key on the feed file, not the name). */
+const LIBRARY_KEY = 'localreader.library';
+const LIBRARY_AT_KEY = 'localreader.libraryAt';
+function cleanLibrary(raw) {
+  const out = { folders: [], overrides: {}, savedSearches: [], mutes: [] };
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  const str = (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : '';
+  if (Array.isArray(raw.folders)) {
+    for (const f of raw.folders.slice(0, 100)) {
+      if (!f || typeof f !== 'object') continue;
+      const id = str(f.id, 80), name = str(f.name, 80);
+      if (id && name && !out.folders.some(x => x.id === id)) {
+        out.folders.push({ id: id, name: name });
+      }
+    }
+  }
+  const folderIds = new Set(out.folders.map(f => f.id));
+  if (raw.overrides && typeof raw.overrides === 'object'
+      && !Array.isArray(raw.overrides)) {
+    for (const [file, o] of Object.entries(raw.overrides).slice(0, 500)) {
+      if (!o || typeof o !== 'object' || file.length > 200) continue;
+      const entry = {};
+      const name = str(o.name, 120);
+      if (name) entry.name = name;
+      if (o.hidden === true) entry.hidden = true;
+      if (typeof o.folder === 'string' && folderIds.has(o.folder)) {
+        entry.folder = o.folder;
+      }
+      if (Object.keys(entry).length) out.overrides[file] = entry;
+    }
+  }
+  if (Array.isArray(raw.savedSearches)) {
+    for (const q of raw.savedSearches.slice(0, 100)) {
+      if (!q || typeof q !== 'object') continue;
+      const id = str(q.id, 80), query = str(q.query, 200);
+      const name = str(q.name, 80) || query;
+      if (id && query && !out.savedSearches.some(x => x.id === id)) {
+        out.savedSearches.push({ id: id, name: name, query: query });
+      }
+    }
+  }
+  if (Array.isArray(raw.mutes)) {
+    for (const term of raw.mutes.slice(0, 200)) {
+      const t = str(term, 80).toLowerCase();
+      if (t && !out.mutes.includes(t)) out.mutes.push(t);
+    }
+  }
+  return out;
+}
+function loadLibrary() {
+  try { return cleanLibrary(JSON.parse(localStorage.getItem(LIBRARY_KEY) || 'null')); }
+  catch (e) { return cleanLibrary(null); }
+}
+let LIBRARY = loadLibrary();
+function libraryAt() {
+  try {
+    const v = Number(localStorage.getItem(LIBRARY_AT_KEY)) || 0;
+    return v > 0 ? clampStamp(v) : 0;
+  } catch (e) { return 0; }
+}
+function saveLibrary() {
+  LIBRARY = cleanLibrary(LIBRARY);
+  try {
+    localStorage.setItem(LIBRARY_KEY, JSON.stringify(LIBRARY));
+    localStorage.setItem(LIBRARY_AT_KEY, String(Date.now()));
+  } catch (e) {}
+  if (typeof scheduleSync === 'function') scheduleSync();
+  if (typeof renderLibraryUi === 'function') renderLibraryUi();
+  if (STATE.toc && typeof renderTree === 'function') {
+    renderTree();
+    if (typeof renderNews === 'function') renderNews();
+  }
+}
+function newLibraryId(prefix) {
+  return prefix + '-' + Date.now().toString(36) + '-'
+    + Math.random().toString(36).slice(2, 8);
+}
+/* The sidebar/aggregate view of the TOC: hidden feeds out, renames
+   applied, feeds assigned to a custom folder moved there (custom
+   folders show even when empty, so a new one is visible to fill). */
+function effectiveToc() {
+  if (!STATE.toc) return [];
+  const custom = new Map(LIBRARY.folders.map(f => [f.id, { folder: f.name, customId: f.id, feeds: [] }]));
+  const groups = [];
+  for (const group of STATE.toc) {
+    const kept = [];
+    for (const feed of group.feeds) {
+      const o = LIBRARY.overrides[feed.file] || {};
+      if (o.hidden) continue;
+      const meta = o.name ? { ...feed, name: o.name } : feed;
+      if (o.folder && custom.has(o.folder)) custom.get(o.folder).feeds.push(meta);
+      else kept.push(meta);
+    }
+    if (kept.length) groups.push({ folder: group.folder, feeds: kept });
+  }
+  return groups.concat([...custom.values()]);
+}
+function rawFeedMetas() {
+  return STATE.toc ? STATE.toc.flatMap(g => g.feeds) : [];
+}
+function isMuted(entry) {
+  if (!LIBRARY.mutes.length) return false;
+  const hay = (entry.it.title + ' ' + (entry.it.snippet || '')).toLowerCase();
+  return LIBRARY.mutes.some(term => hay.includes(term));
+}
+
 /* ---------- sync (optional, off by default) ----------
    Cross-device state via a private GitHub Gist the user owns. No backend
    of ours exists; the token the user pastes in Options is stored only in
@@ -1484,11 +1644,12 @@ function currentSettings() {
 }
 function exportState() {
   return {
-    version: 3, exported: new Date().toISOString(),
+    version: 4, exported: new Date().toISOString(),
     read: [...READ], starred: [...STARRED], views: loadViews(),
     starredSnapshots: STARRED_SNAPSHOTS,
     events: stateEvents(), settings: currentSettings(),
     settingsAt: settingsAt(),
+    library: cleanLibrary(LIBRARY), libraryAt: libraryAt(),
   };
 }
 /* Validate an untrusted snapshot (gist content, imported file). Returns a
@@ -1551,7 +1712,10 @@ function cleanSyncState(data, strict) {
     };
   }
   return {
-    version: 3, read: read, starred: starred,
+    version: 4, read: read, starred: starred,
+    library: cleanLibrary(data.library),
+    libraryAt: Number.isFinite(data.libraryAt) && data.libraryAt > 0
+      ? clampStamp(data.libraryAt) : 0,
     // Invalid snapshot entries are dropped, not fatal: the star keys
     // still merge, and a snapshot can be recaptured while the item is
     // still in its feed.
@@ -1614,8 +1778,14 @@ function mergeSyncStates(local, remote) {
   }
   const remoteSettingsNewer = remote.settings
     && remote.settingsAt > local.settingsAt;
+  // Library (custom folders/renames/hides/saved/mutes) merges
+  // last-write-wins wholesale, like settings: it is one person's
+  // organisation, and per-entry merging would resurrect deletions.
+  const remoteLibraryNewer = (remote.libraryAt || 0) > (local.libraryAt || 0);
   return {
-    version: 3, exported: new Date().toISOString(),
+    version: 4, exported: new Date().toISOString(),
+    library: remoteLibraryNewer ? remote.library : local.library,
+    libraryAt: Math.max(local.libraryAt || 0, remote.libraryAt || 0),
     read: read.keys, starred: starred.keys,
     starredSnapshots: snapshots,
     events: { read: read.events, starred: starred.events },
@@ -1632,6 +1802,12 @@ function applySyncState(state) {
   readBaseline = new Set(READ);
   starBaseline = new Set(STARRED);
   STARRED_SNAPSHOTS = cleanSnapshots(state.starredSnapshots);
+  LIBRARY = cleanLibrary(state.library);
+  try {
+    localStorage.setItem(LIBRARY_KEY, JSON.stringify(LIBRARY));
+    localStorage.setItem(LIBRARY_AT_KEY, String(state.libraryAt || 0));
+  } catch (e) {}
+  if (typeof renderLibraryUi === 'function') renderLibraryUi();
   saveStateEvents(state.events);
   try {
     localStorage.setItem(KEY + 'set', JSON.stringify([...READ]));
@@ -2054,10 +2230,15 @@ function relTime(dateStr) {
   if (days < 30) return days + 'd';
   return dateStr.slice(0, 10);
 }
-function allFeedMetas() { return STATE.toc ? STATE.toc.flatMap(g => g.feeds) : []; }
-function metaFor(file) { return allFeedMetas().find(f => f.file === file) || null; }
+function allFeedMetas() { return effectiveToc().flatMap(g => g.feeds); }
+function metaFor(file) {
+  // Effective first (rename applied); raw fallback so a hidden feed
+  // opened by deep link still shows its real name.
+  return allFeedMetas().find(f => f.file === file)
+    || rawFeedMetas().find(f => f.file === file) || null;
+}
 function metaFolder(file) {
-  for (const g of STATE.toc || []) {
+  for (const g of effectiveToc()) {
     if (g.feeds.some(f => f.file === file)) return g.folder;
   }
   return null;
@@ -2078,6 +2259,9 @@ function persistView() {
     sort: STATE.sort, group: STATE.group });
 }
 function sectionLabel() {
+  if (STATE.section === 'search' && !STATE.current && !STATE.folder) {
+    return STATE.searchName || ('Search: ' + STATE.query);
+  }
   if (STATE.folder) return STATE.folder;
   if (STATE.current) {
     const m = metaFor(STATE.current);
@@ -2137,6 +2321,17 @@ function renderSections(totalUnread) {
     btn.onclick = () => selectSection(sec.id);
     nav.appendChild(btn);
   }
+  for (const saved of LIBRARY.savedSearches) {
+    const btn = document.createElement('button');
+    const active = STATE.section === 'search' && STATE.query === saved.query
+      && !STATE.current && !STATE.folder;
+    btn.className = 'section-item' + (active ? ' active' : '');
+    if (active) btn.setAttribute('aria-current', 'true');
+    btn.innerHTML = '<span aria-hidden="true">⌕</span>' + h(saved.name);
+    btn.title = 'Saved search: ' + saved.query;
+    btn.onclick = () => selectSearch(saved.query, saved.name);
+    nav.appendChild(btn);
+  }
   document.querySelectorAll('#rail .rail-btn[data-rail]').forEach(b => {
     const id = b.dataset.rail;
     b.classList.toggle('on', !STATE.current && !STATE.folder && STATE.section === id);
@@ -2160,7 +2355,7 @@ function renderTree() {
   const tree = document.getElementById('feed-tree');
   tree.innerHTML = '';
   let totalUnread = 0;
-  for (const group of STATE.toc) {
+  for (const group of effectiveToc()) {
     const fU = group.feeds.reduce((a, f) => a + unreadFor(f), 0);
     totalUnread += fU;
     if (STATE.unreadOnly && !fU && STATE.folder !== group.folder &&
@@ -2229,7 +2424,7 @@ function renderTree() {
     }
     tree.appendChild(folder);
   }
-  const totalFeeds = STATE.toc.reduce((n, g) => n + g.feeds.length, 0);
+  const totalFeeds = allFeedMetas().length;
   document.getElementById('aside-sub').textContent = totalUnread + ' unread / ' +
     totalFeeds + ' feeds';
   renderSections(totalUnread);
@@ -2264,6 +2459,7 @@ async function loadFeedAny(file) {
 
 async function selectFeed(file) {
   const gen = ++STATE.navGen;
+  STATE.query = ''; STATE.searchName = null;
   STATE.current = file;
   STATE.folder = null;
   STATE.open = null;
@@ -2286,6 +2482,7 @@ async function selectFeed(file) {
   // articles in still shows itself fully unread after a reload.
   renderTree();
   renderNews();
+  writeRoute();
 }
 
 /* ---------- virtual sections (Newsfeed / Today / Starred) ---------- */
@@ -2315,6 +2512,7 @@ async function loadMany(files, gen) {
 
 async function selectFolder(name) {
   const gen = ++STATE.navGen;
+  STATE.query = ''; STATE.searchName = null;
   STATE.folder = name;
   STATE.current = null;
   // A folder is an aggregate of its feeds, not a filter over the last
@@ -2325,11 +2523,12 @@ async function selectFolder(name) {
   renderTree();
   const news = document.getElementById('news');
   news.innerHTML = '<div class="loader" role="status">Loading…</div>';
-  const group = (STATE.toc || []).find(g => g.folder === name);
+  const group = effectiveToc().find(g => g.folder === name);
   await loadMany(group ? group.feeds.map(f => f.file) : [], gen);
   if (gen !== STATE.navGen) return;
   renderTree();
   renderNews();
+  writeRoute();
   if (window.matchMedia('(max-width: 640px)').matches) {
     document.body.classList.add('sidebar-hidden');
   }
@@ -2337,6 +2536,7 @@ async function selectFolder(name) {
 
 async function selectSection(id) {
   const gen = ++STATE.navGen;
+  STATE.query = ''; STATE.searchName = null;
   STATE.section = id;
   STATE.current = null;
   STATE.folder = null;
@@ -2356,6 +2556,35 @@ async function selectSection(id) {
   if (gen !== STATE.navGen) return;
   renderTree();
   renderNews();
+  writeRoute();
+}
+
+/* Global search: every visible feed, not just the one on screen.
+   Loads the aggregate like Newsfeed, then currentItems filters by
+   the query (multi-term AND). Read items stay visible in search --
+   looking something up is not the unread queue. */
+async function selectSearch(query, name) {
+  const gen = ++STATE.navGen;
+  STATE.section = 'search';
+  STATE.query = query || '';
+  STATE.searchName = name || null;
+  STATE.current = null;
+  STATE.folder = null;
+  STATE.open = null;
+  applyView();
+  STATE.limit = 200;
+  const input = document.getElementById('search');
+  if (input && input.value !== STATE.query) input.value = STATE.query;
+  const saveBtn = document.getElementById('save-search');
+  if (saveBtn) saveBtn.hidden = !STATE.query.trim();
+  renderTree();
+  const news = document.getElementById('news');
+  news.innerHTML = '<div class="loader" role="status">Searching…</div>';
+  await loadMany(allFeedMetas().map(f => f.file), gen);
+  if (gen !== STATE.navGen) return;
+  renderTree();
+  renderNews();
+  writeRoute();
 }
 
 /* Items for whatever is on screen, each tagged with its feed so rows,
@@ -2431,13 +2660,22 @@ function currentItems() {
         ? (a.it.date || '').localeCompare(b.it.date || '')
         : (b.it.date || '').localeCompare(a.it.date || '')));
   }
-  if (STATE.mode === 'unread' && (STATE.folder || STATE.section !== 'starred')) {
+  if (STATE.mode === 'unread' && STATE.section !== 'search'
+      && (STATE.folder || STATE.section !== 'starred')) {
     entries = entries.filter(e => !e.it.read);
   }
-  const q = STATE.query.toLowerCase();
-  if (q) {
-    entries = entries.filter(e =>
-      (e.it.title + ' ' + e.it.snippet + ' ' + (e.feed.name || '')).toLowerCase().includes(q));
+  // Mutes hide everywhere except Starred (explicitly saved) and
+  // search (explicitly looked up).
+  if (STATE.section !== 'starred' && STATE.section !== 'search') {
+    entries = entries.filter(e => !isMuted(e));
+  }
+  const terms = STATE.query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (terms.length) {
+    entries = entries.filter(e => {
+      const hay = (e.it.title + ' ' + e.it.snippet + ' '
+        + (e.feed.name || '')).toLowerCase();
+      return terms.every(t => hay.includes(t));
+    });
   }
   return entries;
 }
@@ -2626,6 +2864,7 @@ function articleRow(feed, it) {
     document.querySelectorAll('#news .art.selected').forEach(r => r.classList.remove('selected'));
     row.classList.add('selected');
     STATE.open = { feedFile: feed.file, key: itemKey(feed.file, it) };
+    writeRoute(true);
     markRead(feed, it, row);
     if (STATE.layout === 'list') {
       const was = row.classList.contains('expanded');
@@ -2869,6 +3108,7 @@ function closePanel() {
   const panel = document.getElementById('panel');
   panel.classList.remove('open');
   STATE.open = null;
+  if (typeof writeRoute === 'function') writeRoute(true);
   panel.innerHTML = '<div class="panel-empty">Select an article to read it here.</div>';
 }
 
@@ -2963,6 +3203,7 @@ document.getElementById('mode-seg').addEventListener('click', (e) => {
   try { localStorage.setItem(MODE_KEY, STATE.mode); } catch (err) {}
   touchSettings(); scheduleSync();
   STATE.limit = 200;
+  writeRoute(true);
   document.querySelectorAll('#mode-seg button').forEach(b => {
     b.classList.toggle('on', b.dataset.mode === STATE.mode);
     b.setAttribute('aria-pressed', String(b.dataset.mode === STATE.mode));
@@ -2971,13 +3212,30 @@ document.getElementById('mode-seg').addEventListener('click', (e) => {
 });
 let searchTimer = null;
 document.getElementById('search').addEventListener('input', (e) => {
-  // Debounced: renderNews rebuilds up to 200 rows, and doing that per
-  // keystroke makes typing in a large aggregate visibly lag.
+  // Debounced: global search loads every feed, and doing that per
+  // keystroke would thrash. Clearing the box returns to Newsfeed.
   const value = e.target.value;
+  const saveBtn = document.getElementById('save-search');
+  if (saveBtn) saveBtn.hidden = !value.trim();
   if (searchTimer) clearTimeout(searchTimer);
   searchTimer = setTimeout(() => {
-    STATE.query = value; STATE.limit = 200; renderNews();
+    if (value.trim()) selectSearch(value.trim());
+    else if (STATE.section === 'search') {
+      STATE.query = ''; STATE.searchName = null;
+      selectSection('newsfeed');
+    }
   }, 150);
+});
+document.getElementById('save-search').addEventListener('click', () => {
+  const query = document.getElementById('search').value.trim();
+  if (!query) return;
+  if (LIBRARY.savedSearches.some(q => q.query === query)) {
+    flashNote('Search already saved');
+    return;
+  }
+  LIBRARY.savedSearches.push({ id: newLibraryId('search'), name: query, query: query });
+  saveLibrary();
+  flashNote('Search saved');
 });
 document.getElementById('refresh').addEventListener('click', () => boot(true));
 for (const [id, field] of [['layout-select', 'layout'], ['density-select', 'density'],
@@ -3011,7 +3269,7 @@ document.getElementById('import-file').addEventListener('change', async (e) => {
   if (!file) return;
   try {
     const merged = importState(JSON.parse(await file.text()));
-    if (STATE.toc) syncReadState(allFeedMetas());
+    if (STATE.toc) syncReadState(rawFeedMetas());
     applyView(); renderTree(); renderNews();
     flashNote('Imported: ' + merged.read + ' read, ' + merged.starred + ' starred');
   } catch (err) { flashNote('Import failed: ' + (err.message || 'bad file')); }
@@ -3165,6 +3423,12 @@ async function registerServiceWorker() {
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (swReloading) return;
       swReloading = true;
+      // The hash route already names the place; stash scroll so the
+      // update reload restores it instead of losing the reader's spot.
+      if (typeof saveScroll === 'function') saveScroll();
+      // No writeRoute here: on first install this can fire before
+      // boot applied a deep-link hash, and writing the default route
+      // would clobber it. The hash already names the place.
       window.location.reload();
     });
     pwaStatus(navigator.serviceWorker.controller
@@ -3181,8 +3445,142 @@ document.getElementById('pwa-update').addEventListener('click', () => {
     swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
   }
 });
+/* ---------- library UI (Options) ---------- */
+function renderLibraryUi() {
+  const folderList = document.getElementById('lib-folder-list');
+  if (!folderList) return;
+  folderList.innerHTML = '';
+  for (const folder of LIBRARY.folders) {
+    const row = document.createElement('div');
+    row.className = 'lib-item';
+    const label = document.createElement('span');
+    label.textContent = folder.name;
+    const del = document.createElement('button');
+    del.className = 'btn';
+    del.textContent = 'Delete';
+    del.setAttribute('aria-label', 'Delete folder ' + folder.name);
+    del.onclick = () => {
+      LIBRARY.folders = LIBRARY.folders.filter(f => f.id !== folder.id);
+      for (const o of Object.values(LIBRARY.overrides)) {
+        if (o.folder === folder.id) delete o.folder;
+      }
+      if (STATE.folder === folder.name) STATE.folder = null;
+      saveLibrary();
+    };
+    row.append(label, del);
+    folderList.appendChild(row);
+  }
+  const feedSelect = document.getElementById('lib-feed');
+  const current = feedSelect.value;
+  feedSelect.innerHTML = '';
+  for (const meta of rawFeedMetas()) {
+    const opt = document.createElement('option');
+    opt.value = meta.file;
+    const o = LIBRARY.overrides[meta.file] || {};
+    opt.textContent = (o.name || meta.name) + (o.hidden ? ' (hidden)' : '');
+    feedSelect.appendChild(opt);
+  }
+  if (current) feedSelect.value = current;
+  const folderSelect = document.getElementById('lib-feed-folder');
+  folderSelect.innerHTML = '';
+  const def = document.createElement('option');
+  def.value = '';
+  def.textContent = 'Default folder';
+  folderSelect.appendChild(def);
+  for (const folder of LIBRARY.folders) {
+    const opt = document.createElement('option');
+    opt.value = folder.id;
+    opt.textContent = folder.name;
+    folderSelect.appendChild(opt);
+  }
+  syncLibraryFeedForm();
+  const savedList = document.getElementById('lib-saved-list');
+  savedList.innerHTML = '';
+  for (const saved of LIBRARY.savedSearches) {
+    const row = document.createElement('div');
+    row.className = 'lib-item';
+    const label = document.createElement('span');
+    label.textContent = saved.name;
+    label.title = saved.query;
+    const del = document.createElement('button');
+    del.className = 'btn';
+    del.textContent = 'Delete';
+    del.setAttribute('aria-label', 'Delete saved search ' + saved.name);
+    del.onclick = () => {
+      LIBRARY.savedSearches = LIBRARY.savedSearches.filter(q => q.id !== saved.id);
+      saveLibrary();
+    };
+    row.append(label, del);
+    savedList.appendChild(row);
+  }
+  const muteList = document.getElementById('lib-mute-list');
+  muteList.innerHTML = '';
+  for (const term of LIBRARY.mutes) {
+    const row = document.createElement('div');
+    row.className = 'lib-item';
+    const label = document.createElement('span');
+    label.textContent = term;
+    const del = document.createElement('button');
+    del.className = 'btn';
+    del.textContent = 'Unmute';
+    del.setAttribute('aria-label', 'Unmute ' + term);
+    del.onclick = () => {
+      LIBRARY.mutes = LIBRARY.mutes.filter(t => t !== term);
+      saveLibrary();
+    };
+    row.append(label, del);
+    muteList.appendChild(row);
+  }
+}
+function syncLibraryFeedForm() {
+  const feedSelect = document.getElementById('lib-feed');
+  if (!feedSelect || !feedSelect.value) return;
+  const o = LIBRARY.overrides[feedSelect.value] || {};
+  document.getElementById('lib-feed-name').value = o.name || '';
+  document.getElementById('lib-feed-hidden').checked = !!o.hidden;
+  document.getElementById('lib-feed-folder').value = o.folder || '';
+}
+document.getElementById('lib-folder-create').addEventListener('click', () => {
+  const input = document.getElementById('lib-folder-name');
+  const name = input.value.trim();
+  if (!name) return;
+  if (LIBRARY.folders.some(f => f.name.toLowerCase() === name.toLowerCase())) {
+    flashNote('Folder already exists');
+    return;
+  }
+  LIBRARY.folders.push({ id: newLibraryId('folder'), name: name });
+  input.value = '';
+  saveLibrary();
+  flashNote('Folder created');
+});
+document.getElementById('lib-feed').addEventListener('change', syncLibraryFeedForm);
+document.getElementById('lib-feed-apply').addEventListener('click', () => {
+  const file = document.getElementById('lib-feed').value;
+  if (!file) return;
+  const entry = {};
+  const name = document.getElementById('lib-feed-name').value.trim();
+  if (name) entry.name = name;
+  if (document.getElementById('lib-feed-hidden').checked) entry.hidden = true;
+  const folder = document.getElementById('lib-feed-folder').value;
+  if (folder) entry.folder = folder;
+  if (Object.keys(entry).length) LIBRARY.overrides[file] = entry;
+  else delete LIBRARY.overrides[file];
+  saveLibrary();
+  flashNote('Feed updated');
+});
+document.getElementById('lib-mute-add').addEventListener('click', () => {
+  const input = document.getElementById('lib-mute-term');
+  const term = input.value.trim().toLowerCase();
+  if (!term) return;
+  if (!LIBRARY.mutes.includes(term)) LIBRARY.mutes.push(term);
+  input.value = '';
+  saveLibrary();
+  flashNote('Muted: ' + term);
+});
+
 function openSettings() {
   refreshSyncUi();
+  renderLibraryUi();
   const dlg = document.getElementById('settings-dialog');
   if (dlg && !dlg.open) dlg.showModal();
 }
@@ -3589,6 +3987,104 @@ function initGutter(cfg) {
 
 GUTTERS.forEach(initGutter);
 
+/* ---------- hash routing / session restoration ----------
+   The URL names where you are: #/section/starred, #/folder/<name>,
+   #/feed/<file>, #/search?q=<terms>, with ?mode=all and
+   &a=<feed::guid> for the open article. Reload, Back/Forward, deep
+   links and the service-worker update reload all land back in the
+   same place; scroll position rides in sessionStorage per route. */
+let routeApplying = false;
+let lastRouteHash = '';
+function currentRouteHash() {
+  let path;
+  if (STATE.current) path = '#/feed/' + encodeURIComponent(STATE.current);
+  else if (STATE.folder) path = '#/folder/' + encodeURIComponent(STATE.folder);
+  else if (STATE.section === 'search') path = '#/search';
+  else path = '#/section/' + encodeURIComponent(STATE.section || 'newsfeed');
+  const params = new URLSearchParams();
+  if (STATE.section === 'search' && STATE.query) params.set('q', STATE.query);
+  if (STATE.mode === 'all') params.set('mode', 'all');
+  if (STATE.open) params.set('a', STATE.open.key);
+  const qs = params.toString();
+  return path + (qs ? '?' + qs : '');
+}
+function writeRoute(replace) {
+  const hash = currentRouteHash();
+  if (hash === location.hash) { lastRouteHash = hash; return; }
+  lastRouteHash = hash;
+  try {
+    history[replace || routeApplying ? 'replaceState' : 'pushState'](
+      null, '', hash);
+  } catch (e) { location.hash = hash; }
+}
+function parseRoute(hash) {
+  const raw = (hash || '').replace(/^#/, '');
+  if (!raw.startsWith('/')) return null;
+  const [path, qs] = raw.split('?');
+  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+  const params = new URLSearchParams(qs || '');
+  return { parts: parts, params: params };
+}
+function saveScroll() {
+  const news = document.getElementById('news');
+  if (!news) return;
+  try {
+    sessionStorage.setItem(
+      'localreader.scroll.' + currentRouteHash(), String(news.scrollTop));
+  } catch (e) {}
+}
+function restoreScroll() {
+  const news = document.getElementById('news');
+  if (!news) return;
+  try {
+    const v = Number(sessionStorage.getItem(
+      'localreader.scroll.' + currentRouteHash()));
+    if (v > 0) news.scrollTop = v;
+  } catch (e) {}
+}
+async function applyRoute() {
+  const route = parseRoute(location.hash);
+  if (!route) return false;
+  routeApplying = true;
+  try {
+    const mode = route.params.get('mode');
+    if (mode === 'all' || mode === 'unread') {
+      applyMode(mode);
+      try { localStorage.setItem(MODE_KEY, STATE.mode); } catch (e) {}
+    }
+    const [kind, arg] = route.parts;
+    if (kind === 'feed' && arg) await selectFeed(arg);
+    else if (kind === 'folder' && arg) await selectFolder(arg);
+    else if (kind === 'search') {
+      await selectSearch(route.params.get('q') || '');
+    } else if (kind === 'section'
+        && ['newsfeed', 'today', 'starred'].includes(arg)) {
+      await selectSection(arg);
+    } else {
+      return false;
+    }
+    const openKey = route.params.get('a');
+    if (openKey) {
+      const row = [...document.querySelectorAll('#news .art')]
+        .find(r => r.dataset.key === openKey);
+      if (row) { row.click(); row.scrollIntoView({ block: 'nearest' }); }
+    }
+    restoreScroll();
+    lastRouteHash = location.hash;
+    return true;
+  } finally {
+    routeApplying = false;
+  }
+}
+window.addEventListener('hashchange', () => {
+  if (location.hash === lastRouteHash) return;
+  saveScroll();
+  applyRoute().catch(() => {});
+});
+document.getElementById('news').addEventListener('scroll', () => {
+  saveScroll();
+}, { passive: true });
+
 async function boot(reload) {
   const news = document.getElementById('news');
   if (reload) news.innerHTML = '<div class="loader" role="status">Refreshing…</div>';
@@ -3604,7 +4100,10 @@ async function boot(reload) {
       STATE.open = null;
     }
     renderTree();
-    if (!allFeedMetas().length) {
+    if (!reload && location.hash && await applyRoute()) {
+      // Deep link / reload / SW-update recovery landed where the
+      // URL said; nothing else to restore.
+    } else if (!allFeedMetas().length) {
       news.innerHTML = '<div class="empty" role="status">No feeds found.' +
         (ADAPTER.emptyHint ? '<br>' + h(ADAPTER.emptyHint) : '') + '</div>';
     } else if (STATE.current) {
