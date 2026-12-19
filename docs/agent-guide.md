@@ -1858,6 +1858,11 @@ These are the things that will silently corrupt output if you get them wrong.
    reddit-scenereleases (2026-12-19) -- `.rss` 404, robots.txt disallows
    all, and the only legitimate route (official OAuth API) needs an app
    registration the pipeline does not have. Do not scrape around robots.
+   That feed returned the same day as `predb-releases` via PreDB.net's
+   documented API (`json_parser: predb`): url + fallback_urls are section
+   queries ALL fetched and merged (not fallback semantics), metadata only,
+   info-page links, honest UA, no browser escalation; the feed file kept
+   its old name for reader continuity, GUIDs are new.
 8. **`patch.object` on `enrich_feeds.FEEDS_DIR` does not affect a
    `runpy.run_module` execution** — the module is re-imported fresh. To sandbox the
    orchestrator in a test, copy feeds to a tmp dir and patch there, or patch the

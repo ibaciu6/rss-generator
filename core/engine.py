@@ -577,11 +577,47 @@ class GenerationEngine:
 
         raise RuntimeError("; ".join(errors))
 
+    async def _extract_predb_items(self, site: SiteConfig, fetcher: Fetcher) -> list[ParsedItem]:
+        """Extract items from the PreDB.net API, one call per section.
+
+        Unlike the fallback semantics elsewhere, `url` + `fallback_urls`
+        are the section queries (X265 movies, TV-X264, TV-HD) and ALL of
+        them are fetched and merged -- 3 calls per hourly run, far under
+        the API's 30/60s limit. A section failing does not sink the feed
+        if another answered; every section failing raises, so the
+        keep-previous-feed path preserves the last good copy.
+        """
+        collected: list[ParsedItem] = []
+        errors: list[str] = []
+        for url in [site.url, *site.fallback_urls]:
+            try:
+                result = await fetcher.fetch(
+                    url,
+                    method="http",
+                    allow_playwright=False,
+                    user_agent=(
+                        "rss-generator/1.0 "
+                        "(+https://github.com/ibaciu6/rss-generator)"
+                    ),
+                )
+                collected.extend(self._parser.parse_predb(result.content))
+            except Exception as exc:
+                logger.warning("site.predb_section_failed", site=site.name,
+                               url=url, error=str(exc))
+                errors.append(f"PreDB section failed ({url}): {exc}")
+        if not collected:
+            raise RuntimeError("; ".join(errors) or "No items from PreDB API")
+        return self._parser.curate_predb_items(
+            collected, cap=site.max_items or 25
+        )
+
     async def _extract_json_items(self, site: SiteConfig, fetcher: Fetcher) -> list[ParsedItem]:
         """Extract items from a JSON API feed."""
         if not site.json_item_path and not site.json_parser:
             return []
-        
+        if site.json_parser == "predb":
+            return await self._extract_predb_items(site, fetcher)
+
         errors: list[str] = []
         for raw_url in [site.url, *site.fallback_urls]:
             # site.url is the *fetch* URL, but it is also a committed config URL

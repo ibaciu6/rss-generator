@@ -60,7 +60,7 @@ SNAPSHOT = {
     'rapid7-cybersecurity-blog': ('cyber', 'article', 'Cyber', 'cyber', 'Cyber Security', 'article', 'syndicated', (), False, False, False),
     'razvanbb': ('blogs', 'article', 'Blogs', 'blogs', 'Blogs', 'article', 'article', (), False, False, False),
     'recorder': ('news', 'article', 'News', 'news', 'News', 'article', 'article', (), False, False, False),
-    'reddit-scenereleases': ('releases', 'release', 'Torrents', 'torrents', 'Torrents', 'streaming', 'article', ('air-date', 'poster', 'synopsis', 'play', 'trailer', 'imdb', 'tmdb', 'epguides'), True, True, True),
+    'predb-releases': ('releases', 'release', 'Torrents', 'torrents', 'Torrents', 'streaming', 'article', ('air-date', 'poster', 'synopsis', 'play', 'trailer', 'imdb', 'tmdb', 'epguides'), True, True, True),
     'revoblog': ('blogs', 'article', 'Blogs', 'blogs', 'Blogs', 'article', 'article', (), False, False, False),
     'ridomovies-movies': ('movies', 'movie', 'Movies', 'movies', 'Movies', 'streaming', 'article', ('air-date', 'poster', 'synopsis', 'play', 'trailer', 'imdb', 'tmdb', 'epguides'), True, False, True),
     'schneier-on-security': ('cyber', 'article', 'Cyber', 'cyber', 'Cyber Security', 'article', 'article', (), False, False, False),

@@ -1,3 +1,20 @@
+# [2026-12-19] - Scene Releases returns via PreDB.net API
+
+- **predb-releases replaces reddit-scenereleases:** the documented
+  PreDB.net JSON API (no key, API use welcomed, 30 req/60s) is queried
+  per section (`X265`, `TV-X264`, `TV-HD`; `tag=-foreign`, 3 calls per
+  run, honest UA, no browser escalation) via the new
+  `json_parser: predb` module. Nuked/INTERNAL/READNFO/CAM rows are
+  dropped, sections merged and deduped by title+year/season keeping
+  best quality, capped at 25 newest. Metadata only: items link the
+  predb.net info page, never download links; TMDb enrichment
+  unchanged. The feed file keeps its old name
+  (`reddit-scenereleases.xml`) so reader subscriptions carry over;
+  item GUIDs are new info-page links (one-time reshuffle). TV-HD alone
+  was stale (newest 2026-10-13), hence TV-X264 alongside it. A section
+  failing still publishes from the others; all failing keeps the
+  previous feed.
+
 # [2026-12-19] - Modules Phase 3: SSR listings, unified fetcher, WP REST bodies, reddit off
 
 - **SSR fetch profile:** fsonline (x2), filmehd (x2), serialeonline

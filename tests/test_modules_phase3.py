@@ -325,12 +325,15 @@ class TestExtractionFixes:
 
 
 class TestRedditDisabled:
-    def test_config_disables_it_with_the_reason(self):
-        site = _sites()["reddit-scenereleases"]
-        assert site.enabled is False
-        raw = (REPO_ROOT / "config" / "sites.yaml").read_text(encoding="utf-8")
-        assert "DISABLED 2026-12-19" in raw
-        assert "robots.txt" in raw
+    def test_config_replaced_by_predb(self):
+        # Reddit stayed disabled only until the PreDB.net source landed
+        # the same day; the site key changed, the feed file did not.
+        sites = _sites()
+        assert "reddit-scenereleases" not in sites
+        site = sites["predb-releases"]
+        assert site.enabled is True
+        assert site.json_parser == "predb"
+        assert site.feed_file == "reddit-scenereleases.xml"
 
     def test_enrich_full_sweep_skips_the_stale_file(self, tmp_path):
         for name in ("blog.xml", "reddit-scenereleases.xml"):
@@ -371,15 +374,18 @@ class TestRedditDisabled:
         assert article_calls == ["blog.xml"]
         streaming.assert_not_called()
 
-    def test_reader_manifest_excludes_disabled(self, tmp_path):
+    def test_reader_manifest_excludes_disabled(self, tmp_path, monkeypatch):
         from scripts import generate_reader as gr
 
-        (tmp_path / "reddit-scenereleases.xml").write_text(
+        (tmp_path / "orphaned-disabled.xml").write_text(
             '<?xml version="1.0"?><rss version="2.0"><channel><title>r</title>'
             "<item><title>i</title><link>https://x.test/1</link>"
             "<guid>g1</guid></item></channel></rss>",
             encoding="utf-8",
         )
+        monkeypatch.setattr(
+            gr, "_disabled_feed_files", lambda: {"orphaned-disabled.xml"}
+        )
         manifest = gr.build_manifest(tmp_path)
         files = [f["file"] for g in manifest["folders"] for f in g["feeds"]]
-        assert "reddit-scenereleases.xml" not in files
+        assert "orphaned-disabled.xml" not in files
