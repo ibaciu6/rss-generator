@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:rssgen="https://ibaciu6.github.io/rss-generator/ns/body-cache" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
   <channel>
     <title>HackRead</title>
     <link>https://www.hackread.com/</link>
@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 14:18:58 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 14:18:58 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 15:20:08 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 15:20:08 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>MetLife Confirms Data Breach at US Group Benefits Portals</title>
@@ -38,8 +38,18 @@
 &lt;p class="wp-block-paragraph"&gt;“Employers should warn their staff now not to trust unexpected messages about benefits enrollment, claims or payment changes, even when the details look right. Insurers and benefits administrators should add verification before any change to payment or contact information. In my years at the Secret Service, the most damaging cases weren’t the breaches themselves. They were the months of quiet fraud that followed, when criminals used stolen details to pass as the real customer.”&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://hackread.com/metlife-confirms-data-breach-us-group-benefits-portals/</guid>
       <category>cyber</category>
+      <category>Data Breaches</category>
+      <category>Security</category>
+      <category>Cyber Attack</category>
+      <category>Cybersecurity</category>
+      <category>data breach</category>
+      <category>Fintech</category>
+      <category>Insurance</category>
+      <category>MetLife</category>
+      <category>Privacy</category>
+      <category>USA</category>
       <pubDate>Thu, 17 Dec 2026 13:40:58 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/metlife-confirms-data-breach-us-group-benefits-portals.png" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/metlife-confirms-data-breach-us-group-benefits-portals.png" medium="image" type="image/png" /></item>
+    <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/metlife-confirms-data-breach-us-group-benefits-portals.png" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/metlife-confirms-data-breach-us-group-benefits-portals.png" medium="image" type="image/png" /><dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:08+00:00" source="30dd8c2bc7e77800ad277b33dc19b01e" /></item>
     <item>
       <title>OffSec Offers Free Monthly Labs as Exploit Timelines Shrink Heading Into (2027)</title>
       <link>https://hackread.com/offsec-offers-free-monthly-labs-as-exploit-timelines-shrink-heading-into-2027/</link>
@@ -78,11 +88,21 @@
 &lt;p&gt;&lt;a href="https://www.offsec.com/" rel="nofollow noopener noreferrer" target="_blank"&gt;OffSec&lt;/a&gt; is the world’s leading provider of high-fidelity cybersecurity training and certifications. Built on a foundation of excellence, integrity, and the relentless “Try Harder” ethos, OffSec empowers individuals and organizations to outsmart evolving cyber threats through rigorous, hands-on learning.&lt;/p&gt;
 &lt;p&gt;From its beginnings to today, OffSec has set the elite standard for cybersecurity proficiency, earning global recognition and the implicit trust of the world’s most elite security teams. With a comprehensive ecosystem ranging from the industry-defining OSCP to the cutting-edge OSAI (OffSec AI Red Teamer), OffSec is the definitive benchmark for validating real-world technical skills in an increasingly automated world.&lt;/p&gt;
 &lt;h5 id="contact"&gt;Contact&lt;/h5&gt;
-&lt;p&gt;&lt;span&gt;&lt;strong&gt;Media Team&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;OffSec&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a class="__cf_email__" data-cfemail="bdd6dcc9d5cfc4d3fdd6dfd0d8d9d4dcded2d3cec8d1c9d4d3da93ded2d0" href="/cdn-cgi/l/email-protection"&gt;[email protected]&lt;/a&gt;&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;/p&gt;</content:encoded>
+&lt;p&gt;&lt;span&gt;&lt;strong&gt;Media Team&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;OffSec&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a class="__cf_email__" data-cfemail="ec878d98849e9582ac878e818988858d8f83829f99809885828bc28f8381" href="/cdn-cgi/l/email-protection"&gt;[email protected]&lt;/a&gt;&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://hackread.com/offsec-offers-free-monthly-labs-as-exploit-timelines-shrink-heading-into-2027/</guid>
       <category>cyber</category>
+      <category>Press Release</category>
+      <category>breach</category>
+      <category>Breach and Attack</category>
+      <category>CISO</category>
+      <category>hack</category>
+      <category>Monitoring</category>
+      <category>Product Launch</category>
+      <category>Report</category>
+      <category>Research</category>
+      <category>Simulation</category>
       <pubDate>Thu, 17 Dec 2026 14:15:37 +0000</pubDate>
-    <dc:creator>CyberNewswire</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/10/OffSec_Vertical__Full_Color_1793198192FgGLnUGLoN.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/10/OffSec_Vertical__Full_Color_1793198192FgGLnUGLoN.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>CyberNewswire</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:49+00:00" source="96a1d53ac54ec9fd07b858bcb1417af5" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/10/OffSec_Vertical__Full_Color_1793198192FgGLnUGLoN.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/10/OffSec_Vertical__Full_Color_1793198192FgGLnUGLoN.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Fake Holiday Party Invites Are Tricking Windows Users Into Installing ScreenConnect</title>
       <link>https://hackread.com/fake-holiday-party-invites-windows-users-screenconnect/</link>
@@ -109,8 +129,18 @@
 &lt;p class="wp-block-paragraph"&gt;Simply blocking ScreenConnect is not a solution because IT teams also use it for legitimate support. Sublime has shared indicators that can help distinguish unauthorized installations. These include a new ScreenConnect Client service, the file ScreenConnect.WindowsInstaller.dll, and connections to instances the company does not own.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://hackread.com/fake-holiday-party-invites-windows-users-screenconnect/</guid>
       <category>cyber</category>
+      <category>Security</category>
+      <category>Malware</category>
+      <category>Scams and Fraud</category>
+      <category>ConnectWise</category>
+      <category>Cyber Attack</category>
+      <category>Cybersecurity</category>
+      <category>Fraud</category>
+      <category>Privacy</category>
+      <category>Scam</category>
+      <category>ScreenConnect</category>
       <pubDate>Thu, 17 Dec 2026 17:09:12 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/fake-holiday-party-invites-windows-users-screenconnect.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/fake-holiday-party-invites-windows-users-screenconnect.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:50+00:00" source="923e0c86845bc8e68a72166a8873fb66" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/fake-holiday-party-invites-windows-users-screenconnect.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/fake-holiday-party-invites-windows-users-screenconnect.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>5 Cyber Range Platforms to Consider in (2026)</title>
       <link>https://hackread.com/cyber-range-platforms-2026/</link>
@@ -315,8 +345,14 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;em&gt;(Image by &lt;a href="https://pixabay.com/users/wastedgeneration-3184449/?utm_source=link-attribution&amp;amp;utm_medium=referral&amp;amp;utm_campaign=image&amp;amp;utm_content=8280787" rel="noopener noreferrer" target="_blank"&gt;wastedgeneration&lt;/a&gt; from Pixabay)&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://hackread.com/cyber-range-platforms-2026/</guid>
       <category>cyber</category>
+      <category>Security</category>
+      <category>Cyber Range</category>
+      <category>Cybersecurity</category>
+      <category>SOC</category>
+      <category>Threat Analysis</category>
+      <category>Threat Intelligence</category>
       <pubDate>Thu, 17 Dec 2026 18:51:19 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/cyber-range-platforms-2026-6-1024x574.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/cyber-range-platforms-2026-6-1024x574.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:50+00:00" source="410f6663962ce287df802e94f938440b" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/cyber-range-platforms-2026-6-1024x574.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/cyber-range-platforms-2026-6-1024x574.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Booking.com Warns Passport and ID Data Is at Risk After Vendor Breach</title>
       <link>https://hackread.com/booking-com-passport-id-data-risk-after-vendor-breach/</link>
@@ -335,8 +371,15 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;em&gt;(Photo by &lt;a href="https://unsplash.com/@jasrolyn?utm_source=unsplash&amp;amp;utm_medium=referral&amp;amp;utm_content=creditCopyText" rel="nofollow noopener noreferrer" target="_blank"&gt;Jas Rolyn&lt;/a&gt; on Unsplash)&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://hackread.com/booking-com-passport-id-data-risk-after-vendor-breach/</guid>
       <category>cyber</category>
+      <category>Data Breaches</category>
+      <category>Booking.com</category>
+      <category>Cyber Attack</category>
+      <category>Cybersecurity</category>
+      <category>Holidays</category>
+      <category>Privacy</category>
+      <category>security</category>
       <pubDate>Thu, 17 Dec 2026 23:43:17 +0000</pubDate>
-    <dc:creator>Waqas</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/booking-com-passport-id-data-risk-after-vendor-breach-1024x683.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/booking-com-passport-id-data-risk-after-vendor-breach-1024x683.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:50+00:00" source="f26a2d1317865abae395cc086c990e87" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/booking-com-passport-id-data-risk-after-vendor-breach-1024x683.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/booking-com-passport-id-data-risk-after-vendor-breach-1024x683.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>“No Algorithm is Permanent”: Coinspaid Dev’s Engineering Approach to Post-Quantum Security</title>
       <link>https://hackread.com/algorithm-coinspaid-devs-engineering-quantum-security/</link>
@@ -389,8 +432,12 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;em&gt;(&lt;strong&gt;Disclosure:&lt;/strong&gt; This article was published in collaboration with Coinspaid Dev)&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://hackread.com/algorithm-coinspaid-devs-engineering-quantum-security/</guid>
       <category>cyber</category>
+      <category>Security</category>
+      <category>Artificial Intelligence</category>
+      <category>Blockchain</category>
+      <category>Crypto</category>
       <pubDate>Fri, 18 Dec 2026 00:12:22 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/algorithm-coinspaid-devs-engineering-quantum-security.jpeg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/algorithm-coinspaid-devs-engineering-quantum-security.jpeg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:51+00:00" source="87e6bb6a3a44ea3020ad02ce69a84a52" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/algorithm-coinspaid-devs-engineering-quantum-security.jpeg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/algorithm-coinspaid-devs-engineering-quantum-security.jpeg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>DOJ Confirms Cyberattack on Legacy System; Researchers Link It to NemesIIS</title>
       <link>https://hackread.com/doj-cyberattack-legacy-system-nemesiis/</link>
@@ -416,8 +463,17 @@
 &lt;p class="wp-block-paragraph"&gt;“Decommissioning is a control, and it needs evidence like any other control. Agencies and contractors should be able to show, on any given day, which systems are being retired, what permissions they still hold, and who signed off on cutting them.  Attackers are already using AI to find the next target faster than teams can inventory their own environments. Until asset inventory and permission reviews run continuously, the forgotten system at the edge of the network will keep being the way in.”&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://hackread.com/doj-cyberattack-legacy-system-nemesiis/</guid>
       <category>cyber</category>
+      <category>Security</category>
+      <category>Hacking News</category>
+      <category>Cyber Attack</category>
+      <category>Cybersecurity</category>
+      <category>DoJ</category>
+      <category>Gambit Security</category>
+      <category>Microsoft</category>
+      <category>NemesIIS</category>
+      <category>Vulnerability</category>
       <pubDate>Fri, 18 Dec 2026 15:05:41 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/doj-cyberattack-legacy-system-nemesiis.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/doj-cyberattack-legacy-system-nemesiis.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:51+00:00" source="96dcbb6fce623f496e14ed90fcf1bfec" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/doj-cyberattack-legacy-system-nemesiis.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/doj-cyberattack-legacy-system-nemesiis.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Hackers Pose as IT Support on Microsoft Teams to Steal SharePoint Files</title>
       <link>https://hackread.com/hackers-it-support-microsoft-teams-sharepoint-files/</link>
@@ -440,8 +496,18 @@
 &lt;p class="wp-block-paragraph"&gt;If an employee has already let a caller in, Cynet recommends checking &lt;a data-id="151443" data-type="post" href="https://hackread.com/scammers-frame-io-steal-microsoft-365-credentials/" rel="noopener noreferrer" target="_blank"&gt;Microsoft 365&lt;/a&gt; audit logs for unusual SharePoint downloads, even when a scan of the computer finds nothing.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://hackread.com/hackers-it-support-microsoft-teams-sharepoint-files/</guid>
       <category>cyber</category>
+      <category>Security</category>
+      <category>Cyber Attacks</category>
+      <category>Microsoft</category>
+      <category>Copilot</category>
+      <category>Cybersecurity</category>
+      <category>Cynet</category>
+      <category>IT Support</category>
+      <category>Microsoft Teams</category>
+      <category>Quick Assist</category>
+      <category>SharePoint</category>
       <pubDate>Fri, 18 Dec 2026 17:31:56 +0000</pubDate>
-    <dc:creator>Waqas</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/hackers-it-support-microsoft-teams-sharepoint-files.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/hackers-it-support-microsoft-teams-sharepoint-files.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:51+00:00" source="c7d5399d0ee79db75f8127368962eb4d" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/hackers-it-support-microsoft-teams-sharepoint-files.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/hackers-it-support-microsoft-teams-sharepoint-files.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>1Password Says Fake Job Interview Led to November Data Breach</title>
       <link>https://hackread.com/1password-fake-job-interview-november-data-breach/</link>
@@ -459,8 +525,18 @@
 &lt;p class="wp-block-paragraph"&gt;In a separate case &lt;a href="https://hackread.com/binance-hack-fake-job-interviews-hackers-steal-billions/" rel="noopener noreferrer" target="_blank"&gt;reported by Hackread&lt;/a&gt;, Binance said a fake recruiter persuaded one of its engineers to download a coding assignment containing malware onto a work laptop. That compromise helped attackers reach the exchange’s wallet systems before the October 29 theft of $6.34 billion in cryptocurrency.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://hackread.com/1password-fake-job-interview-november-data-breach/</guid>
       <category>cyber</category>
+      <category>Data Breaches</category>
+      <category>Privacy</category>
+      <category>Security</category>
+      <category>1Password</category>
+      <category>Cyber Attack</category>
+      <category>Cybersecurity</category>
+      <category>data breach</category>
+      <category>Fake Job Interview</category>
+      <category>Password</category>
+      <category>Password manager</category>
       <pubDate>Fri, 18 Dec 2026 19:51:54 +0000</pubDate>
-    <dc:creator>Waqas</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/1password-fake-job-interview-november-data-breach.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/1password-fake-job-interview-november-data-breach.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:51+00:00" source="c68ec41858d5b74cef5c6765f3046a53" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/1password-fake-job-interview-november-data-breach.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/1password-fake-job-interview-november-data-breach.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Best VPN Free Trials for Students: Try Before You Spend Your Budget</title>
       <link>https://hackread.com/best-vpn-free-trials-for-students/</link>
@@ -497,7 +573,16 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;em&gt;(Photo by &lt;a href="https://unsplash.com/@privecstasy?utm_source=unsplash&amp;amp;utm_medium=referral&amp;amp;utm_content=creditCopyText" rel="nofollow noopener noreferrer" target="_blank"&gt;Privecstasy&lt;/a&gt; on Unsplash)&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://hackread.com/best-vpn-free-trials-for-students/</guid>
       <category>cyber</category>
+      <category>Technology</category>
+      <category>Privacy</category>
+      <category>VPN</category>
+      <category>CyberGhost</category>
+      <category>Cybersecurity</category>
+      <category>ExpressVPN</category>
+      <category>NordVPN</category>
+      <category>Surfshark</category>
+      <category>WIFI</category>
       <pubDate>Sat, 19 Dec 2026 02:01:18 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/best-vpn-free-trials-for-students-1024x690.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/best-vpn-free-trials-for-students-1024x690.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:52+00:00" source="8914b812724278d4750c6309e4d860fe" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/best-vpn-free-trials-for-students-1024x690.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/best-vpn-free-trials-for-students-1024x690.jpg" medium="image" type="image/jpeg" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

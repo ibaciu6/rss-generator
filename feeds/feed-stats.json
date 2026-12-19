@@ -5,18 +5,22 @@
     {
      "detail": "newest item 44d old (> 14d)",
      "kind": "stale"
+    },
+    {
+     "detail": "image coverage 100% -> 5%",
+     "kind": "img-drop"
     }
    ],
-   "author_pct": 0.0,
-   "body_median_chars": 6818,
+   "author_pct": 100.0,
+   "body_median_chars": 6456,
    "enriched": 0,
    "excerpt_only": 0,
    "fetch_attempts": 0,
    "fetch_success": 0,
-   "img_pct": 100.0,
+   "img_pct": 5.0,
    "items": 20,
    "kept_excerpt": 0,
-   "newest_age_days": 44.3,
+   "newest_age_days": 44.4,
    "previous": {
     "author_pct": 0.0,
     "body_median_chars": 6818,
@@ -24,16 +28,18 @@
     "items": 20
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 5.0,
    "syndicated_skipped": 20
   },
   "apador-ch.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 7561,
-   "enriched": 4,
+   "enriched": 0,
    "excerpt_only": 0,
-   "fetch_attempts": 4,
-   "fetch_success": 4,
+   "fetch_attempts": 0,
+   "fetch_success": 0,
    "img_pct": 100.0,
    "items": 10,
    "kept_excerpt": 0,
@@ -44,7 +50,9 @@
     "img_pct": 100.0,
     "items": 10
    },
-   "reused": 6,
+   "reused": 10,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "atlantic-movies.xml": {
@@ -66,37 +74,41 @@
     "items": 20
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   },
   "b365.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 2585,
-   "enriched": 2,
+   "enriched": 0,
    "excerpt_only": 0,
-   "fetch_attempts": 2,
-   "fetch_success": 2,
+   "fetch_attempts": 0,
+   "fetch_success": 0,
    "img_pct": 100.0,
    "items": 4,
    "kept_excerpt": 0,
    "newest_age_days": 0.0,
    "previous": {
     "author_pct": 100.0,
-    "body_median_chars": 3574,
+    "body_median_chars": 2585,
     "img_pct": 100.0,
     "items": 4
    },
-   "reused": 2,
+   "reused": 4,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "buletin-de-bucuresti.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 4245,
-   "enriched": 10,
+   "enriched": 0,
    "excerpt_only": 0,
-   "fetch_attempts": 10,
-   "fetch_success": 10,
+   "fetch_attempts": 0,
+   "fetch_success": 0,
    "img_pct": 100.0,
    "items": 10,
    "kept_excerpt": 0,
@@ -107,7 +119,9 @@
     "img_pct": 100.0,
     "items": 10
    },
-   "reused": 0,
+   "reused": 10,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "cinejoy-movies.xml": {
@@ -129,6 +143,8 @@
     "items": 20
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   },
   "cinemacity-movies.xml": {
@@ -150,19 +166,21 @@
     "items": 20
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 0.0,
    "syndicated_skipped": null
   },
   "computerblog.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 2309,
-   "enriched": 0,
+   "enriched": 6,
    "excerpt_only": 0,
-   "fetch_attempts": 15,
-   "fetch_success": 15,
+   "fetch_attempts": 6,
+   "fetch_success": 6,
    "img_pct": 100.0,
    "items": 15,
-   "kept_excerpt": 15,
+   "kept_excerpt": 0,
    "newest_age_days": 1.3,
    "previous": {
     "author_pct": 100.0,
@@ -170,7 +188,9 @@
     "img_pct": 100.0,
     "items": 15
    },
-   "reused": 0,
+   "reused": 9,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "digital-citizen.xml": {
@@ -182,10 +202,10 @@
    ],
    "author_pct": 100.0,
    "body_median_chars": 14973,
-   "enriched": 20,
+   "enriched": 0,
    "excerpt_only": 0,
-   "fetch_attempts": 20,
-   "fetch_success": 20,
+   "fetch_attempts": 0,
+   "fetch_success": 0,
    "img_pct": 100.0,
    "items": 20,
    "kept_excerpt": 0,
@@ -196,7 +216,9 @@
     "img_pct": 100.0,
     "items": 20
    },
-   "reused": 0,
+   "reused": 20,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "doublepulsar.xml": {
@@ -212,12 +234,14 @@
    "kept_excerpt": 0,
    "newest_age_days": 10.7,
    "previous": {
-    "author_pct": 0.0,
+    "author_pct": 100.0,
     "body_median_chars": 4174,
     "img_pct": 100.0,
     "items": 10
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 10
   },
   "edupedu.xml": {
@@ -233,12 +257,14 @@
    "kept_excerpt": 0,
    "newest_age_days": 0.3,
    "previous": {
-    "author_pct": 0.0,
-    "body_median_chars": 6013,
+    "author_pct": 100.0,
+    "body_median_chars": 6087,
     "img_pct": 100.0,
     "items": 30
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 30
   },
   "filmehd-cc-filme.xml": {
@@ -260,12 +286,14 @@
     "items": 24
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   },
   "filmehd-cc-seriale.xml": {
    "alerts": [],
    "author_pct": 0.0,
-   "body_median_chars": 422,
+   "body_median_chars": 395,
    "enriched": null,
    "excerpt_only": null,
    "fetch_attempts": null,
@@ -281,6 +309,8 @@
     "items": 24
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   },
   "fsonline-episoade.xml": {
@@ -302,6 +332,8 @@
     "items": 24
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   },
   "fsonline-film.xml": {
@@ -323,16 +355,18 @@
     "items": 24
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   },
   "gabriel-ursan.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 996,
-   "enriched": 9,
+   "enriched": 0,
    "excerpt_only": 0,
-   "fetch_attempts": 9,
-   "fetch_success": 9,
+   "fetch_attempts": 0,
+   "fetch_success": 0,
    "img_pct": 100.0,
    "items": 9,
    "kept_excerpt": 0,
@@ -343,28 +377,32 @@
     "img_pct": 100.0,
     "items": 9
    },
-   "reused": 0,
+   "reused": 9,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "ghacks.xml": {
    "alerts": [],
    "author_pct": 100.0,
-   "body_median_chars": 2876,
+   "body_median_chars": 2869,
    "enriched": 0,
    "excerpt_only": 0,
    "fetch_attempts": 0,
    "fetch_success": 0,
-   "img_pct": 40.0,
+   "img_pct": 100.0,
    "items": 30,
    "kept_excerpt": 0,
-   "newest_age_days": 1.1,
+   "newest_age_days": 0.0,
    "previous": {
-    "author_pct": 0.0,
+    "author_pct": 100.0,
     "body_median_chars": 2876,
     "img_pct": 40.0,
     "items": 30
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 30
   },
   "hackingpassion.xml": {
@@ -386,57 +424,54 @@
     "items": 10
    },
    "reused": 10,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "hackread.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 4621,
-   "enriched": 0,
+   "enriched": 9,
    "excerpt_only": 0,
-   "fetch_attempts": 10,
-   "fetch_success": 10,
+   "fetch_attempts": 9,
+   "fetch_success": 9,
    "img_pct": 100.0,
    "items": 10,
-   "kept_excerpt": 10,
-   "newest_age_days": 0.5,
+   "kept_excerpt": 0,
+   "newest_age_days": 0.6,
    "previous": {
     "author_pct": 100.0,
     "body_median_chars": 4621,
     "img_pct": 100.0,
     "items": 10
    },
-   "reused": 0,
+   "reused": 1,
+   "source_author_pct": 100.0,
+   "source_img_pct": 10.0,
    "syndicated_skipped": 0
   },
   "hoinaru.xml": {
-   "alerts": [
-    {
-     "detail": "body median 2079 -> 613 chars",
-     "kind": "body-collapse"
-    },
-    {
-     "detail": "image coverage 100% -> 10%",
-     "kind": "img-drop"
-    }
-   ],
+   "alerts": [],
    "author_pct": 100.0,
-   "body_median_chars": 613,
-   "enriched": 0,
+   "body_median_chars": 2201,
+   "enriched": 9,
    "excerpt_only": 0,
    "fetch_attempts": 9,
    "fetch_success": 9,
-   "img_pct": 10.0,
+   "img_pct": 100.0,
    "items": 10,
-   "kept_excerpt": 9,
+   "kept_excerpt": 0,
    "newest_age_days": 0.1,
    "previous": {
     "author_pct": 100.0,
-    "body_median_chars": 2079,
-    "img_pct": 100.0,
+    "body_median_chars": 613,
+    "img_pct": 10.0,
     "items": 10
    },
    "reused": 1,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "hydrahd-movies.xml": {
@@ -458,6 +493,8 @@
     "items": 24
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   },
   "krebs-on-security.xml": {
@@ -473,25 +510,18 @@
    "kept_excerpt": 0,
    "newest_age_days": 3.5,
    "previous": {
-    "author_pct": 0.0,
-    "body_median_chars": 7361,
+    "author_pct": 100.0,
+    "body_median_chars": 7241,
     "img_pct": 100.0,
     "items": 10
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 10
   },
   "malwarebytes-unpacked.xml": {
-   "alerts": [
-    {
-     "detail": "author coverage 100% -> 5%",
-     "kind": "author-drop"
-    },
-    {
-     "detail": "image coverage 100% -> 35%",
-     "kind": "img-drop"
-    }
-   ],
+   "alerts": [],
    "author_pct": 5.0,
    "body_median_chars": 4734,
    "enriched": 0,
@@ -503,12 +533,14 @@
    "kept_excerpt": 0,
    "newest_age_days": 0.9,
    "previous": {
-    "author_pct": 100.0,
-    "body_median_chars": 3848,
-    "img_pct": 100.0,
+    "author_pct": 5.0,
+    "body_median_chars": 4734,
+    "img_pct": 35.0,
     "items": 20
    },
    "reused": 0,
+   "source_author_pct": 5.0,
+   "source_img_pct": 35.0,
    "syndicated_skipped": 20
   },
   "manafu.xml": {
@@ -529,25 +561,27 @@
    "kept_excerpt": 0,
    "newest_age_days": 45.8,
    "previous": {
-    "author_pct": 0.0,
+    "author_pct": 100.0,
     "body_median_chars": 2866,
     "img_pct": 100.0,
     "items": 20
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 20
   },
   "mihai-vasilescu.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 4941,
-   "enriched": 0,
+   "enriched": 11,
    "excerpt_only": 0,
    "fetch_attempts": 11,
-   "fetch_success": 0,
+   "fetch_success": 11,
    "img_pct": 100.0,
    "items": 11,
-   "kept_excerpt": 11,
+   "kept_excerpt": 0,
    "newest_age_days": 0.2,
    "previous": {
     "author_pct": 100.0,
@@ -556,27 +590,31 @@
     "items": 11
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 0.0,
    "syndicated_skipped": 0
   },
   "ministerul-educatiei.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 2657,
-   "enriched": 10,
+   "enriched": 0,
    "excerpt_only": 0,
-   "fetch_attempts": 10,
-   "fetch_success": 10,
+   "fetch_attempts": 0,
+   "fetch_success": 0,
    "img_pct": 50.0,
    "items": 10,
    "kept_excerpt": 0,
    "newest_age_days": 5.1,
    "previous": {
-    "author_pct": 0.0,
+    "author_pct": 100.0,
     "body_median_chars": 2657,
     "img_pct": 50.0,
     "items": 10
    },
-   "reused": 0,
+   "reused": 10,
+   "source_author_pct": 100.0,
+   "source_img_pct": 50.0,
    "syndicated_skipped": 0
   },
   "moviedb-movies.xml": {
@@ -598,16 +636,18 @@
     "items": 20
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   },
   "naked-security.xml": {
    "alerts": [],
    "author_pct": 0.0,
    "body_median_chars": 7882,
-   "enriched": 9,
+   "enriched": 0,
    "excerpt_only": 0,
-   "fetch_attempts": 9,
-   "fetch_success": 9,
+   "fetch_attempts": 0,
+   "fetch_success": 0,
    "img_pct": 100.0,
    "items": 9,
    "kept_excerpt": 0,
@@ -618,16 +658,13 @@
     "img_pct": 100.0,
     "items": 9
    },
-   "reused": 0,
+   "reused": 9,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "nwradu.xml": {
-   "alerts": [
-    {
-     "detail": "image coverage 100% -> 70%",
-     "kind": "img-drop"
-    }
-   ],
+   "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 2094,
    "enriched": 0,
@@ -640,11 +677,13 @@
    "newest_age_days": 0.5,
    "previous": {
     "author_pct": 100.0,
-    "body_median_chars": 1973,
-    "img_pct": 100.0,
+    "body_median_chars": 2094,
+    "img_pct": 70.0,
     "items": 10
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 70.0,
    "syndicated_skipped": 10
   },
   "pontv-movies.xml": {
@@ -658,7 +697,7 @@
    "img_pct": 100.0,
    "items": 55,
    "kept_excerpt": null,
-   "newest_age_days": 0.0,
+   "newest_age_days": 0.1,
    "previous": {
     "author_pct": 0.0,
     "body_median_chars": 405,
@@ -666,37 +705,46 @@
     "items": 55
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 0.0,
    "syndicated_skipped": null
   },
   "pressone.xml": {
-   "alerts": [],
-   "author_pct": 100.0,
+   "alerts": [
+    {
+     "detail": "author coverage 100% -> 70%",
+     "kind": "author-drop"
+    }
+   ],
+   "author_pct": 70.0,
    "body_median_chars": 9000,
-   "enriched": 3,
+   "enriched": 0,
    "excerpt_only": 0,
-   "fetch_attempts": 3,
-   "fetch_success": 3,
+   "fetch_attempts": 0,
+   "fetch_success": 0,
    "img_pct": 100.0,
    "items": 10,
    "kept_excerpt": 0,
-   "newest_age_days": 1.0,
+   "newest_age_days": 1.1,
    "previous": {
     "author_pct": 100.0,
     "body_median_chars": 9000,
     "img_pct": 100.0,
     "items": 10
    },
-   "reused": 7,
+   "reused": 10,
+   "source_author_pct": 70.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "printesa-urbana.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 3398,
-   "enriched": 7,
+   "enriched": 0,
    "excerpt_only": 0,
-   "fetch_attempts": 7,
-   "fetch_success": 7,
+   "fetch_attempts": 0,
+   "fetch_success": 0,
    "img_pct": 100.0,
    "items": 10,
    "kept_excerpt": 0,
@@ -707,73 +755,69 @@
     "img_pct": 100.0,
     "items": 10
    },
-   "reused": 3,
+   "reused": 10,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "rapid7-cybersecurity-blog.xml": {
-   "alerts": [
-    {
-     "detail": "image coverage 100% -> 35%",
-     "kind": "img-drop"
-    }
-   ],
+   "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 6001,
    "enriched": 0,
    "excerpt_only": 0,
    "fetch_attempts": 0,
    "fetch_success": 0,
-   "img_pct": 35.0,
+   "img_pct": 95.0,
    "items": 20,
    "kept_excerpt": 0,
    "newest_age_days": 1.1,
    "previous": {
     "author_pct": 100.0,
-    "body_median_chars": 7741,
-    "img_pct": 100.0,
+    "body_median_chars": 6001,
+    "img_pct": 35.0,
     "items": 20
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 95.0,
    "syndicated_skipped": 20
   },
   "razvanbb.xml": {
-   "alerts": [
-    {
-     "detail": "image coverage 80% -> 40%",
-     "kind": "img-drop"
-    }
-   ],
+   "alerts": [],
    "author_pct": 100.0,
-   "body_median_chars": 334,
-   "enriched": 0,
+   "body_median_chars": 789,
+   "enriched": 3,
    "excerpt_only": 0,
    "fetch_attempts": 3,
    "fetch_success": 3,
-   "img_pct": 40.0,
+   "img_pct": 80.0,
    "items": 5,
-   "kept_excerpt": 3,
-   "newest_age_days": 13.1,
+   "kept_excerpt": 0,
+   "newest_age_days": 13.2,
    "previous": {
     "author_pct": 100.0,
-    "body_median_chars": 789,
-    "img_pct": 80.0,
+    "body_median_chars": 334,
+    "img_pct": 40.0,
     "items": 5
    },
    "reused": 2,
+   "source_author_pct": 100.0,
+   "source_img_pct": 40.0,
    "syndicated_skipped": 0
   },
   "recorder.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 1624,
-   "enriched": 0,
+   "enriched": 10,
    "excerpt_only": 0,
    "fetch_attempts": 10,
-   "fetch_success": 0,
+   "fetch_success": 10,
    "img_pct": 100.0,
    "items": 10,
-   "kept_excerpt": 10,
-   "newest_age_days": 0.8,
+   "kept_excerpt": 0,
+   "newest_age_days": 0.9,
    "previous": {
     "author_pct": 100.0,
     "body_median_chars": 1624,
@@ -781,6 +825,8 @@
     "items": 10
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 10.0,
    "syndicated_skipped": 0
   },
   "reddit-scenereleases.xml": {
@@ -807,19 +853,21 @@
     "items": 25
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 84.0,
    "syndicated_skipped": null
   },
   "revoblog.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 2825,
-   "enriched": 0,
+   "enriched": 7,
    "excerpt_only": 0,
    "fetch_attempts": 7,
    "fetch_success": 7,
    "img_pct": 100.0,
    "items": 7,
-   "kept_excerpt": 7,
+   "kept_excerpt": 0,
    "newest_age_days": 1.4,
    "previous": {
     "author_pct": 100.0,
@@ -828,6 +876,8 @@
     "items": 7
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "ridomovies-movies.xml": {
@@ -849,16 +899,18 @@
     "items": 24
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   },
   "schneier-on-security.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 560,
-   "enriched": 10,
+   "enriched": 0,
    "excerpt_only": 0,
-   "fetch_attempts": 10,
-   "fetch_success": 10,
+   "fetch_attempts": 0,
+   "fetch_success": 0,
    "img_pct": 0.0,
    "items": 10,
    "kept_excerpt": 0,
@@ -869,7 +921,9 @@
     "img_pct": 0.0,
     "items": 10
    },
-   "reused": 0,
+   "reused": 10,
+   "source_author_pct": 100.0,
+   "source_img_pct": 0.0,
    "syndicated_skipped": 0
   },
   "securelist.xml": {
@@ -885,21 +939,18 @@
    "kept_excerpt": 0,
    "newest_age_days": 1.3,
    "previous": {
-    "author_pct": 0.0,
-    "body_median_chars": 12703,
+    "author_pct": 100.0,
+    "body_median_chars": 14643,
     "img_pct": 100.0,
     "items": 10
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 10
   },
   "securityaffairs.xml": {
-   "alerts": [
-    {
-     "detail": "image coverage 100% -> 20%",
-     "kind": "img-drop"
-    }
-   ],
+   "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 5601,
    "enriched": 0,
@@ -909,14 +960,16 @@
    "img_pct": 20.0,
    "items": 10,
    "kept_excerpt": 0,
-   "newest_age_days": 0.1,
+   "newest_age_days": 0.2,
    "previous": {
     "author_pct": 100.0,
     "body_median_chars": 5601,
-    "img_pct": 100.0,
+    "img_pct": 20.0,
     "items": 10
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 20.0,
    "syndicated_skipped": 10
   },
   "seriale-online-episodes.xml": {
@@ -938,6 +991,8 @@
     "items": 30
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   },
   "seriale-online-movies.xml": {
@@ -959,12 +1014,14 @@
     "items": 30
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   },
   "serialeonline-episodes.xml": {
    "alerts": [],
    "author_pct": 0.0,
-   "body_median_chars": 422,
+   "body_median_chars": 395,
    "enriched": null,
    "excerpt_only": null,
    "fetch_attempts": null,
@@ -980,6 +1037,8 @@
     "items": 24
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   },
   "serialeonline-movies.xml": {
@@ -993,7 +1052,7 @@
    "img_pct": 100.0,
    "items": 24,
    "kept_excerpt": null,
-   "newest_age_days": 0.0,
+   "newest_age_days": 0.1,
    "previous": {
     "author_pct": 0.0,
     "body_median_chars": 340,
@@ -1001,6 +1060,8 @@
     "items": 24
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   },
   "showrss-personal.xml": {
@@ -1017,11 +1078,13 @@
    "newest_age_days": 1.3,
    "previous": {
     "author_pct": 0.0,
-    "body_median_chars": 367,
+    "body_median_chars": 360,
     "img_pct": 100.0,
     "items": 44
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 0.0,
    "syndicated_skipped": null
   },
   "showrss.xml": {
@@ -1048,6 +1111,8 @@
     "items": 25
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 0.0,
    "syndicated_skipped": null
   },
   "snoop.xml": {
@@ -1064,11 +1129,13 @@
    "newest_age_days": 5.4,
    "previous": {
     "author_pct": 100.0,
-    "body_median_chars": 15913,
+    "body_median_chars": 16642,
     "img_pct": 100.0,
     "items": 10
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 10
   },
   "start-up.xml": {
@@ -1079,57 +1146,52 @@
    "excerpt_only": 20,
    "fetch_attempts": 0,
    "fetch_success": 0,
-   "img_pct": 0.0,
+   "img_pct": 100.0,
    "items": 20,
    "kept_excerpt": 0,
    "newest_age_days": 0.1,
    "previous": {
-    "author_pct": 0.0,
+    "author_pct": 100.0,
     "body_median_chars": 196,
     "img_pct": 0.0,
     "items": 20
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "the-register-security.xml": {
-   "alerts": [
-    {
-     "detail": "author coverage 100% -> 0%",
-     "kind": "author-drop"
-    },
-    {
-     "detail": "image coverage 100% -> 0%",
-     "kind": "img-drop"
-    }
-   ],
+   "alerts": [],
    "author_pct": 0.0,
    "body_median_chars": 3450,
    "enriched": 0,
    "excerpt_only": 0,
    "fetch_attempts": 0,
    "fetch_success": 0,
-   "img_pct": 0.0,
+   "img_pct": 100.0,
    "items": 30,
    "kept_excerpt": 0,
    "newest_age_days": 0.2,
    "previous": {
-    "author_pct": 100.0,
-    "body_median_chars": 3454,
-    "img_pct": 100.0,
+    "author_pct": 0.0,
+    "body_median_chars": 3450,
+    "img_pct": 0.0,
     "items": 30
    },
    "reused": 0,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 30
   },
   "thehackernews.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 5144,
-   "enriched": 30,
+   "enriched": 0,
    "excerpt_only": 0,
-   "fetch_attempts": 30,
-   "fetch_success": 30,
+   "fetch_attempts": 0,
+   "fetch_success": 0,
    "img_pct": 100.0,
    "items": 30,
    "kept_excerpt": 0,
@@ -1140,7 +1202,9 @@
     "img_pct": 100.0,
     "items": 30
    },
-   "reused": 0,
+   "reused": 30,
+   "source_author_pct": 100.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": 0
   },
   "torrentfreak.xml": {
@@ -1157,11 +1221,13 @@
    "newest_age_days": 0.3,
    "previous": {
     "author_pct": 100.0,
-    "body_median_chars": 5547,
-    "img_pct": 100.0,
+    "body_median_chars": 5231,
+    "img_pct": 94.7,
     "items": 19
    },
    "reused": 0,
+   "source_author_pct": 100.0,
+   "source_img_pct": 94.7,
    "syndicated_skipped": 19
   },
   "tvmaze-followed-ical.xml": {
@@ -1183,6 +1249,8 @@
     "items": 27
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 0.0,
    "syndicated_skipped": null
   },
   "uindex-movies.xml": {
@@ -1204,6 +1272,8 @@
     "items": 50
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 0.0,
    "syndicated_skipped": null
   },
   "uindex-tv.xml": {
@@ -1225,19 +1295,21 @@
     "items": 50
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 0.0,
    "syndicated_skipped": null
   },
   "vedem-just.xml": {
    "alerts": [],
    "author_pct": 100.0,
    "body_median_chars": 3966,
-   "enriched": 0,
+   "enriched": 18,
    "excerpt_only": 0,
-   "fetch_attempts": 30,
-   "fetch_success": 30,
+   "fetch_attempts": 18,
+   "fetch_success": 18,
    "img_pct": 100.0,
    "items": 30,
-   "kept_excerpt": 30,
+   "kept_excerpt": 0,
    "newest_age_days": 1.7,
    "previous": {
     "author_pct": 100.0,
@@ -1245,7 +1317,9 @@
     "img_pct": 100.0,
     "items": 30
    },
-   "reused": 0,
+   "reused": 12,
+   "source_author_pct": 100.0,
+   "source_img_pct": 40.0,
    "syndicated_skipped": 0
   },
   "watchtv-movies.xml": {
@@ -1267,9 +1341,11 @@
     "items": 20
    },
    "reused": null,
+   "source_author_pct": 0.0,
+   "source_img_pct": 100.0,
    "syndicated_skipped": null
   }
  },
- "generated_at": "2026-12-19T15:12:27+00:00",
+ "generated_at": "2026-12-19T15:30:42+00:00",
  "schema": 1
 }

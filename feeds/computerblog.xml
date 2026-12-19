@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:rssgen="https://ibaciu6.github.io/rss-generator/ns/body-cache" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
   <channel>
     <title>ComputerBlog</title>
     <link>https://www.computerblog.ro/</link>
@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>ro</language>
-    <lastBuildDate>Sat, 19 Dec 2026 14:17:29 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 14:17:29 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 15:20:36 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 15:20:36 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Epson Lifestudio Pop EF-61W: cinematograf pentru acasă care își propune să înlocuiască televizorul</title>
@@ -165,8 +165,13 @@
 &lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/dan/epson-lifestudio-pop-ef-61w-cinematograf-pentru-acasa-care-isi-propune-sa-inlocuiasca-televizorul.html</guid>
       <category>tech</category>
+      <category>Personale</category>
+      <category>Epson</category>
+      <category>pareri</category>
+      <category>teste</category>
+      <category>videoproiectoare</category>
       <pubDate>Fri, 11 Dec 2026 16:29:40 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/0023-3-37x80.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/0023-3-37x80.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/0023-3-37x80.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/0023-3-37x80.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:36+00:00" source="b9dbb4bb449626da7ac67fc925607178" /></item>
     <item>
       <title>Știri pe scurt – 14 decembrie (2026)</title>
       <link>https://www.computerblog.ro/stiri/stiri-pe-scurt-14-decembrie-2026.html</link>
@@ -202,8 +207,10 @@
 &lt;/center&gt; &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/stiri/stiri-pe-scurt-14-decembrie-2026.html</guid>
       <category>tech</category>
+      <category>Stiri</category>
+      <category>Romania</category>
       <pubDate>Mon, 14 Dec 2026 07:01:34 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:42+00:00" source="8a2ae52e7bf2a0cb998fc9265dfbe7ba" /></item>
     <item>
       <title>Samsung P7 Wanderer: SSD portabil magnetic pentru smartphone</title>
       <link>https://www.computerblog.ro/stiri/samsung-p7-wanderer-ssd-portabil-magnetic-pentru-smartphone.html</link>
@@ -227,8 +234,11 @@
 &lt;/center&gt; &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/stiri/samsung-p7-wanderer-ssd-portabil-magnetic-pentru-smartphone.html</guid>
       <category>tech</category>
+      <category>Stiri</category>
+      <category>Samsung</category>
+      <category>SSD</category>
       <pubDate>Mon, 14 Dec 2026 10:26:15 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/unnamed-600x338.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/unnamed-600x338.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/unnamed-600x338.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/unnamed-600x338.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:36+00:00" source="c1e2ec029258e31cdda872bd13d825c6" /></item>
     <item>
       <title>Honor Magic 9 Lite se apropie de lansarea oficială</title>
       <link>https://www.computerblog.ro/stiri/honor-magic-9-lite-se-apropie-de-lansarea-oficiala.html</link>
@@ -249,8 +259,13 @@
 &lt;/center&gt; &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/stiri/honor-magic-9-lite-se-apropie-de-lansarea-oficiala.html</guid>
       <category>tech</category>
+      <category>Stiri</category>
+      <category>Honor</category>
+      <category>lansarea</category>
+      <category>lite</category>
+      <category>Magic</category>
       <pubDate>Mon, 14 Dec 2026 11:48:38 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/honor-magic-9-series-featured-600x338.webp" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/honor-magic-9-series-featured-600x338.webp" medium="image" type="image/webp" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/honor-magic-9-series-featured-600x338.webp" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/honor-magic-9-series-featured-600x338.webp" medium="image" type="image/webp" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:36+00:00" source="62bf3eb54d740fed99a9fff439db103e" /></item>
     <item>
       <title>Știri pe scurt – 15 decembrie (2026)</title>
       <link>https://www.computerblog.ro/stiri/stiri-pe-scurt-15-decembrie-2026.html</link>
@@ -281,8 +296,10 @@
 &lt;/center&gt; &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/stiri/stiri-pe-scurt-15-decembrie-2026.html</guid>
       <category>tech</category>
+      <category>Stiri</category>
+      <category>Romania</category>
       <pubDate>Tue, 15 Dec 2026 07:07:30 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:42+00:00" source="3edc97cdd6501b0080cfd2fe60e260ae" /></item>
     <item>
       <title>Galaxy S27 Pro: certificări oficiale confirmă informațiile pe care le aveam deja</title>
       <link>https://www.computerblog.ro/stiri/galaxy-s27-pro-certificari-oficiale-confirma-informatiile-pe-care-le-aveam-deja.html</link>
@@ -310,8 +327,12 @@
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/stiri/galaxy-s27-pro-certificari-oficiale-confirma-informatiile-pe-care-le-aveam-deja.html</guid>
       <category>tech</category>
+      <category>Stiri</category>
+      <category>Galaxy</category>
+      <category>lansare</category>
+      <category>Samsung</category>
       <pubDate>Tue, 15 Dec 2026 14:03:47 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/Galaxy-S27-Pro001-600x338.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/Galaxy-S27-Pro001-600x338.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/Galaxy-S27-Pro001-600x338.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/Galaxy-S27-Pro001-600x338.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:36+00:00" source="0dcb5094aa501b0ffccee516161cc63c" /></item>
     <item>
       <title>Știri pe scurt – 16 decembrie (2026)</title>
       <link>https://www.computerblog.ro/stiri/stiri-pe-scurt-16-decembrie-2026.html</link>
@@ -340,8 +361,9 @@
 &lt;/center&gt; &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/stiri/stiri-pe-scurt-16-decembrie-2026.html</guid>
       <category>tech</category>
+      <category>Stiri</category>
       <pubDate>Wed, 16 Dec 2026 06:29:57 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:43+00:00" source="e5f77445754832b2de5d180bec9431be" /></item>
     <item>
       <title>Poți expedia un colet doar cu ajutorul asistentului AI</title>
       <link>https://www.computerblog.ro/stiri/poti-expedia-un-colet-doar-cu-ajutorul-asistentului-ai.html</link>
@@ -366,8 +388,12 @@ Prin asistentul AI, clienții au acces la aceiași curieri ca în platformă cu 
 &lt;/center&gt; &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/stiri/poti-expedia-un-colet-doar-cu-ajutorul-asistentului-ai.html</guid>
       <category>tech</category>
+      <category>Stiri</category>
+      <category>Inteligenta Artificiala</category>
+      <category>retail</category>
+      <category>shopping</category>
       <pubDate>Wed, 16 Dec 2026 10:28:29 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/eawb-mood-1-600x400.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/eawb-mood-1-600x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/eawb-mood-1-600x400.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/eawb-mood-1-600x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:36+00:00" source="1648e21374dd32ae05bb4fb45356932a" /></item>
     <item>
       <title>Motorola Razr Flex 27 vine la CES 2027, dar deja este controversat (2027)</title>
       <link>https://www.computerblog.ro/stiri/motorola-razr-flex-27-vine-la-ces-2027-dar-deja-este-controversat.html</link>
@@ -377,11 +403,11 @@ Prin asistentul AI, clienții au acces la aceiași curieri ca în platformă cu 
 &lt;div class="post-content"&gt;
 &lt;p&gt;Mult așteptatul Razr Flex 27 de la Motorola, un rival pentru iPhone Duo și Galaxy Z Fold 8, se află la doar trei săptămâni distanță de un anunț oficial și deja este criticat.&lt;br/&gt;
 &lt;span id="more-400994"&gt;&lt;/span&gt;&lt;br/&gt;
-&lt;a data-slb-active="1" data-slb-asset="1759475807" data-slb-group="400994" data-slb-internal="0" href="https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5.webp"&gt;&lt;img alt="Razr Flex 27" class="aligncenter size-medium wp-image-400578" decoding="async" fetchpriority="high" height="338" sizes="(max-width: 600px) 100vw, 600px" src="https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5-600x338.webp" srcset="https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5-600x338.webp 600w, https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5-80x45.webp 80w, https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5-1536x864.webp 1536w, https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5.webp 2000w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;a data-slb-active="1" data-slb-asset="1125680739" data-slb-group="400994" data-slb-internal="0" href="https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5.webp"&gt;&lt;img alt="Razr Flex 27" class="aligncenter size-medium wp-image-400578" decoding="async" fetchpriority="high" height="338" sizes="(max-width: 600px) 100vw, 600px" src="https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5-600x338.webp" srcset="https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5-600x338.webp 600w, https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5-80x45.webp 80w, https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5-1536x864.webp 1536w, https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5.webp 2000w" width="600" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;h2&gt;Lansarea Razr Flex 27&lt;/h2&gt;
 &lt;p&gt;Lansarea Razr Flex 27 este pe 6 ianuarie 2027, peste aproximativ trei săptămâni. Motorola a lansat doar &lt;a href="https://x.com/Moto/status/2132460800715665918" rel="noopener noreferrer" target="_blank"&gt;un teasing&lt;/a&gt; al dispozitivului pe care intenționează să-l prezinte la următoarea ediție a târgului CES din Las Vegas, dar este ușor de intuit că despre acest nou pliabil este vorba.&lt;/p&gt;
 &lt;p&gt;Anul acesta în ianuarie, Motorola a lansat la CES 2026 primul să Fold, pe care l-am putut &lt;a href="https://www.computerblog.ro/dan/evenimente/am-pus-mana-pe-razr-fold-si-mi-a-placut.html" rel="noopener noreferrer" target="_blank" title="RAZR Fold"&gt;testa acolo&lt;/a&gt;. Anul viitor, Motorola adoptă formatul făcut celebru de iPhone Duo și &lt;a href="https://www.computerblog.ro/review/samsung-galaxy-z-fold8-wide-review-format-bun-si-dotari-excelente-dar-pretul-este-mare.html" rel="noopener noreferrer" target="_blank" title="Galaxy Z Fold8"&gt;Galaxy Z Fold8&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.computerblog.ro/stiri/motorola-razr-flex-27-pliabilul-pe-format-lat-se-pregateste-de-lansare.html" rel="noopener noreferrer" target="_blank" title="Razr Flex 27"&gt;Razr Flex 27&lt;/a&gt; este numele viitorului dispozitiv pliabil.&lt;/p&gt;&lt;div class="liC4QuuJ" style="clear:both;float:left;width:100%;margin:0 0 20px 0;"&gt;&lt;center&gt;&lt;a href="https://www.computerblog.ro/g3n3ric"&gt;&lt;img alt="ads" src="https://www.computerblog.ro/wp-content/uploads/2026/10/ESET_cb_600x400.gif" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/center&gt;&lt;/div&gt;
+&lt;p&gt;&lt;a href="https://www.computerblog.ro/stiri/motorola-razr-flex-27-pliabilul-pe-format-lat-se-pregateste-de-lansare.html" rel="noopener noreferrer" target="_blank" title="Razr Flex 27"&gt;Razr Flex 27&lt;/a&gt; este numele viitorului dispozitiv pliabil.&lt;/p&gt;&lt;div class="TBOrZrwF" style="clear:both;float:left;width:100%;margin:0 0 20px 0;"&gt;&lt;center&gt;&lt;a href="https://www.computerblog.ro/g3n3ric"&gt;&lt;img alt="ads" src="https://www.computerblog.ro/wp-content/uploads/2026/10/ESET_cb_600x400.gif" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/center&gt;&lt;/div&gt;
 &lt;p&gt;De remarcat este faptul că teaserul pentru CES 2027, care confirmă lansarea iminentă a dispozitivului, a fost publicat pe conturile X ale Motorola la nivel global și pentru Regatul Unit, dar nu și pe cele pentru SUA. Acest lucru sugerează că primul telefon pliabil cu format lat al companiei ar putea fi lansat în Europa înainte de a ajunge, ulterior, în SUA și/sau în Asia.&lt;/p&gt;
 &lt;p&gt;Anul acesta, Razr Fold a beneficiat de un anunț inițial pe 7 ianuarie 2026, în cadrul căruia au fost confirmate doar câteva detalii esențiale, urmat de un al doilea anunț două luni mai târziu, care a inclus restul informațiilor, pentru ca, în cele din urmă, dispozitivul să devină disponibil pentru precomandă în luna mai.&lt;/p&gt;
 &lt;h2&gt;Zvonuri despre Razr Flex 27&lt;/h2&gt;
@@ -396,8 +422,12 @@ Prin asistentul AI, clienții au acces la aceiași curieri ca în platformă cu 
 &lt;/center&gt; &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/stiri/motorola-razr-flex-27-vine-la-ces-2027-dar-deja-este-controversat.html</guid>
       <category>tech</category>
+      <category>Stiri</category>
+      <category>Motorola</category>
+      <category>pliable</category>
+      <category>razr</category>
       <pubDate>Wed, 16 Dec 2026 10:36:52 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5-600x338.webp" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5-600x338.webp" medium="image" type="image/webp" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5-600x338.webp" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/11/motorola-razr-flex-beige-c8f2a427a5-600x338.webp" medium="image" type="image/webp" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:43+00:00" source="f65319c80a24a88c6c8faee0b919184b" /></item>
     <item>
       <title>Știri pe scurt – 17 decembrie (2026)</title>
       <link>https://www.computerblog.ro/stiri/stiri-pe-scurt-17-decembrie-2026.html</link>
@@ -428,8 +458,10 @@ Prin asistentul AI, clienții au acces la aceiași curieri ca în platformă cu 
 &lt;/center&gt; &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/stiri/stiri-pe-scurt-17-decembrie-2026.html</guid>
       <category>tech</category>
+      <category>Stiri</category>
+      <category>Romania</category>
       <pubDate>Thu, 17 Dec 2026 06:59:06 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:43+00:00" source="5b80371ee56519c13d4b8dcf76f32241" /></item>
     <item>
       <title>Honor Power3 este confirmat oficial înaintea lansării oficiale</title>
       <link>https://www.computerblog.ro/stiri/honor-power3-oficial.html</link>
@@ -454,8 +486,12 @@ Prin asistentul AI, clienții au acces la aceiași curieri ca în platformă cu 
 &lt;/center&gt; &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/stiri/honor-power3-oficial.html</guid>
       <category>tech</category>
+      <category>Stiri</category>
+      <category>baterii</category>
+      <category>Honor</category>
+      <category>lansarea</category>
       <pubDate>Thu, 17 Dec 2026 09:48:46 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/Honor-Power3_001-1-600x338.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/Honor-Power3_001-1-600x338.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/Honor-Power3_001-1-600x338.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/Honor-Power3_001-1-600x338.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:36+00:00" source="877d6c7c0ac92af94f58f79c5411ef43" /></item>
     <item>
       <title>Comisia Europeană amendează TikTok pentru strategia de promovare tip cazino</title>
       <link>https://www.computerblog.ro/stiri/comisia-europeana-amendeaza-tiktok-pentru-strategia-de-promovare-tip-cazino.html</link>
@@ -478,8 +514,12 @@ Prin asistentul AI, clienții au acces la aceiași curieri ca în platformă cu 
 &lt;/center&gt; &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/stiri/comisia-europeana-amendeaza-tiktok-pentru-strategia-de-promovare-tip-cazino.html</guid>
       <category>tech</category>
+      <category>Stiri</category>
+      <category>amenda</category>
+      <category>Europa</category>
+      <category>TikTok</category>
       <pubDate>Thu, 17 Dec 2026 12:30:24 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/tiktok1227952189-ef89e5ba81984b63a33c84ce2bf6de78-1-600x400.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/tiktok1227952189-ef89e5ba81984b63a33c84ce2bf6de78-1-600x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/tiktok1227952189-ef89e5ba81984b63a33c84ce2bf6de78-1-600x400.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/tiktok1227952189-ef89e5ba81984b63a33c84ce2bf6de78-1-600x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:36+00:00" source="16a8722af84d99970c944d86e12751cc" /></item>
     <item>
       <title>Știri pe scurt – 18 decembrie (2026)</title>
       <link>https://www.computerblog.ro/stiri/stiri-pe-scurt-18-decembrie-2026.html</link>
@@ -509,8 +549,10 @@ Prin asistentul AI, clienții au acces la aceiași curieri ca în platformă cu 
 &lt;/center&gt; &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/stiri/stiri-pe-scurt-18-decembrie-2026.html</guid>
       <category>tech</category>
+      <category>Stiri</category>
+      <category>Romania</category>
       <pubDate>Fri, 18 Dec 2026 06:43:44 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/09/fb52fefd-1046-4365-8582-c7f5845cc0cd-1.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:29:44+00:00" source="a3a79c9e21a298dd519812d49b99261a" /></item>
     <item>
       <title>Sezonul doi din Ahsoka vine pe Disney+ în ianuarie</title>
       <link>https://www.computerblog.ro/stiri/sezonul-doi-din-ahsoka-vine-pe-disney-in-ianuarie.html</link>
@@ -533,8 +575,11 @@ Prin asistentul AI, clienții au acces la aceiași curieri ca în platformă cu 
 &lt;/center&gt; &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/stiri/sezonul-doi-din-ahsoka-vine-pe-disney-in-ianuarie.html</guid>
       <category>tech</category>
+      <category>Stiri</category>
+      <category>Disney</category>
+      <category>Star Wars</category>
       <pubDate>Fri, 18 Dec 2026 07:13:05 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/Sezonul-doi-Ahsoka-600x245.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/Sezonul-doi-Ahsoka-600x245.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/Sezonul-doi-Ahsoka-600x245.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/Sezonul-doi-Ahsoka-600x245.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:36+00:00" source="f9f34d825c345dae9f9296a7bb425564" /></item>
     <item>
       <title>DREAME X60 Pro Ultra Complete: aspirator care trece praguri înalte și curăță colțuri greu accesibile</title>
       <link>https://www.computerblog.ro/dan/dreame-x60-pro-ultra-complete-aspirator-care-trece-praguri-inalte-si-curata-colturi-greu-accesibile.html</link>
@@ -638,7 +683,10 @@ Prin asistentul AI, clienții au acces la aceiași curieri ca în platformă cu 
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.computerblog.ro/dan/dreame-x60-pro-ultra-complete-aspirator-care-trece-praguri-inalte-si-curata-colturi-greu-accesibile.html</guid>
       <category>tech</category>
+      <category>Personale</category>
+      <category>Dreame</category>
+      <category>electrocasnice</category>
       <pubDate>Fri, 18 Dec 2026 09:02:33 +0000</pubDate>
-    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/0013-5-36x80.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/0013-5-36x80.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator></item>
+    <media:thumbnail url="https://www.computerblog.ro/wp-content/uploads/2026/12/0013-5-36x80.jpg" /><media:content url="https://www.computerblog.ro/wp-content/uploads/2026/12/0013-5-36x80.jpg" medium="image" type="image/jpeg" /><dc:creator>Dan Dragomir</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:36+00:00" source="ac9d2441e95ea82c9a5ac64aadc42b74" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

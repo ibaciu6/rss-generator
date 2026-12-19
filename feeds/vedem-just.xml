@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:rssgen="https://ibaciu6.github.io/rss-generator/ns/body-cache" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
   <channel>
     <title>Vedem Just</title>
     <link>https://vedemjust.ro/</link>
@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>ro</language>
-    <lastBuildDate>Sat, 19 Dec 2026 14:16:35 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 14:16:35 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 15:20:24 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 15:20:24 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Hotărâri remarcabile. Cazul Halep</title>
@@ -50,8 +50,10 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&lt;em&gt;Concluzii:&lt;/em&gt;&lt;/strong&gt;&lt;em&gt; Halep a încălcat legea cu privire la dopaj. De altfel, a recunoscut consumul neintenționat de substanță interzisă, ea cerând o sancțiune cât mai mică. Sancțiunea a fost deja executată.&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/halep/</guid>
       <category>news</category>
+      <category>Hotărâri remarcabile</category>
+      <category>Halep</category>
       <pubDate>Sat, 12 Oct 2024 11:20:58 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2024/10/halep.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2024/10/halep.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2024/10/halep.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2024/10/halep.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:24+00:00" source="ebde4e562ae0d5a6952bc718f41e7338" /></item>
     <item>
       <title>17 noiembrie – Ziua Educației Juridice (2024)</title>
       <link>https://vedemjust.ro/zej-2024/</link>
@@ -75,8 +77,11 @@
 &lt;p class="wp-block-paragraph"&gt;Această zi a fost &lt;a href="https://vedemjust.ro/ag-ziua-educatiei-juridice/" rel="noreferrer noopener" target="_blank"&gt;declarată&lt;/a&gt; la data de 13 martie 2022 de către adunarea generală a asociației Voci pentru Democrație și Justiție din România (VeDem Just). Zeci de filmulețe și fotografii postate de elevi și profesori pe conturile de social media ale proiectului găsiți pe&lt;em&gt; Facebook – &lt;a href="https://www.facebook.com/eduiuris" rel="noreferrer noopener" target="_blank"&gt;AICI&lt;/a&gt;; Instagram – &lt;a href="https://www.instagram.com/vedemjust/" rel="noreferrer noopener" target="_blank"&gt;AICI&lt;/a&gt;; Twitter – &lt;a href="https://twitter.com/educatiejuridic" rel="noreferrer noopener" target="_blank"&gt;AICI&lt;/a&gt;; YouTube – &lt;a href="https://www.youtube.com/c/EducatieJuridica" rel="noreferrer noopener" target="_blank"&gt;AICI&lt;/a&gt;, sub #educatiejuridica; #ziuaeducatieijuridice; #legalliteracyday&lt;/em&gt;.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/zej-2024/</guid>
       <category>news</category>
+      <category>Ziua Educatiei Juridice</category>
+      <category>educatie juridica</category>
+      <category>literatie juridica</category>
       <pubDate>Sat, 16 Nov 2024 18:49:15 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2023/11/postare-pt-fb-si-insta.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2023/11/postare-pt-fb-si-insta.png" medium="image" type="image/png" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:29+00:00" source="401b32f9b2de72b745495683278333ff" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2023/11/postare-pt-fb-si-insta.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2023/11/postare-pt-fb-si-insta.png" medium="image" type="image/png" /></item>
     <item>
       <title>De Ziua Educației Juridice sute de elevi vor concurs de procese simulate!</title>
       <link>https://vedemjust.ro/elevi-procese/</link>
@@ -97,8 +102,9 @@
 &lt;/figure&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/elevi-procese/</guid>
       <category>news</category>
+      <category>Ziua Educatiei Juridice</category>
       <pubDate>Sat, 16 Nov 2024 19:29:01 +0000</pubDate>
-    <dc:creator>Checheriţă Lucian</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2024/11/procese-simulate.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2024/11/procese-simulate.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Checheriţă Lucian</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:30+00:00" source="80c55092a033b8753eb0398b2d6582a5" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2024/11/procese-simulate.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2024/11/procese-simulate.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Mesajele lui Călin Georgescu, candidat PR</title>
       <link>https://vedemjust.ro/mesaje-cg/</link>
@@ -159,8 +165,9 @@
 &lt;p class="wp-block-paragraph"&gt;România este inima spirituală a Europei.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/mesaje-cg/</guid>
       <category>news</category>
+      <category>Uncategorized</category>
       <pubDate>Thu, 28 Nov 2024 10:52:28 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2024/11/image.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2024/11/image.png" medium="image" type="image/png" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:30+00:00" source="a77c48c11b31bc84f6d0f4310570877d" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2024/11/image.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2024/11/image.png" medium="image" type="image/png" /></item>
     <item>
       <title>Declarația de la Cluj, 7 dec. (2024)</title>
       <link>https://vedemjust.ro/declaratia-cj/</link>
@@ -220,8 +227,13 @@
 &lt;/ul&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/declaratia-cj/</guid>
       <category>news</category>
+      <category>VeDemJust</category>
+      <category>Declaratia de la Cluj</category>
+      <category>NATO</category>
+      <category>Nicusor Dan</category>
+      <category>UE</category>
       <pubDate>Sat, 07 Dec 2024 21:52:00 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/03/WhatsApp-Image-2025-03-24-at-12.02.51-scaled.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/03/WhatsApp-Image-2025-03-24-at-12.02.51-scaled.jpeg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:31+00:00" source="db29c6954c32eca83ef630441b5778fb" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/03/WhatsApp-Image-2025-03-24-at-12.02.51-scaled.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/03/WhatsApp-Image-2025-03-24-at-12.02.51-scaled.jpeg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>VeDem Just – la 9 ani, apare „Aripa tânără”</title>
       <link>https://vedemjust.ro/aripa-tanara/</link>
@@ -233,8 +245,9 @@
 &lt;p class="wp-block-paragraph"&gt;Azi, de ziua noastră, anunțăm o nouă componentă: „&lt;strong&gt;VeDem Just – Aripa tânără&lt;/strong&gt;”. Câțiva tineri care au absolvit școala de vară a asociației au alcătuit grupul de inițiativă civică „&lt;a href="https://www.instagram.com/prio.lex" rel="noreferrer noopener" target="_blank"&gt;Priorita Lex&lt;/a&gt;”. Robert-Ștefan din Vrancea, Matei din Suceava, Cristian din Cluj, Cristian-Mihai din Mureș, Alexandru din Constanța.  Pe data de 20 nov. 2024, ei au &lt;a href="https://vedemjust.ro/decizie-agm/" rel="noreferrer noopener" target="_blank"&gt;decis&lt;/a&gt; să se integreze în asociația VeDem Just, unde au fost primiți în condiții de autonomie, drept componenta tânără a asociației noastre. Acțiunile lor, desfășurate sub umbrela VeDem Just, vor fi parte din proiectul propriu „Priorita Lex” Le urăm bun venit și succes în proiecte, atât individuale, cât și comune! &lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/aripa-tanara/</guid>
       <category>news</category>
+      <category>Uncategorized</category>
       <pubDate>Tue, 10 Dec 2024 17:14:24 +0000</pubDate>
-    <dc:creator>Checheriţă Lucian</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2024/12/WhatsApp-Image-2024-12-10-at-18.58.23.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2024/12/WhatsApp-Image-2024-12-10-at-18.58.23.jpeg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Checheriţă Lucian</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:32+00:00" source="4d04c48b19a3ab3369eb22075e037e80" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2024/12/WhatsApp-Image-2024-12-10-at-18.58.23.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2024/12/WhatsApp-Image-2024-12-10-at-18.58.23.jpeg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Inflație legislativă: 12.500 acte normative în vigoare (2024)</title>
       <link>https://vedemjust.ro/legislatie-2024/</link>
@@ -247,8 +260,12 @@
 &lt;p class="wp-block-paragraph"&gt;În ultimii ani, asociația VeDem Just a dezvoltat metode adecvate de informare prin intermediul aplicației de mobil &lt;a href="https://vedemjust.ro/descarca-legendar/" rel="noreferrer noopener" target="_blank"&gt;Lege-n-Dar&lt;/a&gt; și a &lt;a href="https://educatiejuridica.ro/proiecte/" rel="noreferrer noopener" target="_blank"&gt;proiectului &lt;/a&gt;#Lege9 de pe rețelele de socializare, puse la dispoziția celor interesați în mod gratuit. Însă noi credem că ar trebui să existe programe guvernamentale, permanente, de informare a populației: legislația ar trebui sintetizată și noutățile legislative ar trebui traduse din „legaleză”  în limbajul uzual, al persoanelor fără pregătire juridică.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/legislatie-2024/</guid>
       <category>news</category>
+      <category>Lege-n-Dar</category>
+      <category>Lege9</category>
+      <category>statistici</category>
+      <category>legislatie primara</category>
       <pubDate>Wed, 08 Jan 2025 17:36:15 +0000</pubDate>
-    <dc:creator>Checheriţă Lucian</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/01/Acte-normative-2014-2024.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/01/Acte-normative-2014-2024.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Checheriţă Lucian</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:32+00:00" source="1fbc0280ec85e772a01c92bee9b64194" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/01/Acte-normative-2014-2024.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/01/Acte-normative-2014-2024.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Declarația de la Timișoara, 23 mart. (2025)</title>
       <link>https://vedemjust.ro/declaratia-tm/</link>
@@ -280,8 +297,12 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;#ActivAg&lt;/strong&gt;&lt;strong&gt; Pitești&lt;/strong&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/declaratia-tm/</guid>
       <category>news</category>
+      <category>VeDemJust</category>
+      <category>alegeri prezidentiale</category>
+      <category>Declaratia de la Timisoara</category>
+      <category>razboi hibrid</category>
       <pubDate>Sun, 23 Mar 2025 21:50:00 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/03/WhatsApp-Image-2025-03-23-at-10.35.47-1-scaled.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/03/WhatsApp-Image-2025-03-23-at-10.35.47-1-scaled.jpeg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:33+00:00" source="51495fd2030638e9216149a476da67df" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/03/WhatsApp-Image-2025-03-23-at-10.35.47-1-scaled.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/03/WhatsApp-Image-2025-03-23-at-10.35.47-1-scaled.jpeg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>„Be Legal! Be Cool”, ediția a treia, finala</title>
       <link>https://vedemjust.ro/blbc3-finala/</link>
@@ -312,8 +333,9 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;em&gt;VeDem Just transmite întreaga gratitudine către ISJ Botoșani, felicită pe toți concurenții și mulțumește profesorilor îndrumători și părinților însoțitori. Fotografii și filmări sunt disponibile la &lt;/em&gt;&lt;a href="http://www.facebook.com/BeLegalBeCool"&gt;&lt;em&gt;www.facebook.com/BeLegalBeCool&lt;/em&gt;&lt;/a&gt;&lt;em&gt;.&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/blbc3-finala/</guid>
       <category>news</category>
+      <category>concurs educatie juridica</category>
       <pubDate>Sun, 01 Jun 2025 19:34:39 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/06/WhatsApp-Image-2025-05-29-at-12.43.31-1.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/06/WhatsApp-Image-2025-05-29-at-12.43.31-1.jpeg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:34+00:00" source="3779eea2886d5cccb99a2cf53779e622" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/06/WhatsApp-Image-2025-05-29-at-12.43.31-1.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/06/WhatsApp-Image-2025-05-29-at-12.43.31-1.jpeg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>START ÎNSCRIERI: Legal Academy 7 – tabără de educație juridică pentru adolescenți</title>
       <link>https://vedemjust.ro/la7-inscrieri/</link>
@@ -334,8 +356,10 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Înscrieri&lt;/strong&gt;: formularul este disponibil &lt;a href="https://docs.google.com/forms/d/e/1FAIpQLSfZQlX4-pGFjmdY-zgNK50BVxsoW3Nbw2GzVHRORVoQ72b7jQ/viewform?usp=header"&gt;AICI&lt;/a&gt;.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/la7-inscrieri/</guid>
       <category>news</category>
+      <category>Legal Academy</category>
+      <category>LA7</category>
       <pubDate>Mon, 09 Jun 2025 19:23:08 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/06/sigla.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/06/sigla.png" medium="image" type="image/png" /></item>
+    <media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/06/sigla.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/06/sigla.png" medium="image" type="image/png" /><dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:24+00:00" source="a8891a824924dedd48850e159b4e4a1f" /></item>
     <item>
       <title>Legal Academy 7 – la final</title>
       <link>https://vedemjust.ro/la7-final/</link>
@@ -359,8 +383,11 @@
 &lt;figure class="wp-block-image size-large"&gt;&lt;img alt="" class="wp-image-9112" decoding="async" height="955" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="https://vedemjust.ro/wp-content/uploads/2025/08/toti2-1024x955.jpg" srcset="https://vedemjust.ro/wp-content/uploads/2025/08/toti2-1024x955.jpg 1024w, https://vedemjust.ro/wp-content/uploads/2025/08/toti2-300x280.jpg 300w, https://vedemjust.ro/wp-content/uploads/2025/08/toti2-768x716.jpg 768w, https://vedemjust.ro/wp-content/uploads/2025/08/toti2-600x560.jpg 600w, https://vedemjust.ro/wp-content/uploads/2025/08/toti2.jpg 1280w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/figure&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/la7-final/</guid>
       <category>news</category>
+      <category>Legal Academy</category>
+      <category>educatie juridica</category>
+      <category>VeDem Just</category>
       <pubDate>Sun, 31 Aug 2025 20:14:10 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/08/WhatsApp-Image-2025-08-31-at-22.51.51.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/08/WhatsApp-Image-2025-08-31-at-22.51.51.jpeg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/08/WhatsApp-Image-2025-08-31-at-22.51.51.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/08/WhatsApp-Image-2025-08-31-at-22.51.51.jpeg" medium="image" type="image/jpeg" /><dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:24+00:00" source="159ac4d19d801e2f7c0620974e670a3b" /></item>
     <item>
       <title>Avocații – mediatori de drept? Opinia VeDem Just</title>
       <link>https://vedemjust.ro/avocatii-mediatori/</link>
@@ -415,8 +442,11 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Notă: Punctul de vedere al asociației VeDem Just a fost întocmit de către &lt;strong&gt;Cristi Danileț. &lt;/strong&gt;El a participant la procesul de redactare a Legii nr. 192/2006 privind medierea și organizarea profesiei de mediator. A demarat și coordonat campania națională „Judecătorii susțin medierea” desfășurată în perioada 2009-2010. A fost declarat ambasador al medierii în anul 2012 de către Consiliul de Mediere. Este autor al mai multor lucrări în domeniu, printre care „Ghid de mediere penală” publicată în anul 2014. A ocupat funcția de  judecător în perioada 1998-2024.&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/avocatii-mediatori/</guid>
       <category>news</category>
+      <category>mediere</category>
+      <category>avocati</category>
+      <category>mediatori de drept</category>
       <pubDate>Tue, 04 Nov 2025 11:10:55 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/11/ChatGPT-Image-4-nov.-2025-13_09_33.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/11/ChatGPT-Image-4-nov.-2025-13_09_33.png" medium="image" type="image/png" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:35+00:00" source="0f1d660e40bee795d412ddc933686860" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/11/ChatGPT-Image-4-nov.-2025-13_09_33.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/11/ChatGPT-Image-4-nov.-2025-13_09_33.png" medium="image" type="image/png" /></item>
     <item>
       <title>Minorii să răspundă în funcție de discernământ, nu de vârstă!</title>
       <link>https://vedemjust.ro/13-ani/</link>
@@ -460,8 +490,12 @@
 &lt;p class="wp-block-paragraph"&gt;O astfel de soluție ar reflecta principiile statului de drept, ar asigura o protecție reală a copilului și ar menține coerența dintre lege, știință și morală”.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/13-ani/</guid>
       <category>news</category>
+      <category>minori</category>
+      <category>discernamant</category>
+      <category>masuri educative</category>
+      <category>raspunderea minorilor</category>
       <pubDate>Wed, 12 Nov 2025 14:10:01 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/11/ChatGPT-Image-12-nov.-2025-16_09_09-1024x683.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/11/ChatGPT-Image-12-nov.-2025-16_09_09-1024x683.png" medium="image" type="image/png" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:35+00:00" source="923ccd91ff9a64b1d7b710b04e7e7d8b" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2025/11/ChatGPT-Image-12-nov.-2025-16_09_09-1024x683.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2025/11/ChatGPT-Image-12-nov.-2025-16_09_09-1024x683.png" medium="image" type="image/png" /></item>
     <item>
       <title>Raluca Moroșanu – recuzată. Motivarea hotărârii</title>
       <link>https://vedemjust.ro/rm-recuzare/</link>
@@ -471,8 +505,9 @@
 &lt;p class="wp-block-paragraph"&gt;O punem la dispoziția publicului &lt;a href="https://vedemjust.ro/wp-content/uploads/2026/02/Incheiere-recuzare-1.pdf"&gt;AICI&lt;/a&gt;.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/rm-recuzare/</guid>
       <category>news</category>
+      <category>VeDemJust</category>
       <pubDate>Mon, 09 Feb 2026 22:44:50 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/02/Morosanu.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/02/Morosanu.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:36+00:00" source="16127b2e7b2222e1108a6cfd7bbcb6f7" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/02/Morosanu.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/02/Morosanu.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>MACR-Vârsta minimă a răspunderii penale în lume</title>
       <link>https://vedemjust.ro/macr/</link>
@@ -544,8 +579,10 @@
 &lt;p class="has-text-align-center wp-block-paragraph"&gt;&lt;em&gt;&lt;strong&gt;16.02.2026&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/macr/</guid>
       <category>news</category>
+      <category>minori</category>
+      <category>MACR</category>
       <pubDate>Mon, 16 Feb 2026 09:20:58 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/02/ChatGPT-Image-16-feb.-2026-11_28_01-1024x683.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/02/ChatGPT-Image-16-feb.-2026-11_28_01-1024x683.png" medium="image" type="image/png" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:37+00:00" source="fc8cf01de7a8c6b82350d7de9ce69a0e" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/02/ChatGPT-Image-16-feb.-2026-11_28_01-1024x683.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/02/ChatGPT-Image-16-feb.-2026-11_28_01-1024x683.png" medium="image" type="image/png" /></item>
     <item>
       <title>Legal Academy revine! Rezervați în agendă!</title>
       <link>https://vedemjust.ro/la8-revine/</link>
@@ -593,8 +630,10 @@
 &lt;p class="wp-block-paragraph"&gt;Pentru cei care doresc să susțină financiar tabăra, oferim &lt;a href="https://vedemjust.ro/wp-content/uploads/2026/04/contract.sponsorizare-LA8.doc"&gt;contract de sponsorizare&lt;/a&gt;.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/la8-revine/</guid>
       <category>news</category>
+      <category>Legal Academy</category>
+      <category>LA8</category>
       <pubDate>Thu, 30 Apr 2026 07:15:39 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/04/Afis-LA8-683x1024.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/04/Afis-LA8-683x1024.jpeg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/04/Afis-LA8-683x1024.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/04/Afis-LA8-683x1024.jpeg" medium="image" type="image/jpeg" /><dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:24+00:00" source="c22bd6eff8639a4315a7d30ce4ca2fba" /></item>
     <item>
       <title>CtEDO condamnă Grecia – încălcarea prezumției de nevinovăție</title>
       <link>https://vedemjust.ro/cedo-grecia-nevinovatie/</link>
@@ -672,8 +711,12 @@
 &lt;/ul&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/cedo-grecia-nevinovatie/</guid>
       <category>news</category>
+      <category>CEDO</category>
+      <category>Grecia</category>
+      <category>justitie</category>
+      <category>prezumtie nevinovatie</category>
       <pubDate>Tue, 23 Jun 2026 12:26:17 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/06/prezumtie-nevinovatie-1024x683.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/06/prezumtie-nevinovatie-1024x683.png" medium="image" type="image/png" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:37+00:00" source="2fe757c45f0c9b9f32c611b743582001" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/06/prezumtie-nevinovatie-1024x683.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/06/prezumtie-nevinovatie-1024x683.png" medium="image" type="image/png" /></item>
     <item>
       <title>Legal Academy la Oradea</title>
       <link>https://vedemjust.ro/la8-la-oradea/</link>
@@ -694,8 +737,12 @@
 &lt;p class="has-text-align-center has-medium-font-size wp-block-paragraph"&gt;&lt;strong&gt;Tel. 0748294841&lt;/strong&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/la8-la-oradea/</guid>
       <category>news</category>
+      <category>Legal Academy</category>
+      <category>VeDemJust</category>
+      <category>LA8</category>
+      <category>Legeal Academy</category>
       <pubDate>Thu, 16 Jul 2026 13:41:41 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/07/Logo-LA8-1024x1024.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/07/Logo-LA8-1024x1024.jpeg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/07/Logo-LA8-1024x1024.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/07/Logo-LA8-1024x1024.jpeg" medium="image" type="image/jpeg" /><dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:24+00:00" source="393ceb78aaf9d11158cda85ec685f148" /></item>
     <item>
       <title>Raport CE 2026: Statul de drept – în derivă (2026)</title>
       <link>https://vedemjust.ro/raport-ce-2026/</link>
@@ -726,8 +773,12 @@
 &lt;p class="has-text-align-center wp-block-paragraph"&gt;Cristi Danileț&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/raport-ce-2026/</guid>
       <category>news</category>
+      <category>VeDemJust</category>
+      <category>Raport CE</category>
+      <category>statul de drept</category>
+      <category>Uniunea Europeana</category>
       <pubDate>Fri, 17 Jul 2026 12:57:26 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/07/ChatGPT-Image-Jul-17-2026-03_52_31-PM-1024x683.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/07/ChatGPT-Image-Jul-17-2026-03_52_31-PM-1024x683.png" medium="image" type="image/png" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:38+00:00" source="5f091effe5ad312429b58c241aa18c0a" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/07/ChatGPT-Image-Jul-17-2026-03_52_31-PM-1024x683.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/07/ChatGPT-Image-Jul-17-2026-03_52_31-PM-1024x683.png" medium="image" type="image/png" /></item>
     <item>
       <title>Legal Academy 8 – la final</title>
       <link>https://vedemjust.ro/la8-la-final/</link>
@@ -816,8 +867,11 @@
 &lt;/figure&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/la8-la-final/</guid>
       <category>news</category>
+      <category>Legal Academy</category>
+      <category>LA8</category>
+      <category>tabăra educație juridică</category>
       <pubDate>Sun, 26 Jul 2026 17:19:12 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/07/OVI_1504-scaled.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/07/OVI_1504-scaled.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/07/OVI_1504-scaled.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/07/OVI_1504-scaled.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:24+00:00" source="ebc81be1b34126cfc8b8a8bc84c99990" /></item>
     <item>
       <title>Constituția pentru elevi</title>
       <link>https://vedemjust.ro/constitu-ce/</link>
@@ -848,8 +902,11 @@
 &lt;p class="has-text-align-center has-medium-font-size wp-block-paragraph"&gt;tel 0726400167&lt;br/&gt;&lt;br/&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/constitu-ce/</guid>
       <category>news</category>
+      <category>VeDemJust</category>
+      <category>constitu-ce</category>
+      <category>constitutia romaniei</category>
       <pubDate>Mon, 28 Sep 2026 07:50:54 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-28-at-10.48.39-819x1024.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-28-at-10.48.39-819x1024.jpeg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-28-at-10.48.39-819x1024.jpeg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-28-at-10.48.39-819x1024.jpeg" medium="image" type="image/jpeg" /><dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:24+00:00" source="ac9063249e1a3d7d36b4ab57aea2d928" /></item>
     <item>
       <title>Lege9: Materiale pornografice, inclusiv cu AI</title>
       <link>https://vedemjust.ro/374cp/</link>
@@ -881,8 +938,13 @@
 &lt;p class="has-medium-font-size wp-block-paragraph"&gt;&lt;strong&gt;8. &lt;/strong&gt;Pe lângă rescrierea art. 374, legea include expres aceste fapte în sfera obligației de înștiințare imediată a autorităților. Nedenunțarea este sancționată, în condițiile art. 266 din Codul penal, cu &lt;strong&gt;6 luni–2 ani de închisoare&lt;/strong&gt;.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/374cp/</guid>
       <category>news</category>
+      <category>abuz sexual</category>
+      <category>Lege9</category>
+      <category>pornografie</category>
+      <category>stielegi</category>
+      <category>vedemjust</category>
       <pubDate>Sat, 17 Oct 2026 22:20:42 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/10/Teal-shield-smartphone-and-law-book-819x1024.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/10/Teal-shield-smartphone-and-law-book-819x1024.png" medium="image" type="image/png" /></item>
+    <media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/10/Teal-shield-smartphone-and-law-book-819x1024.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/10/Teal-shield-smartphone-and-law-book-819x1024.png" medium="image" type="image/png" /><dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:24+00:00" source="6189085d4fc2be17cf2caab74142693b" /></item>
     <item>
       <title>Violența juvenilă</title>
       <link>https://vedemjust.ro/doua-luni-violente/</link>
@@ -913,8 +975,9 @@
 &lt;/ol&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/doua-luni-violente/</guid>
       <category>news</category>
+      <category>bullying</category>
       <pubDate>Sat, 07 Nov 2026 22:04:18 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/11/Coridorul-gol-ghiozdanul-uitat-1024x576.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/11/Coridorul-gol-ghiozdanul-uitat-1024x576.png" medium="image" type="image/png" /></item>
+    <media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/11/Coridorul-gol-ghiozdanul-uitat-1024x576.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/11/Coridorul-gol-ghiozdanul-uitat-1024x576.png" medium="image" type="image/png" /><dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:24+00:00" source="8daced39a63a621f82e43594d29b8587" /></item>
     <item>
       <title>Inventar de materiale anti-bullying</title>
       <link>https://vedemjust.ro/materiale-antibullying/</link>
@@ -927,8 +990,10 @@
 &lt;p class="has-medium-font-size wp-block-paragraph"&gt;&lt;em&gt;&lt;strong&gt;Tabelul poate fi descărcat de &lt;a href="https://vedemjust.ro/wp-content/uploads/2026/11/Tabel_materiale_antibullying_Ro.xlsx"&gt;AICI&lt;/a&gt;.&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/materiale-antibullying/</guid>
       <category>news</category>
+      <category>bullying</category>
+      <category>VeDemJust</category>
       <pubDate>Sat, 07 Nov 2026 22:22:16 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/11/293-de-resurse-pentru-scoli-mai-sigure-1024x576.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/11/293-de-resurse-pentru-scoli-mai-sigure-1024x576.png" medium="image" type="image/png" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:39+00:00" source="65440d80adefbefbceed584a8b077415" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/11/293-de-resurse-pentru-scoli-mai-sigure-1024x576.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/11/293-de-resurse-pentru-scoli-mai-sigure-1024x576.png" medium="image" type="image/png" /></item>
     <item>
       <title>25 noiembrie – Ziua Internațională de Eliminare a Violenței împotriva Femeilor</title>
       <link>https://vedemjust.ro/violenta-femei/</link>
@@ -962,8 +1027,12 @@
 &lt;p class="has-text-align-center wp-block-paragraph"&gt;&lt;strong&gt;Cristi Danileț&lt;/strong&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/violenta-femei/</guid>
       <category>news</category>
+      <category>zi (inter)nationala</category>
+      <category>violenta domestica</category>
+      <category>violenta femeie</category>
+      <category>violenta in familie</category>
       <pubDate>Tue, 24 Nov 2026 23:55:00 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2021/11/violenta-femei.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2021/11/violenta-femei.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:40+00:00" source="8bea1648fda23708ab5062c7143953f0" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2021/11/violenta-femei.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2021/11/violenta-femei.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Drepturile Copilului: Comentariul 27 (2026) 2026 acces justiție – traducere în RO</title>
       <link>https://vedemjust.ro/comentariu-27-2026-ro/</link>
@@ -985,8 +1054,12 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;em&gt;&lt;strong&gt;Traducere făcută de VeDem Just&lt;/strong&gt;&lt;/em&gt;: &lt;a href="https://vedemjust.ro/wp-content/uploads/2026/11/CRC_C_GC_27_RO.pdf"&gt;AICI&lt;/a&gt;.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/comentariu-27-2026-ro/</guid>
       <category>news</category>
+      <category>justiție</category>
+      <category>traducere</category>
+      <category>acces justiție copii</category>
+      <category>comitetul drepturilor omului</category>
       <pubDate>Sun, 29 Nov 2026 17:13:27 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/11/GC-27.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/11/GC-27.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/11/GC-27.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/11/GC-27.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:24+00:00" source="77e4c62f7c3b67c4b20dd66b050aa4ba" /></item>
     <item>
       <title>De Ziua Constituției, flashmob și portal pentru elevi, gândite de un grup de adolescenți (2026)</title>
       <link>https://vedemjust.ro/flashmob-portal-2026/</link>
@@ -1007,8 +1080,9 @@
 &lt;p class="has-text-align-center wp-block-paragraph"&gt;&lt;em&gt;&lt;strong&gt;jurist Gianina Clop&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/flashmob-portal-2026/</guid>
       <category>news</category>
+      <category>VeDemJust</category>
       <pubDate>Tue, 08 Dec 2026 13:35:54 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/12/Constitu-Ce-Gianina-elevi-1024x1024.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/12/Constitu-Ce-Gianina-elevi-1024x1024.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:40+00:00" source="cd08984a7707fe93097d2b30eb4b9e11" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/12/Constitu-Ce-Gianina-elevi-1024x1024.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/12/Constitu-Ce-Gianina-elevi-1024x1024.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>VeDem Just despre modificarea legii avocaților privind medierea</title>
       <link>https://vedemjust.ro/scrisoare-avocati-mediere/</link>
@@ -1054,8 +1128,11 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;a href="#_ftnref9" id="_ftn9"&gt;[9]&lt;/a&gt; Directiva 2008/52/CE, art. 1, 3 și 4. JO L 136, 24.5.2008, pp. 3–8. data.europa.eu/eli/dir/2008/52/oj.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/scrisoare-avocati-mediere/</guid>
       <category>news</category>
+      <category>mediere</category>
+      <category>avocati</category>
+      <category>parlament</category>
       <pubDate>Wed, 09 Dec 2026 11:45:31 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2024/09/mediere-1024x1024.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2024/09/mediere-1024x1024.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:41+00:00" source="312a77fabc92792f7fa132b6586a177f" /><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2024/09/mediere-1024x1024.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2024/09/mediere-1024x1024.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>ANIVERSARE: 11 ani cu VeDem Just</title>
       <link>https://vedemjust.ro/11-ani-vdj/</link>
@@ -1069,8 +1146,11 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;em&gt;&lt;strong&gt;La mulți ani VeDem Just! Mulțumim susținătorilor noștri!&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/11-ani-vdj/</guid>
       <category>news</category>
+      <category>VeDemJust</category>
+      <category>11 ani</category>
+      <category>aniversare</category>
       <pubDate>Thu, 10 Dec 2026 01:09:37 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/12/VeDem-Just_-11-ani-de-educatie-juridica-1024x512.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/12/VeDem-Just_-11-ani-de-educatie-juridica-1024x512.png" medium="image" type="image/png" /></item>
+    <media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/12/VeDem-Just_-11-ani-de-educatie-juridica-1024x512.png" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/12/VeDem-Just_-11-ani-de-educatie-juridica-1024x512.png" medium="image" type="image/png" /><dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:24+00:00" source="8aacbcce4acca450de478d0469603241" /></item>
     <item>
       <title>Libertatea de asociere: Comentariul general nr. 38 (2026) al Comitetului ONU pentru Drepturile Omului – traducere în RO</title>
       <link>https://vedemjust.ro/comentariu-38-2026-ro/</link>
@@ -1094,7 +1174,11 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;em&gt;&lt;strong&gt;Traducere făcută de VeDem Just&lt;/strong&gt;&lt;/em&gt; (traducere neoficială, dr. Cristi Danileț): &lt;a href="https://vedemjust.ro/wp-content/uploads/2026/12/Comentariul-general-38-CCPR-libertatea-de-asociere-RO.pdf"&gt;AICI&lt;/a&gt;.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://vedemjust.ro/comentariu-38-2026-ro/</guid>
       <category>news</category>
+      <category>justiție</category>
+      <category>traducere</category>
+      <category>comitetul drepturilor omului</category>
+      <category>libertatea de asociere</category>
       <pubDate>Thu, 17 Dec 2026 21:58:25 +0000</pubDate>
-    <dc:creator>Cristi Danilet</dc:creator><media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/12/GC-38-libertatea-de-asociere.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/12/GC-38-libertatea-de-asociere.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://vedemjust.ro/wp-content/uploads/2026/12/GC-38-libertatea-de-asociere.jpg" /><media:content url="https://vedemjust.ro/wp-content/uploads/2026/12/GC-38-libertatea-de-asociere.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristi Danilet</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:20:24+00:00" source="2990bc58571a52109e986c3991b3bb85" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

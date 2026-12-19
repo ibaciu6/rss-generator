@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 15:02:39 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 15:02:39 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 15:21:12 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 15:21:12 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Character.ai Wants to Sell Its Personal Data (2026)</title>
@@ -27,6 +27,10 @@
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/character-ai-wants-to-sell-its-personal-data.html</guid>
       <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>AI</category>
+      <category>chatbots</category>
+      <category>privacy</category>
       <pubDate>Thu, 10 Dec 2026 12:03:43 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:13+00:00" source="d3dd2386863b9dbad5fd6e67613b44b3" /></item>
     <item>
@@ -60,6 +64,10 @@
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/stealing-cryptocurrency-using-look-alike-addresses.html</guid>
       <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>cryptocurrency</category>
+      <category>scams</category>
+      <category>theft</category>
       <pubDate>Fri, 11 Dec 2026 12:04:04 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:13+00:00" source="7b87ec3fb72b278cea3100a40d756191" /></item>
     <item>
@@ -79,6 +87,8 @@
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html</guid>
       <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>squid</category>
       <pubDate>Fri, 11 Dec 2026 22:06:33 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:14+00:00" source="f6060ac5aa0f59d95ebc0cd477843de8" /></item>
     <item>
@@ -101,6 +111,12 @@
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/ai-solves-j-o-mauborgones-1915-cipher.html</guid>
       <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>AI</category>
+      <category>cryptanalysis</category>
+      <category>cryptography</category>
+      <category>encryption</category>
+      <category>LLM</category>
       <pubDate>Mon, 14 Dec 2026 12:04:40 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:14+00:00" source="2355989d15909e28e97a47c8de1352d8" /></item>
     <item>
@@ -122,6 +138,7 @@
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/upcoming-speaking-engagements-63.html</guid>
       <category>cyber</category>
+      <category>Uncategorized</category>
       <pubDate>Mon, 14 Dec 2026 17:09:37 +0000</pubDate>
     <dc:creator>B. Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:14+00:00" source="3ececb9ece574d40f26dd5a21fd6a6ed" /></item>
     <item>
@@ -140,6 +157,11 @@
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html</guid>
       <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>AI</category>
+      <category>computer security</category>
+      <category>LLM</category>
+      <category>passwords</category>
       <pubDate>Tue, 15 Dec 2026 12:03:49 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:14+00:00" source="04bee3befee54f6f9af7e10e9640038a" /></item>
     <item>
@@ -160,6 +182,14 @@
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html</guid>
       <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>AI</category>
+      <category>exploits</category>
+      <category>hacking</category>
+      <category>laws</category>
+      <category>LLM</category>
+      <category>noncomputer hacks</category>
+      <category>vulnerabilities</category>
       <pubDate>Wed, 16 Dec 2026 12:02:57 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:14+00:00" source="cac93e98a4e083c0ca77f53bfde8ce6f" /></item>
     <item>
@@ -185,6 +215,10 @@
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html</guid>
       <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>algorithms</category>
+      <category>cryptanalysis</category>
+      <category>cryptography</category>
       <pubDate>Thu, 17 Dec 2026 12:06:30 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:14+00:00" source="add8bfcdbd32d8c9ccfa641843a86b28" /></item>
     <item>
@@ -204,6 +238,9 @@
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/ai-used-to-recover-shredded-documents.html</guid>
       <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>data destruction</category>
+      <category>shredders</category>
       <pubDate>Fri, 18 Dec 2026 12:01:55 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:14+00:00" source="150661b2360b129c54ce3d2a57f6b9b9" /></item>
     <item>
@@ -224,6 +261,8 @@
 &lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-two-hours-of-squid.html</guid>
       <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>squid</category>
       <pubDate>Fri, 18 Dec 2026 22:03:46 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:14+00:00" source="1d081af0faaf852edf24a16f5d4398d8" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>

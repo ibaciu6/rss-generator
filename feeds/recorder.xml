@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:rssgen="https://ibaciu6.github.io/rss-generator/ns/body-cache" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
   <channel>
     <title>Recorder</title>
     <link>https://recorder.ro/</link>
@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>ro</language>
-    <lastBuildDate>Sat, 19 Dec 2026 14:16:32 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 14:16:32 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 15:21:20 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 15:21:20 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>PODCAST. Ce urmărește PSD cu reforma administrației?</title>
@@ -23,8 +23,11 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;br/&gt;&lt;em&gt;&lt;a data-id="https://www.youtube.com/watch?v=1Lxh-oi8TE8" data-type="link" href="https://www.youtube.com/watch?v=1Lxh-oi8TE8" rel="noopener noreferrer" target="_blank"&gt;„Politică la minut by Recorder” &lt;/a&gt;e un podcast în care Răzvan Petri și Vlad Adamescu îți aduc explicații clare și accesibile despre funcționarea sistemelor politice, analizează evenimente de actualitate și dezbat fenomene care ne influențează viața de zi cu zi.&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://recorder.ro/podcast-ce-urmareste-psd-cu-reforma-administratiei/</guid>
       <category>news</category>
+      <category>Politică la minut by Recorder</category>
+      <category>RECORDER VIDEO</category>
+      <category>reforma terotorial-administrativa</category>
       <pubDate>Fri, 27 Nov 2026 17:45:00 +0000</pubDate>
-    <dc:creator>Teodora Munteanu</dc:creator><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/11/politica-la-minut-editia-22.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/11/politica-la-minut-editia-22.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Teodora Munteanu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:15+00:00" source="e5c2fa2f044c0739914179714a182c9a" /><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/11/politica-la-minut-editia-22.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/11/politica-la-minut-editia-22.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>OUTSIDER POLITIC #18. „Sunt mândru că sunt român, dar patriotismul nu înseamnă să vorbești despre asta încontinuu”</title>
       <link>https://recorder.ro/outsider-politic-18-sunt-mandru-ca-sunt-roman-dar-patriotismul-nu-inseamna-sa-vorbesti-despre-asta-incontinuu/</link>
@@ -48,8 +51,10 @@
 &lt;/ol&gt;</content:encoded>
       <guid isPermaLink="false">https://recorder.ro/outsider-politic-18-sunt-mandru-ca-sunt-roman-dar-patriotismul-nu-inseamna-sa-vorbesti-despre-asta-incontinuu/</guid>
       <category>news</category>
+      <category>Interviuri și analize</category>
+      <category>RECORDER VIDEO</category>
       <pubDate>Tue, 01 Dec 2026 08:48:44 +0000</pubDate>
-    <dc:creator>Sebastian Zachmann</dc:creator><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/11/david-popovici-la-outsider-politic.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/11/david-popovici-la-outsider-politic.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Sebastian Zachmann</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:16+00:00" source="e1758777ba4595df00356e6b14a11561" /><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/11/david-popovici-la-outsider-politic.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/11/david-popovici-la-outsider-politic.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Ce ne enervează #68 – Cum a furat Olguța Crăciunul</title>
       <link>https://recorder.ro/ce-ne-enerveaza-68-cum-a-furat-olguta-craciunul/</link>
@@ -58,8 +63,10 @@
 &lt;p class="wp-block-paragraph"&gt;În această ediție, Mihai Radu vă face cunoștință cu România care se prescrie. Momentan, are capitala la Caracal, locul în care fapta pur și simplu nu există. Rămânem în zonă de Crăciun, la Craiova. Acolo, primărița Olguța Vasilescu le arată colegilor din PSD cum se câștigă niște alegeri. Deocamdată, alegerea celui mai frumos târg de Crăciun din Europa. Dar colegii ei din PSD nu rămân datori. Ne arată nouă cum se îngrădește dreptul la informațiile de interes public, dar și cum se omenește clientela de partid. La final, rușii, Nicușor Dan și o surpriză.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://recorder.ro/ce-ne-enerveaza-68-cum-a-furat-olguta-craciunul/</guid>
       <category>news</category>
+      <category>ce ne enervează</category>
+      <category>RECORDER VIDEO</category>
       <pubDate>Fri, 04 Dec 2026 18:29:52 +0000</pubDate>
-    <dc:creator>Claudiu Radu</dc:creator><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Thumb_CNE68-1.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Thumb_CNE68-1.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Claudiu Radu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:16+00:00" source="04e4b17d0937131ec4362a28b144c139" /><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Thumb_CNE68-1.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Thumb_CNE68-1.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>OUTSIDER POLITIC #19. Elena Lasconi: „PSD a cerut șefia SRI ca să mă susțină în turul doi”</title>
       <link>https://recorder.ro/outsider-politic-19-elena-lasconi-psd-a-cerut-sefia-sri-ca-sa-ma-sustina-in-turul-doi/</link>
@@ -82,8 +89,10 @@
 &lt;/ol&gt;</content:encoded>
       <guid isPermaLink="false">https://recorder.ro/outsider-politic-19-elena-lasconi-psd-a-cerut-sefia-sri-ca-sa-ma-sustina-in-turul-doi/</guid>
       <category>news</category>
+      <category>Interviuri și analize</category>
+      <category>RECORDER VIDEO</category>
       <pubDate>Thu, 10 Dec 2026 16:15:07 +0000</pubDate>
-    <dc:creator>Sebastian Zachmann</dc:creator><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/outsider-politic-elena-lasconi.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/outsider-politic-elena-lasconi.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Sebastian Zachmann</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:16+00:00" source="67bdc051c67f202f360c0ad85ffd67e7" /><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/outsider-politic-elena-lasconi.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/outsider-politic-elena-lasconi.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>PODCAST. Mai rezistă democrația în 2027? (2027)</title>
       <link>https://recorder.ro/podcast-mai-rezista-democratia-in-2027/</link>
@@ -96,8 +105,10 @@
 &lt;p class="wp-block-paragraph"&gt;&lt;br/&gt;&lt;em&gt;&lt;a data-id="https://www.youtube.com/watch?v=1Lxh-oi8TE8" data-type="link" href="https://www.youtube.com/watch?v=1Lxh-oi8TE8" rel="noopener noreferrer" target="_blank"&gt;„Politică la minut by Recorder” &lt;/a&gt;e un podcast în care Răzvan Petri și Vlad Adamescu îți aduc explicații clare și accesibile despre funcționarea sistemelor politice, analizează evenimente de actualitate și dezbat fenomene care ne influențează viața de zi cu zi.&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://recorder.ro/podcast-mai-rezista-democratia-in-2027/</guid>
       <category>news</category>
+      <category>Politică la minut by Recorder</category>
+      <category>RECORDER VIDEO</category>
       <pubDate>Fri, 11 Dec 2026 17:50:16 +0000</pubDate>
-    <dc:creator>Teodora Munteanu</dc:creator><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Thumb_24_PLM_2.psd-1.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Thumb_24_PLM_2.psd-1.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Teodora Munteanu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:16+00:00" source="759be03a0b003907d72fbbf4cc1805b7" /><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Thumb_24_PLM_2.psd-1.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Thumb_24_PLM_2.psd-1.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>INVESTIGAȚIE. Cum se fură banii persoanelor cu dizabilități. Cazul Dărăști</title>
       <link>https://recorder.ro/investigatie-cum-se-fura-banii-persoanelor-cu-dizabilitati-cazul-darasti/</link>
@@ -109,8 +120,10 @@
 &lt;p class="wp-block-paragraph"&gt;În timp ce cercul oamenilor din primărie își împarte acești bani, în Dărăști trăiesc persoane care chiar suferă de pe urma unor dizabilități și nu au certificate care să ateste acest lucru. Prin urmare, nu primesc nici indemnizații, nu au nici asistenți personali. Oamenii spun că nu știu pașii legali pe care trebuie să-i urmeze și că primesc promisiunea unui sprijin din partea primăriei doar în timpul campaniilor electorale.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://recorder.ro/investigatie-cum-se-fura-banii-persoanelor-cu-dizabilitati-cazul-darasti/</guid>
       <category>news</category>
+      <category>Investigații</category>
+      <category>RECORDER VIDEO</category>
       <pubDate>Mon, 14 Dec 2026 11:35:53 +0000</pubDate>
-    <dc:creator>Teodora Munteanu</dc:creator><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Main.png" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Main.png" medium="image" type="image/png" /></item>
+    <dc:creator>Teodora Munteanu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:16+00:00" source="933db57beb8c1795fc26c76860b0707a" /><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Main.png" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Main.png" medium="image" type="image/png" /></item>
     <item>
       <title>VIDEO. Un an de la întâlnirea președintelui cu magistrații: „Ne simțim trădați și abandonați”</title>
       <link>https://recorder.ro/video-un-an-de-la-intalnirea-presedintelui-cu-magistratii-ne-simtim-tradati-si-abandonati/</link>
@@ -121,8 +134,13 @@
 &lt;p class="wp-block-paragraph"&gt;Ce a urmat, însă, a fost un an în care Cotroceniul a transmis cu totul altfel de mesaje. Președintele Nicușor Dan nu și-a ținut promisiunea de a iniția un referendum în rândul magistraților și pare că a abandonat orice tentativă de a reforma sistemul. Recorder a stat de vorbă cu o parte dintre magistrații care au participat la consultările cu Președintele României. Am vrut să aflăm, la un an distanță, ce s-a schimbat în sistemul de Justiție. &lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://recorder.ro/video-un-an-de-la-intalnirea-presedintelui-cu-magistratii-ne-simtim-tradati-si-abandonati/</guid>
       <category>news</category>
+      <category>Investigații</category>
+      <category>Investigație</category>
+      <category>justitie capturata</category>
+      <category>Nicușor Dan</category>
+      <category>RECORDER VIDEO</category>
       <pubDate>Wed, 16 Dec 2026 11:18:19 +0000</pubDate>
-    <dc:creator>Andrei Udișteanu</dc:creator><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Magistrati-la-un-an-de-la-intalnirea-cu-Nicusor-Dan.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Magistrati-la-un-an-de-la-intalnirea-cu-Nicusor-Dan.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Andrei Udișteanu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:17+00:00" source="130751ec92338967c42c5e1ce1eb177c" /><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Magistrati-la-un-an-de-la-intalnirea-cu-Nicusor-Dan.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Magistrati-la-un-an-de-la-intalnirea-cu-Nicusor-Dan.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>OUTSIDER POLITIC #20. Andrei Ursu: „Nu e doar Pahonțu. Miza e salvarea întregului sistem”</title>
       <link>https://recorder.ro/outsider-politic-20-andrei-ursu-nu-e-doar-pahontu-miza-e-salvarea-intregului-sistem/</link>
@@ -145,8 +163,10 @@
 &lt;/ol&gt;</content:encoded>
       <guid isPermaLink="false">https://recorder.ro/outsider-politic-20-andrei-ursu-nu-e-doar-pahontu-miza-e-salvarea-intregului-sistem/</guid>
       <category>news</category>
+      <category>Interviuri și analize</category>
+      <category>RECORDER VIDEO</category>
       <pubDate>Thu, 17 Dec 2026 11:44:35 +0000</pubDate>
-    <dc:creator>Sebastian Zachmann</dc:creator><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Outsider-Politic-Andrei-Ursu.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Outsider-Politic-Andrei-Ursu.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Sebastian Zachmann</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:17+00:00" source="1ee580c074aafc9f3c7821059a6a4c5b" /><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Outsider-Politic-Andrei-Ursu.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Outsider-Politic-Andrei-Ursu.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Noi dovezi ale prezenței lui Pahonțu la baricada de la Intercontinental</title>
       <link>https://recorder.ro/noi-dovezi-ale-prezentei-lui-pahontu-la-baricada-de-la-intercontinental/</link>
@@ -197,8 +217,10 @@
 &lt;p class="wp-block-paragraph"&gt;„Nici nu se pune problema că trebuie să dovedim că Pahonțu a bătut sau a tras. Faptul că el a comandat trupe care au făcut aceste lucruri îl face suspect de crime împotriva umanității, fiindcă comandantul este cel care ordonă astfel de infracțiuni. Ajunge să se dovedească că un soldat din subordinea lui a maltratat sau a supus la rele tratamente un demonstrant care se lupta pentru libertate. Înseamnă că a făcut-o la ordin. Niciunul dintre acei soldați nu au acționat de capul lor. Erau acolo la ordin, să reprime. Or, dacă el cade în această zonă de suspiciune, atunci trebuie anchetat“.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://recorder.ro/noi-dovezi-ale-prezentei-lui-pahontu-la-baricada-de-la-intercontinental/</guid>
       <category>news</category>
+      <category>Investigații</category>
+      <category>RECORDER TEXT</category>
       <pubDate>Fri, 18 Dec 2026 11:16:54 +0000</pubDate>
-    <media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Main-Pahontu-Recorder.png" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Main-Pahontu-Recorder.png" medium="image" type="image/png" /><dc:creator>Alexandra Șerban</dc:creator></item>
+    <media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Main-Pahontu-Recorder.png" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Main-Pahontu-Recorder.png" medium="image" type="image/png" /><dc:creator>Alexandra Șerban</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:17+00:00" source="b350eaf7b119b53cab282845e7559e5c" /></item>
     <item>
       <title>Ce ne enervează #69 – Domnu’ Nicu, vedeți că Pahonțu vă minte!</title>
       <link>https://recorder.ro/ce-ne-enerveaza-69-domnu-nicu-vedeti-ca-pahontu-va-minte/</link>
@@ -208,7 +230,9 @@
 &lt;p class="wp-block-paragraph"&gt;Mărturiile din dosarul Revoluției arată că niște oameni îmbrăcați la fel ca Pahonțu împușcau și băteau alți oameni. Dar Pahonțu nu era în această situație, nu-i așa? Nicușor va spune, probabil, că nu am înțeles noi, că era de fapt un concurs întârziat de costume de Halloween. Numai că morții sunt reali, iar ce se întâmplă cu președintele nostru este ireal.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://recorder.ro/ce-ne-enerveaza-69-domnu-nicu-vedeti-ca-pahontu-va-minte/</guid>
       <category>news</category>
+      <category>ce ne enervează</category>
+      <category>RECORDER VIDEO</category>
       <pubDate>Fri, 18 Dec 2026 18:48:51 +0000</pubDate>
-    <dc:creator>Claudiu Radu</dc:creator><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Thumb_CNE69.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Thumb_CNE69.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Claudiu Radu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:18+00:00" source="02ec17b38a46ee15ed5fa697544777bf" /><media:thumbnail url="https://recorder.ro/wp-content/uploads/2026/12/Thumb_CNE69.jpg" /><media:content url="https://recorder.ro/wp-content/uploads/2026/12/Thumb_CNE69.jpg" medium="image" type="image/jpeg" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

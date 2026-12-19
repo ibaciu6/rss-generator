@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:rssgen="https://ibaciu6.github.io/rss-generator/ns/body-cache" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
   <channel>
     <title>mihai vasilescu blog</title>
     <link>https://mihaivasilescublog.ro/</link>
@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>ro</language>
-    <lastBuildDate>Sat, 19 Dec 2026 14:16:51 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 14:16:51 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 15:20:17 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 15:20:17 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Ce mi-a plăcut (săptămâna 527)</title>
@@ -32,8 +32,11 @@
 &lt;p&gt;&lt;iframe allowfullscreen="allowfullscreen" height="476" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-presentation" src="https://www.facebook.com/plugins/video.php?height=476&amp;amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F941302777850790%2F&amp;amp;show_text=false&amp;amp;width=267&amp;amp;t=0" style="border: none;overflow: hidden;" width="267"&gt;&lt;/iframe&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://mihaivasilescublog.ro/2026/12/13/ce-placut-saptamana-527/</guid>
       <category>blogs</category>
+      <category>ce mi-a plăcut</category>
+      <category>articole</category>
+      <category>internet</category>
       <pubDate>Sun, 13 Dec 2026 05:59:50 +0000</pubDate>
-    <dc:creator>Mihai Vasilescu</dc:creator><media:thumbnail url="https://mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_ce_mi-a_placut_1.jpg" /><media:content url="https://mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_ce_mi-a_placut_1.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Mihai Vasilescu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:01+00:00" source="e4d8bc838bbfa781dd78e23ce53a9eaa" /><media:thumbnail url="https://mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_ce_mi-a_placut_1.jpg" /><media:content url="https://mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_ce_mi-a_placut_1.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Stați să vedeți ce va fi de săptămâna viitoare (2026)</title>
       <link>https://mihaivasilescublog.ro/2026/12/14/stati-vedeti-saptamana-viitoare/</link>
@@ -70,8 +73,17 @@
 &lt;p&gt;&lt;a href="https://www.finestore.ro/cmp/santas-list" rel="noopener noreferrer" target="_blank"&gt;&lt;img alt="" class="alignnone wp-image-47917 size-full" data-recalc-dims="1" decoding="async" fetchpriority="high" height="570" sizes="(max-width: 855px) 100vw, 855px" src="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Red_Christmas_FineStore_discount.jpg?resize=855%2C570&amp;amp;ssl=1" srcset="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Red_Christmas_FineStore_discount.jpg?w=855&amp;amp;ssl=1 855w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Red_Christmas_FineStore_discount.jpg?resize=300%2C200&amp;amp;ssl=1 300w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Red_Christmas_FineStore_discount.jpg?resize=768%2C512&amp;amp;ssl=1 768w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Red_Christmas_FineStore_discount.jpg?resize=750%2C500&amp;amp;ssl=1 750w" width="855" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://mihaivasilescublog.ro/2026/12/14/stati-vedeti-saptamana-viitoare/</guid>
       <category>blogs</category>
+      <category>promo</category>
+      <category>campanie</category>
+      <category>discount</category>
+      <category>Finestore</category>
+      <category>preturi</category>
+      <category>produse</category>
+      <category>promoții</category>
+      <category>Red Christmas</category>
+      <category>reduceri</category>
       <pubDate>Mon, 14 Dec 2026 05:59:04 +0000</pubDate>
-    <dc:creator>Mihai Vasilescu</dc:creator><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Red_Christmas_FineStore_discount_1.jpg?fit=855%2C481&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Red_Christmas_FineStore_discount_1.jpg?fit=855%2C481&amp;ssl=1" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Mihai Vasilescu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:02+00:00" source="001b1f4eefa4232f81cec55f2992655c" /><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Red_Christmas_FineStore_discount_1.jpg?fit=855%2C481&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Red_Christmas_FineStore_discount_1.jpg?fit=855%2C481&amp;ssl=1" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Porți parfum sau te dai cu el? (2026)</title>
       <link>https://mihaivasilescublog.ro/2026/12/14/seturi_cadou_femei/</link>
@@ -120,8 +132,15 @@
 &lt;p&gt;&lt;iframe allowfullscreen="allowfullscreen" height="476" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-presentation" src="https://www.facebook.com/plugins/video.php?height=476&amp;amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1190540999986969%2F&amp;amp;show_text=false&amp;amp;width=267&amp;amp;t=0" style="border: none;overflow: hidden;" width="267"&gt;&lt;/iframe&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://mihaivasilescublog.ro/2026/12/14/seturi_cadou_femei/</guid>
       <category>blogs</category>
+      <category>promo</category>
+      <category>barbati</category>
+      <category>cadou</category>
+      <category>emag</category>
+      <category>femei</category>
+      <category>parfum</category>
+      <category>seturi</category>
       <pubDate>Mon, 14 Dec 2026 10:59:00 +0000</pubDate>
-    <dc:creator>Mihai Vasilescu</dc:creator><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_emag_seturi_cadou_femei.jpg?fit=855%2C489&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_emag_seturi_cadou_femei.jpg?fit=855%2C489&amp;ssl=1" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Mihai Vasilescu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:03+00:00" source="5d42afeb3e444897c936e4ad4c1d762e" /><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_emag_seturi_cadou_femei.jpg?fit=855%2C489&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_emag_seturi_cadou_femei.jpg?fit=855%2C489&amp;ssl=1" medium="image" type="image/jpeg" /></item>
     <item>
       <title>De ce-ai face asta, de ce? (2026)</title>
       <link>https://mihaivasilescublog.ro/2026/12/14/face/</link>
@@ -138,8 +157,16 @@
 &lt;p&gt;&lt;iframe allowfullscreen="allowfullscreen" height="315" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-presentation" src="https://www.facebook.com/plugins/video.php?height=315&amp;amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1338167071784154%2F&amp;amp;show_text=false&amp;amp;width=560&amp;amp;t=0" style="border: none;overflow: hidden;" width="560"&gt;&lt;/iframe&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://mihaivasilescublog.ro/2026/12/14/face/</guid>
       <category>blogs</category>
+      <category>din jurul meu</category>
+      <category>galerie</category>
+      <category>masina</category>
+      <category>Momaia</category>
+      <category>oprita</category>
+      <category>pieton</category>
+      <category>plimbă</category>
+      <category>tunel</category>
       <pubDate>Mon, 14 Dec 2026 16:59:52 +0000</pubDate>
-    <dc:creator>Mihai Vasilescu</dc:creator><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/10/mihai_vasilescu_barbat_fata_intrebatoare_nou_1.jpg?fit=855%2C570&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/10/mihai_vasilescu_barbat_fata_intrebatoare_nou_1.jpg?fit=855%2C570&amp;ssl=1" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Mihai Vasilescu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:04+00:00" source="0f58dcb3b7b90562b3e03919bd520dd8" /><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/10/mihai_vasilescu_barbat_fata_intrebatoare_nou_1.jpg?fit=855%2C570&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/10/mihai_vasilescu_barbat_fata_intrebatoare_nou_1.jpg?fit=855%2C570&amp;ssl=1" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Când îți face mă-ta psihanaliză de Crăciun (2026)</title>
       <link>https://mihaivasilescublog.ro/2026/12/15/cand-iti-face-psihanaliza-craciun/</link>
@@ -164,8 +191,14 @@
 &lt;p&gt;&lt;a href="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Craciun_parinti_1.jpg?ssl=1" rel="noopener noreferrer" target="_blank"&gt;&lt;img alt="" class="alignnone wp-image-47864 size-full" data-recalc-dims="1" decoding="async" fetchpriority="high" height="481" sizes="(max-width: 855px) 100vw, 855px" src="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Craciun_parinti_1.jpg?resize=855%2C481&amp;amp;ssl=1" srcset="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Craciun_parinti_1.jpg?w=855&amp;amp;ssl=1 855w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Craciun_parinti_1.jpg?resize=300%2C169&amp;amp;ssl=1 300w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Craciun_parinti_1.jpg?resize=768%2C432&amp;amp;ssl=1 768w" width="855" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://mihaivasilescublog.ro/2026/12/15/cand-iti-face-psihanaliza-craciun/</guid>
       <category>blogs</category>
+      <category>din jurul meu</category>
+      <category>craciun</category>
+      <category>parinti</category>
+      <category>psihanaliza</category>
+      <category>reproșuri</category>
+      <category>vizita</category>
       <pubDate>Tue, 15 Dec 2026 05:59:49 +0000</pubDate>
-    <dc:creator>Mihai Vasilescu</dc:creator><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Craciun_parinti_1.jpg?resize=855%2C481&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Craciun_parinti_1.jpg?resize=855%2C481&amp;ssl=1" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Mihai Vasilescu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:05+00:00" source="18ba8bc88314c4775a5a5d7357d97958" /><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Craciun_parinti_1.jpg?resize=855%2C481&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Craciun_parinti_1.jpg?resize=855%2C481&amp;ssl=1" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Lucruri de făcut măcar o dată în viață (2026)</title>
       <link>https://mihaivasilescublog.ro/2026/12/16/lucruri-de-facut-data-in-viata/</link>
@@ -213,8 +246,16 @@
 &lt;p&gt;&lt;iframe allowfullscreen="allowfullscreen" height="476" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-presentation" src="https://www.facebook.com/plugins/video.php?height=476&amp;amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1204222745625297%2F&amp;amp;show_text=false&amp;amp;width=267&amp;amp;t=0" style="border: none;overflow: hidden;" width="267"&gt;&lt;/iframe&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://mihaivasilescublog.ro/2026/12/16/lucruri-de-facut-data-in-viata/</guid>
       <category>blogs</category>
+      <category>promo</category>
+      <category>Bucuresti</category>
+      <category>cadou</category>
+      <category>complice.ro</category>
+      <category>craciun</category>
+      <category>experienta</category>
+      <category>Ferrari</category>
+      <category>Portofino</category>
       <pubDate>Wed, 16 Dec 2026 05:59:09 +0000</pubDate>
-    <dc:creator>Mihai Vasilescu</dc:creator><media:thumbnail url="https://mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_experienta_Ferrari_1.jpg" /><media:content url="https://mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_experienta_Ferrari_1.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Mihai Vasilescu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:06+00:00" source="6ca275da1213063777c84d516f52566a" /><media:thumbnail url="https://mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_experienta_Ferrari_1.jpg" /><media:content url="https://mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_experienta_Ferrari_1.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Să vă uitați la asta (2026)</title>
       <link>https://mihaivasilescublog.ro/2026/12/16/uitati-68/</link>
@@ -228,8 +269,12 @@
 &lt;p&gt;&lt;iframe allowfullscreen="allowfullscreen" height="315" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-presentation" src="https://www.youtube.com/embed/_U5X38QA3rg?si=bOg-EVTP6n95uRI7" title="YouTube video player" width="560"&gt;&lt;/iframe&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://mihaivasilescublog.ro/2026/12/16/uitati-68/</guid>
       <category>blogs</category>
+      <category>Video</category>
+      <category>A Christmas Love Story</category>
+      <category>spot</category>
+      <category>The National Lottery</category>
       <pubDate>Wed, 16 Dec 2026 16:22:37 +0000</pubDate>
-    <dc:creator>Mihai Vasilescu</dc:creator><media:thumbnail url="https://mihaivasilescublog.ro/wp-content/uploads/2026/12/A_Christmas_Love_Story_The_National_Lottery_1.jpg" /><media:content url="https://mihaivasilescublog.ro/wp-content/uploads/2026/12/A_Christmas_Love_Story_The_National_Lottery_1.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Mihai Vasilescu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:06+00:00" source="a35827b219eed0b08797d8118877b57e" /><media:thumbnail url="https://mihaivasilescublog.ro/wp-content/uploads/2026/12/A_Christmas_Love_Story_The_National_Lottery_1.jpg" /><media:content url="https://mihaivasilescublog.ro/wp-content/uploads/2026/12/A_Christmas_Love_Story_The_National_Lottery_1.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Voi mai plătiți pe undeva cu cash? (2026)</title>
       <link>https://mihaivasilescublog.ro/2026/12/17/platiti-undeva-cash-2/</link>
@@ -255,8 +300,12 @@
 &lt;p&gt;&lt;a href="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_plati_cash_1.jpg?ssl=1" rel="noopener noreferrer" target="_blank"&gt;&lt;img alt="" class="alignnone wp-image-47952 size-full" data-recalc-dims="1" decoding="async" fetchpriority="high" height="570" sizes="(max-width: 855px) 100vw, 855px" src="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_plati_cash_1.jpg?resize=855%2C570&amp;amp;ssl=1" srcset="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_plati_cash_1.jpg?w=855&amp;amp;ssl=1 855w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_plati_cash_1.jpg?resize=300%2C200&amp;amp;ssl=1 300w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_plati_cash_1.jpg?resize=768%2C512&amp;amp;ssl=1 768w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_plati_cash_1.jpg?resize=750%2C500&amp;amp;ssl=1 750w" width="855" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://mihaivasilescublog.ro/2026/12/17/platiti-undeva-cash-2/</guid>
       <category>blogs</category>
+      <category>din jurul meu</category>
+      <category>bani</category>
+      <category>cash</category>
+      <category>plata</category>
       <pubDate>Thu, 17 Dec 2026 05:59:31 +0000</pubDate>
-    <dc:creator>Mihai Vasilescu</dc:creator><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_plati_cash_1.jpg?resize=855%2C570&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_plati_cash_1.jpg?resize=855%2C570&amp;ssl=1" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Mihai Vasilescu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:07+00:00" source="24c37cc328282ee28d5c69c39991e30b" /><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_plati_cash_1.jpg?resize=855%2C570&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_plati_cash_1.jpg?resize=855%2C570&amp;ssl=1" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Nu mai pot cu luna decembrie (2026)</title>
       <link>https://mihaivasilescublog.ro/2026/12/18/luna-decembrie/</link>
@@ -295,8 +344,17 @@
 &lt;p&gt;&lt;a href="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Mos_Craciun_trist.jpg?ssl=1" rel="noopener noreferrer" target="_blank"&gt;&lt;img alt="" class="alignnone wp-image-47955 size-full" data-recalc-dims="1" decoding="async" fetchpriority="high" height="619" sizes="(max-width: 855px) 100vw, 855px" src="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Mos_Craciun_trist.jpg?resize=855%2C619&amp;amp;ssl=1" srcset="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Mos_Craciun_trist.jpg?w=855&amp;amp;ssl=1 855w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Mos_Craciun_trist.jpg?resize=300%2C217&amp;amp;ssl=1 300w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Mos_Craciun_trist.jpg?resize=768%2C556&amp;amp;ssl=1 768w" width="855" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://mihaivasilescublog.ro/2026/12/18/luna-decembrie/</guid>
       <category>blogs</category>
+      <category>din jurul meu</category>
+      <category>colinde</category>
+      <category>comanda</category>
+      <category>Decembrie</category>
+      <category>fericire</category>
+      <category>impusă</category>
+      <category>luna</category>
+      <category>magazine</category>
+      <category>magie</category>
       <pubDate>Fri, 18 Dec 2026 05:59:19 +0000</pubDate>
-    <dc:creator>Mihai Vasilescu</dc:creator><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Mos_Craciun_trist.jpg?resize=855%2C619&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Mos_Craciun_trist.jpg?resize=855%2C619&amp;ssl=1" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Mihai Vasilescu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:09+00:00" source="7d5081a5ca7cd0f95fd9a5cca76fea73" /><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Mos_Craciun_trist.jpg?resize=855%2C619&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_Mos_Craciun_trist.jpg?resize=855%2C619&amp;ssl=1" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Infracțiunea (2026)</title>
       <link>https://mihaivasilescublog.ro/2026/12/19/infractiunea/</link>
@@ -350,8 +408,12 @@
 &lt;p&gt;&lt;a href="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_caine_fura_prajitura_1.jpg?ssl=1" rel="noopener noreferrer" target="_blank"&gt;&lt;img alt="" class="alignnone wp-image-47974 size-full" data-recalc-dims="1" decoding="async" fetchpriority="high" height="569" sizes="(max-width: 855px) 100vw, 855px" src="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_caine_fura_prajitura_1.jpg?resize=855%2C569&amp;amp;ssl=1" srcset="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_caine_fura_prajitura_1.jpg?w=855&amp;amp;ssl=1 855w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_caine_fura_prajitura_1.jpg?resize=300%2C200&amp;amp;ssl=1 300w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_caine_fura_prajitura_1.jpg?resize=768%2C511&amp;amp;ssl=1 768w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_caine_fura_prajitura_1.jpg?resize=750%2C500&amp;amp;ssl=1 750w" width="855" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://mihaivasilescublog.ro/2026/12/19/infractiunea/</guid>
       <category>blogs</category>
+      <category>Iulia</category>
+      <category>caine</category>
+      <category>fura</category>
+      <category>prajitura</category>
       <pubDate>Sat, 19 Dec 2026 05:59:21 +0000</pubDate>
-    <dc:creator>Mihai Vasilescu</dc:creator><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_caine_fura_prajitura_1.jpg?resize=855%2C569&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_caine_fura_prajitura_1.jpg?resize=855%2C569&amp;ssl=1" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Mihai Vasilescu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:10+00:00" source="1ffcbee88837e8043422fb70f9204840" /><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_caine_fura_prajitura_1.jpg?resize=855%2C569&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_caine_fura_prajitura_1.jpg?resize=855%2C569&amp;ssl=1" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Ce e un bărbat fără bormașină? (2026)</title>
       <link>https://mihaivasilescublog.ro/2026/12/19/barbat-fara-bormasina/</link>
@@ -394,7 +456,12 @@
 &lt;p&gt;&lt;a href="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_arnold_bormasina_1.jpg?ssl=1" rel="noopener noreferrer" target="_blank"&gt;&lt;img alt="" class="alignnone wp-image-47977 size-full" data-recalc-dims="1" decoding="async" fetchpriority="high" height="566" sizes="(max-width: 855px) 100vw, 855px" src="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_arnold_bormasina_1.jpg?resize=855%2C566&amp;amp;ssl=1" srcset="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_arnold_bormasina_1.jpg?w=855&amp;amp;ssl=1 855w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_arnold_bormasina_1.jpg?resize=300%2C199&amp;amp;ssl=1 300w, https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_arnold_bormasina_1.jpg?resize=768%2C508&amp;amp;ssl=1 768w" width="855" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://mihaivasilescublog.ro/2026/12/19/barbat-fara-bormasina/</guid>
       <category>blogs</category>
+      <category>Claudiu</category>
+      <category>barbat</category>
+      <category>bormasina</category>
+      <category>cumparat</category>
+      <category>găuri</category>
       <pubDate>Sat, 19 Dec 2026 09:59:01 +0000</pubDate>
-    <dc:creator>Mihai Vasilescu</dc:creator><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_arnold_bormasina_1.jpg?resize=855%2C566&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_arnold_bormasina_1.jpg?resize=855%2C566&amp;ssl=1" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Mihai Vasilescu</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:30:11+00:00" source="0faddd932b9d1babe6fbb7c935ea0358" /><media:thumbnail url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_arnold_bormasina_1.jpg?resize=855%2C566&amp;ssl=1" /><media:content url="https://i0.wp.com/mihaivasilescublog.ro/wp-content/uploads/2026/12/mihai_vasilescu_arnold_bormasina_1.jpg?resize=855%2C566&amp;ssl=1" medium="image" type="image/jpeg" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

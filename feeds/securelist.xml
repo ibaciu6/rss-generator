@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 14:57:24 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 14:57:24 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 15:22:01 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 15:22:01 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Exploits and vulnerabilities in Q3 (2026)</title>
@@ -164,6 +164,16 @@ In Q3 2026, we continued to see a rapid increase in the number of registered vul
 &lt;p&gt;Prioritizing security fixes becomes critical: to mitigate risks, organizations should consider the likelihood that vulnerabilities will be exploited and how the software is actually used in their environment. You can use our &lt;a href="https://www.kaspersky.com/enterprise-security/vulnerability-management?icid=gl_sl_vuln-management-inpost-link_sm-team_62a0555733e1ee2a" rel="noopener noreferrer" target="_blank"&gt;Kaspersky Vulnerability Management&lt;/a&gt; solution for this. It helps prioritize patches and automate installation, and it provides a single vulnerability management cycle across the corporate environment. In addition, endpoint protection remains a key component of organizational security. This includes both preventive measures, such as monitoring the overall state of systems, and reactive measures that enable an effective response to emerging threats. &lt;a href="https://www.kaspersky.com/next?icid=gl_sl_knext-lnk_sm-team_81901ef8adaebd96" rel="noopener noreferrer" target="_blank"&gt;Kaspersky Next&lt;/a&gt; is one of the Kaspersky products that handle these tasks.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://securelist.com/vulnerabilities-and-exploits-in-q3-2026/122124/</guid>
       <category>cyber</category>
+      <category>Vulnerability reports</category>
+      <category>Linux</category>
+      <category>Havoc</category>
+      <category>Sliver</category>
+      <category>AdaptixC2</category>
+      <category>Artificial intelligence</category>
+      <category>CobaltStrike</category>
+      <category>Metasploit</category>
+      <category>Microsoft Exchange</category>
+      <category>Browser</category>
       <pubDate>Tue, 01 Dec 2026 10:00:35 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/11/30112853/exploit-report-q3-2026-featured-image-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/11/30112853/exploit-report-q3-2026-featured-image-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Alexander Kolesnikov</dc:creator></item>
     <item>
@@ -521,6 +531,16 @@ proc.exe -ma 1140 -accepteula c:\windows\tasks\1.dmp&lt;/pre&gt;&lt;p&gt;(In the
 &lt;p&gt;According to &lt;a href="https://jp.security.ntt/insights_resources/tech_blog/102glv5" rel="noopener noreferrer" target="_blank"&gt;research by NTT Security&lt;/a&gt;, the earliest PhantomNet samples were uploaded to VirusTotal as far back as March 2017, and a new version named SManager appeared in December 2020. The name was expected to stick for later versions of this modular backdoor. However, that same December, ESET researchers published &lt;a href="https://www.welivesecurity.com/2020/12/17/operation-signsight-supply-chain-attack-southeast-asia/" rel="noopener noreferrer" target="_blank"&gt;a report&lt;/a&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/</guid>
       <category>cyber</category>
+      <category>GReAT research</category>
+      <category>Malware descriptions</category>
+      <category>HelloNet</category>
+      <category>PhantomNet</category>
+      <category>CoughingDown</category>
+      <category>EagerBee</category>
+      <category>Backdoor</category>
+      <category>Cyber espionage</category>
+      <category>Targeted attacks</category>
+      <category>Cybersecurity</category>
       <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02205342/eagerbee-phantomnet-backdoors-hellonet_securelist-featured_1200x600_x2-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02205342/eagerbee-phantomnet-backdoors-hellonet_securelist-featured_1200x600_x2-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Anton Kargin, Konstantin Isakov</dc:creator></item>
     <item>
@@ -540,6 +560,12 @@ proc.exe -ma 1140 -accepteula c:\windows\tasks\1.dmp&lt;/pre&gt;&lt;p&gt;(In the
 &lt;p&gt;To find more useful statistics, as well as security recommendations for users and for business, &lt;a href="https://lp.kaspersky.com/global/ksb2026/number-of-the-year" rel="noopener noreferrer" target="_blank"&gt;view the full report&lt;/a&gt;.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://securelist.com/kaspersky-security-bulletin-2026-statistics/122209/</guid>
       <category>cyber</category>
+      <category>Kaspersky Security Bulletin</category>
+      <category>Backdoor</category>
+      <category>Malware</category>
+      <category>Malware Statistics</category>
+      <category>Vulnerabilities and exploits</category>
+      <category>Windows malware</category>
       <pubDate>Tue, 08 Dec 2026 07:05:39 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08070222/KSB-2026-statistics-featured-02-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08070222/KSB-2026-statistics-featured-02-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>AMR</dc:creator></item>
     <item>
@@ -656,7 +682,7 @@ AND ((match(DeviceCustomString4,'(?i)(findstr|reg\s+query).*AutoGenKeys') OR mat
 &lt;li&gt;New hosts: out of all the hosts a user logs on to, we track new ones that the user has not logged on to before.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;We searched Windows events with IDs 4624 (successful logon) and 4625 (failed logon). From these events, we selected only network logons, that is, events with a LogonType value of 3 or 10.&lt;/p&gt;
-&lt;div class="post-gallery-wrapper _post _post-4796" data-id="4796"&gt;&lt;div class="post-gallery _link_file"&gt;&lt;div class="post-gallery__item"&gt;&lt;img alt="" class="attachment-large size-large" decoding="async" sizes="auto, (max-width: 709px) 100vw, 709px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png 709w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-243x300.png 243w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-284x350.webp 284w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-227x280.webp 227w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;div class="post-gallery__item"&gt;&lt;img alt="Sample Windows events with IDs 4624 and 4625" class="attachment-large size-large" decoding="async" sizes="auto, (max-width: 419px) 100vw, 419px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png 419w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-237x300.png 237w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-277x350.webp 277w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-221x280.webp 221w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="post-gallery-wrapper _post _post-9373" data-id="9373"&gt;&lt;div class="post-gallery _link_file"&gt;&lt;div class="post-gallery__item"&gt;&lt;img alt="" class="attachment-large size-large" decoding="async" sizes="auto, (max-width: 709px) 100vw, 709px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png 709w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-243x300.png 243w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-284x350.webp 284w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-227x280.webp 227w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;div class="post-gallery__item"&gt;&lt;img alt="Sample Windows events with IDs 4624 and 4625" class="attachment-large size-large" decoding="async" sizes="auto, (max-width: 419px) 100vw, 419px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png 419w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-237x300.png 237w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-277x350.webp 277w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-221x280.webp 221w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Sample Windows events with IDs 4624 and 4625&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Key fields for detection:&lt;/p&gt;
 &lt;ul&gt;
@@ -792,6 +818,15 @@ As a result, potential anomalies may be missed, so we don’t include the new va
 &lt;p&gt;As the work went on, we realized that how well the SOC and Data Science teams work together has a direct impact on the results of the experiment. Sharing feedback and looking for ways to optimize together are mutually beneficial ways to collaborate. When we build shared processes across teams and understand how each team works, we get better results and find original solutions. This helps us improve the quality of our products.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://securelist.com/ml-algorithm-for-detecting-lateral-movement/122219/</guid>
       <category>cyber</category>
+      <category>Research</category>
+      <category>Security technologies</category>
+      <category>Security technology</category>
+      <category>Infrastructure</category>
+      <category>Machine learning</category>
+      <category>Researchers tools</category>
+      <category>Cybersecurity</category>
+      <category>Incident response</category>
+      <category>SOC</category>
       <pubDate>Fri, 11 Dec 2026 10:00:07 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/10123440/lateral-movement-with-ml-featured-image-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/10123440/lateral-movement-with-ml-featured-image-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Dmitry Anikin, Denis Kulik, Kaspersky Security Services</dc:creator></item>
     <item>
@@ -1005,6 +1040,16 @@ The practical takeaway is simple: any field where a customer can supply a URL is
 &lt;p&gt;All these attack scenarios follow the same logic: Customer-defined settings trigger a particular service function, which in turn engages a provider-controlled component. Using the privileges the platform has granted it, this component acts beyond the original isolation boundary.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280/</guid>
       <category>cyber</category>
+      <category>Security technologies</category>
+      <category>Publications</category>
+      <category>Cloud Computing</category>
+      <category>SSRF</category>
+      <category>IDOR</category>
+      <category>Glance</category>
+      <category>GKE Autopilot</category>
+      <category>Azurescape</category>
+      <category>OpenStack</category>
+      <category>Microsoft Azure</category>
       <pubDate>Mon, 14 Dec 2026 10:00:49 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/11144001/cloud2-trust-boundary_securelist-featured_1200x600-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/11144001/cloud2-trust-boundary_securelist-featured_1200x600-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Matvey Bukhtoyarov, Kaspersky Security Services</dc:creator></item>
     <item>
@@ -1220,6 +1265,16 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
 &lt;/strong&gt;&lt;a href="https://opentip.kaspersky.com/https%3A%2F%2Fgitee.com%2Fstandar%2Fplug-in-2%2Fraw%2Fmaster%2FQQGame.exe/?utm_source=SL&amp;amp;utm_medium=SL&amp;amp;utm_campaign=SL&amp;amp;icid=gl_sl_opentip-lnk_sm-team_dc6980ac7199a9c7" rel="noopener noreferrer" target="_blank"&gt;hxxps://gitee[.]com/standar/plug-in-2/raw/master/QQGame[.]exe&lt;/a&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://securelist.com/tr/valleyrat-targets-belarus/122281/</guid>
       <category>cyber</category>
+      <category>Malware Technologies</category>
+      <category>Instant Messengers</category>
+      <category>Targeted attacks</category>
+      <category>Malware Descriptions</category>
+      <category>Malware</category>
+      <category>APT</category>
+      <category>Trojan</category>
+      <category>RAT Trojan</category>
+      <category>Backdoor</category>
+      <category>Telegram</category>
       <pubDate>Tue, 15 Dec 2026 08:48:06 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15054631/silver-fox_securelist-featured_1200x600-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15054631/silver-fox_securelist-featured_1200x600-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Kaspersky</dc:creator></item>
     <item>
@@ -1389,6 +1444,16 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
 &lt;a href="https://opentip.kaspersky.com/46D511A60A1877E1A26684338CF6A3D1/results/?icid=gl_sl_post-opentip_sm-team_ee7deaf238c55b5b&amp;amp;utm_source=SL&amp;amp;utm_medium=SL&amp;amp;utm_campaign=SL" rel="noopener noreferrer" target="_blank"&gt;46D511A60A1877E1A26684338CF6A3D1&lt;/a&gt; https[:]//pastebin.com/raw/sVvZph7V&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://securelist.com/python-pickle-exploitation/122317/</guid>
       <category>cyber</category>
+      <category>Malware descriptions</category>
+      <category>Security technologies</category>
+      <category>Microsoft Windows</category>
+      <category>PyTorch</category>
+      <category>Reverse shells</category>
+      <category>safetensors</category>
+      <category>JSON</category>
+      <category>PyInstaller</category>
+      <category>pickle</category>
+      <category>LLM</category>
       <pubDate>Wed, 16 Dec 2026 08:00:30 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15205720/pickles1_securelist-featured_1200x600-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15205720/pickles1_securelist-featured_1200x600-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Ilya Martynov</dc:creator></item>
     <item>
@@ -1478,6 +1543,15 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
 &lt;p&gt;For more information on industrial threats, see &lt;a href="https://ics-cert.kaspersky.com/publications/reports/2026/12/01/threat-landscape-for-industrial-automation-systems-q3-2026/" rel="noopener noreferrer" target="_blank"&gt;the full version of the report.&lt;/a&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://securelist.com/industrial-threat-report-q3-2026/122383/</guid>
       <category>cyber</category>
+      <category>Industrial threats</category>
+      <category>Malware Statistics</category>
+      <category>Industrial control systems</category>
+      <category>Ransomware</category>
+      <category>Spyware</category>
+      <category>Phishing</category>
+      <category>Worm</category>
+      <category>Miner</category>
+      <category>Virus</category>
       <pubDate>Thu, 17 Dec 2026 14:28:47 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17101704/industrial-threat-report_3_securelist-featured_1200x600_x2-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17101704/industrial-threat-report_3_securelist-featured_1200x600_x2-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Kaspersky ICS CERT</dc:creator></item>
     <item>
@@ -1681,6 +1755,16 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
 &lt;div class="wp-caption aligncenter" id="attachment_122417" style="width: 1555px;"&gt;&lt;a class="magnificImage" href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17161648/new-rekoobe-variant-linux-backdoorEN21.png"&gt;&lt;img alt="unshare() and mount() calls" aria-describedby="caption-attachment-122417" class="size-full wp-image-122417" decoding="async" sizes="auto, (max-width: 1545px) 100vw, 1545px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17161648/new-rekoobe-variant-linux-backdoorEN21.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17161648/new-rekoobe-variant-linux-backdoorEN21.png 1545w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17161648/new-rekoobe-variant-linux-backdoorEN21-300x155.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17161648/new-rekoobe-variant-linux-backdoorEN21-1024x528.png 1024w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17161648/new-rekoobe-variant-linux-backdoorEN21-768x396.png 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17161648/new-rekoobe-variant-linux-backdoorEN21-1536x792.png 1536w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17161648/new-rekoobe-variant-linux-backdoorEN21-678x350.webp 678w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17161648/new-rekoobe-variant-linux-backdoorEN21-740x382.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17161648/new-rekoobe-variant-linux-backdoorEN21-543x280.webp 543w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17161648/new-rekoobe-variant-linux-backdoorEN21-800x413.webp 800w" title="new-rekoobe-variant-linux-backdoorEN21" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;</content:encoded>
       <guid isPermaLink="false">https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/</guid>
       <category>cyber</category>
+      <category>SOC, TI and IR posts</category>
+      <category>Malware descriptions</category>
+      <category>Malware Technologies</category>
+      <category>Linux</category>
+      <category>Data Encryption</category>
+      <category>Malware</category>
+      <category>Backdoor</category>
+      <category>Data theft</category>
+      <category>Reverse engineering</category>
+      <category>YARA</category>
       <pubDate>Fri, 18 Dec 2026 08:00:20 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18070803/rekoobe-featured-image-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18070803/rekoobe-featured-image-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Souza, Kaspersky Security Services</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
