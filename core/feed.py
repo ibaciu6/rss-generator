@@ -15,7 +15,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-from bs4 import BeautifulSoup, CData, Comment, Doctype, ProcessingInstruction
+from bs4 import (
+    BeautifulSoup,
+    CData,
+    Comment,
+    Doctype,
+    NavigableString,
+    ProcessingInstruction,
+)
 from feedgen.feed import FeedGenerator
 
 from core.first_seen import FirstSeenStore
@@ -433,6 +440,327 @@ def _style_allowed(value: str) -> bool:
     )
 
 
+# --- bare CSS text ----------------------------------------------------------
+# Some upstream feeds ship stylesheet text with no <style> element around
+# it: Malwarebytes' Kadence blocks arrive as bare rules
+# (``.kadence-column... > .kt-inside-inner-col{padding-top:20px;...}
+# @media ...{...}``) at the top of content:encoded, so the drop-tag pass
+# never sees them and the CSS renders as article text in every reader.
+# The cleaner therefore also drops bare CSS-rule runs from text nodes
+# (never inside <pre>/<code>, where CSS is legitimately quoted), and the
+# trigger scan mirrors it so clean HTML still passes byte for byte.
+# A run must look unmistakably like a stylesheet -- adjacent rules with
+# class/id/at-rule selectors and known-property declarations -- so prose
+# that merely mentions a rule inline is left alone.
+
+_CSS_KNOWN_PROPS = _SANITISE_STYLE_PROPS | frozenset(
+    {
+        "align-content", "align-items", "align-self", "animation",
+        "animation-delay", "animation-direction", "animation-duration",
+        "animation-fill-mode", "animation-iteration-count",
+        "animation-name", "animation-timing-function", "appearance",
+        "backdrop-filter", "background-attachment", "background-clip",
+        "background-image", "background-origin", "background-position",
+        "background-repeat", "background-size", "border-bottom-color",
+        "border-bottom-left-radius", "border-bottom-right-radius",
+        "border-bottom-style", "border-bottom-width", "border-image",
+        "border-left-color", "border-left-style", "border-left-width",
+        "border-right-color", "border-right-style", "border-right-width",
+        "border-spacing", "border-top-color", "border-top-left-radius",
+        "border-top-right-radius", "border-top-style", "border-top-width",
+        "bottom", "box-shadow", "box-sizing", "caption-side", "clip",
+        "clip-path", "column-count", "column-gap", "column-rule",
+        "column-width", "columns", "content", "counter-increment",
+        "counter-reset", "cursor", "empty-cells", "filter", "flex",
+        "flex-direction", "flex-flow", "flex-grow", "flex-shrink",
+        "flex-wrap", "font", "font-display", "font-kerning",
+        "font-stretch", "gap", "grid", "grid-area", "grid-auto-flow",
+        "grid-column", "grid-column-end", "grid-column-start", "grid-gap",
+        "grid-row", "grid-row-end", "grid-row-start", "grid-template",
+        "grid-template-areas", "grid-template-columns",
+        "grid-template-rows", "hyphens", "inset", "isolation",
+        "justify-content", "justify-items", "justify-self", "left",
+        "mask", "max-block-size", "min-block-size", "mix-blend-mode",
+        "object-position", "opacity", "order", "outline", "outline-color",
+        "outline-offset", "outline-style", "outline-width", "overflow-x",
+        "overflow-y", "overscroll-behavior", "perspective",
+        "place-content", "place-items", "pointer-events", "position",
+        "quotes", "resize", "right", "row-gap", "scroll-behavior",
+        "src", "table-layout", "text-indent", "text-overflow",
+        "text-rendering", "top", "touch-action", "transform",
+        "transform-origin", "transition", "transition-delay",
+        "transition-duration", "transition-property",
+        "transition-timing-function", "unicode-range", "user-select",
+        "visibility", "will-change", "word-spacing", "writing-mode",
+        "z-index", "zoom",
+    }
+)
+_CSS_VENDOR_PREFIX_RE = re.compile(r"^-(?:webkit|moz|ms|o)-")
+_CSS_DECL_RE = re.compile(r"^(--[\w-]+|-?[a-z][a-z-]*)\s*:\s*\S", re.IGNORECASE)
+_CSS_AT_RULE_RE = re.compile(
+    r"@(media|supports|font-face|keyframes|-webkit-keyframes|page|layer|"
+    r"container|scope|charset|import|namespace)\b",
+    re.IGNORECASE,
+)
+_CSS_NESTED_AT_RULES = frozenset(
+    {"media", "supports", "layer", "container", "scope",
+     "keyframes", "-webkit-keyframes"}
+)
+# One compound selector: optional element/universal/keyframe step, then
+# class/id/attribute/pseudo suffixes. A full selector is compounds joined
+# by combinators or commas.
+_CSS_COMPOUND_RE = re.compile(
+    r"(?:\*|[a-zA-Z][\w-]*|\d+(?:\.\d+)?%)?"
+    r"(?:[.#]-?[a-zA-Z_][\w-]*|\[[^\[\]]+\]|::?[a-zA-Z][-\w]*(?:\([^()]*\))?)*"
+)
+_CSS_SELECTOR_RE = re.compile(
+    r"^\s*" + _CSS_COMPOUND_RE.pattern +
+    r"(?:\s*[>+~]\s*|\s+|,\s*)" + _CSS_COMPOUND_RE.pattern +
+    r"(?:(?:\s*[>+~]\s*|\s+|,\s*)" + _CSS_COMPOUND_RE.pattern + r")*\s*$"
+)
+_CSS_SINGLE_SELECTOR_RE = re.compile(
+    r"^\s*" + _CSS_COMPOUND_RE.pattern + r"\s*$"
+)
+_CSS_CLASS_ID_RE = re.compile(r"[.#]-?[a-zA-Z_][\w-]*|\[[^\[\]]+\]|::?[a-zA-Z]")
+_CSS_CANDIDATE_RE = re.compile(r"[.#@*:[]|[a-zA-Z]")
+# Element names a leaked stylesheet may select. Anything else leading a
+# compound (``Use .foo {...}``, ``for errors, and .bar {...}``) is prose
+# that happens to contain braces, not a selector.
+_CSS_ELEMENTS = frozenset(
+    {
+        "a", "abbr", "address", "article", "aside", "audio", "b", "bdi",
+        "bdo", "blockquote", "body", "button", "canvas", "caption",
+        "cite", "code", "col", "colgroup", "data", "dd", "del",
+        "details", "dfn", "dialog", "div", "dl", "dt", "em",
+        "fieldset", "figcaption", "figure", "footer", "form", "from",
+        "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr",
+        "html", "i", "iframe", "img", "input", "ins", "kbd", "label",
+        "legend", "li", "main", "mark", "menu", "meter", "nav", "ol",
+        "optgroup", "option", "output", "p", "picture", "pre",
+        "progress", "q", "s", "samp", "search", "section", "select",
+        "small", "span", "strong", "sub", "summary", "sup", "svg",
+        "table", "tbody", "td", "template", "textarea", "tfoot", "th",
+        "thead", "time", "to", "tr", "u", "ul", "var", "video", "wbr",
+    }
+)
+
+
+def _css_selector_ok(prelude: str) -> bool:
+    if not (
+        _CSS_SELECTOR_RE.match(prelude)
+        or _CSS_SINGLE_SELECTOR_RE.match(prelude)
+    ):
+        return False
+    compounds = re.split(r"\s*[>+~]\s*|\s+|,\s*", prelude.strip())
+    if not compounds or any(not compound for compound in compounds):
+        return False
+    for compound in compounds:
+        element = re.match(r"[a-zA-Z][\w-]*", compound)
+        if element and not (
+            element.group(0) in _CSS_ELEMENTS or "-" in element.group(0)
+        ):
+            return False
+    return True
+
+
+def _css_block_end(text: str, open_brace: int) -> int | None:
+    """Index just past the ``}`` matching ``text[open_brace]``, or None."""
+    depth = 0
+    quote = ""
+    i = open_brace
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == quote and text[i - 1] != "\\":
+                quote = ""
+        elif ch in "\"'":
+            quote = ch
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    return None
+
+
+def _css_declarations_ok(block: str) -> bool:
+    """True when ``block`` is a declaration list of known CSS properties."""
+    parts: list[str] = []
+    depth = 0
+    quote = ""
+    start = 0
+    for i, ch in enumerate(block):
+        if quote:
+            if ch == quote and block[i - 1] != "\\":
+                quote = ""
+        elif ch in "\"'":
+            quote = ch
+        elif ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        elif ch == ";" and depth == 0:
+            parts.append(block[start:i])
+            start = i + 1
+    parts.append(block[start:])
+    declarations = [part.strip() for part in parts if part.strip()]
+    if not declarations:
+        return False
+    for decl in declarations:
+        match = _CSS_DECL_RE.match(decl)
+        if not match or "{" in decl or "}" in decl:
+            return False
+        prop = _CSS_VENDOR_PREFIX_RE.sub("", match.group(1).lower())
+        if not prop.startswith("--") and prop not in _CSS_KNOWN_PROPS:
+            return False
+    return True
+
+
+def _parse_css_rule(text: str, pos: int) -> tuple[int, bool] | None:
+    """Parse one CSS rule at ``pos``; return (end, is_at_rule) or None."""
+    brace = text.find("{", pos, pos + 400)
+    semi = text.find(";", pos, pos + 400)
+    at_match = _CSS_AT_RULE_RE.match(text, pos)
+    if at_match and at_match.group(1).lower() in (
+        "charset", "import", "namespace",
+    ):
+        # Statement at-rules: ``@import url(...);`` with no block.
+        if semi != -1 and (brace == -1 or semi < brace):
+            return semi + 1, True
+        return None
+    if brace == -1 or (semi != -1 and semi < brace):
+        return None
+    prelude = text[pos:brace]
+    if "<" in prelude or "!" in prelude or "?" in prelude:
+        return None
+    end = _css_block_end(text, brace)
+    if end is None:
+        return None
+    block = text[brace + 1:end - 1]
+    if at_match:
+        if at_match.group(1).lower() in _CSS_NESTED_AT_RULES:
+            # The block must itself be a run of rules, covering it all.
+            inner = _css_rule_run(block, 0)
+            if inner is None or block[inner[0]:].strip():
+                return None
+        elif not _css_declarations_ok(block):
+            return None
+        return end, True
+    if not _css_selector_ok(prelude):
+        return None
+    if not _css_declarations_ok(block):
+        return None
+    return end, False
+
+
+def _css_rule_run(text: str, pos: int) -> tuple[int, int, bool] | None:
+    """Parse adjacent rules from ``pos``.
+
+    Returns (end, rule_count, has_at_rule), or None when no rule parses.
+    Rules may be separated only by whitespace/comments -- that adjacency
+    is the stylesheet-leak signature; prose between rules ends the run.
+    """
+    end = pos
+    count = 0
+    has_at = False
+    while True:
+        probe = end
+        while probe < len(text):
+            if text[probe].isspace():
+                probe += 1
+            elif text.startswith("/*", probe):
+                close = text.find("*/", probe + 2)
+                if close == -1:
+                    return (end, count, has_at) if count else None
+                probe = close + 2
+            else:
+                break
+        parsed = _parse_css_rule(text, probe) if probe < len(text) else None
+        if parsed is None:
+            break
+        end, is_at = parsed
+        count += 1
+        has_at = has_at or is_at
+    if not count:
+        return None
+    return end, count, has_at
+
+
+def _bare_css_spans(text: str) -> list[tuple[int, int]]:
+    """Spans of ``text`` that are leaked bare CSS, safe to delete.
+
+    A run is deleted when it is unmistakably a stylesheet: the whole
+    text node, a run of adjacent rules, an at-rule block, or a long
+    rule opening the node. A single short rule mentioned in prose
+    (``use .foo { color: red; } here``) is kept.
+    """
+    if "{" not in text and "@import" not in text and "@charset" not in text:
+        return []
+    spans: list[tuple[int, int]] = []
+    pos = 0
+    while pos < len(text):
+        candidate = _CSS_CANDIDATE_RE.search(text, pos)
+        if candidate is None:
+            break
+        start = candidate.start()
+        # A candidate glued to a preceding word character is mid-word
+        # prose (``example.com``), not a selector start.
+        if start > 0 and (text[start - 1].isalnum() or text[start - 1] in "_-"):
+            pos = start + 1
+            continue
+        if "{" not in text[start:start + 400] and not text.startswith(
+            ("@import", "@charset", "@namespace"), start
+        ):
+            pos = start + 1
+            continue
+        run = _css_rule_run(text, start)
+        if run is None:
+            pos = start + 1
+            continue
+        end, count, has_at = run
+        at_start = not text[:start].strip()
+        whole_node = at_start and not text[end:].strip()
+        run_text = text[start:end]
+        strong = (
+            whole_node
+            or count >= 2
+            or has_at
+            or (at_start and len(run_text) >= 80)
+            or len(run_text) >= 160
+        )
+        # Adjacent prose words before a lone element selector make it a
+        # sentence fragment, not a leak: require a class/id/at signal
+        # unless the run already qualified on count/whole-node grounds.
+        if strong and not (whole_node or count >= 2 or has_at):
+            strong = bool(_CSS_CLASS_ID_RE.search(run_text))
+        if strong:
+            spans.append((start, end))
+            pos = end
+        else:
+            pos = end
+    return spans
+
+
+def _strip_bare_css(text: str) -> str:
+    """``text`` with leaked bare-CSS runs removed."""
+    spans = _bare_css_spans(text)
+    if not spans:
+        return text
+    pieces: list[str] = []
+    cursor = 0
+    for start, end in spans:
+        pieces.append(text[cursor:start])
+        cursor = end
+    pieces.append(text[cursor:])
+    cleaned = "".join(pieces)
+    # Removing a leading run leaves its separating whitespace behind.
+    if spans and spans[0][0] == len(text) - len(text.lstrip()):
+        cleaned = cleaned.lstrip()
+    return cleaned
+
+
 # --- trigger scan -----------------------------------------------------------
 # The scan mirrors the cleaner's allowlist exactly -- every tag, attribute
 # and attribute value the cleaner would remove or rewrite triggers the full
@@ -488,15 +816,39 @@ class _SanitiseTriggerScan(HTMLParser):
     dropped whole by the cleaner.
     """
 
+    _VOID_TAGS = frozenset(
+        {"area", "base", "br", "col", "embed", "hr", "img", "input",
+         "link", "meta", "param", "source", "track", "wbr"}
+    )
+
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.dirty = False
+        self._stack: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list) -> None:
         self._check(tag, attrs)
+        if tag.lower() not in self._VOID_TAGS:
+            self._stack.append(tag.lower())
 
     def handle_startendtag(self, tag: str, attrs: list) -> None:
         self._check(tag, attrs)
+
+    def handle_endtag(self, tag: str) -> None:
+        name = tag.lower()
+        if name in self._stack:
+            while self._stack and self._stack.pop() != name:
+                pass
+
+    def handle_data(self, data: str) -> None:
+        # Bare leaked CSS (see _bare_css_spans): the cleaner drops it
+        # from text nodes, so the scan must trigger on it -- except
+        # inside <pre>/<code>, where quoted CSS is legitimate content
+        # the cleaner keeps.
+        if self.dirty or "pre" in self._stack or "code" in self._stack:
+            return
+        if _bare_css_spans(data):
+            self.dirty = True
 
     def handle_comment(self, data: str) -> None:
         self.dirty = True  # the cleaner drops comments; scan must agree
@@ -729,6 +1081,23 @@ def sanitise_article_html(html: str) -> str:
             tag["sandbox"] = _IFRAME_SANDBOX
             if tag.get("referrerpolicy") not in _IFRAME_REFERRER_POLICIES:
                 tag["referrerpolicy"] = "strict-origin-when-cross-origin"
+
+    # Bare leaked CSS: stylesheet text that arrived with no <style>
+    # element around it (Kadence blocks in Malwarebytes' feed). Drop it
+    # from text nodes; <pre>/<code> quote CSS legitimately and keep it.
+    for node in list(soup.find_all(string=True)):
+        if not isinstance(node, NavigableString) or isinstance(
+            node, (Comment, CData, Doctype, ProcessingInstruction)
+        ):
+            continue
+        if node.find_parent(["pre", "code"]) is not None:
+            continue
+        cleaned_text = _strip_bare_css(str(node))
+        if cleaned_text != str(node):
+            if cleaned_text:
+                node.replace_with(NavigableString(cleaned_text))
+            else:
+                node.extract()
 
     return strip_xml_illegal_chars(str(soup))
 

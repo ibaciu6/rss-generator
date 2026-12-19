@@ -1,3 +1,15 @@
+# [2026-12-19] - Bare CSS leak fix
+
+- **Leaked stylesheet text is dropped from article bodies.** Some
+  upstream feeds (Malwarebytes' Kadence blocks) ship CSS rules as bare
+  text with no `<style>` element around them, so they rendered as
+  article text at the top of every item -- in Inoreader too, and in
+  the plain-text description. `sanitise_article_html` now drops bare
+  CSS-rule runs (adjacent selector/@media rules with known-property
+  declarations) from text nodes; the trigger scan mirrors it, so clean
+  HTML still passes byte for byte, and CSS quoted inside
+  `<pre>`/`<code>` or mentioned in prose is kept.
+
 # [2026-12-19] - Player sandbox regression fix
 
 - **Removed the player iframe `sandbox` attribute** added in Phase D:
