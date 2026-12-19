@@ -31,7 +31,12 @@ regression from ``feeds/feed-stats.json`` (body-median collapse, author or
 image coverage drop vs the previous run) opens/updates the issue.
 Staleness (newest item older than ``--stale-days``) is reported in the
 summary only: quiet-but-healthy feeds legitimately go weeks between items,
-and a permanently-open issue would mask new failures.
+and a permanently-open issue would mask new failures. Two exceptions:
+``stale-critical`` (newest item > 30d, from feed-stats) DOES open the
+issue -- a month of silence needs a human decision -- while
+``omission-risk`` (at cap with a <24h window) stays summary-only as a
+standing reminder. When ``RSS_HEARTBEAT_URL`` is set, the summary command
+also sends the dead-man's-switch ping (scripts/heartbeat.py).
 """
 
 from __future__ import annotations
@@ -52,6 +57,9 @@ ISSUE_TITLE = "Feed health: failures need attention"
 PLAYER_KEY_PLACEHOLDER = "__PLAYER_TMDB_API_KEY__"
 DEFAULT_STALE_DAYS = 14
 _MAX_LISTED = 25
+# Quality-alert kinds that never open the issue on their own. Everything
+# else (body-collapse, author/img drop/loss, stale-critical) does.
+SUMMARY_ONLY_ALERT_KINDS = frozenset({"stale", "omission-risk"})
 
 
 @dataclass
@@ -80,7 +88,7 @@ class FeedHealth:
     def needs_issue(self) -> bool:
         if self.failed or self.missing or self.invalid:
             return True
-        if any(alert.get("kind") != "stale" for alert in self.quality_alerts):
+        if any(alert.get("kind") not in SUMMARY_ONLY_ALERT_KINDS for alert in self.quality_alerts):
             return True
         return any(
             outcome not in ("", "success", "skipped")
@@ -97,7 +105,7 @@ class FeedHealth:
         lines += [
             f"quality: {alert['file']}:{alert.get('kind')}"
             for alert in self.quality_alerts
-            if alert.get("kind") != "stale"
+            if alert.get("kind") not in SUMMARY_ONLY_ALERT_KINDS
         ]
         for label, outcome in (
             ("generate", self.generate_outcome),
@@ -208,6 +216,8 @@ def _read_quality_stats(
     totals = {
         "fetch_attempts": 0, "reused": 0, "syndicated_skipped": 0,
         "refresh_ttl": 0, "refresh_changed": 0, "refresh_short": 0,
+        "wp_rest_attempts": 0, "wp_rest_success": 0,
+        "tmdb_calls": 0, "tmdb_429": 0, "tmdb_miss": 0,
     }
     for filename in sorted(feeds):
         entry = feeds[filename]
@@ -322,7 +332,7 @@ def render_health_markdown(health: FeedHealth, *, heading: str) -> str:
         f"| Invalid XML (quarantined) | {len(health.invalid)} |",
         f"| Stale (newest item > {health.stale_days}d) | {len(health.stale)} |",
         f"| Quality regressions (vs previous run) | "
-        f"{sum(1 for a in health.quality_alerts if a.get('kind') != 'stale')} |",
+        f"{sum(1 for a in health.quality_alerts if a.get('kind') not in SUMMARY_ONLY_ALERT_KINDS)} |",
         "",
     ]
     if health.fetch_totals:
@@ -334,6 +344,14 @@ def render_health_markdown(health: FeedHealth, *, heading: str) -> str:
             f" | refreshes (ttl/changed/short): {totals.get('refresh_ttl', 0)}"
             f"/{totals.get('refresh_changed', 0)}/{totals.get('refresh_short', 0)}"
         )
+        if totals.get("wp_rest_attempts") or totals.get("tmdb_calls"):
+            lines.append(
+                f"- WP REST bodies: {totals.get('wp_rest_success', 0)}"
+                f"/{totals.get('wp_rest_attempts', 0)} attempts"
+                f" | TMDb calls: {totals.get('tmdb_calls', 0)}"
+                f" (429s: {totals.get('tmdb_429', 0)},"
+                f" unmatched items: {totals.get('tmdb_miss', 0)})"
+            )
     if health.generate_outcome:
         lines.append(f"- Generate step outcome: `{health.generate_outcome}`")
     if health.fix_outcome:
@@ -361,12 +379,24 @@ def render_health_markdown(health: FeedHealth, *, heading: str) -> str:
             ),
             "",
         ]
-    regressions = [a for a in health.quality_alerts if a.get("kind") != "stale"]
+    regressions = [
+        a for a in health.quality_alerts
+        if a.get("kind") not in SUMMARY_ONLY_ALERT_KINDS
+    ]
     if regressions:
         lines += [
             "### Quality regressions (vs previous run)",
             *_bullets(
                 [f"{a['file']}: {a.get('kind')} -- {a.get('detail')}" for a in regressions]
+            ),
+            "",
+        ]
+    omission = [a for a in health.quality_alerts if a.get("kind") == "omission-risk"]
+    if omission:
+        lines += [
+            "### Omission-risk windows (summary only, no issue)",
+            *_bullets(
+                [f"{a['file']}: {a.get('detail')}" for a in omission]
             ),
             "",
         ]
@@ -509,6 +539,20 @@ def _cmd_summary(args: argparse.Namespace) -> int:
         print(f"::warning::Failed feed: {line}")
     for name in health.missing:
         print(f"::warning::Configured feed missing: {name}")
+    # Dead-man's switch: this step runs at the end of the publish job,
+    # so a ping here means generation ran and published. A generation
+    # crash pings /fail explicitly; a schedule that stops firing pings
+    # nothing, which is what the monitor alerts on. No-op (and no
+    # network) until RSS_HEARTBEAT_URL is passed through from a secret.
+    try:
+        from scripts.heartbeat import ping as _heartbeat_ping
+    except ImportError:  # direct script execution without the package
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from scripts.heartbeat import ping as _heartbeat_ping
+    _heartbeat_ping(
+        "fail" if health.generate_outcome not in ("", "success", "skipped")
+        else "success"
+    )
     return 0
 
 

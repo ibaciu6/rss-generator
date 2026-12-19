@@ -991,7 +991,17 @@ async def enrich_article_feed(
         # the article page. Published in feed-stats.json so the SSR/
         # unified-fetcher A/B is visible per feed in CI.
         "fetch_playwright": 0,
+        # WP REST provenance with miss reasons: success alone cannot
+        # distinguish "REST never attempted" from "attempted and the
+        # payload never parsed" -- and success counts only bodies that
+        # survive the publish gate below, not raw parses.
+        "wp_rest_attempts": 0,
         "wp_rest_success": 0,
+        "wp_rest_miss_no_url": 0,
+        "wp_rest_miss_fetch": 0,
+        "wp_rest_miss_parse": 0,
+        "wp_rest_miss_short": 0,
+        "wp_rest_miss_gate": 0,
         # Why bodies refreshed this run (generation stamps the reason):
         # ttl expiry vs source change vs short-stub short TTL.
         "refresh_ttl": 0,
@@ -1132,16 +1142,27 @@ async def enrich_article_feed(
         html: str | None = None
         article_html: str | None = None
         rest_featured: str | None = None
+        from_rest = False
         if config.body_source == "wp-rest":
+            stats["wp_rest_attempts"] += 1
             rest_url = _wp_rest_url(origin, url)
-            if rest_url:
+            if not rest_url:
+                stats["wp_rest_miss_no_url"] += 1
+            else:
                 payload = await fetch_one(
                     rest_url, referer=origin, allow_playwright=False
                 )
-                parsed = parse_wp_rest_body(payload, url) if payload else None
-                if parsed and visible_text_length(parsed[0]) >= MIN_BODY_TEXT:
-                    article_html, rest_featured = parsed
-                    stats["wp_rest_success"] += 1
+                if not payload:
+                    stats["wp_rest_miss_fetch"] += 1
+                else:
+                    parsed = parse_wp_rest_body(payload, url)
+                    if not parsed:
+                        stats["wp_rest_miss_parse"] += 1
+                    elif visible_text_length(parsed[0]) < MIN_BODY_TEXT:
+                        stats["wp_rest_miss_short"] += 1
+                    else:
+                        article_html, rest_featured = parsed
+                        from_rest = True
         if article_html is None:
             html = await fetch_one(url, referer=origin)
             if not html:
@@ -1315,6 +1336,11 @@ async def enrich_article_feed(
             # carried through untouched.
             _set_stamp(item, "cached", fetched=datetime.now(UTC))
             stats["enriched"] += 1
+            if from_rest:
+                # Counted here, after the gate: a REST body that parsed
+                # but cleaned down to chrome never published, and
+                # counting it as success hid exactly that failure.
+                stats["wp_rest_success"] += 1
             changed = True
         else:
             # Nothing usable came back. Leave the feed's own description alone -
@@ -1325,6 +1351,8 @@ async def enrich_article_feed(
             # carried refresh body is the exception: it is a full article,
             # so it stays and does not count as kept excerpt.
             stats["skipped"] += 1
+            if from_rest:
+                stats["wp_rest_miss_gate"] += 1
             if _keep_carried_body(item, stats):
                 changed = True
             else:

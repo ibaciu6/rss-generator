@@ -979,7 +979,10 @@ sites:
     category: economy
     kind: article
     language: ro
-    max_items: 20
+    # 30, not 20: measured 2026-12-19, 20 items spanned ~53h; schedule
+    # gaps reach ~22h, so the wider cap (if the source feed offers the
+    # items) keeps >3 days of window. See docs/operations.md omission audit.
+    max_items: 30
     # Article pages 403 the CI address (bot wall, measured 2026-12-17);
     # keep the site excerpt instead of fetching. Bypassed automatically
     # when RSS_GENERATOR_PROXY_URL is set.

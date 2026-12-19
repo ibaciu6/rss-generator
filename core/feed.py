@@ -18,6 +18,7 @@ from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup, CData, Comment, Doctype, ProcessingInstruction
 from feedgen.feed import FeedGenerator
 
+from core.first_seen import FirstSeenStore
 from core.logging_utils import get_logger
 from scraper.parser import ParsedItem
 
@@ -1391,6 +1392,7 @@ def generate_rss(
     pub_date_policy: str = "source",
     body_mode: str | None = None,
     poster_width: int = POSTER_IMG_WIDTH,
+    first_seen: FirstSeenStore | None = None,
 ) -> None:
     """
     Generate RSS 2.0 feed into `feeds/`.
@@ -1429,6 +1431,13 @@ def generate_rss(
     """
     output_path.parent.mkdir(parents=True, exist_ok=True)
     generated_at = _now_utc()
+    # First-seen tombstones (core/first_seen.py): the previous feed file
+    # only remembers items it still contains, so an item that fell out
+    # and returned was re-stamped "now". The engine passes one shared
+    # store per run and saves it once; a direct caller gets a store
+    # loaded from (and saved back to) the output directory.
+    own_store = first_seen is None
+    store = first_seen or FirstSeenStore.load(output_path.parent)
     # Every scraped string is stripped of XML-illegal characters on the way
     # in; write_feed_tree strips again and validates before replacing the
     # previous file, so no single missed field can publish invalid XML.
@@ -1556,14 +1565,33 @@ def generate_rss(
         # item to that future date forever.
         if previous is not None and previous > generated_at:
             previous = None
+        # Tombstone: the item may have aged out of the previous file and
+        # come back; its original first-seen stamp still applies.
+        tombstone = store.lookup(output_path.name, item_guid, absolute_link)
+        if tombstone is not None and tombstone > generated_at:
+            tombstone = None
+        known = min(
+            (stamp for stamp in (previous, tombstone) if stamp is not None),
+            default=None,
+        )
         if pub_date_policy == "first-seen":
-            published_at = previous or generated_at
+            published_at = known or generated_at
             if scraped is not None:
                 release_dates[item_guid] = scraped.date().isoformat()
+            store.record(
+                output_path.name, [item_guid, absolute_link],
+                published_at, now=generated_at,
+            )
         elif scraped is not None and scraped <= generated_at:
             published_at = scraped
         else:
-            published_at = previous or generated_at
+            # Dateless (or future-dated) source item: pubDate is a
+            # first-seen stamp, so it gets tombstone treatment too.
+            published_at = known or generated_at
+            store.record(
+                output_path.name, [item_guid, absolute_link],
+                published_at, now=generated_at,
+            )
         fe.pubDate(published_at)
         fe.updated(published_at)
         seen_categories: set[str] = set()
@@ -1584,6 +1612,18 @@ def generate_rss(
         authors=authors,
         body_stamps=body_stamps,
     )
+    if own_store:
+        # Best-effort: a store write failure must not fail a feed that
+        # already published; the previous-file lookup still covers the
+        # next run.
+        try:
+            store.save(now=generated_at)
+        except OSError as exc:
+            logger.warning(
+                "feed.first_seen_save_failed",
+                feed=output_path.name,
+                error=str(exc)[:160],
+            )
 
 
 def is_failure_feed_title(title: str | None) -> bool:
