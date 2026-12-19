@@ -1,3 +1,14 @@
+# [2026-12-19] - Player sandbox regression fix
+
+- **Removed the player iframe `sandbox` attribute** added in Phase D:
+  multiple media servers detect sandboxing and refuse playback
+  ("please disable sandbox"). Restored the pre-Phase-D iframe
+  (allowfullscreen, playback permissions, referrer policy); registry
+  changes stay. Regression test asserts no `sandbox` on the iframe.
+- **"Open in new window" button** beside the server picker: always
+  visible once an embed loads, href tracks the current server/title,
+  `target="_blank" rel="noopener noreferrer"`.
+
 # [2026-12-19] - Phase D features (full-review fixes)
 
 Feed quality first (the reader is a fallback; Inoreader is primary):
@@ -10,8 +21,9 @@ Feed quality first (the reader is a fallback; Inoreader is primary):
   phantom `tt<tmdb>` links. An explicit per-feed `player_servers` list
   rides in the Play URL as `servers=a,b,c` and the page offers exactly
   those; `[]` disables Play even with explicit `content_modules`.
-  Player iframe is sandboxed (no popups/top-navigation), a hung load
-  surfaces a fallback after 15s, and the chosen server is remembered.
+  A hung load surfaces a fallback after 15s, and the chosen server is
+  remembered. (The sandboxed iframe shipped here was reverted the same
+  day: servers refuse sandboxed playback.)
 - **FeedBurner -> origin** for torrentfreak, printesa-urbana, hoinaru,
   nwradu, razvanbb (GUID == link, origin link shapes measured
   identical 2026-12-19, FeedBurner kept as fallback). manafu stays on

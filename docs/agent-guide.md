@@ -1244,8 +1244,9 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   no longer publish per-server anchors: the page's catalogue is generated from
   the Python registry, it builds every embed URL in the browser and renders one
   button per server (the feed's explicit `servers=` list when present, else
-  `PLAYER_DEFAULT_SERVERS`). The iframe is sandboxed (scripts + own origin +
-  forms + presentation; no popups/top-navigation), a load that never finishes
+  `PLAYER_DEFAULT_SERVERS`). The iframe must NOT be sandboxed — several
+  servers detect it and refuse playback ("please disable sandbox",
+  2026-12-19). A load that never finishes
   surfaces a fallback after 15s, and the chosen server is remembered. The `play` module is on by default for every streaming
   section the index publishes — `movies`, `episodes`, `series`, `torrents` and
   the `releases` alias — and off for article feeds. The Python per-server
