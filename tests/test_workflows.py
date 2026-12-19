@@ -42,19 +42,37 @@ def test_all_workflows_least_privilege_top_level():
 
 
 def test_action_versions_aligned():
-    versions = {}
+    """One version per shared action, whether tag- or SHA-pinned.
+
+    The workflow patch SHA-pins every action with a `# vX.Y.Z`
+    comment (Dependabot maintains both); before it lands the refs
+    are major tags. Either way every use of an action must agree,
+    and a SHA pin without its version comment is unreviewable.
+    """
+    import re
+
+    expected = {"checkout": "v6", "setup-python": "v7", "cache": "v6"}
+    seen: dict[str, set[str]] = {}
     for path in sorted(WORKFLOWS.glob("*.yml")):
         for line in path.read_text(encoding="utf-8").splitlines():
             stripped = line.strip()
-            if stripped.startswith("uses: actions/checkout@"):
-                versions.setdefault("checkout", set()).add(stripped.rsplit("@", 1)[1])
-            if stripped.startswith("uses: actions/setup-python@"):
-                versions.setdefault("setup-python", set()).add(stripped.rsplit("@", 1)[1])
-            if stripped.startswith("uses: actions/cache@"):
-                versions.setdefault("cache", set()).add(stripped.rsplit("@", 1)[1])
-    assert versions["checkout"] == {"v6"}
-    assert versions["setup-python"] == {"v7"}
-    assert versions["cache"] == {"v6"}
+            match = re.match(
+                r"uses: actions/(checkout|setup-python|cache)@"
+                r"(\S+)(?:\s+#\s*(v\d+\.\d+\.\d+))?$",
+                stripped,
+            )
+            if not match:
+                continue
+            action, ref, comment = match.groups()
+            if re.fullmatch(r"[0-9a-f]{40}", ref):
+                assert comment, f"{path.name}: SHA pin without version comment"
+                version = comment.split(".")[0]
+            else:
+                version = ref
+            seen.setdefault(action, set()).add(version)
+    for action, major in expected.items():
+        assert seen[action] == {major}, (action, seen[action])
+
 
 
 def test_tests_workflow_gates_pull_requests_and_pushes():

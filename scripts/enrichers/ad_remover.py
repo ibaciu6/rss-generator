@@ -15,9 +15,17 @@ DEFAULT_AD_SELECTORS = [
     ".ad-wrapper",
     ".advertisement",
     ".advertisement-placeholder",
-    "[id*='ad-']",
+    # Token-boundary ad- matching: the old [class*='ad-'] substring
+    # also matched read-more, download-*, head-* -- real content
+    # classes deleted as if they were ads. ad- must start the class
+    # attribute, follow a space (next class token), or sit between
+    # hyphens (sidebar-ad-1).
+    "[id^='ad-']",
+    "[id*='-ad-']",
     "[id*='advert']",
-    "[class*='ad-']",
+    "[class^='ad-']",
+    "[class*=' ad-']",
+    "[class*='-ad-']",
     "[class*='advert']",
 
     # Sidebar content (often contains ads)
@@ -307,13 +315,14 @@ def _candidate_yield(el: Tag) -> int:
 
 
 # Generic article containers, tried when a site declares no selector --
-# and, since Phase 3, when its declared selector has rotted and
-# matches nothing at all. Before that, a rotted selector fell back to
-# cleaning the whole page, which is how the original chrome defect
-# returned silently after a redesign. A selector that still matches
-# is trusted however short the post: schneier's short posts are real
-# articles whose comments outweigh them in #content, and the
-# enricher's MIN_BODY_TEXT gate already decides publish-vs-excerpt.
+# and when its declared selector has rotted: matching nothing, or
+# matching only a shell (see extract_main_content). Before that, a
+# rotted selector fell back to cleaning the whole page, which is how
+# the original chrome defect returned silently after a redesign. A
+# declared match with real prose is trusted however short the post:
+# schneier's short posts are real articles whose comments outweigh
+# them in #content, and the enricher's MIN_BODY_TEXT gate already
+# decides publish-vs-excerpt.
 GENERIC_ARTICLE_SELECTORS = [
     "article",
     ".article-content",
@@ -332,6 +341,14 @@ GENERIC_ARTICLE_SELECTORS = [
     ".article",
     "[itemprop='articleBody']",
 ]
+
+# A declared-selector match yielding less prose than this is a shell,
+# not a short post (the enricher's publish gate is 200 chars).
+_SHELL_YIELD = 120
+# The generic ladder must yield at least this much before it may
+# override a declared shell match.
+_GENERIC_MIN_YIELD = 500
+
 
 def _best_candidate(soup, selectors) -> tuple[int, int, Tag] | None:
     """The candidate that holds the prose, ranked by yield.
@@ -390,10 +407,30 @@ def extract_main_content(
     soup = BeautifulSoup(html, "html.parser")
 
     best = _best_candidate(soup, article_selectors or GENERIC_ARTICLE_SELECTORS)
-    if article_selectors and best is None:
+    if article_selectors and (best is None or best[0] < _SHELL_YIELD):
         # The declared selector rotted (site redesign): generic ladder
-        # instead of cleaning the whole page.
-        best = _best_candidate(soup, GENERIC_ARTICLE_SELECTORS)
+        # instead of cleaning the whole page. "Rotted" includes
+        # matching only a shell -- a nav/breadcrumb stub with a few
+        # dozen characters -- which used to win over the real article
+        # because the fallback only fired on zero matches. A declared
+        # match with real prose is still trusted however short the
+        # post (schneier): the generic winner must clear a real-body
+        # bar and dwarf the shell before it replaces it.
+        generic = _best_candidate(soup, GENERIC_ARTICLE_SELECTORS)
+        if generic is not None and (
+            best is None
+            or (
+                generic[0] >= _GENERIC_MIN_YIELD
+                and generic[0] > best[0] * 4
+                # Not an ancestor/descendant of the declared match:
+                # a generic wrapper around a short declared post is
+                # the schneier case (comments outweigh the article),
+                # not a rotted selector.
+                and generic[2] not in best[2].parents
+                and best[2] not in generic[2].parents
+            )
+        ):
+            best = generic
 
     if best is not None:
         content = best[2]

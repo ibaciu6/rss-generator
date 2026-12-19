@@ -108,9 +108,33 @@ const ADAPTER = {
       (i.guid || i.link || i.title) === (item.guid || item.link || item.title));
     return hit ? hit.desc_html : '';
   },
+  /* Promise-cached and bounded: expanded layout used to fetch and
+     DOM-parse the same feed XML once per row concurrently, and the
+     cache then retained every feed's bodies for the page's life.
+     In-flight requests dedupe on _xmlPromises; settled feeds live in
+     an 8-entry LRU. A failed fetch clears its promise so a retry
+     (Refresh, reopening) can succeed. */
   _xmlCache: {},
+  _xmlPromises: {},
+  clearBodyCache() { this._xmlCache = {}; this._xmlPromises = {}; },
   async _feedXml(file) {
-    if (this._xmlCache[file]) return this._xmlCache[file];
+    const hit = this._xmlCache[file];
+    if (hit) {
+      delete this._xmlCache[file];
+      this._xmlCache[file] = hit;
+      return hit;
+    }
+    if (!this._xmlPromises[file]) {
+      this._xmlPromises[file] = this._fetchFeedXml(file)
+        .finally(() => { delete this._xmlPromises[file]; });
+    }
+    const feed = await this._xmlPromises[file];
+    this._xmlCache[file] = feed;
+    const keys = Object.keys(this._xmlCache);
+    while (keys.length > 8) delete this._xmlCache[keys.shift()];
+    return feed;
+  },
+  async _fetchFeedXml(file) {
     const r = await fetch(RAW_FEED_BASE + encodeURIComponent(file), { cache: 'no-store' });
     if (!r.ok) throw new Error('feed ' + file + ' failed (HTTP ' + r.status + ')');
     const doc = new DOMParser().parseFromString(await r.text(), 'application/xml');
@@ -144,7 +168,6 @@ const ADAPTER = {
         'http://purl.org/dc/elements/1.1/', 'creator')[0];
       const bodyText = plainText(desc);
       feed.items.push({
-        id: file + '::' + guid,
         title: text(item, 'title'),
         link: text(item, 'link'),
         date: raw ? stamp(raw) : '',
@@ -154,7 +177,6 @@ const ADAPTER = {
         snippet: (summary && !summary.includes('<') ? summary : bodyText).slice(0, 320),
         thumb: /^https?:\/\//i.test(thumbUrl) ? thumbUrl : thumbOf(desc),
         words: bodyText ? bodyText.split(/\s+/).length : 0,
-        tags: boldLabels(desc),
       });
     }
     feed.items.sort((a, b) => {
@@ -164,7 +186,6 @@ const ADAPTER = {
       return new Date(b.date) - new Date(a.date);
     });
     feed.item_count = feed.items.length;
-    this._xmlCache[file] = feed;
     return feed;
   },
 };
@@ -189,7 +210,7 @@ function stamp(raw) {
          ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
 }
 
-/* Same two helpers as the Python side (plain_text / extract_tags), so a
+/* Same helper as the Python side (plain_text), so a
    search hit matches what the local reader would have found. */
 function plainText(html) {
   // A <template> parses inertly: article HTML is untrusted, and assigning it
@@ -213,16 +234,7 @@ function thumbOf(html) {
   }
   return '';
 }
-function boldLabels(html) {
-  const out = [];
-  const re = /<b[^>]*>([\\s\\S]*?)<\\/b>/gi;
-  let m;
-  while ((m = re.exec(html)) !== null) {
-    const label = plainText(m[1]);
-    if (label && out.indexOf(label) < 0) out.push(label);
-  }
-  return out;
-}"""
+"""
 
 
 def swap_adapter(page: str, adapter: str) -> str:
@@ -385,8 +397,12 @@ def write_meta_files(feeds_dir: Path = FEEDS_DIR) -> int:
         meta = {
             **{k: feed[k] for k in ("file", "name", "folder", "title", "link",
                                      "description", "item_count")},
+            # No bodies, and no `id`/`tags`: the page keys state on
+            # guid and never rendered tags, and the two fields were
+            # ~33% of the metadata payload Newsfeed downloads.
             "items": [
-                {k: v for k, v in item.items() if k != "desc_html"}
+                {k: v for k, v in item.items()
+                 if k not in ("desc_html", "id", "tags")}
                 for item in feed["items"]
             ],
         }

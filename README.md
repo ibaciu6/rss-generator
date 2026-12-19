@@ -42,7 +42,7 @@ Recent additions: **CinemaCity** (Movies, English, native RSS). Earlier addition
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.txt
 
 # Install Playwright browser
 python -m playwright install chromium
@@ -261,9 +261,11 @@ Enable **Settings → Actions → General → Workflow permissions: Read and wri
 [`.github/workflows/lint.yml`](.github/workflows/lint.yml) runs [`ruff`](https://docs.astral.sh/ruff/) on every PR and push to `main`. Rules are configured in `pyproject.toml` (`[tool.ruff]`); run locally with:
 
 ```bash
-pip install ruff
+pip install --require-hashes -r requirements-lint.txt
 ruff check .
 ```
+
+Ruff is pinned exactly (`requirements-lint.in`); bump it deliberately, not by whatever PyPI serves that day.
 
 ---
 

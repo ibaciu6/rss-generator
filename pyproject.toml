@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Config-driven RSS & Atom generator"
 readme = "README.md"
 requires-python = ">=3.11"
+# Dependencies live in requirements.in (runtime) / requirements-dev.in,
+# compiled to hashed locks; see docs/development.md "Dependencies".
 dependencies = []
 authors = [{ name = "Ionut Baciu", email = "6958764+ibaciu6@users.noreply.github.com" }]
 
@@ -20,3 +22,12 @@ testpaths = ["tests"]
 pythonpath = ["."]
 asyncio_default_fixture_loop_scope = "function"
 
+
+[tool.coverage.run]
+# Report-only baseline (tests.yml uploads coverage.xml; no fail-under
+# gate until the baseline has been watched for a while).
+source = ["core", "scraper", "scripts"]
+
+[tool.coverage.report]
+show_missing = false
+skip_covered = true

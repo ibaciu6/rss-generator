@@ -5,7 +5,7 @@ import random
 import re
 import xml.etree.ElementTree as ET
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -378,13 +378,20 @@ class GenerationEngine:
             items = await self._extract_items(site, fetcher)
             items = self._drop_future_items(items, site)
             items = self._deduplicate_items(items)
+            # Filter BEFORE truncating: filtered items used to occupy
+            # max_items slots (and detail fetches) and then vanish,
+            # shrinking the published feed below the cap for no reason.
+            items = self._filter_items(items, site)
+            if not (site.detail_title_selector or site.detail_description_selector):
+                # No detail pass will fill these in; they cannot publish.
+                items = [item for item in items if item.title and item.link]
             if site.max_items:
                 items = items[: site.max_items]
 
             if site.detail_title_selector or site.detail_description_selector:
                 items = await self._enrich_items(site, items, fetcher)
-
-            items = self._filter_items(items, site)
+                # Detail titles can newly match a filter; re-check.
+                items = self._filter_items(items, site)
 
             items = [item for item in items if item.title and item.link]
             if not items:
@@ -959,16 +966,11 @@ class GenerationEngine:
                     error=str(exc),
                 )
 
+            # replace(), not a rebuilt ParsedItem: rebuilding silently
+            # dropped author/categories when those fields were added,
+            # and would drop the next field the same way.
             enriched_items.append(
-                ParsedItem(
-                    title=title,
-                    link=item.link,
-                    description=description,
-                    pub_date=item.pub_date,
-                    categories=item.categories,
-                    author=item.author,
-                    guid=item.guid,
-                )
+                replace(item, title=title, description=description)
             )
 
         return enriched_items

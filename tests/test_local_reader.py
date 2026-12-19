@@ -889,7 +889,7 @@ class TestPhase1Shell:
         assert "h(fmeta.name)" in lr.HTML_PAGE
         assert "h(fmeta.file)" not in lr.HTML_PAGE
 
-    def test_item_metadata_author_thumb_words_id(self, tmp_path):
+    def test_item_metadata_author_thumb_words(self, tmp_path):
         path = tmp_path / "a.xml"
         path.write_text(
             '<?xml version="1.0"?><rss version="2.0" '
@@ -903,7 +903,9 @@ class TestPhase1Shell:
             encoding="utf-8",
         )
         item = lr.parse_feed(path)["items"][0]
-        assert item["id"] == "a.xml::g1"
+        # No `id`/`tags`: unused by the page, ~33% of metadata bytes.
+        assert "id" not in item and "tags" not in item
+        assert item["guid"] == "g1"
         assert item["author"] == "Ana"
         assert item["thumb"] == "https://example.com/pic.jpg"
         assert item["words"] == 3

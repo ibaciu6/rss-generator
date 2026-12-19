@@ -288,6 +288,107 @@ class SiteConfig:
 
     def __post_init__(self):
         """Validate configuration after initialization."""
+        # Bool fields must be bools. YAML parses unquoted true/false
+        # to bool, but a quoted "false" is a string -- and bool("false")
+        # is True, so `enabled: "false"` used to ENABLE the feed.
+        for bool_field in (
+            "enabled",
+            "allow_empty_title",
+            "exclude_future_items",
+            "excerpt_only",
+            "keep_titles",
+        ):
+            value = getattr(self, bool_field)
+            if not isinstance(value, bool):
+                raise ValueError(
+                    f"{self.name}: {bool_field} must be true or false, "
+                    f"got {value!r} ({type(value).__name__})"
+                )
+        # Numeric fields must be real ints (bool is an int subclass;
+        # pages: true is a typo, not 1).
+        for int_field in ("pages", "min_items"):
+            value = getattr(self, int_field)
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise ValueError(
+                    f"{self.name}: {int_field} must be an integer, got {value!r}"
+                )
+        if self.max_items is not None and (
+            isinstance(self.max_items, bool) or not isinstance(self.max_items, int)
+        ):
+            raise ValueError(
+                f"{self.name}: max_items must be an integer, got {self.max_items!r}"
+            )
+        if self.min_items < 0:
+            raise ValueError(f"{self.name}: min_items cannot be negative")
+        if (
+            self.max_items is not None
+            and self.min_items
+            and self.min_items > self.max_items
+        ):
+            raise ValueError(
+                f"{self.name}: min_items ({self.min_items}) exceeds "
+                f"max_items ({self.max_items}); the feed could never publish"
+            )
+        # Inert combinations: config that can never take effect is a
+        # typo the author believes is working. Refuse it at load.
+        if self.blocked_categories and not self.category_selector:
+            raise ValueError(
+                f"{self.name}: blocked_categories has no effect without "
+                "category_selector (nothing extracts the categories)"
+            )
+        if self.api_key_param != "api_key" and not self.api_key_env:
+            raise ValueError(
+                f"{self.name}: api_key_param has no effect without api_key_env"
+            )
+        json_fields = (
+            self.json_title_field,
+            self.json_link_field,
+            self.json_poster_field,
+            self.json_date_field,
+            self.json_name_field,
+            self.json_air_date_field,
+            self.json_link_base,
+        )
+        if any(json_fields) and not self.json_item_path and not self.json_parser:
+            raise ValueError(
+                f"{self.name}: json_*_field settings have no effect without "
+                "json_item_path or json_parser"
+            )
+        if self.body_source is not None and self.resolved_body == "syndicated":
+            raise ValueError(
+                f"{self.name}: body_source has no effect with body: syndicated "
+                "(the source feed already carries the full text; nothing "
+                "is fetched)"
+            )
+        overlap = {h.lower() for h in self.allowed_final_hosts} & {
+            h.lower() for h in self.blocked_final_hosts
+        }
+        if overlap:
+            raise ValueError(
+                f"{self.name}: host(s) {sorted(overlap)} are both allowed "
+                "and blocked final hosts"
+            )
+        for pattern in self.title_filter_patterns:
+            try:
+                re.compile(pattern)
+            except re.error as exc:
+                raise ValueError(
+                    f"{self.name}: invalid title_filter_patterns regex "
+                    f"{pattern!r}: {exc}"
+                ) from exc
+        for fallback in self.fallback_urls:
+            if not fallback.startswith(("http://", "https://")):
+                raise ValueError(
+                    f"{self.name}: fallback_url must start with http:// or "
+                    f"https://, got {fallback!r}"
+                )
+        if self.source_url and not self.source_url.startswith(
+            ("http://", "https://")
+        ):
+            raise ValueError(
+                f"{self.name}: source_url must start with http:// or "
+                f"https://, got {self.source_url!r}"
+            )
         # Validate required fields are not empty
         if not self.name.strip():
             raise ValueError("Site name cannot be empty")
@@ -655,7 +756,7 @@ def load_config(path: Path) -> Config:
                 required_content_marker_groups=_parse_marker_groups(cfg),
                 blocked_final_hosts=[str(host) for host in cfg.get("blocked_final_hosts", [])],
                 allowed_final_hosts=[str(host) for host in cfg.get("allowed_final_hosts", [])],
-                allow_empty_title=bool(cfg.get("allow_empty_title", False)),
+                allow_empty_title=cfg.get("allow_empty_title", False),
                 title_transform=cfg.get("title_transform"),
                 detail_method=cfg.get("detail_method"),
                 fetch=cfg.get("fetch"),
@@ -663,7 +764,7 @@ def load_config(path: Path) -> Config:
                 detail_title_selector=cfg.get("detail_title_selector"),
                 detail_description_selector=cfg.get("detail_description_selector"),
                 max_items=cfg.get("max_items"),
-                exclude_future_items=bool(cfg.get("exclude_future_items", False)),
+                exclude_future_items=cfg.get("exclude_future_items", False),
                 playwright_wait_selector=cfg.get("playwright_wait_selector"),
                 playwright_scroll_to=cfg.get("playwright_scroll_to"),
                 playwright_wait_until=cfg.get("playwright_wait_until", "load"),
@@ -686,11 +787,11 @@ def load_config(path: Path) -> Config:
                 blocked_categories=[
                     str(c) for c in cfg.get("blocked_categories", [])
                 ],
-                pages=int(cfg.get("pages", 1)),
-                enabled=bool(cfg.get("enabled", True)),
+                pages=cfg.get("pages", 1),
+                enabled=cfg.get("enabled", True),
                 enhance_mode=cfg.get("enhance_mode"),
                 body=cfg.get("body"),
-                excerpt_only=bool(cfg.get("excerpt_only", False)),
+                excerpt_only=cfg.get("excerpt_only", False),
                 detail_article_selector=cfg.get("detail_article_selector"),
                 ad_selectors=[str(s) for s in cfg.get("ad_selectors", [
                     ".ad", ".ad-container", ".advertisement", "#sidebar", ".sidebar",
@@ -700,8 +801,8 @@ def load_config(path: Path) -> Config:
                 player_servers=_parse_player_servers(cfg.get("player_servers")),
                 content_modules=_parse_content_modules(cfg.get("content_modules")),
                 postprocess=_parse_postprocess(cfg.get("postprocess")),
-                keep_titles=bool(cfg.get("keep_titles", False)),
-                min_items=int(cfg.get("min_items", 0) or 0),
+                keep_titles=cfg.get("keep_titles", False),
+                min_items=cfg.get("min_items", 0) or 0,
             )
         if site.feed_file in feed_files:
             raise ValueError(f"Duplicate feed_file in configuration: {site.feed_file}")

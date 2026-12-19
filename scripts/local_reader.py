@@ -229,9 +229,6 @@ def parse_feed(path: Path, *, with_items: bool = True) -> dict:
                     thumb = candidate
             items.append(
                 {
-                    # Stable across hourly regeneration: the read/starred
-                    # state key, and the groundwork for Phase 2 state.
-                    "id": f"{path.name}::{guid}",
                     "title": _txt("title"),
                     "link": _txt("link"),
                     "date": _feed_date(_txt("pubDate")),
@@ -242,7 +239,6 @@ def parse_feed(path: Path, *, with_items: bool = True) -> dict:
                     "snippet": snippet[:320],
                     "thumb": thumb or extract_thumb(desc),
                     "words": len(text.split()),
-                    "tags": extract_tags(desc),
                 }
             )
     except Exception:
@@ -261,14 +257,6 @@ def parse_feed(path: Path, *, with_items: bool = True) -> dict:
     }
 
 
-def extract_tags(desc_html: str) -> list[str]:
-    """Pull visible <b>-bold link labels (e.g. 'Trailer', 'IMDb') like Inoreader's short-links row."""
-    tags = []
-    for match in re.findall(r"<b[^>]*>(.*?)</b>", desc_html, re.S | re.I):
-        label = html.unescape(re.sub(r"<[^>]+>", "", match)).strip()
-        if label and label not in tags:
-            tags.append(label)
-    return tags
 
 
 def extract_thumb(desc_html: str) -> str:
@@ -1060,7 +1048,7 @@ __THEME_PICKER_CSS__
 const STATE = {
   toc: null, mode: 'unread', query: '', current: null, section: 'newsfeed', folder: null, navGen: 0,
   feeds: {}, art: {}, open: null, limit: 200, unreadOnly: false,
-  entriesByKey: {},
+  entriesByKey: {}, bodyPromises: {}, feedPromises: {},
   layout: 'magazine', density: 'comfort', sort: 'newest', group: 'none',
 };
 const SECTIONS = [
@@ -1069,6 +1057,17 @@ const SECTIONS = [
   { id: 'starred', label: 'Starred', icon: '★' },
 ];
 const KEY = 'localreader.read.';
+const COLLAPSED_KEY = 'localreader.collapsedFolders';
+function collapsedFolders() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(COLLAPSED_KEY) || '[]');
+    return new Set(Array.isArray(raw) ? raw.filter(x => typeof x === 'string') : []);
+  } catch (e) { return new Set(); }
+}
+const COLLAPSED = collapsedFolders();
+function saveCollapsed() {
+  try { localStorage.setItem(COLLAPSED_KEY, JSON.stringify([...COLLAPSED])); } catch (e) {}
+}
 
 /* ADAPTER:BEGIN */
 
@@ -1101,10 +1100,40 @@ const ADAPTER = {
     if (!r.ok) throw new Error('feed ' + file + ' failed');
     return r.json();
   },
+  /* Full feeds (with bodies) are promise-cached: expanded layout asks
+     for many bodies from the same feed at once, and without the
+     in-flight promise each one refetched and reparsed the whole feed.
+     Bounded LRU (8 feeds): bodies are the largest thing the page
+     holds, and retaining every feed forever is a slow leak. */
+  _fullCache: {},
+  _fullPromises: {},
+  clearBodyCache() { this._fullCache = {}; this._fullPromises = {}; },
+  async _full(file) {
+    const hit = this._fullCache[file];
+    if (hit) {
+      delete this._fullCache[file];
+      this._fullCache[file] = hit;
+      return hit;
+    }
+    if (!this._fullPromises[file]) {
+      this._fullPromises[file] = (async () => {
+        const r = await fetch('api?feed=' + encodeURIComponent(file));
+        if (!r.ok) throw new Error('feed ' + file + ' failed');
+        return r.json();
+      })();
+    }
+    try {
+      const full = await this._fullPromises[file];
+      this._fullCache[file] = full;
+      const keys = Object.keys(this._fullCache);
+      while (keys.length > 8) delete this._fullCache[keys.shift()];
+      return full;
+    } finally {
+      delete this._fullPromises[file];
+    }
+  },
   async body(file, item) {
-    const r = await fetch('api?feed=' + encodeURIComponent(file));
-    if (!r.ok) throw new Error('feed ' + file + ' failed');
-    const full = await r.json();
+    const full = await this._full(file);
     const hit = (full.items || []).find(i =>
       (i.guid || i.link || i.title) === (item.guid || item.link || item.title));
     return hit ? hit.desc_html : '';
@@ -2137,7 +2166,10 @@ function renderTree() {
     if (STATE.unreadOnly && !fU && STATE.folder !== group.folder &&
         !group.feeds.some(f => f.file === STATE.current)) continue;
     const folder = document.createElement('div');
-    folder.className = 'folder';
+    // Collapse state survives renderTree rebuilds (mark-read, sync,
+    // refresh) and reloads: it is a choice the reader made, not a
+    // property of the DOM node that happened to carry it.
+    folder.className = 'folder' + (COLLAPSED.has(group.folder) ? ' collapsed' : '');
     // Chevron and folder name are separate buttons (Ionut, after
     // Inoreader): the chevron only expands/collapses the tree, the name
     // opens the aggregated folder view. Mark-read is its own button too,
@@ -2146,11 +2178,13 @@ function renderTree() {
     head.className = 'folder-head';
     const chevron = document.createElement('button');
     chevron.className = 'folder-chevron';
-    chevron.setAttribute('aria-expanded', 'true');
+    chevron.setAttribute('aria-expanded', String(!COLLAPSED.has(group.folder)));
     chevron.setAttribute('aria-label', 'Expand or collapse ' + group.folder);
     chevron.innerHTML = '<span class="caret" aria-hidden="true">▼</span>';
     chevron.onclick = () => {
       const collapsed = folder.classList.toggle('collapsed');
+      if (collapsed) COLLAPSED.add(group.folder); else COLLAPSED.delete(group.folder);
+      saveCollapsed();
       chevron.setAttribute('aria-expanded', String(!collapsed));
     };
     const toggle = document.createElement('button');
@@ -2216,7 +2250,11 @@ function renderTree() {
 
 async function loadFeedAny(file) {
   if (STATE.feeds[file]) return STATE.feeds[file];
-  const feed = await ADAPTER.feed(file);
+  if (!STATE.feedPromises[file]) {
+    STATE.feedPromises[file] = ADAPTER.feed(file)
+      .finally(() => { delete STATE.feedPromises[file]; });
+  }
+  const feed = await STATE.feedPromises[file];
   STATE.feeds[file] = feed;
   // Capture snapshots for pre-snapshot stars while their items are
   // still in the feed to be captured from.
@@ -2465,9 +2503,30 @@ function renderNews() {
   }
   news.scrollTop = keepScroll;
   setupScrollTracking(news);
-  if (STATE.layout === 'expanded') {
-    news.querySelectorAll('.art .inline-body').forEach(el => fillInline(el));
+  if (STATE.layout === 'expanded') setupLazyFill(news);
+}
+
+/* Expanded layout fills bodies lazily as rows approach the viewport.
+   Filling all 200 up front fetched and DOM-parsed every feed's XML
+   (concurrently, before the promise cache) for articles the reader
+   may never scroll to; the snippet is already in the row either way. */
+let fillObserver = null;
+function setupLazyFill(news) {
+  if (fillObserver) fillObserver.disconnect();
+  const bodies = news.querySelectorAll('.art .inline-body');
+  if (typeof IntersectionObserver === 'undefined') {
+    bodies.forEach(el => fillInline(el));
+    return;
   }
+  fillObserver = new IntersectionObserver((records) => {
+    for (const rec of records) {
+      if (rec.isIntersecting) {
+        fillObserver.unobserve(rec.target);
+        fillInline(rec.target);
+      }
+    }
+  }, { root: news, rootMargin: '800px 0px' });
+  bodies.forEach(el => fillObserver.observe(el));
 }
 
 /* Scroll tracking: an article scrolled past the top of the list is read.
@@ -2499,13 +2558,20 @@ async function ensureBody(feed, it) {
   // A saved copy has no body to fetch: the item left its feed, and
   // asking the adapter would fetch a feed that no longer contains it.
   if (it.snapshot) return '';
-  const cached = (STATE.feeds[feed.file] || {}).items || [];
-  const hit = cached.find(i => itemKey(feed.file, i) === itemKey(feed.file, it));
-  if (hit && hit.desc_html) { it.desc_html = hit.desc_html; return hit.desc_html; }
-  const html = await ADAPTER.body(feed.file, it);
-  it.desc_html = html || '';
-  if (hit) hit.desc_html = it.desc_html;
-  return it.desc_html;
+  const key = itemKey(feed.file, it);
+  // Concurrent opens/fills of the same article share one fetch.
+  if (!STATE.bodyPromises[key]) {
+    STATE.bodyPromises[key] = (async () => {
+      const cached = (STATE.feeds[feed.file] || {}).items || [];
+      const hit = cached.find(i => itemKey(feed.file, i) === key);
+      if (hit && hit.desc_html) { it.desc_html = hit.desc_html; return hit.desc_html; }
+      const html = await ADAPTER.body(feed.file, it);
+      it.desc_html = html || '';
+      if (hit) hit.desc_html = it.desc_html;
+      return it.desc_html;
+    })().finally(() => { delete STATE.bodyPromises[key]; });
+  }
+  return STATE.bodyPromises[key];
 }
 async function fillInline(el) {
   const row = el.closest('.art');
@@ -2903,8 +2969,15 @@ document.getElementById('mode-seg').addEventListener('click', (e) => {
   });
   renderNews();
 });
+let searchTimer = null;
 document.getElementById('search').addEventListener('input', (e) => {
-  STATE.query = e.target.value; STATE.limit = 200; renderNews();
+  // Debounced: renderNews rebuilds up to 200 rows, and doing that per
+  // keystroke makes typing in a large aggregate visibly lag.
+  const value = e.target.value;
+  if (searchTimer) clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    STATE.query = value; STATE.limit = 200; renderNews();
+  }, 150);
 });
 document.getElementById('refresh').addEventListener('click', () => boot(true));
 for (const [id, field] of [['layout-select', 'layout'], ['density-select', 'density'],
@@ -3527,7 +3600,7 @@ async function boot(reload) {
       STATE.feeds = {};
       // Bodies live in the adapter's XML cache (static build); without
       // clearing it Refresh re-served the previous generation's bodies.
-      if (ADAPTER._xmlCache) ADAPTER._xmlCache = {};
+      if (ADAPTER.clearBodyCache) ADAPTER.clearBodyCache();
       STATE.open = null;
     }
     renderTree();

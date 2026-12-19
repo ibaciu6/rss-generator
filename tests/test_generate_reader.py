@@ -954,13 +954,15 @@ class TestStaticAdapterUnderNode:
         assert "SHORT TEASER" not in got["d"]
         assert got["s"] == want["snippet"]
 
-    def test_bold_labels_match_the_python_extractor(self, tmp_path: Path):
+    def test_static_items_carry_no_id_or_tags(self, tmp_path: Path):
+        """The page keys state on guid and never rendered tags; both
+        fields were ~33% of the metadata payload (Phase C slimming)."""
         feeds = tmp_path / "feeds"
         feeds.mkdir()
         (feeds / "tags.xml").write_text(
             '<?xml version="1.0"?><rss version="2.0"><channel>'
             "<item><guid>g</guid><title>t</title><description>"
-            "<b>Trailer</b> <b>IMDb</b> <b>Trailer</b>"
+            "<b>Trailer</b> <b>IMDb</b>"
             "</description></item></channel></rss>",
             encoding="utf-8",
         )
@@ -968,10 +970,12 @@ class TestStaticAdapterUnderNode:
             self._harness(
                 feeds,
                 "const f = await ADAPTER.feed('tags.xml');"
-                "console.log(JSON.stringify(f.items[0].tags));",
+                "console.log(JSON.stringify(Object.keys(f.items[0])));",
             )
         )
-        assert json.loads(out) == lr.parse_feed(feeds / "tags.xml")["items"][0]["tags"]
+        keys = json.loads(out)
+        assert "id" not in keys and "tags" not in keys
+        assert "guid" in keys
 
     def test_a_missing_feed_raises_a_readable_error(self, feeds: Path):
         out = _run_node(

@@ -18,7 +18,7 @@ Create a virtual environment, install dependencies, then install the Playwright 
 
 ```bash
 python -m venv .venv
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.txt
 python -m playwright install chromium
 ```
 

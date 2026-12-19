@@ -61,3 +61,7 @@ runs/
 
 # Local analysis/planning artifacts (not part of the published site)
 docs/postprocess-plan.md
+
+# Coverage (report-only; CI uploads coverage.xml as an artifact)
+.coverage
+coverage.xml
