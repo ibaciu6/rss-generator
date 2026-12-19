@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:rssgen="https://ibaciu6.github.io/rss-generator/ns/body-cache" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
   <channel>
     <title>APADOR-CH</title>
     <link>https://apador.org/</link>
@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>ro</language>
-    <lastBuildDate>Sat, 19 Dec 2026 14:18:36 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 14:18:36 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 14:57:24 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 14:57:24 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>APADOR-CH a câștigat procesul cu Guvernul, privind secretizarea ajutoarelor militare pentru Ucraina</title>
@@ -45,7 +45,7 @@
       <guid isPermaLink="false">https://apador.org/apador-ch-a-castigat-procesul-cu-guvernul-privind-secretizarea-ajutoarelor-militare-pentru-ucraina/</guid>
       <category>news</category>
       <pubDate>Tue, 14 Jul 2026 06:51:30 +0000</pubDate>
-    <dc:creator>Rasista</dc:creator><media:thumbnail url="https://apador.org/wp-content/uploads/2021/03/asoparea-transparentei-620x321.jpg" /><media:content url="https://apador.org/wp-content/uploads/2021/03/asoparea-transparentei-620x321.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://apador.org/wp-content/uploads/2021/03/asoparea-transparentei-620x321.jpg" /><media:content url="https://apador.org/wp-content/uploads/2021/03/asoparea-transparentei-620x321.jpg" medium="image" type="image/jpeg" /><dc:creator>Rasista</dc:creator><rssgen:body state="cached" fetched="2026-12-19T14:57:24+00:00" source="95d6eba44095617ef038dfbbb7ece66c" /></item>
     <item>
       <title>Protestul APADOR-CH față de intervenția vădit neconstituțională a Președintelui României în justiție</title>
       <link>https://apador.org/protestul-apador-ch-fata-de-interventia-vadit-neconstitutionala-a-presedintelui-romaniei-in-justitie/</link>
@@ -103,7 +103,7 @@
       <guid isPermaLink="false">https://apador.org/protestul-apador-ch-fata-de-interventia-vadit-neconstitutionala-a-presedintelui-romaniei-in-justitie/</guid>
       <category>news</category>
       <pubDate>Fri, 17 Jul 2026 07:32:58 +0000</pubDate>
-    <dc:creator>Rasista</dc:creator><media:thumbnail url="https://apador.org/wp-content/uploads/2024/07/dezbatere-presedintie-845x321.jpg" /><media:content url="https://apador.org/wp-content/uploads/2024/07/dezbatere-presedintie-845x321.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://apador.org/wp-content/uploads/2024/07/dezbatere-presedintie-845x321.jpg" /><media:content url="https://apador.org/wp-content/uploads/2024/07/dezbatere-presedintie-845x321.jpg" medium="image" type="image/jpeg" /><dc:creator>Rasista</dc:creator><rssgen:body state="cached" fetched="2026-12-19T14:57:24+00:00" source="338f754a03c776189ec31fee28224c12" /></item>
     <item>
       <title>Raport asupra vizitei în Centrul de detenție pentru minori Craiova</title>
       <link>https://apador.org/raport-asupra-vizitei-in-centrul-de-detentie-pentru-minori-craiova-2/</link>
@@ -225,7 +225,7 @@
       <guid isPermaLink="false">https://apador.org/raport-asupra-vizitei-in-centrul-de-detentie-pentru-minori-craiova-2/</guid>
       <category>news</category>
       <pubDate>Fri, 17 Jul 2026 09:40:19 +0000</pubDate>
-    <dc:creator>Rasista</dc:creator><media:thumbnail url="https://apador.org/wp-content/uploads/2023/04/detentie-scolara-800x321.jpg" /><media:content url="https://apador.org/wp-content/uploads/2023/04/detentie-scolara-800x321.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Rasista</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:25+00:00" source="48d6c92f77b15620cd1a606a7152b415" /><media:thumbnail url="https://apador.org/wp-content/uploads/2023/04/detentie-scolara-800x321.jpg" /><media:content url="https://apador.org/wp-content/uploads/2023/04/detentie-scolara-800x321.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Ce votează Parlamentul, plecarea a 20 de militari români în Franța/Anglia sau viceversa?</title>
       <link>https://apador.org/ce-voteaza-parlamentul-plecarea-a-20-de-militari-romani-in-franta-anglia-sau-viceversa/</link>
@@ -258,7 +258,7 @@
       <guid isPermaLink="false">https://apador.org/ce-voteaza-parlamentul-plecarea-a-20-de-militari-romani-in-franta-anglia-sau-viceversa/</guid>
       <category>news</category>
       <pubDate>Fri, 11 Sep 2026 08:29:30 +0000</pubDate>
-    <dc:creator>Rasista</dc:creator><media:thumbnail url="https://apador.org/wp-content/uploads/2024/04/armata-obligatorie-845x321.jpeg" /><media:content url="https://apador.org/wp-content/uploads/2024/04/armata-obligatorie-845x321.jpeg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://apador.org/wp-content/uploads/2024/04/armata-obligatorie-845x321.jpeg" /><media:content url="https://apador.org/wp-content/uploads/2024/04/armata-obligatorie-845x321.jpeg" medium="image" type="image/jpeg" /><dc:creator>Rasista</dc:creator><rssgen:body state="cached" fetched="2026-12-19T14:57:24+00:00" source="227e39e656f7bdc72cbcc6aa5b0b4062" /></item>
     <item>
       <title>Justiție rapidă sau justiție dreaptă? Dilema normării muncii judecătorilor</title>
       <link>https://apador.org/justitie-rapida-sau-justitie-dreapta-dilema-normarii-muncii-judecatorilor/</link>
@@ -298,7 +298,7 @@
       <guid isPermaLink="false">https://apador.org/justitie-rapida-sau-justitie-dreapta-dilema-normarii-muncii-judecatorilor/</guid>
       <category>news</category>
       <pubDate>Wed, 16 Sep 2026 06:34:32 +0000</pubDate>
-    <dc:creator>Rasista</dc:creator><media:thumbnail url="https://apador.org/wp-content/uploads/2024/01/justitie-845x321.jpg" /><media:content url="https://apador.org/wp-content/uploads/2024/01/justitie-845x321.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Rasista</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:27+00:00" source="a4d6d78e971356743664133a62553e28" /><media:thumbnail url="https://apador.org/wp-content/uploads/2024/01/justitie-845x321.jpg" /><media:content url="https://apador.org/wp-content/uploads/2024/01/justitie-845x321.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Legea care a trecut pe furiș</title>
       <link>https://apador.org/legea-care-a-trecut-pe-furis/</link>
@@ -340,7 +340,7 @@
       <guid isPermaLink="false">https://apador.org/legea-care-a-trecut-pe-furis/</guid>
       <category>news</category>
       <pubDate>Mon, 12 Oct 2026 11:21:51 +0000</pubDate>
-    <dc:creator>Rasista</dc:creator><media:thumbnail url="https://apador.org/wp-content/uploads/2024/11/anti-slapp-845x321.png" /><media:content url="https://apador.org/wp-content/uploads/2024/11/anti-slapp-845x321.png" medium="image" type="image/png" /></item>
+    <dc:creator>Rasista</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:27+00:00" source="f9843705682a23edd8b2d064fb41365b" /><media:thumbnail url="https://apador.org/wp-content/uploads/2024/11/anti-slapp-845x321.png" /><media:content url="https://apador.org/wp-content/uploads/2024/11/anti-slapp-845x321.png" medium="image" type="image/png" /></item>
     <item>
       <title>Libertatea presei nu e o favoare</title>
       <link>https://apador.org/libertatea-presei-nu-e-o-favoare/</link>
@@ -358,7 +358,7 @@
       <guid isPermaLink="false">https://apador.org/libertatea-presei-nu-e-o-favoare/</guid>
       <category>news</category>
       <pubDate>Wed, 11 Nov 2026 09:31:37 +0000</pubDate>
-    <dc:creator>Rasista</dc:creator><media:thumbnail url="https://apador.org/wp-content/uploads/2026/11/nu-e-mila-845x321.jpg" /><media:content url="https://apador.org/wp-content/uploads/2026/11/nu-e-mila-845x321.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://apador.org/wp-content/uploads/2026/11/nu-e-mila-845x321.jpg" /><media:content url="https://apador.org/wp-content/uploads/2026/11/nu-e-mila-845x321.jpg" medium="image" type="image/jpeg" /><dc:creator>Rasista</dc:creator><rssgen:body state="cached" fetched="2026-12-19T14:57:24+00:00" source="ce441cfe0a565150300677d8febb5348" /></item>
     <item>
       <title>Redactarea de acte juridice – un monopol avocațial care transformă majoritatea populației în ilegaliști</title>
       <link>https://apador.org/redactarea-de-acte-juridice-un-monopol-avocatial-care-transforma-majoritatea-populatiei-in-ilegalisti/</link>
@@ -398,7 +398,7 @@
       <guid isPermaLink="false">https://apador.org/redactarea-de-acte-juridice-un-monopol-avocatial-care-transforma-majoritatea-populatiei-in-ilegalisti/</guid>
       <category>news</category>
       <pubDate>Thu, 12 Nov 2026 11:53:18 +0000</pubDate>
-    <dc:creator>Rasista</dc:creator><media:thumbnail url="https://apador.org/wp-content/uploads/2026/11/contract-ilegal-845x321.jpg" /><media:content url="https://apador.org/wp-content/uploads/2026/11/contract-ilegal-845x321.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://apador.org/wp-content/uploads/2026/11/contract-ilegal-845x321.jpg" /><media:content url="https://apador.org/wp-content/uploads/2026/11/contract-ilegal-845x321.jpg" medium="image" type="image/jpeg" /><dc:creator>Rasista</dc:creator><rssgen:body state="cached" fetched="2026-12-19T14:57:24+00:00" source="b496011c8c1f25a7cf6cf853369a1f65" /></item>
     <item>
       <title>Cine controlează AI-ul din spitalele europene</title>
       <link>https://apador.org/cine-controleaza-ai-ul-din-spitalele-europene/</link>
@@ -484,7 +484,7 @@
       <guid isPermaLink="false">https://apador.org/cine-controleaza-ai-ul-din-spitalele-europene/</guid>
       <category>news</category>
       <pubDate>Tue, 24 Nov 2026 10:12:17 +0000</pubDate>
-    <dc:creator>Rasista</dc:creator><media:thumbnail url="https://apador.org/wp-content/uploads/2026/11/Ai-sanatate-845x321.png" /><media:content url="https://apador.org/wp-content/uploads/2026/11/Ai-sanatate-845x321.png" medium="image" type="image/png" /></item>
+    <media:thumbnail url="https://apador.org/wp-content/uploads/2026/11/Ai-sanatate-845x321.png" /><media:content url="https://apador.org/wp-content/uploads/2026/11/Ai-sanatate-845x321.png" medium="image" type="image/png" /><dc:creator>Rasista</dc:creator><rssgen:body state="cached" fetched="2026-12-19T14:57:24+00:00" source="7c82edd563ecf7c2fed2309215ca3325" /></item>
     <item>
       <title>10 decembrie – Retrospectiva 2026, cu membrii APADOR-CH (2026)</title>
       <link>https://apador.org/10-decembrie-retrospectiva-2026-cu-membrii-apador-ch/</link>
@@ -521,6 +521,6 @@
       <guid isPermaLink="false">https://apador.org/10-decembrie-retrospectiva-2026-cu-membrii-apador-ch/</guid>
       <category>news</category>
       <pubDate>Thu, 10 Dec 2026 05:00:34 +0000</pubDate>
-    <dc:creator>Rasista</dc:creator><media:thumbnail url="https://apador.org/wp-content/uploads/2026/12/cod-rutier-drepturi-civile-845x321.jpeg" /><media:content url="https://apador.org/wp-content/uploads/2026/12/cod-rutier-drepturi-civile-845x321.jpeg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Rasista</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:29+00:00" source="8a358223d614a5fe8ee23f6363f95453" /><media:thumbnail url="https://apador.org/wp-content/uploads/2026/12/cod-rutier-drepturi-civile-845x321.jpeg" /><media:content url="https://apador.org/wp-content/uploads/2026/12/cod-rutier-drepturi-civile-845x321.jpeg" medium="image" type="image/jpeg" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

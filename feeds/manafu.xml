@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
   <channel>
     <title>M A N A F U *</title>
     <link>https://www.manafu.ro/</link>
@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>ro</language>
-    <lastBuildDate>Sat, 19 Dec 2026 14:18:59 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 14:18:59 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 15:01:48 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 15:01:48 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Cum amenajezi frumos și eficient o baie care nu te stresează (2025)</title>
@@ -48,7 +48,7 @@
       <guid isPermaLink="false">https://www.manafu.ro/2025/07/mobila-bai/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=mobila-bai</guid>
       <category>blogs</category>
       <pubDate>Thu, 24 Jul 2025 13:23:50 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2025/07/mobilier-baie-emag.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2025/07/mobilier-baie-emag.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2025/07/mobilier-baie-emag.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2025/07/mobilier-baie-emag.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Ne face tehnologia mai deștepți sau mai proști? (2025)</title>
       <link>https://www.manafu.ro/2025/10/ne-face-tehnologia-mai-destepti-sau-mai-prosti/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=ne-face-tehnologia-mai-destepti-sau-mai-prosti</link>
@@ -69,7 +69,7 @@
       <guid isPermaLink="false">https://www.manafu.ro/2025/10/ne-face-tehnologia-mai-destepti-sau-mai-prosti/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=ne-face-tehnologia-mai-destepti-sau-mai-prosti</guid>
       <category>blogs</category>
       <pubDate>Sun, 26 Oct 2025 18:33:33 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2025/10/ChatGPT.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2025/10/ChatGPT.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2025/10/ChatGPT.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2025/10/ChatGPT.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Cum alegi o geacă foarte bună pentru o iarnă grea (2025)</title>
       <link>https://www.manafu.ro/2025/10/geci-iarna-barbati-emag/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=geci-iarna-barbati-emag</link>
@@ -94,7 +94,7 @@ Anul acesta, vremea ne joacă feste. Am avut calduri record în martie, dar și 
       <guid isPermaLink="false">https://www.manafu.ro/2025/10/geci-iarna-barbati-emag/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=geci-iarna-barbati-emag</guid>
       <category>blogs</category>
       <pubDate>Fri, 31 Oct 2025 17:27:54 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2025/10/Geci-Iarna-Barbati.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2025/10/Geci-Iarna-Barbati.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2025/10/Geci-Iarna-Barbati.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2025/10/Geci-Iarna-Barbati.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Black Friday 2025 la eMAG: reduceri generoase, premii mari și oferte speciale pe 7 noiembrie (2025)</title>
       <link>https://www.manafu.ro/2025/11/black-friday-emag-2025/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=black-friday-emag-2025</link>
@@ -129,7 +129,7 @@ Anul acesta, vremea ne joacă feste. Am avut calduri record în martie, dar și 
       <guid isPermaLink="false">https://www.manafu.ro/2025/11/black-friday-emag-2025/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=black-friday-emag-2025</guid>
       <category>blogs</category>
       <pubDate>Wed, 05 Nov 2025 14:52:35 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2025/11/Black-Friday-2025.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2025/11/Black-Friday-2025.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2025/11/Black-Friday-2025.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2025/11/Black-Friday-2025.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Ghid de supraviețuire pentru alegerea unei bucătării gata făcute (2025)</title>
       <link>https://www.manafu.ro/2025/11/mobila-bucatarie-emag/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=mobila-bucatarie-emag</link>
@@ -149,7 +149,7 @@ Poate din cauza prețurilor la livrare sau în restaurante, poate pentru o alime
       <guid isPermaLink="false">https://www.manafu.ro/2025/11/mobila-bucatarie-emag/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=mobila-bucatarie-emag</guid>
       <category>blogs</category>
       <pubDate>Fri, 21 Nov 2025 15:16:11 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2025/11/mobila-bucatarie-emag.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2025/11/mobila-bucatarie-emag.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2025/11/mobila-bucatarie-emag.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2025/11/mobila-bucatarie-emag.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Aleph și Reddit redesenează harta publicității digitale din România (2025)</title>
       <link>https://www.manafu.ro/2025/12/parteneriat-aleph-reddit/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=parteneriat-aleph-reddit</link>
@@ -173,7 +173,7 @@ Poate din cauza prețurilor la livrare sau în restaurante, poate pentru o alime
       <guid isPermaLink="false">https://www.manafu.ro/2025/12/parteneriat-aleph-reddit/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=parteneriat-aleph-reddit</guid>
       <category>blogs</category>
       <pubDate>Mon, 15 Dec 2025 07:08:07 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2025/12/Parteneriat-Aleph-Reddit.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2025/12/Parteneriat-Aleph-Reddit.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2025/12/Parteneriat-Aleph-Reddit.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2025/12/Parteneriat-Aleph-Reddit.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>5 tendințe în PR și Comunicare pe care nu le poți ignora în (2026)</title>
       <link>https://www.manafu.ro/2026/01/5-tendinte-in-pr-si-comunicare-pe-care-nu-le-poti-ignora-in-2026/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=5-tendinte-in-pr-si-comunicare-pe-care-nu-le-poti-ignora-in-2026</link>
@@ -200,7 +200,7 @@ Poate din cauza prețurilor la livrare sau în restaurante, poate pentru o alime
       <guid isPermaLink="false">https://www.manafu.ro/2026/01/5-tendinte-in-pr-si-comunicare-pe-care-nu-le-poti-ignora-in-2026/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=5-tendinte-in-pr-si-comunicare-pe-care-nu-le-poti-ignora-in-2026</guid>
       <category>blogs</category>
       <pubDate>Mon, 19 Jan 2026 22:28:30 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/01/Tendinte-in-PR-si-Comunicare-in-2026.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/01/Tendinte-in-PR-si-Comunicare-in-2026.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/01/Tendinte-in-PR-si-Comunicare-in-2026.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/01/Tendinte-in-PR-si-Comunicare-in-2026.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>De ce Dyson este alegerea firească pentru un aspirator cordless (2026)</title>
       <link>https://www.manafu.ro/2026/01/aspirator-dyson-emag/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=aspirator-dyson-emag</link>
@@ -219,7 +219,7 @@ Poate din cauza prețurilor la livrare sau în restaurante, poate pentru o alime
       <guid isPermaLink="false">https://www.manafu.ro/2026/01/aspirator-dyson-emag/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=aspirator-dyson-emag</guid>
       <category>blogs</category>
       <pubDate>Thu, 29 Jan 2026 12:24:17 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/01/Aspirator-Dyson-eMAG.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/01/Aspirator-Dyson-eMAG.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/01/Aspirator-Dyson-eMAG.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/01/Aspirator-Dyson-eMAG.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Prime Video Store a ajuns oficial în România! (2026)</title>
       <link>https://www.manafu.ro/2026/02/prime-video-store-a-ajuns-oficial-in-romania/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=prime-video-store-a-ajuns-oficial-in-romania</link>
@@ -234,7 +234,7 @@ Dacă ai primit recent un newsletter de la Amazon, probabil ai observat că &lt;
       <guid isPermaLink="false">https://www.manafu.ro/2026/02/prime-video-store-a-ajuns-oficial-in-romania/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=prime-video-store-a-ajuns-oficial-in-romania</guid>
       <category>blogs</category>
       <pubDate>Sun, 08 Feb 2026 14:42:07 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/02/Prime-Video-Store-Romania.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/02/Prime-Video-Store-Romania.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/02/Prime-Video-Store-Romania.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/02/Prime-Video-Store-Romania.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Viitorul rețelelor sociale se scrie acum (2026)</title>
       <link>https://www.manafu.ro/2026/02/social-media-ai/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=social-media-ai</link>
@@ -255,7 +255,7 @@ Rețelele sociale, așa cum le știm noi, nu stau pe loc. Se transformă. Uneori
       <guid isPermaLink="false">https://www.manafu.ro/2026/02/social-media-ai/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=social-media-ai</guid>
       <category>blogs</category>
       <pubDate>Sat, 14 Feb 2026 17:47:50 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/02/Retelele-Sociale-AI.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/02/Retelele-Sociale-AI.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/02/Retelele-Sociale-AI.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/02/Retelele-Sociale-AI.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Meta închide Messenger aproape de tot (2026)</title>
       <link>https://www.manafu.ro/2026/02/meta-inchide-messenger-aproape-de-tot/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=meta-inchide-messenger-aproape-de-tot</link>
@@ -268,7 +268,7 @@ Rețelele sociale, așa cum le știm noi, nu stau pe loc. Se transformă. Uneori
       <guid isPermaLink="false">https://www.manafu.ro/2026/02/meta-inchide-messenger-aproape-de-tot/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=meta-inchide-messenger-aproape-de-tot</guid>
       <category>blogs</category>
       <pubDate>Thu, 19 Feb 2026 18:01:46 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/02/Messenger-Se-Inchide.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/02/Messenger-Se-Inchide.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/02/Messenger-Se-Inchide.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/02/Messenger-Se-Inchide.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Rețeaua socială a Europei va fi lansată din România (2026)</title>
       <link>https://www.manafu.ro/2026/03/eyou-social/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=eyou-social</link>
@@ -280,7 +280,7 @@ Rețelele sociale, așa cum le știm noi, nu stau pe loc. Se transformă. Uneori
       <guid isPermaLink="false">https://www.manafu.ro/2026/03/eyou-social/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=eyou-social</guid>
       <category>blogs</category>
       <pubDate>Tue, 17 Mar 2026 18:31:58 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/03/eyousocial-1.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/03/eyousocial-1.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/03/eyousocial-1.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/03/eyousocial-1.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Cum alegi un espressor Philips în funcție de cum îți place cafeaua (2026)</title>
       <link>https://www.manafu.ro/2026/03/espressor-philips-emag/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=espressor-philips-emag</link>
@@ -304,7 +304,7 @@ Rețelele sociale, așa cum le știm noi, nu stau pe loc. Se transformă. Uneori
       <guid isPermaLink="false">https://www.manafu.ro/2026/03/espressor-philips-emag/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=espressor-philips-emag</guid>
       <category>blogs</category>
       <pubDate>Mon, 30 Mar 2026 13:13:32 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/03/Espressor-Philips-1.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/03/Espressor-Philips-1.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/03/Espressor-Philips-1.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/03/Espressor-Philips-1.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Peste 8 din 10 români folosesc deja inteligența artificială (2026)</title>
       <link>https://www.manafu.ro/2026/07/inteligenta-artificiala-in-romania/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=inteligenta-artificiala-in-romania</link>
@@ -317,7 +317,7 @@ Rețelele sociale, așa cum le știm noi, nu stau pe loc. Se transformă. Uneori
       <guid isPermaLink="false">https://www.manafu.ro/2026/07/inteligenta-artificiala-in-romania/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=inteligenta-artificiala-in-romania</guid>
       <category>blogs</category>
       <pubDate>Mon, 13 Jul 2026 17:07:34 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/07/Inteligenta-Artificiala-Romania-2026-scaled.png" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/07/Inteligenta-Artificiala-Romania-2026-scaled.png" medium="image" type="image/png" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/07/Inteligenta-Artificiala-Romania-2026-scaled.png" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/07/Inteligenta-Artificiala-Romania-2026-scaled.png" medium="image" type="image/png" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Ce am înțeles despre Electric Castle abia după ce am ajuns acolo (2026)</title>
       <link>https://www.manafu.ro/2026/07/ce-am-inteles-despre-electric-castle-abia-dupa-ce-am-ajuns-acolo/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=ce-am-inteles-despre-electric-castle-abia-dupa-ce-am-ajuns-acolo</link>
@@ -341,7 +341,7 @@ Ani la rând am tot amânat să vin la Electric Castle. Mergeam deja la alte fes
       <guid isPermaLink="false">https://www.manafu.ro/2026/07/ce-am-inteles-despre-electric-castle-abia-dupa-ce-am-ajuns-acolo/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=ce-am-inteles-despre-electric-castle-abia-dupa-ce-am-ajuns-acolo</guid>
       <category>blogs</category>
       <pubDate>Thu, 16 Jul 2026 15:38:59 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/07/Electric-Castle.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/07/Electric-Castle.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/07/Electric-Castle.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/07/Electric-Castle.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Două modele OpenAI au ieșit singure din mediul de testare și au compromis o altă platformă AI (2026)</title>
       <link>https://www.manafu.ro/2026/07/atac-ai/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=atac-ai</link>
@@ -356,7 +356,7 @@ OpenAI, compania din spatele ChatGPT, a ajuns în centrul unui incident de secur
       <guid isPermaLink="false">https://www.manafu.ro/2026/07/atac-ai/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=atac-ai</guid>
       <category>blogs</category>
       <pubDate>Wed, 22 Jul 2026 08:52:33 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/07/Atac-AI.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/07/Atac-AI.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/07/Atac-AI.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/07/Atac-AI.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>ChatGPT Ads sunt disponibile la liber în România (2026)</title>
       <link>https://www.manafu.ro/2026/09/chatgpt-ads-in-romania/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=chatgpt-ads-in-romania</link>
@@ -388,7 +388,7 @@ Brandurile românești pau acum un nou canal de promovare. OpenAI a deschis, pe 
       <guid isPermaLink="false">https://www.manafu.ro/2026/09/chatgpt-ads-in-romania/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=chatgpt-ads-in-romania</guid>
       <category>blogs</category>
       <pubDate>Tue, 01 Sep 2026 08:14:39 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/09/chatgpt-ads-in-romania.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/09/chatgpt-ads-in-romania.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/09/chatgpt-ads-in-romania.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/09/chatgpt-ads-in-romania.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>RCA fără drumuri și fără bătăi de cap, de la eMAG (2026)</title>
       <link>https://www.manafu.ro/2026/09/rca-emag/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=rca-emag</link>
@@ -406,7 +406,7 @@ Toamna ne provoacă, într-un mod special, să ne gândim deja la anul care vine
       <guid isPermaLink="false">https://www.manafu.ro/2026/09/rca-emag/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=rca-emag</guid>
       <category>blogs</category>
       <pubDate>Tue, 15 Sep 2026 17:03:38 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/09/RCA-eMAG.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/09/RCA-eMAG.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/09/RCA-eMAG.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/09/RCA-eMAG.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Pentru 39% dintre firmele din România, IA-ul nu e un subiect relevant (2026)</title>
       <link>https://www.manafu.ro/2026/11/pentru-39-dintre-firmele-din-romania-ia-ul-nu-e-un-subiect-relevant/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=pentru-39-dintre-firmele-din-romania-ia-ul-nu-e-un-subiect-relevant</link>
@@ -421,7 +421,7 @@ Toamna ne provoacă, într-un mod special, să ne gândim deja la anul care vine
       <guid isPermaLink="false">https://www.manafu.ro/2026/11/pentru-39-dintre-firmele-din-romania-ia-ul-nu-e-un-subiect-relevant/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=pentru-39-dintre-firmele-din-romania-ia-ul-nu-e-un-subiect-relevant</guid>
       <category>blogs</category>
       <pubDate>Mon, 02 Nov 2026 13:21:58 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/11/AI-Companii-Firme-Romanesti.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/11/AI-Companii-Firme-Romanesti.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/11/AI-Companii-Firme-Romanesti.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/11/AI-Companii-Firme-Romanesti.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
     <item>
       <title>Black Friday la eMAG, pe 6 noiembrie: 1,8 milioane de produse la cel mai mic preț din an (2026)</title>
       <link>https://www.manafu.ro/2026/11/black-friday-emag-2026/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=black-friday-emag-2026</link>
@@ -464,6 +464,6 @@ Toamna ne provoacă, într-un mod special, să ne gândim deja la anul care vine
       <guid isPermaLink="false">https://www.manafu.ro/2026/11/black-friday-emag-2026/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=black-friday-emag-2026</guid>
       <category>blogs</category>
       <pubDate>Tue, 03 Nov 2026 19:51:43 +0000</pubDate>
-    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/11/Black-Friday-eMAG-2026.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/11/Black-Friday-eMAG-2026.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.manafu.ro/wp-content/uploads/2026/11/Black-Friday-eMAG-2026.jpg" /><media:content url="https://www.manafu.ro/wp-content/uploads/2026/11/Black-Friday-eMAG-2026.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Manafu</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

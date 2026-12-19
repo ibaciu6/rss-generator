@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
   <channel>
     <title>start-up</title>
     <link>https://start-up.ro/</link>
@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>ro</language>
-    <lastBuildDate>Sat, 19 Dec 2026 14:17:19 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 14:17:19 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 14:57:55 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 14:57:55 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Ghidul Technolust pentru cadouri de Crăciun: căști, camere și tablete</title>
@@ -19,7 +19,7 @@
       <guid isPermaLink="false">https://start-up.ro/ghidul-technolust-pentru-cadouri-de-craciun-casti-camere-si-tablete/</guid>
       <category>economy</category>
       <pubDate>Thu, 17 Dec 2026 09:25:51 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Motorola Razr Flex 27: specificațiile și prețul noului telefon pliabil cu format lat</title>
       <link>https://start-up.ro/motorola-razr-flex-27-specificatiile-si-pretul-noului-telefon-pliabil-cu-format-lat/</link>
@@ -28,7 +28,7 @@
       <guid isPermaLink="false">https://start-up.ro/motorola-razr-flex-27-specificatiile-si-pretul-noului-telefon-pliabil-cu-format-lat/</guid>
       <category>economy</category>
       <pubDate>Thu, 17 Dec 2026 10:05:37 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Romania Startup Summit, a doua ediție: fondatori, investitori și lideri de business se întâlnesc la Timișoara pe 18 februarie (2027)</title>
       <link>https://start-up.ro/romania-startup-summit-a-doua-editie-fondatori-investitori-si-lideri-de-business-se-intalnesc-la-timisoara-pe-18-februarie-2027/</link>
@@ -37,7 +37,7 @@
       <guid isPermaLink="false">https://start-up.ro/romania-startup-summit-a-doua-editie-fondatori-investitori-si-lideri-de-business-se-intalnesc-la-timisoara-pe-18-februarie-2027/</guid>
       <category>economy</category>
       <pubDate>Thu, 17 Dec 2026 10:17:48 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Rubik Hub MVP Accelerator: care sunt startup-urile care au câștigat la Demo Day</title>
       <link>https://start-up.ro/rubik-hub-mvp-accelerator-care-sunt-startup-urile-care-au-castigat-la-demo-day/</link>
@@ -46,7 +46,7 @@
       <guid isPermaLink="false">https://start-up.ro/rubik-hub-mvp-accelerator-care-sunt-startup-urile-care-au-castigat-la-demo-day/</guid>
       <category>economy</category>
       <pubDate>Thu, 17 Dec 2026 11:07:31 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Gapminder conduce o rundă de 3,5 mil. dolari în startup-ul sârbesc de edtech Prepia, care oferă candidaților la examene tutori personalizați bazați pe AI</title>
       <link>https://start-up.ro/gapminder-conduce-o-runda-de-3-5-mil-dolari-in-startup-ul-srabesc-de-edtech-prepia-care-ofera-candidatilor-la-examene-tutori-personalizati-bazati-pe-ai/</link>
@@ -55,7 +55,7 @@
       <guid isPermaLink="false">https://start-up.ro/gapminder-conduce-o-runda-de-3-5-mil-dolari-in-startup-ul-srabesc-de-edtech-prepia-care-ofera-candidatilor-la-examene-tutori-personalizati-bazati-pe-ai/</guid>
       <category>economy</category>
       <pubDate>Thu, 17 Dec 2026 12:20:19 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>15 antreprenoare intră în etapa finală a programului She’s Next. Ediția aceasta aduce granturi de 90.000 de euro</title>
       <link>https://start-up.ro/cincisprezece-antreprenoare-intra-in-etapa-finala-a-programului-she-s-next-editia-aceasta-aduce-granturi-de-90-000-de-euro/</link>
@@ -64,7 +64,7 @@
       <guid isPermaLink="false">https://start-up.ro/cincisprezece-antreprenoare-intra-in-etapa-finala-a-programului-she-s-next-editia-aceasta-aduce-granturi-de-90-000-de-euro/</guid>
       <category>economy</category>
       <pubDate>Thu, 17 Dec 2026 11:51:53 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Cum au folosit oamenii agentul AI iZi de pe eMAG ca să caute lucruri</title>
       <link>https://start-up.ro/cum-au-folosit-oamenii-agentul-ai-izi-de-pe-emag-ca-sa-caute-lucruri/</link>
@@ -73,7 +73,7 @@
       <guid isPermaLink="false">https://start-up.ro/cum-au-folosit-oamenii-agentul-ai-izi-de-pe-emag-ca-sa-caute-lucruri/</guid>
       <category>economy</category>
       <pubDate>Thu, 17 Dec 2026 15:23:34 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Tura de duminică devine Tura de mers: cum creezi un produs centrat pe plimbare și comunitate în doi ani</title>
       <link>https://start-up.ro/tura-de-duminica-devine-tura-de-mers-cum-creezi-un-produs-centrat-pe-plimbare-si-comunitate-in-doi-ani/</link>
@@ -82,7 +82,7 @@
       <guid isPermaLink="false">https://start-up.ro/tura-de-duminica-devine-tura-de-mers-cum-creezi-un-produs-centrat-pe-plimbare-si-comunitate-in-doi-ani/</guid>
       <category>economy</category>
       <pubDate>Thu, 17 Dec 2026 15:33:02 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Contec primește mai multe solicitări din România pentru evaluarea securității liniilor de producție</title>
       <link>https://start-up.ro/contec-primeste-mai-multe-solicitari-din-romania-pentru-evaluarea-securitatii-liniilor-de-productie/</link>
@@ -91,7 +91,7 @@
       <guid isPermaLink="false">https://start-up.ro/contec-primeste-mai-multe-solicitari-din-romania-pentru-evaluarea-securitatii-liniilor-de-productie/</guid>
       <category>economy</category>
       <pubDate>Fri, 18 Dec 2026 08:00:01 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Turnleaf Analytics își extinde echipa de ingineri din București după o rundă de finanțare de 4,8 milioane de euro</title>
       <link>https://start-up.ro/turnleaf-analytics-isi-extinde-echipa-de-ingineri-din-bucuresti-dupa-o-runda-de-finantare-de-4-8-milioane-de-euro/</link>
@@ -100,7 +100,7 @@
       <guid isPermaLink="false">https://start-up.ro/turnleaf-analytics-isi-extinde-echipa-de-ingineri-din-bucuresti-dupa-o-runda-de-finantare-de-4-8-milioane-de-euro/</guid>
       <category>economy</category>
       <pubDate>Fri, 18 Dec 2026 08:05:01 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>AWS a înregistrat de nouă ori mai multe tentative de atac asupra instrumentelor AI în trimestrul al treilea din 2026 față de primul (2026)</title>
       <link>https://start-up.ro/aws-a-inregistrat-de-noua-ori-mai-multe-tentative-de-atac-asupra-instrumentelor-ai-in-trimestrul-al-treilea-din-2026-fata-de-primul/</link>
@@ -109,7 +109,7 @@
       <guid isPermaLink="false">https://start-up.ro/aws-a-inregistrat-de-noua-ori-mai-multe-tentative-de-atac-asupra-instrumentelor-ai-in-trimestrul-al-treilea-din-2026-fata-de-primul/</guid>
       <category>economy</category>
       <pubDate>Fri, 18 Dec 2026 08:05:01 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Pukka Food, unul dintre pionierii pieței de produse bio din România, deschide un nou magazin în urma unei investiții de 150.000 de euro</title>
       <link>https://start-up.ro/pukka-food-unul-dintre-pionierii-pietei-de-produse-bio-din-romania-deschide-un-nou-magazin-in-urma-unei-investitii-de-150-000-de-euro/</link>
@@ -118,7 +118,7 @@
       <guid isPermaLink="false">https://start-up.ro/pukka-food-unul-dintre-pionierii-pietei-de-produse-bio-din-romania-deschide-un-nou-magazin-in-urma-unei-investitii-de-150-000-de-euro/</guid>
       <category>economy</category>
       <pubDate>Fri, 18 Dec 2026 08:05:01 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>QuickLegal, startup-ul românesc care folosește AI pentru recuperarea facturilor neplătite. Finanțări de aproape 700.000 de euro și planuri de extindere în Portugalia</title>
       <link>https://start-up.ro/quicklegal-startup-ul-romanesc-care-foloseste-ai-pentru-recuperarea-facturilor-neplatite-finantari-de-aproape-700-000-de-euro-si-planuri-de-extindere-in-portugalia/</link>
@@ -127,7 +127,7 @@
       <guid isPermaLink="false">https://start-up.ro/quicklegal-startup-ul-romanesc-care-foloseste-ai-pentru-recuperarea-facturilor-neplatite-finantari-de-aproape-700-000-de-euro-si-planuri-de-extindere-in-portugalia/</guid>
       <category>economy</category>
       <pubDate>Fri, 18 Dec 2026 08:05:01 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>BCR Seed Starter încheie anul cu a 5-a investiție din portofoliu, în Outcome1.AI fondat de Bogdan Putinică</title>
       <link>https://start-up.ro/bcr-seed-starter-incheie-anul-cu-a-5-a-investitie-din-portofoliu-in-outcome1-ai-fondat-de-bogdan-putinica/</link>
@@ -136,7 +136,7 @@
       <guid isPermaLink="false">https://start-up.ro/bcr-seed-starter-incheie-anul-cu-a-5-a-investitie-din-portofoliu-in-outcome1-ai-fondat-de-bogdan-putinica/</guid>
       <category>economy</category>
       <pubDate>Fri, 18 Dec 2026 10:34:18 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Mâna bionică "Made in Romania". Origin BCI ajunge pe Growceanu, după grantul de la Nucleo Ventures și participarea la Marc Impact</title>
       <link>https://start-up.ro/mana-bionica-made-in-romania-origin-bci-ajunge-pe-growceanu-dupa-grantul-de-la-nucleo-ventures-si-participarea-la-marc-impact/</link>
@@ -145,7 +145,7 @@
       <guid isPermaLink="false">https://start-up.ro/mana-bionica-made-in-romania-origin-bci-ajunge-pe-growceanu-dupa-grantul-de-la-nucleo-ventures-si-participarea-la-marc-impact/</guid>
       <category>economy</category>
       <pubDate>Fri, 18 Dec 2026 13:29:08 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Universitatea din București, medalie de bronz la prima competiție internațională ICAIC de inteligență artificială</title>
       <link>https://start-up.ro/universitatea-din-bucuresti-medalie-de-bronz-la-prima-competitie-internationala-icaic-de-inteligenta-artificiala/</link>
@@ -154,7 +154,7 @@
       <guid isPermaLink="false">https://start-up.ro/universitatea-din-bucuresti-medalie-de-bronz-la-prima-competitie-internationala-icaic-de-inteligenta-artificiala/</guid>
       <category>economy</category>
       <pubDate>Fri, 18 Dec 2026 13:52:57 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Gaming fără PC performant: Samsung și NVIDIA aduc HDR10+ GAMING pe televizoarele compatibile</title>
       <link>https://start-up.ro/gaming-fara-pc-performant-samsung-si-nvidia-aduc-hdr10-gaming-pe-televizoarele-compatibile/</link>
@@ -163,7 +163,7 @@
       <guid isPermaLink="false">https://start-up.ro/gaming-fara-pc-performant-samsung-si-nvidia-aduc-hdr10-gaming-pe-televizoarele-compatibile/</guid>
       <category>economy</category>
       <pubDate>Fri, 18 Dec 2026 13:47:15 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Frigiderele Samsung vor recunoaște alimentele cu ajutorul AI | CES (2027)</title>
       <link>https://start-up.ro/frigiderele-samsung-vor-recunoaste-alimentele-cu-ajutorul-ai-ces-2027/</link>
@@ -172,7 +172,7 @@
       <guid isPermaLink="false">https://start-up.ro/frigiderele-samsung-vor-recunoaste-alimentele-cu-ajutorul-ai-ces-2027/</guid>
       <category>economy</category>
       <pubDate>Fri, 18 Dec 2026 14:11:48 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Cele mai periculoase atacuri digitale din 2026. Rezumatul unui an în care AI a fost actorul principal (2026)</title>
       <link>https://start-up.ro/cele-mai-periculoase-atacuri-digitale-din-2026-rezumatul-unui-an-in-care-ai-a-fost-actorul-principal/</link>
@@ -181,7 +181,7 @@
       <guid isPermaLink="false">https://start-up.ro/cele-mai-periculoase-atacuri-digitale-din-2026-rezumatul-unui-an-in-care-ai-a-fost-actorul-principal/</guid>
       <category>economy</category>
       <pubDate>Fri, 18 Dec 2026 14:43:50 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
     <item>
       <title>Telefoanele anului. 21 de creatori de conținut români dau răspunsul pe Technolust pe YouTube</title>
       <link>https://start-up.ro/telefoanele-anului-21-de-creatori-de-continut-romani-dau-raspunsul-pe-technolust-pe-youtube/</link>
@@ -190,6 +190,6 @@
       <guid isPermaLink="false">https://start-up.ro/telefoanele-anului-21-de-creatori-de-continut-romani-dau-raspunsul-pe-technolust-pe-youtube/</guid>
       <category>economy</category>
       <pubDate>Sat, 19 Dec 2026 14:41:46 +0200</pubDate>
-    </item>
+    <dc:creator>start-up.ro</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

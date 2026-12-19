@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:rssgen="https://ibaciu6.github.io/rss-generator/ns/body-cache" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
   <channel>
     <title>Printesa Urbana</title>
     <link>https://www.printesaurbana.ro/</link>
@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>ro</language>
-    <lastBuildDate>Sat, 19 Dec 2026 14:16:27 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 14:16:27 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 14:57:20 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 14:57:20 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>O idee care s-ar putea să vă placă (e despre cărți)</title>
@@ -19,7 +19,7 @@
       <guid isPermaLink="false">https://www.printesaurbana.ro/2026/10/o-idee-care-s-ar-putea-sa-va-placa-e-despre-carti.html</guid>
       <category>blogs</category>
       <pubDate>Wed, 21 Oct 2026 08:38:55 +0000</pubDate>
-    <dc:creator>Printesa Urbana</dc:creator><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/10/pexels-introspectivedsgn-8045884.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/10/pexels-introspectivedsgn-8045884.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/10/pexels-introspectivedsgn-8045884.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/10/pexels-introspectivedsgn-8045884.jpg" medium="image" type="image/jpeg" /><dc:creator>Printesa Urbana</dc:creator><rssgen:body state="cached" fetched="2026-12-19T14:57:20+00:00" source="4b8ece35e9addc8cdeddcb115760dafb" /></item>
     <item>
       <title>Inteligența artificială vrea să facă literatură în locul nostru! (2026)</title>
       <link>https://www.printesaurbana.ro/2026/10/inteligenta-artificiala-vrea-sa-faca-literatura-in-locul-nostru.html</link>
@@ -28,7 +28,7 @@
       <guid isPermaLink="false">https://www.printesaurbana.ro/2026/10/inteligenta-artificiala-vrea-sa-faca-literatura-in-locul-nostru.html</guid>
       <category>blogs</category>
       <pubDate>Thu, 22 Oct 2026 08:39:41 +0000</pubDate>
-    <dc:creator>Printesa Urbana</dc:creator><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/10/pexels-yaroslav-shuraev-7688592.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/10/pexels-yaroslav-shuraev-7688592.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Printesa Urbana</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:05+00:00" source="9f7afb621b2c1c50e0e98444e69f0d43" /><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/10/pexels-yaroslav-shuraev-7688592.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/10/pexels-yaroslav-shuraev-7688592.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Care e motivul pentru care nu vorbesc cu mama în fiecare zi? (2026)</title>
       <link>https://www.printesaurbana.ro/2026/10/care-e-motivul-pentru-care-nu-vorbesc-cu-mama-in-fiecare-zi.html</link>
@@ -37,7 +37,7 @@
       <guid isPermaLink="false">https://www.printesaurbana.ro/2026/10/care-e-motivul-pentru-care-nu-vorbesc-cu-mama-in-fiecare-zi.html</guid>
       <category>blogs</category>
       <pubDate>Thu, 29 Oct 2026 09:59:11 +0000</pubDate>
-    <dc:creator>Printesa Urbana</dc:creator><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/10/cu-mama-nov-2023.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/10/cu-mama-nov-2023.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Printesa Urbana</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:05+00:00" source="f9b79a59dee62da289c604ffa9d01b2c" /><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/10/cu-mama-nov-2023.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/10/cu-mama-nov-2023.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Gofre aromate cu dovleac și scorțișoară (Rețetă, reducere, P)</title>
       <link>https://www.printesaurbana.ro/2026/11/gofre-aromate-cu-dovleac-si-scortisoara-reteta-reducere-p.html</link>
@@ -46,7 +46,7 @@
       <guid isPermaLink="false">https://www.printesaurbana.ro/2026/11/gofre-aromate-cu-dovleac-si-scortisoara-reteta-reducere-p.html</guid>
       <category>blogs</category>
       <pubDate>Wed, 04 Nov 2026 08:29:34 +0000</pubDate>
-    <dc:creator>Printesa Urbana</dc:creator><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/20261022_164535-scaled-1.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/20261022_164535-scaled-1.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/20261022_164535-scaled-1.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/20261022_164535-scaled-1.jpg" medium="image" type="image/jpeg" /><dc:creator>Printesa Urbana</dc:creator><rssgen:body state="cached" fetched="2026-12-19T14:57:20+00:00" source="e722f7bf8e975dfc337f86b89c17a4d5" /></item>
     <item>
       <title>Gofre cu mămăligă și brânză! (reducere, rețetă, P)</title>
       <link>https://www.printesaurbana.ro/2026/11/gofre-cu-mamaliga-si-branza-reducere-reteta-p.html</link>
@@ -55,7 +55,7 @@
       <guid isPermaLink="false">https://www.printesaurbana.ro/2026/11/gofre-cu-mamaliga-si-branza-reducere-reteta-p.html</guid>
       <category>blogs</category>
       <pubDate>Thu, 05 Nov 2026 10:44:57 +0000</pubDate>
-    <dc:creator>Printesa Urbana</dc:creator><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/gofre-cu-malai-si-parmezan-2.jpeg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/gofre-cu-malai-si-parmezan-2.jpeg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Printesa Urbana</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:06+00:00" source="be271b658e5612afc9a580c2af5dbf4d" /><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/gofre-cu-malai-si-parmezan-2.jpeg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/gofre-cu-malai-si-parmezan-2.jpeg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Strategia noastră de investiții (P)</title>
       <link>https://www.printesaurbana.ro/2026/11/strategia-noastra-de-investitii-p.html</link>
@@ -64,7 +64,7 @@
       <guid isPermaLink="false">https://www.printesaurbana.ro/2026/11/strategia-noastra-de-investitii-p.html</guid>
       <category>blogs</category>
       <pubDate>Wed, 18 Nov 2026 08:18:33 +0000</pubDate>
-    <dc:creator>Printesa Urbana</dc:creator><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/investitii-asigurare-printesa-urbana-allianz.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/investitii-asigurare-printesa-urbana-allianz.jpg" medium="image" type="image/jpeg" /></item>
+    <media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/investitii-asigurare-printesa-urbana-allianz.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/investitii-asigurare-printesa-urbana-allianz.jpg" medium="image" type="image/jpeg" /><dc:creator>Printesa Urbana</dc:creator><rssgen:body state="cached" fetched="2026-12-19T14:57:20+00:00" source="d29bfbedd7e3beb6c7c5b38c92a63965" /></item>
     <item>
       <title>Câinele care a găsit pisica fugară (2026)</title>
       <link>https://www.printesaurbana.ro/2026/11/cainele-care-a-gasit-pisica-fugara.html</link>
@@ -73,7 +73,7 @@
       <guid isPermaLink="false">https://www.printesaurbana.ro/2026/11/cainele-care-a-gasit-pisica-fugara.html</guid>
       <category>blogs</category>
       <pubDate>Thu, 19 Nov 2026 10:40:08 +0000</pubDate>
-    <dc:creator>Printesa Urbana</dc:creator><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/pexels-sam-lion-6001401-1.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/pexels-sam-lion-6001401-1.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Printesa Urbana</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:06+00:00" source="f30e1b9011b2a6853da1363d2ca862c4" /><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/pexels-sam-lion-6001401-1.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/11/pexels-sam-lion-6001401-1.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>prințesa la 47 de ani (2026)</title>
       <link>https://www.printesaurbana.ro/2026/12/printesa-la-47-de-ani.html</link>
@@ -82,7 +82,7 @@
       <guid isPermaLink="false">https://www.printesaurbana.ro/2026/12/printesa-la-47-de-ani.html</guid>
       <category>blogs</category>
       <pubDate>Wed, 02 Dec 2026 07:44:10 +0000</pubDate>
-    <dc:creator>Printesa Urbana</dc:creator><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/12/printesa-47-de-ani.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/12/printesa-47-de-ani.jpg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Printesa Urbana</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:06+00:00" source="b0cfe4dbde8d82889492a47d29ff8699" /><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/12/printesa-47-de-ani.jpg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/12/printesa-47-de-ani.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Ce propuneri de business am mai refuzat săptămâna trecută (2026)</title>
       <link>https://www.printesaurbana.ro/2026/12/ce-propuneri-de-business-am-mai-refuzat-saptamana-trecuta.html</link>
@@ -91,7 +91,7 @@
       <guid isPermaLink="false">https://www.printesaurbana.ro/2026/12/ce-propuneri-de-business-am-mai-refuzat-saptamana-trecuta.html</guid>
       <category>blogs</category>
       <pubDate>Wed, 09 Dec 2026 10:34:21 +0000</pubDate>
-    <dc:creator>Printesa Urbana</dc:creator><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/03/Resize-of-cashclub-intro-image.png" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/03/Resize-of-cashclub-intro-image.png" medium="image" type="image/png" /></item>
+    <dc:creator>Printesa Urbana</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:06+00:00" source="26fab05028e3658a82d89d0aab572c9c" /><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/03/Resize-of-cashclub-intro-image.png" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/03/Resize-of-cashclub-intro-image.png" medium="image" type="image/png" /></item>
     <item>
       <title>Copiii nu se mai joacă afară! Dar ne putem juca noi cu ei înăuntru! (2026)</title>
       <link>https://www.printesaurbana.ro/2026/12/copiii-nu-se-mai-joaca-afara-dar-ne-putem-juca-noi-cu-ei-inauntru.html</link>
@@ -100,6 +100,6 @@
       <guid isPermaLink="false">https://www.printesaurbana.ro/2026/12/copiii-nu-se-mai-joaca-afara-dar-ne-putem-juca-noi-cu-ei-inauntru.html</guid>
       <category>blogs</category>
       <pubDate>Wed, 16 Dec 2026 08:25:54 +0000</pubDate>
-    <dc:creator>Printesa Urbana</dc:creator><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/12/printesa-urbana-jucam-impreuna.jpeg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/12/printesa-urbana-jucam-impreuna.jpeg" medium="image" type="image/jpeg" /></item>
+    <dc:creator>Printesa Urbana</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:12:07+00:00" source="a4adddcb2eb43c93bbc7e2a97766efa3" /><media:thumbnail url="https://www.printesaurbana.ro/wp-content/uploads/2026/12/printesa-urbana-jucam-impreuna.jpeg" /><media:content url="https://www.printesaurbana.ro/wp-content/uploads/2026/12/printesa-urbana-jucam-impreuna.jpeg" medium="image" type="image/jpeg" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

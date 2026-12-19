@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:rssgen="https://ibaciu6.github.io/rss-generator/ns/body-cache" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
   <channel>
     <title>Naked Security</title>
     <link>https://news.sophos.com/</link>
@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 14:17:24 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 14:17:24 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 15:01:53 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 15:01:53 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>ARTEX: what Sophos MDR is seeing, and what we're doing about it</title>
@@ -19,7 +19,7 @@
       <guid isPermaLink="false">https://www.sophos.com/en-us/blog/artex-what-sophos-mdr-is-seeing-and-what-we-re-doing-about-it</guid>
       <category>cyber</category>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-    <media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt81fe368c643475df/6b1c2b306a006e10870e98e4/GettyImages-1129515465.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt81fe368c643475df/6b1c2b306a006e10870e98e4/GettyImages-1129515465.jpg" medium="image" type="image/jpeg" /></item>
+    <rssgen:body state="cached" fetched="2026-12-19T15:11:59+00:00" source="561689e8a5783d88d543171f7188a064" /><media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt81fe368c643475df/6b1c2b306a006e10870e98e4/GettyImages-1129515465.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt81fe368c643475df/6b1c2b306a006e10870e98e4/GettyImages-1129515465.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>NemesIIS (CVE-2026-142748) – Sophos EDR and XDR Guidance</title>
       <link>https://www.sophos.com/en-us/blog/nemesiis-cve-2026-142748-sophos-edr-and-xdr-guidance</link>
@@ -28,7 +28,7 @@
       <guid isPermaLink="false">https://www.sophos.com/en-us/blog/nemesiis-cve-2026-142748-sophos-edr-and-xdr-guidance</guid>
       <category>cyber</category>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-    <media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt1c6b837c29e86a8b/6b201245ae3ac16bc48932cf/nemesiis-glass-edr-xdr-guidance-blog-image.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt1c6b837c29e86a8b/6b201245ae3ac16bc48932cf/nemesiis-glass-edr-xdr-guidance-blog-image.jpg" medium="image" type="image/jpeg" /></item>
+    <rssgen:body state="cached" fetched="2026-12-19T15:11:59+00:00" source="28ec6d8d26ce59257cdcf3af530faa96" /><media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt1c6b837c29e86a8b/6b201245ae3ac16bc48932cf/nemesiis-glass-edr-xdr-guidance-blog-image.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt1c6b837c29e86a8b/6b201245ae3ac16bc48932cf/nemesiis-glass-edr-xdr-guidance-blog-image.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>NemesIIS (CVE-2026-142748) – Sophos MDR Guidance</title>
       <link>https://www.sophos.com/en-us/blog/nemesiis-cve-2026-142748-sophos-mdr-guidance</link>
@@ -37,7 +37,7 @@
       <guid isPermaLink="false">https://www.sophos.com/en-us/blog/nemesiis-cve-2026-142748-sophos-mdr-guidance</guid>
       <category>cyber</category>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-    <media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt0e1be0d4206fdb2d/6b2013667a82180b1fd2dbb5/nemesiis-glass-mdr-guidance-blog-image.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt0e1be0d4206fdb2d/6b2013667a82180b1fd2dbb5/nemesiis-glass-mdr-guidance-blog-image.jpg" medium="image" type="image/jpeg" /></item>
+    <rssgen:body state="cached" fetched="2026-12-19T15:12:00+00:00" source="3a627227d2c909bead06b4b6ac2a6afa" /><media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt0e1be0d4206fdb2d/6b2013667a82180b1fd2dbb5/nemesiis-glass-mdr-guidance-blog-image.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt0e1be0d4206fdb2d/6b2013667a82180b1fd2dbb5/nemesiis-glass-mdr-guidance-blog-image.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>NemesIIS leads to multiple strains of ransomware</title>
       <link>https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware</link>
@@ -46,7 +46,7 @@
       <guid isPermaLink="false">https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware</guid>
       <category>cyber</category>
       <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
-    <media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt5cf81f37a9b0514d/6ad790c5d080ff1fa84059a9/the-frontlines-logo.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt5cf81f37a9b0514d/6ad790c5d080ff1fa84059a9/the-frontlines-logo.jpg" medium="image" type="image/jpeg" /></item>
+    <rssgen:body state="cached" fetched="2026-12-19T15:12:00+00:00" source="e1082133e887dace15521d785106a4b0" /><media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt5cf81f37a9b0514d/6ad790c5d080ff1fa84059a9/the-frontlines-logo.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt5cf81f37a9b0514d/6ad790c5d080ff1fa84059a9/the-frontlines-logo.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Getting ready for post-quantum cryptography: what Sophos Firewall customers can do today</title>
       <link>https://www.sophos.com/en-us/blog/getting-ready-for-post-quantum-cryptography-what-sophos-firewall-customers-can-do-today</link>
@@ -55,7 +55,7 @@
       <guid isPermaLink="false">https://www.sophos.com/en-us/blog/getting-ready-for-post-quantum-cryptography-what-sophos-firewall-customers-can-do-today</guid>
       <category>cyber</category>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-    <media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt737b38295e0f55b4/6b206c273b4f7f808dd41e84/GettyImages-2160336602.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt737b38295e0f55b4/6b206c273b4f7f808dd41e84/GettyImages-2160336602.jpg" medium="image" type="image/jpeg" /></item>
+    <rssgen:body state="cached" fetched="2026-12-19T15:12:00+00:00" source="674444f86270d316bf39ef1dfe85980d" /><media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt737b38295e0f55b4/6b206c273b4f7f808dd41e84/GettyImages-2160336602.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt737b38295e0f55b4/6b206c273b4f7f808dd41e84/GettyImages-2160336602.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Additional details on Cisco FMC attacks delivering Cyclops Blink</title>
       <link>https://www.sophos.com/en-us/blog/additional-details-on-cisco-fmc-attacks-delivering-cyclops-blink</link>
@@ -64,7 +64,7 @@
       <guid isPermaLink="false">https://www.sophos.com/en-us/blog/additional-details-on-cisco-fmc-attacks-delivering-cyclops-blink</guid>
       <category>cyber</category>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
-    <media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/bltf23a839a7a2fb5c5/6b206c03c791894910fe7fc3/CyclopsBlink2-2612-Getty1405750746.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/bltf23a839a7a2fb5c5/6b206c03c791894910fe7fc3/CyclopsBlink2-2612-Getty1405750746.jpg" medium="image" type="image/jpeg" /></item>
+    <rssgen:body state="cached" fetched="2026-12-19T15:12:01+00:00" source="bd0e6afbc677b2c9f98765711321a2d3" /><media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/bltf23a839a7a2fb5c5/6b206c03c791894910fe7fc3/CyclopsBlink2-2612-Getty1405750746.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/bltf23a839a7a2fb5c5/6b206c03c791894910fe7fc3/CyclopsBlink2-2612-Getty1405750746.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Outrunning AI-Enabled Attacks: Closing the Speed Gap in Patching and Incident Response</title>
       <link>https://www.sophos.com/en-us/blog/outrunning-ai-enabled-attacks-closing-the-speed-gap-in-patching-and-incident-response</link>
@@ -73,7 +73,7 @@
       <guid isPermaLink="false">https://www.sophos.com/en-us/blog/outrunning-ai-enabled-attacks-closing-the-speed-gap-in-patching-and-incident-response</guid>
       <category>cyber</category>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
-    <media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt5cf81f37a9b0514d/6ad790c5d080ff1fa84059a9/the-frontlines-logo.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt5cf81f37a9b0514d/6ad790c5d080ff1fa84059a9/the-frontlines-logo.jpg" medium="image" type="image/jpeg" /></item>
+    <rssgen:body state="cached" fetched="2026-12-19T15:12:01+00:00" source="8421457f2b14a4d3ad85b84fce25e905" /><media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt5cf81f37a9b0514d/6ad790c5d080ff1fa84059a9/the-frontlines-logo.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt5cf81f37a9b0514d/6ad790c5d080ff1fa84059a9/the-frontlines-logo.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Cybersecurity’s Pandemic Moment: The Growing Strain on Incident Response Capacity</title>
       <link>https://www.sophos.com/en-us/blog/cybersecurity-s-pandemic-moment-the-growing-strain-on-incident-response-capacity</link>
@@ -82,7 +82,7 @@
       <guid isPermaLink="false">https://www.sophos.com/en-us/blog/cybersecurity-s-pandemic-moment-the-growing-strain-on-incident-response-capacity</guid>
       <category>cyber</category>
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
-    <media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt1cd3957b95cddac8/6b22d6142c5f0d3c723c52bb/cybersecuritys-pandemic-moment-blog-image.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt1cd3957b95cddac8/6b22d6142c5f0d3c723c52bb/cybersecuritys-pandemic-moment-blog-image.jpg" medium="image" type="image/jpeg" /></item>
+    <rssgen:body state="cached" fetched="2026-12-19T15:12:02+00:00" source="88006204d7b27a0247278dc0ad4657d8" /><media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt1cd3957b95cddac8/6b22d6142c5f0d3c723c52bb/cybersecuritys-pandemic-moment-blog-image.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt1cd3957b95cddac8/6b22d6142c5f0d3c723c52bb/cybersecuritys-pandemic-moment-blog-image.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>The NemesIIS case that wasn’t: how a hands-on intruder hid among the exploiters</title>
       <link>https://www.sophos.com/en-us/blog/the-nemesiis-case-that-wasnt</link>
@@ -91,6 +91,6 @@
       <guid isPermaLink="false">https://www.sophos.com/en-us/blog/the-nemesiis-case-that-wasnt</guid>
       <category>cyber</category>
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-    <media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt5cf81f37a9b0514d/6ad790c5d080ff1fa84059a9/the-frontlines-logo.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt5cf81f37a9b0514d/6ad790c5d080ff1fa84059a9/the-frontlines-logo.jpg" medium="image" type="image/jpeg" /></item>
+    <rssgen:body state="cached" fetched="2026-12-19T15:12:02+00:00" source="5c7d2de379ef1513f693d850ea8ca8ab" /><media:thumbnail url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt5cf81f37a9b0514d/6ad790c5d080ff1fa84059a9/the-frontlines-logo.jpg" /><media:content url="https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt5cf81f37a9b0514d/6ad790c5d080ff1fa84059a9/the-frontlines-logo.jpg" medium="image" type="image/jpeg" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

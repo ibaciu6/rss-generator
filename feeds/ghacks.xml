@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
   <channel>
     <title>gHacks Technology News</title>
     <link>https://www.ghacks.net/</link>
@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 14:16:25 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 14:16:25 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 14:57:44 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 14:57:44 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Spotify Adds Unlimited Listening for More Than 10,000 Audiobooks, but Only for Audiobooks+ (2026)</title>
@@ -24,7 +24,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/10/spotify-adds-unlimited-listening-for-more-than-10000-audiobooks-but-only-for-audiobooks/</guid>
       <category>tech</category>
       <pubDate>Thu, 10 Dec 2026 17:33:13 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Diablo First Person Mod Is Complete and Lets You Play the 1996 Classic From a New View (1996)</title>
       <link>https://www.ghacks.net/2026/12/10/diablo-first-person-mod-is-complete-and-lets-you-play-the-1996-classic-from-a-new-view/</link>
@@ -44,7 +44,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/10/diablo-first-person-mod-is-complete-and-lets-you-play-the-1996-classic-from-a-new-view/</guid>
       <category>tech</category>
       <pubDate>Thu, 10 Dec 2026 17:34:56 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>BioShock Is Back: 2K Announces a 2028 Remake, New Game Memento Mori and a Free Legacy Update (2028)</title>
       <link>https://www.ghacks.net/2026/12/11/bioshock-returns-with-a-2028-remake-new-game-memento-mori-and-a-free-legacy-collection-update/</link>
@@ -60,7 +60,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/11/bioshock-returns-with-a-2028-remake-new-game-memento-mori-and-a-free-legacy-collection-update/</guid>
       <category>tech</category>
       <pubDate>Fri, 11 Dec 2026 16:29:12 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Cloudflare Will Switch Off 1.1.1.1 DNS in Belgium on January 2: What to Use Instead (2026)</title>
       <link>https://www.ghacks.net/2026/12/11/cloudflare-will-shut-off-1-1-1-1-dns-in-belgium-on-january-2-after-a-piracy-blocking-order/</link>
@@ -75,7 +75,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/11/cloudflare-will-shut-off-1-1-1-1-dns-in-belgium-on-january-2-after-a-piracy-blocking-order/</guid>
       <category>tech</category>
       <pubDate>Fri, 11 Dec 2026 16:32:19 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Linux Is Going to Space: Linux Foundation Backs a Common OS for Satellites and Spacecraft (2026)</title>
       <link>https://www.ghacks.net/2026/12/11/linux-foundation-launches-space-grade-linux-foundation-to-build-a-common-linux-for-spacecraft/</link>
@@ -90,7 +90,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/11/linux-foundation-launches-space-grade-linux-foundation-to-build-a-common-linux-for-spacecraft/</guid>
       <category>tech</category>
       <pubDate>Fri, 11 Dec 2026 16:33:34 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Nvidia Reflex 2 Is Finally Out: Frame Warp Cuts Latency by up to 74% in The Finals (2026)</title>
       <link>https://www.ghacks.net/2026/12/11/nvidia-reflex-2-with-frame-warp-is-out-in-the-finals-and-cuts-pc-latency-by-up-to-74/</link>
@@ -107,7 +107,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/11/nvidia-reflex-2-with-frame-warp-is-out-in-the-finals-and-cuts-pc-latency-by-up-to-74/</guid>
       <category>tech</category>
       <pubDate>Fri, 11 Dec 2026 16:33:56 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Windows 11 KB5143899 Fixes Bluetooth Calling, but Task Manager Still Shows the Wrong CPU Speed (2026)</title>
       <link>https://www.ghacks.net/2026/12/13/windows-11-kb5143899-fixes-bluetooth-calling-but-task-manager-still-shows-the-wrong-cpu-speed/</link>
@@ -121,7 +121,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/13/windows-11-kb5143899-fixes-bluetooth-calling-but-task-manager-still-shows-the-wrong-cpu-speed/</guid>
       <category>tech</category>
       <pubDate>Sun, 13 Dec 2026 16:39:54 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>WD TrackFlex Hard Drives Switch Between CMR and SMR With One Command for up to 25% More Capacity (2026)</title>
       <link>https://www.ghacks.net/2026/12/13/wd-trackflex-hard-drives-switch-between-cmr-and-smr-with-one-command-for-up-to-25-more-capacity/</link>
@@ -136,7 +136,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/13/wd-trackflex-hard-drives-switch-between-cmr-and-smr-with-one-command-for-up-to-25-more-capacity/</guid>
       <category>tech</category>
       <pubDate>Sun, 13 Dec 2026 16:48:28 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Geardox Is a New Open Source DOS Emulator That Builds the Right Retro PC for Each Game (2026)</title>
       <link>https://www.ghacks.net/2026/12/13/geardox-is-a-new-open-source-dos-emulator-that-builds-the-right-retro-pc-for-each-game/</link>
@@ -152,7 +152,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/13/geardox-is-a-new-open-source-dos-emulator-that-builds-the-right-retro-pc-for-each-game/</guid>
       <category>tech</category>
       <pubDate>Sun, 13 Dec 2026 16:53:59 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>The Witcher 4 Hits 1 Million Wishlists in Under 24 Hours After Its Lady Gaga Reveal (2026)</title>
       <link>https://www.ghacks.net/2026/12/13/the-witcher-4-hits-1-million-wishlists-in-under-24-hours-after-its-lady-gaga-reveal/</link>
@@ -168,7 +168,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/13/the-witcher-4-hits-1-million-wishlists-in-under-24-hours-after-its-lady-gaga-reveal/</guid>
       <category>tech</category>
       <pubDate>Sun, 13 Dec 2026 16:55:59 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Cisco Will Switch Off OpenDNS in Belgium on December 17, After Cloudflare's 1.1.1.1 Exit (2026)</title>
       <link>https://www.ghacks.net/2026/12/14/cisco-will-switch-off-opendns-in-belgium-on-december-17-after-cloudflares-1-1-1-1-exit/</link>
@@ -182,7 +182,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/14/cisco-will-switch-off-opendns-in-belgium-on-december-17-after-cloudflares-1-1-1-1-exit/</guid>
       <category>tech</category>
       <pubDate>Mon, 14 Dec 2026 15:10:58 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Leaked Keys in Monitor Firmware Break HDMI Copy Protection: Researcher Decrypts 4K Netflix (2026)</title>
       <link>https://www.ghacks.net/2026/12/14/leaked-keys-in-monitor-firmware-break-hdmi-copy-protection-researcher-decrypts-4k-netflix/</link>
@@ -196,7 +196,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/14/leaked-keys-in-monitor-firmware-break-hdmi-copy-protection-researcher-decrypts-4k-netflix/</guid>
       <category>tech</category>
       <pubDate>Mon, 14 Dec 2026 15:13:37 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>AI Boom Triples Wikipedia's Hardware Bill to $13 Million a Year (2026)</title>
       <link>https://www.ghacks.net/2026/12/14/ai-boom-triples-wikipedias-hardware-bill-to-13-million-a-year/</link>
@@ -212,7 +212,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/14/ai-boom-triples-wikipedias-hardware-bill-to-13-million-a-year/</guid>
       <category>tech</category>
       <pubDate>Mon, 14 Dec 2026 15:21:34 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Escape from Tarkov Is Down Indefinitely: Battlestate Promises Compensation for the Outage (2026)</title>
       <link>https://www.ghacks.net/2026/12/14/escape-from-tarkov-is-down-indefinitely-battlestate-promises-compensation-for-the-outage/</link>
@@ -226,7 +226,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/14/escape-from-tarkov-is-down-indefinitely-battlestate-promises-compensation-for-the-outage/</guid>
       <category>tech</category>
       <pubDate>Mon, 14 Dec 2026 15:28:44 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Google Launches the Free Gemini Agent That Runs Errands in Gmail, Calendar and the Web (2026)</title>
       <link>https://www.ghacks.net/2026/12/15/google-launches-the-free-gemini-agent-that-runs-errands-in-gmail-calendar-and-the-web/</link>
@@ -241,7 +241,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/15/google-launches-the-free-gemini-agent-that-runs-errands-in-gmail-calendar-and-the-web/</guid>
       <category>tech</category>
       <pubDate>Tue, 15 Dec 2026 13:41:43 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Windows 11 PCs Without TPM 2.0 Can Freeze After November Updates, Microsoft Confirms (2026)</title>
       <link>https://www.ghacks.net/2026/12/15/windows-11-pcs-without-tpm-2-0-can-freeze-after-november-updates-microsoft-confirms/</link>
@@ -255,7 +255,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/15/windows-11-pcs-without-tpm-2-0-can-freeze-after-november-updates-microsoft-confirms/</guid>
       <category>tech</category>
       <pubDate>Tue, 15 Dec 2026 13:42:14 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Fujifilm Warns Modified Camera Firmware Can Brick Cameras and Void the Warranty (2026)</title>
       <link>https://www.ghacks.net/2026/12/15/fujifilm-warns-modified-camera-firmware-can-brick-cameras-and-void-the-warranty/</link>
@@ -271,7 +271,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/15/fujifilm-warns-modified-camera-firmware-can-brick-cameras-and-void-the-warranty/</guid>
       <category>tech</category>
       <pubDate>Tue, 15 Dec 2026 13:44:47 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>World of Warcraft Drops Its Eight-Week Patch Schedule as Eclipse Slips to February 16 (2026)</title>
       <link>https://www.ghacks.net/2026/12/15/world-of-warcraft-drops-its-eight-week-patch-schedule-as-eclipse-slips-to-february-16/</link>
@@ -285,7 +285,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/15/world-of-warcraft-drops-its-eight-week-patch-schedule-as-eclipse-slips-to-february-16/</guid>
       <category>tech</category>
       <pubDate>Tue, 15 Dec 2026 13:47:20 +0000</pubDate>
-    </item>
+    <dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Roblox Pre-Roll Video Ads Start Playing While Games Load, and Creators Cannot Opt Out (2026)</title>
       <link>https://www.ghacks.net/2026/12/16/roblox-pre-roll-video-ads-loading-screens/</link>
@@ -299,7 +299,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/16/roblox-pre-roll-video-ads-loading-screens/</guid>
       <category>tech</category>
       <pubDate>Wed, 16 Dec 2026 15:33:18 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/roblox-studio-player-emulator-preroll-ad-toggle.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/roblox-studio-player-emulator-preroll-ad-toggle.webp" medium="image" type="image/webp" /></item>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/roblox-studio-player-emulator-preroll-ad-toggle.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/roblox-studio-player-emulator-preroll-ad-toggle.webp" medium="image" type="image/webp" /><dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Radeon RX 6000 and RX 5000 Cards Get No Fix for Firmware Flaws, AMD Confirms (2026)</title>
       <link>https://www.ghacks.net/2026/12/16/radeon-rx-6000-5000-firmware-flaws-no-fix/</link>
@@ -338,7 +338,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/16/radeon-rx-6000-5000-firmware-flaws-no-fix/</guid>
       <category>tech</category>
       <pubDate>Wed, 16 Dec 2026 15:40:15 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/amd-sb-6017-radeon-video-bios-bulletin.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/amd-sb-6017-radeon-video-bios-bulletin.webp" medium="image" type="image/webp" /></item>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/amd-sb-6017-radeon-video-bios-bulletin.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/amd-sb-6017-radeon-video-bios-bulletin.webp" medium="image" type="image/webp" /><dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Backblaze Drive Stats Q3 2026: 96% of New Hard Drives Are 20TB or Larger (2026)</title>
       <link>https://www.ghacks.net/2026/12/16/backblaze-drive-stats-q3-2026-failure-rates/</link>
@@ -373,7 +373,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/16/backblaze-drive-stats-q3-2026-failure-rates/</guid>
       <category>tech</category>
       <pubDate>Wed, 16 Dec 2026 15:55:33 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/backblaze-drive-stats-q3-2026-infographic-scaled.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/backblaze-drive-stats-q3-2026-infographic-scaled.webp" medium="image" type="image/webp" /></item>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/backblaze-drive-stats-q3-2026-infographic-scaled.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/backblaze-drive-stats-q3-2026-infographic-scaled.webp" medium="image" type="image/webp" /><dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Meta Must Let Rival AI Agents Back on WhatsApp in the UK, CMA Orders (2026)</title>
       <link>https://www.ghacks.net/2026/12/16/whatsapp-rival-ai-agents-cma-meta-order/</link>
@@ -388,7 +388,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/16/whatsapp-rival-ai-agents-cma-meta-order/</guid>
       <category>tech</category>
       <pubDate>Wed, 16 Dec 2026 15:57:09 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/cma-meta-whatsapp-rival-ai-agents-order-1.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/cma-meta-whatsapp-rival-ai-agents-order-1.webp" medium="image" type="image/webp" /></item>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/cma-meta-whatsapp-rival-ai-agents-order-1.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/cma-meta-whatsapp-rival-ai-agents-order-1.webp" medium="image" type="image/webp" /><dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Path of Exile 2 Halves Army Costs and Weakens Sevira's Castle in Upcoming 1.0 Fixes (2026)</title>
       <link>https://www.ghacks.net/2026/12/17/path-of-exile-2-1-0-endgame-fixes/</link>
@@ -404,7 +404,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/17/path-of-exile-2-1-0-endgame-fixes/</guid>
       <category>tech</category>
       <pubDate>Thu, 17 Dec 2026 11:41:42 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/path-of-exile-2-1-0-fixes-announcement-1.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/path-of-exile-2-1-0-fixes-announcement-1.webp" medium="image" type="image/webp" /></item>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/path-of-exile-2-1-0-fixes-announcement-1.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/path-of-exile-2-1-0-fixes-announcement-1.webp" medium="image" type="image/webp" /><dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Google Search Without AI Is Coming to Schools and Parents in a $1 Billion FTC Settlement (2026)</title>
       <link>https://www.ghacks.net/2026/12/17/google-search-without-ai-is-coming-to-schools-and-parents-in-a-1-billion-ftc-settlement/</link>
@@ -420,7 +420,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/17/google-search-without-ai-is-coming-to-schools-and-parents-in-a-1-billion-ftc-settlement/</guid>
       <category>tech</category>
       <pubDate>Thu, 17 Dec 2026 11:50:23 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/google-search-experience-settings-schools-1.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/google-search-experience-settings-schools-1.webp" medium="image" type="image/webp" /></item>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/google-search-experience-settings-schools-1.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/google-search-experience-settings-schools-1.webp" medium="image" type="image/webp" /><dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Mailbird Next 4.38.2 for Windows Shipped With Malware, and Mailbird Advises Reinstalling Windows (2026)</title>
       <link>https://www.ghacks.net/2026/12/17/mailbird-next-4-38-2-malware-windows/</link>
@@ -435,7 +435,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/17/mailbird-next-4-38-2-malware-windows/</guid>
       <category>tech</category>
       <pubDate>Thu, 17 Dec 2026 12:06:30 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/mailbird-next-4-38-2-security-notice-1.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/mailbird-next-4-38-2-security-notice-1.webp" medium="image" type="image/webp" /></item>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/mailbird-next-4-38-2-security-notice-1.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/mailbird-next-4-38-2-security-notice-1.webp" medium="image" type="image/webp" /><dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Classic Outlook Gets Support Until at Least 2035, and Microsoft Drops Its Automatic Switch (2035)</title>
       <link>https://www.ghacks.net/2026/12/17/classic-outlook-support-2035-new-outlook/</link>
@@ -450,7 +450,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/17/classic-outlook-support-2035-new-outlook/</guid>
       <category>tech</category>
       <pubDate>Thu, 17 Dec 2026 12:13:14 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/microsoft-learn-new-outlook-opt-out-stage-2027-scaled.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/microsoft-learn-new-outlook-opt-out-stage-2027-scaled.webp" medium="image" type="image/webp" /></item>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/microsoft-learn-new-outlook-opt-out-stage-2027-scaled.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/microsoft-learn-new-outlook-opt-out-stage-2027-scaled.webp" medium="image" type="image/webp" /><dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Firestorm, a Free Command &amp; Conquer Shooter From the Renegade X Team, Launches December 18 (2026)</title>
       <link>https://www.ghacks.net/2026/12/18/firestorm-free-command-conquer-shooter-renegade-x/</link>
@@ -495,7 +495,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/18/firestorm-free-command-conquer-shooter-renegade-x/</guid>
       <category>tech</category>
       <pubDate>Fri, 18 Dec 2026 12:48:10 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/firestorm-phoenix-map.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/firestorm-phoenix-map.webp" medium="image" type="image/webp" /></item>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/firestorm-phoenix-map.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/firestorm-phoenix-map.webp" medium="image" type="image/webp" /><dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>TikTok Must Disable Infinite Scroll in the EU After a €1.91 Billion Digital Services Act Fine (2026)</title>
       <link>https://www.ghacks.net/2026/12/18/tiktok-eu-fine-infinite-scroll-digital-services-act/</link>
@@ -509,7 +509,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/18/tiktok-eu-fine-infinite-scroll-digital-services-act/</guid>
       <category>tech</category>
       <pubDate>Fri, 18 Dec 2026 12:57:03 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/european-commission-tiktok-fine-press-release.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/european-commission-tiktok-fine-press-release.webp" medium="image" type="image/webp" /></item>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/european-commission-tiktok-fine-press-release.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/european-commission-tiktok-fine-press-release.webp" medium="image" type="image/webp" /><dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Keenadu Android Malware Victims in Germany Now See a Warning Pop-Up From the BSI (2026)</title>
       <link>https://www.ghacks.net/2026/12/18/keenadu-android-malware-bsi-warning-germany/</link>
@@ -524,7 +524,7 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/18/keenadu-android-malware-bsi-warning-germany/</guid>
       <category>tech</category>
       <pubDate>Fri, 18 Dec 2026 13:03:40 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/bsi-keenadu-android-malware-warning-popup.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/bsi-keenadu-android-malware-warning-popup.webp" medium="image" type="image/webp" /></item>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/bsi-keenadu-android-malware-warning-popup.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/bsi-keenadu-android-malware-warning-popup.webp" medium="image" type="image/webp" /><dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Memory Prices Rose Again as Micron Warns DRAM Supply Will Be Tighter in (2027)</title>
       <link>https://www.ghacks.net/2026/12/18/memory-prices-micron-dram-supply-2027/</link>
@@ -534,6 +534,6 @@
       <guid isPermaLink="false">https://www.ghacks.net/2026/12/18/memory-prices-micron-dram-supply-2027/</guid>
       <category>tech</category>
       <pubDate>Fri, 18 Dec 2026 13:10:10 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/micron-q1-fiscal-2027-business-unit-results-scaled.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/micron-q1-fiscal-2027-business-unit-results-scaled.webp" medium="image" type="image/webp" /></item>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/micron-q1-fiscal-2027-business-unit-results-scaled.webp" /><media:content url="https://www.ghacks.net/wp-content/uploads/2026/12/micron-q1-fiscal-2027-business-unit-results-scaled.webp" medium="image" type="image/webp" /><dc:creator>Arthur Kay</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

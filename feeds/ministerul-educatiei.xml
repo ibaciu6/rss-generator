@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rssgen="https://ibaciu6.github.io/rss-generator/ns/body-cache" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" version="2.0">
   <channel>
     <title>Ministerul Educației Naționale</title>
     <link>https://www.edu.ro/</link>
@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>ro</language>
-    <lastBuildDate>Sat, 19 Dec 2026 14:18:53 +0000</lastBuildDate>
-    <pubDate>Sat, 19 Dec 2026 14:18:53 +0000</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 14:57:58 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 14:57:58 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Strategia Națională pentru prevenirea și combaterea extremismului violent, proiect în consultare publică</title>
@@ -68,7 +68,7 @@
       <guid isPermaLink="false">https://www.edu.ro/press_rel_81_26</guid>
       <category>education</category>
       <pubDate>Thu, 12 Nov 2026 12:40:05 +0000</pubDate>
-    </item>
+    <dc:creator>daniel.tomoni</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:56+00:00" source="7c811ffd89b825c1bf86de8317c8ccea" /></item>
     <item>
       <title>Concursurile pentru funcțiile didactice de lector universitar/șef de lucrări au fost deblocate</title>
       <link>https://www.edu.ro/press_rel_82_26</link>
@@ -91,7 +91,7 @@
       <guid isPermaLink="false">https://www.edu.ro/press_rel_82_26</guid>
       <category>education</category>
       <pubDate>Thu, 12 Nov 2026 13:36:29 +0000</pubDate>
-    </item>
+    <dc:creator>daniel.tomoni</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:56+00:00" source="cad5513136dc5745f2b0bc61491e08b5" /></item>
     <item>
       <title>Informare privind rezultatele probei de evaluare a proiectelor manageriale din cadrul concursului național pentru ocuparea funcțiilor de director și director adjunct</title>
       <link>https://www.edu.ro/press_rel_84_26</link>
@@ -135,7 +135,7 @@
       <guid isPermaLink="false">https://www.edu.ro/press_rel_84_26</guid>
       <category>education</category>
       <pubDate>Fri, 13 Nov 2026 11:12:58 +0000</pubDate>
-    </item>
+    <dc:creator>daniel.tomoni</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:56+00:00" source="cefc603d12cf1435e93e6c287739b716" /></item>
     <item>
       <title>Informare de presă</title>
       <link>https://www.edu.ro/press_rel_85_26</link>
@@ -158,7 +158,7 @@
       <guid isPermaLink="false">https://www.edu.ro/press_rel_85_26</guid>
       <category>education</category>
       <pubDate>Mon, 16 Nov 2026 09:57:51 +0000</pubDate>
-    </item>
+    <dc:creator>daniel.tomoni</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:57+00:00" source="4f3e9eb3c574c9b6a15519872a184a3e" /></item>
     <item>
       <title>Participarea ministrului Educației și Cercetării, Valentin-Sorin Costreie, la reuniunea Consiliului Educație, Tineret, Cultură și Sport - secțiunea Educație (19 noiembrie 2026)</title>
       <link>https://www.edu.ro/press_rel_86_26</link>
@@ -203,7 +203,7 @@
       <guid isPermaLink="false">https://www.edu.ro/press_rel_86_26</guid>
       <category>education</category>
       <pubDate>Mon, 23 Nov 2026 14:03:58 +0000</pubDate>
-    </item>
+    <dc:creator>daniel.tomoni</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:57+00:00" source="0ad13bb5c6443cf1bea3d3292e5fa7c2" /></item>
     <item>
       <title>Informare de presă</title>
       <link>https://www.edu.ro/press_rel_87_26</link>
@@ -239,7 +239,7 @@
       <guid isPermaLink="false">https://www.edu.ro/press_rel_87_26</guid>
       <category>education</category>
       <pubDate>Tue, 24 Nov 2026 11:52:21 +0000</pubDate>
-    </item>
+    <dc:creator>daniel.tomoni</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:57+00:00" source="6e2d016f479d8e5eb09340a908277684" /></item>
     <item>
       <title>Ministrul Educației și Cercetării, Valentin-Sorin Costreie, la Conferința „Choose Europe” de la München: „Europa poate fi locul în care cercetători talentați și dedicați vor să-și construiască viitorul”</title>
       <link>https://www.edu.ro/press_rel_88_26</link>
@@ -278,7 +278,7 @@
       <guid isPermaLink="false">https://www.edu.ro/press_rel_88_26</guid>
       <category>education</category>
       <pubDate>Fri, 04 Dec 2026 19:52:04 +0000</pubDate>
-    </item>
+    <dc:creator>daniel.tomoni</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:57+00:00" source="b9dcf36f620c398dec0a145eeb0fe192" /></item>
     <item>
       <title>Ministrul Valentin-Sorin Costreie @ Consiliul „Competitivitate” de la Bruxelles: „Europa nu trebuie doar să concentreze excelența, ci și să o multiplice”</title>
       <link>https://www.edu.ro/press_rel_89_26</link>
@@ -311,7 +311,7 @@
       <guid isPermaLink="false">https://www.edu.ro/press_rel_89_26</guid>
       <category>education</category>
       <pubDate>Mon, 07 Dec 2026 11:00:06 +0000</pubDate>
-    </item>
+    <dc:creator>daniel.tomoni</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:58+00:00" source="5c1000ccdbb48359a238d3d3c0825837" /></item>
     <item>
       <title>Sinteza rezultatelor înregistrate în sesiunea 2026 a concursului pentru ocuparea funcției de director sau director adjunct în unitățile de învățământ preuniversitar de stat</title>
       <link>https://www.edu.ro/press_rel_90_26_rezultate_concurs_directori</link>
@@ -369,7 +369,7 @@
       <guid isPermaLink="false">https://www.edu.ro/press_rel_90_26_rezultate_concurs_directori</guid>
       <category>education</category>
       <pubDate>Wed, 09 Dec 2026 14:11:53 +0000</pubDate>
-    </item>
+    <dc:creator>daniel.tomoni</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:58+00:00" source="ac065c2e8390208ff15dd76bac4185be" /></item>
     <item>
       <title>Gala de premiere a olimpicilor internaționali (15 decembrie, Palatul Național al Copiilor, București)</title>
       <link>https://www.edu.ro/press_rel_91_26_premiere_olimpici_internationali</link>
@@ -511,6 +511,6 @@
       <guid isPermaLink="false">https://www.edu.ro/press_rel_91_26_premiere_olimpici_internationali</guid>
       <category>education</category>
       <pubDate>Mon, 14 Dec 2026 13:04:43 +0000</pubDate>
-    </item>
+    <dc:creator>daniel.tomoni</dc:creator><rssgen:body state="cached" fetched="2026-12-19T15:11:58+00:00" source="1660759e1b13f3b1d20fe9ccb2355d8e" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
