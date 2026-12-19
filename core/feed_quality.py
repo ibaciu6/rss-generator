@@ -178,16 +178,28 @@ def _parse_item_date(raw: str | None) -> datetime | None:
 
 
 def feed_stats(path: Path, *, now: datetime | None = None) -> dict | None:
-    """Quality numbers for one published feed file, or None if unreadable.
+    """Quality numbers for one published feed file, or None if unreadable."""
+    try:
+        return feed_stats_xml(path.read_bytes(), now=now)
+    except OSError:
+        return None
+
+
+def feed_stats_xml(data: bytes | None, *, now: datetime | None = None) -> dict | None:
+    """Quality numbers for one feed document, or None if unreadable.
 
     Body length is *visible text* of ``content:encoded`` (falling back to
     ``description``), never the summary in ``description`` when a body
-    exists -- gotcha 39: guards and measurements read the body.
+    exists -- gotcha 39: guards and measurements read the body. The
+    bytes form lets enrichment measure the feed *as generated* (the
+    "in" side of the preservation gate) before it rewrites it.
     """
     now = now or datetime.now(UTC)
+    if not data:
+        return None
     try:
-        root = ET.parse(path).getroot()
-    except (OSError, ET.ParseError):
+        root = ET.fromstring(data)
+    except ET.ParseError:
         return None
     channel = root.find("channel")
     items = channel.findall("item") if channel is not None else []
@@ -258,6 +270,38 @@ def quality_alerts(previous: dict | None, current: dict) -> list[dict]:
     return alerts
 
 
+def preservation_alerts(source: dict | None, current: dict) -> list[dict]:
+    """In-vs-out gate: metadata the source carried must survive enrichment.
+
+    ``source`` is the feed as generated (author/image coverage the
+    source itself supplied); ``current`` is the enriched result. A
+    collapse here is the pipeline damaging good input -- the measured
+    author 100% -> 0% class -- which a run-vs-run comparison cannot
+    see once the damaged state becomes the baseline. Same thresholds
+    as the drop alerts, so a feed that never had bylines stays quiet.
+    """
+    if not source:
+        return []
+    alerts: list[dict] = []
+    for key, kind, label in (
+        ("author_pct", "author-loss", "author"),
+        ("img_pct", "img-loss", "image"),
+    ):
+        source_pct = source.get(key) or 0.0
+        pct = current.get(key) or 0.0
+        if source_pct >= PCT_DROP_MIN_PREVIOUS and pct <= source_pct - PCT_DROP_POINTS:
+            alerts.append(
+                {
+                    "kind": kind,
+                    "detail": (
+                        f"{label} coverage {source_pct:.0f}% in source "
+                        f"-> {pct:.0f}% published"
+                    ),
+                }
+            )
+    return alerts
+
+
 def load_feed_stats(path: Path) -> dict:
     """Previous committed stats document, or an empty one."""
     try:
@@ -310,7 +354,18 @@ def write_feed_stats(
                 if previous
                 else None
             ),
-            "alerts": quality_alerts(previous, quality),
+            "source_author_pct": counters.get("source_author_pct"),
+            "source_img_pct": counters.get("source_img_pct"),
+            "alerts": quality_alerts(previous, quality)
+            + preservation_alerts(
+                {
+                    "author_pct": counters.get("source_author_pct"),
+                    "img_pct": counters.get("source_img_pct"),
+                }
+                if counters.get("source_author_pct") is not None
+                else None,
+                quality,
+            ),
         }
         feeds[filename] = entry
     document = {

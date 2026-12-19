@@ -109,7 +109,7 @@ class TestTorrentCinesrc:
             patch.object(se, "search_movie", return_value=info),
             patch.object(se, "search_tv", return_value=None),
         ):
-            se.process_feed(feed, epguides_mapping={}, feed_category="torrents")
+            se.process_feed(feed, epguides_mapping={}, torrent_links=True)
         text = feed.read_text(encoding="utf-8")
         assert "CineSrc" not in text, text
 

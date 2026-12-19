@@ -1,6 +1,6 @@
 """Tests for the enrichment orchestrator (scripts/enrich_feeds.py).
 
-Covers the category -> mode routing table and the per-feed dispatch loop,
+Covers profile-based mode routing and the per-feed dispatch loop,
 including the regressions fixed when the old enrich_posters.py monolith was
 replaced by the enrichers/ package.
 """
@@ -16,13 +16,9 @@ from unittest.mock import patch
 import httpx
 import pytest
 
+from core.profiles import CATEGORY_PROFILES, category_profile, resolve_profile
 from scripts import enrich_feeds as ef
-from scripts.enrich_feeds import (
-    CATEGORY_ENRICHMENT,
-    _base_url,
-    _get_category_enrichment_config,
-    _resolve_mode,
-)
+from scripts.enrich_feeds import _base_url
 from scripts.enrichers import article_enricher as ae
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -43,14 +39,21 @@ def _write_feed(path: Path, items: int = 2) -> Path:
     return path
 
 
-def _site(feed_file: str, category: str, kind: str | None = None, **kw) -> SimpleNamespace:
-    return SimpleNamespace(
+def _site(feed_file: str, category: str, kind: str | None = None, **kw):
+    from core.config import SiteConfig
+
+    return SiteConfig(
         name=kw.get("name", Path(feed_file).stem),
+        url=kw.get("url", "https://example.com/feed"),
+        method="rss",
+        item_selector="",
+        title_selector="",
+        link_selector="",
         feed_file=feed_file,
         category=category,
         kind=kind,
-        url=kw.get("url", "https://example.com/feed"),
         enhance_mode=kw.get("enhance_mode"),
+        excerpt_only=kw.get("excerpt_only", False),
         detail_article_selector=kw.get("detail_article_selector"),
         ad_selectors=kw.get("ad_selectors", []),
     )
@@ -62,37 +65,35 @@ def _site(feed_file: str, category: str, kind: str | None = None, **kw) -> Simpl
 
 
 class TestCategoryRouting:
-    def test_every_category_in_sites_yaml_is_mapped_explicitly(self):
-        """No site should silently fall through to the default mode."""
+    def test_every_category_in_sites_yaml_has_a_profile(self):
+        """No site should silently fall through to a default mode."""
         from core.config import load_config
 
         cfg = load_config(REPO_ROOT / "config" / "sites.yaml")
-        unmapped = sorted({s.category for s in cfg.sites if s.category not in CATEGORY_ENRICHMENT})
-        assert unmapped == [], f"categories missing from CATEGORY_ENRICHMENT: {unmapped}"
+        unmapped = sorted({s.category for s in cfg.sites if s.category not in CATEGORY_PROFILES})
+        assert unmapped == [], f"categories missing a profile: {unmapped}"
 
-    def test_every_configured_mode_is_actually_dispatched(self):
+    def test_every_profile_mode_is_actually_dispatched(self):
         """Guards against the old `catalog`/`torrent` modes, which nothing handled."""
-        modes = {cfg["mode"] for cfg in CATEGORY_ENRICHMENT.values()}
+        modes = {p.enrich_mode for p in CATEGORY_PROFILES.values()}
         assert modes <= DISPATCHED_MODES, f"unreachable modes declared: {modes - DISPATCHED_MODES}"
-
-    def test_cinema_sites_are_enriched(self):
-        """`cinema` used to map to `catalog`, which no branch handled."""
-        assert _get_category_enrichment_config("cinema")["mode"] == "streaming"
 
     def test_releases_site_is_enriched(self):
         """`releases` used to map to `{"mode": "none"}`, i.e. skipped."""
-        assert _get_category_enrichment_config("releases")["mode"] == "streaming"
+        assert category_profile("releases").enrich_mode == "streaming"
 
-    def test_unknown_category_falls_back_to_streaming_not_none(self):
-        """A new site should keep its enrichment, not silently lose it."""
-        assert _get_category_enrichment_config("brand-new-category")["mode"] == "streaming"
+    def test_unknown_category_is_a_config_error_not_streaming(self):
+        """Phase 2: unknown/cinema/updates no longer silently stream."""
+        for bad in ("brand-new-category", "cinema", "updates", None, ""):
+            with pytest.raises(ValueError, match="unknown category"):
+                category_profile(bad)
 
     @pytest.mark.parametrize(
         "category,expected",
         [
             ("movies", "streaming"),
             ("episodes", "streaming"),
-            ("cinema", "streaming"),
+            ("series", "streaming"),
             ("torrents", "streaming"),
             ("releases", "streaming"),
             ("blogs", "article"),
@@ -105,15 +106,14 @@ class TestCategoryRouting:
         ],
     )
     def test_category_modes(self, category, expected):
-        assert _get_category_enrichment_config(category)["mode"] == expected
+        assert category_profile(category).enrich_mode == expected
 
     def test_site_enhance_mode_overrides_category(self):
-        assert _resolve_mode("movies", "none") == "none"
-        assert _resolve_mode("blogs", "streaming") == "streaming"
+        assert resolve_profile(category="movies", enhance_mode="none").enrich_mode == "none"
+        assert resolve_profile(category="blogs", enhance_mode="streaming").enrich_mode == "streaming"
 
     def test_category_used_when_no_override(self):
-        assert _resolve_mode("blogs", None) == "article"
-        assert _resolve_mode(None, None) == "streaming"
+        assert resolve_profile(category="blogs").enrich_mode == "article"
 
 
 class TestBaseUrl:
@@ -783,18 +783,7 @@ class TestTheExcerptSummarySaysWhy:
         excerpt_only=0, site_excerpt_only=False, seen_config=None,
     ):
         monkeypatch.setenv("RSS_GENERATOR_PROXY_URL", proxy)
-        site = SimpleNamespace(
-            name="x",
-            feed_file="x.xml",
-            url="https://example.com/",
-            category="blogs",
-            kind=None,
-            ad_selectors=[],
-            removals=[],
-            base_url="",
-            display_name="X",
-            excerpt_only=site_excerpt_only,
-        )
+        site = _site("x.xml", "blogs", excerpt_only=site_excerpt_only)
         (tmp_path / "x.xml").write_text(
             '<?xml version="1.0"?><rss><channel><title>t</title>'
             "<item><title>i</title><link>https://example.com/a</link>"
@@ -1071,7 +1060,7 @@ class TestMixedSceneFeedNotKindLocked:
         monkeypatch.setattr(se, "_lookup_link", lambda link: None)
         monkeypatch.setattr(se, "_epguides_map", lambda: {})
         se.process_feed(path, epguides_mapping={}, epguides_misses={},
-                        is_series_feed=None, feed_category="releases",
+                        is_series_feed=None, torrent_links=True,
                         keep_titles=True)
         item = ET.parse(path).getroot().find("channel").findall("item")[0]
         desc = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""

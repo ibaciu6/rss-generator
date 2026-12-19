@@ -10,9 +10,9 @@ A feed lists the modules it wants in ``config/sites.yaml``::
 
     content_modules: [air-date, poster, play]
 
-Omitting the key falls back to the defaults for the feed's ``kind`` and
-``category`` (see :func:`default_modules`). An explicit empty list disables
-every module for that feed.
+Omitting the key falls back to the category profile's modules
+(core/profiles.py, via :func:`default_modules`). An explicit empty list
+disables every module for that feed.
 
 The composer is a placement pass, not a generator. The streaming enricher writes
 each fragment once; this pass claims it back from wherever the source put it and
@@ -32,21 +32,6 @@ from typing import Literal
 
 ModuleSlot = Literal["lead", "poster", "body", "tail"]
 
-# Categories whose feeds are enriched from TMDb and carry a poster/links block.
-STREAMING_CATEGORIES = frozenset(
-    {"movies", "episodes", "series", "cinema", "torrents", "releases"}
-)
-# Categories whose items resolve to a playable film or episode, so the
-# player-page ▶ Play link is useful by default. Every streaming section the
-# index publishes carries it: Movies, Episodes, Torrents and Series (plus the
-# `releases` alias folded into Torrents).
-PLAY_CATEGORIES = frozenset(
-    {"movies", "episodes", "series", "torrents", "releases"}
-)
-# Categories whose items are episodes, so an air date is useful by default.
-EPISODE_CATEGORIES = frozenset({"series", "episodes"})
-
-
 def _player_labels() -> tuple[str, ...]:
     """Every label the enricher has ever written for a play link.
 
@@ -54,7 +39,9 @@ def _player_labels() -> tuple[str, ...]:
     one of the per-server anchors (``CineSrc``, ``VidSrc``, …). They are all the
     same module, so the composer has to recognise every published spelling.
     """
-    labels = ["▶ Play"]
+    # VidNest is removed from the registries (dead since 2026-10) but
+    # its label stays claimable so an old item's anchor still layouts.
+    labels = ["▶ Play", "VidNest"]
     try:
         from scripts.enrichers.player_servers import PLAYER_SERVERS
     except ImportError:  # pragma: no cover - direct module use without the package
@@ -71,38 +58,21 @@ class ContentModule:
     slot: ModuleSlot
     #: Anchor labels this module claims back from the body, if it is a tail bit.
     labels: tuple[str, ...] = ()
-    #: ``kind`` values that enable the module by default.
-    default_kinds: tuple[str, ...] = ()
-    #: ``category`` values that enable the module by default.
-    default_categories: tuple[str, ...] = ()
-    #: Whether a streaming feed (category/enhance_mode) enables it by default.
-    default_streaming: bool = False
 
 
 # Registry order is the layout order: a lead module first, the poster next, then
 # tail modules in the order their links should read.
 CONTENT_MODULES: tuple[ContentModule, ...] = (
-    ContentModule(
-        name="air-date",
-        slot="lead",
-        default_kinds=("series",),
-        default_categories=tuple(EPISODE_CATEGORIES),
-        default_streaming=True,
-    ),
-    ContentModule(name="poster", slot="poster", default_streaming=True),
+    ContentModule(name="air-date", slot="lead"),
+    ContentModule(name="poster", slot="poster"),
     # The synopsis is generated from TMDb's overview and written into the item's
     # prose. It has no anchor to claim: the composer leaves it in the body.
-    ContentModule(name="synopsis", slot="body", default_streaming=True),
-    ContentModule(
-        name="play",
-        slot="tail",
-        labels=_player_labels(),
-        default_categories=tuple(PLAY_CATEGORIES),
-    ),
-    ContentModule(name="trailer", slot="tail", labels=("Trailer",), default_streaming=True),
-    ContentModule(name="imdb", slot="tail", labels=("IMDb",), default_streaming=True),
-    ContentModule(name="tmdb", slot="tail", labels=("TMDb",), default_streaming=True),
-    ContentModule(name="epguides", slot="tail", labels=("EpGuides",), default_streaming=True),
+    ContentModule(name="synopsis", slot="body"),
+    ContentModule(name="play", slot="tail", labels=_player_labels()),
+    ContentModule(name="trailer", slot="tail", labels=("Trailer",)),
+    ContentModule(name="imdb", slot="tail", labels=("IMDb",)),
+    ContentModule(name="tmdb", slot="tail", labels=("TMDb",)),
+    ContentModule(name="epguides", slot="tail", labels=("EpGuides",)),
 )
 
 MODULE_BY_NAME: dict[str, ContentModule] = {m.name: m for m in CONTENT_MODULES}
@@ -114,11 +84,6 @@ def known_modules() -> list[str]:
     return list(MODULE_NAMES)
 
 
-def _ordered(names: set[str] | list[str]) -> tuple[str, ...]:
-    """Return `names` in registry order, dropping unknown ones."""
-    wanted = set(names)
-    return tuple(m.name for m in CONTENT_MODULES if m.name in wanted)
-
 
 def default_modules(
     *,
@@ -129,40 +94,18 @@ def default_modules(
 ) -> tuple[str, ...]:
     """The modules a feed gets when it does not configure ``content_modules``.
 
-    The defaults follow the feed's identity rather than a per-feed list: series
-    and streaming feeds get the poster/links block, the synopsis and the air
-    date, streaming and download feeds also get the play link, and article feeds
-    (news, blogs, cyber, …) get nothing. A feed can always override the result
-    with an explicit list.
+    Delegates to the profile registry (core/profiles.py): the category
+    profile decides, ``enhance_mode``/``player_servers`` override. An
+    unknown category raises, as it does at config load.
     """
-    if (enhance_mode or "").strip().lower() == "none":
-        return ()
+    from core.profiles import resolve_profile
 
-    category = (category or "").strip().lower()
-    streaming = (
-        (enhance_mode or "").strip().lower() == "streaming"
-        or category in STREAMING_CATEGORIES
-    )
-
-    enabled: list[str] = []
-    if streaming or kind == "series" or category in EPISODE_CATEGORIES:
-        enabled.append("air-date")
-    if streaming:
-        enabled.extend(("poster", "synopsis"))
-
-    # An explicit list, including an empty one, wins over the category default.
-    play = (
-        bool(player_servers)
-        if player_servers is not None
-        else category in PLAY_CATEGORIES
-    )
-    if play:
-        enabled.append("play")
-
-    if streaming:
-        enabled.extend(("trailer", "imdb", "tmdb", "epguides"))
-
-    return _ordered(enabled)
+    return resolve_profile(
+        category=category,
+        kind=kind,
+        enhance_mode=enhance_mode,
+        player_servers=player_servers,
+    ).content_modules
 
 
 def resolve_modules(

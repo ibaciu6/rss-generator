@@ -2,7 +2,7 @@
 """End-to-end check of the player_servers feature against a live TMDb key.
 
 Verifies the three-way contract:
-  - None   → per-category defaults (cinesrc + vidsrc + vidlink for torrents)
+  - None   → profile defaults (torrent server set)
   - []     → disable entirely for this feed
   - [...]  → explicit override
   - bad id → ValueError, not silent fallback
@@ -27,7 +27,7 @@ from scripts.env_loader import load_dotenv  # noqa: E402
 
 PLAYER_LABELS = (
     "CineSrc", "VidSrc", "VidSrc.buzz", "VidLink",
-    "VEmbed", "VidNest", "VidFast",
+    "VEmbed", "VidFast",
     "2Embed", "MedMedia03", "VidAPI",
     "Flicky", "cdnm.ink",
 )
@@ -85,7 +85,7 @@ def run_one(src: Path, *, player_servers: tuple[str, ...] | None):
         changed, stats = se.process_feed(
             src,
             epguides_mapping={},
-            feed_category="torrents",
+            torrent_links=True,
             keep_titles=True,
             player_servers=player_servers,
         )
@@ -191,7 +191,7 @@ def main() -> int:
         errors.append("[7] duplicate guard tags detected across servers")
 
     print("\n=== 8. TV items without episode marker skip servers with no series url ===")
-    for sid in ("vidlink", "vidnest", "vidfast", "flicky", "cdnm"):
+    for sid in ("vidlink", "vidfast", "flicky", "cdnm"):
         result = build_player_link(sid, 211288, None, "tv", "")
         if result is not None:
             errors.append(f"[8] {sid} produced a link for episode-less TV: {result}")

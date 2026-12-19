@@ -1,3 +1,30 @@
+# [2026-12-19] - Modules Phase 2: profile registry, preservation gate
+
+- **One profile registry** (`core/profiles.py`): category/kind/folder
+  are separate axes, resolved once per site (per-site override >
+  category profile > capability default > global). `kind` is required
+  and validated (`movie`/`series`/`article`/`release`), `folder`
+  defaults from the category so reader grouping is unchanged, and an
+  unknown category is a config error instead of silently streaming.
+  The seven hardcoded category sets (incl. the zero-site `cinema`
+  branches) are deleted; `tests/test_profiles.py` pins all 57 sites'
+  resolved profiles against the pre-refactor snapshot.
+- **Dead code removed:** the record-only dedup store
+  (`core/dedup.py`, `--cache`), the ignored `detail_url_transform`
+  key, dead `FIXES` entries, hackread/atlantic selectors that never
+  ran, duplicate removals/ad selectors, `enable_generic_removals`,
+  unread enrich flags, and the dead VidNest player server (both
+  registries; single-sourcing them is Phase 4). Implemented but
+  currently unset generic fields stay as capabilities.
+- **Preservation gate:** source author, categories and declared
+  image (media thumbnail/content, enclosure) are carried unless a
+  module explicitly replaces them; article enrichment fills a missing
+  byline but never overwrites the source's, and carries the source
+  image when extraction finds none. `feed-stats.json` records
+  in-vs-out source coverage and raises `author-loss`/`img-loss`
+  alerts when enrichment damages what the source supplied. GUIDs
+  unchanged.
+
 # [2026-12-19] - Modules Phase 1: body cache, syndicated feeds, quality stats
 
 - **Fetch each article once:** generation carries the previous enriched

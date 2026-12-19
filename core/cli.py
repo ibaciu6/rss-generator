@@ -25,12 +25,6 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Path to sites configuration YAML",
     )
     gen.add_argument(
-        "--cache",
-        type=Path,
-        default=Path("data/cache.json"),
-        help="Path to dedup cache file",
-    )
-    gen.add_argument(
         "--feeds-dir",
         type=Path,
         default=Path("feeds"),
@@ -90,7 +84,6 @@ def main(argv: list[str] | None = None) -> int:
         cfg = load_config(args.config)
         engine = GenerationEngine(
             config=cfg,
-            cache_path=args.cache,
             feeds_dir=args.feeds_dir,
             only_sites=args.sites,
         )

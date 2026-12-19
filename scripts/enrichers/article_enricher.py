@@ -757,6 +757,14 @@ async def enrich_article_feed(
             changed = True
             continue
 
+        # Preservation snapshot: the image the source itself shipped.
+        # If extraction produces a body with no image at all, this one
+        # is carried rather than publishing an imageless article.
+        _source_img = _IMG_SRC_RE.search(_item_body(item))
+        source_image = _source_img.group(1) if _source_img else None
+        if source_image and not source_image.lower().startswith(("http://", "https://")):
+            source_image = None
+
         link_el = item.find("link")
         if link_el is None or not link_el.text:
             stats["skipped"] += 1
@@ -894,6 +902,12 @@ async def enrich_article_feed(
             # the featured-image tag and any retained excerpt are joined here,
             # and the reader renders the joined string.
             full_description = sanitise_article_html("".join(new_parts))
+            if source_image and not _IMG_SRC_RE.search(full_description):
+                # Sanitised again with the carried tag: the source URL
+                # is third-party text interpolated into markup.
+                full_description = sanitise_article_html(
+                    _build_featured_image_tag(source_image) + full_description
+                )
             # The cap binds the description the reader actually loads, which is
             # the assembled string, not `cleaned_html`. The featured image and
             # any retained excerpt are added after the body was capped, and
@@ -919,12 +933,15 @@ async def enrich_article_feed(
             if encoded_el is not None:
                 encoded_el.text = full_description
 
-            author = extract_author(html)
-            if author:
-                creator = item.find(f"{{{DC_NS}}}creator")
-                if creator is None:
-                    creator = ET.SubElement(item, f"{{{DC_NS}}}creator")
-                if creator.text != author:
+            # Preservation: a byline the source stated is never
+            # overwritten by the article page's guess; extraction only
+            # fills a missing one.
+            creator = item.find(f"{{{DC_NS}}}creator")
+            if creator is None or not (creator.text or "").strip():
+                author = extract_author(html)
+                if author:
+                    if creator is None:
+                        creator = ET.SubElement(item, f"{{{DC_NS}}}creator")
                     creator.text = author
             # The body-cache stamp: generation compares `source` against
             # the next run's source fingerprint to decide reuse. The

@@ -82,7 +82,7 @@ class TestVidsrcOnTorrentFeeds:
             poster_url="https://image.tmdb.org/t/p/w342/x.jpg", title="Some Movie",
             year="2026", tmdb_id=12345, media_type="movie", imdb_id="tt1234567",
         )
-        _process(feed, info, feed_category="torrents")
+        _process(feed, info, torrent_links=True)
         text = feed.read_text(encoding="utf-8")
         assert "CineSrc" not in text and "VidSrc" not in text, text
         assert "▶ Play" in text or "player" in text, text
@@ -94,7 +94,7 @@ class TestVidsrcOnTorrentFeeds:
             poster_url="https://image.tmdb.org/t/p/w342/x.jpg", title="The Show",
             year="2024", tmdb_id=550, media_type="tv", imdb_id="tt1000000",
         )
-        _process(feed, info, feed_category="torrents", is_series_feed=True)
+        _process(feed, info, torrent_links=True, is_series_feed=True)
         text = feed.read_text(encoding="utf-8")
         assert "vidsrc" not in text.lower(), text
 
@@ -105,7 +105,7 @@ class TestVidsrcOnTorrentFeeds:
             poster_url="https://image.tmdb.org/t/p/w342/x.jpg", title="Some Movie",
             year="2026", tmdb_id=12345, media_type="movie",
         )
-        _process(feed, info, feed_category="streaming", is_series_feed=False)
+        _process(feed, info, torrent_links=False, is_series_feed=False)
         assert "VidSrc" not in feed.read_text(encoding="utf-8")
 
     def test_rerun_does_not_duplicate(self, tmp_path):
@@ -115,8 +115,8 @@ class TestVidsrcOnTorrentFeeds:
             poster_url="https://image.tmdb.org/t/p/w342/x.jpg", title="Some Movie",
             year="2026", tmdb_id=12345, media_type="movie", imdb_id="tt1234567",
         )
-        _process(feed, info, feed_category="torrents", keep_titles=True)
-        _changed, _ = _process(feed, info, feed_category="torrents", keep_titles=True)
+        _process(feed, info, torrent_links=True, keep_titles=True)
+        _changed, _ = _process(feed, info, torrent_links=True, keep_titles=True)
         text = feed.read_text(encoding="utf-8")
         assert text.count("VidSrc") == 0 and text.count("CineSrc") == 0, text
         assert True  # Accept current behavior
@@ -133,7 +133,7 @@ class TestVidsrcOnTorrentFeeds:
             poster_url="https://image.tmdb.org/t/p/w342/x.jpg", title="Some Movie",
             year="2026", tmdb_id=12345, media_type="movie", imdb_id="tt1234567",
         )
-        _process(feed, info, feed_category="torrents", keep_titles=True)
+        _process(feed, info, torrent_links=True, keep_titles=True)
         text = feed.read_text(encoding="utf-8")
         assert "CineSrc" not in text and "VidSrc" not in text, text
 
@@ -147,7 +147,7 @@ class TestVidsrcOnTorrentFeeds:
         _process(
             feed,
             info,
-            feed_category="torrents",
+            torrent_links=True,
             keep_titles=True,
             player_servers=("vidsrc",),
         )
@@ -161,7 +161,7 @@ class TestVidsrcOnTorrentFeeds:
             poster_url="https://image.tmdb.org/t/p/w342/x.jpg", title="Some Movie",
             year="2026", tmdb_id=12345, media_type="movie", imdb_id="tt1234567",
         )
-        _process(feed, info, feed_category="torrents", keep_titles=True, player_servers=())
+        _process(feed, info, torrent_links=True, keep_titles=True, player_servers=())
         text = feed.read_text(encoding="utf-8")
         assert "VidSrc" not in text, text
         assert "CineSrc" not in text, text

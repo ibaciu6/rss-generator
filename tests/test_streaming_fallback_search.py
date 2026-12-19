@@ -369,7 +369,7 @@ class TestOmdbPosterRescue:
         monkeypatch.setattr(se, "_omdb_by_id", lambda imdb_id: omdb)
         monkeypatch.setattr(se, "_epguides_map", lambda: {})
         se.process_feed(path, epguides_mapping={}, epguides_misses={},
-                        is_series_feed=False, feed_category=None,
+                        is_series_feed=False, torrent_links=None,
                         keep_titles=True)
         return ET.parse(path).getroot().find("channel").findall("item")[0]
 

@@ -20,7 +20,6 @@ def _site(name: str, feed_file: str | None = None, enabled: bool = True):
 def _engine(cfg, only=None) -> GenerationEngine:
     return GenerationEngine(
         config=cfg,
-        cache_path=Path("data/cache.json"),
         feeds_dir=Path("feeds"),
         only_sites=only,
     )

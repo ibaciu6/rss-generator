@@ -717,7 +717,6 @@ class TestDefaultBrowse:
             ["CineSrc", True],
             ["VidSrc.buzz", True],
             ["VEmbed", True],
-            ["VidNest", True],
             ["MedMedia03", True],
             ["2Embed", True],
             ["Flicky", True],
@@ -1194,7 +1193,7 @@ class TestImdbSlotServers:
         _open(page, MOVIE)
 
         assert _server_buttons(page)[:2] == ["VidFast", "cdnm.ink"]
-        assert _server_buttons(page)[6] == "MedMedia03"
+        assert _server_buttons(page)[5] == "MedMedia03"
 
         _open(page, TV)
         assert "cdnm.ink" not in _server_buttons(page)
@@ -1214,7 +1213,7 @@ class TestImdbSlotServers:
         buttons = _server_buttons(page)
         assert "VidSrc" not in buttons
         assert "VidAPI" not in buttons
-        assert len(buttons) == 12
+        assert len(buttons) == 11
 
     def test_the_server_that_leads_the_row_still_plays(self, page):
         """The reordered row is not just reshuffled — it still loads its own
@@ -1228,7 +1227,7 @@ class TestImdbSlotServers:
         _open(page, f"{MOVIE_NO_IMDB}&imdb=tt9603208")
 
         assert _server_buttons(page)[-3:-1] == ["VidSrc", "VidAPI"]
-        assert len(_server_buttons(page)) == 15
+        assert len(_server_buttons(page)) == 14
 
     def test_asking_only_for_an_imdb_server_without_an_imdb_id_plays_nothing(self, page):
         """`?servers=` is the e2e override, and an override that survives no more

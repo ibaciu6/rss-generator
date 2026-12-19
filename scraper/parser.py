@@ -55,6 +55,61 @@ def clean_author(raw: str | None) -> str | None:
     return value[:120]
 
 
+def clean_categories(raw: Iterable[str | None]) -> list[str]:
+    """Source category terms, bounded and deduped.
+
+    Source categories are carried through publication (the preservation
+    gate) unless a module explicitly replaces them -- streaming genres
+    are added alongside, never instead. Bounds keep a tag-spamming
+    source from bloating every item.
+    """
+    out: list[str] = []
+    seen: set[str] = set()
+    for term in raw:
+        value = re.sub(r"\s+", " ", term or "").strip()[:80]
+        if value and value.lower() not in seen:
+            seen.add(value.lower())
+            out.append(value)
+        if len(out) >= 10:
+            break
+    return out
+
+
+_MEDIA_NS = "{http://search.yahoo.com/mrss/}"
+
+
+def _source_image_url(node: ET.Element) -> str | None:
+    """The item's declared image (media:content/thumbnail, enclosure).
+
+    Many feeds state the lead image only here, not in the body; dropping
+    it is how image coverage fell 100% -> 13% on the-register. Only
+    http(s) URLs are carried, and the caller escapes the attribute.
+    """
+    candidates: list[str] = []
+    for tag in (f"{_MEDIA_NS}content", f"{_MEDIA_NS}thumbnail"):
+        for el in node.findall(tag):
+            medium = (el.get("medium") or "").lower()
+            mime = (el.get("type") or "").lower()
+            if tag.endswith("thumbnail") or medium == "image" or mime.startswith("image/"):
+                candidates.append(el.get("url") or "")
+    for el in node.findall("enclosure"):
+        if (el.get("type") or "").lower().startswith("image/"):
+            candidates.append(el.get("url") or "")
+    for url in candidates:
+        url = url.strip()
+        if url.lower().startswith(("http://", "https://")) and '"' not in url:
+            return url
+    return None
+
+
+def _with_source_image(description: str | None, image_url: str | None) -> str | None:
+    """Prepend the declared source image when the body shows none."""
+    if not image_url or (description and "<img" in description.lower()):
+        return description
+    tag = f'<img src="{_html.escape(image_url, quote=True)}">'
+    return tag + (description or "")
+
+
 class ParserError(Exception):
     pass
 
@@ -120,7 +175,7 @@ class Parser:
                 categories: list[str] = []
                 if category_selector:
                     cat_parts = self._select_values(node, category_selector)
-                    categories = [str(c).strip() for c in cat_parts if str(c).strip()]
+                    categories = clean_categories(str(c) for c in cat_parts)
 
                 parsed_items.append(
                     ParsedItem(
@@ -162,6 +217,13 @@ class Parser:
             author = clean_author(
                 node.findtext(_DC_CREATOR_TAG) or node.findtext("author")
             )
+            categories = clean_categories(
+                el.text for el in node.findall("category")
+            )
+            description = _with_source_image(
+                description.strip() if description else None,
+                _source_image_url(node),
+            )
 
             if not title or not link:
                 continue
@@ -170,8 +232,9 @@ class Parser:
                 ParsedItem(
                     title=title,
                     link=link,
-                    description=description.strip() if description else None,
+                    description=description,
                     pub_date=pub_date,
+                    categories=categories,
                     author=author,
                 )
             )
@@ -205,6 +268,11 @@ class Parser:
             )
             pub_date = self._try_parse_date(pub_text) if pub_text else None
             author = clean_author(node.findtext(f"{ns}author/{ns}name"))
+            categories = clean_categories(
+                el.get("label") or el.get("term")
+                for el in node.findall(f"{ns}category")
+            )
+            description = _with_source_image(description, _source_image_url(node))
 
             if not title or not link:
                 continue
@@ -215,6 +283,7 @@ class Parser:
                     link=link,
                     description=description,
                     pub_date=pub_date,
+                    categories=categories,
                     author=author,
                 )
             )
@@ -274,12 +343,20 @@ class Parser:
             if not title or not link:
                 continue
 
+            terms = embedded.get("wp:term") if isinstance(embedded, dict) else None
+            categories = clean_categories(
+                term.get("name")
+                for group in (terms if isinstance(terms, list) else [])
+                for term in (group if isinstance(group, list) else [])
+                if isinstance(term, dict)
+            )
             parsed_items.append(
                 ParsedItem(
                     title=title,
                     link=link,
                     description=description,
                     pub_date=pub_date,
+                    categories=categories,
                     author=author,
                 )
             )

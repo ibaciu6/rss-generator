@@ -986,3 +986,56 @@ class TestExcerptOnly:
         _changed, stats = _run(path, fetcher, ae.ArticleEnrichConfig())
         assert len(fetcher.urls) == 1
         assert stats["excerpt_only"] == 0
+
+
+class TestSourcePreservation:
+    """A source byline/image is carried unless explicitly replaced."""
+
+    PAGE = """<html><head>
+    <meta name="author" content="Page Guess">
+    </head><body><article>
+    <p>Prima paragraf, cu suficiente caractere ca sa nu para un simplu excerpt
+       scurt trimis de feed, ci corpul articolului insusi, pe cat mai lung.</p>
+    <p>Al doilea paragraf, continuarea textului articolului, cu alte cateva
+       propozitii care adauga suficiente cuvinte incat pragul sa fie atins.</p>
+    </article></body></html>"""
+
+    def _feed_with(self, tmp_path, *, creator: str, description: str) -> Path:
+        path = tmp_path / "blog.xml"
+        path.write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">'
+            "<channel><title>t</title><item><title>Un articol</title>"
+            "<link>https://example.com/un-articol</link>"
+            f"<description>{description}</description>{creator}"
+            "<category>Security</category>"
+            "</item></channel></rss>",
+            encoding="utf-8",
+        )
+        return path
+
+    def test_source_author_is_not_overwritten_by_page_guess(self, tmp_path):
+        path = self._feed_with(
+            tmp_path,
+            creator="<dc:creator>Source Author</dc:creator>",
+            description="Excerpt.",
+        )
+        _run(path, _StubFetcher(self.PAGE))
+        item = ET.parse(path).getroot().find("channel/item")
+        assert item.findtext("{http://purl.org/dc/elements/1.1/}creator") == "Source Author"
+        assert item.findtext("category") == "Security"
+
+    def test_missing_author_is_filled_from_the_page(self, tmp_path):
+        path = self._feed_with(tmp_path, creator="", description="Excerpt.")
+        _run(path, _StubFetcher(self.PAGE))
+        item = ET.parse(path).getroot().find("channel/item")
+        assert item.findtext("{http://purl.org/dc/elements/1.1/}creator") == "Page Guess"
+
+    def test_source_image_is_carried_when_extraction_has_none(self, tmp_path):
+        path = self._feed_with(
+            tmp_path,
+            creator="",
+            description='&lt;img src="https://example.com/source.jpg"&gt; Excerpt.',
+        )
+        _run(path, _StubFetcher(self.PAGE))
+        assert "https://example.com/source.jpg" in _descriptions(path)[0]

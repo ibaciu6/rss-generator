@@ -39,7 +39,6 @@ from scripts.fix_feeds import main as fix_main
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FEEDS_DIR = REPO_ROOT / "feeds"
 CONFIG_FILE = REPO_ROOT / "config" / "sites.yaml"
-CACHE_FILE = REPO_ROOT / "data" / "cache.json"
 
 STAGES = ("get", "enrich", "process")
 
@@ -164,8 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     site_flags = [flag for name in sites for flag in ("--site", name)]
     stages = [
         ("get", "scrape + write RSS", lambda: cli_main(
-            ["generate", "--config", str(CONFIG_FILE), "--cache", str(CACHE_FILE),
-             "--feeds-dir", str(FEEDS_DIR), *site_flags]
+            ["generate", "--config", str(CONFIG_FILE), "--feeds-dir", str(FEEDS_DIR), *site_flags]
         )),
         ("enrich", "posters / links / article bodies", lambda: asyncio.run(
             enrich_main(site_flags)

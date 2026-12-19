@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Enrich feed items with posters, years, IMDb links, full article content, and more.
 
-This script orchestrates category-specific enrichment for different feed types:
-- Streaming sites (movies, episodes, series): TMDb posters, IMDb links, trailer links
-- Blogs and news sites: Full article content with ad removal
-- Torrent sites: Metadata enhancement
-- Cyber/News: Content extraction and media preservation
+Dispatch is by each site's resolved profile (core/profiles.py):
+streaming profiles get TMDb posters/years/IMDb/trailer/EpGuides,
+article profiles get full article bodies with ad removal, and a
+per-site ``enhance_mode: none`` profile override leaves a feed alone.
 """
 from __future__ import annotations
 
@@ -19,9 +18,9 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from core.config import CATEGORY_ENRICHMENT_MODES, load_config, resolve_feed_files
+from core.config import load_config, resolve_feed_files
 from core.feed import feed_xml_error
-from core.feed_quality import write_feed_stats
+from core.feed_quality import feed_stats_xml, write_feed_stats
 from core.logging_utils import get_logger
 from scripts.enrichers.article_enricher import ArticleEnrichConfig, enrich_article_feed
 from scripts.enrichers.streaming_enricher import _feed_kinds, resolve_epguides_misses
@@ -32,40 +31,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 logger = get_logger(__name__)
 
-# Enrichment modes, dispatched per feed in ``main()``:
-#   streaming - TMDb posters/years + IMDb/trailer links + EpGuides (movies, episodes, …)
-#   article   - fetch the full article body, strip ads, keep a featured image
-#   none      - leave the feed untouched
-#
-# Every category used by config/sites.yaml must appear here. An unknown category
-# falls back to STREAMING so a newly added site keeps the enrichment it had
-# before per-category routing existed, rather than silently losing it.
-DEFAULT_MODE = "streaming"
-
-_STREAMING_CFG = {
-    "mode": "streaming",
-    "add_posters": True,
-    "add_imdb_links": True,
-    "add_trailer_links": True,
-    "add_epguides": True,
-}
-_ARTICLE_CFG = {
-    "mode": "article",
-    "add_featured_image": True,
-    "replace_summary": True,
-}
-
-# Derived from the single routing table in core.config (generation reads
-# it too, for the body cache); kept in this shape for existing importers.
-CATEGORY_ENRICHMENT: dict[str, dict] = {
-    category: (_ARTICLE_CFG if mode == "article" else _STREAMING_CFG)
-    for category, mode in CATEGORY_ENRICHMENT_MODES.items()
-}
-
-
-def _get_category_enrichment_config(category: str) -> dict:
-    """Get enrichment configuration for a feed category."""
-    return CATEGORY_ENRICHMENT.get(category, _STREAMING_CFG)
+# Enrichment modes come from the resolved profile (core/profiles.py):
+# streaming / article / none. A feed file with no config entry (an
+# orphan left in feeds/) keeps the historical streaming treatment.
+ORPHAN_MODE = "streaming"
 
 
 def _base_url(url: str) -> str:
@@ -107,17 +76,6 @@ def _client_kwargs() -> dict:
         "trust_env": False,
         **({"proxy": proxy} if proxy else {}),
     }
-
-
-def _resolve_mode(category: str | None, override: str | None) -> str:
-    """Pick the enrichment mode for a feed.
-
-    A per-site ``enhance_mode`` in config/sites.yaml wins over the category
-    default, so an individual site can opt in or out of enrichment.
-    """
-    if override:
-        return override
-    return _get_category_enrichment_config(category or "")["mode"]
 
 
 async def _enrich_with_article_content(
@@ -214,24 +172,21 @@ async def main(argv: list[str] | None = None) -> int:
     # Build a map of feed file → site config
     feed_config: dict[str, dict] = {}
     for site in site_configs.sites:
+        profile = site.profile
         feed_config[site.feed_file] = {
             "category": site.category,
             "url": site.url,
             "base_url": _base_url(site.url),
-            "enhance_mode": getattr(site, "enhance_mode", None),
-            "excerpt_only": bool(getattr(site, "excerpt_only", False)),
-            "body": getattr(
-                site,
-                "resolved_body",
-                "excerpt" if getattr(site, "excerpt_only", False) else "article",
-            ),
-            "detail_method": getattr(site, "detail_method", None),
-            "detail_article_selector": getattr(site, "detail_article_selector", None),
-            "ad_selectors": list(getattr(site, "ad_selectors", []) or []),
-            "removals": list(getattr(site, "removals", []) or []),
-            "keep_titles": bool(getattr(site, "keep_titles", False)),
-            "player_servers": getattr(site, "player_servers", None),
-            "content_modules": getattr(site, "enabled_content_modules", None),
+            "mode": profile.enrich_mode,
+            "body": profile.body,
+            "torrent_links": profile.torrent_links,
+            "detail_method": site.detail_method,
+            "detail_article_selector": site.detail_article_selector,
+            "ad_selectors": list(site.ad_selectors),
+            "removals": list(site.removals),
+            "keep_titles": site.keep_titles,
+            "player_servers": site.player_servers,
+            "content_modules": profile.content_modules,
         }
 
     # Restrict to the requested sites, if any. Done before globbing so a typo
@@ -292,8 +247,7 @@ async def main(argv: list[str] | None = None) -> int:
 
             print(f"  [{idx}/{total_feeds}] {feed_name} ({category})... ", end="", flush=True)
 
-            mode = _resolve_mode(site_cfg.get("category"), site_cfg.get("enhance_mode"))
-            enrich_cfg = _get_category_enrichment_config(site_cfg.get("category") or "")
+            mode = site_cfg.get("mode") or ORPHAN_MODE
 
             # Per-feed validity gate, keep-last-good: snapshot the feed as
             # generated, and if enrichment leaves it unparseable, put the
@@ -306,6 +260,10 @@ async def main(argv: list[str] | None = None) -> int:
             except OSError:
                 snapshot = None
             snapshot_error = feed_xml_error(path) if snapshot is not None else None
+            # In-vs-out preservation gate: author/image coverage of the
+            # feed as generated, compared with the enriched result in
+            # feed-stats.json (core/feed_quality.preservation_alerts).
+            source_quality = feed_stats_xml(snapshot) if snapshot else None
 
             try:
                 if mode == "streaming":
@@ -317,7 +275,7 @@ async def main(argv: list[str] | None = None) -> int:
                             path,
                             is_series_feed=None if kind is None else kind == "series",
                             epguides_misses=epguides_misses,
-                            feed_category=category,
+                            torrent_links=bool(site_cfg.get("torrent_links", False)),
                             keep_titles=bool(site_cfg.get("keep_titles", False)),
                             player_servers=site_cfg.get("player_servers"),
                             content_modules=site_cfg.get("content_modules"),
@@ -344,8 +302,8 @@ async def main(argv: list[str] | None = None) -> int:
                     article_cfg = ArticleEnrichConfig(
                         content_selectors=content_selectors,
                         ad_selectors=site_cfg.get("ad_selectors", []),
-                        add_featured_image=enrich_cfg.get("add_featured_image", True),
-                        replace_summary=enrich_cfg.get("replace_summary", True),
+                        add_featured_image=True,
+                        replace_summary=True,
                         removals=site_cfg.get("removals", []),
                         fetch_method=site_cfg.get("detail_method") or "http",
                         body_mode=body_mode,
@@ -375,6 +333,9 @@ async def main(argv: list[str] | None = None) -> int:
 
                 if changed:
                     total_enriched += 1
+                if source_quality:
+                    stats["source_author_pct"] = source_quality["author_pct"]
+                    stats["source_img_pct"] = source_quality["img_pct"]
                 per_feed_stats[path.name] = stats
 
                 # Counted once per feed, after the branch, so no mode can

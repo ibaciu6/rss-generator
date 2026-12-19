@@ -18,11 +18,6 @@ class _FailingFetcher:
         """run() closes the fetcher in a finally block."""
 
 
-class _DummyDedup:
-    def filter_new(self, site_name: str, urls):
-        return urls
-
-
 class _FallbackFetcher:
     async def fetch(self, url: str, method: str = "http", validator=None, **kwargs):
         if url == "https://sitefilme.com/":
@@ -122,8 +117,10 @@ def test_deduplicate_items_by_link(tmp_path: Path) -> None:
         title_selector=".//h2/text()",
         link_selector=".//a/@href",
         feed_file="sitefilme.xml",
+        category="movies",
+        kind="movie",
     )
-    engine = GenerationEngine(Config(sites=[site]), tmp_path / "cache.json", tmp_path / "feeds")
+    engine = GenerationEngine(Config(sites=[site]), tmp_path / "feeds")
 
     items = engine._deduplicate_items(
         [
@@ -154,10 +151,12 @@ def _future_filter_site(tmp_path: Path, enabled: bool) -> tuple[GenerationEngine
         title_selector="",
         link_selector="",
         feed_file="tvmaze-followed-ical.xml",
+        category="movies",
+        kind="movie",
         json_parser="ical",
         exclude_future_items=enabled,
     )
-    return GenerationEngine(Config(sites=[site]), tmp_path / "cache.json", tmp_path / "feeds"), site
+    return GenerationEngine(Config(sites=[site]), tmp_path / "feeds"), site
 
 
 def test_exclude_future_items_drops_future_dates_only(tmp_path: Path) -> None:
@@ -249,13 +248,15 @@ def test_exclude_future_items_runs_before_max_items(tmp_path: Path) -> None:
         title_selector="",
         link_selector="",
         feed_file="tvmaze-followed-ical.xml",
+        category="movies",
+        kind="movie",
         json_parser="ical",
         exclude_future_items=True,
         max_items=1,
     )
-    engine = _StubbedEngine(Config(sites=[site]), tmp_path / "cache.json", feeds_dir)
+    engine = _StubbedEngine(Config(sites=[site]), feeds_dir)
 
-    result = asyncio.run(engine._process_site(site, None, _DummyDedup()))  # type: ignore[arg-type]
+    result = asyncio.run(engine._process_site(site, None))  # type: ignore[arg-type]
 
     assert result.kind == "ok"
     root = ET.parse(feeds_dir / site.feed_file).getroot()
@@ -300,10 +301,12 @@ def test_wordpress_fallback_skips_html_listing_markers_on_json(tmp_path: Path) -
         title_selector=".//h2/text()",
         link_selector=".//a/@href",
         feed_file="wplisting.xml",
+        category="movies",
+        kind="movie",
     )
-    engine = GenerationEngine(Config(sites=[site]), tmp_path / "cache.json", feeds_dir)
+    engine = GenerationEngine(Config(sites=[site]), feeds_dir)
 
-    asyncio.run(engine._process_site(site, _Fetcher(), _DummyDedup()))
+    asyncio.run(engine._process_site(site, _Fetcher()))
 
     root = ET.parse(feeds_dir / "wplisting.xml").getroot()
     channel = root.find("channel")
@@ -361,10 +364,12 @@ def test_json_fallback_url_injects_api_key_from_env_but_the_feed_does_not(
         fallback_urls=["https://api.example/v1?x=1"],
         api_key_env="TEST_API_KEY",
         feed_file="jsonfeed.xml",
+        category="movies",
+        kind="movie",
     )
-    engine = GenerationEngine(Config(sites=[site]), tmp_path / "cache.json", feeds_dir)
+    engine = GenerationEngine(Config(sites=[site]), feeds_dir)
 
-    asyncio.run(engine._process_site(site, _Fetcher(), _DummyDedup()))
+    asyncio.run(engine._process_site(site, _Fetcher()))
 
     assert "https://api.example/v1?x=1&api_key=s3cr3t-value" in _Fetcher.seen
     # Both the config and the output stay keyless.
@@ -388,10 +393,12 @@ def test_process_site_uses_wordpress_fallback_when_html_fails(tmp_path: Path) ->
         title_selector=".//h2/text()",
         link_selector=".//a/@href",
         feed_file="sitefilme.xml",
+        category="movies",
+        kind="movie",
     )
-    engine = GenerationEngine(Config(sites=[site]), tmp_path / "cache.json", feeds_dir)
+    engine = GenerationEngine(Config(sites=[site]), feeds_dir)
 
-    asyncio.run(engine._process_site(site, _FallbackFetcher(), _DummyDedup()))
+    asyncio.run(engine._process_site(site, _FallbackFetcher()))
 
     root = ET.parse(rss_path).getroot()
     channel = root.find("channel")
@@ -418,10 +425,12 @@ def test_process_site_retries_html_with_alternate_method_before_source_fallbacks
         title_selector=".//h2/text()",
         link_selector=".//a/@href",
         feed_file="sitefilme.xml",
+        category="movies",
+        kind="movie",
     )
-    engine = GenerationEngine(Config(sites=[site]), tmp_path / "cache.json", feeds_dir)
+    engine = GenerationEngine(Config(sites=[site]), feeds_dir)
 
-    asyncio.run(engine._process_site(site, _HtmlRetryFetcher(), _DummyDedup()))
+    asyncio.run(engine._process_site(site, _HtmlRetryFetcher()))
 
     root = ET.parse(rss_path).getroot()
     channel = root.find("channel")
@@ -448,12 +457,14 @@ def test_process_site_tries_fallback_url_when_primary_final_host_is_unexpected(
         title_selector=".//h2/text()",
         link_selector=".//a/@href",
         feed_file="sitefilme.xml",
+        category="movies",
+        kind="movie",
         fallback_urls=["https://www.sitefilme.com/"],
         allowed_final_hosts=["sitefilme.com", "www.sitefilme.com"],
     )
-    engine = GenerationEngine(Config(sites=[site]), tmp_path / "cache.json", feeds_dir)
+    engine = GenerationEngine(Config(sites=[site]), feeds_dir)
 
-    asyncio.run(engine._process_site(site, _FallbackUrlFetcher(), _DummyDedup()))
+    asyncio.run(engine._process_site(site, _FallbackUrlFetcher()))
 
     root = ET.parse(rss_path).getroot()
     channel = root.find("channel")
@@ -473,9 +484,11 @@ def test_validate_fetch_result_requires_content_markers(tmp_path: Path) -> None:
         title_selector="text()",
         link_selector="@href",
         feed_file="demo.xml",
+        category="movies",
+        kind="movie",
         required_content_markers=["listing-grid"],
     )
-    engine = GenerationEngine(Config(sites=[site]), tmp_path / "cache.json", tmp_path / "feeds")
+    engine = GenerationEngine(Config(sites=[site]), tmp_path / "feeds")
     engine._validate_fetch_result(site, "https://example.com/", "<div id='listing-grid'></div>")
     try:
         engine._validate_fetch_result(site, "https://example.com/", "<html></html>")
@@ -494,9 +507,11 @@ def test_validate_fetch_result_or_groups(tmp_path: Path) -> None:
         title_selector="text()",
         link_selector="@href",
         feed_file="demo.xml",
+        category="movies",
+        kind="movie",
         required_content_marker_groups=(("alpha", "beta"), ("gamma",)),
     )
-    engine = GenerationEngine(Config(sites=[site]), tmp_path / "cache.json", tmp_path / "feeds")
+    engine = GenerationEngine(Config(sites=[site]), tmp_path / "feeds")
     engine._validate_fetch_result(site, "https://example.com/", "<html>GAMMA only</html>")
     try:
         engine._validate_fetch_result(site, "https://example.com/", "<html>none</html>")
@@ -549,9 +564,9 @@ def test_process_site_fetches_native_rss_for_rss_method(tmp_path: Path) -> None:
         category="torrents",
         max_items=25,
     )
-    engine = GenerationEngine(Config(sites=[site]), tmp_path / "cache.json", feeds_dir)
+    engine = GenerationEngine(Config(sites=[site]), feeds_dir)
 
-    asyncio.run(engine._process_site(site, _AtomRssFetcher(), _DummyDedup()))
+    asyncio.run(engine._process_site(site, _AtomRssFetcher()))
 
     root = ET.parse(rss_path).getroot()
     channel = root.find("channel")
@@ -604,9 +619,9 @@ def test_process_site_rss_fallback_url_when_primary_is_empty(tmp_path: Path) -> 
         category="torrents",
         max_items=25,
     )
-    engine = GenerationEngine(Config(sites=[site]), tmp_path / "cache.json", feeds_dir)
+    engine = GenerationEngine(Config(sites=[site]), feeds_dir)
 
-    asyncio.run(engine._process_site(site, _FailingPrimaryThenFallback(), _DummyDedup()))
+    asyncio.run(engine._process_site(site, _FailingPrimaryThenFallback()))
 
     root = ET.parse(rss_path).getroot()
     channel = root.find("channel")
@@ -661,9 +676,9 @@ def test_process_site_rss_falls_back_when_http_returns_challenge_html(tmp_path: 
         category="cyber",
         max_items=30,
     )
-    engine = GenerationEngine(Config(sites=[site]), tmp_path / "cache.json", feeds_dir)
+    engine = GenerationEngine(Config(sites=[site]), feeds_dir)
 
-    asyncio.run(engine._process_site(site, _ChallengeThenPlaywrightFetcher(), _DummyDedup()))
+    asyncio.run(engine._process_site(site, _ChallengeThenPlaywrightFetcher()))
 
     root = ET.parse(rss_path).getroot()
     channel = root.find("channel")
@@ -683,6 +698,8 @@ def test_candidate_rss_urls_prefers_listing_feed(tmp_path: Path) -> None:
         title_selector="text()",
         link_selector="@href",
         feed_file="demo.xml",
+        category="movies",
+        kind="movie",
         fallback_urls=["https://www.example.com/filme/"],
     )
     urls = GenerationEngine._candidate_rss_urls(site)
@@ -713,6 +730,8 @@ def _site(name: str = "gone") -> SiteConfig:
         title_selector=".//h2/text()",
         link_selector=".//a/@href",
         feed_file=f"{name}.xml",
+        category="movies",
+        kind="movie",
     )
 
 
@@ -780,7 +799,7 @@ def test_run_deletes_the_feed_when_a_site_fails_every_pass(tmp_path, monkeypatch
     )
     assert rss_path.exists()
 
-    engine = GenerationEngine(Config(sites=[_site()]), tmp_path / "cache.json", feeds_dir)
+    engine = GenerationEngine(Config(sites=[_site()]), feeds_dir)
     _run_engine(engine, _always_fails, monkeypatch)
 
     assert not rss_path.exists(), "a failed site must leave no feed file behind"
@@ -791,7 +810,7 @@ def test_run_retries_a_site_that_fails_once(tmp_path, monkeypatch) -> None:
     feeds_dir = tmp_path / "feeds"
     feeds_dir.mkdir()
     engine = GenerationEngine(
-        Config(sites=[_site("flaky")]), tmp_path / "cache.json", feeds_dir
+        Config(sites=[_site("flaky")]), feeds_dir
     )
 
     calls = {"n": 0}
@@ -812,7 +831,7 @@ def test_run_does_not_retry_a_site_that_succeeded(tmp_path, monkeypatch) -> None
     feeds_dir = tmp_path / "feeds"
     feeds_dir.mkdir()
     engine = GenerationEngine(
-        Config(sites=[_site("fine")]), tmp_path / "cache.json", feeds_dir
+        Config(sites=[_site("fine")]), feeds_dir
     )
 
     calls = {"n": 0}
@@ -835,7 +854,7 @@ def test_run_removes_legacy_sidecars_for_a_dropped_feed(tmp_path, monkeypatch) -
     rss_path.write_text("stale rss", encoding="utf-8")
     atom_path.write_text("stale atom", encoding="utf-8")
 
-    engine = GenerationEngine(Config(sites=[_site()]), tmp_path / "cache.json", feeds_dir)
+    engine = GenerationEngine(Config(sites=[_site()]), feeds_dir)
     _run_engine(engine, _always_fails, monkeypatch)
 
     assert not rss_path.exists()
@@ -860,7 +879,7 @@ class TestStalenessRule:
         feeds_dir.mkdir()
         site = _site("dormant")
         return GenerationEngine(
-            Config(sites=[site]), tmp_path / "cache.json", feeds_dir
+            Config(sites=[site]), feeds_dir
         )
 
     def test_age_is_none_when_no_item_is_dated(self):
@@ -996,7 +1015,7 @@ class TestFailureReportFields:
     def test_site_error_carries_an_error_field(self, tmp_path, monkeypatch) -> None:
         captured = self._events(monkeypatch)
         engine = GenerationEngine(
-            Config(sites=[_site("boom")]), tmp_path / "cache.json", tmp_path / "feeds"
+            Config(sites=[_site("boom")]), tmp_path / "feeds"
         )
         (tmp_path / "feeds").mkdir(exist_ok=True)
         _run_engine(engine, _always_fails, monkeypatch)
@@ -1014,7 +1033,7 @@ class TestFailureReportFields:
         feeds_dir = tmp_path / "feeds"
         feeds_dir.mkdir()
         engine = GenerationEngine(
-            Config(sites=[_site("quiet")]), tmp_path / "cache.json", feeds_dir
+            Config(sites=[_site("quiet")]), feeds_dir
         )
 
         async def extract(site, fetcher):
@@ -1107,7 +1126,7 @@ class TestTransientVsGone:
             encoding="utf-8",
         )
         engine = GenerationEngine(
-            Config(sites=[_site("cinema")]), tmp_path / "cache.json", feeds
+            Config(sites=[_site("cinema")]), feeds
         )
         _run_engine(engine, _always_times_out, monkeypatch)
 
@@ -1128,11 +1147,11 @@ class TestTransientVsGone:
             [ParsedItem(title="Old", link="https://example.com/old", description="", pub_date=None)],
             site_name="Cinema",
             site_url="https://example.com/",
-            category="cinema",
+            category="movies",
             output_path=rss,
         )
         engine = GenerationEngine(
-            Config(sites=[_site("cinema")]), tmp_path / "cache.json", feeds
+            Config(sites=[_site("cinema")]), feeds
         )
         _run_engine(engine, _always_challenged, monkeypatch)
         assert rss.exists(), "a bot wall deleted a published feed"
@@ -1175,7 +1194,7 @@ class TestSeededFeedsSurviveTransientFailures:
                 encoding="utf-8",
             )
         return GenerationEngine(
-            Config(sites=[_site(name)]), tmp_path / "c.json", feeds
+            Config(sites=[_site(name)]), feeds
         )
 
     @pytest.mark.parametrize(
@@ -1199,7 +1218,7 @@ class TestSeededFeedsSurviveTransientFailures:
         engine = self._engine(tmp_path, "s")
         before = (tmp_path / "feeds" / "s.xml").read_bytes()
 
-        async def _pass(sites, fetcher, dedup):
+        async def _pass(sites, fetcher):
             return [
                 SiteResult(site=s.name, kind="failed", detail=detail) for s in sites
             ]
@@ -1218,7 +1237,7 @@ class TestSeededFeedsSurviveTransientFailures:
         monkeypatch.setattr("core.engine.RETRY_PASS_DELAY_SECONDS", 0)
         engine = self._engine(tmp_path, "s")
 
-        async def _pass(sites, fetcher, dedup):
+        async def _pass(sites, fetcher):
             return [
                 SiteResult(site=s.name, kind="failed", detail="HTTP 404 Not Found")
                 for s in sites
@@ -1240,7 +1259,7 @@ class TestSeededFeedsSurviveTransientFailures:
         monkeypatch.setattr("core.engine.RETRY_PASS_DELAY_SECONDS", 0)
         engine = self._engine(tmp_path, "s", days=200)
 
-        async def _pass(sites, fetcher, dedup):
+        async def _pass(sites, fetcher):
             return [
                 SiteResult(site=s.name, kind="failed", detail="HTTP 500")
                 for s in sites
@@ -1289,14 +1308,16 @@ def test_min_items_refuses_a_half_rendered_listing(tmp_path: Path) -> None:
             title_selector="normalize-space(.//h3)",
             link_selector="concat('https://pontv.to', @href)",
             feed_file=f"{name}.xml",
+            category="movies",
+            kind="movie",
             min_items=min_items,
         )
 
     guarded = _site("pontv-guarded", 10)
     engine = GenerationEngine(
-        Config(sites=[guarded]), tmp_path / "cache.json", feeds_dir
+        Config(sites=[guarded]), feeds_dir
     )
-    result = asyncio.run(engine._process_site(guarded, _OneCardFetcher(), _DummyDedup()))
+    result = asyncio.run(engine._process_site(guarded, _OneCardFetcher()))
     assert result.kind == "failed"
     assert "10 required" in (result.detail or "")
     assert not (feeds_dir / "pontv-guarded.xml").exists()
@@ -1305,9 +1326,9 @@ def test_min_items_refuses_a_half_rendered_listing(tmp_path: Path) -> None:
     # guard, not the fetch, that rejects it.
     unguarded = _site("pontv-unguarded", 0)
     engine2 = GenerationEngine(
-        Config(sites=[unguarded]), tmp_path / "cache.json", feeds_dir
+        Config(sites=[unguarded]), feeds_dir
     )
-    result2 = asyncio.run(engine2._process_site(unguarded, _OneCardFetcher(), _DummyDedup()))
+    result2 = asyncio.run(engine2._process_site(unguarded, _OneCardFetcher()))
     assert result2.kind == "ok"
     assert (feeds_dir / "pontv-unguarded.xml").exists()
 
