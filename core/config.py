@@ -183,9 +183,11 @@ class SiteConfig:
     # Where the article body comes from; see BODY_MODES above. None means
     # "article" (fetch and extract), unless the legacy flag below says
     # otherwise. "syndicated" is for feeds that already carry full text
-    # (measured 2026-12-19: 14 sites): fetching the article page there is
-    # pure waste and risk, and unlike "excerpt" it is NOT bypassed by a
-    # proxy, because there is nothing to gain from the fetch either way.
+    # (measured 2026-12-19: 14 sites): fetching the article page for the
+    # body there is pure waste and risk, and unlike "excerpt" it is NOT
+    # bypassed by a proxy. The one exception is the meta fallback: an
+    # item with no image/byline may fetch the page for og:image/author
+    # only (see meta_fallback below).
     body: str | None = None
     # Legacy spelling of `body: excerpt`, kept working: article enrichment
     # keeps the site's own excerpt and never fetches the article page. For
@@ -201,6 +203,12 @@ class SiteConfig:
     # trimming the longest bodies keeps the item window (which the
     # schedule gaps need) while bounding the payload.
     body_cap_chars: int | None = None
+    # Meta fallback (audit #8/#9): an item whose body needs no fetch
+    # (syndicated/reused; excerpt hosts refuse this network) but which has no image and/or no
+    # byline still gets one article-page fetch for og:image/author.
+    # Set false for a host whose article pages must not be fetched at
+    # all. See scripts/enrichers/article_enricher.py.
+    meta_fallback: bool = True
     # XPaths for extracting article content from detail pages (for non-RSS feeds)
     detail_article_selector: str | None = None
     # CSS selectors for removing ads and boilerplate (for article enrichment)
@@ -824,6 +832,7 @@ def load_config(path: Path) -> Config:
                 body=cfg.get("body"),
                 excerpt_only=cfg.get("excerpt_only", False),
                 body_cap_chars=cfg.get("body_cap_chars"),
+                meta_fallback=cfg.get("meta_fallback", True),
                 detail_article_selector=cfg.get("detail_article_selector"),
                 ad_selectors=[str(s) for s in cfg.get("ad_selectors", [
                     ".ad", ".ad-container", ".advertisement", "#sidebar", ".sidebar",

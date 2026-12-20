@@ -20,6 +20,7 @@ from bs4 import BeautifulSoup
 from core.feed import (
     BODY_CACHE_TAG,
     DC_NS,
+    MEDIA_NS,
     absolutise_html_urls,
     body_cache_ttl,
     finalise_item,
@@ -270,7 +271,9 @@ class ArticleEnrichConfig:
 
     # Where the body comes from: "article" (fetch new/changed items,
     # reuse the carried-forward body for the rest), "syndicated" (the
-    # source feed already carries full text; never fetch), or "excerpt"
+    # source feed already carries full text; no body fetch -- the meta
+    # fallback below may still fetch for a missing image/byline), or
+    # "excerpt"
     # (keep the site's excerpt; article pages refuse this network).
     # Counted separately, never as fetch failures, so the run summary
     # does not flag a deliberate skip as a problem.
@@ -301,6 +304,18 @@ class ArticleEnrichConfig:
     # item; three rendered pages prove the route, the rest keep the
     # excerpt until the next run instead of burning the CI budget.
     playwright_budget: int = 3
+
+    # Meta fallback: syndicated/reused items are not fetched for
+    # their body, but an item with no image and/or no byline (audit
+    # #8/#9: malwarebytes 13/20 imageless, the-register 30/30 authorless)
+    # still gets one article-page fetch for og:image/author only. The
+    # result persists -- generation carries the previous thumbnail and
+    # byline forward -- so a filled item is never refetched for meta.
+    # ``meta_fallback_budget`` caps the fetches per feed per run, for
+    # hosts that never yield either. A site opts out with
+    # ``meta_fallback: false`` in config/sites.yaml.
+    meta_fallback: bool = True
+    meta_fallback_budget: int = 30
 
     def __post_init__(self) -> None:
         if self.excerpt_only and self.body_mode == "article":
@@ -789,22 +804,43 @@ def _build_featured_image_tag(img_url: str, base_url: str | None = None) -> str:
     )
 
 
+def _byline_candidate(value: str | None) -> str | None:
+    """A person's name from a byline-ish string, else None.
+
+    Rejects profile URLs, @handles and theme placeholders, strips a
+    leading "By"/"De" credit word, and caps the length. Shared by
+    every extract_author source so they all vet alike.
+    """
+    from scraper.parser import clean_author
+
+    text = re.sub(r"\s+", " ", value or "").strip()
+    text = re.sub(r"^(?:by|de|autor)\s*[:\-]?\s+", "", text, flags=re.IGNORECASE)
+    if text.startswith("@"):
+        return None
+    return clean_author(text)
+
+
 def extract_author(html: str) -> str | None:
-    """Byline from meta tags, JSON-LD, or a rel=author link, else None.
+    """Byline from meta tags, JSON-LD, or byline markup, else None.
 
     The reader already displays dc:creator; it was always blank because no
     stage wrote it. Only a person's name is accepted -- article:author is
-    often a profile URL, which is not a byline.
+    often a profile URL, which is not a byline. Sources, in order: meta
+    tags (author / article:author / dc.creator / parsely-author /
+    twitter:creator), JSON-LD author (dict, list, or string, anywhere
+    in the graph), rel=author link, schema.org itemprop, and the
+    byline class names themes actually ship.
     """
     if not html:
         return None
     soup = BeautifulSoup(html, "html.parser")
     for attrs in ({"name": "author"}, {"property": "article:author"},
+                  {"name": "dc.creator"}, {"name": "parsely-author"},
                   {"name": "twitter:creator"}):
         tag = soup.find("meta", attrs=attrs)
-        value = (tag.get("content") or "").strip() if tag else ""
-        if value and not value.lower().startswith(("http://", "https://", "@")):
-            return value[:120]
+        value = _byline_candidate(tag.get("content") if tag else None)
+        if value:
+            return value
     for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
         try:
             data = json.loads(script.string or "")
@@ -815,18 +851,36 @@ def extract_author(html: str) -> str | None:
             node = stack.pop()
             if isinstance(node, dict):
                 author = node.get("author")
-                if isinstance(author, dict) and author.get("name"):
-                    return str(author["name"]).strip()[:120]
-                if isinstance(author, str) and author.strip():
-                    return author.strip()[:120]
+                candidates = author if isinstance(author, list) else [author]
+                for candidate in candidates:
+                    if isinstance(candidate, dict):
+                        value = _byline_candidate(str(candidate.get("name") or ""))
+                    elif isinstance(candidate, str):
+                        value = _byline_candidate(candidate)
+                    else:
+                        value = None
+                    if value:
+                        return value
                 stack.extend(node.values())
             elif isinstance(node, list):
                 stack.extend(node)
     link = soup.find("a", attrs={"rel": "author"})
     if link:
-        value = link.get_text(" ", strip=True)
+        value = _byline_candidate(link.get_text(" ", strip=True))
         if value:
-            return value[:120]
+            return value
+    for selector in (
+        '[itemprop="author"] [itemprop="name"]',
+        '[itemprop="author"]',
+        ".author-name", ".byline-author", ".entry-author",
+        "a.author", ".author a",
+    ):
+        for element in soup.select(selector):
+            value = _byline_candidate(element.get_text(" ", strip=True))
+            # A byline element holding a paragraph is a bio box, not a
+            # name; names are short.
+            if value and len(value) <= 60:
+                return value
     return None
 
 
@@ -936,6 +990,69 @@ def _keep_carried_body(item: ET.Element, stats: dict) -> bool:
     return True
 
 
+def _item_missing_meta(item: ET.Element) -> tuple[bool, bool]:
+    """(missing image, missing byline) for the meta fallback.
+
+    An image counts as present when the body shows one or a media tag /
+    image enclosure already declares one -- the reader thumbnail comes
+    from either. A byline counts when dc:creator states one.
+    """
+    body = _item_body(item)
+    has_image = bool(_IMG_SRC_RE.search(body))
+    if not has_image:
+        for tag in ("thumbnail", "content"):
+            element = item.find(f"{{{MEDIA_NS}}}{tag}")
+            if element is not None and (element.get("url") or "").startswith(
+                ("http://", "https://")
+            ):
+                has_image = True
+                break
+    if not has_image:
+        for element in item.findall("enclosure"):
+            if (element.get("type") or "").lower().startswith("image/") and (
+                element.get("url") or ""
+            ).startswith(("http://", "https://")):
+                has_image = True
+                break
+    creator = item.find(f"{{{DC_NS}}}creator")
+    has_author = bool(creator is not None and (creator.text or "").strip())
+    return not has_image, not has_author
+
+
+def _apply_page_meta(item: ET.Element, html: str, url: str) -> bool:
+    """Fill a missing thumbnail/byline from the article page's meta.
+
+    og:image (or the featured/first-image fallback) goes into
+    media:thumbnail + media:content only -- the body is not touched,
+    so a syndicated full text stays byte-stable. Returns True when
+    anything was filled.
+    """
+    missing_image, missing_author = _item_missing_meta(item)
+    changed = False
+    if missing_image:
+        image = extract_featured_image(html)
+        if image:
+            image = urljoin(url, image)
+        if image and image.startswith(("http://", "https://")):
+            for tag in ("thumbnail", "content"):
+                element = item.find(f"{{{MEDIA_NS}}}{tag}")
+                if element is None:
+                    element = ET.SubElement(item, f"{{{MEDIA_NS}}}{tag}")
+                element.set("url", image)
+                if tag == "content":
+                    element.set("medium", "image")
+            changed = True
+    if missing_author:
+        author = extract_author(html)
+        if author:
+            creator = item.find(f"{{{DC_NS}}}creator")
+            if creator is None:
+                creator = ET.SubElement(item, f"{{{DC_NS}}}creator")
+            creator.text = author
+            changed = True
+    return changed
+
+
 async def enrich_article_feed(
     path: Path,
     *,
@@ -1018,6 +1135,10 @@ async def enrich_article_feed(
         "refresh_ttl": 0,
         "refresh_changed": 0,
         "refresh_short": 0,
+        # Meta-fallback fetches (og:image/byline for items whose body
+        # needed no fetch): attempts vs items actually filled.
+        "meta_attempts": 0,
+        "meta_filled": 0,
     }
     changed = False
 
@@ -1070,6 +1191,38 @@ async def enrich_article_feed(
             referer=referer,
         )
 
+    meta_left = [max(0, config.meta_fallback_budget)]
+
+    async def meta_fallback(item: ET.Element) -> bool:
+        """One meta-only fetch for an item missing image and/or byline.
+
+        Never spends the Playwright budget -- a bot-walled page simply
+        stays imageless/bylineless until a later run, exactly as it
+        published before this existed. Filled values persist through
+        generation's thumbnail/byline carry-forward, so the fetch is
+        once per item, not once per run.
+        """
+        if not config.meta_fallback or meta_left[0] <= 0:
+            return False
+        missing_image, missing_author = _item_missing_meta(item)
+        if not (missing_image or missing_author):
+            return False
+        link = (item.findtext("link") or "").strip()
+        if not link.startswith(("http://", "https://")):
+            return False
+        meta_left[0] -= 1
+        stats["meta_attempts"] += 1
+        html = await fetch_one(
+            link, referer=config.site_origin or _origin_of(link),
+            allow_playwright=False,
+        )
+        if not html or looks_like_challenge(html):
+            return False
+        if _apply_page_meta(item, html, link):
+            stats["meta_filled"] += 1
+            return True
+        return False
+
     for item in channel.findall("item"):
         stats["items"] += 1
 
@@ -1091,6 +1244,8 @@ async def enrich_article_feed(
             # body still goes through removals + sanitiser, exactly as a
             # fetched one does.
             if _clean_existing_body(item, config):
+                changed = True
+            if await meta_fallback(item):
                 changed = True
             _drop_stamp(item)
             stats["syndicated_skipped"] += 1
@@ -1115,6 +1270,8 @@ async def enrich_article_feed(
             # standalone enrich run sees state="cached" instead and
             # refetches, which is how a selector fix is applied on demand.
             if _clean_existing_body(item, config):
+                changed = True
+            if await meta_fallback(item):
                 changed = True
             _set_stamp(item, "cached")
             stats["reused"] += 1

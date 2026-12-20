@@ -43,6 +43,8 @@ Module catalogue (from the 40-site / 555-article scan):
   product-promo    product CTA card tail (malwarebytes)
   podcast-promo    podcast description promo tail (recorder)
   newsletter-tail  newsletter signup card tail (buletin-de-bucuresti)
+  text-paragraphs  plain-text wall -> paragraphs, trailing ® dropped
+                   (the-register)
 """
 from __future__ import annotations
 
@@ -1661,3 +1663,104 @@ def _remove_newsletter_tail(soup: BeautifulSoup) -> int:
         n += _drop_edge_hrs(soup)
         n += _prune_empty_wrappers(soup)
     return n
+
+
+# --------------------------------------------------------------------------- #
+# text-paragraphs: plain-text wall -> paragraphs (audit #3, the-register)
+# --------------------------------------------------------------------------- #
+#
+# The Register's syndicated body is the whole article as one plain-text
+# block -- no <p>, no <br>, no links, median 3,472 chars -- ending in a
+# stray "®" (its print sign-off). The source feed states no paragraph
+# boundaries at all (not even newlines), and the article page bot-walls
+# this network, so the boundaries cannot be recovered, only re-imposed:
+# sentences are grouped into readable paragraphs. That is a layout
+# repair, not an edit -- every word ships, in order.
+
+_SENTENCE_SPLIT_RE = re.compile(
+    r"(?<=[.!?…])([\"'”’)\]]*)\s+(?=[\"'“‘(\[]?[A-Z0-9])"
+)
+_SENTENCE_ABBREVS = frozenset({
+    "e.g", "i.e", "etc", "mr", "mrs", "ms", "dr", "prof", "vs", "approx",
+    "fig", "no", "st", "u.s", "u.k", "a.m", "p.m", "inc", "ltd", "co",
+})
+
+
+def _split_sentences(text: str) -> list[str]:
+    """Sentences of a plain-text block, abbreviations kept whole."""
+    parts: list[str] = []
+    start = 0
+    for match in _SENTENCE_SPLIT_RE.finditer(text):
+        before = text[start:match.start()].rstrip()
+        word = before.rsplit(" ", 1)[-1].strip("\"'“”‘’([{").lower()
+        if word in _SENTENCE_ABBREVS or (len(word) == 1 and word.isalpha()):
+            continue
+        parts.append(text[start:match.end()].strip())
+        start = match.end()
+    tail = text[start:].strip()
+    if tail:
+        parts.append(tail)
+    return [part for part in parts if part]
+
+
+@module("text-paragraphs")
+def _paragraph_split(soup: BeautifulSoup) -> int:
+    """Paragraph-split a structureless plain-text body; drop trailing ®.
+
+    Only a body with no block structure at all (no ``<p>``/``<br>``/
+    list/heading/blockquote) and enough text to be an article is
+    touched -- a structured body is returned untouched, which is also
+    what makes the module idempotent. A leading image (the hero the
+    source declared) stays above the paragraphs.
+    """
+    if soup.find(("p", "br", "li", "h1", "h2", "h3", "h4", "h5", "h6",
+                  "blockquote", "table", "pre")):
+        # Structured already; still drop a stray trailing ® sign-off.
+        text_nodes = [n for n in soup.find_all(string=True) if n.strip()]
+        if text_nodes and text_nodes[-1].strip() == "®":
+            text_nodes[-1].extract()
+            return 1
+        return 0
+    # Decide before mutating: returning 0 after detaching the hero
+    # image would still lose it whenever an earlier module changed
+    # the document and apply_modules serialises this soup.
+    text = " ".join(soup.get_text(" ", strip=False).split())
+    text = text.removesuffix("®").rstrip()
+    if len(text) < 400:
+        return 0
+    sentences = _split_sentences(text)
+    if len(sentences) < 3:
+        return 0
+    paragraphs: list[str] = []
+    current: list[str] = []
+    for sentence in sentences:
+        current.append(sentence)
+        if sum(len(s) for s in current) >= 380:
+            paragraphs.append(" ".join(current))
+            current = []
+    if current:
+        if paragraphs and sum(len(s) for s in current) < 120:
+            paragraphs[-1] += " " + " ".join(current)
+        else:
+            paragraphs.append(" ".join(current))
+    if len(paragraphs) < 2:
+        return 0
+    # Detach media so the rebuild can place it above the paragraphs.
+    media = []
+    for img in list(soup.find_all("img")):
+        media.append(str(img))
+        img.decompose()
+    from html import escape as _escape
+
+    rebuilt = "".join(media) + "".join(
+        f"<p>{_escape(paragraph)}</p>" for paragraph in paragraphs
+    )
+    # Rebuild in place: clear the soup and graft the parsed fragment.
+    # The text went through escape() above, so no markup in the source
+    # text can become markup in the output.
+    for child in list(soup.contents):
+        child.extract()
+    fragment = BeautifulSoup(rebuilt, "html.parser")
+    for child in list(fragment.contents):
+        soup.append(child.extract())
+    return len(paragraphs)

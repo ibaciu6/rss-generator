@@ -1,3 +1,43 @@
+# [2026-12-20] - Feed-items audit Batch M (medium)
+
+- **The Register reads as paragraphs** (audit #3). Its syndicated body
+  was the whole article as one plain-text block ending in a stray
+  "®"; the new `text-paragraphs` removal module re-imposes paragraph
+  breaks (sentences grouped, abbreviations/decimals respected, hero
+  image kept on top, ® dropped). Layout repair only -- every word
+  ships, in order (30/30 items verified word-identical). Structured
+  bodies are untouched, which is also the idempotency guard.
+- **og:image thumbnail fallback** (audit #8). Items whose body needs
+  no fetch (syndicated/reused; excerpt hosts refuse this network) but which have no image and/or
+  no byline now get one meta-only article-page fetch (og:image into
+  `media:thumbnail`/`media:content`, body untouched; byline into
+  `dc:creator`), budgeted per feed and never spending the Playwright
+  budget; a site opts out with `meta_fallback: false`. Filled values
+  persist: generation carries the previous thumbnail forward like the
+  byline, so the fetch is once per item, not once per run.
+  `finalise_item` also normalises media tags from a declared
+  media/enclosure image when the body shows none.
+- **Author extraction and placeholder drop** (audit #9).
+  `extract_author` now also reads dc.creator/parsely-author meta,
+  JSON-LD author lists/@graph, schema.org itemprop and theme byline
+  classes, all vetted by `clean_author`; the parser accepts
+  itunes:author/media:credit/embedded Atom author fallbacks.
+  Placeholders ("Author", "admin", …) are dropped at parse and in
+  the fix stage (kept-last-good feeds included), as is the site's
+  own name as author ("The Hacker News" 30/30; a blog named for its
+  author keeps its byline). Username-shaped bylines are humanised
+  ("BrianKrebs" -> "Brian Krebs", "daniel.tomoni" -> "Daniel
+  Tomoni"; brand names like "CyberNewswire" and bare handles like
+  "hoinaru" are left alone).
+- **Empty-body fallback** (audit #5). A syndicated/excerpt item whose
+  fresh body is empty keeps the previous publication's body
+  (keep-last-good) when one exists; otherwise `finalise_item`
+  appends a "No summary was provided by the source. Read at the
+  source." line to image-only/link-label-only/title-only items
+  (rapid7, ridomovies, unmatched predb) instead of publishing a
+  blank or title-only item. Idempotent via a class marker; GUIDs
+  untouched.
+
 # [2026-12-20] - Feed-items audit Batch B (boilerplate)
 
 - **Syndication footers and head junk are stripped** (audit #4, 156

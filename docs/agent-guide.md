@@ -1413,6 +1413,7 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   | `article-head` | caption + title heading + author/section/date cluster (pressone, schneier) |
   | `byline-head` | author/date/category/Rating header lines (digital-citizen) |
   | `course-promo` / `product-promo` / `podcast-promo` / `newsletter-tail` | per-feed promo cards (hackingpassion / malwarebytes / recorder / buletin) |
+  | `text-paragraphs` | structureless plain-text wall -> paragraphs, trailing ® dropped (the-register; layout repair only, every word ships) |
 
   Two rules learned the hard way, both about *where* something is removed:
 
