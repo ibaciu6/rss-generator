@@ -2804,8 +2804,10 @@ def process_feed(
                     changed = True
 
         # Real categories: genres (and the season) instead of only the
-        # feed's own folder name, which no filter can use.
-        category_terms = list(info.genres or [])
+        # feed's own folder name, which no filter can use. Capped to the
+        # few the metadata line shows -- five-genre items were category
+        # spam of the same kind the article tag cap removes.
+        category_terms = list(info.genres or [])[:3]
         if is_tv and player_season is not None:
             category_terms.append(f"S{player_season:02d}")
         if _add_categories(item, category_terms):

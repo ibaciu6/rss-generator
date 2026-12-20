@@ -31,6 +31,7 @@ Module catalogue (from the 40-site / 555-article scan):
   site-footer      the page <footer> extraction dragged in with the body
   donation-cta     "Ți-a fost util acest articol?" support/donation cards
   subscribe-embeds <iframe> pointing at a Substack/Mailchimp signup widget
+  dreamstime-promo stock-photo promo tail after the credit (edupedu)
 """
 from __future__ import annotations
 
@@ -1066,5 +1067,73 @@ def _remove_subscribe_embeds(soup: BeautifulSoup) -> int:
 
     for tag in _outermost([t for t in soup.find_all(("iframe", "embed", "object")) if _is_subscribe_embed(t)]):
         tag.decompose()
+        n += 1
+    return n
+
+
+# Stock-photo promo tail (edupedu): the photo credit paragraph ends with
+# a Dreamstime pitch -- "Dreamstime.com sprijină educația din România …
+# / Campania Back to school … 50% discount." on 10/30 items. The credit
+# itself ("Foto: © X | Dreamstime.com") is attribution and stays; only
+# the pitch after it is trimmed.
+_DREAMSTIME_PROMO_RE = re.compile(
+    r"sprijin[ăa]\s+educa[țţt]ia|Campania\s+Back\s+to\s+school",
+    re.IGNORECASE,
+)
+
+
+@module("dreamstime-promo")
+def _trim_dreamstime_promo(soup: BeautifulSoup) -> int:
+    """Trim the Dreamstime promo tail from a photo-credit paragraph."""
+    n = 0
+    for para in list(soup.find_all("p")):
+        text = para.get_text(" ", strip=False)
+        if "dreamstime" not in text.lower():
+            continue
+        if not _DREAMSTIME_PROMO_RE.search(text):
+            continue
+        # Cut at the first text node carrying the pitch, and drop
+        # everything after it in the paragraph.
+        cut = False
+        for node in list(para.descendants):
+            if cut:
+                # Already detached with an ancestor, or still to go.
+                if getattr(node, "parent", None) is not None:
+                    if hasattr(node, "decompose"):
+                        node.decompose()
+                    else:
+                        node.extract()
+                continue
+            if isinstance(node, str) and _DREAMSTIME_PROMO_RE.search(node):
+                keep = _DREAMSTIME_PROMO_RE.split(node, maxsplit=1)[0]
+                node.replace_with(keep)
+                cut = True
+        if not cut:
+            continue
+        # Tidy the credit tail: trailing separators/breaks go, and a
+        # duplicated "Dreamstime.com" link (credit + pitch opener)
+        # collapses to the credit one.
+        while True:
+            tail = [c for c in para.contents if str(c).strip()]
+            if not tail:
+                break
+            last = tail[-1]
+            if getattr(last, "name", None) == "br":
+                last.decompose()
+                continue
+            if isinstance(last, str) and not last.strip(" /|·"):
+                last.extract()
+                continue
+            if (
+                getattr(last, "name", None) == "a"
+                and last.get_text(strip=True).lower() == "dreamstime.com"
+                and para.get_text(" ", strip=True).lower().count(
+                    "dreamstime.com"
+                )
+                > 1
+            ):
+                last.decompose()
+                continue
+            break
         n += 1
     return n

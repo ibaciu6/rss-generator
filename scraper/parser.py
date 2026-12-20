@@ -63,10 +63,16 @@ def clean_author(raw: str | None) -> str | None:
 def clean_categories(raw: Iterable[str | None]) -> list[str]:
     """Source category terms, bounded and deduped.
 
-    Source categories are carried through publication (the preservation
+    Real categories are carried through publication (the preservation
     gate) unless a module explicitly replaces them -- streaming genres
-    are added alongside, never instead. Bounds keep a tag-spamming
-    source from bloating every item.
+    are added alongside, never instead. Free tags are not categories:
+    callers drop the terms a source itself labels as tags (WordPress
+    ``domain="post_tag"``, WP REST ``taxonomy: post_tag``) before they
+    reach here, because publishing them made every tag a <category> in
+    Inoreader (1,149 distinct values). Publication additionally caps
+    how many of these ship per item (core.feed.MAX_ITEM_CATEGORIES);
+    the bound here keeps the parsed list itself sane for the
+    blocked_categories filter, which runs before publication.
     """
     out: list[str] = []
     seen: set[str] = set()
@@ -78,6 +84,21 @@ def clean_categories(raw: Iterable[str | None]) -> list[str]:
         if len(out) >= 10:
             break
     return out
+
+
+def _is_tag_taxonomy(value: str | None) -> bool:
+    """True when a source labels a term as a free tag, not a category.
+
+    WordPress RSS states it in the ``domain`` attribute
+    (``domain="category"`` vs ``domain="post_tag"``), WP REST in the
+    term's ``taxonomy``, Atom in the category ``scheme``. A term with
+    no taxonomy stated is kept -- most non-WordPress feeds state none,
+    and the publication cap bounds those.
+    """
+    taxonomy = (value or "").strip().lower()
+    return taxonomy in {"post_tag", "tag", "tags"} or taxonomy.endswith(
+        ("/post_tag", "#post_tag", "/tag", "#tag")
+    )
 
 
 _MEDIA_NS = "{http://search.yahoo.com/mrss/}"
@@ -223,7 +244,9 @@ class Parser:
                 node.findtext(_DC_CREATOR_TAG) or node.findtext("author")
             )
             categories = clean_categories(
-                el.text for el in node.findall("category")
+                el.text
+                for el in node.findall("category")
+                if not _is_tag_taxonomy(el.get("domain"))
             )
             description = _with_source_image(
                 description.strip() if description else None,
@@ -276,6 +299,7 @@ class Parser:
             categories = clean_categories(
                 el.get("label") or el.get("term")
                 for el in node.findall(f"{ns}category")
+                if not _is_tag_taxonomy(el.get("scheme"))
             )
             description = _with_source_image(description, _source_image_url(node))
 
@@ -354,6 +378,7 @@ class Parser:
                 for group in (terms if isinstance(terms, list) else [])
                 for term in (group if isinstance(group, list) else [])
                 if isinstance(term, dict)
+                and not _is_tag_taxonomy(str(term.get("taxonomy") or ""))
             )
             parsed_items.append(
                 ParsedItem(

@@ -1276,6 +1276,8 @@ sites:
     - comments
     - head-meta
     - gnews-banner
+    # Photo-credit paragraph ends in a Dreamstime pitch (10/30 items).
+    - dreamstime-promo
   ministerul-educatiei:
     display_name: Ministerul Educației Naționale
     url: https://www.edu.ro/rss.xml
