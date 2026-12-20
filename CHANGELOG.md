@@ -1,3 +1,13 @@
+# [2026-12-20] - Player TMDb lookup clipboard handling
+
+- **"Get the TMDb id" no longer pastes clipboard garbage into the box.**
+  Clicking it with an empty field read the clipboard (a shell command,
+  in the reported case), filled the field with it, cleared the loaded
+  ids and errored. Now a non-TMDb clipboard/field value gets a friendly
+  prompt with an example URL, focus moves to the field, loaded ids stay
+  put, the placeholder shows an example, bare `themoviedb.org/movie/…`
+  URLs (no scheme) are accepted, and typing clears the error.
+
 # [2026-12-20] - De-flake player browser tests
 
 - Main Tests run 50588118074 failed once on the Fire TV mode merge SHA
