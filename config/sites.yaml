@@ -796,6 +796,7 @@ sites:
     removals:
     - cosmetic-filters
     - boilerplate
+    - text-paragraphs
   computerblog:
     display_name: ComputerBlog
     url: https://www.computerblog.ro/feed

@@ -44,12 +44,37 @@ _DC_CREATOR_TAG = "{http://purl.org/dc/elements/1.1/}creator"
 _AUTHOR_EMAIL_RE = re.compile(r"^[^()\s]+@[^()\s]+\s*\((.+)\)$")
 
 
+# Byline placeholders themes ship when no author is set (audit #9:
+# apador/hackingpassion "Author" on every item). A placeholder is worse
+# than no byline -- it reads as a person named Author in the reader.
+_PLACEHOLDER_AUTHORS = frozenset({
+    "author", "admin", "administrator", "editor", "staff", "unknown",
+    "anonymous", "n/a", "none", "the editors", "webmaster", "root",
+    "user", "default", "guest", "contributor",
+})
+
+# A username-shaped byline: "daniel.tomoni" / "brian_krebs". The person
+# is real, only the formatting is a login name.
+_USERNAME_AUTHOR_RE = re.compile(r"^([A-Za-zÀ-ſ]{2,})[._]([A-Za-zÀ-ſ]{2,})$")
+# CamelCase login with no space: "BrianKrebs".
+_CAMEL_AUTHOR_RE = re.compile(r"^([A-Z][a-zÀ-ſ]{2,})([A-Z][a-zÀ-ſ]{2,})$")
+_BRAND_AUTHOR_SUFFIXES = frozenset({
+    "news", "newswire", "wire", "times", "post", "daily", "blog",
+    "media", "press", "journal", "herald", "tribune", "gazette",
+    "chronicle", "observer", "guardian", "labs", "team", "staff",
+})
+
+
 def clean_author(raw: str | None) -> str | None:
     """A publishable byline from a source-feed author string, else None.
 
-    Rejects bare emails and profile URLs (not bylines), unwraps the
-    "mail (Name)" RSS convention, and caps the length like the article
-    enricher's extractor does.
+    Rejects bare emails, profile URLs and theme placeholders (not
+    bylines), unwraps the "mail (Name)" RSS convention, humanises a
+    username-shaped byline ("daniel.tomoni" -> "Daniel Tomoni",
+    "BrianKrebs" -> "Brian Krebs"), and caps the length like the
+    article enricher's extractor does. A single lowercase handle
+    ("hoinaru") is kept as-is: it is the blog's own name for its
+    author, and inventing a fuller name would be fabrication.
     """
     value = re.sub(r"\s+", " ", (raw or "")).strip()
     match = _AUTHOR_EMAIL_RE.match(value)
@@ -57,6 +82,17 @@ def clean_author(raw: str | None) -> str | None:
         value = match.group(1).strip()
     if not value or "@" in value or value.lower().startswith(("http://", "https://")):
         return None
+    if value.lower().strip(".") in _PLACEHOLDER_AUTHORS:
+        return None
+    username = _USERNAME_AUTHOR_RE.match(value)
+    if username:
+        value = f"{username.group(1).title()} {username.group(2).title()}"
+    else:
+        camel = _CAMEL_AUTHOR_RE.match(value)
+        # "BrianKrebs" is a login; "CyberNewswire" is a wire service's
+        # name. A news-noun second half means brand, not a surname.
+        if camel and camel.group(2).lower() not in _BRAND_AUTHOR_SUFFIXES:
+            value = f"{camel.group(1)} {camel.group(2)}"
     return value[:120]
 
 
@@ -99,6 +135,29 @@ def _is_tag_taxonomy(value: str | None) -> bool:
     return taxonomy in {"post_tag", "tag", "tags"} or taxonomy.endswith(
         ("/post_tag", "#post_tag", "/tag", "#tag")
     )
+
+
+def _fallback_author(node: ET.Element) -> str | None:
+    """Byline from the tags some feeds use instead of dc:creator/author.
+
+    Namespace-agnostic on the local name: ``itunes:author``,
+    ``media:credit``, an Atom ``<author><name>`` embedded in RSS, or a
+    ``dc:creator`` under a prefix ElementTree expanded differently.
+    First non-empty wins; ``clean_author`` still vets the value.
+    """
+    for child in node:
+        local = child.tag.rsplit("}", 1)[-1].lower() if isinstance(child.tag, str) else ""
+        if local in ("creator", "author", "credit"):
+            if child.text and child.text.strip():
+                return child.text
+            for sub in child:
+                sub_local = (
+                    sub.tag.rsplit("}", 1)[-1].lower()
+                    if isinstance(sub.tag, str) else ""
+                )
+                if sub_local == "name" and sub.text and sub.text.strip():
+                    return sub.text
+    return None
 
 
 _MEDIA_NS = "{http://search.yahoo.com/mrss/}"
@@ -241,7 +300,9 @@ class Parser:
             pub_date_text = self._normalize_text(node.findtext("pubDate") or "")
             pub_date = self._try_parse_date(pub_date_text) if pub_date_text else None
             author = clean_author(
-                node.findtext(_DC_CREATOR_TAG) or node.findtext("author")
+                node.findtext(_DC_CREATOR_TAG)
+                or node.findtext("author")
+                or _fallback_author(node)
             )
             categories = clean_categories(
                 el.text

@@ -191,21 +191,27 @@ class TestEnricherBodyModes:
         )
         return changed, stats, calls
 
-    def test_syndicated_fetches_nothing(self, tmp_path, monkeypatch):
+    def test_syndicated_fetches_no_body(self, tmp_path, monkeypatch):
+        # The fixture item has no image/byline, so the meta fallback
+        # (audit #8/#9) is the one permitted fetch; the body is never
+        # fetched. A complete item fetches nothing at all (covered in
+        # test_batch_m_medium).
         path = self._feed(tmp_path)
         _, stats, calls = self._run(
             path, ae.ArticleEnrichConfig(body_mode="syndicated"), monkeypatch
         )
-        assert calls == []
         assert stats["syndicated_skipped"] == 1
         assert stats["fetch_attempts"] == 0
+        assert stats["meta_attempts"] == len(calls) == 1
 
-    def test_reused_fetches_nothing_and_restamps_cached(self, tmp_path, monkeypatch):
+    def test_reused_fetches_no_body_and_restamps_cached(self, tmp_path, monkeypatch):
         path = self._feed(tmp_path, stamp_state="reused")
         _, stats, calls = self._run(
             path, ae.ArticleEnrichConfig(body_mode="article"), monkeypatch
         )
-        assert calls == []
+        # Only the meta fallback may fetch (fixture lacks image/byline).
+        assert stats["fetch_attempts"] == 0
+        assert stats["meta_attempts"] == len(calls) == 1
         assert stats["reused"] == 1
         (item,) = _read_items(path)
         assert _stamp(item)["state"] == "cached"

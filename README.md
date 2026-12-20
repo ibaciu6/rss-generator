@@ -204,6 +204,7 @@ GitHub Actions (cron @:19 hourly)
 | `language` | No | Language code (`ro` or `en`, default: `ro`) |
 | `max_items` | No | Maximum items per feed |
 | `body_cap_chars` | No | Per-site cap on the published article body (HTML chars, >= 2000); default is the global 50000. Trims huge syndicated feeds (edupedu, amar-de-zi) without shrinking their item window. |
+| `meta_fallback` | No | Default `true`. An item whose body needs no fetch (syndicated/reused; excerpt hosts refuse this network) but has no image and/or no byline still gets one article-page fetch for `og:image`/author only; the result persists via generation carry-forward. Set `false` for a host whose article pages must not be fetched at all. |
 | `display_name` | No | Human-readable feed title |
 | `enhance_mode` | No | Override enrichment mode: `streaming` (TMDb posters), `article` (full content), or `none`. Defaults to category-based mode. |
 | `detail_article_selector` | No | XPath for extracting full article content from detail pages (for article enrichment). |

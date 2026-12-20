@@ -165,6 +165,13 @@ _FEED_LINKS_RE = re.compile(
     r'<p\s+class="feed-links">.*?</p>', re.IGNORECASE | re.DOTALL
 )
 _ANCHOR_RE = re.compile(r"<a\b[^>]*>.*?</a>", re.IGNORECASE | re.DOTALL)
+# The empty-body fallback paragraph finalise_item appends (audit #5).
+# It is generated furniture like the air date: the composer claims it
+# and re-places it after the link row, where finalise wrote it, so
+# enrich -> fix -> enrich converges instead of moving it every run.
+_FEED_FALLBACK_RE = re.compile(
+    r'<p\s+class="feed-fallback">.*?</p>', re.IGNORECASE | re.DOTALL
+)
 _FEED_DAY_RE = re.compile(
     r'(?:<br\s*/?>\s*)?<p id="feed-day">.*?</p>', re.IGNORECASE | re.DOTALL
 )
@@ -289,6 +296,11 @@ def compose_description(
         if claimed:
             claimed_labels.update(labels)
 
+    fallback_match = _FEED_FALLBACK_RE.search(desc)
+    fallback = fallback_match.group(0) if fallback_match else ""
+    if fallback_match:
+        spans.append((fallback_match.start(), fallback_match.end()))
+
     body = desc
     for start, end in sorted(spans, key=lambda span: span[0], reverse=True):
         body = body[:start] + body[end:]
@@ -309,6 +321,8 @@ def compose_description(
             out += "<br>" + body
         if links:
             out += '<p class="feed-links">' + " · ".join(links) + "</p>"
+        if fallback:
+            out += fallback
         return out
 
     # No lead/poster module claimed anything. The body may still carry a poster
@@ -317,6 +331,8 @@ def compose_description(
     out = body
     if links:
         out += '<p class="feed-links">' + " · ".join(links) + "</p>"
+    if fallback:
+        out += fallback
     return out
 
 

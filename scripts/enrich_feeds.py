@@ -196,6 +196,7 @@ async def main(argv: list[str] | None = None) -> int:
             "max_items": site.max_items,
             "enabled": site.enabled,
             "body_source": site.body_source,
+            "meta_fallback": site.meta_fallback,
             # Referer / WP REST base: the site's own origin, not the
             # feed endpoint (feedburner-fronted sites link the origin).
             "site_origin": (
@@ -336,8 +337,9 @@ async def main(argv: list[str] | None = None) -> int:
                     # A configured proxy changes the egress address, so the
                     # 403 `body: excerpt` exists to avoid may not happen:
                     # attempt the fetch and let the result speak. Syndicated
-                    # is not bypassed -- the full text is already here, so
-                    # a fetch gains nothing from any address.
+                    # is not bypassed for the body -- the full text is
+                    # already here (the meta fallback may still fetch a
+                    # missing og:image/byline).
                     # Same agreement as generation (core.config.
                     # effective_body_mode): excerpt flips to article
                     # only when a proxy changes the egress address.
@@ -357,6 +359,7 @@ async def main(argv: list[str] | None = None) -> int:
                         fetch_method=site_cfg.get("detail_method") or "http",
                         body_mode=body_mode,
                         body_source=site_cfg.get("body_source"),
+                        meta_fallback=site_cfg.get("meta_fallback", True),
                         site_origin=site_cfg.get("site_origin"),
                         article_fetcher=article_fetcher,
                     )

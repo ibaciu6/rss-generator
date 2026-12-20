@@ -10,6 +10,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from email.utils import format_datetime, parsedate_to_datetime
+from html import escape as _html_escape
 from html import unescape as _html_unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -1921,13 +1922,14 @@ def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
         body = encoded_el.text
     elif desc_el is not None and desc_el.text:
         body = desc_el.text
-    if not body:
-        return False
-
+    title = (item.findtext("title") or "").strip()
+    if body.strip() == title:
+        # Description fell back to the title and there is no body:
+        # publishing the title as the article is the defect, not a body.
+        body = ""
     # Theme-neutral generated links, wherever an older stage coloured them.
     cleaned = _LABEL_COLOUR_RE.sub(r"\1\2", body)
 
-    title = (item.findtext("title") or "").strip()
     img_match = _IMG_HTML_RE.search(cleaned)
     poster_src = None
     if img_match:
@@ -1953,6 +1955,72 @@ def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
                 new_tag = tag[:-1].rstrip("/ ").rstrip() + f' alt="{alt} poster">'
             cleaned = cleaned[: img_match.start()] + new_tag + cleaned[img_match.end():]
             img_match = _IMG_HTML_RE.search(cleaned)
+
+    if poster_src is None:
+        # No image in the body: a declared media tag / image enclosure
+        # is still the item thumbnail (audit #8 -- og:image filled into
+        # media:thumbnail by the meta fallback, source-declared images
+        # the body never showed). Normalise both media tags from it
+        # instead of leaving whichever one happened to be present.
+        for tag in ("thumbnail", "content"):
+            element = item.find(f"{{{MEDIA_NS}}}{tag}")
+            url = (element.get("url") or "").strip() if element is not None else ""
+            if url.lower().startswith(("http://", "https://")):
+                poster_src = _encode_image_url(_html_unescape(url))
+                break
+        if poster_src is None:
+            for element in item.findall("enclosure"):
+                url = (element.get("url") or "").strip()
+                if (element.get("type") or "").lower().startswith("image/") \
+                        and url.lower().startswith(("http://", "https://")):
+                    poster_src = _encode_image_url(_html_unescape(url))
+                    break
+
+    # Empty-body fallback (audit #5): an item whose body is only an
+    # image, only generated link labels, or only its own title
+    # (rapid7 image-only, ridomovies synopsis-less) publishes a
+    # read-at-the-source line instead of a blank/title-only item.
+    # The class marker makes it idempotent; generation's keep-last-good
+    # carry (below) is preferred whenever a previous body exists.
+    if 'class="feed-fallback"' not in cleaned:
+        prose = _FEED_DAY_HTML_RE.sub(" ", cleaned)
+        prose = _FEED_LINKS_HTML_RE.sub(" ", prose)
+        prose = _ANCHOR_HTML_RE.sub(
+            lambda m: " "
+            if _html_to_text(m.group(0)).lower() in _KNOWN_LINK_LABELS
+            else m.group(0),
+            prose,
+        )
+        prose_text = _html_to_text(_IMG_HTML_RE.sub(" ", prose))
+        prose_core = prose_text.strip(" ·|•-–—")
+        link = (item.findtext("link") or "").strip()
+        # Truly empty (image/labels only) or title-only prose. A short
+        # real excerpt is content, however brief. An unmatched release
+        # item (air-date line + codec tag, no poster) is the one
+        # short-but-nonempty shape that still counts as empty. Items
+        # carrying generated streaming furniture (player link, meta
+        # line) are complete by construction and never touched -- the
+        # fallback would also fight the layout composer's fixed point.
+        empty = (
+            not prose_core
+            or prose_text == title
+            or (
+                'id="feed-day"' in cleaned
+                and len(prose_text) < 30
+                and not img_match
+            )
+        )
+        if (
+            empty
+            and not _PLAYER_HREF_RE.search(cleaned)
+            and 'class="feed-meta"' not in cleaned
+            and link.lower().startswith(("http://", "https://"))
+        ):
+            cleaned += (
+                '<p class="feed-fallback">No summary was provided by the '
+                f'source. <a href="{_html_escape(link, quote=True)}">'
+                "Read at the source</a>.</p>"
+            )
 
     # The poster is the natural click target: wrap it in the player link
     # when the item has one and it is not already wrapped.
@@ -2122,6 +2190,7 @@ class _PreviousItem:
     stamp_state: str | None
     stamp_fetched: datetime | None
     stamp_source: str | None
+    thumbnail: str | None = None
 
 
 def _previous_items(output_path: Path) -> dict[str, _PreviousItem]:
@@ -2157,11 +2226,16 @@ def _previous_items(output_path: Path) -> dict[str, _PreviousItem]:
                 pub_date = None
             if pub_date is not None:
                 pub_date = _ensure_timezone(pub_date)
+        thumb_el = item.find(f"{{{MEDIA_NS}}}thumbnail")
+        thumbnail = (thumb_el.get("url") or "").strip() if thumb_el is not None else ""
         entry = _PreviousItem(
             title=(item.findtext("title") or "").strip(),
             pub_date=pub_date,
             body=body,
             author=(item.findtext(f"{{{DC_NS}}}creator") or "").strip() or None,
+            thumbnail=thumbnail
+            if thumbnail.lower().startswith(("http://", "https://"))
+            else None,
             stamp_state=stamp.get("state") if stamp is not None else None,
             stamp_fetched=fetched,
             stamp_source=stamp.get("source") if stamp is not None else None,
@@ -2334,7 +2408,12 @@ def generate_rss(
     old one would freeze publisher edits. The previous ``dc:creator``
     is carried for every article mode when the source states no author
     and the title is unchanged, so switching a feed to syndicated does
-    not regress its bylines.
+    not regress its bylines; the previous ``media:thumbnail`` is
+    carried the same way when the fresh body shows no image (an
+    og:image the meta fallback fetched once must not vanish on the
+    next generation). One body exception: a syndicated/excerpt item
+    whose fresh body is empty keeps the previous body (keep-last-good,
+    audit #5) instead of publishing a blank.
     """
     output_path.parent.mkdir(parents=True, exist_ok=True)
     generated_at = _now_utc()
@@ -2366,6 +2445,7 @@ def generate_rss(
     previous_items = _previous_items(output_path) if body_mode else {}
     release_dates: dict[str, str] = {}
     authors: dict[str, str] = {}
+    thumbnails: dict[str, str] = {}
     body_stamps: dict[str, dict[str, str]] = {}
 
     for item in items:
@@ -2409,6 +2489,31 @@ def generate_rss(
                 )
             ):
                 authors[item_guid] = previous_item.author
+            if (
+                previous_item is not None
+                and previous_item.thumbnail
+                and _looks_unchanged(
+                    previous_item, item.title or "", scraped_for_fp, item.description
+                )
+                and not _IMG_HTML_RE.search(item.description or "")
+            ):
+                thumbnails[item_guid] = previous_item.thumbnail
+            # Keep-last-good for an empty fresh body: the source
+            # shipped an image-only/title-only item this run (rapid7)
+            # while the previous publication had the article.
+            # Publisher edits still win whenever the fresh body has
+            # any real text.
+            if (
+                body_mode in ("syndicated", "excerpt")
+                and previous_item is not None
+                and len(_html_to_text(item.description or "")) < 40
+                and len(_html_to_text(previous_item.body)) >= 200
+                and _WS_NORMALISE_RE.sub(" ", previous_item.title).strip().lower()
+                == _WS_NORMALISE_RE.sub(" ", item.title or "").strip().lower()
+            ):
+                carried_body = absolutise_html_urls(
+                    sanitise_article_html(previous_item.body), absolute_link
+                )
             if body_mode == "article":
                 state, fetched, reason = _body_cache_decision(
                     previous_item,
@@ -2532,6 +2637,7 @@ def generate_rss(
         failure=False,
         release_dates=release_dates,
         authors=authors,
+        thumbnails=thumbnails,
         body_stamps=body_stamps,
     )
     if own_store:
@@ -2585,6 +2691,7 @@ def _write_feed(
     failure: bool,
     release_dates: dict[str, str] | None = None,
     authors: dict[str, str] | None = None,
+    thumbnails: dict[str, str] | None = None,
     body_stamps: dict[str, dict[str, str]] | None = None,
 ) -> None:
     # Build beside the target, never on top of it: if the generated document
@@ -2605,6 +2712,7 @@ def _write_feed(
             generated_at=generated_at,
             release_dates=release_dates,
             authors=authors,
+            thumbnails=thumbnails,
             body_stamps=body_stamps,
         )
         error = feed_xml_error(tmp_path)
@@ -2637,6 +2745,7 @@ def _decorate_rss_file(
     generated_at: datetime,
     release_dates: dict[str, str] | None = None,
     authors: dict[str, str] | None = None,
+    thumbnails: dict[str, str] | None = None,
     body_stamps: dict[str, dict[str, str]] | None = None,
 ) -> None:
     tree = ET.parse(output_path)
@@ -2676,6 +2785,17 @@ def _decorate_rss_file(
             if creator is None:
                 creator = ET.SubElement(item, f"{{{DC_NS}}}creator")
             creator.text = author
+        thumbnail = (thumbnails or {}).get(guid)
+        if thumbnail and item.find(f"{{{MEDIA_NS}}}thumbnail") is None:
+            # Carried og:image: finalise already ran (body has no img),
+            # so stamp both media tags from the carried URL.
+            for tag in ("thumbnail", "content"):
+                element = item.find(f"{{{MEDIA_NS}}}{tag}")
+                if element is None:
+                    element = ET.SubElement(item, f"{{{MEDIA_NS}}}{tag}")
+                element.set("url", thumbnail)
+                if tag == "content":
+                    element.set("medium", "image")
         stamp = (body_stamps or {}).get(guid)
         if stamp:
             element = item.find(BODY_CACHE_TAG)

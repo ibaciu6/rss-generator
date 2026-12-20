@@ -56,6 +56,7 @@ def _site_maps() -> tuple[
     dict[str, tuple[str, ...]],
     dict[str, tuple[str, ...]],
     dict[str, tuple[str, ...]],
+    dict[str, str],
 ]:
     """Per-feed profile/removals/modules/steps, resolved once from config.
 
@@ -66,11 +67,12 @@ def _site_maps() -> tuple[
     try:
         config = load_config(SITES_CONFIG)
     except Exception:
-        return {}, {}, {}, {}
+        return {}, {}, {}, {}, {}
     profiles: dict[str, ResolvedProfile] = {}
     removals: dict[str, tuple[str, ...]] = {}
     modules: dict[str, tuple[str, ...]] = {}
     steps: dict[str, tuple[str, ...]] = {}
+    display_names: dict[str, str] = {}
     for site in config.sites:
         profile = site.profile
         profiles[site.feed_file] = profile
@@ -78,10 +80,18 @@ def _site_maps() -> tuple[
             removals[site.feed_file] = tuple(site.removals)
         modules[site.feed_file] = profile.content_modules
         steps[site.feed_file] = profile.postprocess
-    return profiles, removals, modules, steps
+        if site.display_name:
+            display_names[site.feed_file] = site.display_name
+    return profiles, removals, modules, steps, display_names
 
 
-FEED_PROFILES, FEED_REMOVALS, FEED_CONTENT_MODULES, FEED_POSTPROCESS = _site_maps()
+(
+    FEED_PROFILES,
+    FEED_REMOVALS,
+    FEED_CONTENT_MODULES,
+    FEED_POSTPROCESS,
+    FEED_DISPLAY_NAMES,
+) = _site_maps()
 
 
 def strip_configured_chrome(desc: str, removals: tuple[str, ...]) -> str:
@@ -519,6 +529,45 @@ def add_year_from_url(title: str, link: str) -> str:
 YEAR_IN_TITLE_RE = re.compile(r'\((\d{4})\)')
 
 
+DC_CREATOR_TAG = "{http://purl.org/dc/elements/1.1/}creator"
+
+
+def clean_item_author(item: ET.Element, feed_name: str) -> bool:
+    """Drop placeholder/site-name bylines; humanise username bylines.
+
+    The parser vets new items (scraper.parser.clean_author), but a
+    kept-last-good feed can carry "Author" (apador/hackingpassion) or
+    the site's own name as author (thehackernews "The Hacker News" on
+    30/30) forever. The site name is not a byline -- the channel title
+    already says it. Returns True when the item changed.
+    """
+    from scraper.parser import clean_author
+
+    changed = False
+    display = (FEED_DISPLAY_NAMES.get(feed_name) or "").strip().lower()
+    for element in list(item.findall(DC_CREATOR_TAG)):
+        raw = (element.text or "").strip()
+        cleaned = clean_author(raw)
+        if cleaned is not None and display and cleaned.lower() == display:
+            # The site's name as author is junk ("The Hacker News",
+            # a bare blog handle) -- unless it is person-shaped, when
+            # the blog is named for its author ("Gabriel Ursan",
+            # "Printesa Urbana") and the byline is real.
+            words = cleaned.split()
+            person_shaped = len(words) == 2 and all(
+                word[:1].isupper() for word in words
+            )
+            if not person_shaped:
+                cleaned = None
+        if cleaned is None:
+            item.remove(element)
+            changed = True
+        elif cleaned != raw:
+            element.text = cleaned
+            changed = True
+    return changed
+
+
 def prune_categories(item: ET.Element, feed_name: str) -> bool:
     """Cap an item's published categories; True when any were dropped.
 
@@ -671,6 +720,8 @@ def _process_feed(path: Path) -> tuple[bool, str | None]:
                 if el.text != old:
                     changed = True
         if prune_categories(item, feed_name):
+            changed = True
+        if clean_item_author(item, feed_name):
             changed = True
         if finalise_item(item):
             changed = True
