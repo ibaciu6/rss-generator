@@ -897,6 +897,98 @@ __THEME_PICKER_CSS__
     #bottom-nav button.on { color: var(--accent); font-weight: 700; }
     #panel.open { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
   }
+
+  /* Reader revamp (2026-12-20, Ionut-approved mockup): app-shell polish
+     over the existing structure -- rounded cards, pill chips, kicker/byline
+     reading pane. Presentation only; every control, state key, keyboard
+     shortcut and layout/density mode is unchanged, and all colours come
+     from the theme variables so the five themes keep working. */
+  body { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; }
+  #rail { flex-basis: 56px; width: 56px; padding: 14px 0; gap: 8px; background: var(--bg-bottom); }
+  .rail-logo { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--info)); color: var(--btn-text);
+    font-weight: 800; font-size: 1rem; margin-bottom: 6px; }
+  .rail-btn { border-radius: 11px; transition: background 0.15s, color 0.15s; }
+  .rail-btn.on { background: var(--accent-soft); color: var(--accent); }
+  aside { background: var(--panel); }
+  .brand { border-bottom-color: transparent; padding: 0 14px; }
+  .brand h1 { font-family: inherit; font-size: 1rem; font-weight: 700; }
+  #sections { border-bottom: none; padding: 6px 10px 2px; }
+  .section-item { padding: 7px 9px; border-radius: 9px; font-size: 0.875rem; color: var(--muted);
+    transition: background 0.15s, color 0.15s; }
+  .section-item:hover { color: var(--text); }
+  .section-item.active { background: var(--accent-soft); color: var(--text); }
+  .section-item .s-count { background: var(--accent-soft); border-radius: 999px; padding: 0 8px;
+    font-size: 0.72rem; line-height: 1.6; }
+  .section-item.active .s-count { background: var(--btn-accent); color: var(--btn-text); font-weight: 700; }
+  #feed-tree { padding: 4px 10px 12px; }
+  .folder { margin-top: 12px; }
+  .folder-toggle { text-transform: none; letter-spacing: 0; font-size: 0.875rem; font-weight: 600;
+    color: var(--text); padding: 6px 9px; border-radius: 9px; }
+  .folder-toggle .folder-count { background: var(--accent-soft); border-radius: 999px;
+    padding: 0 8px; font-size: 0.72rem; line-height: 1.6; opacity: 1; color: var(--muted); }
+  .folder-toggle.active { background: var(--accent-soft); color: var(--text); }
+  .folder-toggle.active .folder-count { background: var(--btn-accent); color: var(--btn-text); }
+  .feed-item { padding: 7px 9px 7px 16px; border-radius: 9px; font-size: 0.85rem; color: var(--muted);
+    transition: background 0.15s, color 0.15s; }
+  .feed-item:hover { color: var(--text); }
+  .feed-item.active { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+  .feed-item .unread { border-radius: 999px; padding: 0 8px; background: var(--accent-soft);
+    color: var(--muted); }
+  .feed-item.active .unread { background: var(--btn-accent); color: var(--btn-text); font-weight: 700; }
+  .feed-icon, .feed-tile { border-radius: 6px; }
+  .sidebar-foot { border-top: none; padding: 10px 12px; }
+  .sidebar-foot .btn { border-radius: 10px; padding: 8px 10px; }
+  .toolbar { background: var(--bg); border-bottom-color: var(--line); gap: 8px; }
+  #section-title { font-size: 0.95rem; }
+  .seg { border-radius: 999px; padding: 2px; background: var(--accent-soft); border-color: transparent; }
+  .seg button { border-radius: 999px; padding: 5px 14px; color: var(--muted); }
+  .seg button.on { background: var(--btn-accent); color: var(--btn-text); }
+  #search { border-radius: 10px; background: var(--accent-soft); border-color: transparent;
+    padding: 8px 12px; }
+  .btn { border-radius: 999px; padding: 6px 13px; background: var(--accent-soft);
+    border-color: transparent; color: var(--muted); transition: color 0.15s, border-color 0.15s; }
+  .btn:hover { color: var(--text); border-color: var(--accent); }
+  .toolbar select { border-radius: 999px; background: var(--accent-soft); border-color: transparent;
+    color: var(--muted); padding: 6px 8px; }
+  #news { padding: 8px; background: var(--bg); }
+  .art { border: 1px solid transparent; border-bottom: none; border-radius: 14px;
+    padding: 12px; gap: 11px; margin-bottom: 2px; transition: background 0.15s, border-color 0.15s; }
+  .art:hover { background: var(--accent-soft); }
+  .art.selected { background: var(--accent-soft); border-color: var(--accent); }
+  .art.dot { border-left: 1px solid transparent; }
+  .art .title { font-size: 0.9rem; line-height: 1.35; }
+  .art .snippet { font-size: 0.8rem; }
+  .art .thumb, .art .thumb-tile { border-radius: 12px; }
+  .art .dot-mark { background: var(--accent); }
+  .saved-badge { border-color: var(--line); }
+  .group-head { padding: 16px 12px 6px; }
+  #panel { background: var(--bg); border-left-color: var(--line); padding: 34px 44px; }
+  .panel-source { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; }
+  .panel-title { font-family: inherit; font-size: 1.8rem; line-height: 1.2; margin: 8px 0 10px; }
+  .panel-meta { border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 20px;
+    font-size: 0.8rem; }
+  .panel-desc { line-height: 1.75; }
+  .panel-desc img { border-radius: 18px; }
+  .panel-tools { border: none; padding: 0; margin: 18px 0; gap: 8px; }
+  .panel-tools .btn { border-radius: 10px; padding: 8px 14px; color: var(--text);
+    border: 1px solid var(--line); background: var(--accent-soft); }
+  .panel-close { border-radius: 10px; padding: 6px 12px; background: var(--accent-soft);
+    border-color: transparent; color: var(--muted); }
+  #settings-dialog, #help-dialog { border-radius: 18px; }
+  #news.layout-card .art { border: 1px solid var(--line); border-radius: 14px; }
+  #news.density-compact .art { padding-top: 6px; padding-bottom: 6px; }
+  #news.density-ultra .art { padding-top: 3px; padding-bottom: 3px; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--accent-soft); border-radius: 999px;
+    border: 2px solid var(--bg); }
+  @media (max-width: 640px) {
+    #rail { flex-basis: 48px; width: 48px; }
+    aside { left: 48px; }
+    #panel { padding: 20px 18px; }
+    .panel-title { font-size: 1.45rem; }
+    #news .art { padding: 12px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; scroll-behavior: auto !important; }
   }
@@ -904,6 +996,7 @@ __THEME_PICKER_CSS__
 </head>
 <body>
 <nav id="rail" aria-label="Reader sections">
+  <div class="rail-logo" aria-hidden="true">R</div>
   <button class="rail-btn" data-rail="newsfeed" title="Newsfeed — all feeds" aria-label="Newsfeed, all feeds"><span aria-hidden="true">▦</span><span class="rail-badge" id="rail-badge" hidden></span></button>
   <button class="rail-btn" data-rail="today" title="Today" aria-label="Today"><span aria-hidden="true">☀</span></button>
   <button class="rail-btn" data-rail="starred" title="Starred" aria-label="Starred"><span aria-hidden="true">★</span></button>

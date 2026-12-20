@@ -1,3 +1,14 @@
+# [2026-12-20] - Reader UI revamp
+
+- **The reader gets the approved mockup's app-shell polish**
+  (presentation only): gradient rail logo, pill Unread/All segment and
+  toolbar chips, rounded article cards with an accent-bordered selected
+  state, pill unread counts, kicker/byline reading pane with larger
+  title and roomier line-height, thin themed scrollbars. All colours
+  come from the theme variables, so the five themes (Catppuccin
+  default) keep working; every control, state key, keyboard shortcut,
+  layout/density mode, sync and PWA behaviour is unchanged.
+
 # [2026-12-20] - Player TMDb lookup clipboard handling
 
 - **"Get the TMDb id" no longer pastes clipboard garbage into the box.**

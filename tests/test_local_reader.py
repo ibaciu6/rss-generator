@@ -1046,3 +1046,20 @@ class TestFolderAggregate:
         assert "metaFolder(meta.file) !== STATE.folder" in page
         # Mark-all from a folder view stays in the folder.
         assert "if (STATE.folder) await selectFolder(STATE.folder)" in page
+
+
+class TestReaderRevamp:
+    """2026-12-20 revamp: presentation layer over the same structure."""
+
+    def test_revamp_layer_and_rail_logo_present(self):
+        assert "Reader revamp (2026-12-20" in lr.HTML_PAGE
+        assert 'class="rail-logo"' in lr.HTML_PAGE
+        assert ".art.selected { background: var(--accent-soft); border-color: var(--accent); }" in lr.HTML_PAGE
+
+    def test_revamp_uses_theme_variables_not_hardcoded_palette(self):
+        start = lr.HTML_PAGE.index("Reader revamp (2026-12-20")
+        css = lr.HTML_PAGE[start : lr.HTML_PAGE.index("</style>")]
+        # Catppuccin hexes belong to page_themes.py; the revamp must follow
+        # whichever of the five themes is selected.
+        assert "#cba6f7" not in css and "#1e1e2e" not in css
+        assert "var(--accent)" in css
