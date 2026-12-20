@@ -21,7 +21,7 @@ You may use this tool only if you:
 3. do not use the tool to bypass paywalls, subscription controls, bot protections, Cloudflare challenges, or other technical protection measures unless you have a legal right to do so;
 4. do not republish full article text, images, or subscriber-only content in a way that substitutes for the original source;
 5. use the bundled player and third-party embed links only for content you are legally entitled to stream;
-6. keep API keys, proxy URLs, and the local pages password out of version control.
+6. keep API keys and proxy URLs out of version control.
 
 The README documents scraping methods such as `cloudscraper` and Playwright. Their presence in this project is not a statement that you have permission to bypass a site's protections.
 

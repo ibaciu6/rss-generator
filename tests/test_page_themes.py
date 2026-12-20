@@ -100,11 +100,7 @@ class TestThemeMarkup:
         assert ".panel-desc :is(code, pre)" in reader_html
         assert ".panel-desc figcaption" in reader_html
 
-    def test_gate_follows_the_theme(self, index_html):
-        # The password gate is the first thing seen; it takes the page's
-        # theme variables (with the original cream as fallback).
-        assert "background: var(--bg, #f5f1e8)" in index_html
-        assert "background: var(--btn-accent, #9f3a16)" in index_html
+
 
 
 def _luminance(hex_value: str) -> float:
@@ -161,13 +157,7 @@ class TestThemesInBrowser:
         from playwright.sync_api import sync_playwright
 
         index_file = tmp_path / "index.html"
-        # The gate would hide the page behind a password prompt; the theme
-        # behaviour under test is the page's own.
-        index_file.write_text(
-            re.sub(r"<!-- rssgate:begin.*?<!-- rssgate:end -->", "",
-                   index_html, flags=re.S),
-            encoding="utf-8",
-        )
+        index_file.write_text(index_html, encoding="utf-8")
         reader_file = tmp_path / "reader.html"
         reader_file.write_text(reader_html, encoding="utf-8")
         with sync_playwright() as playwright:

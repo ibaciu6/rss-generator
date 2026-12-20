@@ -2,7 +2,7 @@
 
 Sync logic is the page's own JavaScript driven under node (merge semantics,
 junk rejection, token never entering a snapshot). PWA assets are generated
-by scripts/reader_pwa.py; the worker's gate/sync exclusions are asserted
+by scripts/reader_pwa.py; the worker's sync exclusions are asserted
 on the generated source.
 """
 from __future__ import annotations
@@ -227,8 +227,8 @@ class TestPwaAssets:
         assert "navigator.serviceWorker.register('sw.js')" in page
         assert 'id="pwa-install"' in page
         assert 'id="pwa-update"' in page
-        # Gate still injected on the published page.
-        assert "rssgate" in page
+        # No password gate on the published page.
+        assert "rssgate" not in page
 
     def test_generate_reader_writes_pwa_assets(self, tmp_path):
         feeds = tmp_path / "feeds"
