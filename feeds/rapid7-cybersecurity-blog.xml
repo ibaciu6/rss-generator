@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 02:13:34 +0000</lastBuildDate>
-    <pubDate>Sun, 20 Dec 2026 02:13:34 +0000</pubDate>
+    <lastBuildDate>Sun, 20 Dec 2026 03:18:04 +0000</lastBuildDate>
+    <pubDate>Sun, 20 Dec 2026 03:18:04 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>CVE-2026-125958: N-able N-central Privilege Escalation via Unsigned Upgrade Packages</title>
@@ -161,8 +161,8 @@ if (status.autoAddNew) { // [0] automatic invitation insertion
     <item>
       <title>Cisco, Atlassian, and Zimbra ETR coverage in a 15-module release</title>
       <link>https://www.rapid7.com/blog/post/pt-cisco-atlassian-and-zimbra-etr-coverage-in-a-15-module-release</link>
-      <description>Cisco, Atlassian, and Zimbra ETR coverage in a 15-module release</description>
-      <content:encoded>&lt;img alt="Cisco, Atlassian, and Zimbra ETR coverage in a 15-module release poster" src="https://images.contentstack.io/v3/assets/blte4f029e766e6b253/bltf1bd6b0a359bc348/683ddad35619a17effc6e8d8/metasploit-logo.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;</content:encoded>
+      <description>No summary was provided by the source. Read at the source.</description>
+      <content:encoded>&lt;img alt="Cisco, Atlassian, and Zimbra ETR coverage in a 15-module release poster" src="https://images.contentstack.io/v3/assets/blte4f029e766e6b253/bltf1bd6b0a359bc348/683ddad35619a17effc6e8d8/metasploit-logo.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;p&gt;No summary was provided by the source. &lt;a href="https://www.rapid7.com/blog/post/pt-cisco-atlassian-and-zimbra-etr-coverage-in-a-15-module-release"&gt;Read at the source&lt;/a&gt;.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://www.rapid7.com/blog/post/pt-cisco-atlassian-and-zimbra-etr-coverage-in-a-15-module-release</guid>
       <category>cyber</category>
       <category>Metasploit Weekly Wrapup</category>
@@ -441,7 +441,7 @@ exports.putObject = function(strPath, buffer, contentLength) {
       <category>Exposure Command</category>
       <category>InsightVM</category>
       <pubDate>Fri, 11 Dec 2026 09:59:24 +0000</pubDate>
-    <dc:creator>Wade Woolwine</dc:creator></item>
+    <dc:creator>Wade Woolwine</dc:creator><media:thumbnail url="https://www.rapid7.com/rapid7-social-card.jpg" /><media:content url="https://www.rapid7.com/rapid7-social-card.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>2027 Cybersecurity Predictions: AI, Attackers, and Exposure</title>
       <link>https://www.rapid7.com/blog/post/it-2027-cybersecurity-predictions-ai-attackers-exposure</link>
@@ -473,7 +473,7 @@ exports.putObject = function(strPath, buffer, contentLength) {
       <category>cyber</category>
       <category>Vulnerability Management</category>
       <pubDate>Mon, 14 Dec 2026 16:57:52 +0000</pubDate>
-    <dc:creator>Ankit Khemka</dc:creator></item>
+    <dc:creator>Ankit Khemka</dc:creator><media:thumbnail url="https://www.rapid7.com/cdn/images/bltebc2810157aecfaf/68af2715c53b04810df94abb/blog-hero-generic-pixel.jpg" /><media:content url="https://www.rapid7.com/cdn/images/bltebc2810157aecfaf/68af2715c53b04810df94abb/blog-hero-generic-pixel.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Test AI Systems from msfconsole: Metasploit Meets NVIDIA garak</title>
       <link>https://www.rapid7.com/blog/post/ai-test-systems-from-metasploit-msfconsole-nvidia-garak</link>
@@ -662,8 +662,8 @@ if (! -e $rotatefile) {
     <item>
       <title>Metasploit Wrapup: NemesIIS, PHP2Shell, and a plugin to use NVIDIA’s garak scanner straight from Metasploit</title>
       <link>https://www.rapid7.com/blog/post/pt-metasploit-wrapup-nemesiis-php2shell-nvidia-garak-plugin</link>
-      <description>Metasploit Wrapup: NemesIIS, PHP2Shell, and a plugin to use NVIDIA’s garak scanner straight from Metasploit</description>
-      <content:encoded>&lt;img alt="Metasploit Wrapup: NemesIIS, PHP2Shell, and a plugin to use NVIDIA’s garak scanner straight from Metasploit poster" src="https://images.contentstack.io/v3/assets/blte4f029e766e6b253/blt7464fe659cab8a01/6852c358419e54d8e21c3458/blog-metasploit-wrap-up-.webp" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;</content:encoded>
+      <description>No summary was provided by the source. Read at the source.</description>
+      <content:encoded>&lt;img alt="Metasploit Wrapup: NemesIIS, PHP2Shell, and a plugin to use NVIDIA’s garak scanner straight from Metasploit poster" src="https://images.contentstack.io/v3/assets/blte4f029e766e6b253/blt7464fe659cab8a01/6852c358419e54d8e21c3458/blog-metasploit-wrap-up-.webp" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;p&gt;No summary was provided by the source. &lt;a href="https://www.rapid7.com/blog/post/pt-metasploit-wrapup-nemesiis-php2shell-nvidia-garak-plugin"&gt;Read at the source&lt;/a&gt;.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://www.rapid7.com/blog/post/pt-metasploit-wrapup-nemesiis-php2shell-nvidia-garak-plugin</guid>
       <category>cyber</category>
       <category>Metasploit Weekly Wrapup</category>

@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 02:10:29 +0000</lastBuildDate>
-    <pubDate>Sun, 20 Dec 2026 02:10:29 +0000</pubDate>
+    <lastBuildDate>Sun, 20 Dec 2026 03:18:16 +0000</lastBuildDate>
+    <pubDate>Sun, 20 Dec 2026 03:18:16 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Tech Firms Dismantle Botnet That Turned 1.3M TV Boxes Into Proxies</title>
@@ -50,7 +50,7 @@
       <category>Internet of Things (IoT)</category>
       <category>Ne'er-Do-Well News</category>
       <pubDate>Tue, 03 Nov 2026 02:24:31 +0000</pubDate>
-    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/xcpe-map.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/xcpe-map.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
+    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/xcpe-map.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/xcpe-map.png" medium="image" type="image/png" /><dc:creator>Brian Krebs</dc:creator></item>
     <item>
       <title>Want to Rent an Internet Address at the White House?</title>
       <link>https://krebsonsecurity.com/2026/11/want-to-rent-an-internet-address-at-the-white-house/</link>
@@ -75,16 +75,16 @@
       <category>Latest Warnings</category>
       <category>AS2650</category>
       <pubDate>Thu, 05 Nov 2026 04:36:17 +0000</pubDate>
-    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/synthient-whitehouse.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/synthient-whitehouse.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
+    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/synthient-whitehouse.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/synthient-whitehouse.png" medium="image" type="image/png" /><dc:creator>Brian Krebs</dc:creator></item>
     <item>
       <title>Microsoft Fixes Nearly 1,100 Security Vulnerabilities</title>
       <link>https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/</link>
       <description>Microsoft did another four-digit patch drop today, releasing updates to fix almost 1,100 security vulnerabilities in its Windows operating systems and supported software.</description>
       <content:encoded>&lt;p&gt;&lt;strong&gt;Microsoft&lt;/strong&gt; did another four-digit patch drop today, releasing updates to fix almost 1,100 security vulnerabilities in its &lt;strong&gt;Windows&lt;/strong&gt; operating systems and supported software. This month’s Patch Tuesday addresses 63 critical flaws — including a zero-day in &lt;strong&gt;Microsoft Outlook&lt;/strong&gt; — and comes amid important security updates from other software makers, including &lt;strong&gt;Adobe&lt;/strong&gt;, &lt;strong&gt;Apple&lt;/strong&gt;, &lt;strong&gt;Google&lt;/strong&gt; and &lt;strong&gt;Mozilla&lt;/strong&gt;.&lt;/p&gt;
-&lt;div id="attachment_74623" style="width: 759px;"&gt;&lt;img alt="" aria-describedby="caption-attachment-74623" decoding="async" src="https://krebsonsecurity.com/wp-content/uploads/2026/11/ss-orangemencomputer.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;p id="caption-attachment-74623"&gt;Image: Shutterstock.com. Diorama by @zepp1969.&lt;/p&gt;&lt;/div&gt;
+&lt;div id="attachment_74623" style="width: 759px;"&gt;&lt;img alt="" aria-describedby="caption-attachment-74623" decoding="async" src="https://krebsonsecurity.com/wp-content/uploads/2026/11/ss-orangemencomputer.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;
 &lt;p&gt;November’s patch release from Redmond tackles 1,093 vulnerabilities, fixing 63 “critical” flaws that can be exploited to seize control over a Windows system with little or no help from users. Nearly half of those critical bugs are remote code execution vulnerabilities. Overall, 535 of the flaws addressed this month allow an attacker to elevate their privileges on a vulnerable device.&lt;/p&gt;
 &lt;p&gt;This latest round of updates means Microsoft has shipped more than 5,100 security patches so far this year, a staggering number considering that a year ago Microsoft was averaging around 100 patches per month. Microsoft credits advances in artificial intelligence for helping to find (and fix) such a large volume of security bugs in recent months. Last month, Microsoft pushed more than 1,400 fixes.&lt;/p&gt;
-&lt;p&gt;According to Redmond, just one of the flaws is already seeing active exploitation: &lt;a href="https://msrc.microsoft.com/update-guide/en-US/advisory/CVE-2026-124194" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-124194&lt;/a&gt;, a spoofing bug in Outlook. The advisory for CVE-2026-124194 says it affects &lt;strong&gt;Microsoft 365 Apps for Enterprise&lt;/strong&gt; and editions of &lt;strong&gt;Microsoft Office&lt;/strong&gt;.&lt;span id="more-74619"&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;According to Redmond, just one of the flaws is already seeing active exploitation: &lt;a href="https://msrc.microsoft.com/update-guide/en-US/advisory/CVE-2026-124194" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-124194&lt;/a&gt;, a spoofing bug in Outlook. The advisory for CVE-2026-124194 says it affects &lt;strong&gt;Microsoft 365 Apps for Enterprise&lt;/strong&gt; and editions of &lt;strong&gt;Microsoft Office&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;Several other major software makers pushed security updates this week to fix critical weaknesses in their products. Apple on Monday released out-of-cycle security updates to fix at least nine vulnerabilities in &lt;strong&gt;iOS/iPadOS&lt;/strong&gt;, &lt;strong&gt;macOS&lt;/strong&gt;, &lt;strong&gt;watchOS&lt;/strong&gt; and &lt;strong&gt;visionOS&lt;/strong&gt;. Among the weaknesses &lt;a href="https://thehackernews.com/2026/11/apple-patches-imessage-group-chat.html?is=1ef7934f6635b02395adcab09a0c1b24bf0ea745b648bfe87189de8aadc7300b" rel="noopener noreferrer" target="_blank"&gt;reportedly fixed&lt;/a&gt; in Apple’s release include an &lt;strong&gt;iMessage&lt;/strong&gt; flaw that could let a remote attacker join a group chat and receive its messages; the updates also fix a separate iMessage flaw that could let someone added to a group access messages sent before they joined.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Lee Neely&lt;/strong&gt;, an instructor at the &lt;strong&gt;SANS Institute&lt;/strong&gt;, noted that Apple backported the fix to iOS 18.&lt;/p&gt;
 &lt;p&gt;“I take notice when Apple releases fixes to more than two versions,” Neely wrote in a SANS newsletter today. “You really need to get to version 27.2.1 of their OSes and push folks who are holding onto devices which cannot run the current version. The best plan often involves setting an upgrade date for old hardware. Run through all your Apple devices and make sure everything is up to date, don’t assume the fixes went out automatically.”&lt;/p&gt;
@@ -99,7 +99,7 @@
       <category>Security Tools</category>
       <category>Time to Patch</category>
       <pubDate>Tue, 10 Nov 2026 21:55:03 +0000</pubDate>
-    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/ss-orangemencomputer.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/ss-orangemencomputer.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
+    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/ss-orangemencomputer.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/ss-orangemencomputer.png" medium="image" type="image/png" /><dc:creator>Brian Krebs</dc:creator></item>
     <item>
       <title>Who Runs the Ransomware Group Qilin?</title>
       <link>https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/</link>
@@ -131,7 +131,7 @@
       <category>Breadcrumbs</category>
       <category>Ne'er-Do-Well News</category>
       <pubDate>Wed, 11 Nov 2026 18:06:01 +0000</pubDate>
-    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/haise-ramp-kela.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/haise-ramp-kela.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
+    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/haise-ramp-kela.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/haise-ramp-kela.png" medium="image" type="image/png" /><dc:creator>Brian Krebs</dc:creator></item>
     <item>
       <title>Attackers Used Optimizely to A/B Test Malware on Top Websites</title>
       <link>https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/</link>
@@ -163,7 +163,7 @@
       <category>Data Breaches</category>
       <category>Security Tools</category>
       <pubDate>Wed, 18 Nov 2026 02:52:04 +0000</pubDate>
-    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/zoom-reporturi.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/zoom-reporturi.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
+    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/zoom-reporturi.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/zoom-reporturi.png" medium="image" type="image/png" /><dc:creator>Brian Krebs</dc:creator></item>
     <item>
       <title>CTO of ‘RansomwareHelp’ Indicted for Wire Fraud</title>
       <link>https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/</link>
@@ -203,7 +203,7 @@
       <category>Ne'er-Do-Well News</category>
       <category>Ransomware</category>
       <pubDate>Sat, 21 Nov 2026 00:36:39 +0000</pubDate>
-    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/ransomwarehelp.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/ransomwarehelp.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
+    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/ransomwarehelp.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/ransomwarehelp.png" medium="image" type="image/png" /><dc:creator>Brian Krebs</dc:creator></item>
     <item>
       <title>Lawmakers Probe Data Security at ID Verification Firms</title>
       <link>https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/</link>
@@ -238,7 +238,7 @@
       <category>Data Breaches</category>
       <category>The Coming Storm</category>
       <pubDate>Wed, 02 Dec 2026 15:17:48 +0000</pubDate>
-    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/12/idcheckvendorletter.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/12/idcheckvendorletter.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
+    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/12/idcheckvendorletter.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/12/idcheckvendorletter.png" medium="image" type="image/png" /><dc:creator>Brian Krebs</dc:creator></item>
     <item>
       <title>Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day</title>
       <link>https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/</link>
@@ -261,7 +261,7 @@
       <category>The Coming Storm</category>
       <category>Time to Patch</category>
       <pubDate>Wed, 09 Dec 2026 00:42:14 +0000</pubDate>
-    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/12/ss-awstoys.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/12/ss-awstoys.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
+    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/12/ss-awstoys.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/12/ss-awstoys.png" medium="image" type="image/png" /><dc:creator>Brian Krebs</dc:creator></item>
     <item>
       <title>Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model</title>
       <link>https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/</link>
@@ -302,7 +302,7 @@
       <category>Breadcrumbs</category>
       <category>Latest Warnings</category>
       <pubDate>Fri, 11 Dec 2026 13:07:34 +0000</pubDate>
-    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/12/cryptomus-heleket-appeal.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/12/cryptomus-heleket-appeal.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
+    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/12/cryptomus-heleket-appeal.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/12/cryptomus-heleket-appeal.png" medium="image" type="image/png" /><dc:creator>Brian Krebs</dc:creator></item>
     <item>
       <title>AI Attack Tools are Making Margin Calls on Tech Debt</title>
       <link>https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/</link>
@@ -346,6 +346,6 @@
       <category>Latest Warnings</category>
       <category>The Coming Storm</category>
       <pubDate>Wed, 16 Dec 2026 03:00:29 +0000</pubDate>
-    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/12/Cairn-tasks.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/12/Cairn-tasks.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
+    <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/12/Cairn-tasks.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/12/Cairn-tasks.png" medium="image" type="image/png" /><dc:creator>Brian Krebs</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
