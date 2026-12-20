@@ -837,6 +837,125 @@ class Parser:
         )
         return curated[:cap] if cap > 0 else curated
 
+    # --- Release-variant dedupe (uIndex) -------------------------------
+    # uIndex's top listing carries every quality of a title as its own
+    # row (720p/1080p/2160p WEBRip...), so a 50-item feed held ~21
+    # films. Collapse to the best-quality row per title identity, the
+    # way curate_predb_items does for PreDB, but with a key/rank tuned
+    # to uIndex naming (bracket tags, year-before-SxxExx, CAM rows,
+    # seeders in the description). PreDB's key is deliberately NOT
+    # reused: changing it would churn its already-stable GUIDs.
+
+    @staticmethod
+    def _release_dedupe_key(title: str) -> str:
+        """Normalised title+year (movies) / title+season-episode (TV).
+
+        Everything from the identity marker on is release furniture.
+        The movie year is the LAST year that is followed by furniture
+        (quality/source/bracket/end), so a year inside the title
+        ("Blade Runner 2049 2021 1080p", "1917 2019 1080p") is not
+        mistaken for the release year. A year before SxxExx
+        ("Yellowstone 2018 S03E09" vs "Yellowstone S03E09") is show
+        furniture and dropped. Multi-episode markers (S18E04E05) stay
+        whole so they do not collapse into the single episode.
+        """
+        flat = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+        match = re.search(r"\b(s\d{1,2}(?:e\d{1,3})+|s\d{1,2})\b", flat)
+        if match:
+            head = re.sub(r"\b(19|20)\d{2}\b", " ", flat[: match.start()])
+            return f"{' '.join(head.split())} {match.group(1)}"
+        years = list(re.finditer(r"\b(19|20)\d{2}\b", flat))
+        furniture = (
+            r"(?:\d{3,4}p|4k|uhd|bluray|bdrip|brrip|web|hdtv|dvdrip|"
+            r"hdts|cam|repack|proper|multi|vostfr|dual|hc|v\d)\b"
+        )
+        chosen = None
+        for year in years:
+            rest = flat[year.end():].strip()
+            if not rest or re.match(furniture, rest):
+                chosen = year  # keep scanning: last such year wins
+        if chosen is not None:
+            return flat[: chosen.end()].strip()
+        if years:
+            return flat[: years[-1].end()].strip()
+        return flat
+
+    @staticmethod
+    def _release_quality_rank(item: ParsedItem) -> tuple[int, int]:
+        """(quality, seeders) -- higher is the row worth keeping.
+
+        Resolution dominates, source breaks the tier, CAM/TS rows are
+        penalised below any clean lower resolution (a 1080p CAM is
+        worse than a 720p WEBRip), HDR/Atmos/REPACK are small bonuses.
+        Seeders (from the uIndex description) only break exact ties.
+        """
+        upper = item.title.upper()
+        rank = 0
+        for marker, score in (("2160P", 40), ("1080P", 30),
+                              ("720P", 20), ("480P", 10)):
+            if marker in upper:
+                rank += score
+                break
+        for markers, score in (
+            (("REMUX",), 9),
+            (("BLURAY", "BLU-RAY"), 8),
+            (("WEB-DL", "WEBDL"), 6),
+            (("WEBRIP", "WEB"), 4),
+            (("HDTV",), 2),
+            (("BDRIP", "BRRIP", "DVDRIP"), 1),
+        ):
+            if any(marker in upper for marker in markers):
+                rank += score
+                break
+        tokens = set(re.split(r"[^A-Z0-9]+", upper))
+        if tokens & {"CAM", "HDCAM", "HDTS", "TS", "TELESYNC", "TELECINE"}:
+            rank -= 25
+        if tokens & {"HDR", "DOVI", "DV"}:
+            rank += 2
+        if "ATMOS" in tokens:
+            rank += 1
+        if tokens & {"REPACK", "PROPER"}:
+            rank += 1
+        seeders = 0
+        match = re.search(
+            r"Seeders:</strong>\s*([\d,]+)", item.description or ""
+        )
+        if match:
+            seeders = int(match.group(1).replace(",", ""))
+        return rank, seeders
+
+    @classmethod
+    def dedupe_release_variants(
+        cls, items: list[ParsedItem], guid_prefix: str
+    ) -> list[ParsedItem]:
+        """One row per title identity, best quality, listing order kept.
+
+        The keeper's GUID is a hash of the dedupe key, not its link:
+        when a better variant replaces today's keeper the item must
+        not reappear unread (same lesson as PreDB). One-time reshuffle
+        on adoption, since GUIDs were the details-page links.
+        """
+        best: dict[str, ParsedItem] = {}
+        order: list[str] = []
+        for item in items:
+            key = cls._release_dedupe_key(item.title)
+            current = best.get(key)
+            if current is None:
+                best[key] = item
+                order.append(key)
+            elif cls._release_quality_rank(item) > cls._release_quality_rank(
+                current
+            ):
+                best[key] = item
+        deduped = []
+        for key in order:
+            item = best[key]
+            digest = hashlib.sha256(key.encode("utf-8")).hexdigest()[:32]
+            item.guid = f"{guid_prefix}:{digest}"
+            deduped.append(item)
+        return deduped
+
+
     def extract_first(self, html_content: str, selector: str) -> str | None:
         try:
             parser = etree.HTMLParser(encoding="utf-8")

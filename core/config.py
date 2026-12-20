@@ -243,6 +243,11 @@ class SiteConfig:
     # wants -- "Crooked Miles (2026) [1080p] [WEBRip]" -- and TMDb-cleaning it
     # throws those away ("Black Zombie").
     keep_titles: bool = False
+    # Collapse quality variants of the same release title (uIndex lists
+    # 720p/1080p/2160p rows of one film) to the best-quality row, with a
+    # GUID derived from title identity so a later quality upgrade does
+    # not reappear unread. Applied before max_items truncation.
+    dedupe_variants: bool = False
     # Refuse to publish a feed with fewer items than this. A bot-challenged or
     # half-hydrated page renders one card instead of the listing: pontv shipped
     # a feed whose single item was "1 (2026)" linking to /movies/1. Failure is
@@ -327,6 +332,7 @@ class SiteConfig:
             "exclude_future_items",
             "excerpt_only",
             "keep_titles",
+            "dedupe_variants",
         ):
             value = getattr(self, bool_field)
             if not isinstance(value, bool):
@@ -843,6 +849,7 @@ def load_config(path: Path) -> Config:
                 content_modules=_parse_content_modules(cfg.get("content_modules")),
                 postprocess=_parse_postprocess(cfg.get("postprocess")),
                 keep_titles=cfg.get("keep_titles", False),
+                dedupe_variants=cfg.get("dedupe_variants", False),
                 min_items=cfg.get("min_items", 0) or 0,
             )
         if site.feed_file in feed_files:

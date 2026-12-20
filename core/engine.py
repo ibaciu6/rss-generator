@@ -382,6 +382,16 @@ class GenerationEngine:
             # max_items slots (and detail fetches) and then vanish,
             # shrinking the published feed below the cap for no reason.
             items = self._filter_items(items, site)
+            if site.dedupe_variants:
+                before = len(items)
+                items = self._parser.dedupe_release_variants(items, site.name)
+                if len(items) < before:
+                    logger.info(
+                        "item.deduped_variants",
+                        site=site.name,
+                        dropped=before - len(items),
+                        kept=len(items),
+                    )
             if not (site.detail_title_selector or site.detail_description_selector):
                 # No detail pass will fill these in; they cannot publish.
                 items = [item for item in items if item.title and item.link]
