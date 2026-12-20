@@ -8,13 +8,13 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 01:05:08 +0000</lastBuildDate>
-    <pubDate>Sun, 20 Dec 2026 01:05:08 +0000</pubDate>
+    <lastBuildDate>Sun, 20 Dec 2026 02:10:29 +0000</lastBuildDate>
+    <pubDate>Sun, 20 Dec 2026 02:10:29 +0000</pubDate>
     <ttl>60</ttl>
     <item>
-      <title>Tech Firms Dismantle Botnet That Turned 1.3M TV Boxes Into Proxies (2026)</title>
+      <title>Tech Firms Dismantle Botnet That Turned 1.3M TV Boxes Into Proxies</title>
       <link>https://krebsonsecurity.com/2026/11/tech-firms-dismantle-botnet-that-turned-1-3m-tv-boxes-into-proxies/</link>
-      <description>Google said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million Android TV set-top boxes that ship with malicious software which secretly rents the user’s Internet connection out to strangers and conducts advertising fraud. Experts involved in the takedown say the action is…</description>
+      <description>Google said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million Android TV set-top boxes that ship with malicious software which secretly rents the user’s Internet connection out to strangers and conducts advertising fraud.</description>
       <content:encoded>&lt;p&gt;&lt;strong&gt;Google&lt;/strong&gt; said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million &lt;strong&gt;Android&lt;/strong&gt; TV set-top boxes that ship with malicious software which secretly rents the user’s Internet connection out to strangers and conducts advertising fraud. Experts involved in the takedown say the action is likely to sever the botnet’s access to more than 10 million additional compromised systems, including other Internet of Things (IoT) products such as Android-based healthcare devices and karaoke machines.&lt;/p&gt;
 &lt;p&gt;A report from the &lt;strong&gt;Google Threat Intelligence Group&lt;/strong&gt; (GTIG) said Google has severed ties with &lt;strong&gt;Videostrong Technology Co.&lt;/strong&gt;, a TV box manufacturer in China that GTIG and other industry experts concluded was responsible for including malware that enrolled more than 1.3 million set-top boxes in a botnet dubbed “&lt;strong&gt;XCPE&lt;/strong&gt;” (named after one of the malware’s core code components).&lt;/p&gt;
 &lt;div id="attachment_74560" style="width: 759px;"&gt;&lt;img alt="" aria-describedby="caption-attachment-74560" decoding="async" sizes="(max-width: 749px) 100vw, 749px" src="https://krebsonsecurity.com/wp-content/uploads/2026/11/xcpe-map.png" srcset="https://krebsonsecurity.com/wp-content/uploads/2026/11/xcpe-map.png 851w, https://krebsonsecurity.com/wp-content/uploads/2026/11/xcpe-map-768x429.png 768w, https://krebsonsecurity.com/wp-content/uploads/2026/11/xcpe-map-782x436.png 782w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;p id="caption-attachment-74560"&gt;The global distribution of XCPE botnet infections. Image: Google Threat Intelligence Group.&lt;/p&gt;&lt;/div&gt;
@@ -49,19 +49,12 @@
       <category>A Little Sunshine</category>
       <category>Internet of Things (IoT)</category>
       <category>Ne'er-Do-Well News</category>
-      <category>Web Fraud 2.0</category>
-      <category>Alarum Technologies</category>
-      <category>AppSalt</category>
-      <category>Ben Brundage</category>
-      <category>BMW/IPWeb</category>
-      <category>EarnFM</category>
-      <category>GaGaNode</category>
       <pubDate>Tue, 03 Nov 2026 02:24:31 +0000</pubDate>
     <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/xcpe-map.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/xcpe-map.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
     <item>
-      <title>Want to Rent an Internet Address at the White House? (2026)</title>
+      <title>Want to Rent an Internet Address at the White House?</title>
       <link>https://krebsonsecurity.com/2026/11/want-to-rent-an-internet-address-at-the-white-house/</link>
-      <description>Several staffers at the White House are using computers or mobile devices equipped with residential proxy services that render their internet address available for others to rent, security experts warned today. One of the proxy services is a Russian company whose founder’s web hosting business was ground zero for…</description>
+      <description>Several staffers at the White House are using computers or mobile devices equipped with residential proxy services that render their internet address available for others to rent, security experts warned today.</description>
       <content:encoded>&lt;p&gt;Several staffers at the White House are using computers or mobile devices equipped with residential proxy services that render their internet address available for others to rent, security experts warned today. One of the proxy services is a Russian company whose founder’s web hosting business was ground zero for cyberattacks against election systems in Arizona and Illinois in 2016.&lt;/p&gt;
 &lt;p&gt;The security firm &lt;strong&gt;Layer3 Intel&lt;/strong&gt; said it detected multiple residential proxy nodes beaconing out from the internet address network reserved for the Executive Office of the President (&lt;a href="https://ipgeolocation.io/browse/asn/AS2650" rel="noopener noreferrer" target="_blank"&gt;AS2650&lt;/a&gt;). Layer3 said the proxy activity was relatively persistent between October 5 to November 3, and that a review of the proxies available from AS2650 showed they exited from the White House network 236 times during that period.&lt;/p&gt;
 &lt;p&gt;The proxy tracking company &lt;strong&gt;Synthient&lt;/strong&gt; &lt;a href="https://x.com/synthient/status/2118115310922518777" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; on Twitter/X that the activity it saw coming from AS2650 was related to multiple Windows 11 installations of a service called &lt;strong&gt;Infatica&lt;/strong&gt;, a proxy program that is often integrated into “free” &lt;a href="https://krebsonsecurity.com/2021/03/is-your-browser-extension-a-botnet-backdoor/" rel="noopener noreferrer" target="_blank"&gt;mobile and desktop applications&lt;/a&gt;. Infatica’s founder &lt;strong&gt;Vladimir Fomenko&lt;/strong&gt; is a Russian man whose hosting firm &lt;strong&gt;King Servers&lt;/strong&gt; was home to six of the eight internet addresses used by Russia’s state security services to &lt;a href="https://edition.cnn.com/2016/08/29/politics/hackers-breach-illinois-arizona-election-systems/" rel="noopener noreferrer" target="_blank"&gt;compromise databases for election systems&lt;/a&gt; in Arizona and Illinois in 2016.&lt;/p&gt;
@@ -81,19 +74,12 @@
       <category>A Little Sunshine</category>
       <category>Latest Warnings</category>
       <category>AS2650</category>
-      <category>Ben Brundage</category>
-      <category>Infoblox</category>
-      <category>King Servers</category>
-      <category>Layer3 Intel</category>
-      <category>residential proxies</category>
-      <category>Spur</category>
-      <category>Synthient</category>
       <pubDate>Thu, 05 Nov 2026 04:36:17 +0000</pubDate>
     <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/synthient-whitehouse.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/synthient-whitehouse.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
     <item>
-      <title>Microsoft Fixes Nearly 1,100 Security Vulnerabilities (2026)</title>
+      <title>Microsoft Fixes Nearly 1,100 Security Vulnerabilities</title>
       <link>https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/</link>
-      <description>Microsoft did another four-digit patch drop today, releasing updates to fix almost 1,100 security vulnerabilities in its Windows operating systems and supported software. This month’s Patch Tuesday addresses 63 critical flaws — including a zero-day in Microsoft Outlook — and comes amid important security updates from…</description>
+      <description>Microsoft did another four-digit patch drop today, releasing updates to fix almost 1,100 security vulnerabilities in its Windows operating systems and supported software.</description>
       <content:encoded>&lt;p&gt;&lt;strong&gt;Microsoft&lt;/strong&gt; did another four-digit patch drop today, releasing updates to fix almost 1,100 security vulnerabilities in its &lt;strong&gt;Windows&lt;/strong&gt; operating systems and supported software. This month’s Patch Tuesday addresses 63 critical flaws — including a zero-day in &lt;strong&gt;Microsoft Outlook&lt;/strong&gt; — and comes amid important security updates from other software makers, including &lt;strong&gt;Adobe&lt;/strong&gt;, &lt;strong&gt;Apple&lt;/strong&gt;, &lt;strong&gt;Google&lt;/strong&gt; and &lt;strong&gt;Mozilla&lt;/strong&gt;.&lt;/p&gt;
 &lt;div id="attachment_74623" style="width: 759px;"&gt;&lt;img alt="" aria-describedby="caption-attachment-74623" decoding="async" src="https://krebsonsecurity.com/wp-content/uploads/2026/11/ss-orangemencomputer.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;p id="caption-attachment-74623"&gt;Image: Shutterstock.com. Diorama by @zepp1969.&lt;/p&gt;&lt;/div&gt;
 &lt;p&gt;November’s patch release from Redmond tackles 1,093 vulnerabilities, fixing 63 “critical” flaws that can be exploited to seize control over a Windows system with little or no help from users. Nearly half of those critical bugs are remote code execution vulnerabilities. Overall, 535 of the flaws addressed this month allow an attacker to elevate their privileges on a vulnerable device.&lt;/p&gt;
@@ -112,19 +98,12 @@
       <category>Latest Warnings</category>
       <category>Security Tools</category>
       <category>Time to Patch</category>
-      <category>adobe</category>
-      <category>Chris Goettl</category>
-      <category>CVE-2026-124194</category>
-      <category>CVE-2026-125350</category>
-      <category>google</category>
-      <category>Ivanti</category>
-      <category>Lee Neely</category>
       <pubDate>Tue, 10 Nov 2026 21:55:03 +0000</pubDate>
     <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/ss-orangemencomputer.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/ss-orangemencomputer.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
     <item>
-      <title>Who Runs the Ransomware Group Qilin? (2026)</title>
+      <title>Who Runs the Ransomware Group Qilin?</title>
       <link>https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/</link>
-      <description>The cybercrime group Qilin has emerged as the world’s most active ransomware affiliate program, claiming at least 365 victim organizations in the past three months alone. But even top Russian hackers make operational security mistakes, and the administrator of Qilin has made a few key missteps over the last decade…</description>
+      <description>The cybercrime group Qilin has emerged as the world’s most active ransomware affiliate program, claiming at least 365 victim organizations in the past three months alone.</description>
       <content:encoded>&lt;p&gt;The cybercrime group &lt;strong&gt;Qilin&lt;/strong&gt; has emerged as the world’s most active ransomware affiliate program, claiming at least 365 victim organizations in the past three months alone. But even top Russian hackers make operational security mistakes, and the administrator of Qilin has made a few key missteps over the last decade that all point to a 36-year-old man living in St. Petersburg, Russia.&lt;/p&gt;
 &lt;p&gt;Operating since September 2022, the Russia-based ransomware group Qilin is the currently the most industrious ransomware-as-a-service gang, according to &lt;a href="https://insights.nccgroup.com/l/898251/2026-10-20/31p2gvf/898251/1792504020AatiUmdr/September_2026_Review_of_Q3_Cyber_Threat_Intelligence_Report_FREEMIUM.pdf" rel="noopener noreferrer" target="_blank"&gt;a report&lt;/a&gt; (PDF) this month by the cybersecurity firm &lt;strong&gt;NCC Group &lt;/strong&gt;(KrebsOnSecurity profiled the administrator of the second most active ransomware group — &lt;a href="https://krebsonsecurity.com/2026/06/who-runs-the-ransomware-group-the-gentlemen/" rel="noopener noreferrer" target="_blank"&gt;The Gentlemen&lt;/a&gt; — in June).&lt;/p&gt;
 &lt;div id="attachment_74633" style="width: 757px;"&gt;&lt;img alt="" aria-describedby="caption-attachment-74633" decoding="async" sizes="(max-width: 747px) 100vw, 747px" src="https://krebsonsecurity.com/wp-content/uploads/2026/11/haise-ramp-kela.png" srcset="https://krebsonsecurity.com/wp-content/uploads/2026/11/haise-ramp-kela.png 1127w, https://krebsonsecurity.com/wp-content/uploads/2026/11/haise-ramp-kela-768x639.png 768w, https://krebsonsecurity.com/wp-content/uploads/2026/11/haise-ramp-kela-782x650.png 782w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;p id="caption-attachment-74633"&gt;The Qilin ransomware administrator “Haise” advertising his affiliate program on the cybercrime forum RAMP. Image: Ke-la.com.&lt;/p&gt;&lt;/div&gt;
@@ -151,19 +130,12 @@
       <category>A Little Sunshine</category>
       <category>Breadcrumbs</category>
       <category>Ne'er-Do-Well News</category>
-      <category>Ransomware</category>
-      <category>Aleksey Mikhailovich Yakovtsev</category>
-      <category>aleksey1990yakov@mail.ru</category>
-      <category>Alexbigboss44</category>
-      <category>Constella Intelligence</category>
-      <category>Flashpoint</category>
-      <category>Haise</category>
       <pubDate>Wed, 11 Nov 2026 18:06:01 +0000</pubDate>
     <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/haise-ramp-kela.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/haise-ramp-kela.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
     <item>
-      <title>Attackers Used Optimizely to A/B Test Malware on Top Websites (2026)</title>
+      <title>Attackers Used Optimizely to A/B Test Malware on Top Websites</title>
       <link>https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/</link>
-      <description>At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely , a company that helps websites customize user experiences and test out new features. Experts say the incident, which saw data-stealing…</description>
+      <description>At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a company that helps websites customize user experiences and test out new features.</description>
       <content:encoded>&lt;p&gt;At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving &lt;strong&gt;Optimizely&lt;/strong&gt;, a company that helps websites customize user experiences and test out new features. Experts say the incident, which saw data-stealing malicious software silently injected into sites like the &lt;strong&gt;BBC&lt;/strong&gt;, &lt;strong&gt;CNN&lt;/strong&gt;, &lt;strong&gt;Equifax&lt;/strong&gt;, &lt;strong&gt;Ledger&lt;/strong&gt; and &lt;strong&gt;Zoom&lt;/strong&gt;, was exacerbated by the reality that few popular websites enforce strict rules on the sources of third-party content.&lt;/p&gt;
 &lt;div id="attachment_74676" style="width: 760px;"&gt;&lt;a href="https://krebsonsecurity.com/wp-content/uploads/2026/11/zoom-reporturi.png" rel="noopener noreferrer" target="_blank"&gt;&lt;img alt="" aria-describedby="caption-attachment-74676" decoding="async" sizes="(max-width: 750px) 100vw, 750px" src="https://krebsonsecurity.com/wp-content/uploads/2026/11/zoom-reporturi.png" srcset="https://krebsonsecurity.com/wp-content/uploads/2026/11/zoom-reporturi.png 1237w, https://krebsonsecurity.com/wp-content/uploads/2026/11/zoom-reporturi-768x504.png 768w, https://krebsonsecurity.com/wp-content/uploads/2026/11/zoom-reporturi-782x513.png 782w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;p id="caption-attachment-74676"&gt;The Zoom.com homepage loading the malicious JavaScript file from Optimizely. Image: blog.report-uri.com. Click to enlarge.&lt;/p&gt;&lt;/div&gt;
 &lt;p&gt;According to a blog post from the security firm &lt;strong&gt;Report URI&lt;/strong&gt;, on November 16 malicious JavaScript code was served to visitors of 178 organizations through Optimizely’s platform. Report URI researcher &lt;strong&gt;Scott Helme&lt;/strong&gt; wrote that the payload delivered by the malicious Javascript was rebuilt 26 times during the day, dropping a multi-purpose malware kit that could steal payment card data, cookies and screenshots, and swap any cryptocurrency payment addresses for the attacker’s.&lt;/p&gt;
@@ -190,19 +162,12 @@
       <category>A Little Sunshine</category>
       <category>Data Breaches</category>
       <category>Security Tools</category>
-      <category>Web Fraud 2.0</category>
-      <category>content security policy</category>
-      <category>Coruna</category>
-      <category>crawler.ninja</category>
-      <category>DarkSword</category>
-      <category>DecryptAds</category>
-      <category>Infoblox</category>
       <pubDate>Wed, 18 Nov 2026 02:52:04 +0000</pubDate>
     <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/zoom-reporturi.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/zoom-reporturi.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
     <item>
-      <title>CTO of ‘RansomwareHelp’ Indicted for Wire Fraud (2026)</title>
+      <title>CTO of ‘RansomwareHelp’ Indicted for Wire Fraud</title>
       <link>https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/</link>
-      <description>The chief technology officer and co-founder of ransomwarehelp.com , a six year old Florida business that claimed to use “advanced cryptographic tools” to restore data locked by ransomware, has been charged with wire fraud after an FBI sting operation found the company was simply paying the attackers for a decryption…</description>
+      <description>The chief technology officer and co-founder of ransomwarehelp.com, a six year old Florida business that claimed to use “advanced cryptographic tools” to restore data locked by ransomware, has been charged with wire fraud after an FBI sting operation found the company was simply paying the attackers for a decryption…</description>
       <content:encoded>&lt;p&gt;The chief technology officer and co-founder of &lt;strong&gt;ransomwarehelp.com&lt;/strong&gt;, a six year old Florida business that claimed to use “advanced cryptographic tools” to restore data locked by ransomware, has been charged with wire fraud after an FBI sting operation found the company was simply paying the attackers for a decryption key and charging victims a markup for work that was never performed.&lt;/p&gt;
 &lt;div id="attachment_74706" style="width: 759px;"&gt;&lt;img alt="" aria-describedby="caption-attachment-74706" decoding="async" sizes="(max-width: 749px) 100vw, 749px" src="https://krebsonsecurity.com/wp-content/uploads/2026/11/ransomwarehelp.png" srcset="https://krebsonsecurity.com/wp-content/uploads/2026/11/ransomwarehelp.png 873w, https://krebsonsecurity.com/wp-content/uploads/2026/11/ransomwarehelp-768x353.png 768w, https://krebsonsecurity.com/wp-content/uploads/2026/11/ransomwarehelp-782x359.png 782w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;p id="caption-attachment-74706"&gt;A portion of the now-defunct website ransomwarehelp.com.&lt;/p&gt;&lt;/div&gt;
 &lt;p&gt;The website RansomwareHelp urged victims “Do not pay the ransom!,” claiming its advanced cryptographic tools could restore 100 percent of data, servers, and systems to their original format, and that there was no need to give in to extortion demands.&lt;/p&gt;
@@ -237,18 +202,12 @@
       <category>A Little Sunshine</category>
       <category>Ne'er-Do-Well News</category>
       <category>Ransomware</category>
-      <category>Web Fraud 2.0</category>
-      <category>Juan Ricardo Palacio Escobar</category>
-      <category>LockBit</category>
-      <category>Paul Ihme</category>
-      <category>ransomwarehelp.com</category>
-      <category>Soteria</category>
       <pubDate>Sat, 21 Nov 2026 00:36:39 +0000</pubDate>
     <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/11/ransomwarehelp.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/11/ransomwarehelp.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
     <item>
-      <title>Lawmakers Probe Data Security at ID Verification Firms (2026)</title>
+      <title>Lawmakers Probe Data Security at ID Verification Firms</title>
       <link>https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/</link>
-      <description>Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile, a study examining…</description>
+      <description>Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada.</description>
       <content:encoded>&lt;p&gt;Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at &lt;strong&gt;IDScan.net&lt;/strong&gt; that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies, and that these decisions are often left up to commercial customers and system integrators.&lt;/p&gt;
 &lt;div id="attachment_74738" style="width: 719px;"&gt;&lt;img alt="" aria-describedby="caption-attachment-74738" decoding="async" src="https://krebsonsecurity.com/wp-content/uploads/2026/12/idcheckvendorletter.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;p id="caption-attachment-74738"&gt;A Nov. 23 letter to top executives at identity verification firms, sent by Sens. Marsha Blackburn (R-Tenn), Katie Boyd Britt (R-Ala) and Andy Kim (D-NJ), and Reps. Kweisi Mfume D-MD), Brian Schatz (D-HI), and Pete Sessions (R-TX).&lt;/p&gt;&lt;/div&gt;
 &lt;p&gt;In &lt;a href="https://www.schatz.senate.gov/imo/media/doc/nexus_breach_letter.pdf" rel="noopener noreferrer" target="_blank"&gt;a letter&lt;/a&gt; (PDF) sent last week to IDScan.net, &lt;strong&gt;Clear Secure&lt;/strong&gt;, &lt;strong&gt;Intellicheck&lt;/strong&gt;, &lt;strong&gt;ID.me &lt;/strong&gt;and &lt;strong&gt;Persona Identities&lt;/strong&gt;, a bipartisan group of legislators from both houses of Congress quizzed executives on their data security, sharing and retention practices.&lt;/p&gt;
@@ -278,17 +237,10 @@
       <category>A Little Sunshine</category>
       <category>Data Breaches</category>
       <category>The Coming Storm</category>
-      <category>Clear Secure</category>
-      <category>Craig Allen Keefner</category>
-      <category>id.me</category>
-      <category>idscan.net</category>
-      <category>Intellicheck</category>
-      <category>Nexus</category>
-      <category>Persona Identities</category>
       <pubDate>Wed, 02 Dec 2026 15:17:48 +0000</pubDate>
     <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/12/idcheckvendorletter.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/12/idcheckvendorletter.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
     <item>
-      <title>Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day (2026)</title>
+      <title>Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day</title>
       <link>https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/</link>
       <description>Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange…</description>
       <content:encoded>&lt;p&gt;&lt;strong&gt;Microsoft&lt;/strong&gt; today released updates to plug more than 1,300 security holes in &lt;strong&gt;Windows&lt;/strong&gt; and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in &lt;strong&gt;Outlook Web Access&lt;/strong&gt; to read or send email from vulnerable &lt;strong&gt;Exchange Server&lt;/strong&gt; mailboxes.&lt;/p&gt;
@@ -308,19 +260,12 @@
       <category>Latest Warnings</category>
       <category>The Coming Storm</category>
       <category>Time to Patch</category>
-      <category>Chris Goettl</category>
-      <category>CVE-2026-139934</category>
-      <category>CVE-2026-145693</category>
-      <category>CVE-2026-145705</category>
-      <category>CVE-2026-42897</category>
-      <category>iisbleed</category>
-      <category>Ivanti</category>
       <pubDate>Wed, 09 Dec 2026 00:42:14 +0000</pubDate>
     <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/12/ss-awstoys.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/12/ss-awstoys.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
     <item>
-      <title>Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model (2026)</title>
+      <title>Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model</title>
       <link>https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/</link>
-      <description>Cryptomus , a cybercrime-friendly cryptocurrency exchange recently sanctioned by the United Kingdom for processing billions of dollars in transactions benefiting Russian banks, is now undertaking its fifth reincarnation. In the weeks since the U.K. sanctions, Cryptomus — currently transitioning to a new brand name “…</description>
+      <description>Cryptomus, a cybercrime-friendly cryptocurrency exchange recently sanctioned by the United Kingdom for processing billions of dollars in transactions benefiting Russian banks, is now undertaking its fifth reincarnation.</description>
       <content:encoded>&lt;p&gt;&lt;strong&gt;Cryptomus&lt;/strong&gt;, a cybercrime-friendly cryptocurrency exchange recently sanctioned by the United Kingdom for processing billions of dollars in transactions benefiting Russian banks, is now undertaking its fifth reincarnation. In the weeks since the U.K. sanctions, Cryptomus — currently transitioning to a new brand name “&lt;strong&gt;Enigmoss&lt;/strong&gt;” — has adopted a botnet-like infrastructure that can rapidly swap in a new customer-facing storefront and brand if the exchange’s domains are seized or sanctioned.&lt;/p&gt;
 &lt;p&gt;On October 8, the U.K. &lt;a href="https://assets.publishing.service.gov.uk/media/6ac767c6e8ef5609e7c93369/Sanctions_Notice__Russia__8_October_2026.pdf" rel="noopener noreferrer" target="_blank"&gt;issued sanctions&lt;/a&gt; (PDF) against Cryptomus — previously known as &lt;strong&gt;Xeltox Enterprises&lt;/strong&gt; and &lt;strong&gt;Certa Payments&lt;/strong&gt; — for processing payments that benefit the Russian government and its financial institutions. The sanctions froze Cryptomus assets at U.K. banks, and barred British companies from offering it any business, virtual or otherwise.&lt;/p&gt;
 &lt;p&gt;As noted in our 2024 investigation &lt;a href="https://krebsonsecurity.com/2024/12/how-cryptocurrency-turns-to-cash-in-russian-banks/" rel="noopener noreferrer" target="_blank"&gt;How Cryptocurrency Turns to Cash in Russian Banks&lt;/a&gt;, Cryptomus has long been a key payment processor for dozens of cryptocurrency exchanges and websites hawking services advertised on cybercrime forums. The company has changed its name several times since emerging in 2022, most recently to “&lt;strong&gt;Heleket&lt;/strong&gt;” last year after the Canadian government levied &lt;a href="https://krebsonsecurity.com/2025/10/canada-fines-cybercrime-friendly-cryptomus-176m/" rel="noopener noreferrer" target="_blank"&gt;a record CAD $176 million fine&lt;/a&gt; against the platform for anti-money laundering (AML) violations.&lt;/p&gt;
@@ -356,19 +301,12 @@
       <category>A Little Sunshine</category>
       <category>Breadcrumbs</category>
       <category>Latest Warnings</category>
-      <category>Ne'er-Do-Well News</category>
-      <category>Russia's War on Ukraine</category>
-      <category>Web Fraud 2.0</category>
-      <category>Certa Payments</category>
-      <category>Cryptomus</category>
-      <category>DomainTools.com</category>
-      <category>Enigmoss</category>
       <pubDate>Fri, 11 Dec 2026 13:07:34 +0000</pubDate>
     <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/12/cryptomus-heleket-appeal.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/12/cryptomus-heleket-appeal.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
     <item>
-      <title>AI Attack Tools are Making Margin Calls on Tech Debt (2026)</title>
+      <title>AI Attack Tools are Making Margin Calls on Tech Debt</title>
       <link>https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/</link>
-      <description>The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms help to streamline and speed up intrusions, and that cybercriminals are finding…</description>
+      <description>The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks.</description>
       <content:encoded>&lt;p&gt;The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms help to streamline and speed up intrusions, and that cybercriminals are finding rampant success with them not by exploiting novel “zero-day” vulnerabilities but by rapidly pinpointing where organizations have buried their infosec skeletons.&lt;/p&gt;
 &lt;p&gt;The FBI recently joined many security firms in &lt;a href="https://www.ic3.gov/PSA/2026/PSA261205" rel="noopener noreferrer" target="_blank"&gt;warning&lt;/a&gt; about a spike in automated attacks from &lt;strong&gt;ARTEX&lt;/strong&gt;, an AI-based autonomous penetration testing tool first released on GitHub in July 2026. ARTEX’s developer pulled the code offline in October after media reports identified its use in a growing number of cyber intrusions, but by that time the code had already been incorporated or “forked” into several dozen open-source copycat variants, with names like &lt;strong&gt;CyberStrikeAI&lt;/strong&gt; and &lt;strong&gt;Cairn&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;Experts say ARTEX and its ilk work by rapidly finding and chaining together multiple low-level misconfigurations, vulnerabilities, and exposed credentials to gain administrative control over a target. Using these platforms requires little to no technical sophistication, apart from connecting them to accounts at large language model (LLM) providers — particularly China-based LLMs that have fewer (or at least more pliable) guardrails restricting what users can do on their platforms.&lt;/p&gt;
@@ -407,13 +345,6 @@
       <category>A Little Sunshine</category>
       <category>Latest Warnings</category>
       <category>The Coming Storm</category>
-      <category>Time to Patch</category>
-      <category>Web Fraud 2.0</category>
-      <category>ARTEX</category>
-      <category>Cairn</category>
-      <category>Censys</category>
-      <category>Chris Krebs</category>
-      <category>Chris Ueland</category>
       <pubDate>Wed, 16 Dec 2026 03:00:29 +0000</pubDate>
     <media:thumbnail url="https://krebsonsecurity.com/wp-content/uploads/2026/12/Cairn-tasks.png" /><media:content url="https://krebsonsecurity.com/wp-content/uploads/2026/12/Cairn-tasks.png" medium="image" type="image/png" /><dc:creator>BrianKrebs</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>

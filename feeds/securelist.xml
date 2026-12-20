@@ -8,13 +8,13 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 01:05:38 +0000</lastBuildDate>
-    <pubDate>Sun, 20 Dec 2026 01:05:38 +0000</pubDate>
+    <lastBuildDate>Sun, 20 Dec 2026 02:09:57 +0000</lastBuildDate>
+    <pubDate>Sun, 20 Dec 2026 02:09:57 +0000</pubDate>
     <ttl>60</ttl>
     <item>
-      <title>Exploits and vulnerabilities in Q3 (2026)</title>
+      <title>Exploits and vulnerabilities in Q3 2026</title>
       <link>https://securelist.com/vulnerabilities-and-exploits-in-q3-2026/122124/</link>
-      <description>It is no exaggeration to say that in Q3 2026 AI tools became a routine way to find and track vulnerabilities. The vulnerability landscape is badly out of balance: software vendors cannot keep up with the volume of security issues being found, mainly due to the widespread use of AI to hunt for them. As a result…</description>
+      <description>It is no exaggeration to say that in Q3 2026 AI tools became a routine way to find and track vulnerabilities. The vulnerability landscape is badly out of balance: software vendors cannot keep up with the volume of security issues being found, mainly due to the widespread use of AI to hunt for them.</description>
       <content:encoded>&lt;p&gt;&lt;img alt="" decoding="async" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/11/30112853/exploit-report-q3-2026-featured-image-990x400.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/p&gt;&lt;p&gt;It is no exaggeration to say that in Q3 2026 AI tools became a routine way to find and track vulnerabilities. The vulnerability landscape is badly out of balance: software vendors cannot keep up with the volume of security issues being found, mainly due to the widespread use of AI to hunt for them. As a result, attackers can learn about vulnerabilities well before patches are released.&lt;/p&gt;
 &lt;h2 id="statistics-on-registered-vulnerabilities"&gt;Statistics on registered vulnerabilities&lt;/h2&gt;
 &lt;p&gt;This section provides statistical data on registered vulnerabilities. The data comes from the Kaspersky vulnerability knowledge base. It contains data not only from the CVE database, but also from the Russian BDU database and the GitHub Advisory Database (GHSA), so figures for previous reporting periods may differ from those published in earlier reports.&lt;br/&gt;
@@ -167,19 +167,12 @@ In Q3 2026, we continued to see a rapid increase in the number of registered vul
       <category>Vulnerability reports</category>
       <category>Linux</category>
       <category>Havoc</category>
-      <category>Sliver</category>
-      <category>AdaptixC2</category>
-      <category>Artificial intelligence</category>
-      <category>CobaltStrike</category>
-      <category>Metasploit</category>
-      <category>Microsoft Exchange</category>
-      <category>Browser</category>
       <pubDate>Tue, 01 Dec 2026 10:00:35 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/11/30112853/exploit-report-q3-2026-featured-image-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/11/30112853/exploit-report-q3-2026-featured-image-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Alexander Kolesnikov</dc:creator></item>
     <item>
-      <title>From EAGERBEE to PhantomNet 2026: tracing the links between backdoors and the HelloNet campaign in attacks on Russia (2026)</title>
+      <title>From EAGERBEE to PhantomNet 2026: tracing the links between backdoors and the HelloNet campaign in attacks on Russia</title>
       <link>https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/</link>
-      <description>Introduction Our research began with monitoring the activity of EAGERBEE (also known as Donnect, Thumtais, and HDMan), a modular backdoor that several Chinese-speaking groups, including CoughingDown, Worok, and Obstinate Mogwai, use for cyber-espionage. While analyzing telemetry from dozens of infected hosts in Russia…</description>
+      <description>Introduction Our research began with monitoring the activity of EAGERBEE (also known as Donnect, Thumtais, and HDMan), a modular backdoor that several Chinese-speaking groups, including CoughingDown, Worok, and Obstinate Mogwai, use for cyber-espionage.</description>
       <content:encoded>&lt;p&gt;&lt;img alt="" decoding="async" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02205342/eagerbee-phantomnet-backdoors-hellonet_securelist-featured_1200x600_x2-990x400.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/p&gt;&lt;h2 id="introduction"&gt;Introduction&lt;/h2&gt;
 &lt;p&gt;Our research began with monitoring the activity of EAGERBEE (also known as Donnect, Thumtais, and HDMan), a modular backdoor that several Chinese-speaking groups, including CoughingDown, Worok, and Obstinate Mogwai, use for cyber-espionage. While analyzing telemetry from dozens of infected hosts in Russia and Belarus, we discovered a previously undocumented EAGERBEE plugin that supports more than 50 commands.&lt;/p&gt;
 &lt;p&gt;Further research showed that in about a third of cases, the attackers deployed the ShadowRelay modular implant alongside EAGERBEE. ShadowRelay, in turn, turned out to be linked to the &lt;a href="https://securelist.com/tr/hellonet-vipnet/120700/" rel="noopener noreferrer" target="_blank"&gt;HelloNet APT campaign&lt;/a&gt;, which we documented earlier. In that campaign, the attackers used a previously unknown toolset launched through the ViPNet update system.&lt;/p&gt;
@@ -542,19 +535,12 @@ proc.exe -ma 1140 -accepteula c:\windows\tasks\1.dmp&lt;/pre&gt;&lt;p&gt;(In the
       <category>GReAT research</category>
       <category>Malware descriptions</category>
       <category>HelloNet</category>
-      <category>PhantomNet</category>
-      <category>CoughingDown</category>
-      <category>EagerBee</category>
-      <category>Backdoor</category>
-      <category>Cyber espionage</category>
-      <category>Targeted attacks</category>
-      <category>Cybersecurity</category>
       <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02205342/eagerbee-phantomnet-backdoors-hellonet_securelist-featured_1200x600_x2-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02205342/eagerbee-phantomnet-backdoors-hellonet_securelist-featured_1200x600_x2-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Anton Kargin, Konstantin Isakov</dc:creator></item>
     <item>
-      <title>Kaspersky Security Bulletin 2026. Statistics (2026)</title>
+      <title>Kaspersky Security Bulletin 2026. Statistics</title>
       <link>https://securelist.com/kaspersky-security-bulletin-2026-statistics/122209/</link>
-      <description>All statistics in this report come from Kaspersky Security Network (KSN), a global cloud service that receives anonymized information from components in our security solutions voluntarily provided by Kaspersky users. Millions of Kaspersky users around the globe assist us in collecting information about malicious…</description>
+      <description>All statistics in this report come from Kaspersky Security Network (KSN), a global cloud service that receives anonymized information from components in our security solutions voluntarily provided by Kaspersky users.</description>
       <content:encoded>&lt;p&gt;&lt;img alt="" decoding="async" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08070222/KSB-2026-statistics-featured-02-990x400.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/p&gt;&lt;p&gt;&lt;em&gt;All statistics in this report come from Kaspersky Security Network (KSN), a global cloud service that receives anonymized information from components in our security solutions voluntarily provided by Kaspersky users. Millions of Kaspersky users around the globe assist us in collecting information about malicious activity. The statistics in this report cover the period from November 2025 through October 2026.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;During the reporting period:&lt;/p&gt;
 &lt;ul&gt;
@@ -571,15 +557,12 @@ proc.exe -ma 1140 -accepteula c:\windows\tasks\1.dmp&lt;/pre&gt;&lt;p&gt;(In the
       <category>Kaspersky Security Bulletin</category>
       <category>Backdoor</category>
       <category>Malware</category>
-      <category>Malware Statistics</category>
-      <category>Vulnerabilities and exploits</category>
-      <category>Windows malware</category>
       <pubDate>Tue, 08 Dec 2026 07:05:39 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08070222/KSB-2026-statistics-featured-02-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08070222/KSB-2026-statistics-featured-02-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>AMR</dc:creator></item>
     <item>
       <title>Critical RCE vulnerability in Microsoft IIS ASP.NET (CVE-2026-142748)</title>
       <link>https://securelist.com/tr/cve-2026-142748-nemesiis/122238/</link>
-      <description>UPD December 11, 2026 : added information on another actively exploited critical vulnerability in Microsoft IIS — CVE-2026-105519 (CVSS 8.1). Overview On December 8, 2026, as part of its monthly security update release, Microsoft patched a critical vulnerability , CVE-2026-142748 (CVSS 9.8), dubbed NemesIIS. It allows…</description>
+      <description>UPD December 11, 2026: added information on another actively exploited critical vulnerability in Microsoft IIS — CVE-2026-105519 (CVSS 8.1). Overview On December 8, 2026, as part of its monthly security update release, Microsoft patched a critical vulnerability, CVE-2026-142748 (CVSS 9.8), dubbed NemesIIS.</description>
       <content:encoded>&lt;p&gt;&lt;img alt="" decoding="async" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/10135247/MS-NemesIIS-scaled-1-990x400.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://securelist.com/tr/cve-2026-142748-nemesiis/122238/#105519" rel="noopener noreferrer" target="_blank"&gt;UPD December 11, 2026&lt;/a&gt;: added information on another actively exploited critical vulnerability in Microsoft IIS — CVE-2026-105519 (CVSS 8.1).&lt;/p&gt;
 &lt;h2 id="overview"&gt;Overview&lt;/h2&gt;
 &lt;p&gt;On December 8, 2026, as part of its monthly security update release, Microsoft &lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" rel="noopener noreferrer" target="_blank"&gt;patched a critical vulnerability&lt;/a&gt;, CVE-2026-142748 (CVSS 9.8), dubbed NemesIIS. It allows a remote, unauthenticated attacker to execute arbitrary code on a target server in the context of the IIS worker process (&lt;code&gt;w3wp.exe&lt;/code&gt;) using a single specially crafted HTTP request. Exploitation requires no user interaction.&lt;/p&gt;
@@ -677,7 +660,7 @@ AND ((match(DeviceCustomString4,'(?i)(findstr|reg\s+query).*AutoGenKeys') OR mat
     <item>
       <title>How we use ML tools to detect lateral movement</title>
       <link>https://securelist.com/ml-algorithm-for-detecting-lateral-movement/122219/</link>
-      <description>Introduction Lateral movement is a MITRE ATT&amp;CK tactic ( TA0008 ) where attackers move between compromised systems within the same network. At this stage, the attackers already have a valid compromised account, which they use to access other, potentially more interesting hosts in the victim’s infrastructure. To stay…</description>
+      <description>Introduction Lateral movement is a MITRE ATT&amp;CK tactic ( TA0008 ) where attackers move between compromised systems within the same network. At this stage, the attackers already have a valid compromised account, which they use to access other, potentially more interesting hosts in the victim’s infrastructure.</description>
       <content:encoded>&lt;p&gt;&lt;img alt="" decoding="async" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/10123440/lateral-movement-with-ml-featured-image-990x400.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/p&gt;&lt;h2 id="introduction"&gt;Introduction&lt;/h2&gt;
 &lt;p&gt;Lateral movement is a MITRE ATT&amp;amp;CK tactic (&lt;a href="https://attack.mitre.org/tactics/TA0008/" rel="noopener noreferrer" target="_blank"&gt;TA0008&lt;/a&gt;) where attackers move between compromised systems within the same network. At this stage, the attackers already have a valid compromised account, which they use to access other, potentially more interesting hosts in the victim’s infrastructure. To stay hidden, attackers may rely on legitimate tools for lateral movement, such as RDP, SMB, WinRM, or WMI. Administrators, service accounts, and regular users all use these same tools, so telling a malicious logon apart from a legitimate one is a difficult detection problem.&lt;/p&gt;
 &lt;p&gt;That is why we decided to develop our own ML-based approach to detecting lateral movement. Our SOC and Data Science teams ran this experiment together, working side by side at every stage of the research. In this post, we share our experience building the ML model, what worked and what did not, and the final solution we arrived at and integrated into our analysts’ workflows.&lt;br/&gt;
@@ -690,7 +673,7 @@ AND ((match(DeviceCustomString4,'(?i)(findstr|reg\s+query).*AutoGenKeys') OR mat
 &lt;li&gt;New hosts: out of all the hosts a user logs on to, we track new ones that the user has not logged on to before.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;We searched Windows events with IDs 4624 (successful logon) and 4625 (failed logon). From these events, we selected only network logons, that is, events with a LogonType value of 3 or 10.&lt;/p&gt;
-&lt;div data-id="7123"&gt;&lt;div&gt;&lt;div&gt;&lt;img alt="" decoding="async" sizes="auto, (max-width: 709px) 100vw, 709px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png 709w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-243x300.png 243w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-284x350.webp 284w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-227x280.webp 227w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;div&gt;&lt;img alt="Sample Windows events with IDs 4624 and 4625" decoding="async" sizes="auto, (max-width: 419px) 100vw, 419px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png 419w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-237x300.png 237w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-277x350.webp 277w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-221x280.webp 221w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div data-id="5435"&gt;&lt;div&gt;&lt;div&gt;&lt;img alt="" decoding="async" sizes="auto, (max-width: 709px) 100vw, 709px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png 709w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-243x300.png 243w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-284x350.webp 284w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-227x280.webp 227w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;div&gt;&lt;img alt="Sample Windows events with IDs 4624 and 4625" decoding="async" sizes="auto, (max-width: 419px) 100vw, 419px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png 419w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-237x300.png 237w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-277x350.webp 277w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-221x280.webp 221w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Sample Windows events with IDs 4624 and 4625&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Key fields for detection:&lt;/p&gt;
 &lt;ul&gt;
@@ -829,18 +812,12 @@ As a result, potential anomalies may be missed, so we don’t include the new va
       <category>Research</category>
       <category>Security technologies</category>
       <category>Security technology</category>
-      <category>Infrastructure</category>
-      <category>Machine learning</category>
-      <category>Researchers tools</category>
-      <category>Cybersecurity</category>
-      <category>Incident response</category>
-      <category>SOC</category>
       <pubDate>Fri, 11 Dec 2026 10:00:07 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/10123440/lateral-movement-with-ml-featured-image-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/10123440/lateral-movement-with-ml-featured-image-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Dmitry Anikin, Denis Kulik, Kaspersky Security Services</dc:creator></item>
     <item>
       <title>The cloud’s External layer: how pentesters cross the first trust boundary</title>
       <link>https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280/</link>
-      <description>In our previous post, we covered the basics of cloud infrastructure , dividing it into three layers: External, Overlay, and Underlay. We also explained how penetration testing exposes real risks to the whole platform, from leaks of other customers’ data and hijacked IAM service accounts to a breakout into the…</description>
+      <description>In our previous post, we covered the basics of cloud infrastructure, dividing it into three layers: External, Overlay, and Underlay. We also explained how penetration testing exposes real risks to the whole platform, from leaks of other customers’ data and hijacked IAM service accounts to a breakout into the…</description>
       <content:encoded>&lt;p&gt;&lt;img alt="" decoding="async" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/11144001/cloud2-trust-boundary_securelist-featured_1200x600-990x400.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/p&gt;&lt;p&gt;In our previous post, &lt;a href="https://securelist.com/how-a-cloud-pentest-works/121921/" rel="noopener noreferrer" target="_blank"&gt;we covered the basics of cloud infrastructure&lt;/a&gt;, dividing it into three layers: External, Overlay, and Underlay. We also explained how penetration testing exposes real risks to the whole platform, from leaks of other customers’ data and hijacked IAM service accounts to a breakout into the provider’s control plane.&lt;/p&gt;
 &lt;p&gt;Now we turn to the External layer and how an ordinary customer can breach the first trust boundary: break out of their own resource and reach the service runtime, someone else’s object (such as another user’s S3 bucket), an IAM service account, or an internal infrastructure component.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Disclaimer:&lt;/strong&gt; &lt;em&gt;This post is provided for informational purposes only and should not be taken as encouragement to act. Any research into a provider’s infrastructure requires their official consent and must stay within the approved testing scope.&lt;/em&gt;&lt;/p&gt;
@@ -1051,19 +1028,12 @@ The practical takeaway is simple: any field where a customer can supply a URL is
       <category>Security technologies</category>
       <category>Publications</category>
       <category>Cloud Computing</category>
-      <category>SSRF</category>
-      <category>IDOR</category>
-      <category>Glance</category>
-      <category>GKE Autopilot</category>
-      <category>Azurescape</category>
-      <category>OpenStack</category>
-      <category>Microsoft Azure</category>
       <pubDate>Mon, 14 Dec 2026 10:00:49 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/11144001/cloud2-trust-boundary_securelist-featured_1200x600-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/11144001/cloud2-trust-boundary_securelist-featured_1200x600-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Matvey Bukhtoyarov, Kaspersky Security Services</dc:creator></item>
     <item>
       <title>Tracking Silver Fox in Belarus: from messenger phishing to ValleyRAT</title>
       <link>https://securelist.com/tr/valleyrat-targets-belarus/122281/</link>
-      <description>Introduction In October 2026, while monitoring active threat groups, we spotted a suspicious infection chain: phishing over Telegram followed by the deployment of ValleyRAT, a remote access Trojan typically linked to the Silver Fox group. What stands out is where the victim is located. Earlier Silver Fox campaigns hit…</description>
+      <description>Introduction In October 2026, while monitoring active threat groups, we spotted a suspicious infection chain: phishing over Telegram followed by the deployment of ValleyRAT, a remote access Trojan typically linked to the Silver Fox group. What stands out is where the victim is located.</description>
       <content:encoded>&lt;p&gt;&lt;img alt="" decoding="async" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15054631/silver-fox_securelist-featured_1200x600-990x400.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/p&gt;&lt;h2 id="introduction"&gt;Introduction&lt;/h2&gt;
 &lt;p&gt;In October 2026, while monitoring active threat groups, we spotted a suspicious infection chain: phishing over Telegram followed by the deployment of ValleyRAT, a remote access Trojan typically linked to the Silver Fox group.&lt;/p&gt;
 &lt;p&gt;What stands out is where the victim is located. Earlier Silver Fox campaigns hit several Asian countries and Russia; this time, the victim was in Belarus.&lt;/p&gt;
@@ -1276,19 +1246,12 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>Malware Technologies</category>
       <category>Instant Messengers</category>
       <category>Targeted attacks</category>
-      <category>Malware Descriptions</category>
-      <category>Malware</category>
-      <category>APT</category>
-      <category>Trojan</category>
-      <category>RAT Trojan</category>
-      <category>Backdoor</category>
-      <category>Telegram</category>
       <pubDate>Tue, 15 Dec 2026 08:48:06 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15054631/silver-fox_securelist-featured_1200x600-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15054631/silver-fox_securelist-featured_1200x600-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Kaspersky</dc:creator></item>
     <item>
       <title>Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution</title>
       <link>https://securelist.com/python-pickle-exploitation/122317/</link>
-      <description>The pickle serialization format is popular with Python developers for good reason. First, pickle is part of Python’s standard library, so developers don’t need to add third-party dependencies, and integrating it into any project is straightforward. It can also serialize virtually any object in a Python application…</description>
+      <description>The pickle serialization format is popular with Python developers for good reason. First, pickle is part of Python’s standard library, so developers don’t need to add third-party dependencies, and integrating it into any project is straightforward.</description>
       <content:encoded>&lt;p&gt;&lt;img alt="" decoding="async" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15205720/pickles1_securelist-featured_1200x600-990x400.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/p&gt;&lt;p&gt;The pickle serialization format is popular with Python developers for good reason. First, pickle is part of Python’s standard library, so developers don’t need to add third-party dependencies, and integrating it into any project is straightforward. It can also serialize virtually any object in a Python application: from simple numbers and strings to complex custom classes, abstract syntax trees, and graphs. That versatility makes pickle useful for quickly saving intermediate results, caching data, and sharing state across processes and machines.&lt;/p&gt;
 &lt;p&gt;Under the hood, pickle uses a stack machine. It writes a sequence of instructions, or operations, to a file. During deserialization, those instructions are executed to reconstruct the original objects in memory. Each instruction specifies an action, such as creating an object, setting a reference, or calling a method. This lets pickle rebuild even Python’s most exotic dynamic constructs without an explicit data schema.&lt;/p&gt;
 &lt;p&gt;But that flexibility and power come with a serious security risk. The instructions in a pickle file can include calls to arbitrary code, which makes loading the file a potential attack vector. An attacker who can plant a malicious pickle file can make the program run an arbitrary Python script and gain access to the file system, the network, or other sensitive resources. That’s why the &lt;a href="https://docs.python.org/3/library/pickle.html" rel="noopener noreferrer" target="_blank"&gt;official Python documentation&lt;/a&gt; strongly advises using pickle only in fully trusted environments.&lt;/p&gt;
@@ -1455,19 +1418,12 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>Malware descriptions</category>
       <category>Security technologies</category>
       <category>Microsoft Windows</category>
-      <category>PyTorch</category>
-      <category>Reverse shells</category>
-      <category>safetensors</category>
-      <category>JSON</category>
-      <category>PyInstaller</category>
-      <category>pickle</category>
-      <category>LLM</category>
       <pubDate>Wed, 16 Dec 2026 08:00:30 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15205720/pickles1_securelist-featured_1200x600-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15205720/pickles1_securelist-featured_1200x600-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Ilya Martynov</dc:creator></item>
     <item>
-      <title>Threat landscape for industrial automation systems. Q3 (2026)</title>
+      <title>Threat landscape for industrial automation systems. Q3 2026</title>
       <link>https://securelist.com/industrial-threat-report-q3-2026/122383/</link>
-      <description>All threats In Q3 2026, the percentage of ICS computers on which malicious objects were blocked increased slightly and reached 19.17%. The figures for 2026 are still lower than in the previous four years. Percentage of ICS computers on which malicious objects were blocked, Q4 2023 – Q3 2026 Regionally, the percentages…</description>
+      <description>All threats In Q3 2026, the percentage of ICS computers on which malicious objects were blocked increased slightly and reached 19.17%. The figures for 2026 are still lower than in the previous four years.</description>
       <content:encoded>&lt;p&gt;&lt;img alt="" decoding="async" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17101704/industrial-threat-report_3_securelist-featured_1200x600_x2-990x400.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/p&gt;&lt;h2 id="all-threats"&gt;All threats&lt;/h2&gt;
 &lt;p&gt;In Q3 2026, the percentage of ICS computers on which malicious objects were blocked increased slightly and reached 19.17%. The figures for 2026 are still lower than in the previous four years.&lt;/p&gt;
 &lt;div id="attachment_122393" style="width: 878px;"&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17135902/industrial-threat-report-q3-2026-EN-01.png"&gt;&lt;img alt="Percentage of ICS computers on which malicious objects were blocked, Q4 2023 – Q3 2026" aria-describedby="caption-attachment-122393" decoding="async" sizes="auto, (max-width: 868px) 100vw, 868px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17135902/industrial-threat-report-q3-2026-EN-01.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17135902/industrial-threat-report-q3-2026-EN-01.png 868w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17135902/industrial-threat-report-q3-2026-EN-01-300x121.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17135902/industrial-threat-report-q3-2026-EN-01-768x311.png 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17135902/industrial-threat-report-q3-2026-EN-01-866x350.webp 866w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17135902/industrial-threat-report-q3-2026-EN-01-740x299.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17135902/industrial-threat-report-q3-2026-EN-01-692x280.webp 692w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17135902/industrial-threat-report-q3-2026-EN-01-800x324.webp 800w" title="industrial-threat-report-q3-2026-EN-01" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;p id="caption-attachment-122393"&gt;Percentage of ICS computers on which malicious objects were blocked, Q4 2023 – Q3 2026&lt;/p&gt;&lt;/div&gt;
@@ -1554,18 +1510,12 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>Industrial threats</category>
       <category>Malware Statistics</category>
       <category>Industrial control systems</category>
-      <category>Ransomware</category>
-      <category>Spyware</category>
-      <category>Phishing</category>
-      <category>Worm</category>
-      <category>Miner</category>
-      <category>Virus</category>
       <pubDate>Thu, 17 Dec 2026 14:28:47 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17101704/industrial-threat-report_3_securelist-featured_1200x600_x2-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17101704/industrial-threat-report_3_securelist-featured_1200x600_x2-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Kaspersky ICS CERT</dc:creator></item>
     <item>
       <title>A new Rekoobe variant seen in the wild</title>
       <link>https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/</link>
-      <description>Introduction During a recent incident response engagement, we at Kaspersky GERT spotted an interesting ELF (Executable and Linkable Format) artifact on a Linux system. Our analysis indicates that this malware is a new variant of Rekoobe, a Linux malware family based on the open-source backdoor Tiny SHell. The artifact…</description>
+      <description>Introduction During a recent incident response engagement, we at Kaspersky GERT spotted an interesting ELF (Executable and Linkable Format) artifact on a Linux system. Our analysis indicates that this malware is a new variant of Rekoobe, a Linux malware family based on the open-source backdoor Tiny SHell.</description>
       <content:encoded>&lt;p&gt;&lt;img alt="" decoding="async" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18070803/rekoobe-featured-image-990x400.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/p&gt;&lt;h2 id="introduction"&gt;Introduction&lt;/h2&gt;
 &lt;p&gt;During a recent incident response engagement, we at Kaspersky GERT spotted an interesting ELF (Executable and Linkable Format) artifact on a Linux system. Our analysis indicates that this malware is a new variant of Rekoobe, a Linux malware family based on the open-source backdoor Tiny SHell. The artifact waits for an attacker to connect on a port specified in its static configuration, allowing them to interact with the system via a shell, and to upload files to and download files from the compromised machine.&lt;/p&gt;
 &lt;p&gt;Although the code base is well-known, the analyzed samples, including the ones discovered in public threat feeds, bring several additions that make them harder to find on a running system, including an XOR-encoded configuration, process argument spoofing, and functionality to disable core dumps and change their SELinux context (SELinux is a mandatory access control security module for Linux).&lt;/p&gt;
@@ -1769,13 +1719,6 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>SOC, TI and IR posts</category>
       <category>Malware descriptions</category>
       <category>Malware Technologies</category>
-      <category>Linux</category>
-      <category>Data Encryption</category>
-      <category>Malware</category>
-      <category>Backdoor</category>
-      <category>Data theft</category>
-      <category>Reverse engineering</category>
-      <category>YARA</category>
       <pubDate>Fri, 18 Dec 2026 08:00:20 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18070803/rekoobe-featured-image-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18070803/rekoobe-featured-image-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Souza, Kaspersky Security Services</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
