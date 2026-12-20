@@ -41,8 +41,12 @@
             --accent: #6600cc;
             --accent-text: #fff;
             --focus: #c4b5fd;
+            --focus-shadow: rgba(196, 181, 253, 0.35);
             --error-text: #ff8585;
             --panel-bg: #0a0a0a;
+            --primary: #93c5fd;
+            --primary-text: #11111b;
+            --green: #86efac;
         }
         :root[data-theme="midnight"] {
             color-scheme: dark;
@@ -58,8 +62,12 @@
             --accent: #5b21b6;
             --accent-text: #fff;
             --focus: #c4b5fd;
+            --focus-shadow: rgba(196, 181, 253, 0.35);
             --error-text: #ff8585;
             --panel-bg: #000;
+            --primary: #93c5fd;
+            --primary-text: #11111b;
+            --green: #86efac;
         }
         :root[data-theme="slate"] {
             color-scheme: dark;
@@ -75,8 +83,12 @@
             --accent: #2563eb;
             --accent-text: #fff;
             --focus: #93c5fd;
+            --focus-shadow: rgba(147, 197, 253, 0.35);
             --error-text: #fca5a5;
             --panel-bg: #111c2e;
+            --primary: #60a5fa;
+            --primary-text: #0f172a;
+            --green: #4ade80;
         }
         /* Catppuccin Mocha: crust/mantle/base surfaces, surface0 borders,
            text/subtext0, mauve accent with crust text (white on mauve
@@ -96,8 +108,12 @@
             --accent: #cba6f7;
             --accent-text: #11111b;
             --focus: #89b4fa;
+            --focus-shadow: rgba(137, 180, 250, 0.35);
             --error-text: #f38ba8;
             --panel-bg: #181825;
+            --primary: #89b4fa;
+            --primary-text: #11111b;
+            --green: #a6e3a1;
         }
         :root[data-theme="light"] {
             color-scheme: light;
@@ -113,8 +129,12 @@
             --accent: #5b21b6;
             --accent-text: #fff;
             --focus: #0e5c8a;
+            --focus-shadow: rgba(14, 92, 138, 0.30);
             --error-text: #a61b1b;
             --panel-bg: #fffaf0;
+            --primary: #5b21b6;
+            --primary-text: #fff;
+            --green: #40a02b;
         }
         /* No-JS fallback: without the early script there is no data-theme,
            so :root above already gives the Catppuccin default. */
@@ -125,137 +145,103 @@
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-            background: #000;
+            background: var(--chrome-bottom);
             color: var(--chrome-text);
-            overflow: hidden;
-            height: 100vh;
-            height: 100dvh;
-            display: flex;
-            flex-direction: column;
+            min-height: 100vh;
+            min-height: 100dvh;
         }
-        header {
-            background: linear-gradient(to bottom, var(--chrome-top), var(--chrome-bottom));
+        /* Title first: the top bar names what is playing (H1 + meta), with
+           the theme picker and Setup as quiet actions on the right. The
+           video is the hero below it; every control lives in the deck
+           under the stage, and the manual lookup collapses away. */
+        .topbar {
+            background: var(--panel-bg);
             border-bottom: 1px solid var(--control-border);
-            padding: 8px 16px;
+            padding: 10px 20px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            min-height: 60px;
-            z-index: 100;
+            gap: 16px;
         }
-        .logo {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--chrome-text);
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 0 10px;
+            color: var(--muted);
             text-decoration: none;
+            font-size: 14px;
+            border-radius: 8px;
+            white-space: nowrap;
         }
-        /* The wordmark and the Setup control stack on the left edge, so the
-           setup links sit under the title instead of trailing the page-URL row. */
-        .brand {
+        .back:hover { color: var(--chrome-text); background: var(--control-bg); }
+        .titleblock { flex: 1; min-width: 0; }
+        h1 {
+            font-size: 20px;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .info { font-size: 13px; color: var(--muted); margin-top: 2px; }
+        .topactions { display: flex; gap: 8px; align-items: center; }
+        main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 18px 20px 28px;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
-            gap: 6px;
-            margin-right: 8px;
         }
-        .server-buttons {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            flex: 1;
-        }
-        .server-btn {
-            background: var(--control-bg);
-            color: var(--control-text);
-            border: 1px solid var(--control-border);
-            padding: 6px 12px;
-            min-height: 36px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 13px;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-        .server-btn:hover {
-            background: var(--control-hover-bg);
-            border-color: var(--control-hover-border);
-        }
-        .server-btn.active {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: var(--accent-text);
-            font-weight: 500;
-        }
-        /* Theme picker beside Setup, same shape as the other controls. */
-        .theme-picker {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-            font-size: 12px;
-            color: var(--muted);
-            white-space: nowrap;
-        }
-        .theme-picker select {
-            background: var(--control-bg);
-            color: var(--control-text);
-            border: 1px solid var(--control-border);
-            border-radius: 4px;
-            padding: 4px 6px;
-            min-height: 36px;
-            font: inherit;
-        }
-        /* The end of a season is a real end: a disabled step is what says so,
-           and a hover highlight would promise a click that does nothing. */
-        .server-btn:disabled,
-        .server-btn:disabled:hover {
-            background: var(--control-bg);
-            border-color: var(--control-border);
-            color: var(--muted);
-            opacity: 0.65;
-            cursor: not-allowed;
-        }
-        /* The status line: the title, its folded year and the episode. The id
-           fields share this line, right-aligned, so the header does not carry a
-           half-empty row between the server buttons and the lookup. The stepper
-           lives on the last row of the header instead, beside the page-URL box. */
-        .status {
-            flex-basis: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        /* `flex: 1` is what leaves the title at the left edge and pushes the id
-           fields to the right; `min-width: 0` lets a long title wrap instead of
-           forcing the fields onto their own line. */
-        .info {
-            flex: 1;
-            min-width: 0;
-            font-size: 13px;
-            color: var(--muted);
-        }
-        .episode-nav {
-            display: flex;
-            gap: 6px;
-            margin-left: auto;
-        }
-        /* `display: flex` above would otherwise win over [hidden]. */
-        .episode-nav[hidden] {
-            display: none;
-        }
-        .player-container {
-            flex: 1;
-            min-height: 0;
+        /* Visual order is stage, deck, lookup. DOM order is deck, stage,
+           lookup (see the markup): a D-pad / tab walk reaches the server
+           chips, try-next, open-in-new-window and episode nav before it
+           ever enters the embed iframe, and the lookup summary after it
+           gives focus somewhere to land on the way out. */
+        .stage { order: 1; }
+        .deck { order: 2; }
+        details.lookup { order: 3; }
+        .stage {
             position: relative;
+            aspect-ratio: 16 / 9;
+            max-height: 70dvh;
             background: #000;
+            border: 1px solid var(--control-border);
+            border-radius: 14px;
+            overflow: hidden;
         }
         #player {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             border: none;
             display: block;
+            background: #000;
+        }
+        /* Which server is in the frame, at a glance. Pointer-transparent:
+           it sits over the embed's own corner and must never eat a click
+           meant for the player. */
+        .now-playing {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 10;
+            pointer-events: none;
+            background: rgba(17, 17, 27, 0.72);
+            color: #cdd6f4;
+            border: 1px solid rgba(205, 214, 244, 0.25);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+        }
+        .now-playing[hidden] { display: none; }
+        .now-playing .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            margin-right: 7px;
         }
         .loading {
             position: absolute;
@@ -276,34 +262,135 @@
             padding: 0 20px;
             max-width: 560px;
         }
-        .external-links {
+        .deck {
+            margin-top: 16px;
+            background: var(--control-bg);
+            border: 1px solid var(--control-border);
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+        .deck-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+        .deck-row + .deck-row {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--control-border);
+        }
+        .deck-label {
+            flex-basis: 100%;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .server-buttons { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+        /* 44px chips: the server row is the recovery control when an embed
+           refuses, so every chip is a full touch target. */
+        .server-btn {
+            background: var(--panel-bg);
+            color: var(--control-text);
+            border: 1px solid var(--control-border);
+            padding: 0 18px;
+            min-height: 44px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.18s, border-color 0.18s;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .server-btn:hover {
+            background: var(--control-hover-bg);
+            border-color: var(--accent);
+        }
+        .server-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--accent-text);
+            font-weight: 700;
+        }
+        /* The active server is never colour-only: a check rides with the
+           pressed state (CSS content, so the label text stays the name). */
+        .server-btn[aria-pressed="true"]::before {
+            content: "\2713";
+            font-weight: 800;
+        }
+        /* The end of a season is a real end: a disabled step is what says so,
+           and a hover highlight would promise a click that does nothing. */
+        .server-btn:disabled,
+        .server-btn:disabled:hover {
+            background: var(--panel-bg);
+            border-color: var(--control-border);
+            color: var(--muted);
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+        .recovery { display: flex; gap: 8px; flex-wrap: wrap; }
+        .theme-picker {
             display: flex;
             gap: 6px;
             align-items: center;
-            flex-wrap: wrap;
+            /* The word labels the select for assistive tech; the select
+               itself already names the current theme on screen. */
+            font-size: 0;
+            color: var(--muted);
+            white-space: nowrap;
         }
-        /* A new-tab entry beside the iframe buttons: same shape as .server-btn,
-           so the row reads as one group, and the arrow is what tells them apart. */
-        .external-link {
+        .theme-picker select {
             background: var(--control-bg);
             color: var(--control-text);
             border: 1px solid var(--control-border);
-            padding: 6px 12px;
-            min-height: 36px;
+            border-radius: 10px;
+            padding: 0 10px;
+            min-height: 44px;
+            font: inherit;
+            font-size: 14px;
+        }
+        .episode-nav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        /* `display: flex` above would otherwise win over [hidden]. */
+        .episode-nav[hidden] { display: none; }
+        .ep-now { font-size: 16px; font-weight: 600; padding: 0 4px; white-space: nowrap; }
+        /* Chips are pills; action buttons are rounded rectangles. */
+        #setupToggle, #nextServer, .episode-nav .server-btn,
+        .manual .server-btn { border-radius: 10px; }
+        .external-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-left: auto;
+        }
+        /* Metadata entries are quiet links in the deck's second row; the
+           arrow is what says they leave the page. EpGuides, the one that
+           frames, keeps the chip shape of the server row. */
+        .external-link {
+            min-height: 44px;
             display: inline-flex;
             align-items: center;
-            border-radius: 4px;
+            padding: 0 14px;
+            color: var(--muted);
             text-decoration: none;
-            font-size: 13px;
+            font-size: 14px;
+            border-radius: 8px;
             white-space: nowrap;
-            transition: all 0.2s;
         }
-        /* .external-link sets display, which would override [hidden]. */
+        .external-link:hover { color: var(--chrome-text); background: var(--panel-bg); }
+        /* Open in new window is the primary recovery action. */
+        #openInNewWindow {
+            background: var(--primary);
+            border: 1px solid var(--primary);
+            color: var(--primary-text);
+            border-radius: 10px;
+            padding: 0 18px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        #openInNewWindow:hover { background: var(--primary); opacity: 0.9; }
+        /* `display: inline-flex` above would otherwise win over [hidden]. */
         #openInNewWindow[hidden] { display: none; }
-        .external-link:hover {
-            background: var(--control-hover-bg);
-            border-color: var(--control-hover-border);
-        }
         .open-fallback {
             position: absolute;
             top: 12px;
@@ -312,7 +399,7 @@
             background: var(--control-bg);
             color: var(--control-text);
             border: 1px solid var(--control-hover-border);
-            border-radius: 4px;
+            border-radius: 8px;
             padding: 8px 12px;
             font-size: 12px;
             text-decoration: none;
@@ -322,174 +409,201 @@
             background: var(--control-hover-bg);
             border-color: var(--control-hover-border);
         }
-        /* Manual lookup: one form over the header's lower rows. The id fields
-           share the title's line (`.status`), and the page-URL row follows
-           below it, prefilled from the query string so the form doubles as an
-           editable form of the current URL. */
+        .player-status { margin-top: 12px; font-size: 13px; color: var(--muted); }
+        /* Manual lookup, collapsed: playback is the page's job, loading
+           another title is the exception. It opens itself only when there
+           is nothing to play (browse mode / no server can serve the ids),
+           where the lookup IS the job. */
+        details.lookup {
+            margin-top: 16px;
+            background: var(--control-bg);
+            border: 1px solid var(--control-border);
+            border-radius: 14px;
+            padding: 6px 18px;
+        }
+        details.lookup summary {
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            list-style: none;
+        }
+        details.lookup summary::-webkit-details-marker { display: none; }
+        details.lookup summary::after { content: "\25BE"; margin-left: auto; color: var(--muted); }
+        details.lookup[open] summary::after { content: "\25B4"; }
         .manual {
-            flex-basis: 100%;
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
+            gap: 12px;
+            align-items: end;
+            padding: 6px 0 16px;
             font-size: 13px;
             color: var(--muted);
         }
         .manual label {
             display: flex;
-            gap: 4px;
-            align-items: center;
+            flex-direction: column;
+            gap: 6px;
             white-space: nowrap;
         }
         .manual input,
         .manual select {
-            background: var(--control-bg);
+            background: var(--panel-bg);
             color: var(--control-text);
             border: 1px solid var(--control-border);
-            border-radius: 4px;
-            padding: 6px 8px;
-            min-height: 36px;
+            border-radius: 10px;
+            padding: 0 12px;
+            min-height: 44px;
             font: inherit;
+            font-size: 15px;
         }
-        /* A visible focus ring on every control, not just a border tint:
-           the header is dense and keyboard users tab through all of it. */
-        .manual input:focus-visible,
-        .manual select:focus-visible,
-        .theme-picker select:focus-visible,
-        .server-btn:focus-visible,
-        .external-link:focus-visible,
-        .manual-link:focus-visible,
-        .open-fallback:focus-visible {
-            outline: 3px solid var(--focus);
-            outline-offset: 2px;
+        #manualEpisode { display: flex; gap: 12px; }
+        #manualEpisode[hidden] { display: none; }
+        /* A focus ring visible across a room: the player is also driven
+           by a Fire TV remote (Silk, D-pad), where focus is the cursor.
+           4px outline plus a halo, on :focus as well as :focus-visible
+           because spatial navigation does not always match the latter.
+           Nothing on the page is hover-only; every control is a real
+           button/link/select/summary a D-pad can land on and press. */
+        .manual input:focus, .manual input:focus-visible,
+        .manual select:focus, .manual select:focus-visible,
+        .theme-picker select:focus, .theme-picker select:focus-visible,
+        .server-btn:focus, .server-btn:focus-visible,
+        .external-link:focus, .external-link:focus-visible,
+        .manual-link:focus, .manual-link:focus-visible,
+        .open-fallback:focus, .open-fallback:focus-visible,
+        .back:focus, .back:focus-visible,
+        details.lookup summary:focus, details.lookup summary:focus-visible {
+            outline: 4px solid var(--focus);
+            outline-offset: 3px;
+            box-shadow: 0 0 0 7px var(--focus-shadow);
+        }
+        #player:focus, #player:focus-visible {
+            outline: 4px solid var(--focus);
+            outline-offset: -4px;
         }
         .manual input[name="tmdb"],
-        .manual input[name="imdb"] {
-            width: 9em;
-        }
+        .manual input[name="imdb"] { width: 9em; }
         .manual input[name="season"],
-        .manual input[name="episode"] {
-            width: 3.5em;
-        }
-        /* The last line of the header: the page-URL lookup on the left and the
-           episode stepper on the right, under the Load button. `flex-basis:
-           100%` is what breaks it inside the wrapping form; `space-between`
-           pins the stepper to the row's right edge, so it sits under Load. */
+        .manual input[name="episode"] { width: 4.5em; }
+        /* The lookup's second row: the page-URL box and the button that
+           reads it, button first so the control precedes the field. */
         .manual-page {
             flex-basis: 100%;
             display: flex;
             gap: 10px;
-            align-items: center;
-            justify-content: space-between;
+            align-items: end;
             flex-wrap: wrap;
         }
-        .manual-page[hidden] {
-            display: none;
-        }
+        .manual-page[hidden] { display: none; }
         .manual-page-fields {
             display: flex;
             gap: 10px;
-            align-items: center;
+            align-items: end;
             flex-wrap: wrap;
+            flex: 1;
         }
-        .manual input[name="pageurl"] {
-            width: 26em;
-        }
-        .manual button {
-            padding: 4px 12px;
-        }
-        /* Setup box for userscript installation — lives under the wordmark on the
-           left edge, revealed by its own toggle. No chrome of its own, so the
-           toggle lines up with the title above it. */
-        .setup-box {
-            position: relative;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
-        }
-        /* The two install entries: same shape as the controls beside them,
-           at the row's own 12px, and the arrow is what says they leave the page. */
+        .manual input[name="pageurl"] { width: 26em; max-width: 100%; }
+        /* Setup box for userscript installation, in the top bar's actions. */
+        .setup-box { position: relative; }
         .manual-link {
-            background: var(--control-bg);
+            background: var(--panel-bg);
             color: var(--control-text);
             border: 1px solid var(--control-border);
-            border-radius: 4px;
-            padding: 4px 10px;
+            border-radius: 8px;
+            padding: 8px 10px;
             font-size: 12px;
             text-decoration: none;
             white-space: nowrap;
-            transition: all 0.2s;
         }
         .manual-link:hover {
             background: var(--control-hover-bg);
             border-color: var(--control-hover-border);
         }
-        .manual-hint {
-            color: var(--error-text);
-            font-weight: 600;
-        }
-        .manual-hint:empty {
-            display: none;
-        }
-        /* The install links drop below the toggle as a small panel, so opening
-           Setup never reflows the header or nudges the title. */
+        .manual-hint { color: var(--error-text); font-weight: 600; align-self: center; }
+        .manual-hint:empty { display: none; }
+        /* Opening Setup never reflows the bar: the links drop as a panel. */
         .setup-panel {
             position: absolute;
             top: calc(100% + 6px);
-            left: 0;
+            right: 0;
             display: flex;
             gap: 8px;
             align-items: center;
             flex-wrap: wrap;
             background: var(--panel-bg);
             border: 1px solid var(--control-border);
-            border-radius: 4px;
-            padding: 6px 10px;
+            border-radius: 10px;
+            padding: 8px;
             z-index: 200;
         }
-        .setup-panel[hidden] {
-            display: none;
-        }
+        .setup-panel[hidden] { display: none; }
         @media (prefers-reduced-motion: reduce) {
             * { transition: none !important; }
         }
-        /* Phones: the header is most of the page, so controls get full-width
-           rows and thumb-sized targets instead of wrapping mid-label. The
-           episode stepper splits its row evenly -- Previous and Next are
-           the two buttons a phone viewer actually reaches for. */
+        /* Phones: the stage leads, chips fill their rows, and episode
+           stepping becomes a bottom bar under the thumb -- the same nav
+           element, fixed, so there is one stepper with one state. */
         @media (max-width: 640px) {
-            header { padding: 8px 10px; gap: 8px; max-height: 72dvh; overflow-y: auto; }
-            .server-buttons, .external-links { flex-basis: 100%; }
-            .server-btn, .external-link { min-height: 42px; padding: 8px 12px; }
-            .info { flex-basis: 100%; }
+            .topbar { padding: 8px 12px; gap: 8px; }
+            h1 { font-size: 17px; white-space: normal; }
+            .theme-picker select { max-width: 118px; }
+            .info { font-size: 12px; }
+            .back span { display: none; }
+            .theme-picker { font-size: 0; }
+            main { padding: 12px 12px 28px; }
+            body.has-episode-nav main { padding-bottom: 104px; }
+            .stage { border-radius: 10px; }
+            .deck { padding: 14px; }
+            .server-buttons { flex-basis: 100%; }
+            .server-buttons .server-btn { flex: 1 1 30%; padding: 0 8px; }
+            .recovery { flex-basis: 100%; }
+            .recovery > * { flex: 1; justify-content: center; }
+            .external-links { margin-left: 0; }
             .manual label { flex: 1 1 42%; }
-            .manual label input, .manual label select { flex: 1; min-width: 0; width: auto; }
+            .manual label input, .manual label select { width: 100%; min-width: 0; }
             .manual input[name="pageurl"] { width: auto; }
             .manual-page-fields { flex-basis: 100%; }
             .manual-page-fields label { flex: 1 1 100%; }
-            .episode-nav { flex-basis: 100%; margin-left: 0; }
-            .episode-nav .server-btn { flex: 1; }
-            #manualEpisode { display: flex; gap: 10px; flex-basis: 100%; }
-            #manualEpisode[hidden] { display: none; }
+            .deck .episode-nav {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 20;
+                background: var(--panel-bg);
+                border-top: 1px solid var(--control-border);
+                padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+                flex-wrap: nowrap;
+            }
+            .deck .episode-nav .server-btn {
+                flex: 1; min-height: 52px; padding: 0 8px; font-size: 14px;
+            }
+            .deck .episode-nav .ep-now { text-align: center; }
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="brand">
-            <div class="logo">Player</div>
+    <header class="topbar">
+        <a class="back" href="../" aria-label="Back to feeds">&#8249; <span>Feeds</span></a>
+        <div class="titleblock">
+            <h1 id="titleHeading">Player</h1>
+            <p class="info" id="info" role="status" aria-live="polite"></p>
+        </div>
+        <div class="topactions">
+            <label class="theme-picker" for="themeSelect">Theme
+                <select id="themeSelect" title="Player colour theme; remembered on this device">
+                    <option value="catppuccin" selected>Catppuccin</option>
+                    <option value="dark">Dark</option>
+                    <option value="midnight">Midnight</option>
+                    <option value="slate">Slate</option>
+                    <option value="light">Light</option>
+                </select>
+            </label>
             <div class="setup-box">
                 <button type="button" class="server-btn" id="setupToggle" aria-expanded="false" aria-controls="setupPanel" title="Show setup options">Setup</button>
-                <label class="theme-picker" for="themeSelect">Theme
-                    <select id="themeSelect" title="Player colour theme; remembered on this device">
-                        <option value="catppuccin" selected>Catppuccin</option>
-                        <option value="dark">Dark</option>
-                        <option value="midnight">Midnight</option>
-                        <option value="slate">Slate</option>
-                        <option value="light">Light</option>
-                    </select>
-                </label>
                 <div class="setup-panel" id="setupPanel" hidden>
                     <a class="manual-link" href="https://www.greasemonkey.com/" target="_blank" rel="noopener noreferrer" title="Userscript manager (Firefox) needed to install the Open-in-player script.">Greasemonkey &#8599;</a>
                     <a class="manual-link" href="https://github.com/uBlockOrigin/uBOL-home#ubo-lite" target="_blank" rel="noopener noreferrer" title="uBO Lite content blocker to filter ads on embed players.">uBO Lite &#8599;</a>
@@ -497,12 +611,55 @@
                 </div>
             </div>
         </div>
-        <div class="server-buttons" id="serverButtons" role="group" aria-label="Embed servers"></div>
-        <a class="external-link" id="openInNewWindow" href="#" target="_blank" rel="noopener noreferrer" title="Open the current embed in a new window" hidden>Open in new window &#8599;</a>
-        <div class="external-links" id="externalLinks" role="group" aria-label="Title information links"></div>
-        <form class="manual" id="manual" method="get" autocomplete="off">
-            <div class="status">
-                <div class="info" id="info" role="status" aria-live="polite"></div>
+    </header>
+    <main>
+        <!-- DOM order is deck, stage, lookup; flex order paints stage,
+             deck, lookup. A D-pad/tab walk therefore reaches servers,
+             try-next, open-in-new-window and episode nav before entering
+             the embed iframe (which can hold focus), with the lookup
+             summary as a landing spot after it. -->
+        <section class="deck" aria-label="Playback controls">
+            <div class="deck-row">
+                <span class="deck-label" id="serverLabel">Server &mdash; switch if playback fails</span>
+                <div class="server-buttons" id="serverButtons" role="group" aria-labelledby="serverLabel" aria-label="Embed servers"></div>
+                <div class="recovery">
+                    <button type="button" class="server-btn" id="nextServer" disabled title="Load the next embed server">Try next server &#8594;</button>
+                    <a class="external-link" id="openInNewWindow" href="#" target="_blank" rel="noopener noreferrer" title="Open the current embed in a new window" hidden>Open in new window &#8599;</a>
+                </div>
+            </div>
+            <div class="deck-row">
+                <nav class="episode-nav" id="episodeNav" aria-label="Episode navigation" hidden>
+                    <button type="button" class="server-btn" id="prevEpisode">&#8249; Previous episode</button>
+                    <span class="ep-now" id="episodeNow"></span>
+                    <button type="button" class="server-btn" id="nextEpisode">Next episode &#8250;</button>
+                </nav>
+                <div class="external-links" id="externalLinks" role="group" aria-label="Title information links"></div>
+            </div>
+            <p class="player-status" id="playerStatus" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="stage" aria-label="Video player">
+            <!-- No sandbox: the embeds need scripts, popups-for-login on some
+                 servers and same-origin storage of their own, and several
+                 servers detect sandboxing and refuse playback outright
+                 ("please disable sandbox", measured 2026-12-19 after Phase D
+                 added one). What can be tightened is: only the permissions
+                 playback needs, and a referrer policy that sends the origin
+                 (which embed hosts check) without the query string (which
+                 carries the title and ids). -->
+            <iframe id="player" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <div class="now-playing" id="nowPlaying" hidden><span class="dot"></span><span id="nowServer"></span></div>
+            <div class="loading" id="loading" role="status" aria-live="polite">Loading...</div>
+            <div class="error" id="error" role="alert">
+                <div>No player servers available or missing parameters.</div>
+                <div style="margin-top: 8px; font-size: 12px;">Add ?tmdb=ID or ?imdb=tt... and &amp;type=movie|tv</div>
+            </div>
+            <a class="open-fallback" id="openFallback" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open the framed page in a new tab">Open in new tab</a>
+        </section>
+
+        <details class="lookup" id="lookup">
+            <summary>Load another title</summary>
+            <form class="manual" id="manual" method="get" autocomplete="off">
                 <label for="manualTmdb">TMDb <input id="manualTmdb" name="tmdb" inputmode="numeric" pattern="\d*" placeholder="1038392" aria-describedby="manualHint"></label>
                 <label for="manualImdb">IMDb <input id="manualImdb" name="imdb" pattern="(tt)?\d+" placeholder="tt22898462" aria-describedby="manualHint"></label>
                 <label for="manualType">Type
@@ -516,38 +673,17 @@
                     <label for="manualEpisodeInput">Episode <input id="manualEpisodeInput" name="episode" inputmode="numeric" pattern="\d*"></label>
                 </span>
                 <button type="submit" class="server-btn">Load</button>
-            </div>
-            <div class="manual-page">
-                <span class="manual-page-fields">
-                    <button type="button" id="grabPage" class="server-btn" title="Read the TMDb id, type, season and episode from the TMDb page URL above, or from your clipboard when the box is empty.">Get the TMDb id</button>
-                    <label for="manualPageUrl" title="Paste a TMDb movie/TV URL (or copy one to the clipboard) and convert it into player parameters. TMDb blocks iframe embedding, so the player cannot read a TMDb page from the frame.">
-                        TMDb page <input id="manualPageUrl" name="pageurl" placeholder="paste a TMDb URL, or copy one and press the button" spellcheck="false" aria-describedby="manualHint">
-                    </label>
-                    <span id="manualHint" class="manual-hint" role="status" aria-live="polite"></span>
-                </span>
-                <nav class="episode-nav" id="episodeNav" aria-label="Episode navigation" hidden>
-                    <button type="button" class="server-btn" id="prevEpisode">&#8249; Previous episode</button>
-                    <button type="button" class="server-btn" id="nextEpisode">Next episode &#8250;</button>
-                </nav>
-            </div>
-        </form>
-    </header>
-    <main class="player-container">
-        <!-- No sandbox: the embeds need scripts, popups-for-login on some
-             servers and same-origin storage of their own, and several
-             servers detect sandboxing and refuse playback outright
-             ("please disable sandbox", measured 2026-12-19 after Phase D
-             added one). What can be tightened is: only the permissions
-             playback needs, and a referrer policy that sends the origin
-             (which embed hosts check) without the query string (which
-             carries the title and ids). -->
-        <iframe id="player" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <div class="loading" id="loading" role="status" aria-live="polite">Loading...</div>
-        <div class="error" id="error" role="alert">
-            <div>No player servers available or missing parameters.</div>
-            <div style="margin-top: 8px; font-size: 12px;">Add ?tmdb=ID or ?imdb=tt... and &type=movie|tv</div>
-        </div>
-        <a class="open-fallback" id="openFallback" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open the framed page in a new tab">Open in new tab</a>
+                <div class="manual-page">
+                    <span class="manual-page-fields">
+                        <button type="button" id="grabPage" class="server-btn" title="Read the TMDb id, type, season and episode from the TMDb page URL above, or from your clipboard when the box is empty.">Get the TMDb id</button>
+                        <label for="manualPageUrl" title="Paste a TMDb movie/TV URL (or copy one to the clipboard) and convert it into player parameters. TMDb blocks iframe embedding, so the player cannot read a TMDb page from the frame.">
+                            TMDb page <input id="manualPageUrl" name="pageurl" placeholder="paste a TMDb URL, or copy one and press the button" spellcheck="false" aria-describedby="manualHint">
+                        </label>
+                        <span id="manualHint" class="manual-hint" role="status" aria-live="polite"></span>
+                    </span>
+                </div>
+            </form>
+        </details>
     </main>
 
     <script>
@@ -1016,7 +1152,8 @@
             if (grabButton) grabButton.addEventListener('click', grab);
         }
 
-        // The Setup button expands to reveal the userscript manager (Greasemonkey)
+        // The Setup button in the top bar expands to reveal the userscript
+        // manager (Greasemonkey)
         // and the Open-in-player userscript; clicking again folds it back.
         function initSetupToggle() {
             const toggle = document.getElementById('setupToggle');
@@ -1078,6 +1215,20 @@
             // server, disabled: a bare page must not look like the servers were
             // removed.
             const hasIds = Boolean(params.tmdb || params.imdb);
+            // The heading names the title; the meta line under it carries
+            // the type, episode marker and ids. A resolved TMDb name
+            // replaces a generic heading later (resolveAndSetTitle).
+            const heading = document.getElementById('titleHeading');
+            const hasEpisodeMarker = isTv && params.season && params.episode;
+            const yearShown = params.year && !/\b(?:19|20)\d{2}\b/.test(params.title) ? ` (${params.year})` : '';
+            heading.textContent = params.title
+                ? params.title + yearShown
+                : (hasIds ? (isTv ? 'TV' : 'Movie') : 'Player');
+            // Collapsed while something plays; open when the lookup is
+            // the only job the page has (nothing to play, or no server
+            // can serve the ids it was given).
+            const lookup = document.getElementById('lookup');
+            if (lookup && (!hasIds || servers.length === 0)) lookup.open = true;
             if (hasIds && servers.length === 0) {
                 // Ids, but no server in the row can serve them (e.g. an
                 // IMDb-only server asked for with only a TMDb id). Say so:
@@ -1092,12 +1243,10 @@
                 return;
             }
 
-            const hasEpisode = isTv && params.season && params.episode;
-            const yearShown = params.year && !/\b(?:19|20)\d{2}\b/.test(params.title) ? ` (${params.year})` : '';
             const ids = params.tmdb ? 'TMDB:' + params.tmdb : (params.imdb || '');
             info.textContent = hasIds ? [
-                (params.title ? params.title + yearShown : (isTv ? 'TV' : 'Movie')),
-                hasEpisode ? `S${params.season}E${params.episode}` : '',
+                params.title ? (isTv ? 'TV' : 'Movie') : '',
+                hasEpisodeMarker ? `S${params.season}E${params.episode}` : '',
                 ids
             ].filter(Boolean).join(' • ') : 'Browse TMDb, then use the page URL box to load it here';
 
@@ -1114,7 +1263,18 @@
             };
 
             let loadTimer = null;
+            // The server in the frame, for "Try next server": the last
+            // embed server activated, or null when a metadata page
+            // (EpGuides) is framed instead -- then next starts the row.
+            let currentServerId = null;
             function loadUrl(url, isExternal, label) {
+                if (label) {
+                    document.getElementById('nowServer').textContent = label;
+                    document.getElementById('nowPlaying').hidden = false;
+                    document.getElementById('playerStatus').textContent =
+                        'Playing via ' + label + '. If the embed refuses, ' +
+                        'try the next server or open it in a new window.';
+                }
                 loading.style.display = 'block';
                 error.style.display = 'none';
                 if (loadTimer) clearTimeout(loadTimer);
@@ -1172,6 +1332,7 @@
             }
 
             const activate = (serverId, btn) => {
+                currentServerId = serverId;
                 markActive(btn);
                 // Remember the choice: the next title opens on the
                 // server that worked last time, when it can serve it.
@@ -1201,8 +1362,9 @@
                     btn.setAttribute('aria-pressed', 'false');
                     btn.textContent = label;
                     btn.onclick = () => {
+                        currentServerId = null;
                         markActive(btn);
-                        loadUrl(url, true);
+                        loadUrl(url, true, label);
                     };
                     externalLinks.appendChild(btn);
                     return btn;
@@ -1259,6 +1421,8 @@
                 });
                 loading.style.display = 'none';
                 player.style.display = 'none';
+                document.getElementById('playerStatus').textContent =
+                    'Load a TMDb or IMDb id below to start playing.';
                 return;
             }
 
@@ -1275,6 +1439,22 @@
                 btn.onclick = () => activate(serverId, btn);
                 serverButtons.appendChild(btn);
             });
+
+            currentServerId = initial;
+            // One-tap recovery: cycle the playable row from wherever the
+            // frame is, wrapping at the end, through the same activate()
+            // a chip click uses -- so the pressed chip, the remembered
+            // server and the open-in-new-window link all follow.
+            const nextServer = document.getElementById('nextServer');
+            if (nextServer && servers.length > 1) {
+                nextServer.disabled = false;
+                nextServer.onclick = () => {
+                    const at = servers.indexOf(currentServerId);
+                    const nextId = servers[(at + 1) % servers.length];
+                    const btn = serverButtons.children[servers.indexOf(nextId)];
+                    activate(nextId, btn);
+                };
+            }
 
             loadServer(initial);
         }
@@ -1384,6 +1564,7 @@
             writeTitleCache(TMDB_SLUG_CACHE_KEY, titleCacheKey(found.tmdb, found.type), title);
             document.getElementById('pageTitle').textContent =
                 title + ' - Player - RSS Generator';
+            document.getElementById('titleHeading').textContent = title;
         }
 
 
@@ -1516,6 +1697,9 @@
             if (!nav || !previousButton || !nextButton) return;
             if (!isTvType(params.type) || !params.season || !params.episode) return;
             nav.hidden = false;
+            document.body.classList.add('has-episode-nav');
+            const now = document.getElementById('episodeNow');
+            if (now) now.textContent = `S${params.season} \u00b7 E${params.episode}`;
 
             const render = (seasons) => {
                 const { previous, next } = episodeNeighbours(params, seasons);
@@ -1563,6 +1747,7 @@
                 newTitle = (id ? `${mediaType} (${id})` : mediaType) + ' - Player - RSS Generator';
             }
             document.getElementById('pageTitle').textContent = newTitle;
+            if (title) document.getElementById('titleHeading').textContent = title;
         }
 
         // Update title on initial load and when URL changes (e.g., via back/forward)

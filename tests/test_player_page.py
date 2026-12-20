@@ -184,9 +184,12 @@ def _labels(page, tag: str) -> list[str]:
 
 def _manual(page, query: str):
     """Open the page for the manual-lookup assertions. A bare URL renders no
-    metadata row, so this waits on the form instead of ``#externalLinks``."""
+    metadata row, so this waits on the form instead of ``#externalLinks``.
+    The lookup is collapsed while something plays, so expand it the way a
+    viewer would before touching its fields."""
     page.goto(f"{_page_url()}?{query}", wait_until="domcontentloaded")
-    page.wait_for_selector("#manual")
+    page.wait_for_selector("#manual", state="attached")
+    page.evaluate("document.getElementById('lookup').open = true")
 
 
 def _row_shown(page) -> bool:
@@ -198,7 +201,10 @@ def _tmdb(page) -> None:
     """TMDb can no longer be framed (it blocks cross-site iframes). The
     page-URL row is shown in browse/manual mode; for tests that used to click
     the TMDB frame button, just ensure the row is visible."""
-    page.evaluate("() => { const r=document.querySelector('.manual-page'); if(r) r.hidden=false; }")
+    page.evaluate(
+        "() => { document.getElementById('lookup').open = true;"
+        " const r=document.querySelector('.manual-page'); if(r) r.hidden=false; }"
+    )
     page.wait_for_selector(".manual-page:not([hidden])")
 
 
@@ -381,11 +387,12 @@ class TestMetadataRow:
         assert link.get_attribute("href") != first
 
     def test_the_info_bar_shows_the_folded_title_and_the_episode(self, page):
+        """The title is the page H1; the meta line under it carries the
+        type, the episode marker and the id."""
         _open(page, TV)
 
-        assert (
-            page.inner_text("#info") == "Presumed Innocent (2024) • S1E8 • TMDB:156933"
-        )
+        assert page.inner_text("#titleHeading") == "Presumed Innocent (2024)"
+        assert page.inner_text("#info") == "TV • S1E8 • TMDB:156933"
 
 
 # A series episode with everything a feed link can carry, so stepping can be
@@ -399,8 +406,9 @@ EPISODE = (
 
 @requires_chromium
 class TestEpisodeStepper:
-    """A TV episode has neighbours, so the header's last row carries
-    Previous/Next beside the page-URL controls. A step is a plain navigation of
+    """A TV episode has neighbours, so the control deck carries
+    Previous/Next beside the metadata links (a fixed bottom bar on phones).
+    A step is a plain navigation of
     the player's own URL: it changes only the season/episode pair and keeps
     every parameter that still names the same title. A movie, or a series page
     with no episode marker, has no stepper at all — a control that cannot move
@@ -415,20 +423,19 @@ class TestEpisodeStepper:
             "Next episode \u203a",
         ]
 
-    def test_the_stepper_shares_the_last_line_under_load(self, page):
-        """The stepper left the status line for the header's last row: it follows
-        the page-URL controls and its right edge lines up under the Load button
-        that ends the ids row above."""
+    def test_the_stepper_is_promoted_into_the_deck(self, page):
+        """Episode stepping is a playback control, not part of the manual
+        lookup: it sits in the deck under the stage, names the current
+        episode between the buttons, and the lookup stays collapsed."""
         _open(page, EPISODE)
 
-        assert page.locator(".manual-page #episodeNav").count() == 1
-        load = page.locator("#manual button[type='submit']").bounding_box()
+        assert page.locator(".deck #episodeNav").count() == 1
+        assert page.locator("#manual #episodeNav").count() == 0
+        assert page.inner_text("#episodeNow") == "S1 · E8"
+        stage = page.locator(".stage").bounding_box()
         nav = page.locator("#episodeNav").bounding_box()
-        box = page.locator("#manual input[name='pageurl']").bounding_box()
-
-        assert nav["y"] > load["y"] + load["height"] - 1
-        assert nav["x"] > box["x"] + box["width"]
-        assert abs((nav["x"] + nav["width"]) - (load["x"] + load["width"])) < 2
+        assert nav["y"] > stage["y"] + stage["height"] - 1
+        assert not page.evaluate("document.getElementById('lookup').open")
 
     def test_next_steps_one_episode_forward(self, page):
         _open(page, EPISODE)
@@ -612,7 +619,8 @@ class TestManualLookup:
         page.wait_for_url(lambda url: "season=2" in url)
 
         assert page.url.split("?", 1)[1] == "tmdb=211288&type=tv&season=2&episode=5"
-        assert page.inner_text("#info") == "TV • S2E5 • TMDB:211288"
+        assert page.inner_text("#titleHeading") == "TV"
+        assert page.inner_text("#info") == "S2E5 • TMDB:211288"
 
     def test_an_id_less_submit_refuses_and_says_why(self, page):
         """Without an id there is nothing to build a server URL from, and the
@@ -690,7 +698,7 @@ class TestManualLookup:
         page.wait_for_url(lambda url: "tmdb=211288" in url)
 
         assert "title=" not in page.url and "epguides=" not in page.url
-        assert page.inner_text("#info") == "TV • S1E8 • TMDB:211288"
+        assert page.inner_text("#info") == "S1E8 • TMDB:211288"
         assert _sequence(page) == [
             "a:TMDB ↗",
             "a:TMDb Trailer ↗",
@@ -861,19 +869,19 @@ class TestGetTheTmdbId:
 
         assert page.url.split("?", 1)[1] == "tmdb=1416&type=tv&season=23"
 
-    def test_the_id_fields_fill_the_title_line(self, page):
-        """The ids are not a row of their own: the title takes the left of the
-        line and the fields fill the right, so the header carries no half-empty
-        row between the server buttons and the lookup."""
-        _manual(page, TV)
+    def test_the_id_fields_live_in_the_collapsed_lookup(self, page):
+        """The lookup is collapsed while something plays and expands from
+        its summary; inside, the id fields and Load share one row."""
+        _open(page, TV)
+        assert not page.evaluate("document.getElementById('lookup').open")
+        assert not page.is_visible("#manual input[name='tmdb']")
 
-        info = page.locator("#info").bounding_box()
+        page.click("#lookup summary")
+        assert page.is_visible("#manual input[name='tmdb']")
         tmdb = page.locator("#manual input[name='tmdb']").bounding_box()
         load = page.locator("#manual button[type='submit']").bounding_box()
-
-        assert abs(tmdb["y"] - info["y"]) < info["height"]
-        assert tmdb["x"] > info["x"] + info["width"] - 1
-        assert load["x"] + load["width"] > tmdb["x"]
+        assert load["x"] > tmdb["x"]
+        assert tmdb["height"] >= 44
 
     def test_the_address_box_and_grab_are_a_row_of_their_own(self, page):
         """The box carries a whole TMDb path, so sharing the ids row pushed the
@@ -888,7 +896,6 @@ class TestGetTheTmdbId:
         assert box["y"] > load["y"] + load["height"] - 1
         assert abs(grab["y"] - box["y"]) < box["height"]
         assert grab["x"] + grab["width"] <= box["x"]
-        assert grab["x"] < 40
         assert box["width"] > 200
 
     def test_a_grab_clears_every_field_the_page_was_opened_with(self, page):
@@ -1126,7 +1133,13 @@ class TestGetTheTmdbId:
             "pageurl": "",
         }
         assert _sequence(page) == ["a:TMDB ↗", "a:TMDb Trailer ↗"]
-        assert page.inner_text("#info") == "Movie • TMDB:1058424"
+        # The heading names the grabbed title (from its TMDb slug), not
+        # the previous show.
+        page.wait_for_function(
+            "document.getElementById('titleHeading').textContent"
+            " === 'The Magic Brush'"
+        )
+        assert page.inner_text("#info") == "TMDB:1058424"
 
     def test_grabbing_an_episode_page_from_a_movie_resets_the_other_direction(
         self, page
@@ -1144,17 +1157,21 @@ class TestGetTheTmdbId:
 
         assert page.url.split("?", 1)[1] == "tmdb=1416&type=tv&season=23&episode=3"
         assert _fields(page)["imdb"] == ""
+        page.click("#lookup summary")  # collapsed again on the new title
         assert page.is_visible("#manualEpisode")
 
 
 @requires_chromium
 class TestPageRowVisibility:
-    """TMDb can no longer be framed, so the manual TMDb URL row is always
-    available for paste/clipboard lookup (no frame-dependent toggle)."""
+    """The manual lookup is collapsed while something plays -- one tap on
+    its summary brings the TMDb URL row back -- and opens itself in browse
+    mode, where loading a title is the page's only job."""
 
-    def test_the_row_is_available_during_playback(self, page):
+    def test_the_row_is_one_tap_away_during_playback(self, page):
         _open(page, TV)
 
+        assert not _row_shown(page)
+        page.click("#lookup summary")
         assert _row_shown(page)
         assert _src(page) == "https://vidfast.vc/tv/156933/1/8"
 
@@ -1162,6 +1179,7 @@ class TestPageRowVisibility:
         _open(page, TV)
 
         page.click("#externalLinks > button:text-is('EpGuides')")
+        page.click("#lookup summary")
 
         assert _src(page) == "https://epguides.com/PresumedInnocent/"
         assert _row_shown(page)
@@ -1169,6 +1187,7 @@ class TestPageRowVisibility:
     def test_browse_mode_shows_the_row_for_manual_paste(self, page):
         _open(page, "")
 
+        assert page.evaluate("document.getElementById('lookup').open")
         assert _row_shown(page)
         assert not page.is_visible("#player")
 
@@ -1268,17 +1287,18 @@ class TestOpenInPlayerUserscriptLink:
             "https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-open-in-player.user.js"
         )
 
-    def test_the_setup_toggle_sits_under_the_wordmark_on_the_left(self, page):
-        """The setup entries moved out of the page-URL row: the toggle stacks
-        under the title at the page's left edge."""
+    def test_the_setup_toggle_sits_in_the_top_bar_actions(self, page):
+        """Setup is a quiet top-bar action beside the theme picker, clear
+        of the title it used to stack under."""
         _manual(page, "")
 
-        logo = page.locator(".logo").bounding_box()
+        heading = page.locator("#titleHeading").bounding_box()
         toggle = page.locator("#setupToggle").bounding_box()
+        theme = page.locator("#themeSelect").bounding_box()
 
-        assert toggle["y"] > logo["y"] + logo["height"] - 1
-        assert abs(toggle["x"] - logo["x"]) < 2
-        assert toggle["x"] < 40
+        assert toggle["x"] > heading["x"] + heading["width"]
+        assert toggle["x"] > theme["x"]
+        assert toggle["height"] >= 44
 
     def test_the_userscript_file_exists_and_targets_tmdb_pages(self):
         script = Path(__file__).resolve().parents[1] / "player" / "tmdb-open-in-player.user.js"
@@ -1446,6 +1466,10 @@ class TestPlayerAccessibility:
         assert 'allow="autoplay; fullscreen; encrypted-media"' in page
         iframe = page.split('id="player"')[1].split(">")[0]
         assert "sandbox" not in iframe
+        # No sandbox attribute anywhere on the page, not just the iframe
+        # tag as written today (the word itself stays in the comment
+        # that explains why).
+        assert "sandbox=" not in page
 
     def test_open_in_new_window_link_is_present_and_safe(self):
         page = self._page()
@@ -1508,3 +1532,112 @@ class TestPlayerAccessibilityInBrowser:
         assert _server_buttons(page) == []
         assert page.is_visible("#error")
         assert "No embed server can play" in page.inner_text("#error")
+
+
+@requires_chromium
+class TestPlayerRedesign:
+    """The 2026-12-20 redesign: title H1 + meta, video hero, control deck
+    with 44px server chips, one-tap try-next-server recovery, collapsed
+    manual lookup, episode nav promoted (bottom bar on phones)."""
+
+    def test_try_next_server_cycles_the_row_and_wraps(self, page):
+        _open(page, MOVIE)
+        first_src = _src(page)
+        assert page.is_enabled("#nextServer")
+
+        page.click("#nextServer")
+        second = page.locator("#serverButtons > button:nth-child(2)")
+        assert second.get_attribute("aria-pressed") == "true"
+        assert _src(page) != first_src
+        # Open-in-new-window and the status line follow the recovery.
+        assert page.get_attribute("#openInNewWindow", "href") == _src(page)
+        assert second.text_content() in page.inner_text("#playerStatus")
+        assert page.inner_text("#nowServer") == second.text_content()
+        # The remembered server follows too, like a chip click.
+        assert page.evaluate("localStorage.getItem('rss-player-server')") is not None
+
+        # Walking the whole row wraps back to the first server.
+        count = page.locator("#serverButtons button").count()
+        for _ in range(count - 1):
+            page.click("#nextServer")
+        assert _src(page) == first_src
+        first = page.locator("#serverButtons > button:nth-child(1)")
+        assert first.get_attribute("aria-pressed") == "true"
+
+    def test_try_next_after_epguides_starts_the_row(self, page):
+        _open(page, TV)
+        page.click("#externalLinks > button:text-is('EpGuides')")
+        page.click("#nextServer")
+        first = page.locator("#serverButtons > button:nth-child(1)")
+        assert first.get_attribute("aria-pressed") == "true"
+        assert _src(page) == "https://vidfast.vc/tv/156933/1/8"
+
+    def test_try_next_is_disabled_with_nothing_to_cycle(self, page):
+        _open(page, f"{TV}&servers=vidlink")
+        assert page.is_disabled("#nextServer")
+        _open(page, "")
+        assert page.is_disabled("#nextServer")
+
+    def test_server_chips_are_touch_sized_and_not_colour_only(self, page):
+        _open(page, MOVIE)
+        heights = page.eval_on_selector_all(
+            "#serverButtons button", "els => els.map(e => e.getBoundingClientRect().height)"
+        )
+        assert heights and min(heights) >= 44
+        check = page.eval_on_selector(
+            "#serverButtons button[aria-pressed='true']",
+            "e => getComputedStyle(e, '::before').content",
+        )
+        assert "\\2713" in check or "✓" in check
+
+    def test_the_episode_nav_is_a_bottom_bar_on_phones(self, page):
+        page.set_viewport_size({"width": 390, "height": 844})
+        _open(page, EPISODE)
+        nav = page.locator("#episodeNav").bounding_box()
+        assert page.eval_on_selector(
+            "#episodeNav", "e => getComputedStyle(e).position"
+        ) == "fixed"
+        assert nav["y"] + nav["height"] >= 844 - 2
+        assert page.is_visible("#nextEpisode")
+
+        page.set_viewport_size({"width": 1280, "height": 800})
+        assert page.eval_on_selector(
+            "#episodeNav", "e => getComputedStyle(e).position"
+        ) != "fixed"
+
+    def test_dpad_order_reaches_controls_before_the_iframe(self, page):
+        """Fire TV (Silk, D-pad): servers, try-next, open-in-new-window and
+        episode nav come before the embed iframe in DOM/tab order, and the
+        lookup summary after it, so focus is never trapped by the frame
+        with nowhere to land. Visual order stays stage-first."""
+        _open(page, TV)
+        order = page.evaluate(
+            "() => [...document.querySelectorAll("
+            "'a[href], button, select, input, summary, iframe')]"
+            ".filter(e => !e.disabled && e.offsetParent !== null)"
+            ".map(e => e.id || e.textContent.trim())"
+        )
+        keys = ["themeSelect", "setupToggle", "nextServer",
+                "openInNewWindow", "prevEpisode", "nextEpisode",
+                "player"]
+        positions = [order.index(k) for k in keys]
+        assert positions == sorted(positions), order
+        # Server chips precede try-next; lookup summary follows the frame.
+        assert order.index("VidLink") < order.index("nextServer")
+        assert order.index("player") < order.index("Load another title")
+        stage = page.locator(".stage").bounding_box()
+        deck = page.locator(".deck").bounding_box()
+        assert stage["y"] < deck["y"]
+
+    def test_focus_ring_is_tv_visible(self, page):
+        """4px outline plus halo on plain :focus (Silk spatial navigation
+        does not always match :focus-visible)."""
+        _open(page, MOVIE)
+        page.focus("#nextServer")
+        style = page.eval_on_selector(
+            "#nextServer",
+            "e => { const c = getComputedStyle(e);"
+            " return [c.outlineWidth, c.outlineStyle, c.boxShadow]; }",
+        )
+        assert style[0] == "4px" and style[1] == "solid"
+        assert style[2] != "none"

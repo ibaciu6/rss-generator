@@ -1,3 +1,38 @@
+# [2026-12-20] - Player redesign
+
+- **The player page is rebuilt around the video** (Ionut-approved mockup,
+  functionality identical): title H1 + type/episode/id meta in the top
+  bar with the theme picker (Catppuccin Mocha default, same
+  `rss-player-theme` storage and five themes) and Setup; a 16:9 stage
+  with a now-playing server pill; a control deck under it with 44px
+  server chips (active = check + `aria-pressed`, never colour-only),
+  **Open in new window** still tracking the current embed, and the
+  metadata links (EpGuides/TMDB/TMDb Trailer/IMDb/Trailer) as a quiet
+  second row. The server registry stays single-source
+  (`scripts/enrichers/player_servers.py`, generated into the page) and
+  the iframe still carries **no `sandbox`** -- servers refuse sandboxed
+  playback; the regression test now also asserts no `sandbox=`
+  anywhere on the page.
+- **Try next server**: one tap cycles the playable server row from the
+  current embed (wrapping; from the EpGuides frame it starts the row),
+  through the same activation as a chip click, so the pressed chip,
+  remembered server, status line and open-in-new-window link follow.
+  Disabled when there is nothing to cycle (single-server row, browse
+  mode).
+- **Episode navigation is promoted** into the deck with the current
+  `S·E` marker between Previous/Next, and becomes a fixed bottom bar
+  on phones (the same nav element, so one stepper state).
+- **Fire TV / D-pad ready** (Silk browser): a 4px focus outline plus
+  halo on `:focus` as well as `:focus-visible`, 44px+ targets, nothing
+  hover-only, and DOM/tab order deck -> stage -> lookup (flex paints
+  stage first), so servers, try-next, open-in-new-window and episode
+  nav are reached before focus enters the embed iframe, with the
+  lookup summary as a landing spot after it.
+- **Manual lookup collapses** behind "Load another title" while
+  something plays, and opens itself in browse mode / when no server
+  can serve the ids, where loading a title is the page's only job.
+  Fields, prefill, validation and the Get-the-TMDb-id flow are
+  unchanged.
 # [2026-12-20] - Mirror-feed failover
 
 - **Duplicate catalogs collapsed to one feed each** (audit #6):
