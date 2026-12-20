@@ -8,6 +8,19 @@
   put, the placeholder shows an example, bare `themoviedb.org/movie/…`
   URLs (no scheme) are accepted, and typing clears the error.
 
+# [2026-12-20] - De-flake player browser tests
+
+- Main Tests run 50588118074 failed once on the Fire TV mode merge SHA
+  that passed on its PR and in the publish run; the failing test name
+  is only in the run log. Local reproduction (browser suites x3, full
+  suite x4 including 3 concurrent, player page x6 concurrent) did not
+  reproduce it. Hardened the timing-sensitive spots instead of adding
+  a retry (tests.yml forbids one by design): the player test helper
+  now waits for `init()` to finish (status line written) rather than
+  for the first row it builds, fixed 250ms sleeps became
+  animation-frame settles, and the frame-navigation helper's dispatch
+  budget grew from 2s to 10s for loaded CI runners.
+
 # [2026-12-20] - Player Fire TV mode
 
 - **The player detects Fire TV** (AFT model code, "Fire TV" or Silk in
