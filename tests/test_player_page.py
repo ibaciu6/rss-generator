@@ -935,8 +935,8 @@ class TestGetTheTmdbId:
     @pytest.mark.parametrize(
         "clip, hint",
         [
-            ("https://example.com/movie/1", "Not a TMDb movie or TV page URL."),
-            ("", "Nothing to read — paste or copy a TMDb page URL first."),
+            ("https://example.com/movie/1", "Not a TMDb movie or TV page URL — e.g. https://www.themoviedb.org/movie/1038392"),
+            ("", "Paste a TMDb page URL first — e.g. https://www.themoviedb.org/movie/1038392"),
         ],
     )
     def test_a_non_tmdb_clipboard_says_so_and_does_not_move(self, page, clip, hint):
@@ -954,11 +954,9 @@ class TestGetTheTmdbId:
         )
 
         assert page.url == url_before
-        # The clipboard is a source the viewer cannot otherwise see, so what it
-        # held lands in the field — a stale address becomes a visible one. Nothing
-        # here moves the frame, so the assignment's own load is the only one and
-        # the box keeps what the click put in it.
-        assert _fields(page)["pageurl"] == clip
+        # Clipboard garbage never lands in the field.
+        assert _fields(page)["pageurl"] == ""
+        assert page.evaluate("document.activeElement.id") == "manualPageUrl"
 
     def test_a_stale_clipboard_names_the_page_it_already_plays(self, page):
         """The reported stall: the viewer browses on to another title and clicks
@@ -1001,8 +999,8 @@ class TestGetTheTmdbId:
 
         page.click("#grabPage")
 
-        assert _await_hint(page, "Not a TMDb movie or TV page URL.") == (
-            "Not a TMDb movie or TV page URL."
+        assert _await_hint(page, "Not a TMDb movie or TV page URL — e.g. https://www.themoviedb.org/movie/1038392") == (
+            "Not a TMDb movie or TV page URL — e.g. https://www.themoviedb.org/movie/1038392"
         )
         assert page.url == url_before
 
@@ -1039,7 +1037,7 @@ class TestGetTheTmdbId:
     def test_a_field_value_that_is_not_an_address_is_refused(self, page):
         """Negative case for the field path, which is unvalidated text: only the
         host and the digit allowlists in `parseTmdbPageUrl` decide what loads, and
-        a refusal leaves the row empty rather than on the old title."""
+        a refusal keeps the loaded ids rather than clearing them."""
         _manual(page, "tmdb=550&type=movie")
         _tmdb(page)
         page.fill("#manual input[name='pageurl']", "https://example.com/movie/1")
@@ -1047,16 +1045,26 @@ class TestGetTheTmdbId:
 
         page.click("#grabPage")
 
-        assert _await_hint(page, "Not a TMDb movie or TV page URL.") == (
-            "Not a TMDb movie or TV page URL."
+        assert _await_hint(page, "Not a TMDb movie or TV page URL — e.g. https://www.themoviedb.org/movie/1038392") == (
+            "Not a TMDb movie or TV page URL — e.g. https://www.themoviedb.org/movie/1038392"
         )
         assert page.url == url_before
-        assert _fields(page)["tmdb"] == ""
+        assert _fields(page)["tmdb"] == "550"
+        # Typing clears the error.
+        page.fill("#manual input[name='pageurl']", "themoviedb.org/movie/550")
+        assert page.inner_text("#manualHint") == ""
 
-    def test_a_grab_with_nothing_to_read_empties_the_lookup(self, page):
-        """The reported case: the box is empty and the clipboard is off-limits, so
-        there is nothing to grab. An id left standing in the field is what made
-        the button look broken, so Grab clears the row and says why it stopped."""
+    def test_a_bare_tmdb_url_without_scheme_loads(self, page):
+        _manual(page, "")
+        _tmdb(page)
+        page.fill("#manual input[name='pageurl']", "www.themoviedb.org/tv/1668-friends")
+        page.click("#grabPage")
+        page.wait_for_url(lambda url: "tmdb=1668" in url)
+        assert page.url.split("?", 1)[1] == "tmdb=1668&type=tv"
+
+    def test_a_grab_with_nothing_to_read_keeps_the_lookup(self, page):
+        """Empty box + empty clipboard: friendly prompt with example, focus in
+        the field, and the loaded ids stay put."""
         _manual(page, TV)
         _tmdb(page)
         _clipboard(page, "")
@@ -1065,18 +1073,12 @@ class TestGetTheTmdbId:
         page.click("#grabPage")
 
         assert _await_hint(
-            page, "Nothing to read — paste or copy a TMDb page URL first."
-        ) == "Nothing to read — paste or copy a TMDb page URL first."
+            page, "Paste a TMDb page URL first — e.g. https://www.themoviedb.org/movie/1038392"
+        ) == "Paste a TMDb page URL first — e.g. https://www.themoviedb.org/movie/1038392"
         assert page.url == url_before
-        assert _fields(page) == {
-            "tmdb": "",
-            "imdb": "",
-            "type": "movie",
-            "season": "",
-            "episode": "",
-            "pageurl": "",
-        }
-        assert not page.is_visible("#manualEpisode")
+        assert _fields(page)["tmdb"] == "156933"
+        assert _fields(page)["pageurl"] == ""
+        assert page.evaluate("document.activeElement.id") == "manualPageUrl"
 
     def test_a_bare_field_falls_back_to_the_clipboard(self, page):
         _manual(page, "")
@@ -1098,7 +1100,7 @@ class TestGetTheTmdbId:
         page.click("#grabPage")
         page.wait_for_function(
             "document.getElementById('manualHint').textContent"
-            " === 'Not a TMDb movie or TV page URL.'"
+            " === 'Not a TMDb movie or TV page URL — e.g. https://www.themoviedb.org/movie/1038392'"
         )
 
         # Three loads, so at least one is the viewer's whatever the frame's own
@@ -1109,7 +1111,7 @@ class TestGetTheTmdbId:
             )
             page.wait_for_timeout(250)
 
-        assert page.inner_text("#manualHint") == "Not a TMDb movie or TV page URL."
+        assert page.inner_text("#manualHint") == "Not a TMDb movie or TV page URL — e.g. https://www.themoviedb.org/movie/1038392"
 
     def test_a_grab_resets_every_parameter_the_page_was_opened_with(self, page):
         """A feed URL, then TMDb, then a different title: only what the grabbed
