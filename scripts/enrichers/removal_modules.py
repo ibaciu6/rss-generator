@@ -32,6 +32,17 @@ Module catalogue (from the 40-site / 555-article scan):
   donation-cta     "Ți-a fost util acest articol?" support/donation cards
   subscribe-embeds <iframe> pointing at a Substack/Mailchimp signup widget
   dreamstime-promo stock-photo promo tail after the credit (edupedu)
+  boilerplate      syndication footers + head junk, whole-block anchored
+                   (WP appeared-first, Medium, Posted/Comments, follow-me,
+                   Etichete, CITEȘTE ȘI, related list, From: TF, Galerie
+                   foto label, Data publicării / caption head lines)
+  article-head     caption + title heading + author/section/date cluster
+                   before the article (pressone, schneier)
+  byline-head      author/date/category/Rating header lines (digital-citizen)
+  course-promo     course pitch tail (hackingpassion)
+  product-promo    product CTA card tail (malwarebytes)
+  podcast-promo    podcast description promo tail (recorder)
+  newsletter-tail  newsletter signup card tail (buletin-de-bucuresti)
 """
 from __future__ import annotations
 
@@ -1136,4 +1147,517 @@ def _trim_dreamstime_promo(soup: BeautifulSoup) -> int:
                 continue
             break
         n += 1
+    return n
+
+
+# --------------------------------------------------------------------------- #
+# boilerplate: syndication footers and head junk (feed-items audit #4)
+# --------------------------------------------------------------------------- #
+#
+# 156 of 1,194 published items carried a boilerplate footer and four feeds
+# opened with head junk (caption/author/date/category lines before the
+# article). The patterns below are anchored to whole leaf blocks -- a
+# paragraph that *is* the footer, not a paragraph that mentions it -- and
+# most are position-guarded (head patterns only among the first blocks,
+# footer patterns only among the last), so prose quoting the same words
+# mid-article is untouched. ``boilerplate`` is wired to every article feed;
+# the site-shaped promos/head clusters after it are wired per feed.
+
+_BLOCK_TAGS = (
+    "p", "h1", "h2", "h3", "h4", "h5", "h6", "li", "figcaption",
+    "footer", "div", "section", "aside", "span", "td",
+)
+
+
+def _norm_block_text(el) -> str:
+    return " ".join(el.get_text(" ", strip=False).replace("\xa0", " ").split())
+
+
+def _leaf_blocks(soup: BeautifulSoup) -> list:
+    """Leaf text blocks in document order: blocks holding no other block.
+
+    A ``<div>`` wrapping paragraphs is a container, not a block; the
+    paragraphs inside it are. A ``<div>`` holding only a caption line (or
+    a ``<span>`` + ``<time>`` date line) is a block. Blocks with no text
+    (a bare image wrapper) are skipped -- head/tail positions count the
+    blocks a reader actually reads.
+    """
+    # ``span`` is a block for this purpose but never a container: a
+    # ``<footer>`` holding ``<span><strong>Etichete:</strong>…`` and a
+    # ``<div>`` holding ``<span>Data publicării</span><time>…`` are the
+    # leaf blocks, and their inner spans must not shadow them.
+    containers = tuple(tag for tag in _BLOCK_TAGS if tag != "span")
+    candidates = [
+        el for el in soup.find_all(_BLOCK_TAGS)
+        if not el.find(containers) and _norm_block_text(el)
+    ]
+    candidate_ids = {id(el) for el in candidates}
+    return [
+        el for el in candidates
+        if not any(id(parent) in candidate_ids for parent in el.parents)
+    ]
+
+
+def _drop_edge_hrs(soup: BeautifulSoup) -> int:
+    """Drop ``<hr>``s left dangling at either edge by a removal."""
+    n = 0
+    for _ in range(4):
+        elements = soup.find_all(True)
+        if not elements:
+            break
+        edge = None
+        for el in (elements[0], elements[-1]):
+            if el.name == "hr":
+                edge = el
+                break
+        if edge is None:
+            break
+        edge.decompose()
+        n += 1
+    return n
+
+
+def _cut_block_at(block, marker: re.Pattern) -> bool:
+    """Cut a block's contents at the first text node matching ``marker``.
+
+    Keeps everything before the marker (a real sentence sharing the
+    paragraph with the footer), drops the marker node from the match
+    onwards and every node after it. Returns False when no single text
+    node carries the marker -- guessing across nodes risks the prose.
+    """
+    cut = False
+    for node in list(block.descendants):
+        if cut:
+            if getattr(node, "parent", None) is not None:
+                if hasattr(node, "decompose"):
+                    node.decompose()
+                else:
+                    node.extract()
+            continue
+        if isinstance(node, str) and marker.search(node):
+            node.replace_with(marker.split(node, maxsplit=1)[0])
+            cut = True
+    return cut
+
+
+# Whole-block footer shapes. Each is anchored ^...$ against the block's
+# normalised text, so a paragraph of prose that merely contains the
+# phrase never matches.
+_WP_APPEARED_RE = re.compile(
+    r"^(?:Thank you for being a .{1,40} reader\.\s*)?"
+    r"The post .+ appeared first on\s*.*\.?$"
+    r"|^(?:Mulțumim că citești .{1,40}\.\s*)?"
+    r"Articolul .+ a ap[ăa]rut (?:pe|în|la) .+\.?$",
+    re.IGNORECASE,
+)
+_WP_APPEARED_SUFFIX_RE = re.compile(
+    r"\b(?:The post .+ appeared first on\s*.*|Articolul .+ a ap[ăa]rut (?:pe|în|la) .+)\.?$",
+    re.IGNORECASE,
+)
+_WP_APPEARED_MARKER_RE = re.compile(r"\b(?:The post |Articolul )")
+_MEDIUM_FOOTER_RE = re.compile(
+    r"^.+ was originally published in .+ on Medium, where people are "
+    r"continuing the conversation by highlighting and responding to "
+    r"this story\.?$",
+    re.IGNORECASE,
+)
+_POSTED_TAIL_RE = re.compile(
+    r"^Posted on .{4,60}?(?:•|\|)\s*\d+\s+Comments?\.?$", re.IGNORECASE
+)
+_FOLLOW_TAIL_RE = re.compile(r"^Follow me on Twitter\b.{0,120}$", re.IGNORECASE)
+_TAGS_TAIL_RE = re.compile(r"^(?:Etichete|Tags|Taguri):\s*.{1,400}$", re.IGNORECASE)
+_FROM_TF_RE = re.compile(
+    r"^From:\s*.{1,30},?\s*for the latest news\b.{0,120}$", re.IGNORECASE
+)
+_GALLERY_LABEL_RE = re.compile(r"^(?:Galerie foto|Photo gallery)$", re.IGNORECASE)
+_THANK_YOU_READER_RE = re.compile(
+    r"^Thank you for being a .{1,40} reader\.?$", re.IGNORECASE
+)
+# "CITEȘTE ȘI: <headline link>" related-link paragraphs (buletin, mid-
+# article as well as tail). The link-dominance check in the module is
+# what tells this apart from prose starting "Citește și ..." -- APADOR-
+# CH writes the phrase in sentences, and those paragraphs carry no
+# headline link covering most of the text.
+_READ_ALSO_RE = re.compile(r"^CITE[ȘŞS]TE [ȘŞS]I:?\s+(.+)$", re.IGNORECASE)
+_RELATED_HEADING_RE = re.compile(
+    r"^(?:Te-ar mai putea interesa(?: și)?|Articole similare|Citește și|"
+    r"Related(?: posts| articles)?|You may also like)\s*:?$",
+    re.IGNORECASE,
+)
+# Head junk: publication-date line and photo-caption first line.
+_HEAD_DATE_RE = re.compile(
+    r"^(?:Data publicării|Publicat(?:ă)? (?:la|pe)|Published on)\s*:?\s*.{4,40}$",
+    re.IGNORECASE,
+)
+_HEAD_CAPTION_RE = re.compile(
+    r"^(?:Foto|Sursă foto|Colaj|Imagine|Photo|Image)\s*:\s*.{1,160}$",
+    re.IGNORECASE,
+)
+
+
+def _link_dominant(block, text: str, *, prefix_len: int = 0) -> bool:
+    """True when links carry most of the block's text past ``prefix_len``."""
+    link_text = " ".join(
+        _norm_block_text(a) for a in block.find_all("a")
+    ).strip()
+    rest = text[prefix_len:].strip(" :")
+    return bool(rest) and len(link_text) >= 0.6 * len(rest)
+
+
+@module("boilerplate")
+def _remove_boilerplate(soup: BeautifulSoup) -> int:
+    """Syndication footers and head junk, whole-block anchored.
+
+    WordPress "The post … appeared first on X." (ghacks/manafu/snoop,
+    Romanian variant nwradu), Medium's "…was originally published in …
+    on Medium" (doublepulsar), Schneier's "Posted on … • N Comments"
+    tail, SecurityAffairs' "Follow me on Twitter" + byline/tagline
+    tail, APADOR-CH's "Etichete:" tag list, buletin's "CITEȘTE ȘI"
+    related links, b365's "Te-ar mai putea interesa și:" list,
+    computerblog's trailing "Galerie foto" label (the photos stay --
+    they are content), TorrentFreak's "From: TF, for the latest news…",
+    and head junk: "Data publicării …" (ministerul), a photo-caption
+    first line (buletin/pressone), and a caption duplicated verbatim
+    as the first two blocks (pressone).
+    """
+    blocks = _leaf_blocks(soup)
+    if not blocks:
+        return 0
+    total = len(blocks)
+    drop: list = []
+
+    def in_tail(index: int, span: int = 5) -> bool:
+        return index >= total - span
+
+    for index, block in enumerate(blocks):
+        text = _norm_block_text(block)
+        if index < 3 and (_HEAD_DATE_RE.match(text) or _HEAD_CAPTION_RE.match(text)):
+            drop.append(block)
+            continue
+        if _READ_ALSO_RE.match(text) and len(text) <= 320 and _link_dominant(
+            block, text, prefix_len=len("CITEȘTE ȘI")
+        ):
+            drop.append(block)
+            continue
+        if _RELATED_HEADING_RE.match(text) and block.name.startswith("h"):
+            # Heading plus the link list under it; a prose paragraph
+            # after the heading means it is a section, not chrome.
+            sibling = block.find_next_sibling()
+            while sibling is not None and not _norm_block_text(sibling) \
+                    and not sibling.find("img"):
+                sibling = sibling.find_next_sibling()
+            if sibling is not None and (
+                sibling.name in ("ul", "ol")
+                or (
+                    _link_dominant(sibling, _norm_block_text(sibling))
+                    and len(_norm_block_text(sibling)) <= 600
+                )
+            ):
+                drop.extend([block, sibling])
+            continue
+        if not in_tail(index):
+            continue
+        if (
+            _WP_APPEARED_RE.match(text)
+            or _MEDIUM_FOOTER_RE.match(text)
+            or _THANK_YOU_READER_RE.match(text)
+            or (in_tail(index, 3) and _POSTED_TAIL_RE.match(text))
+            or (in_tail(index, 3) and _FROM_TF_RE.match(text))
+            or (in_tail(index, 3) and _GALLERY_LABEL_RE.match(text))
+            or (_TAGS_TAIL_RE.match(text)
+                and (block.name == "footer" or _link_dominant(block, text, prefix_len=9)))
+        ):
+            drop.append(block)
+            continue
+        if _FOLLOW_TAIL_RE.match(text) and in_tail(index, 4):
+            drop.append(block)
+            # The byline + "(Site – tags)" tagline paragraphs after it
+            # are part of the same signature block; they are short and
+            # nothing real follows a follow-me line at the tail.
+            for follower in blocks[index + 1:index + 4]:
+                if len(_norm_block_text(follower)) <= 120:
+                    drop.append(follower)
+                else:
+                    break
+            continue
+        # A real sentence sharing the paragraph with the WP footer:
+        # keep the sentence, cut the footer. (The thank-you-reader
+        # prefix is boilerplate itself and matched whole above.)
+        suffix = _WP_APPEARED_SUFFIX_RE.search(text)
+        if (
+            suffix
+            and suffix.start() > 0
+            and not text.lower().startswith(
+                ("thank you for being", "mulțumim că citești")
+            )
+            and _cut_block_at(block, _WP_APPEARED_MARKER_RE)
+        ):
+            drop.append(None)  # counts as a change, nothing to drop
+
+    # Caption duplicated verbatim as the first two blocks: the second
+    # copy is always junk; the first already went if it was caption-like.
+    if total >= 3:
+        first, second = _norm_block_text(blocks[0]), _norm_block_text(blocks[1])
+        if first and first == second and len(first) <= 200:
+            drop.append(blocks[1])
+
+    n = 0
+    seen: set[int] = set()
+    for block in drop:
+        if block is None:
+            n += 1
+            continue
+        if id(block) in seen or block.parent is None:
+            continue
+        seen.add(id(block))
+        block.decompose()
+        n += 1
+    if n:
+        n += _drop_edge_hrs(soup)
+        n += _prune_empty_wrappers(soup)
+    return n
+
+
+@module("article-head")
+def _remove_article_head(soup: BeautifulSoup) -> int:
+    """Title/caption/byline cluster before the article proper.
+
+    pressone ships caption (twice) + ``<h1>`` title + author + section +
+    date before the first paragraph; schneier ships the title as an
+    ``<h2>``. The item title already says all of that. Only a cluster
+    anchored on a title-length heading near the head is touched, the
+    short lines around it go with it, and a real prose paragraph must
+    follow -- a body that is only a heading and short lines is kept.
+    """
+    blocks = _leaf_blocks(soup)
+    heading_at = None
+    for index, block in enumerate(blocks[:4]):
+        text = _norm_block_text(block)
+        if block.name in ("h1", "h2") and len(text) >= 20 and len(text.split()) >= 3:
+            heading_at = index
+            break
+    if heading_at is None:
+        return 0
+    # Short lines before the heading are its caption; a long one is a
+    # standfirst and stops the whole trim.
+    if any(len(_norm_block_text(b)) > 200 for b in blocks[:heading_at]):
+        return 0
+    drop = list(blocks[:heading_at + 1])
+    index = heading_at + 1
+    # Following lines go only when they are byline-cluster shaped --
+    # author link, date, section word. A short intro sentence after
+    # the heading (schneier) is the article, not the cluster.
+    while index < len(blocks) and len(drop) <= heading_at + 6:
+        block = blocks[index]
+        text = _norm_block_text(block)
+        cluster_line = (
+            len(text) < 45
+            or block.find("a", href=re.compile(r"/aut(?:h)?or/")) is not None
+            or _HEAD_META_DATE_RE.match(text)
+        )
+        if not cluster_line:
+            break
+        drop.append(block)
+        index += 1
+    # A prose paragraph must follow the cluster (not necessarily
+    # immediately -- a short intro sentence may come first), and what
+    # remains must outweigh what goes.
+    if index >= len(blocks) or not any(
+        len(_norm_block_text(b)) >= 120 for b in blocks[index:]
+    ):
+        return 0
+    dropped_chars = sum(len(_norm_block_text(b)) for b in drop)
+    remaining_chars = sum(len(_norm_block_text(b)) for b in blocks[index:])
+    if remaining_chars <= dropped_chars:
+        return 0
+    n = 0
+    for block in drop:
+        if block.parent is not None:
+            block.decompose()
+            n += 1
+    if n:
+        n += _prune_empty_wrappers(soup)
+    return n
+
+
+_HEAD_META_DATE_RE = re.compile(r"^\d{1,2}[./]\d{1,2}[./]\d{4}$")
+_HEAD_META_WORD_RE = re.compile(r"^[\wÀ-ſ-]{2,30}(?: [\wÀ-ſ-]{2,30})?$")
+
+
+@module("byline-head")
+def _remove_byline_head(soup: BeautifulSoup) -> int:
+    """Author/date/category header lines before the article.
+
+    digital-citizen opens every item with an author link, a date, the
+    category ("recenzie"/"tutorial") and, on reviews, a bare "Rating"
+    label -- all before the hero image and the first paragraph, and all
+    already stated by the item's own author/date/category fields. Only
+    leading lines of exactly those shapes go, at most six, and only
+    when a prose paragraph follows.
+    """
+    blocks = _leaf_blocks(soup)
+    drop = []
+    for block in blocks[:6]:
+        text = _norm_block_text(block)
+        author_link = block.find("a", href=re.compile(r"/author/"))
+        if (
+            author_link is not None
+            or _HEAD_META_DATE_RE.match(text)
+            or text.lower() == "rating"
+            or (len(text) <= 30 and _HEAD_META_WORD_RE.match(text)
+                and not text.endswith((".", "!", "?", ":")))
+        ):
+            drop.append(block)
+            continue
+        break
+    if not drop or len(drop) >= len(blocks):
+        return 0
+    if len(_norm_block_text(blocks[len(drop)])) < 120:
+        return 0
+    n = 0
+    for block in drop:
+        if block.parent is not None:
+            block.decompose()
+            n += 1
+    if n:
+        n += _prune_empty_wrappers(soup)
+    return n
+
+
+def _climb_promo_container(block, max_text: int):
+    """Highest ancestor still small enough to be the promo card itself.
+
+    A promo ships as a card (image + heading + button) inside nested
+    divs; removing only the matched leaf leaves the card's photo and
+    heading behind. Climbing stops before any ancestor holding more
+    than ``max_text`` characters, so the article container -- which
+    holds the whole prose -- is never reached.
+    """
+    node = block
+    while node.parent is not None and getattr(node.parent, "name", None) in (
+        "div", "section", "aside", "figure",
+    ):
+        if len(_norm_block_text(node.parent)) > max_text:
+            break
+        node = node.parent
+    return node
+
+
+_COURSE_PROMO_RE = re.compile(
+    r"Ethical Hacking Complete Course|Join my complete ethical hacking course"
+    r"|^Hacking is not a hobby but a way of life\.?$",
+    re.IGNORECASE,
+)
+
+
+@module("course-promo")
+def _remove_course_promo(soup: BeautifulSoup) -> int:
+    """Course pitch appended to every post (hackingpassion).
+
+    The pitch, the join link and the motto go; the "Sources:" list
+    after them is attribution and stays. Tail-half only: an article
+    *about* the course keeps its prose.
+    """
+    blocks = _leaf_blocks(soup)
+    n = 0
+    for index, block in enumerate(blocks):
+        if index < len(blocks) // 2:
+            continue
+        if _COURSE_PROMO_RE.search(_norm_block_text(block)) \
+                and block.parent is not None:
+            block.decompose()
+            n += 1
+    return n
+
+
+_PRODUCT_PROMO_RE = re.compile(
+    r"Try it (?:free|now)\b|PROTECT YOUR IDENTITY|Add it to your browser"
+    r"|incognito window can only do so much"
+    r"|Scam Guard helps you|Available with Malwarebytes Premium"
+    r"|got their eye on your personal information"
+    r"|Stop threats before they can do any harm",
+    re.IGNORECASE,
+)
+
+
+@module("product-promo")
+def _remove_product_promo(soup: BeautifulSoup) -> int:
+    """Product promo card at the tail (malwarebytes).
+
+    Matched on the card's own call-to-action phrases, in the last
+    blocks only, and the whole card (photo, heading, button) goes via
+    the size-capped climb. A product mention in article prose -- even
+    a favourable one -- carries none of these CTAs at the tail.
+    """
+    blocks = _leaf_blocks(soup)
+    n = 0
+    for block in blocks[-8:]:
+        if block.parent is None:
+            continue
+        if not _PRODUCT_PROMO_RE.search(_norm_block_text(block)):
+            continue
+        container = _climb_promo_container(block, max_text=420)
+        if container.parent is not None:
+            container.decompose()
+            n += 1
+    if n:
+        n += _drop_edge_hrs(soup)
+        n += _prune_empty_wrappers(soup)
+    return n
+
+
+_PODCAST_PROMO_RE = re.compile(
+    r"\b(?:e|este) un podcast în care\b", re.IGNORECASE
+)
+
+
+@module("podcast-promo")
+def _remove_podcast_promo(soup: BeautifulSoup) -> int:
+    """Podcast description promo at the tail (recorder).
+
+    "„X” e un podcast în care …" repeats verbatim under every podcast
+    item; the episode description above it is the content. The ``<hr>``
+    that introduced the promo goes with it.
+    """
+    blocks = _leaf_blocks(soup)
+    n = 0
+    for block in blocks[-3:]:
+        if _PODCAST_PROMO_RE.search(_norm_block_text(block)) \
+                and block.parent is not None:
+            block.decompose()
+            n += 1
+    if n:
+        n += _drop_edge_hrs(soup)
+        n += _prune_empty_wrappers(soup)
+    return n
+
+
+_NEWSLETTER_TAIL_RE = re.compile(
+    r"^Newsletter\b.{0,40}$|trimise direct la tine în inbox", re.IGNORECASE
+)
+
+
+@module("newsletter-tail")
+def _remove_newsletter_tail(soup: BeautifulSoup) -> int:
+    """Newsletter signup card at the tail (buletin-de-bucuresti).
+
+    The "Newsletter BdB" heading, pitch and Substack embed ship as one
+    card after the article; the size-capped climb takes the card
+    whole. Tail-half only, so an article about a newsletter keeps
+    its prose.
+    """
+    blocks = _leaf_blocks(soup)
+    n = 0
+    for index, block in enumerate(blocks):
+        if index < len(blocks) // 2 or block.parent is None:
+            continue
+        if not _NEWSLETTER_TAIL_RE.search(_norm_block_text(block)):
+            continue
+        container = _climb_promo_container(block, max_text=520)
+        if container.parent is not None:
+            container.decompose()
+            n += 1
+    if n:
+        n += _drop_edge_hrs(soup)
+        n += _prune_empty_wrappers(soup)
     return n

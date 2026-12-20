@@ -453,6 +453,7 @@ sites:
     - theme-icons
     - dedupe-images
     - page-shell
+    - boilerplate
   doublepulsar:
     display_name: DoublePulsar - Medium
     url: https://doublepulsar.com/feed
@@ -468,6 +469,7 @@ sites:
     body: syndicated
     removals:
     - cosmetic-filters
+    - boilerplate
   hackread:
     display_name: HackRead
     url: https://www.hackread.com/feed/
@@ -579,6 +581,7 @@ sites:
     - author-box
     - theme-icons
     - subscribe-forms
+    - boilerplate
     feed_file: hackread.xml
     category: cyber
     kind: article
@@ -596,6 +599,8 @@ sites:
     - cosmetic-filters
     - dedupe-images
     - subscribe-forms
+    - boilerplate
+    - course-promo
     max_items: 30
     ad_selectors:
     - .ad
@@ -623,6 +628,7 @@ sites:
     - cosmetic-filters
     - dedupe-images
     - post-navigation
+    - boilerplate
     max_items: 30
   malwarebytes-unpacked:
     display_name: Malwarebytes Unpacked
@@ -638,6 +644,8 @@ sites:
     - https://www.malwarebytes.com/blog/feed/index.xml
     removals:
     - cosmetic-filters
+    - boilerplate
+    - product-promo
   naked-security:
     display_name: Naked Security
     url: https://news.sophos.com/feed/
@@ -655,6 +663,7 @@ sites:
     - head-meta
     - dedupe-images
     - page-shell
+    - boilerplate
   securelist:
     display_name: Securelist - Information about Viruses, Hackers and Spam
     url: https://securelist.com/feed/
@@ -690,6 +699,7 @@ sites:
     - theme-icons
     - dedupe-images
     - svg-sprites
+    - boilerplate
   rapid7-cybersecurity-blog:
     display_name: Rapid7 Cybersecurity Blog
     url: https://www.rapid7.com/rss.xml
@@ -703,6 +713,7 @@ sites:
     removals:
     - shortcodes
     - cosmetic-filters
+    - boilerplate
     ad_selectors:
     - .ad
     - .ad-container
@@ -727,6 +738,8 @@ sites:
     removals:
     - cosmetic-filters
     - theme-icons
+    - article-head
+    - boilerplate
     max_items: 30
     fallback_urls:
     - https://www.schneier.com/blog/index.rdf
@@ -755,6 +768,7 @@ sites:
     removals:
     - cosmetic-filters
     - head-meta
+    - boilerplate
   the-register-security:
     display_name: The Register
     url: https://api.theregister.com/api/v1/article?orderBy=published&site_id=2&remapper=rss&query=tag:security
@@ -781,6 +795,7 @@ sites:
     - article.column
     removals:
     - cosmetic-filters
+    - boilerplate
   computerblog:
     display_name: ComputerBlog
     url: https://www.computerblog.ro/feed
@@ -800,6 +815,7 @@ sites:
     - head-meta
     - blank-embeds
     - subscribe-embeds
+    - boilerplate
   digital-citizen:
     display_name: Digital Citizen România
     url: https://www.digitalcitizen.ro/feed/
@@ -818,6 +834,8 @@ sites:
     - dedupe-images
     - subscribe-forms
     - blank-embeds
+    - boilerplate
+    - byline-head
   torrentfreak:
     display_name: TorrentFreak
     # Origin first (Phase D): GUID == link and origin links match the
@@ -837,6 +855,7 @@ sites:
     - cosmetic-filters
     - head-meta
     - dedupe-images
+    - boilerplate
   ghacks:
     display_name: gHacks Technology News
     url: https://www.ghacks.net/feed/
@@ -853,6 +872,7 @@ sites:
     removals:
     - cosmetic-filters
     - gnews-banner
+    - boilerplate
   apador-ch:
     display_name: APADOR-CH
     url: https://apador.org/feed/
@@ -865,6 +885,7 @@ sites:
     - cosmetic-filters
     - dedupe-images
     - related-posts
+    - boilerplate
     max_items: 20
   pressone:
     display_name: PressOne.ro
@@ -910,6 +931,8 @@ sites:
     - site-footer
     - gnews-banner
     - social-share
+    - article-head
+    - boilerplate
   recorder:
     display_name: Recorder
     url: https://recorder.ro/feed/
@@ -925,6 +948,8 @@ sites:
     - comments
     - head-meta
     - blank-embeds
+    - boilerplate
+    - podcast-promo
   snoop:
     display_name: Snoop
     url: https://snoop.ro/rss
@@ -946,6 +971,7 @@ sites:
     - theme-icons
     - dedupe-images
     - blank-embeds
+    - boilerplate
     # Snoop opens every item with a "preferred source in Google / follow us in
     # Discover" button pair. Its own Tailwind classes match no cosmetic filter,
     # but `gnews-banner` matches the "Adaugă-ne ca sursă" text and takes the
@@ -963,6 +989,7 @@ sites:
     removals:
     - cosmetic-filters
     - head-meta
+    - boilerplate
     ad_selectors:
     - .ad
     - .ad-container
@@ -992,6 +1019,7 @@ sites:
     removals:
     - cosmetic-filters
     - start-up-footer
+    - boilerplate
     ad_selectors:
     - .article-footer-share
     - .article-author-detailed
@@ -1034,6 +1062,7 @@ sites:
     removals:
     - shortcodes
     - cosmetic-filters
+    - boilerplate
   gabriel-ursan:
     display_name: Gabriel Ursan
     url: https://www.gabrielursan.ro/feed/
@@ -1067,6 +1096,7 @@ sites:
     - section.comentarii
     removals:
     - cosmetic-filters
+    - boilerplate
   manafu:
     display_name: M A N A F U *
     # FeedBurner stays primary: the origin /feed/ refused the Phase D
@@ -1094,6 +1124,7 @@ sites:
     - div.crp_related
     removals:
     - cosmetic-filters
+    - boilerplate
   printesa-urbana:
     display_name: Printesa Urbana
     # Origin first (Phase D, GUID == link, same link shape measured);
@@ -1115,6 +1146,7 @@ sites:
     - head-meta
     - post-navigation
     - author-box
+    - boilerplate
   hoinaru:
     display_name: hoinaru
     url: https://www.hoinaru.ro/feed/
@@ -1141,6 +1173,7 @@ sites:
     - div.crp_related
     removals:
     - cosmetic-filters
+    - boilerplate
   mihai-vasilescu:
     display_name: mihai vasilescu blog
     url: https://mihaivasilescublog.ro/feed/
@@ -1159,6 +1192,7 @@ sites:
     - emoji-images
     - head-meta
     - the-tags
+    - boilerplate
   nwradu:
     display_name: nwradu blog
     url: https://www.nwradu.ro/feed/
@@ -1178,6 +1212,7 @@ sites:
     - comments
     - akismet-notice
     - head-meta
+    - boilerplate
   razvanbb:
     display_name: razvanbb
     url: https://razvanbb.ro/feed/
@@ -1199,6 +1234,7 @@ sites:
     - emoji-images
     - related-posts
     - social-share
+    - boilerplate
   revoblog:
     display_name: revoblog.ro
     url: https://www.revoblog.ro/feed/
@@ -1215,6 +1251,7 @@ sites:
     - head-meta
     - promo-footer
     - subscribe-forms
+    - boilerplate
   b365:
     display_name: B365
     url: https://b365.ro/feed/
@@ -1229,6 +1266,7 @@ sites:
     detail_article_selector: div.single__content
     removals:
     - cosmetic-filters
+    - boilerplate
   buletin-de-bucuresti:
     display_name: Buletin de București
     url: https://buletin.de/bucuresti/feed/
@@ -1240,6 +1278,8 @@ sites:
     max_items: 30
     removals:
     - cosmetic-filters
+    - boilerplate
+    - newsletter-tail
     ad_selectors:
     - .ad
     - .ad-container
@@ -1276,6 +1316,7 @@ sites:
     - comments
     - head-meta
     - gnews-banner
+    - boilerplate
     # Photo-credit paragraph ends in a Dreamstime pitch (10/30 items).
     - dreamstime-promo
   ministerul-educatiei:
@@ -1289,6 +1330,7 @@ sites:
     max_items: 30
     removals:
     - cosmetic-filters
+    - boilerplate
     ad_selectors:
     - .ad
     - .ad-container
