@@ -1,3 +1,12 @@
+# [2026-12-20] - Remove pages password gate
+
+- **The index page and reader are now public with no password.** Removed
+  the client-side password gate (`scripts/pages_gate.py`, the PBKDF2
+  verifier in `config/pages-gate.json`, and its tests); the generators no
+  longer inject a lock screen. Feeds and `feeds.opml` were already public.
+  The optional per-device Gist sync token in reader Options is unchanged
+  (it never gated reading).
+
 # [2026-12-20] - Reader UI revamp
 
 - **The reader gets the approved mockup's app-shell polish**

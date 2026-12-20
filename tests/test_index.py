@@ -2,13 +2,11 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
-import pytest
 import yaml
 
 from core.config import SiteConfig
 from core.feed import generate_rss
 from scraper.parser import ParsedItem
-from scripts import pages_gate
 from scripts.generate_index import (
     _COLUMN_WIDTHS,
     _MEASURED_COLUMN_NEEDS,
@@ -752,11 +750,9 @@ class TestShippedLabels:
         )
 
 
-class TestTheIndexIsGated:
-    """index.html is public the moment it is deployed, so the gate has to be
-    produced by the generator. It cannot be applied to the file afterwards: CI
-    rewrites index.html on every run, and a hand-edited gate would survive
-    exactly until the next one."""
+class TestTheIndexIsPublic:
+    """index.html is public with no password gate: the generator must not
+    inject any lock screen into the page or the OPML."""
 
     @staticmethod
     def _generate(tmp_path: Path) -> tuple[str, str]:
@@ -793,30 +789,15 @@ class TestTheIndexIsGated:
             output_opml.read_text(encoding="utf-8"),
         )
 
-    def test_the_generated_page_carries_the_gate(self, tmp_path: Path):
+    def test_the_generated_page_has_no_password_gate(self, tmp_path: Path):
         html, _ = self._generate(tmp_path)
 
-        assert html.count(pages_gate._BEGIN) == 1
-        assert pages_gate.LOCK_CLASS in html
-        assert pages_gate.load_params()["verifier"] in html
-        assert html.index("</style>") < html.index(pages_gate._BEGIN)
-        assert html.index(pages_gate._END) < html.index("</head>")
+        assert "rssgate" not in html
         assert html.index("</head>") < html.index("<main")
 
-    def test_the_gate_carries_no_password(self, tmp_path: Path):
-        """index.html is served verbatim to anyone who asks, so nothing in it may
-        be a secret -- the verifier is a one-way value, and that is the point."""
-        html, _ = self._generate(tmp_path)
-
-        if not pages_gate.PASSWORD_FILE.exists():
-            pytest.skip(".pages_pass.txt is local-only and not present here")
-        assert pages_gate.read_password() not in html
-
-    def test_the_opml_stays_ungated(self, tmp_path: Path):
-        """feeds.opml is imported into a reader, which cannot answer a prompt."""
+    def test_the_opml_is_public(self, tmp_path: Path):
         _, opml = self._generate(tmp_path)
 
-        assert pages_gate._BEGIN not in opml
         assert "rssgate" not in opml
         assert opml.startswith("<?xml")
 

@@ -7,9 +7,7 @@ only, so this script renders the *same* page with its data layer replaced:
 
 - ``reader.html`` at the repo root -- the page, byte-identical to the local one
   except for the block between the ``ADAPTER:BEGIN``/``ADAPTER:END`` sentinels,
-  which is swapped for a browser-side implementation, and the password gate the
-  *published* page carries (``scripts/pages_gate.py``; the local reader is not
-  gated -- it is not public, and neither is the password).
+  which is swapped for a browser-side implementation.
 - ``feeds/manifest.json`` -- the sidebar table of contents: folders, feed names,
   item counts, guids and dates, so the tree (and Today/expiry counts) renders
   from one small request instead of parsing 14 MB of XML up front.
@@ -60,7 +58,6 @@ from local_reader import (
 # sys.path fix on line 43 only covers `scripts/`, and this module needs the repo
 # root (the same PYTHONPATH=. that generate_index.py already requires).
 from scripts.feed_icons import fetch_icon, site_urls
-from scripts.pages_gate import inject as inject_gate
 from scripts.reader_pwa import sw_source, version_stamp, write_pwa_assets
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -417,12 +414,12 @@ def write_meta_files(feeds_dir: Path = FEEDS_DIR) -> int:
 
 
 def build_page() -> str:
-    """The exact bytes of reader.html: shared UI, static adapter, password gate.
+    """The exact bytes of reader.html: shared UI plus the static adapter.
 
     Exposed so a test can syntax-check *the deployed page* rather than a
     near-copy: reader.html is a build artifact and is not in the tree.
     """
-    return inject_gate(swap_adapter(HTML_PAGE, STATIC_ADAPTER))
+    return swap_adapter(HTML_PAGE, STATIC_ADAPTER)
 
 
 def generate_reader(
