@@ -677,7 +677,7 @@
                     <span class="manual-page-fields">
                         <button type="button" id="grabPage" class="server-btn" title="Read the TMDb id, type, season and episode from the TMDb page URL above, or from your clipboard when the box is empty.">Get the TMDb id</button>
                         <label for="manualPageUrl" title="Paste a TMDb movie/TV URL (or copy one to the clipboard) and convert it into player parameters. TMDb blocks iframe embedding, so the player cannot read a TMDb page from the frame.">
-                            TMDb page <input id="manualPageUrl" name="pageurl" placeholder="paste a TMDb URL, or copy one and press the button" spellcheck="false" aria-describedby="manualHint">
+                            TMDb page <input id="manualPageUrl" name="pageurl" placeholder="https://www.themoviedb.org/movie/1038392" spellcheck="false" aria-describedby="manualHint">
                         </label>
                         <span id="manualHint" class="manual-hint" role="status" aria-live="polite"></span>
                     </span>
@@ -938,8 +938,15 @@
         // and the player can name the tab from it without asking the API.
         const TMDB_PAGE_URL_RE = /^https?:\/\/(?:www\.)?themoviedb\.org\/(movie|tv)\/(\d+)(?:-([^/?#]*))?(?:\/season\/(\d+)(?:\/episode\/(\d+))?)?(?:\/|$|#|\?)/i;
 
+        function normalizeTmdbUrl(raw) {
+            const value = (raw || '').trim();
+            return /^(?:www\.)?themoviedb\.org\//i.test(value)
+                ? 'https://' + value
+                : value;
+        }
+
         function parseTmdbPageUrl(raw) {
-            const m = TMDB_PAGE_URL_RE.exec((raw || '').trim());
+            const m = TMDB_PAGE_URL_RE.exec(normalizeTmdbUrl(raw));
             if (!m) return null;
             let slug = '';
             try {
@@ -961,7 +968,7 @@
 
         function isTmdbUrl(raw) {
             try {
-                return TMDB_HOST_RE.test(new URL((raw || '').trim()).hostname);
+                return TMDB_HOST_RE.test(new URL(normalizeTmdbUrl(raw)).hostname);
             } catch {
                 return false;
             }
@@ -1102,42 +1109,39 @@
             // TMDb cannot be framed (cross-site iframe requests are blocked), so
             // this reads a TMDb URL from the field, or from the clipboard when the
             // field is empty, and converts it into player parameters.
+            const TMDB_EXAMPLE = 'https://www.themoviedb.org/movie/1038392';
             const grab = async () => {
                 let raw = fields.pageurl.value.trim();
                 let copied = false;
                 if (!raw) {
                     if (!navigator.clipboard || !navigator.clipboard.readText) {
-                        hint.textContent = 'Paste the TMDb page URL into the field.';
+                        hint.textContent = `Paste a TMDb page URL first — e.g. ${TMDB_EXAMPLE}`;
+                        fields.pageurl.focus();
                         return;
                     }
                     try {
                         raw = (await navigator.clipboard.readText()).trim();
                     } catch {
-                        hint.textContent = 'Clipboard unreadable - paste the TMDb page URL instead.';
+                        hint.textContent = `Clipboard unreadable — paste a TMDb page URL, e.g. ${TMDB_EXAMPLE}`;
+                        fields.pageurl.focus();
                         return;
                     }
-                    // Show what was read so the user can see/confirm it.
-                    fields.pageurl.value = raw;
                     copied = true;
                 }
 
                 const found = parseTmdbPageUrl(raw);
                 if (!found || !found.tmdb) {
-                    // Keep the pasted/typed value visible, but clear stale ids so
-                    // the form doesn't show a mixed old/new state.
-                    fields.tmdb.value = '';
-                    fields.imdb.value = '';
-                    fields.season.value = '';
-                    fields.episode.value = '';
-                    fields.type.value = 'movie';
-                    syncEpisodeFields();
+                    // Clipboard garbage never lands in the field and a refusal
+                    // never clears the ids already loaded.
                     hint.textContent = !raw
-                        ? 'Nothing to read — paste or copy a TMDb page URL first.'
+                        ? `Paste a TMDb page URL first — e.g. ${TMDB_EXAMPLE}`
                         : (isTmdbUrl(raw)
                             ? 'That TMDb page has no movie or TV id.'
-                            : 'Not a TMDb movie or TV page URL.');
+                            : `Not a TMDb movie or TV page URL — e.g. ${TMDB_EXAMPLE}`);
+                    fields.pageurl.focus();
                     return;
                 }
+                if (copied) fields.pageurl.value = raw;
 
                 // Clear stale ids, then fill only what the URL carries.
                 fields.tmdb.value = '';
@@ -1162,6 +1166,7 @@
                 window.location.search = query;
             };
 
+            fields.pageurl.addEventListener('input', () => { hint.textContent = ''; });
             const grabButton = document.getElementById('grabPage');
             if (grabButton) grabButton.addEventListener('click', grab);
         }
