@@ -1641,3 +1641,80 @@ class TestPlayerRedesign:
         )
         assert style[0] == "4px" and style[1] == "solid"
         assert style[2] != "none"
+
+
+@requires_chromium
+class TestFireTvMode:
+    """Fire TV Stick (2026-12-20): VidFast renders black there while
+    CineSrc plays, so a Fire TV user agent (AFT model code, "Fire TV",
+    Silk) puts CineSrc first and defaults to it. No embed exposes a
+    quality parameter and cross-origin quality cannot be forced, so the
+    status line names that limit instead of pretending to set it."""
+
+    FIRE_TV_UA = (
+        "Mozilla/5.0 (Linux; Android 9; AFTMM Build/PS7663) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Silk/126.1.20 "
+        "Chrome/126.0.0.0 Safari/537.36"
+    )
+
+    def _fire_tv_page(self, browser):
+        context = browser.new_context(user_agent=self.FIRE_TV_UA)
+        page = context.new_page()
+        page.route("http://**", lambda route: route.abort())
+        page.route("https://**", lambda route: route.abort())
+        return context, page
+
+    def test_cinesrc_leads_and_plays_on_fire_tv(self, browser):
+        context, page = self._fire_tv_page(browser)
+        try:
+            _open(page, MOVIE)
+            assert _server_buttons(page)[0] == "CineSrc"
+            assert page.locator(".server-btn.active").all_text_contents() == [
+                "CineSrc"
+            ]
+            assert _src(page) == "https://cinesrc.st/embed/movie/575265"
+            status = page.inner_text("#playerStatus")
+            assert "Fire TV mode" in status
+            assert "quality is chosen inside the embed" in status
+        finally:
+            context.close()
+
+    def test_a_desktop_remembered_server_does_not_drag_fire_tv_back(
+        self, browser
+    ):
+        context, page = self._fire_tv_page(browser)
+        try:
+            page.add_init_script(
+                "localStorage.setItem('rss-player-server', 'vidfast')"
+            )
+            _open(page, MOVIE)
+            assert page.locator(".server-btn.active").all_text_contents() == [
+                "CineSrc"
+            ]
+        finally:
+            context.close()
+
+    def test_an_explicit_fire_tv_choice_is_remembered_separately(
+        self, browser
+    ):
+        context, page = self._fire_tv_page(browser)
+        try:
+            _open(page, MOVIE)
+            page.click("#serverButtons > button:text-is('VidFast')")
+            assert (
+                page.evaluate(
+                    "localStorage.getItem('rss-player-server-firetv')"
+                )
+                == "vidfast"
+            )
+            _open(page, MOVIE)
+            assert page.locator(".server-btn.active").all_text_contents() == [
+                "VidFast"
+            ]
+        finally:
+            context.close()
+
+    def test_no_fire_tv_note_off_the_stick(self, page):
+        _open(page, MOVIE)
+        assert "Fire TV mode" not in page.inner_text("#playerStatus")
+        assert _server_buttons(page)[0] == "VidFast"

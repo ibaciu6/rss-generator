@@ -811,6 +811,20 @@
         const DEFAULT_SERVERS = ["vidfast", "cdnm", "cinesrc", "vidsrc_buzz", "vembed", "medmedia03", "2embed", "flicky", "embedo", "yapgrid", "nxsha", "vidsrc", "vidapi", "vidlink"];
         /* GENERATED:END player-servers */
 
+        // Fire TV Stick (Silk browser and the rss-player-app WebView): the
+        // user agent carries an AFT model code (AFTMM, AFTKA, ...), "Fire TV"
+        // or the Silk token. VidFast renders black there (audio/controls, no
+        // image -- codec the Stick cannot decode) while CineSrc plays, so on
+        // Fire TV CineSrc leads the row and is the default. No embed in the
+        // registry exposes a quality parameter, and a cross-origin frame's
+        // quality cannot be set from this page, so lowest-quality stays a
+        // choice inside the embed; the status line says so.
+        const FIRE_TV_UA_RE = /\bAFT[A-Z0-9]+\b|Fire TV|Silk\//i;
+
+        function isFireTv(userAgent) {
+            return FIRE_TV_UA_RE.test(userAgent || '');
+        }
+
         // EpGuides' own site search is a Google Custom Search; it is the link for
         // a series whose page the feed could not resolve. Never
         // `epguides.com/search/?q=` — that page ignores its `q` parameter.
@@ -1199,11 +1213,23 @@
             // serves movies only — whose `buildUrl` would return null and leave a
             // button that loads a blank frame.
             const isTv = isTvType(params.type);
+            const fireTv = isFireTv(navigator.userAgent);
+            // A server remembered on desktop/phone must not drag Fire TV
+            // back to VidFast, so the Stick keeps its own remembered choice.
+            const serverStorageKey = fireTv
+                ? 'rss-player-server-firetv' : 'rss-player-server';
+            if (fireTv) document.documentElement.dataset.fireTv = 'true';
             const servers = listed.filter(id => {
                 const server = PLAYER_SERVERS[id];
                 if (!params.imdb && server.needs_imdb) return false;
                 return isTv ? Boolean(server.tv_url || server.tv_series_url) : Boolean(server.movie_url);
             });
+            // Fire TV: CineSrc first (see isFireTv). The rest keep their
+            // order, so Try-next-server still walks the same row.
+            if (fireTv && servers.includes('cinesrc')) {
+                servers.splice(servers.indexOf('cinesrc'), 1);
+                servers.unshift('cinesrc');
+            }
             initManual(params);
             initSetupToggle();
             initThemePicker();
@@ -1273,7 +1299,13 @@
                     document.getElementById('nowPlaying').hidden = false;
                     document.getElementById('playerStatus').textContent =
                         'Playing via ' + label + '. If the embed refuses, ' +
-                        'try the next server or open it in a new window.';
+                        'try the next server or open it in a new window.' +
+                        (fireTv && !isExternal
+                            ? ' Fire TV mode: CineSrc leads (VidFast renders ' +
+                              'black on the Stick); quality is chosen inside ' +
+                              'the embed -- pick the lowest in its settings ' +
+                              'for smoother playback.'
+                            : '');
                 }
                 loading.style.display = 'block';
                 error.style.display = 'none';
@@ -1336,7 +1368,7 @@
                 markActive(btn);
                 // Remember the choice: the next title opens on the
                 // server that worked last time, when it can serve it.
-                try { localStorage.setItem('rss-player-server', serverId); } catch (e) { /* storage unavailable */ }
+                try { localStorage.setItem(serverStorageKey, serverId); } catch (e) { /* storage unavailable */ }
                 loadServer(serverId);
             };
 
@@ -1426,8 +1458,10 @@
                 return;
             }
 
+            // With no remembered choice for this device class, the row
+            // order decides (CineSrc first on Fire TV).
             let preferred = null;
-            try { preferred = localStorage.getItem('rss-player-server'); } catch (e) { /* storage unavailable */ }
+            try { preferred = localStorage.getItem(serverStorageKey); } catch (e) { /* storage unavailable */ }
             const initial = servers.includes(preferred) ? preferred : servers[0];
             servers.forEach((serverId) => {
                 const btn = document.createElement('button');

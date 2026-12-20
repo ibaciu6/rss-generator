@@ -1,3 +1,16 @@
+# [2026-12-20] - Player Fire TV mode
+
+- **The player detects Fire TV** (AFT model code, "Fire TV" or Silk in
+  the user agent, covering both the Silk browser and the rss-player-app
+  WebView) and **leads with CineSrc**: VidFast renders black on the Stick
+  (audio/controls, no image) while CineSrc plays. The rest of the server
+  row keeps its order, and the Stick remembers its own server choice
+  (`rss-player-server-firetv`) so a desktop/phone preference cannot drag
+  it back to VidFast. No embed exposes a quality parameter and a
+  cross-origin frame's quality cannot be set from the page, so the
+  status line says quality is chosen inside the embed and suggests the
+  lowest setting there for smoother playback. Other devices unchanged
+  (VidFast still leads).
 # [2026-12-20] - Player redesign
 
 - **The player page is rebuilt around the video** (Ionut-approved mockup,
