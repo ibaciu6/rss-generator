@@ -388,8 +388,12 @@ sites:
     kind: movie
     category: torrents
     language: en
-    max_items: 50
+    # Listing is 100 rows; dedupe collapses quality variants before
+    # the cap, so 100 keeps every unique title (window is days: the
+    # chart rows are 1-6d old, far above the 24h omission floor).
+    max_items: 100
     keep_titles: true
+    dedupe_variants: true
   uindex-tv:
     display_name: uIndex TV
     url: https://uindex.org/top.php?c=2
@@ -429,8 +433,12 @@ sites:
     kind: series
     category: torrents
     language: en
-    max_items: 50
+    # Listing is 100 rows; dedupe collapses quality variants before
+    # the cap, so 100 keeps every unique title (window is days: the
+    # chart rows are 1-6d old, far above the 24h omission floor).
+    max_items: 100
     keep_titles: true
+    dedupe_variants: true
 
   securityaffairs:
     display_name: SecurityAffairs
@@ -1369,6 +1377,10 @@ sites:
     kind: series
     category: torrents
     language: en
+    # Raw titles are release names ("show s04e05 1080p web h264
+    # cakes"); historically the same episode arrived in several
+    # qualities. Collapse to best quality, GUID from show+episode.
+    dedupe_variants: true
   moviedb-movies:
     display_name: MovieDB Movies
     url: https://www.moviedb.wiki/home/search?q=&type=movie
