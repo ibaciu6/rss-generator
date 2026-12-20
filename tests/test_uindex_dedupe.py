@@ -127,3 +127,22 @@ def test_uindex_sites_opt_in_with_full_listing_cap():
         # 100-row listing; dedupe runs before the cap, so the cap must
         # not truncate variants before they collapse.
         assert sites[name].max_items == 100
+    # showRSS personal: raw release-name titles, same variant problem
+    # historically (none in the current 44, key verified against them).
+    assert sites["showrss-personal"].dedupe_variants is True
+    # The additions feed lists shows, not episodes: no variants.
+    assert sites["showrss"].dedupe_variants is False
+
+
+def test_showrss_raw_release_titles():
+    out = Parser.dedupe_release_variants(
+        [
+            _item("yellowjackets s04e05 720p web h264 cakes"),
+            _item("Yellowjackets S04E05 1080p AMZN WEB-DL DDP5 1 H 264 playWEB"),
+            _item("yellowjackets s04e04 1080p web h264 cakes"),
+        ],
+        "showrss-personal",
+    )
+    assert len(out) == 2
+    assert "1080p AMZN" in out[0].title
+    assert out[0].guid.startswith("showrss-personal:")

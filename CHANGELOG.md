@@ -11,7 +11,12 @@
   reappear unread -- one-time reshuffle of both feeds on adoption.
   Cap raised 50 -> 100 (the full listing; rows are 1-6 days old, so
   the omission window stays in days): live listing dedupes to ~57
-  movies / ~70 episodes.
+  movies / ~70 episodes. Same dedupe enabled for showrss-personal
+  (raw release-name titles; no duplicates in its current 44, but
+  historically the same episode arrived in several qualities).
+  Audited the other torrent/release/streaming feeds: PreDB already
+  dedupes; streaming catalogs carry one row per title/episode, so
+  no variant duplicates there.
 
 # [2026-12-20] - Feed-items audit Batch M (medium)
 

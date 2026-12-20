@@ -1377,6 +1377,10 @@ sites:
     kind: series
     category: torrents
     language: en
+    # Raw titles are release names ("show s04e05 1080p web h264
+    # cakes"); historically the same episode arrived in several
+    # qualities. Collapse to best quality, GUID from show+episode.
+    dedupe_variants: true
   moviedb-movies:
     display_name: MovieDB Movies
     url: https://www.moviedb.wiki/home/search?q=&type=movie
