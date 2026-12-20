@@ -21,6 +21,26 @@
   lists mirror failovers (summary-only; both sources failing still
   opens the health issue).
 
+# [2026-12-20] - uIndex quality-variant dedupe
+
+- **One row per title in uindex-movies/uindex-tv** (Ionut's call from
+  the feed-items audit). The top listing carries 720p/1080p/2160p
+  rows of the same film/episode, so 50 published items held ~25
+  movies. New per-site `dedupe_variants` collapses variants before
+  the cap, keeping best quality (resolution, then source; CAM/TS
+  penalised below a clean lower resolution; seeders break ties).
+  GUIDs are hashed from title identity (title+year /
+  title+season-episode), so a later quality upgrade does not
+  reappear unread -- one-time reshuffle of both feeds on adoption.
+  Cap raised 50 -> 100 (the full listing; rows are 1-6 days old, so
+  the omission window stays in days): live listing dedupes to ~57
+  movies / ~70 episodes. Same dedupe enabled for showrss-personal
+  (raw release-name titles; no duplicates in its current 44, but
+  historically the same episode arrived in several qualities).
+  Audited the other torrent/release/streaming feeds: PreDB already
+  dedupes; streaming catalogs carry one row per title/episode, so
+  no variant duplicates there.
+
 # [2026-12-20] - Feed-items audit Batch M (medium)
 
 - **The Register reads as paragraphs** (audit #3). Its syndicated body
