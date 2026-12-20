@@ -1304,15 +1304,26 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   builders stay alive for `scripts/e2e_player_servers.py`, the health check
   that re-confirms them.
   The page reads `tmdb`, `imdb`, `type`, `season`, `episode`, `epguides` and
-  `title` from its query string, shows the title (with its folded year) plus
-  `S{season}E{episode}` in the info bar, and falls back to the series-level URL
-  for a TV item with no episode marker. Every button shares one `src` and one
-  active state — the media servers in the left row, and the metadata in the row on
-  the right, grouped by what a frame can hold: the iframe entries first (EpGuides
-  for a series, then TMDB), the new-tab ones after (IMDb, then Trailer). The first
-  two frame like any embed: TMDB resolves to `/tv/{tmdb}/season/{s}/episode/{e}`
-  for an episode, EpGuides to `epguides.com/{slug}/`. The last two are
-  button-styled links marked ↗, because neither can be framed: youtube.com sends
+  `title` from its query string, shows the title (with its folded year) as the
+  page H1 with type, `S{season}E{episode}` and the id as the meta line under
+  it, and falls back to the series-level URL for a TV item with no episode
+  marker. The video is the hero (16:9 stage, now-playing server pill); a
+  control deck under it carries 44px server chips (active = check +
+  `aria-pressed`, never colour-only), **Try next server** (one tap cycles the
+  playable row through the same activation as a chip click, wrapping, and
+  starting the row when a metadata page is framed; disabled with nothing to
+  cycle) and **Open in new window**, which tracks the current embed on every
+  load. The page is also driven by a Fire TV remote (Silk, D-pad): focus is
+  a 4px outline plus halo on `:focus` as well as `:focus-visible`, targets
+  are 44px+, nothing is hover-only, and DOM order is deck, stage, lookup
+  (flex paints the stage first) so a D-pad walk reaches the deck controls
+  before entering the embed iframe, with the lookup summary after it. Every button shares one `src` and one active state — the media
+  servers in the deck's first row, and the metadata in its second, grouped by
+  what a frame can hold: the iframe entries first (EpGuides for a series),
+  the new-tab ones after (TMDB, TMDb Trailer, IMDb, Trailer). EpGuides
+  frames like any embed (`epguides.com/{slug}/`); the TMDB link resolves to
+  `/tv/{tmdb}/season/{s}/episode/{e}` for an episode. The new-tab entries are
+  links marked ↗, because they cannot be framed: youtube.com sends
   `X-Frame-Options: SAMEORIGIN`, and IMDb's AWS WAF challenge cannot complete
   inside a third-party iframe (measured 2026-10-28 from a real browser capture:
   `202` → `challenge.js` → `verify` → `202`, ending on "Max challenge attempts
@@ -1343,7 +1354,9 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   the IMDb-slot pair, so it is the last thing tried. The Python catalogue keeps
   `vidsrc` as `imdb_or_tmdb` because that prefix is what `_to_imdb_id()` has
   always emitted for a TMDb-only item; the page does not offer the guess.
-  Below that row the page carries a **manual lookup** form — TMDb id, IMDb id, a
+  Below the deck the page carries a **manual lookup** form, collapsed behind
+  "Load another title" while something plays and auto-opened when there is
+  nothing to play (browse mode, or no server can serve the ids) — TMDb id, IMDb id, a
   Movie/TV select, and Season/episode inputs that stay hidden until TV is
   chosen. It is the query string made editable: `initManual()` prefills it from
   the current parameters, and submit writes the fields back to
@@ -1361,15 +1374,14 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   flipping the type back to Movie, with their old values still in them) is one the
   browser does not validate, so the `pattern` is a courtesy and the handler is the
   guarantee.
-  The id fields share the title's line, right-aligned, so the header carries no
-  half-empty row between the server buttons and the lookup. The form's last row
-  carries a **Get the TMDb id** button
-  followed by the **TMDb page** box at the page's left edge, so the control comes
-  before the field it reads, and the TV **‹ Previous episode** / **Next episode ›**
-  stepper at that row's right edge, under the **Load** button. The **Setup**
-  toggle (userscript manager and
-  Open-in-player links) sits under the **Player** wordmark in the top-left and
-  opens its links as a dropdown. The player cannot frame TMDb pages anymore:
+  The form's last row carries a **Get the TMDb id** button followed by the
+  **TMDb page** box, so the control comes before the field it reads. The TV
+  **‹ Previous episode** / **Next episode ›** stepper lives in the deck's
+  second row with the current `S·E` marker between the buttons, and becomes
+  a fixed bottom bar on phones — the same nav element, so there is one
+  stepper with one state. The theme picker and the **Setup** toggle
+  (userscript manager and Open-in-player links, opening as a dropdown) sit
+  in the top bar beside the title. The player cannot frame TMDb pages anymore:
   `themoviedb.org` blocks
   cross-site iframe navigations (returns a `403` "Request blocked" page when the
   request is made as a cross-site iframe; normal requests return `200`). Because
