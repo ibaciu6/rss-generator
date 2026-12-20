@@ -1,3 +1,39 @@
+# [2026-12-19] - Feed-items audit Batch Q (quick wins)
+
+- **Article titles no longer gain a `(year)` suffix.** The fix stage's
+  title-year normalisation (wrap a trailing year, recover one from the
+  URL) is gated to movie/series/release kinds; on article feeds the
+  year at the end of a headline is prose ("…support until at least
+  2035" shipped as "…2035 (2035)", 233/501 article items). GUIDs are
+  links, so nothing reshuffles; already-published titles clean up on
+  the next generation, which rebuilds them from the source.
+- **Body junk is dropped in `sanitise_article_html`** (every stage
+  already calls it before writing a body, so summaries derive from
+  cleaned text): a leading bare hero-image URL leaking as text
+  (edupedu 30/30, plus its Dreamstime promo tail via the new
+  `dreamstime-promo` removal module, credit kept), duplicate images
+  within a body (moviedb/watchtv backdrop twice), tracking pixels
+  (Medium `/_/stat`), emoji-glyph images, tiny images (a 37x80 gallery
+  thumbnail promotes its largest `srcset` rendition instead of being
+  deleted; a logo beside a photo drops, a sole-image logo stays as
+  the item thumbnail), unencoded image URLs (`„` -> `%E2%80%9E`), and
+  space-before-punctuation in text nodes (`gHacks .` -> `gHacks.`;
+  `<pre>`/`<code>` untouched, `.foo` class names and `.5` decimals
+  keep their space). Clean HTML still passes byte for byte.
+- **Descriptions cut at a sentence boundary.** `summary_from_html`
+  keeps the 320-char cap but ends at the last sentence boundary in
+  reach instead of mid-sentence with an ellipsis (724 -> 184
+  ellipsis endings on the published corpus); the summary is built
+  after body stripping in every stage.
+- **Categories capped, free tags dropped.** WordPress `post_tag`
+  terms (RSS `domain`, WP REST `taxonomy`, Atom `scheme`) are no
+  longer parsed as categories; publication ships the feed's section
+  plus at most 3 real categories (streaming genres likewise capped
+  to 3), and the fix stage prunes a kept-last-good feed's old
+  eleven-category items. Nothing downstream reads item categories
+  back (reader/index group by config profile; `blocked_categories`
+  filters the parsed item before publication).
+
 # [2026-12-19] - Bare CSS leak fix
 
 - **Leaked stylesheet text is dropped from article bodies.** Some

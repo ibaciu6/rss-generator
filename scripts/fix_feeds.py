@@ -463,6 +463,22 @@ def apply_description_passes(
     return text
 
 
+# Kinds whose titles carry a release year worth normalising. Article
+# titles must never gain one: the year at the end of a headline is prose
+# ("…support until at least 2035", "…lurking since 2002", "Top 10 …
+# 12/14/2026"), and wrapping/appending it mangled 233/501 article items
+# in the 2026-12-19 audit -- the most visible defect in list view.
+# GUIDs are links, not titles, so gating this reshuffles nothing.
+_TITLE_YEAR_KINDS = frozenset({"movie", "series", "release"})
+
+
+def _title_year_allowed(feed_name: str) -> bool:
+    profile = FEED_PROFILES.get(feed_name)
+    # An unknown feed keeps the historical behaviour, as elsewhere in
+    # this stage; every configured article feed is gated by its kind.
+    return profile is None or profile.kind in _TITLE_YEAR_KINDS
+
+
 def fix_title(
     title: str,
     feed_name: str,
@@ -478,6 +494,8 @@ def fix_title(
     t = title
     if feed_name in STREAM_PREFIX_FEEDS:
         t = STREAM_PREFIX_RE.sub("", t).strip()
+    if not _title_year_allowed(feed_name):
+        return t
     t = fix_title_year(t)
     return add_year_from_url(t, link)
 
@@ -499,6 +517,36 @@ def add_year_from_url(title: str, link: str) -> str:
     return title
 
 YEAR_IN_TITLE_RE = re.compile(r'\((\d{4})\)')
+
+
+def prune_categories(item: ET.Element, feed_name: str) -> bool:
+    """Cap an item's published categories; True when any were dropped.
+
+    Generation already publishes section + a few real categories and
+    the streaming enricher caps genres, so this is the safety net for
+    a kept-last-good feed written before the cap (or by a stage that
+    re-added terms): eleven tag-categories must not ship forever just
+    because generation is failing. Article items keep section + 3;
+    streaming items keep room for source terms + 3 genres + season.
+    First occurrence wins, matching publication order (section first).
+    """
+    profile = FEED_PROFILES.get(feed_name)
+    limit = 4 if profile is not None and profile.kind == "article" else 7
+    seen: set[str] = set()
+    kept = 0
+    changed = False
+    for el in list(item.findall("category")):
+        term = (el.text or "").strip()
+        if not term or term.lower() in seen or kept >= limit:
+            item.remove(el)
+            changed = True
+            continue
+        seen.add(term.lower())
+        kept += 1
+        if el.text != term:
+            el.text = term
+            changed = True
+    return changed
 
 
 
@@ -622,6 +670,8 @@ def _process_feed(path: Path) -> tuple[bool, str | None]:
                 el.text = text
                 if el.text != old:
                     changed = True
+        if prune_categories(item, feed_name):
+            changed = True
         if finalise_item(item):
             changed = True
         # Generation stamps first-seen pubDates; a kept-last-good feed from

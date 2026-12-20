@@ -1007,6 +1007,15 @@ Deterministic cleanups, keyed by feed name where the fix is site-specific
   fields (a safety net for feeds generated before the selectors were fixed).
 - `fix_title_year` / `add_year_from_url` — normalise a trailing `2026` into
   `(2026)`, and pull a year out of the URL when the title has none.
+  **Movie/series/release kinds only**: on an article feed the trailing
+  year is headline prose, and wrapping it mangled 233/501 article
+  titles (2026-12-19 audit Batch Q). The same batch put body-junk
+  cleanup (leading bare hero-image URL, duplicate/tracking/tiny/logo
+  images, image-URL encoding, space-before-punctuation) into
+  `core.feed.sanitise_article_html`, sentence-boundary cuts into
+  `summary_from_html`, and a section-plus-three category cap into
+  generation (free tags are dropped in the parser; this stage prunes
+  kept-last-good items).
 - `fix_search_links` — appends ` (year)` to trailer/IMDb search links, and is
   itself idempotent (skips when the year is already present, bare or
   percent-encoded).

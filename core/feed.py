@@ -13,7 +13,7 @@ from email.utils import format_datetime, parsedate_to_datetime
 from html import unescape as _html_unescape
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qsl, quote, urljoin, urlsplit
 
 from bs4 import (
     BeautifulSoup,
@@ -761,6 +761,467 @@ def _strip_bare_css(text: str) -> str:
     return cleaned
 
 
+# --- body junk cleanup (feed-items audit Batch Q) ---------------------------
+# The same pass that drops bare CSS also drops the other junk that should
+# never publish, wherever the body came from (syndicated excerpt, fetched
+# article, carried cache, streaming banner): a leading bare hero-image URL
+# leaking as text (edupedu, 30/30 items), the same image twice in one body
+# (moviedb/watchtv backdrop, hackingpassion hero), tracking pixels, emoji
+# glyphs, tiny gallery thumbnails and branding logos, unencoded image URLs,
+# and the space-before-punctuation link extraction leaves behind
+# ("gHacks .", "TF ,"). Running it here -- the one function every stage
+# already calls before a body is written -- is what makes the description
+# summary (derived after this) start from cleaned text instead of a URL.
+#
+# The trigger scan for this part is deliberately broad (regexes, not a
+# mirror): a false trigger only costs a parse, because
+# ``sanitise_article_html`` returns the input byte for byte when the
+# cleaner changed nothing and the allowlist scan was clean. A missed
+# trigger would publish the junk, so broad wins.
+
+# Sentence punctuation only: the mark must be followed by space, a
+# closing quote/bracket or the end of the text node. ``Use .foo`` (a
+# class name), `` .5`` (a decimal) and ``example .com`` keep their space.
+_SPACE_BEFORE_PUNCT_RE = re.compile(
+    r"[ \t\xa0]+([.,;:!?]+)(?=$|[\s\"'”’)\]}<])"
+)
+_DIGIT_SLASH_SPACE_RE = re.compile(r"(\d)[ \t\xa0]*/[ \t\xa0]+(\d)")
+# Text where typography cleanup would corrupt content: quoted code and
+# terminal samples keep their spacing exactly as written.
+_PUNCT_SKIP_PARENTS = frozenset(
+    {"pre", "code", "kbd", "samp", "script", "style", "textarea"}
+)
+
+
+def _fix_space_before_punctuation(text: str) -> str:
+    """``word .`` -> ``word.``; ``15/ 12/ 2026`` -> ``15/12/2026``.
+
+    A dot followed by a digit is a decimal fragment (`` .5``), not
+    sentence punctuation, and keeps its space.
+    """
+    cleaned = _SPACE_BEFORE_PUNCT_RE.sub(r"\1", text)
+    return _DIGIT_SLASH_SPACE_RE.sub(r"\1/\2", cleaned)
+
+
+_BARE_IMAGE_URL_RE = re.compile(
+    r"https?://[^\s\"'<>]+\.(?:jpe?g|png|webp|avif|gif|bmp)"
+    r"(?:\?[^\s\"'<>]*)?",
+    re.IGNORECASE,
+)
+# An image no larger than this in both dimensions is a glyph/thumbnail,
+# not an illustration (computerblog's 37x80 gallery thumbs, emoji at
+# 16x16). 92x70 product shots stay: the bound is on the larger side.
+_TINY_IMAGE_MAX = 80
+_IMG_FILENAME_DIMS_RE = re.compile(r"-(\d+)x(\d+)\.[a-z0-9]+$", re.IGNORECASE)
+# Branding, not illustration: a file that *is* a logo (``logo.png``,
+# ``site-logo.svg``, ``kadokawa-logo.png``) or an element classed as one.
+# A subject logo that is the item's only image is kept by the cleaner --
+# it is the thumbnail Inoreader shows, and dropping it trades a logo for
+# no image at all (naked-security's series logo, torrentfreak heroes).
+_LOGO_FILENAME_RE = re.compile(
+    r"(?:^|[-_])logo(?:[-_.]\w+)?\.(?:png|jpe?g|svg|webp|gif|avif)$",
+    re.IGNORECASE,
+)
+# Token-bounded: ``asoparea-transparentei-620x321.jpg`` (a transparency
+# article's photo) and ``blanket.jpg`` are illustrations, not pixels.
+_GENERIC_PIXEL_RE = re.compile(
+    r"(?:^|[-_])(?:generic[-_]?pixel|placeholder|spacer|blank|"
+    r"transparent|1x1|tracking[-_]?pixel|pixel)(?:[-_.]|$)",
+    re.IGNORECASE,
+)
+_TRACKING_PATH_RE = re.compile(
+    r"(?:/_/stat(?:\?|$)|/track(?:ing)?/|/beacon(?:[/?]|$)|"
+    r"event=post\.clientViewed)",
+    re.IGNORECASE,
+)
+
+
+def _img_dimension(value: object) -> int | None:
+    try:
+        return int(str(value).strip().removesuffix("px"))
+    except (TypeError, ValueError):
+        return None
+
+
+def _image_identity(src: str) -> str:
+    """Same-photo key: path minus WordPress size suffix, sizing query gone.
+
+    ``photo-845x321.jpg`` and ``photo.jpg`` (or the same file through a
+    CDN mirror) are one picture rendered twice. The rest of the query
+    stays: ``image.php?id=1`` and ``?id=2`` are different pictures.
+    """
+    parts = urlsplit(_html_unescape(src or "").strip())
+    path = re.sub(r"-\d+x\d+(?=\.[a-z0-9]+$)", "", parts.path, flags=re.I)
+    path = re.sub(r"-scaled(?=\.[a-z0-9]+$)", "", path, flags=re.I)
+    query = "&".join(
+        f"{key}={value}"
+        for key, value in parse_qsl(parts.query)
+        if key.lower() not in {"w", "h", "width", "height", "resize", "fit"}
+    )
+    return f"{path}?{query}" if query else path
+
+
+def _encode_image_url(url: str) -> str:
+    """Percent-encode what a URL may not carry raw (``„``, spaces).
+
+    Existing ``%XX`` escapes and the URL's own punctuation survive, so
+    encoding an already-encoded URL is a no-op.
+    """
+    if not url or url.lower().startswith("data:"):
+        return url
+    return quote(url, safe=":/?#[]@!$&'()*+,;=~%")
+
+
+def _encode_srcset(value: str) -> str:
+    candidates = []
+    for candidate in (value or "").split(","):
+        bits = candidate.strip().split()
+        if not bits:
+            continue
+        candidates.append(" ".join([_encode_image_url(bits[0]), *bits[1:]]))
+    return ", ".join(candidates)
+
+
+def _srcset_largest(value: str) -> tuple[str, int] | None:
+    """The widest ``srcset`` candidate as (url, width), if widths are stated."""
+    best: tuple[str, int] | None = None
+    for candidate in (value or "").split(","):
+        bits = candidate.strip().split()
+        if len(bits) < 2 or not bits[1].endswith("w"):
+            continue
+        width = _img_dimension(bits[1][:-1])
+        if width and (best is None or width > best[1]):
+            best = (bits[0], width)
+    return best
+
+
+def _junk_image_reason(src: str, attrs: dict) -> str | None:
+    """Why this ``<img>`` is junk (``drop``/``logo``/``tiny``), else None."""
+    url = _html_unescape(src or "").strip()
+    if not url or url.lower().startswith("data:"):
+        return None
+    parts = urlsplit(url)
+    host = (parts.hostname or "").lower()
+    path = parts.path or ""
+    filename = path.rsplit("/", 1)[-1]
+    if _TRACKING_PATH_RE.search(path) or _TRACKING_PATH_RE.search(parts.query):
+        return "drop"
+    if _GENERIC_PIXEL_RE.search(filename):
+        return "drop"
+    # Emoji glyphs rasterised as images (Facebook's fbcdn set, WordPress
+    # core emoji): the text already carries the character.
+    if host == "fbcdn.net" or host.endswith(".fbcdn.net"):
+        return "drop"
+    if host == "s.w.org" and "emoji" in path:
+        return "drop"
+    width = _img_dimension(attrs.get("width"))
+    height = _img_dimension(attrs.get("height"))
+    if width and height and max(width, height) <= _TINY_IMAGE_MAX:
+        return "tiny"
+    if (width and width <= 16) or (height and height <= 16):
+        return "tiny"
+    dims = _IMG_FILENAME_DIMS_RE.search(filename)
+    if dims and max(int(dims.group(1)), int(dims.group(2))) <= _TINY_IMAGE_MAX:
+        return "tiny"
+    classes = " ".join(
+        str(attrs.get(key) or "") for key in ("class", "id")
+    ).lower()
+    if re.search(r"(?:^|[\s_-])(?:custom-|site-|header-)?logo(?:[\s_-]|$)", classes):
+        return "logo"
+    if _LOGO_FILENAME_RE.search(filename):
+        return "logo"
+    return None
+
+
+def _drop_img(img) -> None:
+    """Remove an image, and a wrapper left holding nothing else."""
+    parent = img.parent
+    img.decompose()
+    while (
+        parent is not None
+        and getattr(parent, "name", None) in {"a", "picture", "figure", "p"}
+        and not parent.get_text(strip=True)
+        and parent.find(["img", "video", "iframe"]) is None
+    ):
+        grandparent = parent.parent
+        parent.decompose()
+        parent = grandparent
+
+
+def _strip_leading_bare_image_url(soup: BeautifulSoup) -> bool:
+    """Drop a hero-image URL leaking as the body's first text (edupedu).
+
+    ``<div id="featured-image-url">https://…/photo.jpg</div>`` opened
+    every edupedu item, so the Inoreader preview was a URL. Only the
+    leading position is touched, only when real content follows, and a
+    bare URL inside a link or mid-article is content, not a leak.
+    """
+    # Real content must remain: some other text or an image.
+    def _has_content(exclude) -> bool:
+        for node in soup.find_all(string=True):
+            if node is exclude or any(node is e for e in exclude):
+                continue
+            text = str(node).strip()
+            if text and not _BARE_IMAGE_URL_RE.fullmatch(text):
+                return True
+        return soup.find("img") is not None
+
+    for node in list(soup.contents):
+        if isinstance(node, NavigableString):
+            text = str(node).strip()
+            if not text:
+                continue
+            if _BARE_IMAGE_URL_RE.fullmatch(text) and _has_content([node]):
+                node.extract()
+                return True
+            return False
+        name = getattr(node, "name", None)
+        if name in {"br", "hr"}:
+            continue
+        if name == "img":
+            return False
+        text = node.get_text(strip=True) if hasattr(node, "get_text") else ""
+        marker = " ".join(
+            str(node.get(key) or "") for key in ("id", "class")
+        ).lower()
+        if (
+            text
+            and node.find(["img", "a"]) is None
+            and (
+                _BARE_IMAGE_URL_RE.fullmatch(text)
+                or ("featured-image" in marker and text.startswith("http"))
+            )
+            and _has_content(list(node.find_all(string=True)))
+        ):
+            node.decompose()
+            return True
+        # First real element is content; a leak nested one level down
+        # (wrapper div around the whole body) gets one more chance.
+        if name in {"div", "article", "section", "main"}:
+            for child in list(node.contents):
+                if isinstance(child, NavigableString):
+                    child_text = str(child).strip()
+                    if not child_text:
+                        continue
+                    if _BARE_IMAGE_URL_RE.fullmatch(child_text) and _has_content(
+                        [child]
+                    ):
+                        child.extract()
+                        return True
+                    return False
+                if getattr(child, "name", None) in {"br", "hr"}:
+                    continue
+                child_text = child.get_text(strip=True)
+                child_marker = " ".join(
+                    str(child.get(key) or "") for key in ("id", "class")
+                ).lower()
+                if (
+                    child_text
+                    and child.find(["img", "a"]) is None
+                    and (
+                        _BARE_IMAGE_URL_RE.fullmatch(child_text)
+                        or (
+                            "featured-image" in child_marker
+                            and child_text.startswith("http")
+                        )
+                    )
+                    and _has_content(list(child.find_all(string=True)))
+                ):
+                    child.decompose()
+                    return True
+                return False
+        return False
+    return False
+
+
+def _effective_img_src(img) -> tuple[str, str]:
+    """(url, attribute) an image actually loads; lazy placeholders skipped.
+
+    A ``data:`` placeholder in ``src`` with the real URL in
+    ``data-src`` must not make every lazy image in a body a duplicate
+    of the first. The same goes for a tiny placeholder rendition:
+    buletin ships ``src="…-20x11.jpg" data-src="….jpg"`` with the full
+    width/height declared, so the placeholder is what a reader that
+    ignores ``data-src`` shows -- and judging junk by it would delete
+    the hero image outright.
+    """
+    values: dict[str, str] = {}
+    for attr in ("src", "data-src", "data-lazy-src", "data-original"):
+        value = img.get(attr) or ""
+        if isinstance(value, list):
+            value = " ".join(value)
+        if value and not value.lower().startswith("data:"):
+            values[attr] = value
+    if not values:
+        return "", "src"
+    src = values.get("src", "")
+    lazy = next(
+        (values[a] for a in ("data-src", "data-lazy-src", "data-original")
+         if a in values),
+        "",
+    )
+    if lazy and lazy != src:
+        dims = _IMG_FILENAME_DIMS_RE.search(
+            urlsplit(src).path.rsplit("/", 1)[-1]
+        ) if src else None
+        placeholder = (
+            not src
+            or bool(_GENERIC_PIXEL_RE.search(src.rsplit("/", 1)[-1]))
+            or (
+                dims is not None
+                and max(int(dims.group(1)), int(dims.group(2)))
+                <= _TINY_IMAGE_MAX
+            )
+        )
+        if placeholder:
+            attr = next(a for a, v in values.items() if v == lazy)
+            return lazy, attr
+    if src:
+        return src, "src"
+    attr = next(iter(values))
+    return values[attr], attr
+
+
+def _clean_body_junk(soup: BeautifulSoup) -> bool:
+    """Apply the Batch Q body cleanups in place; True when anything moved."""
+    changed = _strip_leading_bare_image_url(soup)
+
+    images = list(soup.find_all("img"))
+    # A logo that is the only real image is the item's thumbnail; a
+    # tracking pixel beside it does not make it any less sole.
+    real_images = [
+        img
+        for img in images
+        if _junk_image_reason(_effective_img_src(img)[0], dict(img.attrs))
+        in (None, "logo")
+    ]
+    sole_image = len(real_images) == 1
+    seen: set[str] = set()
+    for img in images:
+        if img.parent is None:
+            continue
+        src, src_attr = _effective_img_src(img)
+        reason = _junk_image_reason(src, dict(img.attrs)) if src else None
+        if reason == "tiny":
+            # A tiny thumbnail with a real rendition in srcset is a
+            # gallery photo, not junk: promote the largest candidate
+            # instead of deleting the picture (computerblog 37x80 ->
+            # the 460w original). Without one it is a glyph; drop it.
+            largest = _srcset_largest(img.get("srcset") or "")
+            if largest and largest[1] > _TINY_IMAGE_MAX:
+                img["src"] = _encode_image_url(largest[0])
+                for attr in ("srcset", "sizes", "width", "height"):
+                    if attr in img.attrs:
+                        del img.attrs[attr]
+                src = img["src"]
+                changed = True
+                reason = None
+            else:
+                _drop_img(img)
+                changed = True
+                continue
+        elif reason == "drop" or (reason == "logo" and not sole_image):
+            _drop_img(img)
+            changed = True
+            continue
+        if src:
+            identity = _image_identity(src)
+            if identity in seen:
+                _drop_img(img)
+                changed = True
+                continue
+            seen.add(identity)
+            encoded = _encode_image_url(src)
+            if src_attr != "src":
+                # Lazy placeholder in src, real image in data-src:
+                # promote it, or readers that ignore data-src keep
+                # showing the 20px placeholder.
+                img["src"] = encoded
+                changed = True
+            elif encoded != src:
+                img[src_attr] = encoded
+                changed = True
+        srcset = img.get("srcset")
+        if srcset:
+            encoded_srcset = _encode_srcset(srcset)
+            if encoded_srcset != srcset:
+                img["srcset"] = encoded_srcset
+                changed = True
+
+    for node in list(soup.find_all(string=True)):
+        if not isinstance(node, NavigableString) or isinstance(
+            node, (Comment, CData, Doctype, ProcessingInstruction)
+        ):
+            continue
+        if node.find_parent(list(_PUNCT_SKIP_PARENTS)) is not None:
+            continue
+        cleaned_text = _fix_space_before_punctuation(str(node))
+        if cleaned_text != str(node):
+            node.replace_with(NavigableString(cleaned_text))
+            changed = True
+    return changed
+
+
+_IMG_TAG_SCAN_RE = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
+_IMG_SRC_SCAN_RE = re.compile(
+    r"""\b(data-src|data-lazy-src|src)\s*=\s*["']([^"']*)["']""",
+    re.IGNORECASE,
+)
+_LEADING_BARE_URL_SCAN_RE = re.compile(
+    r"^\s*(?:<[^>]+>\s*)*https?://[^\s\"'<>]+\."
+    r"(?:jpe?g|png|webp|avif|gif|bmp)(?:\?[^\s\"'<>]*)?",
+    re.IGNORECASE,
+)
+
+
+def _needs_body_cleanup(html: str) -> bool:
+    """Broad scan for Batch Q junk; false positives only cost a parse."""
+    if _SPACE_BEFORE_PUNCT_RE.search(html) or _DIGIT_SLASH_SPACE_RE.search(html):
+        return True
+    if "featured-image" in html.lower() or _LEADING_BARE_URL_SCAN_RE.search(html):
+        return True
+    seen: set[str] = set()
+    for tag in _IMG_TAG_SCAN_RE.findall(html):
+        attrs = {
+            name.lower(): value
+            for name, value in _IMG_SRC_SCAN_RE.findall(tag)
+        }
+        # Lazy placeholder (data: or a tiny rendition) with the real
+        # image in data-src: the cleaner promotes it into src.
+        lazy = attrs.get("data-src") or attrs.get("data-lazy-src") or ""
+        plain = attrs.get("src") or ""
+        if lazy and lazy != plain and (
+            not plain
+            or plain.lower().startswith("data:")
+            or _junk_image_reason(plain, {}) == "tiny"
+        ):
+            return True
+        src = plain if plain and not plain.lower().startswith("data:") else lazy
+        if src:
+            if _junk_image_reason(src, {}) is not None:
+                return True
+            # Declared dimensions live in the tag, not the URL.
+            width = re.search(r'\bwidth\s*=\s*["\']?(\d+)', tag, re.I)
+            height = re.search(r'\bheight\s*=\s*["\']?(\d+)', tag, re.I)
+            if _junk_image_reason(
+                src,
+                {
+                    "width": width.group(1) if width else None,
+                    "height": height.group(1) if height else None,
+                },
+            ) is not None:
+                return True
+            identity = _image_identity(src)
+            if identity in seen:
+                return True
+            seen.add(identity)
+            if _encode_image_url(_html_unescape(src)) != _html_unescape(src):
+                return True
+        if "srcset" in tag.lower() and any(ord(ch) > 127 for ch in tag):
+            return True
+    return False
+
+
 # --- trigger scan -----------------------------------------------------------
 # The scan mirrors the cleaner's allowlist exactly -- every tag, attribute
 # and attribute value the cleaner would remove or rewrite triggers the full
@@ -976,14 +1437,18 @@ def sanitise_article_html(html: str) -> str:
 
     Strips event handlers, ``javascript:``/``data:text/html`` URLs, ``srcdoc``,
     forms and other dangerous tags/attributes while preserving legitimate
-    formatting, images, posters and links. Clean input -- including HTML a
-    previous run already sanitised -- is returned unchanged, byte for byte,
-    so re-running a stage over its own output is a no-op.
+    formatting, images, posters and links. Also drops body junk that
+    should never publish (leading bare hero-image URL, duplicate/junk
+    images, space-before-punctuation -- see ``_clean_body_junk``). Clean
+    input -- including HTML a previous run already sanitised -- is
+    returned unchanged, byte for byte, so re-running a stage over its
+    own output is a no-op.
     """
     if not html:
         return html
     cleaned = strip_xml_illegal_chars(html)
-    if not _needs_sanitising(cleaned):
+    needs_sanitising = _needs_sanitising(cleaned)
+    if not needs_sanitising and not _needs_body_cleanup(cleaned):
         return cleaned
 
     soup = BeautifulSoup(cleaned, "html.parser")
@@ -1099,6 +1564,13 @@ def sanitise_article_html(html: str) -> str:
             else:
                 node.extract()
 
+    junk_changed = _clean_body_junk(soup)
+    if not needs_sanitising and not junk_changed:
+        # The broad cleanup scan fired but the cleaner kept everything
+        # (a sole-image logo, punctuation inside <code>): hand back the
+        # input untouched rather than a re-serialisation that would
+        # move again on the next run.
+        return cleaned
     return strip_xml_illegal_chars(str(soup))
 
 
@@ -1325,13 +1797,59 @@ def _html_to_text(fragment: str) -> str:
     return re.sub(r"\s+", " ", _html_unescape(text)).strip()
 
 
+# Abbreviations whose dot is not a sentence end, for the summary cut.
+_SUMMARY_ABBREVS = frozenset(
+    {
+        "e.g", "i.e", "etc", "mr", "mrs", "ms", "dr", "prof", "ing", "vs",
+        "approx", "fig", "no", "st", "u.s", "u.k", "a.m", "p.m",
+    }
+)
+_SENTENCE_END_RE = re.compile(r"[.!?…]+[\"'”’)\]]*(?=\s|$)")
+
+
+def _sentence_cut(text: str, limit: int) -> str | None:
+    """``text`` cut at the last sentence boundary within ``limit``.
+
+    The boundary must leave a usable summary (at least half the cap, or
+    80 chars for a small cap): cutting at the first short sentence would
+    trade a mid-sentence ellipsis for a stub. Abbreviations and initials
+    (``e.g.``, ``J. R.``) are not boundaries, and the next sentence must
+    start like one (capital/digit/quote), which keeps ``example.com.``
+    and decimal points out.
+    """
+    floor = min(limit, max(80, limit // 2))
+    best: int | None = None
+    for match in _SENTENCE_END_RE.finditer(text[:limit]):
+        end = match.end()
+        if end < floor:
+            continue
+        before = text[: match.start()].rstrip()
+        word = before.rsplit(" ", 1)[-1].strip("\"'“”‘’([{").lower()
+        if word in _SUMMARY_ABBREVS or (len(word) == 1 and word.isalpha()):
+            continue
+        rest = text[end:].lstrip()
+        if rest and not (rest[0].isupper() or rest[0].isdigit()
+                         or rest[0] in "\"'“„«(["):
+            continue
+        best = end
+    return text[:best].rstrip() if best else None
+
+
 def summary_from_html(body: str, limit: int = 320) -> str:
-    """Plain-text item summary for ``<description>``.
+    """Plain-text item summary for ``<description>``, at most ``limit`` chars.
 
     Streaming items lead with the metadata line and synopsis (the facts a
     list row wants); other items use their prose with the generated
     furniture -- air-date paragraph, link row, known link labels, images --
     removed, so snippets never open with "Air date: … ▶ Play Trailer …".
+
+    Callers derive this *after* the body has been stripped/sanitised
+    (generation, enrichment and the fix stage all finalise last), so the
+    summary never opens with a leaked hero-image URL or boilerplate the
+    body no longer carries; a leading bare image URL is dropped here too
+    for direct callers. Over the cap, the cut lands on a sentence
+    boundary when one is in reach instead of mid-sentence with an
+    ellipsis (744/1,194 descriptions ended that way).
     """
     if not body:
         return ""
@@ -1355,9 +1873,22 @@ def summary_from_html(body: str, limit: int = 320) -> str:
         text = _IMG_HTML_RE.sub(" ", text)
         parts.append(_html_to_text(text))
     summary = " — ".join(part for part in parts if part)
+    # Belt and braces for a body that reached here unstripped: a leading
+    # bare hero-image URL is not summary text (edupedu).
+    summary = re.sub(
+        r"^\s*https?://\S+\.(?:jpe?g|png|webp|avif|gif|bmp)(?:\?\S*)?\s+",
+        "",
+        summary,
+        flags=re.IGNORECASE,
+    )
+    summary = _fix_space_before_punctuation(summary)
     if len(summary) > limit:
-        cut = summary[:limit].rsplit(" ", 1)[0].rstrip(" ,;:")
-        summary = (cut or summary[:limit]) + "…"
+        sentence = _sentence_cut(summary, limit)
+        if sentence:
+            summary = sentence
+        else:
+            cut = summary[: limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:")
+            summary = (cut or summary[: limit - 1]) + "…"
     return strip_xml_illegal_chars(summary)
 
 
@@ -1404,7 +1935,9 @@ def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
         if src_match:
             candidate = _html_unescape(src_match.group(1)).strip()
             if candidate.lower().startswith(("http://", "https://")):
-                poster_src = candidate
+                # Media tags carry the encoded form even when the body
+                # reached finalise without sanitising (streaming poster).
+                poster_src = _encode_image_url(candidate)
         # Alt text on the lead image; readers and screen readers both use it.
         if title and not re.search(r"\balt\s*=", img_match.group(0), re.IGNORECASE):
             alt = title.replace('"', "&quot;")
@@ -1749,6 +2282,11 @@ def _inferred_enriched(previous: _PreviousItem, description: str | None) -> bool
     return excerpt_len == 0 or body_len >= _BODY_CACHE_MIGRATION_RATIO * excerpt_len
 
 
+# Real categories published per item, beside the feed's own section.
+# Streaming genres are capped to the same few in the enricher.
+MAX_ITEM_CATEGORIES = 3
+
+
 def generate_rss(
     items: Iterable[ParsedItem],
     site_name: str,
@@ -1963,12 +2501,27 @@ def generate_rss(
             )
         fe.pubDate(published_at)
         fe.updated(published_at)
+        # Publish the feed's section plus at most a few real categories.
+        # Source free tags are dropped in the parser (WordPress post_tag
+        # & friends); this cap is the backstop for sources that state no
+        # taxonomy, whose tag lists otherwise publish up to eleven
+        # <category> values an item and pollute Inoreader's tag space
+        # (1,149 distinct values across the published feeds). Nothing
+        # downstream reads item categories back -- the reader/index group
+        # by config profile, and blocked_categories filtering runs on the
+        # parsed item before publication -- so capping here is safe.
         seen_categories: set[str] = set()
-        for term in [category, *(item.categories or [])]:
+        real_categories = 0
+        for index, term in enumerate([category, *(item.categories or [])]):
             term = strip_xml_illegal_chars(str(term)).strip() if term else ""
-            if term and term.lower() not in seen_categories:
-                seen_categories.add(term.lower())
-                fe.category(term=term)
+            if not term or term.lower() in seen_categories:
+                continue
+            if index > 0:
+                if real_categories >= MAX_ITEM_CATEGORIES:
+                    break
+                real_categories += 1
+            seen_categories.add(term.lower())
+            fe.category(term=term)
 
     _write_feed(
         fg,
