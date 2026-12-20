@@ -154,6 +154,20 @@ def browser():
 
 def _open(page, query: str) -> None:
     page.goto(f"{_page_url()}?{query}", wait_until="domcontentloaded")
+    # Wait for init() to finish, not merely to start: the metadata row is
+    # built before the server row and the status line, so waiting on
+    # #externalLinks alone let assertions race the rest of init on a slow
+    # CI runner (main Tests run 50588118074 failed once on a SHA that
+    # passed on the PR and in the publish run). Init is done when the
+    # server row exists and either the status line or the error box
+    # says what happened (an IMDb-only episode builds no embed URL, so
+    # its status line stays empty and the error box carries it).
+    page.wait_for_function(
+        "document.getElementById('serverButtons').children.length > 0 &&"
+        " (document.getElementById('playerStatus').textContent !== '' ||"
+        "  document.getElementById('error').style.display === 'block')",
+        timeout=30000,
+    )
     page.wait_for_selector("#externalLinks > *")
 
 
@@ -216,7 +230,9 @@ def _await_hint(page, text: str) -> str:
     beats a fixed sleep, which is what CI proved by failing one of these.
     """
     page.wait_for_function(
-        "t => document.getElementById('manualHint').textContent === t", arg=text
+        "t => document.getElementById('manualHint').textContent === t",
+        arg=text,
+        timeout=30000,
     )
     return page.inner_text("#manualHint")
 
@@ -247,7 +263,10 @@ def _navigate_inside_frame(page) -> None:
     repeats until the row reports the move — a browser sends one event per
     navigation anyway.
     """
-    for _ in range(8):
+    # 40 x 250ms: on a loaded CI runner the frame's own load can take
+    # seconds to land, and 8 dispatches (2s) could all be swallowed as
+    # the page's own before the viewer's move is ever reported.
+    for _ in range(40):
         page.evaluate(
             "document.getElementById('player').dispatchEvent(new Event('load'))"
         )
@@ -1102,12 +1121,17 @@ class TestGetTheTmdbId:
         )
 
         # Three loads, so at least one is the viewer's whatever the frame's own
-        # assignment still owes the counter.
+        # assignment still owes the counter. Settle two animation frames
+        # after each dispatch instead of sleeping a fixed 250ms: a fixed
+        # sleep is a guess about runner speed, frames are not.
         for _ in range(3):
             page.evaluate(
                 "document.getElementById('player').dispatchEvent(new Event('load'))"
             )
-            page.wait_for_timeout(250)
+            page.evaluate(
+                "() => new Promise(r => requestAnimationFrame("
+                "() => requestAnimationFrame(r)))"
+            )
 
         assert page.inner_text("#manualHint") == "Not a TMDb movie or TV page URL."
 
