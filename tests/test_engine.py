@@ -706,7 +706,7 @@ def test_filmflix_config_has_listing_marker() -> None:
     from core.config import load_config
 
     cfg = load_config(Path(__file__).resolve().parents[1] / "config" / "sites.yaml")
-    filmflix = next(s for s in cfg.sites if s.name == "filmehd-cc-filme")
+    filmflix = next(s for s in cfg.sites if s.name == "filmehd-movies")
     groups = filmflix.required_content_marker_groups
     assert groups
     flat = {m.lower() for g in groups for m in g}

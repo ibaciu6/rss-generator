@@ -43,6 +43,11 @@ from html import unescape
 from pathlib import Path
 
 CONTENT_TAG = "{http://purl.org/rss/1.0/modules/content/}encoded"
+# Channel stamp generation writes on mirror (primary/backup) feeds
+# naming the source that served this run (core/feed.py SOURCE_TAG).
+SOURCE_TAG = (
+    "{https://ibaciu6.github.io/rss-generator/ns/body-cache}source"
+)
 DC_CREATOR_TAG = "{http://purl.org/dc/elements/1.1/}creator"
 STATS_FILENAME = "feed-stats.json"
 STATS_SCHEMA = 1
@@ -277,7 +282,16 @@ def feed_stats_xml(data: bytes | None, *, now: datetime | None = None) -> dict |
     count = len(items)
     newest = max(dates) if dates else None
     oldest = min(dates) if dates else None
+    # Mirror feeds only: which source served this run. Absent marker
+    # (every non-mirror feed, and mirror feeds published before the
+    # marker existed) publishes as "n/a", never an ambiguous null.
+    marker = channel.find(SOURCE_TAG) if channel is not None else None
+    source_site = (marker.get("site") if marker is not None else None) or NOT_APPLICABLE
+    source_role = (marker.get("role") if marker is not None else None) or NOT_APPLICABLE
     return {
+        "source_site": source_site,
+        "source_role": source_role,
+        "failover": source_role == "backup",
         "items": count,
         "body_median_chars": int(_median([visible_length(b) for b in bodies])),
         "img_pct": round(100.0 * with_image / count, 1) if count else 0.0,
@@ -343,6 +357,19 @@ def quality_alerts(
                     f"at cap {max_items} with a {window:.0f}h window "
                     f"(< {OMISSION_WINDOW_HOURS:.0f}h): a long schedule gap "
                     "omits items before they publish"
+                ),
+            }
+        )
+    if current.get("failover"):
+        # Visible, not alarming: the backup serving is the system
+        # working. The health summary lists it summary-only; both
+        # sources failing is what opens the issue (failed_feeds).
+        alerts.append(
+            {
+                "kind": "failover",
+                "detail": (
+                    f"served by backup source {current.get('source_site')} "
+                    "(primary degraded)"
                 ),
             }
         )
@@ -552,6 +579,7 @@ def append_stats_history(
                 "items": entry.get("items"),
                 "body_median_chars": entry.get("body_median_chars"),
                 "newest_age_days": entry.get("newest_age_days"),
+                "source_role": entry.get("source_role"),
                 "alerts": [
                     alert.get("kind")
                     for alert in entry.get("alerts") or []

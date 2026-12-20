@@ -1725,6 +1725,12 @@ DC_NS = "http://purl.org/dc/elements/1.1/"
 #                   instead of mistaking the excerpt for a cached body.
 BODY_CACHE_NS = "https://ibaciu6.github.io/rss-generator/ns/body-cache"
 BODY_CACHE_TAG = f"{{{BODY_CACHE_NS}}}body"
+# Channel stamp naming the source that served a mirror (primary/backup)
+# feed this run: <rssgen:source site="..." role="primary|backup"
+# primary="..." backup="..."/>. feed-stats reads it back so the health
+# summary can show failovers; readers ignore the unknown element, the
+# same bargain as the body-cache stamp.
+SOURCE_TAG = f"{{{BODY_CACHE_NS}}}source"
 # A cached body is refreshed after a week even when the source excerpt,
 # title and date are unchanged, so edits deep in an article (which never
 # touch the excerpt) still land eventually.
@@ -2374,6 +2380,7 @@ def generate_rss(
     body_mode: str | None = None,
     poster_width: int = POSTER_IMG_WIDTH,
     first_seen: FirstSeenStore | None = None,
+    source_marker: dict[str, str] | None = None,
 ) -> None:
     """
     Generate RSS 2.0 feed into `feeds/`.
@@ -2639,6 +2646,7 @@ def generate_rss(
         authors=authors,
         thumbnails=thumbnails,
         body_stamps=body_stamps,
+        source_marker=source_marker,
     )
     if own_store:
         # Best-effort: a store write failure must not fail a feed that
@@ -2693,6 +2701,7 @@ def _write_feed(
     authors: dict[str, str] | None = None,
     thumbnails: dict[str, str] | None = None,
     body_stamps: dict[str, dict[str, str]] | None = None,
+    source_marker: dict[str, str] | None = None,
 ) -> None:
     # Build beside the target, never on top of it: if the generated document
     # does not parse, the previous feed stays published (keep-last-good) and
@@ -2714,6 +2723,7 @@ def _write_feed(
             authors=authors,
             thumbnails=thumbnails,
             body_stamps=body_stamps,
+            source_marker=source_marker,
         )
         error = feed_xml_error(tmp_path)
         if error is not None:
@@ -2747,6 +2757,7 @@ def _decorate_rss_file(
     authors: dict[str, str] | None = None,
     thumbnails: dict[str, str] | None = None,
     body_stamps: dict[str, dict[str, str]] | None = None,
+    source_marker: dict[str, str] | None = None,
 ) -> None:
     tree = ET.parse(output_path)
     root = tree.getroot()
@@ -2769,6 +2780,14 @@ def _decorate_rss_file(
     )
 
     _ensure_hub_link(channel)
+    if source_marker:
+        element = channel.find(SOURCE_TAG)
+        if element is None:
+            element = ET.SubElement(channel, SOURCE_TAG)
+        element.attrib.clear()
+        element.attrib.update(
+            {k: strip_xml_illegal_chars(v) for k, v in source_marker.items()}
+        )
 
     for item in channel.findall("item"):
         finalise_item(item)
