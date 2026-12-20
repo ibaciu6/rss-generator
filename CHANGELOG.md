@@ -1,3 +1,35 @@
+# [2026-12-20] - Feed-items audit Batch B (boilerplate)
+
+- **Syndication footers and head junk are stripped** (audit #4, 156
+  items with a footer pattern). A generic `boilerplate` removal module
+  is wired to every article feed: WordPress "The post … appeared first
+  on X." plus its thank-you-reader sentence (ghacks/manafu/snoop, the
+  Romanian "Articolul … a apărut pe …" on nwradu; a real sentence
+  sharing the paragraph is kept and only the footer cut), Medium's
+  "…was originally published in … on Medium" (doublepulsar),
+  Schneier's "Posted on … • N Comments" tail, SecurityAffairs'
+  "Follow me on Twitter" signature block, APADOR-CH's "Etichete:" tag
+  list, buletin's "CITEȘTE ȘI" related links (link-dominant only, so
+  prose starting "Citește și …" survives), b365's "Te-ar mai putea
+  interesa și:" list, computerblog's trailing "Galerie foto" label
+  (the photos stay), TorrentFreak's "From: TF, for the latest news…",
+  and head junk: "Data publicării …" (ministerul), photo-caption
+  first lines (buletin/pressone), and a caption duplicated verbatim
+  as the first two blocks. Patterns are anchored to whole leaf blocks
+  and position-guarded (head patterns among the first blocks, footers
+  among the last), so prose quoting the same words mid-article is
+  untouched, and a clean body passes byte for byte.
+- **Per-feed trims** for the site-shaped remainder: `article-head`
+  (pressone caption + `<h1>` title + author/section/date cluster,
+  schneier title `<h2>`; a short intro sentence after the heading is
+  kept), `byline-head` (digital-citizen author/date/category/Rating
+  header), `course-promo` (hackingpassion pitch + join link + motto,
+  "Sources:" kept), `product-promo` (malwarebytes CTA card, removed
+  whole via a size-capped climb), `podcast-promo` (recorder podcast
+  description), `newsletter-tail` (buletin newsletter card incl. its
+  Substack embed). Measured on the published corpus: 216/501 article
+  items cleaned, idempotent on every item. GUIDs untouched.
+
 # [2026-12-19] - Feed-items audit Batch Q (quick wins)
 
 - **Article titles no longer gain a `(year)` suffix.** The fix stage's

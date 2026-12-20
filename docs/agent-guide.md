@@ -1409,6 +1409,10 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   | `gnews-banner` | "Add us as a source in Google News" CTA |
   | `svg-sprites` | inline `<svg>` referencing theme sprite paths |
   | `subscribe-forms` | newsletter signups, search boxes, any `<form>` |
+  | `boilerplate` | syndication footers + head junk, whole-block anchored (WP appeared-first, Medium, Posted/Comments, follow-me, Etichete, CITEȘTE ȘI, related list, From: TF, Galerie foto label, Data publicării/caption head lines); wired to every article feed |
+  | `article-head` | caption + title heading + author/section/date cluster (pressone, schneier) |
+  | `byline-head` | author/date/category/Rating header lines (digital-citizen) |
+  | `course-promo` / `product-promo` / `podcast-promo` / `newsletter-tail` | per-feed promo cards (hackingpassion / malwarebytes / recorder / buletin) |
 
   Two rules learned the hard way, both about *where* something is removed:
 
