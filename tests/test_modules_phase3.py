@@ -31,8 +31,8 @@ from scripts.enrichers.ad_remover import extract_main_content
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 SSR_SITES = {
-    "fsonline-episoade", "fsonline-film",
-    "filmehd-cc-filme", "filmehd-cc-seriale",
+    "fsonline-episodes", "fsonline-movies",
+    "filmehd-movies", "filmehd-episodes",
     "serialeonline-movies", "serialeonline-episodes",
     "hydrahd-movies",
 }

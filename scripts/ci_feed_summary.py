@@ -59,7 +59,11 @@ DEFAULT_STALE_DAYS = 14
 _MAX_LISTED = 25
 # Quality-alert kinds that never open the issue on their own. Everything
 # else (body-collapse, author/img drop/loss, stale-critical) does.
-SUMMARY_ONLY_ALERT_KINDS = frozenset({"stale", "omission-risk"})
+# "failover" is summary-only too: a mirror feed served by its backup
+# is the failover working, visible in the summary without opening an
+# issue every hour the primary is down. Both sources failing lands in
+# failed_feeds and does open it.
+SUMMARY_ONLY_ALERT_KINDS = frozenset({"stale", "omission-risk", "failover"})
 
 
 @dataclass
@@ -388,6 +392,15 @@ def render_health_markdown(health: FeedHealth, *, heading: str) -> str:
             "### Quality regressions (vs previous run)",
             *_bullets(
                 [f"{a['file']}: {a.get('kind')} -- {a.get('detail')}" for a in regressions]
+            ),
+            "",
+        ]
+    failovers = [a for a in health.quality_alerts if a.get("kind") == "failover"]
+    if failovers:
+        lines += [
+            "### Mirror failovers (summary only, no issue)",
+            *_bullets(
+                [f"{a['file']}: {a.get('detail')}" for a in failovers]
             ),
             "",
         ]

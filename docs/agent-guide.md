@@ -516,6 +516,48 @@ listed at all. Nothing generates one now.
 
 ---
 
+### 5.10 Mirror failover (`backup_site`)
+
+Two catalogs are published by two hosts each (feed-items audit
+2026-12-19 #6): filmehd.cc ≡ serialeonline.live and fsonline.app ≡
+seriale-online.net, movies and episodes. Each pair is **one feed**
+(`filmehd-movies`, `filmehd-episodes`, `fsonline-movies`,
+`fsonline-episodes`): the primary entry carries
+`backup_site: <name>`, the backup entry stays in config
+`enabled: false` (invariant 7 removes its old feed file via the
+orphan sweep) and is fetched only when the primary degrades.
+`load_config` enforces the pairing: backup exists, is disabled, has
+no backup of its own, is claimed by one primary, and matches
+kind/category.
+
+Degraded means: extraction failed, zero usable items, below
+`min_items`, newest dated item past the stale threshold, or **frozen**
+— every item identity already in the published feed and its newest
+item 7+ days old (`FAILOVER_FROZEN_DAYS`; streaming listings are
+dateless, so frozen is otherwise invisible). A frozen primary's
+backup is adopted only if it has newer items; a backup failure there
+keeps the primary. Any other degradation serves the backup's items
+under the primary's title/feed file/profile, with item links (and the
+channel link) pointing at the backup. Both failing returns the
+combined failure, so keep-last-good / source-gone classification and
+the retry pass work unchanged; both stale drops the feed as stale.
+
+Item GUIDs on mirror feeds are **identity GUIDs**
+(`core/item_identity.py`): normalised title+year for movies (title
+year first, slug year fallback), series+season/episode for episodes,
+namespaced by the primary site name — never the source URL, so a
+failover does not reappear unread in Inoreader. Renaming a primary
+site or feed file reshuffles GUIDs/marks once (reader `FEED_ALIASES`
+carries the file rename; the 2026-12-20 collapse reshuffled the four
+catalogs once and subscriptions move via the OPML).
+
+Generation stamps `<rssgen:source site role primary backup/>` on the
+channel; `feed-stats.json` publishes `source_site`/`source_role`/
+`failover` per feed (`"n/a"`/`false` elsewhere) and a summary-only
+`failover` alert, which the health summary lists under "Mirror
+failovers" without opening the issue — both sources failing is what
+opens it, via `failed_feeds.txt`.
+
 ## 6. Stage 2 — Enrichment
 
 `scripts/enrich_feeds.py` is the orchestrator. It loads `sites.yaml`, resolves
@@ -2361,6 +2403,15 @@ These are the things that will silently corrupt output if you get them wrong.
     the health summary runs after the previous copy is overwritten; stats
     older than three hours are ignored there so a skipped enrich cannot
     reopen the health issue with last run's regressions.
+
+43. **Mirror feeds publish once, from the primary, until it degrades**
+    (§5.10). Never enable a `backup_site` entry to "check it still
+    works" — that republishes the duplicate feed the pairing removed
+    and its old file returns to the OPML. To probe a backup, generate
+    the primary with the primary host unreachable, or read
+    `source_site` in `feed-stats.json` after a failover. Identity
+    GUIDs are load-bearing: deriving them from the link again would
+    make every failover reappear unread.
 
 ---
 

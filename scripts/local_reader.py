@@ -1201,6 +1201,17 @@ function itemKey(feedFile, it) { return guidKey(feedFile, it.guid || it.link || 
    update; their marks are ours to keep). */
 const FEED_ALIASES = {
   'reddit-scenereleases.xml': 'predb-releases.xml',
+  // Mirror failover (2026-12-20): each duplicate pair collapsed to one
+  // feed; both old files migrate their marks to it. Item GUIDs also
+  // changed to identity GUIDs, so existing items still reshuffle once.
+  'filmehd-cc-filme.xml': 'filmehd-movies.xml',
+  'serialeonline-movies.xml': 'filmehd-movies.xml',
+  'filmehd-cc-seriale.xml': 'filmehd-episodes.xml',
+  'serialeonline-episodes.xml': 'filmehd-episodes.xml',
+  'fsonline-film.xml': 'fsonline-movies.xml',
+  'seriale-online-movies.xml': 'fsonline-movies.xml',
+  'fsonline-episoade.xml': 'fsonline-episodes.xml',
+  'seriale-online-episodes.xml': 'fsonline-episodes.xml',
 };
 function aliasFeedFile(file) { return FEED_ALIASES[file] || file; }
 function aliasKey(k) {

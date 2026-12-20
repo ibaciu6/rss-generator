@@ -16,6 +16,7 @@ import anyio
 from core.config import Config, SiteConfig, effective_body_mode
 from core.feed import generate_rss
 from core.first_seen import FirstSeenStore
+from core.item_identity import identity_guid
 from core.logging_utils import get_logger
 from scraper.fetcher import Fetcher
 from scraper.parser import ParsedItem, Parser
@@ -79,6 +80,23 @@ RETRY_PASS_DELAY_SECONDS = 45
 # is worth dropping. A threshold tuned to the news sites punishes the small blogs.
 STALE_FEED_MAX_AGE_DAYS = 90
 
+# A mirror primary whose listing has not gained a single new item in
+# this long is treated as frozen and its backup is consulted (adopted
+# only if it has newer items). Streaming catalogs add titles daily, so
+# a week of nothing is a stuck listing, not a quiet catalog; shorter
+# would spend backup fetches (one backup is Playwright-only) on normal
+# slow days.
+FAILOVER_FROZEN_DAYS = 7
+
+
+class _StaleSource(Exception):
+    """The source answered, but its newest item is past the stale limit.
+
+    Distinct from a failure: for a plain feed it drops the feed, for a
+    mirror feed it fails over, and only when both mirrors are stale
+    does the feed drop.
+    """
+
 
 @dataclass(frozen=True)
 class SiteResult:
@@ -93,6 +111,10 @@ class SiteResult:
     site: str
     kind: str  # "ok" | "failed" | "stale"
     detail: str = ""
+    # Mirror feeds: which configured source served the feed, and
+    # whether that was the backup (a failover event for the summary).
+    source: str = ""
+    failover: bool = False
 
 
 # Failure signatures that mean "come back next run", as opposed to "this source
@@ -368,118 +390,393 @@ class GenerationEngine:
     async def _process_site(
         self, site: SiteConfig, fetcher: Fetcher
     ) -> SiteResult:
-        """Generate one site's feed.
+        """Generate one site's feed, failing over to its mirror if set.
 
         The caller owns the outcome: a failure here is not yet final, because
         ``run()`` retries failed sites once more before anything is removed.
+
+        Mirror failover (``backup_site`` in config): the primary is the
+        only active source. The backup -- a disabled config entry
+        publishing the same catalog -- is fetched only when the primary
+        is degraded, meaning any of:
+
+        - extraction failed (fetch error, bot wall, unparseable page),
+        - it produced no usable items, or fewer than ``min_items``,
+        - its newest dated item is past the stale threshold, or
+        - it is frozen: every item identity is already in the
+          previously published feed and that feed's newest item is
+          more than ``FAILOVER_FROZEN_DAYS`` old. Streaming listings
+          carry no dates, so a frozen listing is otherwise
+          indistinguishable from a quiet day; the backup is consulted
+          only then, and only adopted if it actually has newer items.
+
+        Items from either source carry identity GUIDs
+        (core/item_identity.py), so the same title/episode does not
+        reappear unread when the serving source flips. If both sources
+        fail, the combined failure is returned and ``run()`` applies
+        the usual keep-last-good / source-gone classification.
         """
         logger.info("site.start", site=site.name, url=site.url, method=site.method)
+        backup = self._backup_site(site)
+        namespace = site.name if backup is not None else None
         try:
-            items = await self._extract_items(site, fetcher)
-            items = self._drop_future_items(items, site)
-            items = self._deduplicate_items(items)
-            # Filter BEFORE truncating: filtered items used to occupy
-            # max_items slots (and detail fetches) and then vanish,
-            # shrinking the published feed below the cap for no reason.
-            items = self._filter_items(items, site)
-            if site.dedupe_variants:
-                before = len(items)
-                items = self._parser.dedupe_release_variants(items, site.name)
-                if len(items) < before:
-                    logger.info(
-                        "item.deduped_variants",
-                        site=site.name,
-                        dropped=before - len(items),
-                        kept=len(items),
+            try:
+                items = await self._collect_items(
+                    site, fetcher, identity_namespace=namespace
+                )
+            except _StaleSource as stale:
+                if backup is None:
+                    return SiteResult(
+                        site=site.name, kind="stale", detail=str(stale)
                     )
-            if not (site.detail_title_selector or site.detail_description_selector):
-                # No detail pass will fill these in; they cannot publish.
-                items = [item for item in items if item.title and item.link]
-            if site.max_items:
-                items = items[: site.max_items]
-
-            if site.detail_title_selector or site.detail_description_selector:
-                items = await self._enrich_items(site, items, fetcher)
-                # Detail titles can newly match a filter; re-check.
-                items = self._filter_items(items, site)
-
-            items = [item for item in items if item.title and item.link]
-            if not items:
-                raise ValueError("No items parsed from validated content")
-            if site.min_items and len(items) < site.min_items:
-                # A challenge page or a half-hydrated Next.js shell renders one
-                # card instead of the listing. Publishing that would replace a
-                # healthy feed with a single junk item; failing keeps the last
-                # good copy (transient failures never drop a feed).
-                raise ValueError(
-                    f"Only {len(items)} items parsed; {site.min_items} required"
+                return await self._failover(
+                    site, backup, fetcher,
+                    primary_error=str(stale), primary_stale=True,
+                )
+            except Exception as exc:
+                if backup is None:
+                    raise
+                return await self._failover(
+                    site, backup, fetcher,
+                    primary_error=str(exc), primary_stale=False,
                 )
 
-            age = self._staleness_days(items)
-            if age is not None and age > STALE_FEED_MAX_AGE_DAYS:
-                newest = max(
-                    i.pub_date for i in items if i.pub_date  # type: ignore[type-var]
+            if backup is not None and self._is_frozen(site, items):
+                adopted = await self._adopt_backup_if_newer(
+                    site, backup, fetcher, primary_items=items
                 )
-                logger.info(
-                    "site.feed_stale",
-                    site=site.name,
-                    age_days=age,
-                    newest=newest.date().isoformat(),
-                    threshold_days=STALE_FEED_MAX_AGE_DAYS,
-                )
-                return SiteResult(
-                    site=site.name,
-                    kind="stale",
-                    detail=(
-                        f"Newest item is {age} days old "
-                        f"({newest.date().isoformat()}); threshold is "
-                        f"{STALE_FEED_MAX_AGE_DAYS} days"
-                    ),
-                )
-
-            output_path = self._feeds_dir / site.feed_file
-            generate_rss(
-                items,
-                site_name=self._site_title(site),
-                site_url=site.url,
-                source_url=site.source_link(),
-                category=site.category,
-                output_path=output_path,
-                content_modules=site.profile.content_modules,
-                language=site.language,
-                # Streaming/torrent items are dated by release/air date or
-                # not at all; pubDate must mean "appeared in this feed".
-                pub_date_policy=(
-                    "first-seen" if site.profile.first_seen_pubdate else "source"
-                ),
-                poster_width=site.profile.poster_width,
-                # Article feeds carry the previous enriched body forward
-                # (body cache); streaming bodies are rebuilt by the TMDb
-                # enricher's own idempotency guards and must not freeze.
-                # Generation and enrichment must agree on the mode:
-                # with a proxy configured, excerpt flips to article in
-                # both, so stamps/carried bodies exist and enrichment
-                # fetches only new items instead of all of them.
-                body_mode=(
-                    effective_body_mode(
-                        site.profile.body,
-                        proxy_configured=bool(
-                            os.environ.get("RSS_GENERATOR_PROXY_URL", "").strip()
-                        ),
-                    )
-                    if site.profile.enrich_mode == "article"
-                    else None
-                ),
-                first_seen=self._first_seen,
+                if adopted is not None:
+                    return adopted
+            return self._write_site_feed(
+                site, items, source=site, backup=backup
             )
-            self._remove_legacy_sidecar_outputs(output_path)
-            logger.info("site.done", site=site.name, items=len(items))
-            return SiteResult(site=site.name, kind="ok")
         except Exception as exc:
             logger.warning(
                 "site.attempt_failed", site=site.name, error=str(exc)[:200]
             )
             return SiteResult(site=site.name, kind="failed", detail=str(exc))
+
+    def _backup_site(self, site: SiteConfig) -> SiteConfig | None:
+        if not site.backup_site:
+            return None
+        for candidate in self._config.sites:
+            if candidate.name == site.backup_site:
+                return candidate
+        # load_config validates the pairing; a hand-built Config that
+        # skips it gets a loud failure, not a silently unmirrored feed.
+        raise ValueError(
+            f"{site.name}: backup_site {site.backup_site!r} is not configured"
+        )
+
+    async def _failover(
+        self,
+        site: SiteConfig,
+        backup: SiteConfig,
+        fetcher: Fetcher,
+        *,
+        primary_error: str,
+        primary_stale: bool,
+    ) -> SiteResult:
+        """Serve ``site``'s feed from its backup mirror."""
+        logger.warning(
+            "site.failover",
+            site=site.name,
+            primary=site.name,
+            backup=backup.name,
+            reason=primary_error[:200],
+        )
+        try:
+            items = await self._collect_items(
+                backup, fetcher, identity_namespace=site.name
+            )
+        except _StaleSource as stale:
+            if primary_stale:
+                # Both mirrors answered and both are quiet: the catalog
+                # is dead, which is the stale outcome, not a failure.
+                return SiteResult(
+                    site=site.name,
+                    kind="stale",
+                    detail=(
+                        f"primary {site.name}: {primary_error}; "
+                        f"backup {backup.name}: {stale}"
+                    ),
+                )
+            raise RuntimeError(
+                f"primary {site.name} failed: {primary_error}; "
+                f"backup {backup.name} is stale: {stale}"
+            ) from stale
+        except Exception as exc:
+            raise RuntimeError(
+                f"primary {site.name} failed: {primary_error}; "
+                f"backup {backup.name} failed: {exc}"
+            ) from exc
+        return self._write_site_feed(site, items, source=backup, backup=backup)
+
+    async def _adopt_backup_if_newer(
+        self,
+        site: SiteConfig,
+        backup: SiteConfig,
+        fetcher: Fetcher,
+        *,
+        primary_items: list[ParsedItem],
+    ) -> SiteResult | None:
+        """Frozen primary: adopt the backup only if it has new items.
+
+        Returns ``None`` to keep the primary's (usable, merely frozen)
+        listing -- including when the backup fails, because a frozen
+        feed beats failing a feed that did generate.
+        """
+        previous_guids, _ = self._previous_feed_state(site)
+        try:
+            items = await self._collect_items(
+                backup, fetcher, identity_namespace=site.name
+            )
+        except Exception as exc:
+            logger.warning(
+                "site.failover_check_failed",
+                site=site.name,
+                backup=backup.name,
+                error=str(exc)[:200],
+            )
+            return None
+        if not any(item.guid not in previous_guids for item in items):
+            logger.info(
+                "site.failover_checked",
+                site=site.name,
+                backup=backup.name,
+                detail="backup has no newer items; keeping primary",
+            )
+            return None
+        logger.warning(
+            "site.failover",
+            site=site.name,
+            primary=site.name,
+            backup=backup.name,
+            reason=(
+                f"primary frozen: no new items in "
+                f"{FAILOVER_FROZEN_DAYS}+ days, backup has newer items"
+            ),
+        )
+        return self._write_site_feed(site, items, source=backup, backup=backup)
+
+    def _is_frozen(self, site: SiteConfig, items: list[ParsedItem]) -> bool:
+        """Primary listing unchanged for ``FAILOVER_FROZEN_DAYS``+.
+
+        Judged against the previously published feed: every current
+        identity already there, and its newest pubDate (a first-seen
+        stamp for streaming feeds) older than the threshold. No
+        previous feed, or no dates in it, means no evidence -- not
+        frozen.
+        """
+        previous_guids, newest = self._previous_feed_state(site)
+        if not previous_guids or newest is None:
+            return False
+        if any(item.guid not in previous_guids for item in items):
+            return False
+        return (datetime.now(UTC) - newest).days >= FAILOVER_FROZEN_DAYS
+
+    def _previous_feed_state(
+        self, site: SiteConfig
+    ) -> tuple[set[str], datetime | None]:
+        """(item GUIDs, newest pubDate) of the published feed file."""
+        rss_path = self._feeds_dir / site.feed_file
+        try:
+            root = ET.parse(rss_path).getroot()
+        except (OSError, ET.ParseError):
+            return set(), None
+        channel = root.find("channel")
+        if channel is None:
+            return set(), None
+        guids: set[str] = set()
+        dates: list[datetime] = []
+        for item in channel.findall("item"):
+            guid = (item.findtext("guid") or "").strip()
+            if guid:
+                guids.add(guid)
+            raw = item.findtext("pubDate")
+            if raw:
+                try:
+                    parsed = parsedate_to_datetime(raw.strip())
+                except (TypeError, ValueError):
+                    continue
+                if parsed is not None:
+                    dates.append(
+                        parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+                    )
+        return guids, (max(dates) if dates else None)
+
+    async def _collect_items(
+        self,
+        site: SiteConfig,
+        fetcher: Fetcher,
+        *,
+        identity_namespace: str | None = None,
+    ) -> list[ParsedItem]:
+        """Extract and vet one source's items; raise on any degradation.
+
+        ``identity_namespace`` (the primary site's name, for mirror
+        feeds) stamps identity GUIDs and dedupes by them, so the same
+        title listed twice by one mirror -- or served by either
+        mirror -- is one item.
+        """
+        items = await self._extract_items(site, fetcher)
+        items = self._drop_future_items(items, site)
+        items = self._deduplicate_items(items)
+        # Filter BEFORE truncating: filtered items used to occupy
+        # max_items slots (and detail fetches) and then vanish,
+        # shrinking the published feed below the cap for no reason.
+        items = self._filter_items(items, site)
+        if site.dedupe_variants:
+            before = len(items)
+            items = self._parser.dedupe_release_variants(items, site.name)
+            if len(items) < before:
+                logger.info(
+                    "item.deduped_variants",
+                    site=site.name,
+                    dropped=before - len(items),
+                    kept=len(items),
+                )
+        if not (site.detail_title_selector or site.detail_description_selector):
+            # No detail pass will fill these in; they cannot publish.
+            items = [item for item in items if item.title and item.link]
+        if identity_namespace:
+            items = self._apply_identity_guids(items, site, identity_namespace)
+        if site.max_items:
+            items = items[: site.max_items]
+
+        if site.detail_title_selector or site.detail_description_selector:
+            items = await self._enrich_items(site, items, fetcher)
+            # Detail titles can newly match a filter; re-check.
+            items = self._filter_items(items, site)
+
+        items = [item for item in items if item.title and item.link]
+        if identity_namespace:
+            # Detail pages may have rewritten titles; identity follows
+            # the final title, deduped again.
+            items = self._apply_identity_guids(items, site, identity_namespace)
+        if not items:
+            raise ValueError("No items parsed from validated content")
+        if site.min_items and len(items) < site.min_items:
+            # A challenge page or a half-hydrated Next.js shell renders one
+            # card instead of the listing. Publishing that would replace a
+            # healthy feed with a single junk item; failing keeps the last
+            # good copy (transient failures never drop a feed) -- or, for
+            # a mirror feed, fails over to the backup.
+            raise ValueError(
+                f"Only {len(items)} items parsed; {site.min_items} required"
+            )
+
+        age = self._staleness_days(items)
+        if age is not None and age > STALE_FEED_MAX_AGE_DAYS:
+            newest = max(
+                i.pub_date for i in items if i.pub_date  # type: ignore[type-var]
+            )
+            logger.info(
+                "site.feed_stale",
+                site=site.name,
+                age_days=age,
+                newest=newest.date().isoformat(),
+                threshold_days=STALE_FEED_MAX_AGE_DAYS,
+            )
+            raise _StaleSource(
+                f"Newest item is {age} days old "
+                f"({newest.date().isoformat()}); threshold is "
+                f"{STALE_FEED_MAX_AGE_DAYS} days"
+            )
+        return items
+
+    @staticmethod
+    def _apply_identity_guids(
+        items: list[ParsedItem], site: SiteConfig, namespace: str
+    ) -> list[ParsedItem]:
+        seen: set[str] = set()
+        kept: list[ParsedItem] = []
+        for item in items:
+            item.guid = identity_guid(
+                namespace=namespace,
+                kind=site.resolved_kind,
+                title=item.title,
+                link=item.link,
+            )
+            if item.guid in seen:
+                continue
+            seen.add(item.guid)
+            kept.append(item)
+        return kept
+
+    def _write_site_feed(
+        self,
+        site: SiteConfig,
+        items: list[ParsedItem],
+        *,
+        source: SiteConfig,
+        backup: SiteConfig | None,
+    ) -> SiteResult:
+        """Write ``site``'s feed from whichever source served it.
+
+        Identity (title, feed file, category, profile) is always the
+        primary's; item links and the channel link are the serving
+        source's, so a failover feed clicks through to the mirror
+        that actually has the title. The channel source marker lets
+        feed-stats/health name the serving source.
+        """
+        output_path = self._feeds_dir / site.feed_file
+        generate_rss(
+            items,
+            site_name=self._site_title(site),
+            site_url=source.url,
+            source_url=source.source_link(),
+            category=site.category,
+            output_path=output_path,
+            content_modules=site.profile.content_modules,
+            language=site.language,
+            # Streaming/torrent items are dated by release/air date or
+            # not at all; pubDate must mean "appeared in this feed".
+            pub_date_policy=(
+                "first-seen" if site.profile.first_seen_pubdate else "source"
+            ),
+            poster_width=site.profile.poster_width,
+            # Article feeds carry the previous enriched body forward
+            # (body cache); streaming bodies are rebuilt by the TMDb
+            # enricher's own idempotency guards and must not freeze.
+            # Generation and enrichment must agree on the mode:
+            # with a proxy configured, excerpt flips to article in
+            # both, so stamps/carried bodies exist and enrichment
+            # fetches only new items instead of all of them.
+            body_mode=(
+                effective_body_mode(
+                    site.profile.body,
+                    proxy_configured=bool(
+                        os.environ.get("RSS_GENERATOR_PROXY_URL", "").strip()
+                    ),
+                )
+                if site.profile.enrich_mode == "article"
+                else None
+            ),
+            first_seen=self._first_seen,
+            source_marker=(
+                {
+                    "site": source.name,
+                    "role": "backup" if source is backup else "primary",
+                    "primary": site.name,
+                    "backup": backup.name,
+                }
+                if backup is not None
+                else None
+            ),
+        )
+        self._remove_legacy_sidecar_outputs(output_path)
+        failover = backup is not None and source is backup
+        logger.info(
+            "site.done",
+            site=site.name,
+            items=len(items),
+            source=source.name,
+            failover=failover,
+        )
+        return SiteResult(
+            site=site.name, kind="ok", source=source.name, failover=failover
+        )
 
     def _published_age_days(self, site: SiteConfig) -> int | None:
         """Age of the newest item in the feed file we already published.
@@ -1048,6 +1345,11 @@ class GenerationEngine:
         kept_previous = []
         dropped_stale = []
         failed_gone = []
+        failovers = [
+            f"{s.name}<-{by_name[s.name].source}"
+            for s in enabled_sites
+            if by_name.get(s.name) is not None and by_name[s.name].failover
+        ]
         for site in enabled_sites:
             result = by_name.get(site.name)
             if result is None or result.kind == "ok":
@@ -1065,7 +1367,8 @@ class GenerationEngine:
 
         summary = (
             f"Scraped {generated}/{total} feeds (kept_previous={len(kept_previous)}, "
-            f"dropped_stale={len(dropped_stale)}, source_gone={len(failed_gone)})"
+            f"dropped_stale={len(dropped_stale)}, source_gone={len(failed_gone)}, "
+            f"failovers={len(failovers)})"
         )
         print(summary)
         logger.info(
@@ -1075,7 +1378,10 @@ class GenerationEngine:
             kept_previous=len(kept_previous),
             dropped_stale=len(dropped_stale),
             source_gone=len(failed_gone),
+            failovers=len(failovers),
         )
+        if failovers:
+            logger.info("engine.summary.failovers", sites=sorted(failovers))
         if kept_previous:
             logger.info("engine.summary.kept_previous", sites=sorted(kept_previous))
         if dropped_stale:
