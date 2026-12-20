@@ -1,3 +1,26 @@
+# [2026-12-20] - Mirror-feed failover
+
+- **Duplicate catalogs collapsed to one feed each** (audit #6):
+  filmehd ≡ serialeonline and fsonline ≡ seriale-online (movies +
+  episodes) are now `filmehd-movies`, `filmehd-episodes`,
+  `fsonline-movies`, `fsonline-episodes` — 53 enabled feeds. The
+  primary is the only active source; the mirror stays in config as a
+  disabled `backup_site`, fetched automatically when the primary
+  fails, returns nothing usable, drops below `min_items`, goes stale,
+  or is frozen (no new items in 7+ days and the backup has newer).
+  Both failing keeps the last good feed.
+- **Identity GUIDs** on those feeds (normalised title+year /
+  series+season-episode, never the source URL), so a failover does
+  not reappear unread in Inoreader. One-time cost: the four catalogs
+  reshuffle once and subscriptions move via the updated OPML; the
+  reader migrates marks from all eight old feed files
+  (`FEED_ALIASES`), and the orphan sweep removes the old files.
+- **Failovers are visible**: generation stamps the serving source on
+  the channel, `feed-stats.json` publishes
+  `source_site`/`source_role`/`failover`, and the health summary
+  lists mirror failovers (summary-only; both sources failing still
+  opens the health issue).
+
 # [2026-12-20] - Feed-items audit Batch M (medium)
 
 - **The Register reads as paragraphs** (audit #3). Its syndicated body

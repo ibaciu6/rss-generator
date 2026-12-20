@@ -1,5 +1,12 @@
 sites:
+  # Mirror pair (2026-12-20): seriale-online.net and fsonline.app
+  # publish the same catalog (audit: 21-23 identical items). fsonline
+  # is the active primary (SSR over plain http); this entry is its
+  # disabled backup, fetched only when the primary degrades -- see
+  # `backup_site` on fsonline-episodes / fsonline-movies. Its old
+  # feed file is removed by the publish orphan sweep.
   seriale-online-episodes:
+    enabled: false
     display_name: Seriale-Online.net Episodes
     url: https://seriale-online.net/episoade/
     method: playwright
@@ -19,8 +26,12 @@ sites:
     feed_file: seriale-online-episodes.xml
     kind: series
     category: episodes
+    # Match the primary's window so a failover feed is the same size.
+    max_items: 24
+    min_items: 10
     language: ro
   seriale-online-movies:
+    enabled: false
     display_name: Seriale-Online.net
     url: https://seriale-online.net/filme/
     method: playwright
@@ -38,9 +49,12 @@ sites:
     feed_file: seriale-online-movies.xml
     kind: movie
     category: movies
+    max_items: 24
+    min_items: 10
     language: ro
-  fsonline-episoade:
-    display_name: Fsonline episodes
+  fsonline-episodes:
+    display_name: FSOnline Episodes
+    backup_site: seriale-online-episodes
     url: https://www3.fsonline.app/episoade/
     # SSR listing (measured 2026-12-19): complete listing HTML on a
     # plain GET, parsed equivalent to the browser DOM. http first;
@@ -67,7 +81,7 @@ sites:
       '<br><a href="https://www.imdb.com/find?q=', encode-for-uri(normalize-space(substring-before(normalize-space(.//h3[contains(@class,'ep-title')]/text()),
       ' Sezonul '))), '&s=tt&ttype=tv" target="_blank" rel="noopener noreferrer"><b
       style="color:#6600cc;">IMDb</b></a>')
-    feed_file: fsonline-episoade.xml
+    feed_file: fsonline-episodes.xml
     kind: series
     category: episodes
     max_items: 24
@@ -75,8 +89,9 @@ sites:
     # through to fallbacks instead of publishing a stub.
     min_items: 10
     language: ro
-  fsonline-film:
-    display_name: FSOnline
+  fsonline-movies:
+    display_name: FSOnline Movies
+    backup_site: seriale-online-movies
     url: https://www3.fsonline.app/film/
     # SSR listing (measured 2026-12-19): complete listing HTML on a
     # plain GET, parsed equivalent to the browser DOM. http first;
@@ -99,7 +114,7 @@ sites:
       rel="noopener noreferrer"><b style="color:#6600cc;">Trailer</b></a>', '<br><a
       href="https://www.imdb.com/find?q=', encode-for-uri(normalize-space(.//div[contains(@class,'data')]//h3/text())),
       '&s=tt" target="_blank" rel="noopener noreferrer"><b style="color:#6600cc;">IMDb</b></a>')
-    feed_file: fsonline-film.xml
+    feed_file: fsonline-movies.xml
     kind: movie
     category: movies
     max_items: 24
@@ -107,8 +122,9 @@ sites:
     # through to fallbacks instead of publishing a stub.
     min_items: 10
     language: ro
-  filmehd-cc-filme:
-    display_name: FilmeHD.cc
+  filmehd-movies:
+    display_name: FilmeHD Movies
+    backup_site: serialeonline-movies
     url: https://filmehd.cc/filme/
     # SSR listing (measured 2026-12-19): complete listing HTML on a
     # plain GET, parsed equivalent to the browser DOM. http first;
@@ -141,7 +157,7 @@ sites:
       else concat(normalize-space(.//h3[contains(@class,'film-name')]/a/text()), '
       (', normalize-space(string((.//span[contains(@class,'fdi-item') and not(contains(@class,'fdi-duration'))])[1])),
       ')')), '&s=tt" target="_blank" rel="noopener noreferrer"><b style="color:#6600cc;">IMDb</b></a>')
-    feed_file: filmehd-cc-filme.xml
+    feed_file: filmehd-movies.xml
     kind: movie
     category: movies
     max_items: 24
@@ -149,8 +165,9 @@ sites:
     # through to fallbacks instead of publishing a stub.
     min_items: 10
     language: ro
-  filmehd-cc-seriale:
-    display_name: FilmeHD.cc Episodes
+  filmehd-episodes:
+    display_name: FilmeHD Episodes
+    backup_site: serialeonline-episodes
     url: https://filmehd.cc/seriale/
     # SSR listing (measured 2026-12-19): complete listing HTML on a
     # plain GET, parsed equivalent to the browser DOM. http first;
@@ -175,7 +192,7 @@ sites:
       rel="noopener noreferrer"><b style="color:#6600cc;">Trailer</b></a>', '<br><a
       href="https://www.imdb.com/find?q=', encode-for-uri(normalize-space(.//h3[contains(@class,'film-name')]/a/text())),
       '&s=tt&ttype=tv" target="_blank" rel="noopener noreferrer"><b style="color:#6600cc;">IMDb</b></a>')
-    feed_file: filmehd-cc-seriale.xml
+    feed_file: filmehd-episodes.xml
     kind: series
     category: episodes
     max_items: 24
@@ -183,7 +200,11 @@ sites:
     # through to fallbacks instead of publishing a stub.
     min_items: 10
     language: ro
+  # Mirror backup of filmehd-movies (same catalog, identical items);
+  # disabled, fetched only on primary degradation. See the
+  # seriale-online note above.
   serialeonline-movies:
+    enabled: false
     display_name: SerialeOnline.live
     url: https://serialeonline.live/filme/
     # SSR listing (measured 2026-12-19): complete listing HTML on a
@@ -226,6 +247,7 @@ sites:
     min_items: 10
     language: ro
   serialeonline-episodes:
+    enabled: false
     display_name: SerialeOnline.live Episodes
     url: https://serialeonline.live/seriale/
     # SSR listing (measured 2026-12-19): complete listing HTML on a

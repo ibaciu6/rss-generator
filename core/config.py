@@ -248,6 +248,15 @@ class SiteConfig:
     # a feed whose single item was "1 (2026)" linking to /movies/1. Failure is
     # treated as transient, so the last good copy is kept instead of this.
     min_items: int = 0
+    # Mirror failover: name of another configured site publishing the
+    # same catalog (filmehd == serialeonline, fsonline ==
+    # seriale-online). This site is the primary and the only one that
+    # publishes a feed; the backup entry must be `enabled: false` and
+    # is fetched only when the primary fails, returns nothing usable,
+    # or goes frozen (see GenerationEngine._process_site). Items get
+    # identity GUIDs (core/item_identity.py) so a failover does not
+    # reappear unread. load_config validates the pairing.
+    backup_site: str | None = None
 
     def source_link(self) -> str:
         """Home of the source site, for the OPML/index Source link and channel <link>.
@@ -356,6 +365,13 @@ class SiteConfig:
             raise ValueError(
                 f"{self.name}: body_cap_chars must be an integer >= 2000, "
                 f"got {self.body_cap_chars!r}"
+            )
+        if self.backup_site is not None and (
+            not isinstance(self.backup_site, str) or not self.backup_site.strip()
+        ):
+            raise ValueError(
+                f"{self.name}: backup_site must be a site name, "
+                f"got {self.backup_site!r}"
             )
         if self.min_items < 0:
             raise ValueError(f"{self.name}: min_items cannot be negative")
@@ -844,13 +860,65 @@ def load_config(path: Path) -> Config:
                 postprocess=_parse_postprocess(cfg.get("postprocess")),
                 keep_titles=cfg.get("keep_titles", False),
                 min_items=cfg.get("min_items", 0) or 0,
+                backup_site=cfg.get("backup_site"),
             )
         if site.feed_file in feed_files:
             raise ValueError(f"Duplicate feed_file in configuration: {site.feed_file}")
         feed_files.add(site.feed_file)
         sites.append(site)
 
+    _validate_backup_sites(sites)
     return Config(sites=sites)
+
+
+def _validate_backup_sites(sites: list[SiteConfig]) -> None:
+    """Mirror pairings must be unambiguous and publish exactly one feed.
+
+    A backup that is itself enabled would publish the duplicate feed
+    the pairing exists to remove; a chain (backup with its own
+    backup) or a shared backup would make "which source served this
+    feed" unanswerable in the stats. Kind/category must match: the
+    backup's items are written under the primary's profile, so a
+    mismatch would enrich episodes as movies.
+    """
+    by_name = {site.name: site for site in sites}
+    claimed: dict[str, str] = {}
+    for site in sites:
+        if not site.backup_site:
+            continue
+        if site.backup_site == site.name:
+            raise ValueError(f"{site.name}: backup_site cannot be itself")
+        backup = by_name.get(site.backup_site)
+        if backup is None:
+            raise ValueError(
+                f"{site.name}: backup_site {site.backup_site!r} is not a "
+                "configured site"
+            )
+        if backup.enabled:
+            raise ValueError(
+                f"{site.name}: backup_site {backup.name!r} must be "
+                "enabled: false (it publishes through this feed only)"
+            )
+        if backup.backup_site:
+            raise ValueError(
+                f"{site.name}: backup_site {backup.name!r} itself declares "
+                "a backup_site; chains are not supported"
+            )
+        if backup.name in claimed:
+            raise ValueError(
+                f"{site.name}: backup_site {backup.name!r} is already the "
+                f"backup of {claimed[backup.name]!r}"
+            )
+        claimed[backup.name] = site.name
+        if (backup.resolved_kind, backup.category) != (
+            site.resolved_kind,
+            site.category,
+        ):
+            raise ValueError(
+                f"{site.name}: backup_site {backup.name!r} kind/category "
+                f"({backup.resolved_kind}/{backup.category}) does not match "
+                f"the primary ({site.resolved_kind}/{site.category})"
+            )
 
 
 def resolve_feed_files(config: Config, wanted: Sequence[str] | None) -> tuple[set[str], list[str]]:
