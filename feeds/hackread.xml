@@ -8,60 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 16:53:36 +0000</lastBuildDate>
-    <pubDate>Tue, 22 Dec 2026 16:53:36 +0000</pubDate>
+    <lastBuildDate>Tue, 22 Dec 2026 22:03:56 +0000</lastBuildDate>
+    <pubDate>Tue, 22 Dec 2026 22:03:56 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Reflectiz Finds Payment Card Skimmer Hidden in ArrowPOS Code, Exposing 290 Restaurant Ordering Pages</title>
-      <link>https://hackread.com/reflectiz-finds-payment-card-skimmer-hidden-in-arrowpos-code-exposing-290-restaurant-ordering-pages/</link>
-      <description>Ramat Gan, Israel, December 21st, 2026, CyberNewswire Likely the same operator behind the UserWay widget incident, Reflectiz assesses Reflectiz, the Agentic Offensive Security Platform for Websites, today disclosed an active supply chain attack on ArrowPOS, an online ordering vendor for restaurant brands.</description>
-      <content:encoded>&lt;img alt="Reflectiz Finds Payment Card Skimmer Hidden in ArrowPOS Code, Exposing 290 Restaurant Ordering Pages poster" src="https://hackread.com/wp-content/uploads/2026/12/ArrowPOS_skimmer_banner_1797795812K8YEhmwkma.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;&lt;span&gt;&lt;strong&gt;Ramat Gan, Israel, December 21st, 2026, CyberNewswire&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Likely the same operator behind the &lt;/strong&gt;&lt;a href="https://www.reflectiz.com/blog/userway-widget-compromised-webrtc-skimmer/" rel="nofollow noopener noreferrer" target="_blank"&gt;&lt;strong&gt;UserWay widget incident&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;, Reflectiz assesses&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Reflectiz, the Agentic Offensive Security Platform for Websites, today disclosed an active supply chain attack on ArrowPOS, an online ordering vendor for restaurant brands. Attackers added a single 196-byte line to a shared JavaScript file. On cart pages, that line loads a payment card skimmer.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Key findings&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Attackers added a single line to app.js, a file served from the vendor’s CloudFront, and about 290 store ordering pages are affected. The line only runs on /cart pages, where it loads a skimmer from cuxjibcom, and a second-stage payload then runs at runtime via eval. As of the morning of December 20 (UTC), the file was still compromised.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Timeline&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Dec 7:&lt;/strong&gt; File infected; injection ran on all pages&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Dec 11:&lt;/strong&gt; ArrowPOS replaced it with a clean build&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Dec 16:&lt;/strong&gt; Injection returned, limited to cart pages&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Dec 20:&lt;/strong&gt; Still live, which suggests the attacker retains write access&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;Factors That Allowed the Attack to Go Undetected&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Others trust the file because of where it is hosted. The script comes from the vendor’s own domain, so allowlists and Content Security Policy (CSP) treat it as safe. Crawlers that load only the home page never reach the cart. Reflectiz monitors what vendor code does in the browser and flags behavior changes regardless of file origin.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Link to the UserWay incident&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Reflectiz assesses this is the same operator as the &lt;a href="https://www.reflectiz.com/blog/userway-widget-compromised-webrtc-skimmer/" rel="nofollow noopener noreferrer" target="_blank"&gt;UserWay widget incident&lt;/a&gt; reported on Dec 17. The skimmer code is near-identical, the two share internal code markers, and the command-and-control domain northbridgeads.com appears in the UserWay indicators. Reflectiz notes that shared code alone does not prove attribution, since kits get reused. UserWay reaches about 300,000 sites; ArrowPOS reaches about 290 ordering pages. Reflectiz has also documented &lt;a href="https://www.reflectiz.com/blog/webrtc-skimmer-github-jsdelivr/" rel="nofollow noopener noreferrer" target="_blank"&gt;WebRTC card skimmers&lt;/a&gt; disguised as common libraries and served from jsDelivr.&lt;/p&gt;
-&lt;p&gt;Reflectiz is also tracking a live skimmer on two US retail sites, which it assesses is the same attacker. The entry point is InsiderData360, a small marketing-analytics vendor that both sites load through Google Tag Manager. The same compromised script runs on at least 50 other sites, including eight small US community banks and credit unions. They are not on the attacker’s target list yet, so there is no evidence of data theft there, but the attacker can add them at any time.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Confirmed Findings, Assessments, and Unresolved Details&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Confirmed:&lt;/strong&gt; The injected line sits in the bundle and loads the skimmer on cart pages&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Assessed:&lt;/strong&gt; Same operator as UserWay&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Not established:&lt;/strong&gt; Whether card data was stolen, what the second stage collects, and how the attacker gained write access&lt;/li&gt;
-&lt;/ul&gt;
-&lt;blockquote&gt;&lt;p&gt;“Vendor-hosted scripts can change overnight, and a trusted domain says nothing about what the code does.” – &lt;strong&gt;Ysrael Gurt, CTO and Co-Founder, Reflectiz&lt;/strong&gt;&lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;What to do&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;ArrowPOS site owners:&lt;/strong&gt; Block the published IOCs at DNS and egress. Search the served app.js for “cuxjib.” Watch cart-page traffic for requests to cuxjib.com or WebRTC connections. Treat pages as exposed (all pages Dec 7 to 11, cart pages from Dec 16) and notify your payment processor and QSA.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Customers who ordered since Dec 7:&lt;/strong&gt; Check card statements and report unrecognized charges to your issuer.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Any site running third-party code:&lt;/strong&gt; Treat vendor-hosted files as changeable and monitor behavior. PCI DSS requirements 6.4.3 and 11.6.1 cover script inventory and detection of unauthorized script changes on payment pages.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Allowlists show where a script comes from. Reflectiz shows what it does. &lt;a href="https://www.reflectiz.com/security-free-trial/" rel="nofollow noopener noreferrer" target="_blank"&gt;Start a free security trial&lt;/a&gt; to see what your vendors’ scripts do on your payment pages.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;About Reflectiz&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Reflectiz is the Agentic Offensive Security Platform for websites. It finds exploitable risk in your third-party scripts and web exposure, and proves PCI DSS 6.4.3 and 11.6.1 compliance. Learn more at &lt;a href="https://www.reflectiz.com/" rel="nofollow noopener noreferrer" target="_blank"&gt;https://www.reflectiz.com&lt;/a&gt;. &lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Media contact:&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Einav Noy Haber&lt;/p&gt;
-&lt;p&gt;VP Marketing, Reflectiz&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://hackread.com/cdn-cgi/l/email-protection#296c4047485f0747695b4c4f454c4a5d4053074a4644" rel="nofollow noopener noreferrer" target="_blank"&gt;&lt;span data-cfemail="63260a0d02154d0d231106050f0600170a194d000c0e"&gt;[email protected]&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;h5 id="contact"&gt;Contact&lt;/h5&gt;
-&lt;p&gt;&lt;span&gt;&lt;strong&gt;Social Media Manager&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;Oran Frenkel&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;Reflectiz LTD&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a data-cfemail="a7c8d5c6c989c1e7d5c2c1cbc2c4d3cedd89c4c8ca" href="https://hackread.com/cdn-cgi/l/email-protection"&gt;[email protected]&lt;/a&gt;&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://hackread.com/reflectiz-finds-payment-card-skimmer-hidden-in-arrowpos-code-exposing-290-restaurant-ordering-pages/</guid>
-      <category>cyber</category>
-      <category>Press Release</category>
-      <category>breach</category>
-      <category>Breach and Attack</category>
-      <pubDate>Mon, 21 Dec 2026 14:40:50 +0000</pubDate>
-    <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/ArrowPOS_skimmer_banner_1797795812K8YEhmwkma.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/ArrowPOS_skimmer_banner_1797795812K8YEhmwkma.jpg" medium="image" type="image/jpeg" /><dc:creator>CyberNewswire</dc:creator><rssgen:body state="cached" fetched="2026-12-22T01:42:48+00:00" source="5f94e8c9c7d5d5fd9d297c52b365e6b5" /></item>
     <item>
       <title>Ivan Montik on how to identify and develop future business leaders</title>
       <link>https://hackread.com/ivan-montik-how-to-develop-future-business-leaders/</link>
@@ -508,5 +457,48 @@
       <category>Privacy</category>
       <pubDate>Tue, 22 Dec 2026 12:21:09 +0000</pubDate>
     <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/sugarbabies-dating-site-leak-photos-videos-id-docs.png" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/sugarbabies-dating-site-leak-photos-videos-id-docs.png" medium="image" type="image/png" /><dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2026-12-22T12:49:10+00:00" source="2047aedc31f423cf553e774bb998d1cb" /></item>
+    <item>
+      <title>US Indicts Two ShinyHunters Hackers Over $30M Extortion Scheme</title>
+      <link>https://hackread.com/us-indicts-two-shinyhunters-hackers-extortion-scheme/</link>
+      <description>The US Department of Justice (DOJ) has unsealed an indictment against two alleged members of the ShinyHunters hacking group over a cybercrime operation involving more than 60 corporate data breaches, over $30 million in extortion demands and the operation of BreachForums, one of the world’s largest cybercrime forums.</description>
+      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/us-indicts-two-shinyhunters-hackers-extortion-scheme.jpg" alt="US Indicts Two ShinyHunters Hackers Over $30M Extortion Scheme poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;The US Department of Justice (DOJ) has unsealed an indictment against two alleged members of the &lt;a href="https://hackread.com/tag/ShinyHunters/" rel="noopener noreferrer" target="_blank"&gt;ShinyHunters hacking group&lt;/a&gt; over a cybercrime operation involving more than 60 corporate data breaches, over $30 million in extortion demands and the operation of BreachForums, one of the world’s largest cybercrime forums.&lt;/p&gt;
+&lt;p&gt;The defendants have been identified as Adel Zohair El Mainy, 23, of Bolbec, France, and Rafael Lenoir, 27, of Valdalliere, France. Both are French nationals and have been in custody in France since their respective arrests in June and September 2025.&lt;/p&gt;
+&lt;p&gt;The &lt;a href="https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted" rel="noopener noreferrer" target="_blank"&gt;indictment&lt;/a&gt;, unsealed on December 21, 2026, was originally returned by a federal grand jury in the Western District of Washington in December 2025. Both defendants also face prosecution in France following cooperation between American and French law enforcement authorities.&lt;/p&gt;
+&lt;h3 id="from-data-theft-to-extortion-as-a-service"&gt;&lt;strong&gt;From Data Theft to Extortion as a Service&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;ShinyHunters began operating in January 2020 as a financially motivated hacking group based in France. Prosecutors allege that El Mainy and Lenoir participated in cyberattacks against more than 60 companies between 2020 and 2021, selling stolen corporate information on underground forums, including the &lt;a data-id="99195" data-type="post" href="https://hackread.com/fbi-seizes-raidforums-arrests-founder-diogo-santos-coelho/" rel="noopener noreferrer" target="_blank"&gt;now-defunct RaidForums&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;However, by 2023, El Mainy, also known online as Yuro and YuroSH, had allegedly adopted the ShinyHunters name as his personal alias. Lenoir reportedly operated under several aliases, including Hollow, Clown Piece and Trihash.&lt;/p&gt;
+&lt;p&gt;Between July 2023 and June 2025, prosecutors allege that El Mainy targeted at least 30 victims, demanded more than $30 million and received over $6.9 million in ransom payments.&lt;/p&gt;
+&lt;p&gt;Interestingly, not all the data breaches attributed to ShinyHunters were allegedly carried out by El Mainy. In some cases, other hackers stole the data and employed him to handle negotiations with victims, effectively operating an extortion-as-a-service business.&lt;/p&gt;
+&lt;p&gt;According to the &lt;a href="https://www.justice.gov/sites/default/files/2026-12/shinyhunters_indictment_0.pdf" rel="noopener noreferrer" target="_blank"&gt;federal indictment&lt;/a&gt; (PDF), the reputation associated with the ShinyHunters name helped El Mainy pressure victims into paying larger ransoms.&lt;/p&gt;
+&lt;h3 id="shinyhunters-allegedly-cheated-victims-and-fellow-hackers"&gt;&lt;strong&gt;ShinyHunters Allegedly Cheated Victims and Fellow Hackers&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;The indictment also describes how El Mainy allegedly deceived both the companies he extorted and the cybercriminals he worked with.&lt;/p&gt;
+&lt;p&gt;Despite promising victims that their stolen information would be deleted upon payment, prosecutors allege that El Mainy sometimes retained the data. He also allegedly misrepresented the involvement of ShinyHunters in certain breaches to build the group’s reputation.&lt;/p&gt;
+&lt;p&gt;His alleged deception extended to fellow cybercriminals. According to Acting US Attorney Neil Floyd, El Mainy was accused of “lying about the amount of the ransom payments and keeping more than his agreed-upon share.”&lt;/p&gt;
+&lt;h3 id="breachforums-grew-to-over-292000-members"&gt;&lt;strong&gt;BreachForums Grew to Over 292,000 Members&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;El Mainy and Lenoir allegedly established the &lt;a data-id="100989" data-type="post" href="https://hackread.com/breachforums-returns-with-shinyhunters-hackers/" rel="noopener noreferrer" target="_blank"&gt;second version of BreachForums&lt;/a&gt; in June 2023, following the FBI’s takedown of the original forum and the arrest of its founder.&lt;/p&gt;
+&lt;p&gt;The platform allowed cybercriminals to trade stolen databases and other information used to commit fraud. By March 2025, its membership had exceeded 292,000.&lt;/p&gt;
+&lt;p&gt;Prosecutors allege that El Mainy also used the forum to sell stolen information himself. In January 2024, he allegedly sold a database containing 70 million telecommunications customer records, including Social Security numbers. &lt;/p&gt;
+&lt;p&gt;The DOJ did not identify the telecommunications company in its announcement. However, the description resembles the &lt;a href="https://hackread.com/att-confirms-data-breach-73-million-users/" rel="noopener noreferrer" target="_blank"&gt;AT&amp;amp;T data leak&lt;/a&gt; acknowledged by the company in March 2024, which involved approximately 73 million current and former customer accounts and was linked to ShinyHunters.&lt;/p&gt;
+&lt;p&gt;Readers can check whether their email addresses were exposed in the AT&amp;amp;T leak using Hackread.com’s data breach lookup service, &lt;a href="https://hacknotify.com/Breach/at-t.php" rel="noopener noreferrer" target="_blank"&gt;HackNotify.com&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;BreachForums also played a role in El Mainy’s alleged extortion activities, providing a platform where stolen corporate information could be published or sold if victims refused to pay.&lt;/p&gt;
+&lt;h3 id="keeping-shinyhunters-active-after-arrest"&gt;&lt;strong&gt;Keeping ShinyHunters Active After Arrest&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;Another detail disclosed by federal prosecutors concerns El Mainy’s alleged preparations for his own arrest.&lt;/p&gt;
+&lt;p&gt;According to the DOJ, he had given others access to accounts associated with ShinyHunters so that criminal activity could continue under the same name even if he was taken into custody.&lt;/p&gt;
+&lt;p&gt;Prosecutors allege that the arrangement was intended to create confusion among law enforcement officials and others about whether authorities had arrested the individual behind ShinyHunters.&lt;/p&gt;
+&lt;p&gt;The allegation is particularly relevant to cybersecurity researchers investigating the group’s activities, as continued use of the ShinyHunters identity does not necessarily establish the involvement of its original members.&lt;/p&gt;
+&lt;h3 id="criminal-charges-and-previous-prosecutions"&gt;&lt;strong&gt;Criminal Charges and Previous Prosecutions&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;Both defendants face two conspiracy counts and one count of conspiracy to commit wire fraud. El Mainy faces seven additional charges, comprising five counts of wire fraud and two counts of aggravated identity theft.&lt;/p&gt;
+&lt;p&gt;According to the DOJ, the conspiracy offences carry maximum prison penalties of 10 years, while wire fraud carries a maximum of 20 years. The department lists a maximum penalty of 27 years for conspiracy to commit wire fraud. Aggravated identity theft carries a mandatory two-year consecutive prison sentence.&lt;/p&gt;
+&lt;p&gt;This is not the first time US authorities have pursued members of ShinyHunters. In 2021, federal prosecutors indicted three other members of the group, including &lt;a data-id="92632" data-type="post" href="https://hackread.com/alleged-shinyhunters-hacker-group-member-arrested/" rel="noopener noreferrer" target="_blank"&gt;French hacker Sebastien Raoult&lt;/a&gt;, who was extradited to the United States and sentenced to three years in prison in January 2024.&lt;/p&gt;
+&lt;p&gt;During Raoult’s sentencing, the court estimated that ShinyHunters’ activities between 2020 and 2021 had caused more than $6 million in losses.&lt;/p&gt;
+&lt;p&gt;The latest investigation was led by the FBI’s Seattle Cyber Squad, with assistance from its Washington, DC, and Phoenix field offices, alongside French authorities. Both El Mainy and Lenoir remain in French custody and are presumed innocent until proven guilty.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://hackread.com/us-indicts-two-shinyhunters-hackers-extortion-scheme/</guid>
+      <category>cyber</category>
+      <category>Cyber Crime</category>
+      <category>Adel Zohair El Mainy</category>
+      <category>Cyber Attack</category>
+      <pubDate>Tue, 22 Dec 2026 18:44:02 +0000</pubDate>
+    <dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2026-12-22T22:13:56+00:00" source="4adea16f781eb7415280a020912476af" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/us-indicts-two-shinyhunters-hackers-extortion-scheme.jpg" /><media:content url="https://hackread.com/wp-content/uploads/2026/12/us-indicts-two-shinyhunters-hackers-extortion-scheme.jpg" medium="image" type="image/jpeg" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

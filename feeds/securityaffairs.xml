@@ -8,76 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 16:53:56 +0000</lastBuildDate>
-    <pubDate>Tue, 22 Dec 2026 16:53:56 +0000</pubDate>
+    <lastBuildDate>Tue, 22 Dec 2026 22:04:45 +0000</lastBuildDate>
+    <pubDate>Tue, 22 Dec 2026 22:04:45 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>SECURITY AFFAIRS MALWARE NEWSLETTER ROUND 127</title>
-      <link>https://securityaffairs.com/206032/malware/security-affairs-malware-newsletter-round-127.html</link>
-      <description>Security Affairs Malware newsletter includes a collection of the best articles and research on malware in the international landscape Malware Newsletter StormBamboo Exploits a Disaster in Nepal for Targeted Spear Phishing Exploitation of CVE-2026-140097 Delivers Steganographic Rust Shellcode Loader Hidden in Embedded…</description>
-      <content:encoded>
-&lt;h2&gt;Security Affairs Malware newsletter includes a collection of the best articles and research on malware in the international landscape&lt;/h2&gt;
-&lt;p&gt;Malware Newsletter&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.volexity.com/blog/2026/12/10/stormbamboo-exploits-a-disaster-in-nepal-for-targeted-spear-phishing/"&gt;StormBamboo Exploits a Disaster in Nepal for Targeted Spear Phishing&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt"&gt;Exploitation of CVE-2026-140097 Delivers Steganographic Rust Shellcode Loader Hidden in Embedded Chemistry Data Tables&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised"&gt;zotero-mcp-server Compromised: Malicious 0.18.1 and 0.18.2 Releases Target macOS and Windows MCP Users&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html"&gt;Malware Found in Official Mailbird Email Client Installers and In-App Updates for Windows&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.lighthousereports.com/investigation/hidden-exploits/"&gt;Hidden Exploits&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Async-RAT-activity.txt"&gt;AsyncRAT Intrusion Using WAV Audio-Frequency Steganography to Hide an HTTPS Stager&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil"&gt;19 Malicious Firefox Add-ons Steal Banking Credentials From Banco do Brasil Corporate Customers&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/260316_BSI_informiert_Betroffene_Keenadu.html"&gt;BSI informs affected parties about malware infections&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/"&gt;NemesIIS Attacks: EtherSnake Backdoor Can Survive Patching on Microsoft IIS Servers&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/"&gt;BADFRIEND A Look at Candiru’s In-the-Wild Zero-Click Exploit Against Android WeChat Users&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.iru.com/blog/randapp-iranian-espionage-campaign"&gt;Iranian espionage campaign uses fake Atlantic Council and CBS News pages to stage macOS and Windows backdoors&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-18-JSCeal-loader-activity.txt"&gt;Active JSCeal Wave Shifts Preloading to NODE_OPTIONS, Targets Smart App Control, and Rotates C2 Infrastructure&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke"&gt;SUOMIRAT: Meet the Rust backdoor distributed via KongTuke with worm capabilities&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://intel.askharis.com/global/ah-gl-2026-005/"&gt;An iPhone Exploit Kit on Lavazza’s Websites&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.mdpi.com/2076-3417/16/24/12481"&gt;A Transformer-Based Study of Windows Malware Detection: Limits in API Call Order and Cross-Corpus Detection&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.mdpi.com/2079-9292/15/24/5852"&gt;Ranking Subsequent Malware Behavior Types Using Type-Specific Logistic Regression with API Call Features&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.25906"&gt;Linking IoT Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://arxiv.org/abs/2612.24445"&gt;Akvan: An AI Worm with no Off Switch – and No Clear Way to Find One&lt;/a&gt;&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://securityaffairs.com/206032/malware/security-affairs-malware-newsletter-round-127.html</guid>
-      <category>cyber</category>
-      <category>Breaking News</category>
-      <category>Cyber Crime</category>
-      <category>Malware</category>
-      <pubDate>Sun, 20 Dec 2026 14:38:23 +0000</pubDate>
-    <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2026/09/securityaffairs-malware-newsletter.jpg" /><media:content url="https://securityaffairs.com/wp-content/uploads/2026/09/securityaffairs-malware-newsletter.jpg" medium="image" type="image/jpeg" /></item>
-    <item>
-      <title>SECURITY AFFAIRS AI-CYBERSECURITY NEWSLETTER ROUND 13</title>
-      <link>https://securityaffairs.com/206045/ai/security-affairs-ai-cybersecurity-newsletter-round-13.html</link>
-      <description>Security Affairs AI-CYBERSECURITY newsletter includes a collection of the best articles and research on AI in the international landscape Artificial intelligence is rapidly changing cybersecurity, reshaping both the techniques used by attackers and the tools available to defenders.</description>
-      <content:encoded>
-&lt;h2&gt;Security Affairs AI-CYBERSECURITY newsletter includes a collection of the best articles and research on AI in the international landscape&lt;/h2&gt;
-&lt;p&gt;Artificial intelligence is rapidly changing cybersecurity, reshaping both the techniques used by attackers and the tools available to defenders. AI agents can automate tasks, analyze large amounts of data, discover vulnerabilities and accelerate offensive operations. At the same time, AI is creating new capabilities for threat detection, incident analysis and response. Security Affairs’ new newsletter follows this evolution, covering every week the latest threats, attacks, vulnerabilities and developments at the intersection of AI and cybersecurity.&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://au.finance.yahoo.com/news/jamie-dimon-warns-of-10-times-more-errors-as-companies-race-to-counter-ai-threats-144635699.html"&gt;Jamie Dimon warns of ’10 times more errors’ as companies race to counter AI threats&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.reuters.com/legal/government/australia-becomes-latest-victim-global-wave-ai-cyberattacks-2026-12-09/"&gt;Australia latest victim in global surge of AI-fuelled hacks&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors"&gt;‘Project Vellum’: Inside Meta’s effort to train AI on millions of books — without paying the authors&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://apnews.com/article/trump-cybersecurity-presidential-memorandum-ai-29551f3dce15430cab197919bfaa04f6"&gt;Trump orders federal cybersecurity review as AI-fueled attacks hit states&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://tracebit.com/blog/agents-play-games"&gt;Frontier AI models stopped hacking to play Tetris&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/"&gt;Global NemesIIS (CVE-2026-142748) Campaign: AI-Aided Operator Hits 532 IIS Servers in 56 Countries&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"&gt;Agentic offensive framework used in software supply chain attack affecting hundreds&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"&gt;Meet the new Gemini agent, built to stay steps ahead&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"&gt;Grok offered suicide advice to a man who gambled away his savings, lawsuit says&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.axios.com/2026/12/14/cryptographers-open-letter-openai-anthropic"&gt;The fight over AI’s encryption secrets&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt"&gt;ARTEX Agentic Offensive Framework (AOF) Use Tied to CL-CRI-1331 (Inception Extortion Brand)&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories"&gt;NemesIIS in the Wild: What 203 Exposed Open Directories Reveal About CVE-2026-142748 Exploitation&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.theregister.com/security/2026/12/17/openais-gpt-63-astra-guesses-iphone-pins-from-videos-of-thumb-movements/5317387"&gt;OpenAI’s GPT-6.3 Astra guesses iPhone PINs from videos of thumb movements&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://hunt.io/blog/hunting-ai-offensive-frameworks"&gt;Hunting Known and Unknown Agentic Offensive Frameworks: A Practical Field Guide&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"&gt;Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://decrypt.co/385250/justice-department-ai-powered-hack-microsoft-flaw"&gt;US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"&gt;Advancing frontier cyber defense with Gemini Titanium&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://nationalinterest.org/blog/techland/why-securing-ai-chips-requires-knowing-the-end-user"&gt;Why Securing AI Chips Requires Knowing the End User&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://apnews.com/article/google-engineer-resigns-neel-nanda-jeff-klingner-fd1a6e106b8c44c65e6a79ed0a0fbab1"&gt;Second Google engineer resigns publicly amid AI concerns&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"&gt;Mistral takes aim at China’s open AI dominance with 2 new models&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/"&gt;FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’&lt;/a&gt;&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://securityaffairs.com/206045/ai/security-affairs-ai-cybersecurity-newsletter-round-13.html</guid>
-      <category>cyber</category>
-      <category>Artificial Intelligence</category>
-      <category>Breaking News</category>
-      <category>Security</category>
-      <pubDate>Sun, 20 Dec 2026 16:05:02 +0000</pubDate>
-    <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2026/09/Security-Affairs-NewsLetter-AI-Cyber.jpg" /><media:content url="https://securityaffairs.com/wp-content/uploads/2026/09/Security-Affairs-NewsLetter-AI-Cyber.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>Fake Christmas invitations used to install remote control software ScreenConnect</title>
       <link>https://securityaffairs.com/206082/security/fake-christmas-invitations-used-to-install-remote-control-software-screenconnect.html</link>
@@ -352,5 +285,56 @@
       <category>Security</category>
       <pubDate>Tue, 22 Dec 2026 14:40:59 +0000</pubDate>
     <media:thumbnail url="https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/La-fabbrica-del-cybercrimine_en.png?resize=683%2C1024&amp;ssl=1" /><media:content url="https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/La-fabbrica-del-cybercrimine_en.png?resize=683%2C1024&amp;ssl=1" medium="image" type="image/png" /><dc:creator>Pierluigi Paganini</dc:creator></item>
+    <item>
+      <title>ShinyHunters: US Unmasks Two Suspects Behind Major Data Theft Campaigns</title>
+      <link>https://securityaffairs.com/206197/cyber-crime/shinyhunters-us-unmasks-two-suspects-behind-major-data-theft-campaigns.html</link>
+      <description>US prosecutors charge two alleged ShinyHunters members with data theft, extortion and running BreachForums, a major hacking forum. On December 21, US prosecutors put names to two members of ShinyHunters, one of the best-known hacking groups of the past few years.</description>
+      <content:encoded>
+&lt;h2&gt;US prosecutors charge two alleged ShinyHunters members with data theft, extortion and running BreachForums, a major hacking forum.&lt;/h2&gt;
+&lt;p&gt;On December 21, US prosecutors put names to two members of &lt;a data-id="11035" data-type="post_tag" href="https://securityaffairs.com/tag/shinyhunters"&gt;ShinyHunters&lt;/a&gt;, one of the best-known hacking groups of the past few years. A grand jury indictment unsealed in the US District Court for the Western District of Washington charges Adel Zohair El Mainy, 23, of Bolbec, France, and Rafael Lenoir, 27, of Valdallière, France. &lt;/p&gt;
+&lt;p&gt;Both men face two counts of conspiracy and one of conspiracy to commit wire fraud. El Mainy also faces two counts of aggravated identity theft and five counts of wire fraud. US and French authorities worked closely on the case, and police arrested both men in France in 2025, where they’ll stand trial.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“The indictment, returned in December 2025, charges Adel Zohair El Mainy, 23, of Bolbec, France, and Rafael Lenoir, 27, of Valdalliere, France, with two counts of conspiracy and conspiracy to commit wire fraud. It further charges El Mainy with two counts of aggravated identity theft, and five counts of wire fraud.” reads the DoJ’s &lt;a href="https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted"&gt;press release&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“The indictment details El Mainy’s and Lenoir’s participation in a scheme to hack and steal data from over 60 companies, including many American companies, between 2020 and 2021, as well as their conspiracy to operate BreachForums from 2023 to 2025.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The indictment covers three things. First, the two allegedly helped hack and steal data from more than 60 companies, many of them American, in 2020 and 2021. Second, they allegedly ran &lt;a data-id="13806" data-type="post_tag" href="https://securityaffairs.com/tag/breachforums"&gt;BreachForums&lt;/a&gt; from 2023 to 2025, and third, El Mainy allegedly extorted at least 30 victims over the same period.&lt;/p&gt;
+&lt;p&gt;According to the indictment, a group of cybercriminals in France formed ShinyHunters by January 2020 to make money. They hacked into private companies, stole confidential and proprietary data, and sold it on dark web forums such as RaidForums. A 2021 indictment had already charged three other members of the group.&lt;/p&gt;
+&lt;p&gt;One of them, &lt;a data-id="157251" data-type="post" href="https://securityaffairs.com/157251/cyber-crime/shinyhunters-member-sentenced-to-prison.html"&gt;Sebastien Raoult&lt;/a&gt;, was extradited to the US and &lt;a href="https://securityaffairs.com/157251/cyber-crime/shinyhunters-member-sentenced-to-prison.html"&gt;&lt;strong&gt;sentenced&lt;/strong&gt;&lt;/a&gt; to three years in prison in 2024. During sentencing, the court estimated that ShinyHunters had caused more than $6 million in losses in 2020 and 2021. Raoult was sentenced in January 2024. In October 2026, Jordanian police also &lt;a data-id="200338" data-type="post" href="https://securityaffairs.com/200338/cyber-crime/shinyhunters-suspect-detained-in-jordan-helps-fbi-track-down-the-group.html"&gt;arrested&lt;/a&gt; Saif al-Din Khader, a suspected ShinyHunters leader.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“As detailed in the indictment, in 2020 and 2021, these two defendants were key participants in the ShinyHunters hacking group, which stole data and demanded ransoms from more than 60 companies, including some in the Western District of Washington,” said Acting U.S. Attorney Neil Floyd for the Western District of Washington. “Then, El Mainy adopted ShinyHunters as his individual moniker and continued extorting hacking victims between 2023 and 2025. Not only did El Mainy lie to companies to obtain ransom payments, he also stole from other hackers by lying about the amount of ransom payments and keeping more than his agreed-upon share.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Prosecutors say El Mainy used the ShinyHunters name for his own operation by 2023. Between July 2023 and June 2025, he allegedly targeted at least 30 organizations, demanded over $30 million and collected more than $6.9 million. He sometimes hacked systems himself, but also handled extortion for other hackers. He allegedly kept stolen data after receiving payment, falsely claimed ShinyHunters was behind some attacks, and lied to partners about payments to keep a larger share.&lt;/p&gt;
+&lt;p&gt;In June 2023, El Mainy and Lenoir allegedly set up BreachForums, a site where members bought and sold hacked data to use in more fraud. The indictment says they ran it until June 2025, with El Mainy presenting himself as the owner under the ShinyHunters name. &lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“BreachForums soon became one of the largest, if not the largest, English-language hacking forums in the world. By March 2025, BreachForums had more than 292,000 members. El Mainy allegedly sold data on the forum himself.” states the press release. “In January 2024, El Mainy allegedly sold a database containing 70 million customer records, including social security numbers, hacked from a telecommunications company.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;There was an earlier BreachForums, though: the first version launched in March 2022 and went dark in March 2023 when police &lt;a data-id="16176" data-type="post_tag" href="https://securityaffairs.com/tag/conor-brian-fitzpatrick"&gt;arrested&lt;/a&gt; its owner, Conor Brian Fitzpatrick, who went to prison in September 2025. Police seized the second version in May 2024, and a replacement was back online within weeks, SecurityWeek reports.&lt;/p&gt;
+&lt;p&gt;El Mainy also sold data on the forum himself. In January 2024, he allegedly sold a database of 70 million customer records, Social Security numbers included, taken from a telecom company. The indictment doesn’t name the company, but SecurityWeek links the sale to the 70 million AT&amp;amp;T records ShinyHunters claimed to have in 2021.&lt;/p&gt;
+&lt;p&gt;Prosecutors say El Mainy expected he might be arrested and planned to hide his role by making it look as if other people were behind the attacks. He allegedly gave others access to ShinyHunters accounts so they could continue operating and create doubts about whether police had caught the real operators. El Mainy has been in French custody since June 2025, while Lenoir was arrested in September 2025. US prosecutors filed charges against both in 2025 and recently asked the court to unseal the indictment.&lt;/p&gt;
+&lt;p&gt;US officials say the two played a key role in ShinyHunters’ data theft, extortion and stolen-data trading activities. The FBI also highlighted its cooperation with French authorities, stressing that international partnerships are essential to identify and prosecute cybercriminals, regardless of the aliases they use or where they operate.&lt;/p&gt;
+&lt;p&gt;The charges carry severe penalties. Conspiracy counts carry up to 10 years in prison, while wire fraud charges can bring up to 20 years per count. Conspiracy to commit wire fraud carries up to 27 years, and aggravated identity theft adds a mandatory two-year sentence. The FBI Seattle Cyber Squad led the investigation, with support from other US offices, the DOJ and French law enforcement. The DOJ says its cybercrime unit has secured convictions against more than 220 criminals since 2020 and obtained court orders to return over $500 million to victims.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“Cybercriminals may hide behind aliases and operate across borders, but neither will shield them from American justice,” said Assistant Attorney General A. Tysen Duva of the Justice Department’s Criminal Division. “Today’s charges against two alleged members of ShinyHunters demonstrates that the Department will uncover the individuals behind even the most prolific online criminal personas and work with international partners to bring those responsible for major cybercrime schemes to justice.”&lt;/em&gt;&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://securityaffairs.com/206197/cyber-crime/shinyhunters-us-unmasks-two-suspects-behind-major-data-theft-campaigns.html</guid>
+      <category>cyber</category>
+      <category>Breaking News</category>
+      <category>Cyber Crime</category>
+      <category>Hacking</category>
+      <pubDate>Tue, 22 Dec 2026 18:56:55 +0000</pubDate>
+    <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2015/03/DoJ.jpg" /><media:content url="https://securityaffairs.com/wp-content/uploads/2015/03/DoJ.jpg" medium="image" type="image/jpeg" /></item>
+    <item>
+      <title>Yazio Data Breach Impacts 26.5 Million Users</title>
+      <link>https://securityaffairs.com/206212/data-breach/yazio-data-breach-impacts-26-5-million-users.html</link>
+      <description>A breach at German app Yazio exposed personal and health data of 26.5 million users, including weight, height, dietary goals and contact details. Yazio, the German company behind a calorie-counting, nutrition and intermittent fasting app, has told users that hackers broke into one of its internal data analytics…</description>
+      <content:encoded>
+&lt;h2&gt;A breach at German app Yazio exposed personal and health data of 26.5 million users, including weight, height, dietary goals and contact details.&lt;/h2&gt;
+&lt;p&gt;Yazio, the German company behind a calorie-counting, nutrition and intermittent fasting app, has told users that hackers broke into one of its internal data analytics systems. The attackers used stolen technical credentials on November 15 and 16. Yazio caught it on November 18 and went public on December 2. &lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“We recently discovered that in mid-November an unauthorized third party accessed certain user data from our internal systems using compromised technical credentials.” reads the &lt;a href="https://oag.ca.gov/system/files/YAZIO_English_Notice_Sample.pdf"&gt;data breach notice&lt;/a&gt; shared with the California Attorney General. “We immediately secured the affected systems and stopped the unauthorized access.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The stolen data varies depending on what users had shared with the app. It includes email addresses, names, dates of birth, weight, height, dietary goals, and some subscription and invoice details. For a smaller number of users, the attackers also accessed city or postal codes and data from connected services such as Polar. Passwords, full payment card numbers and bank account numbers were not exposed. The attackers did not change or delete anything in users’ accounts.&lt;/p&gt;
+&lt;p&gt;Yazio says it blocked the attackers, replaced all compromised credentials and keys, and notified the data protection authority. It also disconnected all Polar accounts, added extra security measures and improved its monitoring with help from external experts. Users can reconnect their Polar accounts through the app settings.&lt;/p&gt;
+&lt;p&gt;The notice doesn’t say how many people were affected. For an app built on counting things, that’s an odd number to leave out. Thuringia’s data protection commissioner reportedly puts it at about 26.5 million users worldwide, the same figure that appears in a December 18 &lt;a href="https://www.hallattorneys.com/investigations/yazio"&gt;filing with the Texas Attorney General&lt;/a&gt;. &lt;/p&gt;
+&lt;p&gt;The company refused to pay a ransom demand of €25,000 (about $26,700). According to the same report, the stolen data also included employee records, photos and videos that users uploaded, support and messaging history, and technical device and usage data. &lt;/p&gt;
+&lt;p&gt;Yazio says there is no evidence that the stolen data has been published, misused or is about to be released. The company has not identified those behind the attack.&lt;/p&gt;
+&lt;p&gt;However, the stolen information could still be used for fraud and phishing. Yazio advises users to be careful with unexpected messages sent in its name, even if they refer to real transactions or invoices. Users should avoid clicking links in messages they did not request. Since passwords were not exposed, there is no need to change them. &lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://securityaffairs.com/206212/data-breach/yazio-data-breach-impacts-26-5-million-users.html</guid>
+      <category>cyber</category>
+      <category>Breaking News</category>
+      <category>Cyber Crime</category>
+      <category>Data Breach</category>
+      <pubDate>Tue, 22 Dec 2026 20:33:51 +0000</pubDate>
+    <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2026/12/image-40.png" /><media:content url="https://securityaffairs.com/wp-content/uploads/2026/12/image-40.png" medium="image" type="image/png" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
