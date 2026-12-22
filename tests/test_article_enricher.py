@@ -994,6 +994,41 @@ class TestArticleHtmlIsSanitised:
         assert "onclick" not in desc
         assert "video" in desc
 
+    def test_kept_excerpt_boilerplate_is_stripped_when_fetch_fails(
+        self, tmp_path
+    ):
+        """hoinaru 2026-11-27: the article fetch failed and the kept
+        excerpt published WordPress's syndication footer verbatim,
+        because boilerplate removal ran only on fetched bodies."""
+        path = tmp_path / "hoinaru.xml"
+        path.write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<rss version="2.0" '
+            'xmlns:content="http://purl.org/rss/1.0/modules/content/">'
+            "<channel><title>hoinaru</title><item>"
+            "<title>Coruptia la privat</title>"
+            "<link>https://www.hoinaru.ro/2026/11/27/coruptia/</link>"
+            "<description>Excerpt.</description>"
+            "<content:encoded>&lt;p&gt;O angajata Mega Image a luat "
+            "mita peste 100.000 de euro.&lt;/p&gt;"
+            "&lt;p&gt;The post &lt;a href=\"https://www.hoinaru.ro/"
+            "2026/11/27/coruptia/\"&gt;Coruptia la privat&lt;/a&gt; "
+            "appeared first on &lt;a href=\"https://www.hoinaru.ro\"&gt;"
+            "hoinaru.ro&lt;/a&gt;.&lt;/p&gt;</content:encoded>"
+            "</item></channel></rss>",
+            encoding="utf-8",
+        )
+        changed, stats = _run(
+            path,
+            _StubFetcher(None),
+            ae.ArticleEnrichConfig(removals=["boilerplate"]),
+        )
+        assert stats["kept_excerpt"] == 1
+        assert changed is True
+        body = _descriptions(path)[0]
+        assert "Mega Image" in body
+        assert "appeared first" not in body
+
 
 class TestExcerptOnly:
     """`excerpt_only` sites (article pages 403 the CI address) must not be

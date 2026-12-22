@@ -1278,6 +1278,17 @@ async def enrich_article_feed(
             changed = True
             continue
 
+        # Clean the body already in the item before fetching. When the
+        # fetch then fails (hoinaru's article page challenged CI while
+        # its excerpt carried the WordPress "The post ... appeared
+        # first on hoinaru.ro" footer), the kept excerpt must still
+        # pass the site's removals -- boilerplate stripping used to
+        # run only on fetched/reused/syndicated bodies, so a failed
+        # fetch published the raw syndication footer verbatim. A
+        # successful fetch replaces this body either way.
+        if _clean_existing_body(item, config):
+            changed = True
+
         # Preservation snapshot: the image the source itself shipped.
         # If extraction produces a body with no image at all, this one
         # is carried rather than publishing an imageless article.
