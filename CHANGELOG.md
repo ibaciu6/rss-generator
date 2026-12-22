@@ -8,6 +8,16 @@
   same button style. Existing items are restyled in place on the next
   publish; the composer pass stays idempotent.
 
+# [2026-12-22] - Kept excerpts are cleaned when article fetch fails
+
+- **A failed article fetch no longer publishes the raw excerpt.**
+  hoinaru's 2026-11-27 item shipped only its excerpt plus WordPress's
+  "The post … appeared first on hoinaru.ro" footer because boilerplate
+  removal ran only on fetched/reused/syndicated bodies. The existing
+  body now passes the site's removals before fetching, so a kept
+  excerpt is cleaned either way; WP REST retrieval for hoinaru itself
+  was verified live (full body, `wp_rest_success` in feed stats).
+
 # [2026-12-22] - Play/Trailer buttons under the poster
 
 - **▶ Play and Trailer are now large buttons directly under the poster**
