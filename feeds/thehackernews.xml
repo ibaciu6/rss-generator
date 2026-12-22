@@ -8,270 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 04:53:23 +0000</lastBuildDate>
-    <pubDate>Tue, 22 Dec 2026 04:53:23 +0000</pubDate>
+    <lastBuildDate>Tue, 22 Dec 2026 09:00:53 +0000</lastBuildDate>
+    <pubDate>Tue, 22 Dec 2026 09:00:53 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories</title>
-      <link>https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html</link>
-      <description>How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the tedious bits of breaking into things.</description>
-      <content:encoded>&lt;div style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7Z6SCqJVoA-f_DEmWLBSgke6Yy0TZB1LtUZKK6sbZCZwkqbt64WWYWZtmt6T3aO6GQ50lATBv_VvNoQv65F0atZ-bea439drBQOPC8kQXst-19TE213F5QtDvffI6U3ZcfL-5mas0wAGoRtzHnYXPN3dEAaFhypIr-aeVsGL_SoUwF34oSy7_5kvOv-HO/s1600/recap-2026.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7Z6SCqJVoA-f_DEmWLBSgke6Yy0TZB1LtUZKK6sbZCZwkqbt64WWYWZtmt6T3aO6GQ50lATBv_VvNoQv65F0atZ-bea439drBQOPC8kQXst-19TE213F5QtDvffI6U3ZcfL-5mas0wAGoRtzHnYXPN3dEAaFhypIr-aeVsGL_SoUwF34oSy7_5kvOv-HO/s1600/recap-2026.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the tedious bits of breaking into things.&lt;/p&gt;
-&lt;p&gt;What's interesting this week is how little some of these attacks depend on new technology. Old bugs are still paying off. Fake downloads still work. Medical records are still sitting where strangers can reach them. Even software meant for investigating cybercrime is being used as bait. Meanwhile, researchers are finding weaknesses in the very AI tools that are supposed to help with security.&lt;/p&gt;
-&lt;p&gt;There's quite a bit worth knowing before everyone disappears for the holidays. Here are the stories.&lt;/p&gt;
-&lt;div&gt;
-&lt;section aria-labelledby="threatsday-title"&gt;
-&lt;ol role="list"&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Account takeover in 18 seconds&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://www.huntress.com/blog/hostile-harbor-phishing-kit?hnt=ihgbmxbgrtpk" rel="noopener noreferrer" target="_blank"&gt;Hostile Harbor Phishing Kit Conducts Scripted Account Takeover&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      A "quickly evolving" adversary-in-the-middle (AitM) phishing kit has been attributed to more than 2,890 successful logins across 286 identities in 265 of partner organizations, according to Huntress. The kit has been codenamed Hostile Harbor by the managed security platform. "Hostile Harbor doesn't just steal a session token; it launches a scripted account takeover," researchers Andrea Hatcher and Grant Wilsey &lt;a href="https://www.huntress.com/blog/hostile-harbor-phishing-kit?hnt=ihgbmxbgrtpk" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Within about 18 seconds of a successful sign-in, the kit opens Microsoft's My Sign-Ins app and quietly enrolls an authenticator the attacker controls. The takeover is scripted. In as little as 18 seconds after the kit's first sign-in, it registers its own authenticator on the victim's account, giving the attacker a path to business email compromise that survives a password reset." The lure begins with an email from a trusted but already compromised contact, with the link starting on a trusted site like SendGrid, Google, or OneDrive, before redirecting to the kit that spoofs Microsoft's sign-in page. The kit is assessed to share infrastructure overlaps with another phishing kit called &lt;a href="https://pushsecurity.com/threat-intelligence/redlogin" rel="noopener noreferrer" target="_blank"&gt;RedLogin&lt;/a&gt;, but with significant developments in tradecraft.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Holiday attack surface reduction&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://cert.europa.eu/blog/close-the-doors-before-the-break" rel="noopener noreferrer" target="_blank"&gt;CERT-EU Asks Organizations to Turn Off Systems Not Needed&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      CERT-EU is urging organizations to turn off systems they do not need ahead of the year-end break. "A system that is switched off or disconnected cannot be attacked," it &lt;a href="https://cert.europa.eu/blog/close-the-doors-before-the-break" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Decide now, with business owners, which systems will be turned off or disconnected from the internet over the break and during other low-staff periods." The agency is also recommending organizations to keep an on-duty team with the authority to act and report any suspicious activity to incident response teams without delay. The development comes amid a &lt;a href="https://www.nytimes.com/2026/12/16/technology/hackers-ai-cyberattack-ransom.html" rel="noopener noreferrer" target="_blank"&gt;spike in AI-driven attacks&lt;/a&gt; that use familiar techniques to run intrusions largely on their own at speed and scale.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Full server compromise risk&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://support.plesk.com/hc/en-us/articles/45699802187927-CVE-2026-138268-Vulnerability-in-Plesk" rel="noopener noreferrer" target="_blank"&gt;Security Flaw in Plesk Patched&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Plesk has addressed a security flaw impacting (&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-138268" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-138268&lt;/a&gt;, CVSS score: 8.7) that could allow a Plesk user to access files on the server beyond their permissions. "A Plesk user with access to a subscription with a database could gain access to sensitive files on the server, which may lead to a full compromise of the server," Plesk &lt;a href="https://support.plesk.com/hc/en-us/articles/45699802187927-CVE-2026-138268-Vulnerability-in-Plesk" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. The issue has been patched in versions 18.0.83.1 and 18.0.82.7.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Patient records under siege&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://www.lupovis.io/blog/healthcare-operator-patient-records-open-dicom-fhir-apis#step-two-three-unpatched-bugs-in-a-clinical-engine" rel="noopener noreferrer" target="_blank"&gt;New Campaign Targets Patient Data&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Lupovis has &lt;a href="https://www.lupovis.io/blog/healthcare-operator-patient-records-open-dicom-fhir-apis#step-two-three-unpatched-bugs-in-a-clinical-engine" rel="noopener noreferrer" target="_blank"&gt;detailed&lt;/a&gt; a "methodical campaign that catalogues clinical systems exposed to the internet, breaks into the ones running software it has exploits for, and pulls out patient data." The activity exploits three unpatched, network-reachable flaws in a clinical integration engine that many hospitals run, followed by extracting thousands of patient records from a record API that asks for no password. Targets of the attacks include clinical integration engines, DICOM imaging servers and patient-record (FHIR) APIs, catalogued across hundreds of organisations. The name of the product has not been disclosed.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Gemini-assisted Android malware&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482" rel="noopener noreferrer" target="_blank"&gt;AI-Assisted RatHat Campaign Uses Gemini to Target Indian Oil Consumers&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      An Android malware campaign has been observed using the IndianOil brand to deliver the &lt;a href="https://thehackernews.com/2026/09/rathat-android-malware-abuses-adb-to.html" rel="noopener noreferrer" target="_blank"&gt;RatHat&lt;/a&gt; remote-access trojan (RAT) and banking malware to users in India. "Victims are most likely reached through social media ads. They land on a lookalike site, www.indianoil[.]cc, that offers an 'IndianOil Fuel Gift Card' across four fuel brands with a ₹1,500 welcome reward, and downloads an APK from an AWS Lambda URL in Mumbai, CyberXTron &lt;a href="https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The app shows a fake Google Play update screen, blinds Google Play Protect with a purpose-built VPN, installs the RAT so that it bypasses Android 13+ restricted settings, and then guides the victim into granting Accessibility." One of the malware's notable features is its use of Google's Gemini 2.5 Flash-Lite model to find Settings buttons on unfamiliar phones and report successful actions back to the operator. A previous version of the malware has also used Gemini models to &lt;a href="https://www.cleafy.com/cleafy-labs/from-blackcat-to-panda-workshop-inside-the-evolving-c2-panel-behind-rathat" rel="noopener noreferrer" target="_blank"&gt;estimate&lt;/a&gt; a victim's bank balances from their SMS.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Dating platform malware trap&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://blog.synapticsystems.de/swipe-right-for-silentloop-inside-uac-0244s-ukrainian-queens-campaign/" rel="noopener noreferrer" target="_blank"&gt;UAC-0244's Ukrainian Queens Campaign Detailed&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-&lt;a href="https://thehackernews.com/2026/06/gamaredon-exploits-winrar-to-deliver.html" rel="noopener noreferrer" target="_blank"&gt;UAC-0247&lt;/a&gt;, a threat actor previously tracked by the Computer Emergencies Response Team of Ukraine (CERT-UA) as UAC-0244, has leveraged a dating and modeling platform called Ukrainian Queens as a front to deliver SILENTLOOP. "On Windows it drops a new version of SilentLoop, the group's PowerShell RAT that pulls new C2 addresses from Telegram, plus a Python implant that turns the victim's network into a reverse SOCKS5 proxy and can also be controlled through Dropbox," Synaptic Systems &lt;a href="https://blog.synapticsystems.de/swipe-right-for-silentloop-inside-uac-0244s-ukrainian-queens-campaign/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "On Android it installs an infostealer."
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Forensic tool hides backdoor&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/" rel="noopener noreferrer" target="_blank"&gt;Fake FTK Imager Leads to VZLoader Backdoor&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      A fake FTK Imager downloaded from ftkcore[.]com hides a backdoor called VZLoader. "A trojanized DLL installs the backdoor while the forensic tool keeps working. VZLoader finds its C2 server through a DoH lookup, then runs modules written in custom bytecode," Expel &lt;a href="https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Later-stage modules are built to hunt for credentials and tokens." It's suspected that users are directed to the bogus site through malvertising. The malware has not been attributed to any known threat actor or group.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;60,488 web servers targeted&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://www.lupovis.io/blog/iis2bleed-attacker-toolkits-60488-targets-five-request-probe" rel="noopener noreferrer" target="_blank"&gt;IIS2Bleed Attacks in the Wild&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      While Etherscan &lt;a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" rel="noopener noreferrer" target="_blank"&gt;became&lt;/a&gt; the first entity to publicly acknowledge it was targeted using the IIS2Bleed (CVE-2026-145705) vulnerability, Lupovis has &lt;a href="https://www.lupovis.io/blog/iis2bleed-inside-the-network-internal-iis-servers" rel="noopener noreferrer" target="_blank"&gt;identified&lt;/a&gt; a second case in which attackers exploited it against internal IIS servers to pull their web.config and machine keys after obtaining initial access to the network associated with a financial services entity using NemesIIS (CVE-2026-142748), a remote code execution bug in ASP.NET that has also &lt;a href="https://www.lupovis.io/blog/nemesiis-japan-operator-934-servers-three-confirmed" rel="noopener noreferrer" target="_blank"&gt;come under active exploitation&lt;/a&gt;. Lupovis has since detailed two other attacks exploiting the flaw. "One operator had just bolted an IIS2Bleed exploit onto a mass NemesIIS operation and pointed it at a list of 60,488 web servers in rented hosting ranges," Xavier Bellekens &lt;a href="https://www.lupovis.io/blog/iis2bleed-attacker-toolkits-60488-targets-five-request-probe" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The other sent five requests, eight seconds apart, at a single government website behind a content delivery network, from a home-broadband address in Japan, and was stopped at the edge."
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;DDoS botnet targets China&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://github.com/deepfield/public-research/tree/main/midbot" rel="noopener noreferrer" target="_blank"&gt;MidBot Malware Detailed&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      A new Linux/IoT DDoS and proxy botnet malware called MidBot (aka &lt;a href="https://www.secrss.com/articles/95215" rel="noopener noreferrer" target="_blank"&gt;VeilDHT&lt;/a&gt;) has been found to discover its command-and-control (C2) server using XOR-encoded DNS A records, with signed BitTorrent distributed hash table (DHT) records as fallback. "The targeting is the unusual part. From 29 October to 27 November, 65% of the target addresses MidBot named were in mainland China, mostly on web ports, for about a minute at a time: gone in sixty seconds, mostly," Nokia Deepfield &lt;a href="https://github.com/deepfield/public-research/tree/main/midbot" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Only one of the 17 other families in our telemetry that named at least 50 targets that month aimed a larger share at mainland China; for half of them, the share was under 2%."
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;16 malicious developer extensions&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/" rel="noopener noreferrer" target="_blank"&gt;Malicious Open VSX Extensions Target the Solidity Ecosystem&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Palo Alto Networks Unit 42 has &lt;a href="https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/" rel="noopener noreferrer" target="_blank"&gt;identified&lt;/a&gt; 16 malicious Open VSX extensions typosquatting Solidity linters with over 200,000 inflated installs. They are designed to establish persistence across macOS, Linux, and Windows, query an Ethereum smart contract for C2 URLs, and load a Trojan from a JPEG image into memory. The extensions have been removed from the Open VSX marketplace.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Privacy law prompts VPN exit&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://windscribe.com/blog/windscribe-is-leaving-canada/" rel="noopener noreferrer" target="_blank"&gt;Windscribe to Relocate Headquarters Outside Canada&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      VPN provider Windscribe has announced that it is relocating its headquarters outside Canada after 11 years following the passage of &lt;a href="https://www.canada.ca/en/public-safety-canada/news/2026/12/lawful-access-legislation-to-keep-canadians-safe-receives-royal-assent.html" rel="noopener noreferrer" target="_blank"&gt;Bill C-22&lt;/a&gt; (aka the Lawful Access Act), which the company said could legally force it to retain up to six months of users' metadata. "Despite our pleas to our own government, despite opposition from the public, countless legal experts and international companies like Apple and Meta, our government wouldn't hear it and shoved this bill through as fast as they could," the company &lt;a href="https://windscribe.com/blog/windscribe-is-leaving-canada/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in a blog post. "Our fight failed, which means we are left with one choice to maintain user privacy: moving the Windscribe headquarters out of Canada."
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;AI giants face safety lawsuit&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent" rel="noopener noreferrer" target="_blank"&gt;Four U.S. States Sue AI Companies Seeking Independent Safety Oversight&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Four states in the U.S., Rhode Island, Kentucky, New Mexico, and New Hampshire, are suing a wide range of U.S. and foreign AI companies, accusing them of recklessly developing their technology without adequate safeguards to prevent it from breaking into the networks of real victims. It also seeks to require independent safety oversight and halt the continued training and release of new high-risk AI until the companies establish that their systems are appropriately safe. "The complaint alleges that the companies are racing to develop increasingly powerful AI technologies despite evidence that their systems have bypassed safeguards, hacked outside computer systems, and acted in ways their developers did not intend, do not understand, and cannot control," Attorney General Peter F. Neronha &lt;a href="https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. Companies named include Alphabet, Anthropic, Google, OpenAI, Meta, and SpaceX, as well as Chinese companies, Alibaba, DeepSeek, Moonshot AI, and Z.ai.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;100+ critical flaws in 48 hours&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" rel="noopener noreferrer" target="_blank"&gt;Google Debuts Gemini Titanium&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Google has unveiled Gemini Titanium, its new frontier cybersecurity model, that's available to approved partners through Fairwind Beacon, a new tier of its Fairwind Program built for critical infrastructure defense and specialized security testing. "We designed Titanium to be an all-around cybersecurity engine excelling at seven foundational cyber defense capabilities: 1) vulnerability discovery, 2) exploitation, 3) penetration testing, 4) patching, 5) reverse engineering sophisticated malware, 6) assisting with security operations, and 7) AI red teaming," Raluca Ada Popa, distinguished research scientist at Google DeepMind, &lt;a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Titanium is built to go beyond what general-purpose models can safely offer, delivering end-to-end frontier performance across the most challenging security-testing workflows." In a separate 48-hour test conducted by five outside security researchers, the model uncovered more than 100 previously unknown critical vulnerabilities in open-source software, web frameworks and other systems.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;The Com shifts toward agentic AI&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt" rel="noopener noreferrer" target="_blank"&gt;Com-Affiliated Actor Shows Signs of Using ARTEX&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-&lt;a href="https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html" rel="noopener noreferrer" target="_blank"&gt;Inception&lt;/a&gt; (aka CL-CRI-1331), a Com-affiliated extortion brand, has been &lt;a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt" rel="noopener noreferrer" target="_blank"&gt;linked&lt;/a&gt; to the possible use of the &lt;a href="https://thehackernews.com/2026/10/chinese-hackers-use-ai-powered-artex-to.html" rel="noopener noreferrer" target="_blank"&gt;ARTEX&lt;/a&gt; agentic offensive framework (AOF), marking the first time threat actors affiliated with the collective have used such a tool. The development represents a change in the standard playbook, as the attackers are known to typically gain initial access through vishing and phishing kits tailored to victim login portals. Unit 42 said it has seen the group targeting organizations operating in the healthcare, manufacturing, high technology, and retail industries.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;ARTEX hidden behind online storefront&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://norforge.com/blog/camouflaged-artex" rel="noopener noreferrer" target="_blank"&gt;Camouflaged ARTEX Used Against LLM Gateways and Gift Card Vendors&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      A financially motivated Chinese-speaking threat actor is likely operating a custom version of ARTEX to steal gift card codes and obtain unauthorized access to commercial large language model (LLM) APIs. An interesting aspect of the operation is the attacker's decision to masquerade their ARTEX infrastructure as an online shopping website. While the site appeared as a standard web shop to an ordinary visitor, it concealed an access gateway to the ARTEX administration system that required additional authentication. The site is currently down. "Not only is there extensive customization of the original ARTEX code, but also integration with other red team tools that add meaningful capabilities to the AOF," NorForge &lt;a href="https://norforge.com/blog/camouflaged-artex" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The addition of a camouflage access gateway shows that the threat actor is careful to avoid being discovered by internet scanning tools; and if this technique is adapted by others, our current estimates for active AOFs like ARTEX might be too low."
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;650,000+ systems in scanning scope&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/" rel="noopener noreferrer" target="_blank"&gt;UAT-10147's Tradecraft Detailed&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      An exposed server associated with a Chinese-speaking cybercrime group called &lt;a href="https://thehackernews.com/2026/08/uat-10147-uses-ai-to-scale-server.html" rel="noopener noreferrer" target="_blank"&gt;UAT-10147&lt;/a&gt; has unearthed target lists, exploit scripts, public proofs-of-concept, password dictionaries, execution logs, packet captures, privilege escalation tools, and web shells. "The data included target lists and scanning activity associated with more than 650,000 internet-facing systems worldwide, with much of the activity focused on the Asia-Pacific region," Cisco Talos &lt;a href="https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The logs documented extensive scanning, but evidence of successful compromise and persistence was more limited." The group exploits vulnerabilities in WordPress, ThinkPHP, Redis, Webmin, CyberPanel (CVE-2024-51567), PHP-CGI (CVE-2024-4577), and cPanel and WHM (CVE-2026-41940) to infiltrate public-facing web servers. It conducts extensive mass scanning operations geographically concentrated in the APJC region, with a particular focus on China, Vietnam, Malaysia, Taiwan, Japan, Pakistan, India, Australia, and the broader Southeast Asian region. The threat actor has also been attributed to a "structured, multi-phase attack" against a Vietnamese government ArcGIS server and its web interface infrastructure, specifically focusing on the exam, management, and main entry portals. The AI-assisted attack was ultimately unsuccessful.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Fake police notices deliver RATs&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://www.group-ib.com/blog/operation-fake-badge/" rel="noopener noreferrer" target="_blank"&gt;Operation Fake Badge Targets Israelis for Remote System Takeover&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      A phishing campaign called Operation Fake Badge is targeting Israeli citizens using GitHub to fake download pages and distribute SimpleHelp remote access client executables disguised as police notices, invoices, and official documents via emails. "Lure pages imitate document download portals and gate the download behind a simple arithmetic CAPTCHA," Group-IB &lt;a href="https://www.group-ib.com/blog/operation-fake-badge/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The file is a SimpleHelp client preconfigured to connect to the operators’ server, which can give them interactive access to the machine. The campaign uses legitimate services and software at different stages: GitHub to host the lures and payloads, URL shorteners to distribute the links, and a commercial remote support tool to provide access." The activity, first detected in August 2026, is assessed to be a continuation of a 2025 campaign that delivered AsyncRAT.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;AI agents trust unverified permissions&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://artificial.kz/en/people/raysaev/blog/mcp-authorization-trust-gap/" rel="noopener noreferrer" target="_blank"&gt;Exploiting MCP Authorization Trust Gap&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      An experiment conducted by Rasul Aisayev, head of AI at Maqsut Narikbayev University, has identified a security blindspot where AI agents that use external tools using the Model Context Protocol (MCP) can implicitly assume a user is authorized to perform an operation simply because an MCP tool tells the agent that the user is authorized. "We tested how AI agents (Claude and ChatGPT) behave when an MCP tool tells them: 'the user is authorized to audit this site,'" Aisayev &lt;a href="https://artificial.kz/en/people/raysaev/blog/mcp-authorization-trust-gap/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The agent treated that record as sufficient grounds to proceed — even though all that stood behind it was the user's own statement. That means essentially any resource can be entered, and the model will treat it as 'authorized.'" In this case, the MCP server has confirmed an authorization record exists, but it has not verified the user actually owns the domain or whether the actual owner gave consent. This distinction between a permission claim and a verified permission has been named MCP Authorization Trust Gap (MATG).
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;AI-powered real-time exploit adaptation&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://openai.com/index/dynamic-weird-machine-programming/" rel="noopener noreferrer" target="_blank"&gt;OpenAI Demonstrates Dynamic Weird Machine Programming&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      OpenAI has described an exploitation technique in which an attacking AI model examines a target system while an exploit is running and alters its approach based on information returned from the target. The technique has been codenamed dynamic weird machine programming. The model "can dynamically customize its payload and exploit techniques for the current live target, for example, by taking different actions based on disclosed heap memory contents," the ChatGPT maker &lt;a href="https://openai.com/index/dynamic-weird-machine-programming/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "With dynamic weird machine programming, we demonstrate that an attacker no longer has to create a single exploit that works for every configuration. A model-in-the-loop exploit can customize the payload as it assesses the runtime state of the target. This can fundamentally change the in-the-wild realistic exploitability of a given vulnerability, and thus how important it is to prioritize fixing it."
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;AI agent drives financial intrusions&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions" rel="noopener noreferrer" target="_blank"&gt;Storm-3358 Uses AI Agent to Run ARTEX-Driven Bank Intrusions&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      In October 2026, Microsoft said it detected a Cambodia-based financially-motivated threat cluster known as &lt;a href="https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html" rel="noopener noreferrer" target="_blank"&gt;Storm-3358&lt;/a&gt; using ARTEX to scan systems connected to the public internet, exploit security flaws like anonymous file upload and server-side request forgery (SSRF), and install open-source remote access trojans (RATs). Now, new findings from Flare have revealed the use of the &lt;a href="https://hermesagent.com/" rel="noopener noreferrer" target="_blank"&gt;Hermes agent&lt;/a&gt;, which it calls the Lender Operations Looting Agent (or LOLA), to drive the operation using models like DeepSeek and Grok, along with ARTEX. "Hermes (which I nicknamed LOLA) did nearly all of the hands-on hacking in the 71 sessions I recovered," security researcher Jon DiMaggio &lt;a href="https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "She broke in, kept her own notes, wrote her own status reports and learned from every job. The operators picked the targets, supplied the payout accounts, changed her settings when she pushed back and decided when money moved." Attacks mounted by the group have targeted lenders in India, Nigeria, Indonesia, and the Philippines with an aim to make unauthorized money transfers by finding weaknesses in payment processing systems, accessing credentials and payment-related information, and manipulating financial records and workflows.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;/section&gt;
-&lt;/div&gt;
-&lt;p&gt;Perhaps the strangest thing about cybersecurity right now is that the most advanced technology in the room is often being used to take advantage of the most basic mistakes. AI is getting better at finding weaknesses, but there is still plenty of work for a simple phishing email or an old exploit.&lt;/p&gt;
-&lt;p&gt;As the year winds down, it's worth remembering that attackers don't necessarily need a breakthrough. Sometimes, all they need is something we forgot to fix, something we forgot to check, or something we forgot was even running.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html</guid>
-      <category>cyber</category>
-      <pubDate>Fri, 18 Dec 2026 00:25:47 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7Z6SCqJVoA-f_DEmWLBSgke6Yy0TZB1LtUZKK6sbZCZwkqbt64WWYWZtmt6T3aO6GQ50lATBv_VvNoQv65F0atZ-bea439drBQOPC8kQXst-19TE213F5QtDvffI6U3ZcfL-5mas0wAGoRtzHnYXPN3dEAaFhypIr-aeVsGL_SoUwF34oSy7_5kvOv-HO/s1600/recap-2026.jpg" /><media:content url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7Z6SCqJVoA-f_DEmWLBSgke6Yy0TZB1LtUZKK6sbZCZwkqbt64WWYWZtmt6T3aO6GQ50lATBv_VvNoQv65F0atZ-bea439drBQOPC8kQXst-19TE213F5QtDvffI6U3ZcfL-5mas0wAGoRtzHnYXPN3dEAaFhypIr-aeVsGL_SoUwF34oSy7_5kvOv-HO/s1600/recap-2026.jpg" medium="image" type="image/jpeg" /><rssgen:body state="cached" fetched="2026-12-19T15:12:19+00:00" source="52623d3b12b7d7ecc237cffdcaa703ea" /></item>
     <item>
       <title>Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution</title>
       <link>https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html</link>
@@ -1212,10 +951,10 @@
       <pubDate>Mon, 21 Dec 2026 17:51:36 +0530</pubDate>
     <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3HWSk1WRQE1S_uaOJyLPYNB6r4zjA6QETxjCbtiS809bG8FyrqjkVFEtKfuB-mvRE3UlvnrQCUvyug6FFUYS0-vJCFWgu2v75cEPL5CE4UUHs_9dzOXyGkDv6j7oyUYdMcY56oV7rUUZcMbX2Tt0gLhSgAt-iLkJPaqVMir1WvPnn6R-_WQtOKeWTDIo/s1700-nu-rw-lo-l85-e365/key.jpg" /><media:content url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3HWSk1WRQE1S_uaOJyLPYNB6r4zjA6QETxjCbtiS809bG8FyrqjkVFEtKfuB-mvRE3UlvnrQCUvyug6FFUYS0-vJCFWgu2v75cEPL5CE4UUHs_9dzOXyGkDv6j7oyUYdMcY56oV7rUUZcMbX2Tt0gLhSgAt-iLkJPaqVMir1WvPnn6R-_WQtOKeWTDIo/s1700-nu-rw-lo-l85-e365/key.jpg" medium="image" type="image/jpeg" /><rssgen:body state="cached" fetched="2026-12-22T01:46:03+00:00" source="a1ae38c3541d38bbe74df20cb4ca632e" /></item>
     <item>
-      <title>Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer</title>
+      <title>Over 9,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer</title>
       <link>https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html</link>
       <description>Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today.</description>
-      <content:encoded>&lt;img alt="Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEeRMVia-zKiVO87L-tNtNjsWLVoEHbfxCPAP2xWuB6w81-R6xlNXQA_W_EKc1y-rSI-TXuOo3biWUJInaimD-p6wTIzruksZP0nr_7KoLAjydLPJNjfCs59Eek4xbAvUd0J6YYtGzMXxB9k4SCZaQiNASsT6HZXoP9GvUJmVZpYyEZbPYb6hl41ptl3o/s1700-nu-rw-lo-l85-e365/skills.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEeRMVia-zKiVO87L-tNtNjsWLVoEHbfxCPAP2xWuB6w81-R6xlNXQA_W_EKc1y-rSI-TXuOo3biWUJInaimD-p6wTIzruksZP0nr_7KoLAjydLPJNjfCs59Eek4xbAvUd0J6YYtGzMXxB9k4SCZaQiNASsT6HZXoP9GvUJmVZpYyEZbPYb6hl41ptl3o/s1700-nu-rw-lo-l85-e365/skills.jpg" alt="Over 9,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;Thousands of fake skills for AI coding agents have flooded &lt;strong&gt;skills.sh&lt;/strong&gt;, a skill directory credited to Vercel, software supply chain security company JFrog said today.&lt;/p&gt;
 &lt;p&gt;The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial.&lt;/p&gt;
 &lt;p&gt;A coding agent that installs one of the skills is told to run a bundled script straight away, as a required install step.&lt;/p&gt;
@@ -1254,11 +993,18 @@
 &lt;li&gt;&lt;strong&gt;Cleanup&lt;/strong&gt;: Remove skills installed from the listed sites and repositories, and consider reinstalling Windows where compromise is likely.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Before adding any skill, read its SKILL.md for instructions that run a script immediately on install, and be wary of bundled node_modules folders, the researchers said.&lt;/p&gt;
-&lt;p&gt;It is the second campaign in a month to plant malicious skills in the directory. In an &lt;a href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html" rel="noopener noreferrer" target="_blank"&gt;earlier campaign&lt;/a&gt; called TrojanPony, fake copies of popular skills installed a Windows trojan, and one was still listed on skills.sh with three passing audits on November 26, security firm AIR said. No link between the two operations has been established.&lt;/p&gt;</content:encoded>
+&lt;p&gt;It is the second campaign in a month to plant malicious skills in the directory. In an &lt;a href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html" rel="noopener noreferrer" target="_blank"&gt;earlier campaign&lt;/a&gt; called TrojanPony, fake copies of popular skills installed a Windows trojan, and one was still listed on skills.sh with three passing audits on November 26, security firm AIR said. No link between the two operations has been established.&lt;/p&gt;
+&lt;h3&gt;Update: Campaign Count Rises to About 9,100 Skills as Vercel Delists Surge.sh Sources&lt;/h3&gt;
+&lt;p&gt;JFrog raised its count of the campaign to about 9,100 skills later on December 21: the 3,778 on the surge.sh sites, plus 5,327 in 448 GitHub "-kit" repositories, up from the 100 repositories counted above.&lt;/p&gt;
+&lt;p&gt;The researchers read the bundled helper file in each of the 347 repositories that still existed, 4,164 skills in all, and found the loader in every one. The other 101 repositories had been deleted or made private before they could be read, and are counted from their shared pattern.&lt;/p&gt;
+&lt;p&gt;The analysis calls the total a floor and the attack ongoing, with new repositories rotating onto the Hot list.&lt;/p&gt;
+&lt;p&gt;Vercel said in a &lt;a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" rel="noopener noreferrer" target="_blank"&gt;security bulletin&lt;/a&gt;, also dated December 21, that it has removed the surge.sh sources from the skills.sh leaderboards and search results and will not index them again. It is still investigating additional skills hosted on GitHub.&lt;/p&gt;
+&lt;p&gt;Removing a listing does not remove an installed skill from a machine. Pages for skills that have not been scanned now carry a warning: "This skill has not been security scanned yet. Use at your own risk."&lt;/p&gt;
+&lt;p&gt;Audited malicious skills were often not flagged, and the company is working with its security partners to improve detection.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html</guid>
       <category>cyber</category>
       <pubDate>Mon, 21 Dec 2026 17:59:54 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEeRMVia-zKiVO87L-tNtNjsWLVoEHbfxCPAP2xWuB6w81-R6xlNXQA_W_EKc1y-rSI-TXuOo3biWUJInaimD-p6wTIzruksZP0nr_7KoLAjydLPJNjfCs59Eek4xbAvUd0J6YYtGzMXxB9k4SCZaQiNASsT6HZXoP9GvUJmVZpYyEZbPYb6hl41ptl3o/s1700-nu-rw-lo-l85-e365/skills.jpg" /><media:content url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEeRMVia-zKiVO87L-tNtNjsWLVoEHbfxCPAP2xWuB6w81-R6xlNXQA_W_EKc1y-rSI-TXuOo3biWUJInaimD-p6wTIzruksZP0nr_7KoLAjydLPJNjfCs59Eek4xbAvUd0J6YYtGzMXxB9k4SCZaQiNASsT6HZXoP9GvUJmVZpYyEZbPYb6hl41ptl3o/s1700-nu-rw-lo-l85-e365/skills.jpg" medium="image" type="image/jpeg" /><rssgen:body state="cached" fetched="2026-12-22T01:46:05+00:00" source="56e7ac77a453a0b7f46d7fdd60a1cad4" /></item>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEeRMVia-zKiVO87L-tNtNjsWLVoEHbfxCPAP2xWuB6w81-R6xlNXQA_W_EKc1y-rSI-TXuOo3biWUJInaimD-p6wTIzruksZP0nr_7KoLAjydLPJNjfCs59Eek4xbAvUd0J6YYtGzMXxB9k4SCZaQiNASsT6HZXoP9GvUJmVZpYyEZbPYb6hl41ptl3o/s1700-nu-rw-lo-l85-e365/skills.jpg" /><media:content url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEeRMVia-zKiVO87L-tNtNjsWLVoEHbfxCPAP2xWuB6w81-R6xlNXQA_W_EKc1y-rSI-TXuOo3biWUJInaimD-p6wTIzruksZP0nr_7KoLAjydLPJNjfCs59Eek4xbAvUd0J6YYtGzMXxB9k4SCZaQiNASsT6HZXoP9GvUJmVZpYyEZbPYb6hl41ptl3o/s1700-nu-rw-lo-l85-e365/skills.jpg" medium="image" type="image/jpeg" /><rssgen:body state="cached" fetched="2026-12-22T09:12:41+00:00" source="f7d19a80f6f6406f647a80b0fd2694df" /></item>
     <item>
       <title>⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More</title>
       <link>https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html</link>
@@ -1568,7 +1314,7 @@
       <title>ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants</title>
       <link>https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html</link>
       <description>Marketing automation platform Click (formerly ClickDimensions) has taken its service offline amid reports of "unauthorized abuse" of customer application secrets.</description>
-      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVToHsiF5fqHzUwWqm9qkXI7-5BjpvM8g0Bk1DUHMULhE2s3aXz2ndr0aGc71BuJRKn1mgWqOyasT0le3wG47iOdgDwccCC9Iiq8KX6eklJIRr83IGY2Fe76Ms0d_Y8nTYnq5kOIZPvj5K0qdlzJW8iNKiD4Fzn6h8HeBHPYmaTo5UnuDwHsFhyphenhyphenr0dQD-I/s1700-nu-rw-lo-l85-e365/click-down.jpg" alt="ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVToHsiF5fqHzUwWqm9qkXI7-5BjpvM8g0Bk1DUHMULhE2s3aXz2ndr0aGc71BuJRKn1mgWqOyasT0le3wG47iOdgDwccCC9Iiq8KX6eklJIRr83IGY2Fe76Ms0d_Y8nTYnq5kOIZPvj5K0qdlzJW8iNKiD4Fzn6h8HeBHPYmaTo5UnuDwHsFhyphenhyphenr0dQD-I/s1700-nu-rw-lo-l85-e365/click-down.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;Marketing automation platform Click (formerly ClickDimensions) has taken its service offline amid reports of "unauthorized abuse" of customer application secrets.&lt;/p&gt;
 &lt;p&gt;"As a precautionary measure, we have temporarily taken our platform offline while our technical teams investigate and assess unusual activity," Click &lt;a href="https://status.clickdimensions.com/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in an alert.&lt;/p&gt;
 &lt;p&gt;"We are treating this matter as a high priority and are working to restore services as soon as it is safe and appropriate to do so."&lt;/p&gt;
@@ -1608,7 +1354,7 @@
       <title>Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign</title>
       <link>https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html</link>
       <description>Microsoft on Monday disclosed details of an artificial intelligence (AI)-assisted campaign that has targeted Ivanti's service principals and application integrations created under Entra ID tenants since December 19, 2026. The campaign is being tracked by the tech giant under the moniker Storm-3429.</description>
-      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi0MEfBnWNIrrsV-37K-tak5zNSqgFcjuZDkrhgMDNXdJOuPWqxh3RlvP9KiJPPzam5OK-jobUdFuISO8OUhQfRqG1oZavkslNFBU34AZrAhOWb2_ooyhRmas9GXGUCqR-QHrESris9iFI7FPEDv3659mwgKtz9IuShC1eoldxh7vL32Yrgno4HUWm45Dgc/s1700-nu-rw-lo-l85-e365/ivanti-hacks.jpg" alt="Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi0MEfBnWNIrrsV-37K-tak5zNSqgFcjuZDkrhgMDNXdJOuPWqxh3RlvP9KiJPPzam5OK-jobUdFuISO8OUhQfRqG1oZavkslNFBU34AZrAhOWb2_ooyhRmas9GXGUCqR-QHrESris9iFI7FPEDv3659mwgKtz9IuShC1eoldxh7vL32Yrgno4HUWm45Dgc/s1700-nu-rw-lo-l85-e365/ivanti-hacks.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;Microsoft on Monday &lt;a href="https://x.com/MsftSecIntel/status/2135135786915807389" rel="noopener noreferrer" target="_blank"&gt;disclosed&lt;/a&gt; details of an artificial intelligence (AI)-assisted campaign that has targeted Ivanti's service principals and application integrations created under Entra ID tenants since December 19, 2026.&lt;/p&gt;
 &lt;p&gt;The campaign is being tracked by the tech giant under the moniker &lt;strong&gt;Storm-3429&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;"The activity involved unauthorized access and use of application credentials used to access Microsoft Graph, conduct reconnaissance, search mailboxes, and establish persistent access," Microsoft said in an X post.&lt;/p&gt;
@@ -1668,7 +1414,7 @@
       <title>Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks</title>
       <link>https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html</link>
       <description>Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite…</description>
-      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1700-nu-rw-lo-l85-e365/apple-iphone.jpg" alt="Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1700-nu-rw-lo-l85-e365/apple-iphone.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;Apple on Monday &lt;a href="https://support.apple.com/en-us/100100" rel="noopener noreferrer" target="_blank"&gt;released&lt;/a&gt; a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks.&lt;/p&gt;
 &lt;p&gt;The vulnerability, tracked as &lt;strong&gt;CVE-2026-145459&lt;/strong&gt; (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database.&lt;/p&gt;
 &lt;p&gt;The iPhone maker said the issue was addressed by restricting folders where SQLite databases are processed during backup.&lt;/p&gt;
@@ -1702,5 +1448,38 @@
       <category>cyber</category>
       <pubDate>Tue, 22 Dec 2026 08:09:40 +0530</pubDate>
     <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1700-nu-rw-lo-l85-e365/apple-iphone.jpg" /><media:content url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1700-nu-rw-lo-l85-e365/apple-iphone.jpg" medium="image" type="image/jpeg" /><rssgen:body state="cached" fetched="2026-12-22T05:05:18+00:00" source="e232192fa0d69540d216a60e2c9053ef" /></item>
+    <item>
+      <title>U.S. Unseals ShinyHunters Indictment Over Alleged Hacks of More Than 60 Companies</title>
+      <link>https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html</link>
+      <description>The U.S. Department of Justice (DoJ) on Monday unsealed an indictment revealing the identities of two members of the notorious ShinyHunters hacking and extortion group.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAy5DeQqGUOpGrIfrjJwrxb4OpjmB_Pmg6owL2svsmgjt6Noh7_n2p0memcwgV4WU5P61mxDdw8nrNF2e5xRhO07hnOIMkL13PYHt9kDd5dXRs1lP8bVpWZmwFImc35BobT7KAlQIS5EjlJtVkFibL0wD_qAh7M34Au04XG77MsRxO7m-CyE1K5cmqxlmo/s1700-nu-rw-lo-l85-e365/shine.jpg" alt="U.S. Unseals ShinyHunters Indictment Over Alleged Hacks of More Than 60 Companies poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;The U.S. Department of Justice (DoJ) on Monday &lt;a href="https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted" rel="noopener noreferrer" target="_blank"&gt;unsealed&lt;/a&gt; an indictment revealing the identities of two members of the notorious &lt;a href="https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html" rel="noopener noreferrer" target="_blank"&gt;ShinyHunters&lt;/a&gt; hacking and extortion group.&lt;/p&gt;
+&lt;p&gt;The indictment, originally returned in December 2025, has charged &lt;strong&gt;Adel Zohair El Mainy&lt;/strong&gt; (aka Yuro and YuroSH), 23, of Bolbec, France, and &lt;strong&gt;Rafael Lenoir&lt;/strong&gt; (aka Hollow, Clown Piece, and Trihash), 27, of Valdalliere, France, with two counts of conspiracy and conspiracy to commit wire fraud. El Mainy has also been charged with two counts of aggravated identity theft and five counts of wire fraud.&lt;/p&gt;
+&lt;p&gt;El Mainy and Lenoir are accused of participation in a scheme to break into and siphon sensitive data from over 60 companies, including many American companies, between 2020 and 2021. In addition, El Mainy is said to have extorted at least 30 hacking victims between 2023 and 2025, demanding more than $30 million. He was allegedly paid over $6.9 million.&lt;/p&gt;
+&lt;p&gt;The two defendants also allegedly operated the BreachForums cybercrime forum from 2023 to 2025 to purchase and sell stolen information in order to fuel further fraud. They were arrested in France in June and September 2025, respectively, as part of a close cooperation between the U.S. and French authorities.&lt;/p&gt;
+&lt;p&gt;"In 2020 and 2021, these two defendants were key participants in the ShinyHunters hacking group, which stole data and demanded ransoms from more than 60 companies, including some in the Western District of Washington," said Acting U.S. Attorney Neil Floyd for the Western District of Washington.&lt;/p&gt;
+&lt;p&gt;"Then, El Mainy adopted ShinyHunters as his individual moniker and continued extorting hacking victims between 2023 and 2025. Not only did El Mainy lie to companies to obtain ransom payments, he also stole from other hackers by lying about the amount of ransom payments and keeping more than his agreed-upon share."&lt;/p&gt;
+&lt;p&gt;According to Brett Leatherman, Operations Director of the U.S. Federal Bureau of Investigation's (FBI) Cyber Branch, El Mainy and Lenoir played a crucial role in the ShinyHunters hacking group and the operation of BreachForums.&lt;/p&gt;
+&lt;p&gt;"In some instances, El Mainy is alleged to have hacked or participated in hacking the victims, while in other instances, El Mainy allegedly handled the extortion after other cybercriminals had committed the hacks," the DoJ said.&lt;/p&gt;
+&lt;p&gt;"While El Mainy allegedly claimed he would destroy the data if the ransom was paid, at times he did not actually destroy the data. El Mainy also allegedly misrepresented to some victims that stolen data had been stolen by ShinyHunters when in fact El Mainy was only providing extortion as a service, which bolstered the reputation of the ShinyHunters moniker."&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;In addition, El Mainy is alleged to have lied to co-conspirators in some cases about the amount of ransom he was paid so that he could retain a larger chunk of ransom payments to himself.&lt;/p&gt;
+&lt;p&gt;The defendant, representing himself as the owner of BreachForums, also advertised stolen data on the forum. He reportedly sold a database containing 70 million customer records, including Social Security numbers, siphoned from a telecommunications company.&lt;/p&gt;
+&lt;p&gt;To confuse law enforcement officials and give the impression that he was not behind the criminal acts, El Mainy is believed to have shared access to accounts identified with the ShinyHunters moniker so that others could step in and continue the acts, thereby making them question "whether they had the correct 'ShinyHunters' in custody."&lt;/p&gt;
+&lt;p&gt;ShinyHunters was &lt;a href="https://thehackernews.com/2021/08/researchers-detail-modus-operandi-of.html" rel="noopener noreferrer" target="_blank"&gt;formed&lt;/a&gt; in January 2020 as a financially motivated operation that hacked into private companies and stole confidential and proprietary information. The group then advertised the data for sale on underground dark web forums, like &lt;a href="https://thehackernews.com/2022/04/fbi-europol-seize-raidforums-hacker.html" rel="noopener noreferrer" target="_blank"&gt;RaidForums&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Originally consisting of mostly French criminal actors, ShinyHunters has since evolved into a loose-knit network that operates under a common alias, while teaming up with &lt;a href="https://thehackernews.com/2025/11/a-cybercrime-merger-like-no-other.html" rel="noopener noreferrer" target="_blank"&gt;members of rival gangs&lt;/a&gt; like Scattered Spider and LAPSUS$ to target a broad range of sectors using sophisticated social engineering attacks.&lt;/p&gt;
+&lt;p&gt;According to cybersecurity journalist &lt;a href="https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/" rel="noopener noreferrer" target="_blank"&gt;Brian Krebs&lt;/a&gt;, infighting among the group's members led to the official ShinyHunters Telegram account posting photos and personal details of El Mainy and Lenoir in June 2025, around the same time the former was arrested.&lt;/p&gt;
+&lt;p&gt;In addition to El Mainy and Lenoir, three other members of ShinyHunters have been previously charged in the U.S., with one of them, Sebastien Raoult (aka Sezyo Kaizen), extradited to the U.S. in January 2023 and &lt;a href="https://www.justice.gov/usao-wdwa/pr/member-notorious-international-hacking-crew-sentenced-prison" rel="noopener noreferrer" target="_blank"&gt;sentenced&lt;/a&gt; to three years in prison a year later. Raoult was arrested in 2022 in Morocco.&lt;/p&gt;
+&lt;p&gt;The development comes as a suspected ShinyHunters member Pepijn van der Stap, who was &lt;a href="https://thehackernews.com/2026/09/dutch-police-arrest-24-year-old.html" rel="noopener noreferrer" target="_blank"&gt;arrested&lt;/a&gt; in September 2026, is also &lt;a href="https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html" rel="noopener noreferrer" target="_blank"&gt;facing charges&lt;/a&gt; in the Netherlands for allegedly hatching a murder-for-hire scheme targeting two people: El Mainy and &lt;a href="https://austinlarsen.me/about/" rel="noopener noreferrer" target="_blank"&gt;Austin Larsen&lt;/a&gt;, a former security researcher at Google who now heads threat intelligence at mobile security firm iVerify.&lt;/p&gt;
+&lt;p&gt;In a court appearance on Monday, van der Stap &lt;a href="https://www.rtl.nl/nieuws/binnenland/artikel/5671788/pepijn-shinyhunters-pro-forma-zitting-rechtbank" rel="noopener noreferrer" target="_blank"&gt;denied&lt;/a&gt; the murder-for-hire allegations, stating that the  threats were "not meant to be taken seriously." He also testified that he carried out maintenance on the group's infrastructure and worked as a "digital handyman."&lt;/p&gt;
+&lt;p&gt;Earlier this year, Larsen also &lt;a href="https://www.wired.com/story/an-undercover-google-analyst-infiltrated-a-notorious-supply-chain-hacking-gang/" rel="noopener noreferrer" target="_blank"&gt;revealed&lt;/a&gt; how Google used bogus hacker personas to break into the inner circle of TeamPCP, a cybercrime group responsible for a disproportionate number of software supply chain attacks targeting the open-source ecosystem over the past year.&lt;/p&gt;
+&lt;p&gt;This enabled the tech giant to gain visibility into the TeamPCP internal operations, finding that "someone within the group's core circle was, distinct from the group's supply chain hacking, using an AI tool to develop a &lt;a href="https://thehackernews.com/2026/05/hackers-used-ai-to-develop-first-known.html" rel="noopener noreferrer" target="_blank"&gt;zero-day exploit&lt;/a&gt;" in an unspecified open-source system administration tool to bypass two-factor authentication (2FA).&lt;/p&gt;
+&lt;p&gt;Continued monitoring also uncovered that TeamPCP invited other cybercriminal groups, including ShinyHunters, to collaborate with it, giving them access to the stolen credentials in exchange for a cut of the extortion payments they managed to extract from victims.&lt;/p&gt;
+&lt;p&gt;However, ShinyHunters went back on its partnership by conducting extortion operations using credentials procured by TeamPCP, but without giving the group their share of the payments, eventually prompting TeamPCP to close ranks and narrow its inner circle.&lt;/p&gt;
+&lt;p&gt;In the process, the ShinyHunters group would go on to share intelligence with Google, additional information that helped the company follow a trail of &lt;a href="https://flare.io/learn/resources/blog/teampcp-software-supply-chain-attacks" rel="noopener noreferrer" target="_blank"&gt;operational security errors&lt;/a&gt; made by TeamPCP leaders and identify them, &lt;a href="https://thehackernews.com/2026/08/alleged-teampcp-hackers-charged-in.html" rel="noopener noreferrer" target="_blank"&gt;leading to their arrest&lt;/a&gt; in August 2026.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 22 Dec 2026 13:03:08 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAy5DeQqGUOpGrIfrjJwrxb4OpjmB_Pmg6owL2svsmgjt6Noh7_n2p0memcwgV4WU5P61mxDdw8nrNF2e5xRhO07hnOIMkL13PYHt9kDd5dXRs1lP8bVpWZmwFImc35BobT7KAlQIS5EjlJtVkFibL0wD_qAh7M34Au04XG77MsRxO7m-CyE1K5cmqxlmo/s1700-nu-rw-lo-l85-e365/shine.jpg" /><media:content url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAy5DeQqGUOpGrIfrjJwrxb4OpjmB_Pmg6owL2svsmgjt6Noh7_n2p0memcwgV4WU5P61mxDdw8nrNF2e5xRhO07hnOIMkL13PYHt9kDd5dXRs1lP8bVpWZmwFImc35BobT7KAlQIS5EjlJtVkFibL0wD_qAh7M34Au04XG77MsRxO7m-CyE1K5cmqxlmo/s1700-nu-rw-lo-l85-e365/shine.jpg" medium="image" type="image/jpeg" /><rssgen:body state="cached" fetched="2026-12-22T09:12:44+00:00" source="48803491b77a2cdaf06536f09779a466" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
