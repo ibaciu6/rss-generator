@@ -1,3 +1,15 @@
+# [2026-12-22] - Recommended-article blocks out of blog feeds
+
+- **"Citește și..." recommended-article cards no longer ship in blog
+  items** (revoblog's labelled aside with thumbnail link, APADOR-CH's
+  heading plus embedded post). The `related-posts` module now drops
+  aria-labelled related/recommended containers and is wired to every
+  blog/local feed; `boilerplate` recognises the heading on any block
+  tag (with `...`/unaccented variants) when the block under it is a
+  link list, a link-dominant card, or a WordPress post embed. A prose
+  section under the same heading is kept. Existing items are cleaned
+  in place on the next publish.
+
 # [2026-12-22] - Secondary link buttons under Play/Trailer
 
 - **Magnet, IMDb, TMDb and EpGuides are now smaller buttons in a row
