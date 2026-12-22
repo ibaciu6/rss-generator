@@ -68,7 +68,8 @@ class TestSynopsisGeneration:
 
         desc = ET.parse(feed).getroot().findtext("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded")
         assert OVERVIEW in desc
-        assert desc.index("image.tmdb.org") < desc.index("feed-synopsis") < desc.index("▶ Play")
+        # Play/Trailer buttons sit directly under the poster, plot after them.
+        assert desc.index("image.tmdb.org") < desc.index("▶ Play") < desc.index("feed-synopsis")
 
     def test_episode_item_uses_the_series_overview(self, tmp_path):
         feed = tmp_path / "showrss.xml"

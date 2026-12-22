@@ -1,3 +1,12 @@
+# [2026-12-22] - Play/Trailer buttons under the poster
+
+- **▶ Play and Trailer are now large buttons directly under the poster**
+  in streaming feed items (green Play, mauve Trailer, 18px, padded tap
+  targets), instead of small links in the row after the body. IMDb, TMDb
+  and EpGuides stay secondary in the small link row after the body.
+  Existing items are restyled in place on the next publish; the composer
+  pass is idempotent.
+
 # [2026-12-20] - Remove pages password gate
 
 - **The index page and reader are now public with no password.** Removed
