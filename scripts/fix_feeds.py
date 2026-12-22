@@ -23,7 +23,7 @@ from core.feed import (
     write_feed_tree,
 )
 from core.profiles import ResolvedProfile
-from scripts.enrichers.content_modules import compose_description
+from scripts.enrichers.content_modules import compose_description, secondary_button_style
 from scripts.enrichers.postprocess_steps import step_enabled
 
 FEEDS_DIR = Path(__file__).resolve().parent.parent / "feeds"
@@ -379,8 +379,11 @@ def fix_magnet_download_link(desc: str, link: str) -> str:
     # in a malformed magnet from closing the attribute and injecting markup --
     # the URI is data, not code.
     href = escape(link, quote=True)
+    # Same small-button style the composer gives the secondary row, so the
+    # anchor already reads as a button on feeds whose modules never claim it.
     anchor = (
-        f'<a href="{href}" target="_blank" rel="noopener noreferrer">'
+        f'<a href="{href}" target="_blank" rel="noopener noreferrer" '
+        f'style="{secondary_button_style("magnet")}">'
         f'<b>{MAGNET_LABEL}</b></a>'
     )
     # Under the poster when there is one -- the composer leaves the poster at the

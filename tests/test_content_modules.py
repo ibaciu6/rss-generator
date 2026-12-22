@@ -21,6 +21,7 @@ TRAILER = '<a href="https://example.com/trailer"><b>Trailer</b></a>'
 IMDB = '<a href="https://www.imdb.com/title/tt1/"><b>IMDb</b></a>'
 TMDB = '<a href="https://www.themoviedb.org/movie/1"><b>TMDb</b></a>'
 EPGUIDES = '<a href="https://epguides.com/Show/"><b>EpGuides</b></a>'
+MAGNET = '<a href="magnet:?xt=urn:btih:abc"><b>Magnet</b></a>'
 DATE = '<p id="feed-day"><strong>Air date:</strong> 2026-11-13</p>'
 
 
@@ -34,6 +35,7 @@ def test_registry_order_is_the_default_layout() -> None:
         "synopsis",
         "play",
         "trailer",
+        "magnet",
         "imdb",
         "tmdb",
         "epguides",
@@ -43,7 +45,7 @@ def test_registry_order_is_the_default_layout() -> None:
     assert MODULE_BY_NAME["synopsis"].slot == "body"
     assert all(
         MODULE_BY_NAME[name].slot == "tail"
-        for name in ("play", "trailer", "imdb", "tmdb", "epguides")
+        for name in ("play", "trailer", "magnet", "imdb", "tmdb", "epguides")
     )
 
 
@@ -61,6 +63,7 @@ def test_a_streaming_movie_feed_gets_the_posters_links_and_play_block() -> None:
         "synopsis",
         "play",
         "trailer",
+        "magnet",
         "imdb",
         "tmdb",
         "epguides",
@@ -200,18 +203,28 @@ def test_an_explicit_tail_order_is_honoured() -> None:
     assert out.index("Trailer") < out.index("▶ Play") < out.index("Body")
 
 
-def test_the_full_registry_order_is_play_trailer_imdb_tmdb_epguides() -> None:
+def test_the_full_registry_order_is_play_trailer_then_secondary_buttons() -> None:
     desc = (
         f"{POSTER}<br>{EPGUIDES}<br>Body<br>{TMDB}<br>{IMDB}<br>"
-        f"{TRAILER}<br>{PLAY}"
+        f"{MAGNET}<br>{TRAILER}<br>{PLAY}"
     )
-    out = compose_description(
-        desc, ("air-date", "poster", "play", "trailer", "imdb", "tmdb", "epguides")
+    modules = (
+        "air-date", "poster", "play", "trailer",
+        "magnet", "imdb", "tmdb", "epguides",
     )
-    positions = [out.index(label) for label in ("\u25b6 Play", "Trailer", "IMDb", "TMDb", "EpGuides")]
+    out = compose_description(desc, modules)
+    labels = ("\u25b6 Play", "Trailer", "Magnet", "IMDb", "TMDb", "EpGuides")
+    positions = [out.index(label) for label in labels]
     assert positions == sorted(positions)
-    # Buttons under the poster, secondary links after the body.
-    assert positions[1] < out.index("Body") < positions[2]
+    # Large buttons under the poster, smaller buttons under those, then body.
+    assert positions[-1] < out.index("Body")
+    assert out.count("font-size:18px") == 2  # Play + Trailer only
+    assert out.count("font-size:14px") == 4  # Magnet/IMDb/TMDb/EpGuides
+    assert "background:#fab387" in out  # Magnet
+    assert "background:#f9e2af" in out  # IMDb
+    assert "background:#89b4fa" in out  # TMDb
+    assert "background:#94e2d5" in out  # EpGuides
+    assert compose_description(out, modules) == out
 
 
 def test_a_disabled_poster_is_never_deleted() -> None:
@@ -298,3 +311,11 @@ def test_claiming_a_middot_link_row_leaves_no_stray_separators() -> None:
     out = compose_description(desc, ("poster", "play", "trailer", "imdb"))
     assert "· ·" not in out
     assert compose_description(out, ("poster", "play", "trailer", "imdb")) == out
+
+
+def test_secondary_buttons_sit_under_the_poster_without_primary() -> None:
+    desc = f"{POSTER}<br>Body<br>{MAGNET}<br>{IMDB}"
+    out = compose_description(desc, ("poster", "magnet", "imdb"))
+    assert out.index("Magnet") < out.index("IMDb") < out.index("Body")
+    assert out.count("font-size:14px") == 2
+    assert compose_description(out, ("poster", "magnet", "imdb")) == out

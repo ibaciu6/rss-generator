@@ -655,6 +655,7 @@ def test_content_modules_absent_uses_the_category_defaults() -> None:
         "synopsis",
         "play",
         "trailer",
+        "magnet",
         "imdb",
         "tmdb",
         "epguides",
