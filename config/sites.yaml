@@ -27,7 +27,14 @@ sites:
     kind: series
     category: episodes
     # Match the primary's window so a failover feed is the same size.
-    max_items: 24
+    # Omission window (2026-12-22): cap 24 on one listing page
+    # spanned ~0-20h, shorter than observed publish gaps
+    # (up to ~16h) plus reader polling lag, so items could
+    # fall off before ever being published. 3 pages x cap 72
+    # roughly triples the window; /page/N/ verified distinct
+    # on fsonline + hydrahd 2026-12-22.
+    max_items: 72
+    pages: 3
     min_items: 10
     language: ro
   seriale-online-movies:
@@ -49,7 +56,14 @@ sites:
     feed_file: seriale-online-movies.xml
     kind: movie
     category: movies
-    max_items: 24
+    # Omission window (2026-12-22): cap 24 on one listing page
+    # spanned ~0-20h, shorter than observed publish gaps
+    # (up to ~16h) plus reader polling lag, so items could
+    # fall off before ever being published. 3 pages x cap 72
+    # roughly triples the window; /page/N/ verified distinct
+    # on fsonline + hydrahd 2026-12-22.
+    max_items: 72
+    pages: 3
     min_items: 10
     language: ro
   fsonline-episodes:
@@ -84,7 +98,14 @@ sites:
     feed_file: fsonline-episodes.xml
     kind: series
     category: episodes
-    max_items: 24
+    # Omission window (2026-12-22): cap 24 on one listing page
+    # spanned ~0-20h, shorter than observed publish gaps
+    # (up to ~16h) plus reader polling lag, so items could
+    # fall off before ever being published. 3 pages x cap 72
+    # roughly triples the window; /page/N/ verified distinct
+    # on fsonline + hydrahd 2026-12-22.
+    max_items: 72
+    pages: 3
     # SSR degradation guard: below this the listing fell
     # through to fallbacks instead of publishing a stub.
     min_items: 10
@@ -117,7 +138,14 @@ sites:
     feed_file: fsonline-movies.xml
     kind: movie
     category: movies
-    max_items: 24
+    # Omission window (2026-12-22): cap 24 on one listing page
+    # spanned ~0-20h, shorter than observed publish gaps
+    # (up to ~16h) plus reader polling lag, so items could
+    # fall off before ever being published. 3 pages x cap 72
+    # roughly triples the window; /page/N/ verified distinct
+    # on fsonline + hydrahd 2026-12-22.
+    max_items: 72
+    pages: 3
     # SSR degradation guard: below this the listing fell
     # through to fallbacks instead of publishing a stub.
     min_items: 10
@@ -336,7 +364,14 @@ sites:
     feed_file: hydrahd-movies.xml
     kind: movie
     category: movies
-    max_items: 24
+    # Omission window (2026-12-22): cap 24 on one listing page
+    # spanned ~0-20h, shorter than observed publish gaps
+    # (up to ~16h) plus reader polling lag, so items could
+    # fall off before ever being published. 3 pages x cap 72
+    # roughly triples the window; /page/N/ verified distinct
+    # on fsonline + hydrahd 2026-12-22.
+    max_items: 72
+    pages: 3
     # SSR degradation guard: below this the listing fell
     # through to fallbacks instead of publishing a stub.
     min_items: 10
