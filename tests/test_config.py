@@ -516,6 +516,30 @@ def test_site_config_validates_invalid_pages() -> None:
         )
 
 
+def test_high_volume_streaming_windows_cover_publish_gaps() -> None:
+    """fsonline/hydrahd caps must outlast publish gaps + reader lag.
+
+    Cap 24 on a single listing page spanned ~0-20h (2026-12-22
+    health check) while publish gaps run up to ~16h, so items could
+    fall off the listing before ever being published. The widened
+    window needs both halves: pages>1 fetches older listing pages
+    and max_items keeps them; either alone still truncates at 24.
+    Backups match their primaries so failover keeps the same window.
+    """
+    config = load_config(Path(__file__).parent.parent / "config" / "sites.yaml")
+    by_name = {site.name: site for site in config.sites}
+    for name in (
+        "fsonline-episodes",
+        "fsonline-movies",
+        "hydrahd-movies",
+        "seriale-online-episodes",
+        "seriale-online-movies",
+    ):
+        site = by_name[name]
+        assert site.pages >= 3, name
+        assert site.max_items is not None and site.max_items >= 72, name
+
+
 def test_load_config_empty_yaml_returns_empty_config(tmp_path: Path) -> None:
     cfg_path = tmp_path / "sites.yaml"
     cfg_path.write_text("", encoding="utf-8")

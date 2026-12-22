@@ -1,3 +1,14 @@
+# [2026-12-22] - Wider fsonline/hydrahd windows so items cannot be omitted
+
+- **fsonline-episodes, fsonline-movies and hydrahd-movies now fetch
+  3 listing pages with cap 72** (was cap 24 on one page, spanning
+  ~0-20h). Publish gaps run up to ~16h plus reader polling lag, so
+  items could fall off the listing before ever being published.
+  `/page/N/` pagination verified distinct on both sites 2026-12-22;
+  the seriale-online backups match so a failover feed keeps the same
+  window. Existing items keep their GUIDs; older items re-enter the
+  feed once on the next publish.
+
 # [2026-12-22] - Recommended-article blocks out of blog feeds
 
 - **"Citește și..." recommended-article cards no longer ship in blog
