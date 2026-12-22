@@ -1,3 +1,13 @@
+# [2026-12-22] - Secondary link buttons under Play/Trailer
+
+- **Magnet, IMDb, TMDb and EpGuides are now smaller buttons in a row
+  directly under the large Play/Trailer buttons**, instead of small links
+  after the body, so every action link sits together under the poster.
+  Magnet joins the content-module registry (claimed from wherever the
+  fix stage or the source left it); the fix stage writes it with the
+  same button style. Existing items are restyled in place on the next
+  publish; the composer pass stays idempotent.
+
 # [2026-12-22] - Play/Trailer buttons under the poster
 
 - **▶ Play and Trailer are now large buttons directly under the poster**

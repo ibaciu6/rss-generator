@@ -201,7 +201,8 @@ def test_fix_description_html_places_the_enabled_modules(monkeypatch) -> None:
         re.sub(r"</?b>", "", a).strip("\u25b6 ")
         for a in re.findall(r"<b>[^<]*</b>", out)
     ] == ["Play", "Trailer", "IMDb", "TMDb"], out
-    assert out.rindex("Overview.") < out.index("TMDb")
+    # Secondary buttons sit under Play/Trailer, before the body.
+    assert out.index("TMDb") < out.index("Overview.")
     assert out == ff.fix_description_html(out, "some-poster-feed.xml")
 
 

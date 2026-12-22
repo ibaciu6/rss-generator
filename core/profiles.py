@@ -61,7 +61,7 @@ FETCH_PROFILES = ("ssr", "browser", "rss", "http")
 # holds the two name lists to each other.
 CONTENT_MODULE_NAMES = (
     "air-date", "poster", "synopsis", "play",
-    "trailer", "imdb", "tmdb", "epguides",
+    "trailer", "magnet", "imdb", "tmdb", "epguides",
 )
 # Canonical fix-stage step order; registry in
 # scripts/enrichers/postprocess_steps.py, likewise test-held.

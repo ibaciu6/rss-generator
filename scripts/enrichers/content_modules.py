@@ -1,7 +1,8 @@
 """Independently enableable content modules for a feed item.
 
 Each module owns one bit of an item's body (the air date, the poster, the plot
-synopsis, the play link, the trailer, IMDb, TMDb, EpGuides) and declares where
+synopsis, the play link, the trailer, the magnet download, IMDb, TMDb,
+EpGuides) and declares where
 that bit belongs: a **lead** module goes above the poster, the **poster** is the
 item's anchor, a **body** module sits in the prose between poster and links, and
 a **tail** module goes after the body with the other links.
@@ -70,6 +71,10 @@ CONTENT_MODULES: tuple[ContentModule, ...] = (
     ContentModule(name="synopsis", slot="body"),
     ContentModule(name="play", slot="tail", labels=_player_labels()),
     ContentModule(name="trailer", slot="tail", labels=("Trailer",)),
+    # The magnet anchor is written by the fix stage (fix_magnet_download_link)
+    # for items whose own <link> is a magnet URI; claiming it here puts it in
+    # the secondary button row instead of wherever that stage left it.
+    ContentModule(name="magnet", slot="tail", labels=("Magnet",)),
     ContentModule(name="imdb", slot="tail", labels=("IMDb",)),
     ContentModule(name="tmdb", slot="tail", labels=("TMDb",)),
     ContentModule(name="epguides", slot="tail", labels=("EpGuides",)),
@@ -248,14 +253,44 @@ _BUTTON_STYLE = (
     "text-decoration:none;color:#1e1e2e;background:{bg};"
 )
 _BUTTON_BG = {"play": "#a6e3a1", "trailer": "#cba6f7"}
+# Every other generated action link (Magnet, IMDb, TMDb, EpGuides) is a
+# smaller button in a row directly under Play/Trailer, so all of an item's
+# actions sit together under the poster instead of trailing the body.
+_SECONDARY_BUTTON_STYLE = (
+    "display:inline-block;padding:6px 14px;margin:4px 8px 4px 0;"
+    "border-radius:6px;font-size:14px;font-weight:600;line-height:1.2;"
+    "text-decoration:none;color:#1e1e2e;background:{bg};"
+)
+_SECONDARY_BUTTON_BG = {
+    "magnet": "#fab387",
+    "imdb": "#f9e2af",
+    "tmdb": "#89b4fa",
+    "epguides": "#94e2d5",
+}
+
+
+def secondary_button_style(module: str) -> str:
+    """Inline style for a secondary action button (Magnet/IMDb/TMDb/EpGuides).
+
+    Shared with the fix stage, which writes the Magnet anchor before the
+    composer claims it, so the two never drift apart.
+    """
+    return _SECONDARY_BUTTON_STYLE.format(bg=_SECONDARY_BUTTON_BG[module])
 _ANCHOR_OPEN_RE = re.compile(r"<a\b[^>]*>", re.IGNORECASE)
 _STYLE_ATTR_RE = re.compile(r'\sstyle="[^"]*"', re.IGNORECASE)
 _B_STYLE_RE = re.compile(r'(<b)\s+style="[^"]*"(\s*>)', re.IGNORECASE)
 
 
 def _button_anchor(anchor: str, module: str) -> str:
-    """Restyle a claimed Play/Trailer anchor as a large button, idempotently."""
-    style = _BUTTON_STYLE.format(bg=_BUTTON_BG[module])
+    """Restyle a claimed action anchor as a button, idempotently.
+
+    Play/Trailer get the large primary button; every other claimed link
+    (Magnet, IMDb, TMDb, EpGuides) gets the smaller secondary one.
+    """
+    if module in _PRIMARY_MODULES:
+        style = _BUTTON_STYLE.format(bg=_BUTTON_BG[module])
+    else:
+        style = secondary_button_style(module)
 
     def restyle(match: re.Match[str]) -> str:
         opening = _STYLE_ATTR_RE.sub("", match.group(0))
@@ -328,7 +363,7 @@ def compose_description(
                 if name in _PRIMARY_MODULES:
                     primary_links.append(_button_anchor(match.group(0), name))
                 else:
-                    links.append(match.group(0))
+                    links.append(_button_anchor(match.group(0), name))
                 spans.append((match.start(), match.end()))
                 claimed = True
         if claimed:
@@ -357,14 +392,15 @@ def compose_description(
         out = "<br>".join(pieces)
         # Play/Trailer are the two links actually clicked, and the eye goes
         # poster -> buttons, so they sit directly under the poster as large
-        # buttons instead of in the small link row after the body. IMDb/TMDb/
-        # EpGuides stay secondary, after the body.
+        # buttons. The other action links (Magnet, IMDb, TMDb, EpGuides)
+        # follow as a row of smaller buttons under them, before the body,
+        # so every action is in one place.
         if primary_links:
             out += '<p class="feed-links">' + "".join(primary_links) + "</p>"
+        if links:
+            out += '<p class="feed-links">' + "".join(links) + "</p>"
         if body:
             out += "<br>" + body
-        if links:
-            out += '<p class="feed-links">' + " · ".join(links) + "</p>"
         if fallback:
             out += fallback
         return out
@@ -373,14 +409,16 @@ def compose_description(
     # that a disabled poster module must not delete; it is left exactly where it
     # was, and only the enabled tail links are moved to the end.
     out = body
-    if primary_links:
-        buttons = '<p class="feed-links">' + "".join(primary_links) + "</p>"
+    if primary_links or links:
+        buttons = ""
+        if primary_links:
+            buttons += '<p class="feed-links">' + "".join(primary_links) + "</p>"
+        if links:
+            buttons += '<p class="feed-links">' + "".join(links) + "</p>"
         # A poster the disabled poster module left in the body still anchors
         # the buttons; without one they lead, where they cannot be missed.
         img = _POSTER_UNIT_RE.search(out)
         out = out[: img.end()] + buttons + out[img.end() :] if img else buttons + out
-    if links:
-        out += '<p class="feed-links">' + " · ".join(links) + "</p>"
     if fallback:
         out += fallback
     return out
