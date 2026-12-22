@@ -8,22 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 09:01:49 +0000</lastBuildDate>
-    <pubDate>Mon, 21 Dec 2026 09:01:49 +0000</pubDate>
+    <lastBuildDate>Tue, 22 Dec 2026 01:32:36 +0000</lastBuildDate>
+    <pubDate>Tue, 22 Dec 2026 01:32:36 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Character.ai Wants to Sell Its Personal Data</title>
-      <link>https://www.schneier.com/blog/archives/2026/12/character-ai-wants-to-sell-its-personal-data.html</link>
-      <description>The company Character.ai, now in bankruptcy proceedings, wants to sell millions of chat transcripts. A coalition of state attorneys general are suing to block the sale. This is not the first time we’ve seen data as a valuable asset in a bankruptcy proceeding.</description>
-      <content:encoded>&lt;p&gt;The company Character.ai, now in bankruptcy proceedings, wants to &lt;a href="https://gizmodo.com/character-ai-wants-to-sell-millions-of-user-chats-to-the-highest-bidder-2000845664"&gt;sell&lt;/a&gt; millions of chat transcripts. A coalition of state attorneys general are suing to block the sale.&lt;/p&gt;
-&lt;p&gt;This is not the first time we’ve seen data as a valuable asset in a bankruptcy proceeding.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/character-ai-wants-to-sell-its-personal-data.html</guid>
-      <category>cyber</category>
-      <category>Uncategorized</category>
-      <category>AI</category>
-      <category>chatbots</category>
-      <pubDate>Thu, 10 Dec 2026 12:03:43 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-21T09:13:53+00:00" source="d3dd2386863b9dbad5fd6e67613b44b3" /></item>
     <item>
       <title>Stealing Cryptocurrency Using Look-Alike Addresses</title>
       <link>https://www.schneier.com/blog/archives/2026/12/stealing-cryptocurrency-using-look-alike-addresses.html</link>
@@ -175,5 +162,22 @@
       <category>squid</category>
       <pubDate>Fri, 18 Dec 2026 22:03:46 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-21T09:14:39+00:00" source="1d081af0faaf852edf24a16f5d4398d8" /></item>
+    <item>
+      <title>Meta Spies on Muse Conversations</title>
+      <link>https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html</link>
+      <description>Of course Meta is spying on your conversations with its AI models—how could they resist? Now they’ve made it official, with something called “ interests “: We are introducing Interests, an optional new connector that enables Muse to share your interests with Meta’s other apps, including Instagram and Facebook.</description>
+      <content:encoded>&lt;p&gt;Of course Meta is spying on your conversations with its AI models—how could they resist? Now they’ve made it official, with something called “&lt;a href="https://muse.ai/blog/muse-interests-connector"&gt;interests&lt;/a&gt;“:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;We are introducing Interests, an optional new connector that enables Muse to share your interests with Meta’s other apps, including Instagram and Facebook. This will help personalize your experience and show you better content, including more relevant ads and shopping recommendations.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;Basically, they will use your Muse conversations to target ads.&lt;/p&gt;
+&lt;p&gt;Their announcement talks a lot about putting users in control, but we know how that goes. The controls will be hard to find, and the defaults will change. Right now this feature is default off for existing users, but default on for new users.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/"&gt;More&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;Meta says that Interests summaries will not include highly personal information, such as your religious beliefs and sexual orientation, and will instead focus on listing your tastes, hobbies and preferences. In addition, you’ll have full visibility of your summary and will be able to edit it as you see fit. To do so, you’ll have to go into Muse’s Settings and open the Interests connector. From there, you’ll be able to ask the agent to remove interests you don’t want to share with Meta’s other apps.&lt;/p&gt;&lt;/blockquote&gt;</content:encoded>
+      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html</guid>
+      <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>AI</category>
+      <category>LLM</category>
+      <pubDate>Mon, 21 Dec 2026 12:02:10 +0000</pubDate>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-22T01:45:38+00:00" source="30c6d7867fdcaaf91cdcbd9585e992f0" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
