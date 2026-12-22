@@ -80,10 +80,12 @@ def test_movie_item_gets_metadata_media_categories_and_direct_trailer(tmp_path):
     assert "Director: Grace Hopper" in body
     # 10: backdrop banner.
     assert 'class="feed-backdrop"' in body
-    # 6: one horizontal, colour-free link row; poster wrapped in player link.
+    # 6: Play/Trailer are large buttons under the poster; the secondary
+    # links keep the small colour-free row after the body.
     assert '<p class="feed-links">' in body
     assert " · " in body
-    assert "color:#" not in body
+    assert "background:#a6e3a1" in body and "background:#cba6f7" in body
+    assert body.index("▶ Play") < body.index("Trailer") < body.index("IMDb")
     assert 'alt="The Show (2026) poster"' in body
     # 8: direct trailer, not a search.
     assert "youtube.com/watch?v=abc123XYZ_-" in body

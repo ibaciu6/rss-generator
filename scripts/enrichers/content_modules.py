@@ -226,9 +226,43 @@ def _clean_body(text: str) -> str:
     composer cannot add one more break per pass (the bug that made the air-date
     pass grow a `<br>` on every run of a poster feed).
     """
+    # Separators left behind when a "Play · Trailer · IMDb" row is claimed
+    # anchor by anchor: a run of middots with no words between breaks.
+    text = re.sub(
+        r"(?:<br\s*/?>)?\s*(?:·\s*){2,}(?=<br\s*/?>|<p\b|$)", "", text
+    )
     text = _EDGE_BR_RE.sub("", text.strip())
     text = _BR_RUN_RE.sub("<br>", text)
     return text.strip()
+
+
+
+# Play and Trailer are the primary actions: large Catppuccin buttons directly
+# under the poster. Inline styles only (feed HTML has no stylesheet in
+# Inoreader/other readers), using properties the sanitiser allowlists, with
+# dark text on pastel so they read on light and dark reader themes alike.
+_PRIMARY_MODULES = frozenset({"play", "trailer"})
+_BUTTON_STYLE = (
+    "display:inline-block;padding:12px 26px;margin:8px 10px 8px 0;"
+    "border-radius:8px;font-size:18px;font-weight:700;line-height:1.2;"
+    "text-decoration:none;color:#1e1e2e;background:{bg};"
+)
+_BUTTON_BG = {"play": "#a6e3a1", "trailer": "#cba6f7"}
+_ANCHOR_OPEN_RE = re.compile(r"<a\b[^>]*>", re.IGNORECASE)
+_STYLE_ATTR_RE = re.compile(r'\sstyle="[^"]*"', re.IGNORECASE)
+_B_STYLE_RE = re.compile(r'(<b)\s+style="[^"]*"(\s*>)', re.IGNORECASE)
+
+
+def _button_anchor(anchor: str, module: str) -> str:
+    """Restyle a claimed Play/Trailer anchor as a large button, idempotently."""
+    style = _BUTTON_STYLE.format(bg=_BUTTON_BG[module])
+
+    def restyle(match: re.Match[str]) -> str:
+        opening = _STYLE_ATTR_RE.sub("", match.group(0))
+        return opening[:-1] + f' style="{style}">'
+
+    anchor = _ANCHOR_OPEN_RE.sub(restyle, anchor, count=1)
+    return _B_STYLE_RE.sub(r"\1\2", anchor)
 
 
 def compose_description(
@@ -279,6 +313,7 @@ def compose_description(
             spans.append((date_match.start(), date_match.end()))
 
     links: list[str] = []
+    primary_links: list[str] = []
     claimed_labels: set[str] = set()
     for name in enabled:
         module = MODULE_BY_NAME[name]
@@ -290,7 +325,10 @@ def compose_description(
         claimed = False
         for match in _ANCHOR_RE.finditer(desc):
             if _anchor_text(match.group(0)) in labels:
-                links.append(match.group(0))
+                if name in _PRIMARY_MODULES:
+                    primary_links.append(_button_anchor(match.group(0), name))
+                else:
+                    links.append(match.group(0))
                 spans.append((match.start(), match.end()))
                 claimed = True
         if claimed:
@@ -317,6 +355,12 @@ def compose_description(
 
     if pieces:
         out = "<br>".join(pieces)
+        # Play/Trailer are the two links actually clicked, and the eye goes
+        # poster -> buttons, so they sit directly under the poster as large
+        # buttons instead of in the small link row after the body. IMDb/TMDb/
+        # EpGuides stay secondary, after the body.
+        if primary_links:
+            out += '<p class="feed-links">' + "".join(primary_links) + "</p>"
         if body:
             out += "<br>" + body
         if links:
@@ -329,6 +373,12 @@ def compose_description(
     # that a disabled poster module must not delete; it is left exactly where it
     # was, and only the enabled tail links are moved to the end.
     out = body
+    if primary_links:
+        buttons = '<p class="feed-links">' + "".join(primary_links) + "</p>"
+        # A poster the disabled poster module left in the body still anchors
+        # the buttons; without one they lead, where they cannot be missed.
+        img = _POSTER_UNIT_RE.search(out)
+        out = out[: img.end()] + buttons + out[img.end() :] if img else buttons + out
     if links:
         out += '<p class="feed-links">' + " · ".join(links) + "</p>"
     if fallback:

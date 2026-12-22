@@ -176,22 +176,28 @@ def test_stray_episode_title_is_removed_but_body_html_survives() -> None:
 
     assert "Fallen" not in out
     assert '<p class="synopsis"><strong>Body:</strong> The story continues.</p>' in out
-    assert POSTER in out and PLAY in out
+    assert POSTER in out and "▶ Play</b>" in out and "font-size:18px" in out
     assert compose_description(out, ("air-date", "poster", "play")) == out
 
 
-def test_the_layout_is_date_poster_body_then_links() -> None:
+def test_the_layout_is_date_poster_buttons_then_body() -> None:
+    """Play/Trailer are large buttons directly under the poster."""
     desc = f"{POSTER}<br>{PLAY}<br>Body text<br>{TRAILER}<br>{DATE}"
     out = compose_description(
         desc, ("air-date", "poster", "play", "trailer")
     )
-    assert out == f'{DATE}<br>{POSTER}<br>Body text<p class="feed-links">{PLAY} · {TRAILER}</p>'
+    assert out.startswith(f"{DATE}<br>{POSTER}")
+    assert out.index("▶ Play") < out.index("Trailer") < out.index("Body text")
+    assert "background:#a6e3a1" in out  # Play button
+    assert "background:#cba6f7" in out  # Trailer button
+    assert out.count("font-size:18px") == 2
+    assert compose_description(out, ("air-date", "poster", "play", "trailer")) == out
 
 
 def test_an_explicit_tail_order_is_honoured() -> None:
     desc = f"{POSTER}<br>{PLAY}<br>Body<br>{TRAILER}"
     out = compose_description(desc, ("poster", "trailer", "play"))
-    assert out == f'{POSTER}<br>Body<p class="feed-links">{TRAILER} · {PLAY}</p>'
+    assert out.index("Trailer") < out.index("▶ Play") < out.index("Body")
 
 
 def test_the_full_registry_order_is_play_trailer_imdb_tmdb_epguides() -> None:
@@ -204,7 +210,8 @@ def test_the_full_registry_order_is_play_trailer_imdb_tmdb_epguides() -> None:
     )
     positions = [out.index(label) for label in ("\u25b6 Play", "Trailer", "IMDb", "TMDb", "EpGuides")]
     assert positions == sorted(positions)
-    assert out.index("Body") < positions[0]
+    # Buttons under the poster, secondary links after the body.
+    assert positions[1] < out.index("Body") < positions[2]
 
 
 def test_a_disabled_poster_is_never_deleted() -> None:
@@ -214,7 +221,8 @@ def test_a_disabled_poster_is_never_deleted() -> None:
     out = compose_description(desc, ("trailer",))
     assert out.startswith(POSTER)
     assert "Body" in out
-    assert out.endswith(f'<p class="feed-links">{TRAILER}</p>')
+    assert out.index("Trailer") < out.index("Body")
+    assert "background:#cba6f7" in out
 
 
 def test_a_disabled_play_link_stays_where_the_source_put_it() -> None:
@@ -246,7 +254,8 @@ def test_the_air_date_is_built_from_pubdate_when_missing() -> None:
 def test_every_player_server_label_counts_as_the_play_module() -> None:
     old = '<a href="https://cinesrc.st/x"><b>CineSrc</b></a>'
     out = compose_description(f"{POSTER}<br>Body<br>{old}", ("poster", "play"))
-    assert out == f'{POSTER}<br>Body<p class="feed-links">{old}</p>'
+    assert out.index("CineSrc") < out.index("Body")
+    assert "background:#a6e3a1" in out
 
 
 def test_an_empty_module_list_is_a_no_op() -> None:
@@ -282,3 +291,10 @@ def test_repeated_composition_never_accumulates_breaks() -> None:
     assert "<br><br>" not in once
     assert not once.startswith("<br>")
     assert not once.endswith("<br>")
+
+
+def test_claiming_a_middot_link_row_leaves_no_stray_separators() -> None:
+    desc = f"{POSTER}<br>Body<br>{PLAY} · {TRAILER} · {IMDB}"
+    out = compose_description(desc, ("poster", "play", "trailer", "imdb"))
+    assert "· ·" not in out
+    assert compose_description(out, ("poster", "play", "trailer", "imdb")) == out
