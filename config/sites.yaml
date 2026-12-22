@@ -1093,6 +1093,7 @@ sites:
     removals:
     - shortcodes
     - cosmetic-filters
+    - related-posts
     - boilerplate
   gabriel-ursan:
     display_name: Gabriel Ursan
@@ -1127,6 +1128,7 @@ sites:
     - section.comentarii
     removals:
     - cosmetic-filters
+    - related-posts
     - boilerplate
   manafu:
     display_name: M A N A F U *
@@ -1155,6 +1157,7 @@ sites:
     - div.crp_related
     removals:
     - cosmetic-filters
+    - related-posts
     - boilerplate
   printesa-urbana:
     display_name: Printesa Urbana
@@ -1177,6 +1180,7 @@ sites:
     - head-meta
     - post-navigation
     - author-box
+    - related-posts
     - boilerplate
   hoinaru:
     display_name: hoinaru
@@ -1204,6 +1208,7 @@ sites:
     - div.crp_related
     removals:
     - cosmetic-filters
+    - related-posts
     - boilerplate
   mihai-vasilescu:
     display_name: mihai vasilescu blog
@@ -1223,6 +1228,7 @@ sites:
     - emoji-images
     - head-meta
     - the-tags
+    - related-posts
     - boilerplate
   nwradu:
     display_name: nwradu blog
@@ -1243,6 +1249,7 @@ sites:
     - comments
     - akismet-notice
     - head-meta
+    - related-posts
     - boilerplate
   razvanbb:
     display_name: razvanbb
@@ -1282,6 +1289,7 @@ sites:
     - head-meta
     - promo-footer
     - subscribe-forms
+    - related-posts
     - boilerplate
   b365:
     display_name: B365
@@ -1297,6 +1305,7 @@ sites:
     detail_article_selector: div.single__content
     removals:
     - cosmetic-filters
+    - related-posts
     - boilerplate
   buletin-de-bucuresti:
     display_name: Buletin de București
@@ -1309,6 +1318,7 @@ sites:
     max_items: 30
     removals:
     - cosmetic-filters
+    - related-posts
     - boilerplate
     - newsletter-tail
     ad_selectors:

@@ -317,3 +317,58 @@ def test_clean_body_is_byte_identical():
                                  "byline-head", "course-promo",
                                  "product-promo", "podcast-promo",
                                  "newsletter-tail"]) == PROSE
+
+
+def test_revoblog_citeste_si_aside_card():
+    # revoblog: labelled aside, heading div with "...", thumbnail link card.
+    html = PROSE + (
+        '<aside aria-label="Citește și"><div>Citește și...</div>'
+        '<a href="https://www.revoblog.ro/alt-articol/">'
+        '<span><img src="https://www.revoblog.ro/thumb.jpg"/></span>'
+        '<span><span>Am găsit peste 30 de produse la același preț</span>'
+        '</span></a></aside>'
+    )
+    for modules in (("boilerplate",), ("related-posts",),
+                    ("related-posts", "boilerplate")):
+        out = _apply(html, *modules)
+        assert "Citește și" not in _text(out)
+        assert "30 de produse" not in _text(out)
+        assert "thumb.jpg" not in out
+        assert "third paragraph" in _text(out)
+
+
+def test_citeste_si_heading_plus_embedded_post():
+    # APADOR-CH: p heading + WordPress embedded-post blockquote.
+    html = PROSE + (
+        "<p>Citește și:</p><div>"
+        '<blockquote class="wp-embedded-content" data-secret="x">'
+        '<p><a href="https://apador.org/alt/">Alt articol recomandat</a></p>'
+        "</blockquote></div>"
+    )
+    out = _text(_apply(html, "boilerplate"))
+    assert "Citește și" not in out
+    assert "Alt articol" not in out
+    assert "third paragraph" in out
+
+
+def test_related_heading_over_prose_or_unlabelled_aside_kept():
+    section = PROSE + "<p>Citește și:</p>" + PROSE
+    assert "Citește și" in _text(_apply(section, "boilerplate"))
+    aside = PROSE + (
+        '<aside aria-label="Notă"><p>O notă lungă a autorului despre '
+        'contextul articolului, cu <a href="https://x.ro/">un link</a> '
+        'în mijlocul prozei.</p></aside>'
+    )
+    assert "Notă" not in _text(aside)  # label is not text
+    assert "notă lungă" in _text(_apply(aside, "related-posts"))
+
+
+def test_blog_feeds_wire_related_posts():
+    import yaml
+
+    with open("config/sites.yaml") as fh:
+        sites = yaml.safe_load(fh)["sites"]
+    for _name, site in sites.items():
+        if site.get("category") in ("blogs", "local"):
+            assert "related-posts" in site.get("removals", []), _name
+            assert "boilerplate" in site.get("removals", []), _name

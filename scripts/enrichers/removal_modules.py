@@ -305,6 +305,12 @@ _RELATED_TEXT = re.compile(r"articole similare|pe aceea[șşs]i temă", re.IGNOR
 # (`div.related_posts`, not `div.related-posts`), which is why it shipped in the
 # feed for so long, and spells the heading "Citeste si:" unaccented, so matching
 # the accented form finds nothing.
+_RELATED_LABEL_RE = re.compile(
+    r"^(?:Cite[șşs]te [șşs]i|Citeste si|Articole similare|"
+    r"Related(?: posts| articles)?|Recommended(?: articles| reading)?|"
+    r"You may also like)\s*[:.…]*$",
+    re.IGNORECASE,
+)
 _RELATED_CONTAINERS = (
     "div.crp_related",
     "div.related-posts",
@@ -329,6 +335,16 @@ def _remove_related(soup: BeautifulSoup) -> int:
     n = 0
     for sel in _RELATED_CONTAINERS:
         for el in _outermost(soup.select(sel)):
+            el.decompose()
+            n += 1
+    # revoblog names its recommended-article card only in the label:
+    # <aside aria-label="Citește și"><div>Citește și...</div><a>thumb+title</a>
+    # The label is chrome by name, like the containers above; require a
+    # link inside so a labelled prose aside survives.
+    for el in soup.find_all(("aside", "section", "div"), attrs={"aria-label": True}):
+        label = " ".join(str(el.get("aria-label", "")).split())
+        if _RELATED_LABEL_RE.match(label) and el.find("a") is not None \
+                and len(_norm_block_text(el)) <= 900:
             el.decompose()
             n += 1
     hosts = []
@@ -1282,8 +1298,11 @@ _THANK_YOU_READER_RE = re.compile(
 # headline link covering most of the text.
 _READ_ALSO_RE = re.compile(r"^CITE[ȘŞS]TE [ȘŞS]I:?\s+(.+)$", re.IGNORECASE)
 _RELATED_HEADING_RE = re.compile(
-    r"^(?:Te-ar mai putea interesa(?: și)?|Articole similare|Citește și|"
-    r"Related(?: posts| articles)?|You may also like)\s*:?$",
+    r"^(?:Te-ar (?:mai )?putea interesa(?: și)?|Articole similare|"
+    r"Cite[șşs]te [șşs]i|Citeste si|Vezi [șşs]i|"
+    r"(?:Îți|Va|Vă) recomand(?:ăm|am)|Recomandările noastre|"
+    r"Related(?: posts| articles)?|Recommended(?: articles| reading| for you)?|"
+    r"You may also like|Read (?:also|next)|More from .{1,40})\s*[:.…]*$",
     re.IGNORECASE,
 )
 # Head junk: publication-date line and photo-caption first line.
@@ -1299,9 +1318,10 @@ _HEAD_CAPTION_RE = re.compile(
 
 def _link_dominant(block, text: str, *, prefix_len: int = 0) -> bool:
     """True when links carry most of the block's text past ``prefix_len``."""
-    link_text = " ".join(
-        _norm_block_text(a) for a in block.find_all("a")
-    ).strip()
+    anchors = block.find_all("a")
+    if block.name == "a":
+        anchors = [block, *anchors]
+    link_text = " ".join(_norm_block_text(a) for a in anchors).strip()
     rest = text[prefix_len:].strip(" :")
     return bool(rest) and len(link_text) >= 0.6 * len(rest)
 
@@ -1341,21 +1361,38 @@ def _remove_boilerplate(soup: BeautifulSoup) -> int:
         ):
             drop.append(block)
             continue
-        if _RELATED_HEADING_RE.match(text) and block.name.startswith("h"):
-            # Heading plus the link list under it; a prose paragraph
-            # after the heading means it is a section, not chrome.
+        if _RELATED_HEADING_RE.match(text) and block.name in (
+            "h1", "h2", "h3", "h4", "h5", "h6", "p", "div", "span",
+        ):
+            # Heading plus the recommended block under it, whatever tag
+            # carries the heading: b365's h3 + link list, revoblog's
+            # div "Citește și..." + thumbnail link, APADOR-CH's
+            # p "Citește și:" + embedded-post blockquote. A prose
+            # paragraph after the heading means it is a section of the
+            # article, not chrome, so the sibling must be a link list,
+            # a link-dominant card, or a WordPress post embed.
             sibling = block.find_next_sibling()
             while sibling is not None and not _norm_block_text(sibling) \
                     and not sibling.find("img"):
                 sibling = sibling.find_next_sibling()
             if sibling is not None and (
                 sibling.name in ("ul", "ol")
+                or sibling.find("blockquote", class_="wp-embedded-content")
+                is not None
                 or (
                     _link_dominant(sibling, _norm_block_text(sibling))
                     and len(_norm_block_text(sibling)) <= 600
                 )
             ):
                 drop.extend([block, sibling])
+                # The card may sit in a labelled wrapper (revoblog's
+                # aside); prune-empty leaves it, so drop it too when
+                # nothing else lives in it.
+                parent = block.parent
+                if parent is not None and parent.name in ("aside", "section") \
+                        and len(_norm_block_text(parent)) - len(text) \
+                        - len(_norm_block_text(sibling)) <= 20:
+                    drop.append(parent)
             continue
         if not in_tail(index):
             continue
