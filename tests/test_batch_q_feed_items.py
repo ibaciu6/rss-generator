@@ -446,3 +446,22 @@ def test_fix_stage_prunes_a_kept_last_good_category_list(tmp_path: Path):
     before = feed.read_text(encoding="utf-8")
     ff.process_feed(feed)
     assert feed.read_text(encoding="utf-8") == before
+
+
+def test_button_table_bgcolor_survives_sanitiser_non_hex_does_not():
+    html = (
+        '<table class="feed-links" border="0" cellpadding="0" '
+        'cellspacing="8" style="border-collapse:separate;'
+        'border-spacing:8px 4px;margin:4px 0;"><tr>'
+        '<td bgcolor="#a6e3a1" align="center" '
+        'style="background:#a6e3a1;border:none;border-radius:8px;'
+        'padding:12px 26px;text-align:center;">'
+        '<a href="https://x.test/player/?tmdb=1"><b>▶ Play</b></a>'
+        "</td></tr></table><p>Body.</p>"
+    )
+    # Clean generated markup passes through byte for byte.
+    assert sanitise_article_html(html) == html
+    bad = html.replace('bgcolor="#a6e3a1"', 'bgcolor="red;behavior:url(x)"')
+    out = sanitise_article_html(bad)
+    assert "bgcolor" not in out and "behavior" not in out
+    assert "▶ Play" in out

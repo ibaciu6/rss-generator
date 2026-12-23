@@ -3111,7 +3111,8 @@ function safeDescHtml(html) {
     'color background background-color width height max-width min-width ' +
     'max-height min-height display border border-top border-right ' +
     'border-bottom border-left border-color border-style border-width ' +
-    'border-radius border-collapse object-fit text-align font-weight ' +
+    'border-radius border-collapse border-spacing object-fit text-align ' +
+    'font-weight ' +
     'font-style font-size font-family font-variant line-height padding ' +
     'padding-top padding-right padding-bottom padding-left margin ' +
     'margin-top margin-right margin-bottom margin-left clear float ' +
@@ -3140,7 +3141,7 @@ function safeDescHtml(html) {
       let drop = name.startsWith('on') || DROP_ATTRS.has(name);
       // Article classes can invoke reader UI classes; only the
       // pipeline's own generated markers survive.
-      if (name === 'class' && el.tagName === 'P' &&
+      if (name === 'class' && (el.tagName === 'P' || el.tagName === 'TABLE') &&
           ['feed-links', 'feed-meta', 'feed-synopsis'].includes(value.trim())) {
         drop = false;
       }
