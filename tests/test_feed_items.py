@@ -82,7 +82,8 @@ def test_movie_item_gets_metadata_media_categories_and_direct_trailer(tmp_path):
     assert 'class="feed-backdrop"' in body
     # 6: Play/Trailer are large buttons under the poster; the secondary
     # links keep the small colour-free row after the body.
-    assert '<p class="feed-links">' in body
+    assert '<table class="feed-links"' in body
+    assert 'bgcolor="#a6e3a1"' in body and 'bgcolor="#cba6f7"' in body
     assert " · " in body
     assert "background:#a6e3a1" in body and "background:#cba6f7" in body
     assert body.index("▶ Play") < body.index("Trailer") < body.index("IMDb")
