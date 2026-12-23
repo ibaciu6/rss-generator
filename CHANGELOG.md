@@ -7,6 +7,20 @@
   hides the Setup box, so theme selection is no longer reachable
   in-app until that injection is narrowed.
 
+# [2026-12-23] - One single poster per feed item
+
+- **Streaming items no longer ship three images** (poster +
+  backdrop/episode-still banner + an "Attachments" duplicate of the
+  poster): 723 of 1,208 published items showed exactly three. The
+  enricher stops inserting backdrop/still banners, `finalise_item`
+  strips banners older publishes still carry (classed, or classless
+  TMDb image with a backdrop/still alt -- the sanitiser ate the
+  class), and `media:content` is dropped whenever the body already
+  shows an image. `media:thumbnail` stays for card/list views, and
+  body-imageless items keep `media:content` as their sole image.
+  Blog article images are untouched; existing items clean up in
+  place on the next publish, GUIDs unchanged.
+
 # [2026-12-23] - Coloured action buttons in Inoreader
 
 - **Play/Trailer and the secondary Magnet/IMDb/TMDb/EpGuides buttons
