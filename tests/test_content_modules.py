@@ -193,6 +193,10 @@ def test_the_layout_is_date_poster_buttons_then_body() -> None:
     assert out.index("▶ Play") < out.index("Trailer") < out.index("Body text")
     assert "background:#a6e3a1" in out  # Play button
     assert "background:#cba6f7" in out  # Trailer button
+    # Inoreader strips inline CSS backgrounds, so the colour also rides
+    # on the table cell's presentational bgcolor attribute.
+    assert 'bgcolor="#a6e3a1"' in out and 'bgcolor="#cba6f7"' in out
+    assert '<table class="feed-links"' in out
     assert out.count("font-size:18px") == 2
     assert compose_description(out, ("air-date", "poster", "play", "trailer")) == out
 
@@ -224,6 +228,8 @@ def test_the_full_registry_order_is_play_trailer_then_secondary_buttons() -> Non
     assert "background:#f9e2af" in out  # IMDb
     assert "background:#89b4fa" in out  # TMDb
     assert "background:#94e2d5" in out  # EpGuides
+    for bg in ("#fab387", "#f9e2af", "#89b4fa", "#94e2d5"):
+        assert f'bgcolor="{bg}"' in out
     assert compose_description(out, modules) == out
 
 
@@ -319,3 +325,15 @@ def test_secondary_buttons_sit_under_the_poster_without_primary() -> None:
     assert out.index("Magnet") < out.index("IMDb") < out.index("Body")
     assert out.count("font-size:14px") == 2
     assert compose_description(out, ("poster", "magnet", "imdb")) == out
+
+
+def test_legacy_paragraph_buttons_convert_to_table_cells() -> None:
+    legacy = (
+        f'{POSTER}<p class="feed-links">'
+        '<a href="https://x.test/player/?tmdb=1" '
+        'style="background:#a6e3a1;"><b>\u25b6 Play</b></a></p>Body'
+    )
+    out = compose_description(legacy, ("poster", "play"))
+    assert '<p class="feed-links">' not in out
+    assert 'bgcolor="#a6e3a1"' in out
+    assert compose_description(out, ("poster", "play")) == out

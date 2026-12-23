@@ -182,12 +182,16 @@ _SANITISE_ALLOWED_TAGS = frozenset(
 # article images arrive, and they are inert unless reader JS acts on them.
 # ``class`` is deliberately absent: article markup rendered in the reader
 # must not invoke reader UI classes. The pipeline's own generated markers
-# (feed-links/feed-meta/feed-synopsis on <p>) are the sole exception,
+# (feed-links/feed-meta/feed-synopsis on <p>/<table>) are the sole exception,
 # enforced by value in the cleaner and the trigger scan.
 _SANITISE_GLOBAL_ATTRS = frozenset(
     {"id", "title", "lang", "dir", "style", "role", "translate"}
 )
 _GENERATED_CLASSES = frozenset({"feed-links", "feed-meta", "feed-synopsis"})
+# Presentational cell colour: the generated action buttons carry their
+# background here because some readers (Inoreader) strip inline CSS
+# backgrounds. Hex only, so the attribute can never smuggle anything else.
+_BGCOLOR_RE = re.compile(r"^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$")
 
 _SANITISE_TAG_ATTRS: dict[str, frozenset[str]] = {
     "a": frozenset({"href", "target", "rel", "hreflang", "type", "name"}),
@@ -216,9 +220,9 @@ _SANITISE_TAG_ATTRS: dict[str, frozenset[str]] = {
          "referrerpolicy", "sandbox"}
     ),
     "tr": frozenset({"align", "valign"}),
-    "td": frozenset({"colspan", "rowspan", "scope", "headers", "abbr", "align", "valign", "width"}),
-    "th": frozenset({"colspan", "rowspan", "scope", "headers", "abbr", "align", "valign", "width"}),
-    "table": frozenset({"border", "cellpadding", "cellspacing", "width", "align", "summary"}),
+    "td": frozenset({"colspan", "rowspan", "scope", "headers", "abbr", "align", "valign", "width", "bgcolor"}),
+    "th": frozenset({"colspan", "rowspan", "scope", "headers", "abbr", "align", "valign", "width", "bgcolor"}),
+    "table": frozenset({"border", "cellpadding", "cellspacing", "width", "align", "summary", "class"}),
     "col": frozenset({"span", "width", "align", "valign"}),
     "colgroup": frozenset({"span", "width", "align", "valign"}),
     "ol": frozenset({"start", "type", "reversed"}),
@@ -368,7 +372,8 @@ _SANITISE_STYLE_PROPS = frozenset(
         "max-width", "min-width", "max-height", "min-height", "display",
         "border", "border-top", "border-right", "border-bottom",
         "border-left", "border-color", "border-style", "border-width",
-        "border-radius", "border-collapse", "object-fit", "text-align",
+        "border-radius", "border-collapse", "border-spacing", "object-fit",
+        "text-align",
         "font-weight", "font-style", "font-size", "font-family",
         "font-variant", "font-variant-numeric", "line-height", "padding",
         "padding-top", "padding-right", "padding-bottom", "padding-left",
@@ -1359,6 +1364,9 @@ class _SanitiseTriggerScan(HTMLParser):
             if name == "class" and value.strip() not in _GENERATED_CLASSES:
                 self.dirty = True
                 return
+            if name == "bgcolor" and not _BGCOLOR_RE.match(value.strip()):
+                self.dirty = True
+                return
             if name == "style" and not _style_allowed(value):
                 self.dirty = True
                 return
@@ -1494,6 +1502,8 @@ def sanitise_article_html(html: str) -> str:
             )
             if keep and attr_name == "class":
                 keep = value.strip() in _GENERATED_CLASSES
+            if keep and attr_name == "bgcolor":
+                keep = bool(_BGCOLOR_RE.match(value.strip()))
             if keep and attr_name == "style":
                 value = _clean_style(value)
                 keep = bool(value)
@@ -1780,7 +1790,8 @@ _FEED_DAY_HTML_RE = re.compile(
     r'<p\s+id="feed-day".*?</p>', re.IGNORECASE | re.DOTALL
 )
 _FEED_LINKS_HTML_RE = re.compile(
-    r'<p\s+class="feed-links".*?</p>', re.IGNORECASE | re.DOTALL
+    r'<(?:p|table)\s+class="feed-links"[^>]*>.*?</(?:p|table)>',
+    re.IGNORECASE | re.DOTALL,
 )
 _FEED_META_HTML_RE = re.compile(
     r'<p\s+class="feed-meta">(.*?)</p>', re.IGNORECASE | re.DOTALL

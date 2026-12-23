@@ -167,7 +167,8 @@ _POSTER_UNIT_RE = re.compile(
     re.IGNORECASE,
 )
 _FEED_LINKS_RE = re.compile(
-    r'<p\s+class="feed-links">.*?</p>', re.IGNORECASE | re.DOTALL
+    r'<(?:p|table)\s+class="feed-links"[^>]*>.*?</(?:p|table)>',
+    re.IGNORECASE | re.DOTALL,
 )
 _ANCHOR_RE = re.compile(r"<a\b[^>]*>.*?</a>", re.IGNORECASE | re.DOTALL)
 # The empty-body fallback paragraph finalise_item appends (audit #5).
@@ -243,9 +244,12 @@ def _clean_body(text: str) -> str:
 
 
 # Play and Trailer are the primary actions: large Catppuccin buttons directly
-# under the poster. Inline styles only (feed HTML has no stylesheet in
-# Inoreader/other readers), using properties the sanitiser allowlists, with
-# dark text on pastel so they read on light and dark reader themes alike.
+# under the poster. Inoreader strips/overrides inline background+color on
+# anchors (verified 2026-12-23: padding/font-size survived, colours did
+# not), so each button is an email-style table cell: the presentational
+# ``bgcolor`` attribute carries the colour where CSS is dropped, and the
+# inline styles stay for readers that honour them. Dark text on pastel
+# reads on light and dark reader themes alike.
 _PRIMARY_MODULES = frozenset({"play", "trailer"})
 _BUTTON_STYLE = (
     "display:inline-block;padding:12px 26px;margin:8px 10px 8px 0;"
@@ -282,22 +286,54 @@ _B_STYLE_RE = re.compile(r'(<b)\s+style="[^"]*"(\s*>)', re.IGNORECASE)
 
 
 def _button_anchor(anchor: str, module: str) -> str:
-    """Restyle a claimed action anchor as a button, idempotently.
+    """Restyle a claimed action anchor as a button cell, idempotently.
 
     Play/Trailer get the large primary button; every other claimed link
-    (Magnet, IMDb, TMDb, EpGuides) gets the smaller secondary one.
+    (Magnet, IMDb, TMDb, EpGuides) gets the smaller secondary one. The
+    anchor text stays exactly the label (``▶ Play``, ``Trailer``, ...) so
+    label-based claiming and the native reader's button extraction keep
+    working; the colour lives on the cell's ``bgcolor`` as well as in the
+    inline styles, for readers that drop CSS backgrounds.
     """
     if module in _PRIMARY_MODULES:
-        style = _BUTTON_STYLE.format(bg=_BUTTON_BG[module])
+        bg = _BUTTON_BG[module]
+        style = _BUTTON_STYLE.format(bg=bg)
+        cell_padding = "0"
+        radius = "8px"
     else:
+        bg = _SECONDARY_BUTTON_BG[module]
         style = secondary_button_style(module)
+        cell_padding = "0"
+        radius = "6px"
 
     def restyle(match: re.Match[str]) -> str:
         opening = _STYLE_ATTR_RE.sub("", match.group(0))
         return opening[:-1] + f' style="{style}">'
 
     anchor = _ANCHOR_OPEN_RE.sub(restyle, anchor, count=1)
-    return _B_STYLE_RE.sub(r"\1\2", anchor)
+    anchor = _B_STYLE_RE.sub(r"\1\2", anchor)
+    return (
+        f'<td bgcolor="{bg}" align="center" '
+        f'style="background:{bg};border:none;border-radius:{radius};'
+        f'padding:{cell_padding};text-align:center;">{anchor}</td>'
+    )
+
+
+def _button_row(cells: list[str]) -> str:
+    """One button row as a table.
+
+    The anchor's own padding (which Inoreader keeps) gives the button its
+    bulk and the cell's ``bgcolor`` paints that whole box, so the cell
+    itself needs no padding -- adding it would double-pad in readers
+    that honour CSS.
+    """
+    return (
+        '<table class="feed-links" border="0" cellpadding="0" '
+        'cellspacing="8" style="border-collapse:separate;'
+        'border-spacing:8px 4px;margin:4px 0;"><tr>'
+        + "".join(cells)
+        + "</tr></table>"
+    )
 
 
 def compose_description(
@@ -396,9 +432,9 @@ def compose_description(
         # follow as a row of smaller buttons under them, before the body,
         # so every action is in one place.
         if primary_links:
-            out += '<p class="feed-links">' + "".join(primary_links) + "</p>"
+            out += _button_row(primary_links)
         if links:
-            out += '<p class="feed-links">' + "".join(links) + "</p>"
+            out += _button_row(links)
         if body:
             out += "<br>" + body
         if fallback:
@@ -412,9 +448,9 @@ def compose_description(
     if primary_links or links:
         buttons = ""
         if primary_links:
-            buttons += '<p class="feed-links">' + "".join(primary_links) + "</p>"
+            buttons += _button_row(primary_links)
         if links:
-            buttons += '<p class="feed-links">' + "".join(links) + "</p>"
+            buttons += _button_row(links)
         # A poster the disabled poster module left in the body still anchors
         # the buttons; without one they lead, where they cannot be missed.
         img = _POSTER_UNIT_RE.search(out)

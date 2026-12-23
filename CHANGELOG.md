@@ -1,3 +1,14 @@
+# [2026-12-23] - Coloured action buttons in Inoreader
+
+- **Play/Trailer and the secondary Magnet/IMDb/TMDb/EpGuides buttons
+  now render coloured in Inoreader**, which strips/overrides inline CSS
+  backgrounds on anchors. Each button is an email-style table cell whose
+  presentational `bgcolor` attribute carries the Catppuccin pastel, with
+  the inline styles kept for readers that honour them; anchor labels are
+  unchanged, so existing items convert in place on the next publish and
+  GUIDs do not move. The sanitiser allowlists hex-only `bgcolor` on
+  table cells and the generated `feed-links` class on the button table.
+
 # [2026-12-23] - Gabriel Ursan "Cafeaua cu știri" editions merged into the feed
 
 - **gabriel-ursan.xml now includes the daily "Cafeaua cu știri"
