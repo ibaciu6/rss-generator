@@ -1022,3 +1022,30 @@ class TestDuplicateKeysAreRejected:
         )
         assert load_config(cfg).sites[0].removals == ["cosmetic-filters"]
         assert load_config(cfg).sites[0].max_items == 5
+
+
+def test_merge_listing_requires_rss_and_selectors() -> None:
+    base = dict(
+        name="merge-cfg",
+        url="https://example.com/feed/",
+        feed_file="merge-cfg.xml",
+        category="blogs",
+        kind="article",
+    )
+    with pytest.raises(ValueError, match="merge_listing_urls needs"):
+        SiteConfig(
+            **base, method="rss", item_selector="", title_selector="",
+            link_selector="",
+            merge_listing_urls=["https://example.com/category/x/"],
+        )
+    with pytest.raises(ValueError, match="only merges into an rss"):
+        SiteConfig(
+            **base, method="http", item_selector="//article",
+            title_selector=".//h2", link_selector=".//a/@href",
+            merge_listing_urls=["https://example.com/category/x/"],
+        )
+    with pytest.raises(ValueError, match="no effect without"):
+        SiteConfig(
+            **base, method="rss", item_selector="", title_selector="",
+            link_selector="", merge_listing_pages=3,
+        )
