@@ -1337,3 +1337,147 @@ class TestInvalidXmlFailureIsTransient:
             "not well-formed (invalid token): line 18, column 0"
         )
         assert _source_is_gone(detail) is False
+
+
+def test_rss_merge_listing_items_merged_sorted_deduped(tmp_path: Path) -> None:
+    """A category excluded from the native feed merges in from its
+    archive listing: date-sorted, deduped by link (GUID = link, so the
+    shared item keeps its identity), relative links resolved."""
+    feeds_dir = tmp_path / "feeds"
+    feeds_dir.mkdir()
+
+    class _MergeFetcher:
+        async def fetch(self, url: str, method: str = "http", validator=None, **kwargs):
+            if url.endswith("/feed/"):
+                content = (
+                    '<?xml version="1.0"?><rss version="2.0"><channel>'
+                    "<title>Blog</title>"
+                    "<item><title>Regular</title>"
+                    "<link>https://example.com/regular/</link>"
+                    "<pubDate>Sun, 20 Dec 2026 08:00:00 +0000</pubDate></item>"
+                    "<item><title>Shared</title>"
+                    "<link>https://example.com/cafeaua-18/</link>"
+                    "<pubDate>Fri, 18 Dec 2026 08:00:00 +0000</pubDate></item>"
+                    "</channel></rss>"
+                )
+            elif url.endswith("/page/2/"):
+                content = (
+                    "<html><body><article><h2>"
+                    '<a href="/cafeaua-15/">Cafeaua, 15 decembrie 2026</a>'
+                    "</h2></article></body></html>"
+                )
+            else:
+                content = (
+                    "<html><body>"
+                    "<article><h2>"
+                    '<a href="/cafeaua-22/">Cafeaua, 22 decembrie 2026</a>'
+                    "</h2><p>excerpt</p></article>"
+                    "<article><h2>"
+                    '<a href="https://example.com/cafeaua-18/">'
+                    "Cafeaua, 18 decembrie 2026</a>"
+                    "</h2></article>"
+                    "</body></html>"
+                )
+            result = type(
+                "FetchResult", (), {"url": url, "content": content, "status_code": 200}
+            )()
+            if validator is not None:
+                validator(result)
+            return result
+
+    site = SiteConfig(
+        name="merge-demo",
+        url="https://example.com/feed/",
+        method="rss",
+        item_selector="//h2[a[contains(@href,'cafeaua-')]]/..",
+        title_selector="normalize-space(.//h2/a)",
+        link_selector="normalize-space(.//h2/a/@href)",
+        date_selector="normalize-space((.//time)[1])",
+        merge_listing_urls=["https://example.com/category/cafeaua/"],
+        merge_listing_pages=2,
+        feed_file="merge-demo.xml",
+        category="blogs",
+        kind="article",
+        max_items=40,
+    )
+    engine = GenerationEngine(Config(sites=[site]), feeds_dir)
+    asyncio.run(engine._process_site(site, _MergeFetcher()))
+
+    root = ET.parse(feeds_dir / "merge-demo.xml").getroot()
+    items = root.findall("./channel/item")
+    titles = [i.findtext("title") for i in items]
+    assert sorted(titles) == [
+        "Cafeaua, 15 decembrie 2026",
+        "Cafeaua, 22 decembrie 2026",
+        "Regular",
+        "Shared",
+    ]
+    guids = [i.findtext("guid") for i in items]
+    assert "https://example.com/cafeaua-22/" in guids
+    assert guids.count("https://example.com/cafeaua-18/") == 1
+
+
+def test_rss_merge_listing_failure_raises(tmp_path: Path) -> None:
+    """A dead merge source must fail the site (keep-last-good), not
+    publish the native feed alone and drop the category silently."""
+    feeds_dir = tmp_path / "feeds"
+    feeds_dir.mkdir()
+
+    class _DeadArchiveFetcher:
+        async def fetch(self, url: str, method: str = "http", validator=None, **kwargs):
+            if url.endswith("/feed/"):
+                content = (
+                    '<?xml version="1.0"?><rss version="2.0"><channel>'
+                    "<title>Blog</title><item><title>Regular</title>"
+                    "<link>https://example.com/regular/</link></item>"
+                    "</channel></rss>"
+                )
+                result = type(
+                    "FetchResult",
+                    (),
+                    {"url": url, "content": content, "status_code": 200},
+                )()
+                if validator is not None:
+                    validator(result)
+                return result
+            raise RuntimeError("archive 503")
+
+    site = SiteConfig(
+        name="merge-dead",
+        url="https://example.com/feed/",
+        method="rss",
+        item_selector="//article[.//h2/a]",
+        title_selector="normalize-space(.//h2/a)",
+        link_selector="normalize-space(.//h2/a/@href)",
+        merge_listing_urls=["https://example.com/category/cafeaua/"],
+        feed_file="merge-dead.xml",
+        category="blogs",
+        kind="article",
+    )
+    engine = GenerationEngine(Config(sites=[site]), feeds_dir)
+    try:
+        asyncio.run(engine._extract_items(site, _DeadArchiveFetcher()))
+    except RuntimeError as exc:
+        assert "archive 503" in str(exc)
+    else:
+        raise AssertionError("expected RuntimeError")
+
+
+def test_gabriel_ursan_merges_cafeaua_archive() -> None:
+    from core.config import load_config
+
+    cfg = load_config(Path(__file__).resolve().parents[1] / "config" / "sites.yaml")
+    site = next(s for s in cfg.sites if s.name == "gabriel-ursan")
+    assert site.max_items == 40
+    assert site.merge_listing_urls == [
+        "https://gabrielursan.ro/category/cafeaua-cu-stiri/"
+    ]
+    assert site.merge_listing_pages == 4
+
+
+def test_romanian_month_dates_parse() -> None:
+    from scraper.parser import Parser
+
+    parsed = Parser._try_parse_date("22 decembrie 2026")
+    assert parsed is not None
+    assert (parsed.year, parsed.month, parsed.day) == (2026, 12, 22)

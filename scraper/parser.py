@@ -1044,6 +1044,23 @@ class Parser:
         if not normalized:
             return None
 
+        # Romanian month names (gabriel-ursan archive dates read
+        # "22 decembrie 2026"); dateutil only knows English, and an
+        # undated merged item would sort last and fall off the cap.
+        _ro_months = {
+            "ianuarie": "January", "februarie": "February",
+            "martie": "March", "aprilie": "April", "mai": "May",
+            "iunie": "June", "iulie": "July", "august": "August",
+            "septembrie": "September", "octombrie": "October",
+            "noiembrie": "November", "decembrie": "December",
+        }
+        normalized = re.sub(
+            r"\b(" + "|".join(_ro_months) + r")\b",
+            lambda m: _ro_months[m.group(1).lower()],
+            normalized,
+            flags=re.IGNORECASE,
+        )
+
         try:
             return datetime.fromisoformat(normalized.replace("Z", "+00:00"))
         except ValueError:

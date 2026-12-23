@@ -1138,9 +1138,26 @@ sites:
     category: blogs
     kind: article
     language: ro
-    max_items: 20
+    # Cap 40: the daily "Cafeaua cu știri" editions merged below would
+    # push regular articles out of a 20-item window.
+    max_items: 40
     fallback_urls:
     - https://gabrielursan.ro/feed/
+    # The native feed excludes the "Cafeaua cu știri" category
+    # (measured 2026-12-23: feed has 9 regular articles, zero
+    # editions; no category feed exists, /category/.../feed/ is 404),
+    # so the category archive listing is merged in. Archive shows
+    # 5 editions/page; 4 pages spans about a month of editions.
+    merge_listing_urls:
+    - https://gabrielursan.ro/category/cafeaua-cu-stiri/
+    merge_listing_pages: 4
+    # Item = the edition heading's parent card; href filter keeps
+    # sidebar/related headings out whatever the card markup is.
+    item_selector: //h2[a[contains(@href,'cafeaua-cu-stiri-')]]/..
+    title_selector: normalize-space(.//h2/a)
+    link_selector: normalize-space(.//h2/a/@href)
+    date_selector: if (.//time/@datetime) then normalize-space((.//time/@datetime)[1]) else normalize-space((.//time)[1])
+    category_selector: normalize-space(.//a[contains(@class,'chip')])
     detail_article_selector: .articol-continut
     ad_selectors:
     - .ad

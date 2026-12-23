@@ -1,3 +1,16 @@
+# [2026-12-23] - Gabriel Ursan "Cafeaua cu știri" editions merged into the feed
+
+- **gabriel-ursan.xml now includes the daily "Cafeaua cu știri"
+  editions.** The blog's native feed excludes that category (9 regular
+  articles, zero editions; no category feed exists) and roughly two
+  of three recent articles never reached the feed. New
+  `merge_listing_urls` config fetches the category archive (4 pages,
+  ~20 editions) every run and merges it into the native feed,
+  deduped by link so existing GUIDs are unchanged; a dead archive
+  fails the site (keep-last-good) instead of silently dropping the
+  category. Cap raised 20 -> 40 so editions cannot push regular
+  articles out. One-time backfill of recent editions on next publish.
+
 # [2026-12-22] - Wider fsonline/hydrahd windows so items cannot be omitted
 
 - **fsonline-episodes, fsonline-movies and hydrahd-movies now fetch

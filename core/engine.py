@@ -862,6 +862,10 @@ class GenerationEngine:
                 try:
                     await fetcher.fetch(url, method="http", validator=_validate_rss)
                     if parsed:
+                        if site.merge_listing_urls:
+                            parsed = await self._merge_listing_items(
+                                site, fetcher, parsed
+                            )
                         return parsed
                 except Exception as exc:
                     # Log the *keyless* URL so the token never appears in logs.
@@ -918,6 +922,83 @@ class GenerationEngine:
                 errors.append(f"WordPress API failed: {exc}")
 
         raise RuntimeError("; ".join(errors))
+
+    async def _merge_listing_items(
+        self, site: SiteConfig, fetcher: Fetcher, items: list[ParsedItem]
+    ) -> list[ParsedItem]:
+        """Merge archive-listing items into a native-RSS feed's items.
+
+        The publisher's feed excludes a category its archive page lists
+        (see SiteConfig.merge_listing_urls). Every merge URL and page
+        is fetched; ANY failure raises (PreDB-section semantics):
+        publishing the feed alone would silently drop the category,
+        then re-add it unread when the archive recovers, while
+        keep-last-good preserves the whole previous copy. Dedupe is by
+        link in _collect_items, and GUID = link, so an item present in
+        both sources keeps the identity it already had. The merged
+        list is date-sorted (undated last, stable) so the max_items
+        cap truncates the oldest, not whichever source came second.
+        """
+        merged = list(items)
+        for base_url in site.merge_listing_urls:
+            base = base_url.rstrip("/")
+            for page_num in range(1, site.merge_listing_pages + 1):
+                page_url = base_url if page_num == 1 else f"{base}/page/{page_num}/"
+                result = await fetcher.fetch(page_url, method="http")
+                page_items = self._parser.parse_items(
+                    result.content,
+                    item_selector=site.item_selector,
+                    title_selector=site.title_selector,
+                    link_selector=site.link_selector,
+                    description_selector=site.description_selector,
+                    date_selector=site.date_selector,
+                    allow_empty_title=site.allow_empty_title,
+                    title_transform=site.title_transform,
+                    category_selector=site.category_selector,
+                )
+                if not page_items:
+                    raise RuntimeError(
+                        f"merge listing {page_url} parsed no items for "
+                        f"{site.name}; refusing to publish without it"
+                    )
+                # Relative links resolve against the listing page; the
+                # feed items carry absolute links and dedupe/GUIDs are
+                # link identity, so both spellings must match.
+                for item in page_items:
+                    item.link = urljoin(page_url, item.link)
+                    if item.pub_date is None:
+                        # Edition titles carry their date ("..., 22
+                        # decembrie 2026"); an undated merged item
+                        # would sort last and fall off the cap.
+                        match = re.search(
+                            r"\d{1,2}\s+\w+\s+\d{4}", item.title
+                        )
+                        if match:
+                            item.pub_date = self._parser._try_parse_date(
+                                match.group(0)
+                            )
+                merged.extend(page_items)
+                logger.info(
+                    "site.merge_listing_fetched",
+                    site=site.name,
+                    url=page_url,
+                    items=len(page_items),
+                )
+        # Feed dates arrive tz-aware, listing dates naive; normalize
+        # so downstream max()/comparisons never mix the two.
+        for item in merged:
+            if item.pub_date is not None and item.pub_date.tzinfo is None:
+                item.pub_date = item.pub_date.replace(tzinfo=UTC)
+
+        def _sort_key(item: ParsedItem) -> datetime:
+            if item.pub_date is None:
+                return datetime.min.replace(tzinfo=UTC)
+            if item.pub_date.tzinfo is None:
+                return item.pub_date.replace(tzinfo=UTC)
+            return item.pub_date
+
+        merged.sort(key=_sort_key, reverse=True)
+        return merged
 
     async def _extract_predb_items(self, site: SiteConfig, fetcher: Fetcher) -> list[ParsedItem]:
         """Extract items from the PreDB.net API, one call per section.

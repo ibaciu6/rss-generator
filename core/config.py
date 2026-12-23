@@ -84,6 +84,21 @@ class SiteConfig:
     # SiteConfig() caller may omit it and gets the category default.
     kind: str | None = None
     fallback_urls: list[str] = field(default_factory=list)
+    # Extra HTML listing pages whose items are MERGED into an rss feed
+    # (not fallback: every URL is fetched, every run). For a publisher
+    # whose native feed excludes a category that only its archive page
+    # lists (gabriel-ursan's "Cafeaua cu știri", measured 2026-12-23:
+    # no category feed exists, /category/.../feed/ is 404). Items are
+    # parsed with item/title/link/description/date selectors, deduped
+    # by link against the feed items (GUID = link, so existing items
+    # keep their identity), and the merged list is date-sorted before
+    # the max_items cap. A merge source failing raises, like PreDB
+    # sections: publishing without it would silently drop the category
+    # and re-add it unread on recovery.
+    merge_listing_urls: list[str] = field(default_factory=list)
+    # /page/N/ pages to fetch per merge listing URL (archive page size
+    # can be as small as 5, so one page is a very short window).
+    merge_listing_pages: int = 1
     blocked_content_markers: list[str] = field(default_factory=list)
     # If non-empty, HTML must contain every substring (case-insensitive) or fetch fails
     # and the next strategy (e.g. Playwright) is tried. Use when bots get 200 responses
@@ -351,7 +366,7 @@ class SiteConfig:
                 )
         # Numeric fields must be real ints (bool is an int subclass;
         # pages: true is a typo, not 1).
-        for int_field in ("pages", "min_items"):
+        for int_field in ("pages", "min_items", "merge_listing_pages"):
             value = getattr(self, int_field)
             if isinstance(value, bool) or not isinstance(value, int):
                 raise ValueError(
@@ -437,6 +452,34 @@ class SiteConfig:
                     f"{self.name}: invalid title_filter_patterns regex "
                     f"{pattern!r}: {exc}"
                 ) from exc
+        if self.merge_listing_pages < 1:
+            raise ValueError(
+                f"{self.name}: merge_listing_pages must be at least 1, "
+                f"got {self.merge_listing_pages}"
+            )
+        if self.merge_listing_urls:
+            if self.method != "rss":
+                raise ValueError(
+                    f"{self.name}: merge_listing_urls only merges into an "
+                    "rss feed; a listing site already scrapes its pages"
+                )
+            if not (self.item_selector.strip() and self.title_selector.strip()
+                    and self.link_selector.strip()):
+                raise ValueError(
+                    f"{self.name}: merge_listing_urls needs item/title/link "
+                    "selectors to parse the listing pages"
+                )
+            for merge_url in self.merge_listing_urls:
+                if not merge_url.startswith(("http://", "https://")):
+                    raise ValueError(
+                        f"{self.name}: merge_listing_url must start with "
+                        f"http:// or https://, got {merge_url!r}"
+                    )
+        elif self.merge_listing_pages != 1:
+            raise ValueError(
+                f"{self.name}: merge_listing_pages has no effect without "
+                "merge_listing_urls"
+            )
         for fallback in self.fallback_urls:
             if not fallback.startswith(("http://", "https://")):
                 raise ValueError(
@@ -808,6 +851,10 @@ def load_config(path: Path) -> Config:
                 folder=cfg.get("folder"),
                 kind=cfg.get("kind"),
                 fallback_urls=[str(url) for url in cfg.get("fallback_urls", [])],
+                merge_listing_urls=[
+                    str(url) for url in cfg.get("merge_listing_urls", [])
+                ],
+                merge_listing_pages=cfg.get("merge_listing_pages", 1),
                 blocked_content_markers=[
                     str(marker) for marker in cfg.get("blocked_content_markers", [])
                 ],

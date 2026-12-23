@@ -366,6 +366,8 @@ The fetcher chain: http → cloudscraper → playwright (automatic fallback).
 | `folder` | category default | reader/index grouping override |
 | `language` | `ro` | `ro` or `en` |
 | `fallback_urls` | [] | URLs to try if primary fails; keep keyless (see `api_key_env`) |
+| `merge_listing_urls` | [] | rss only: HTML archive listings fetched every run and merged into the feed (category the native feed excludes); parsed with item/title/link selectors, deduped by link, failure fails the site |
+| `merge_listing_pages` | 1 | `/page/N/` pages per merge listing URL |
 | `api_key_env` | None | For JSON API feeds: env var the engine appends to the fetch URL as `api_key` at request time only |
 | `title_transform` | None | `title_case` for ALL-CAPS titles |
 | `detail_title_selector` | None | XPath for per-item detail page title |
