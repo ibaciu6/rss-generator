@@ -198,8 +198,8 @@ def test_fix_description_html_places_the_enabled_modules(monkeypatch) -> None:
     )
     out = ff.fix_description_html(desc, "some-poster-feed.xml")
     assert [
-        re.sub(r"</?b>", "", a).strip("\u25b6 ")
-        for a in re.findall(r"<b>[^<]*</b>", out)
+        a.strip("\u25b6 ") for a in re.findall(r'alt="([^"]+)"', out)
+        if "poster" not in a
     ] == ["Play", "Trailer", "IMDb", "TMDb"], out
     # Secondary buttons sit under Play/Trailer, before the body.
     assert out.index("TMDb") < out.index("Overview.")
@@ -742,7 +742,7 @@ class TestDedupeEpguidesLinks:
 
     def test_it_runs_as_part_of_the_description_pass(self) -> None:
         pair = self._guessed("Celebrity Masterchef") + self._slug("MasterChef")
-        assert fix_description_html(pair, "showrss.xml").count(">EpGuides</b></a>") == 1
+        assert fix_description_html(pair, "showrss.xml").count('alt="EpGuides"') == 1
 
 
 # A real magnet URI, as showRSS writes it into the item's <link>.
@@ -777,7 +777,7 @@ class TestMagnetDownloadLink:
         # The fragment is HTML, so the URI's `&` is written `&amp;`; the reader
         # decodes it back before handing the URI to the torrent client.
         assert f'href="{MAGNET.replace("&", "&amp;")}"' in out
-        assert ">Magnet</b>" in out
+        assert 'alt="Magnet"' in out and "buttons/magnet.png" in out
         # target/rel like every other generated link: clicking inside the
         # reader's panel must not navigate the reader away.
         assert 'target="_blank"' in out
@@ -966,7 +966,7 @@ class TestAirDatePlacement:
         assert out.count("feed-day") == 1
         # The stray episode name is removed while the generated body/link order remains.
         assert "Fallen" not in out
-        assert out.index("EpGuides</b>") > out.index("<img")
+        assert out.index('alt="EpGuides"') > out.index("<img")
 
     def test_a_second_run_is_a_no_op(self, monkeypatch) -> None:
         monkeypatch.setitem(

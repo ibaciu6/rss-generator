@@ -23,7 +23,7 @@ from core.feed import (
     write_feed_tree,
 )
 from core.profiles import ResolvedProfile
-from scripts.enrichers.content_modules import compose_description, secondary_button_style
+from scripts.enrichers.content_modules import compose_description, png_button_anchor
 from scripts.enrichers.postprocess_steps import step_enabled
 
 FEEDS_DIR = Path(__file__).resolve().parent.parent / "feeds"
@@ -167,6 +167,10 @@ def fix_poster_style(desc: str, feed_name: str = "") -> str:
 
     def _replace(m):
         tag = m.group(0)
+        # Generated PNG buttons carry their own size; poster-pinning one
+        # would blow it up to poster width on every re-run.
+        if "/feeds/buttons/" in tag:
+            return tag
         # Downscale the source URL so readers fetch small poster bytes, not the
         # full-resolution originals the sources stamp into descriptions.
         src_m = IMG_SRC_RE.search(tag)
@@ -245,9 +249,11 @@ def dedupe_search_links(desc: str) -> str:
     """
     for label in ("Trailer", "IMDb"):
         pattern = re.compile(
-            r'(?:<br\s*/?>\s*)?(<a\s[^>]*>\s*<b[^>]*>\s*'
+            r'(?:<br\s*/?>\s*)?(<a\s[^>]*>(?:\s*<b[^>]*>\s*'
             + label
-            + r'\s*</b>\s*</a>)',
+            + r'\s*</b>\s*|\s*<img\b[^>]*\balt="'
+            + label
+            + r'"[^>]*>\s*)</a>)',
             re.IGNORECASE,
         )
         seen = False
@@ -269,7 +275,8 @@ _FABRICATED_EPGUIDES_HREF_RE = re.compile(
     r'https?://(?:www\.)?epguides\.com/[^"]*\+', re.IGNORECASE
 )
 _EPGUIDES_ANCHOR_RE = re.compile(
-    r'(?:<br\s*/?>\s*)?<a\s[^>]*>\s*<b[^>]*>\s*EpGuides\s*</b>\s*</a>',
+    r'(?:<br\s*/?>\s*)?<a\s[^>]*>(?:\s*<b[^>]*>\s*EpGuides\s*</b>\s*'
+    r'|\s*<img\b[^>]*\balt="EpGuides"[^>]*>\s*)</a>',
     re.IGNORECASE,
 )
 
@@ -370,17 +377,20 @@ def fix_magnet_download_link(desc: str, link: str) -> str:
     # in a malformed magnet from closing the attribute and injecting markup --
     # the URI is data, not code.
     href = escape(link, quote=True)
-    # Same small-button style the composer gives the secondary row, so the
+    # The same PNG button the composer gives the secondary row, so the
     # anchor already reads as a button on feeds whose modules never claim it.
-    anchor = (
-        f'<a href="{href}" target="_blank" rel="noopener noreferrer" '
-        f'style="{secondary_button_style("magnet")}">'
-        f'<b>{MAGNET_LABEL}</b></a>'
+    anchor = png_button_anchor(
+        f'<a href="{href}" target="_blank" rel="noopener noreferrer">'
+        f"<b>{MAGNET_LABEL}</b></a>",
+        "magnet",
     )
     # Under the poster when there is one -- the composer leaves the poster at the
     # head of an enabled poster module -- so this slot survives the layout pass
     # around it.
-    img_m = IMG_TAG_RE.search(desc)
+    img_m = next(
+        (m for m in IMG_TAG_RE.finditer(desc) if "/feeds/buttons/" not in m.group(0)),
+        None,
+    )
     if img_m:
         end = img_m.end()
         # The poster may be wrapped in the player link; the button goes

@@ -195,8 +195,35 @@ _EPISODE_NAME_RE = re.compile(
 _LEADING_BR_RE = re.compile(r"^(?:\s*<br\s*/?>\s*)+", re.IGNORECASE)
 
 
+_IMG_ALT_RE = re.compile(
+    r"""\balt\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.IGNORECASE
+)
+# A generated PNG button image. It is furniture, never the poster, however
+# early in the body it sits.
+_BUTTON_IMG_RE = re.compile(r"/feeds/buttons/\w+\.png", re.IGNORECASE)
+
+
 def _anchor_text(anchor: str) -> str:
-    return unescape(re.sub(r"<[^>]+>", "", anchor)).strip()
+    """The label an anchor shows: its text, or its button image's alt.
+
+    Action links are PNG buttons now, so the label rides in ``alt``;
+    older items still carry it as anchor text. Both spellings claim.
+    """
+    text = unescape(re.sub(r"<[^>]+>", "", anchor)).strip()
+    if text:
+        return text
+    alt = _IMG_ALT_RE.search(anchor)
+    if alt:
+        return unescape(alt.group(1) or alt.group(2) or "").strip()
+    return ""
+
+
+def _poster_match(desc: str) -> re.Match[str] | None:
+    """The poster unit, skipping generated button images."""
+    for match in _POSTER_UNIT_RE.finditer(desc):
+        if not _BUTTON_IMG_RE.search(match.group(0)):
+            return match
+    return None
 
 
 def air_date_html(value: str | None) -> str:
@@ -243,97 +270,50 @@ def _clean_body(text: str) -> str:
 
 
 
-# Play and Trailer are the primary actions: large Catppuccin buttons directly
-# under the poster. Inoreader strips/overrides inline background+color on
-# anchors (verified 2026-12-23: padding/font-size survived, colours did
-# not), so each button is an email-style table cell: the presentational
-# ``bgcolor`` attribute carries the colour where CSS is dropped, and the
-# inline styles stay for readers that honour them. Dark text on pastel
-# reads on light and dark reader themes alike.
+# Play and Trailer are the primary actions: large buttons directly under
+# the poster, the other action links (Magnet, IMDb, TMDb, EpGuides) as a
+# row of smaller buttons under them, so all of an item's actions sit
+# together under the poster instead of trailing the body.
+#
+# The buttons are hosted PNGs (scripts/button_assets.py): Inoreader
+# strips/overrides inline CSS backgrounds on anchors, and the table-cell
+# ``bgcolor`` fallback rendered coloured but jagged/overlapping in its
+# mobile app (both verified 2026-12-23). An image renders identically in
+# every reader. The label rides in the image ``alt``, exactly spelled
+# (``▶ Play``, ``Trailer``, ...), so label-based claiming and the native
+# reader's button extraction keep working.
 _PRIMARY_MODULES = frozenset({"play", "trailer"})
-_BUTTON_STYLE = (
-    "display:inline-block;padding:12px 26px;margin:8px 10px 8px 0;"
-    "border-radius:8px;font-size:18px;font-weight:700;line-height:1.2;"
-    "text-decoration:none;color:#1e1e2e;background:{bg};"
-)
-_BUTTON_BG = {"play": "#a6e3a1", "trailer": "#cba6f7"}
-# Every other generated action link (Magnet, IMDb, TMDb, EpGuides) is a
-# smaller button in a row directly under Play/Trailer, so all of an item's
-# actions sit together under the poster instead of trailing the body.
-_SECONDARY_BUTTON_STYLE = (
-    "display:inline-block;padding:6px 14px;margin:4px 8px 4px 0;"
-    "border-radius:6px;font-size:14px;font-weight:600;line-height:1.2;"
-    "text-decoration:none;color:#1e1e2e;background:{bg};"
-)
-_SECONDARY_BUTTON_BG = {
-    "magnet": "#fab387",
-    "imdb": "#f9e2af",
-    "tmdb": "#89b4fa",
-    "epguides": "#94e2d5",
-}
-
-
-def secondary_button_style(module: str) -> str:
-    """Inline style for a secondary action button (Magnet/IMDb/TMDb/EpGuides).
-
-    Shared with the fix stage, which writes the Magnet anchor before the
-    composer claims it, so the two never drift apart.
-    """
-    return _SECONDARY_BUTTON_STYLE.format(bg=_SECONDARY_BUTTON_BG[module])
 _ANCHOR_OPEN_RE = re.compile(r"<a\b[^>]*>", re.IGNORECASE)
 _STYLE_ATTR_RE = re.compile(r'\sstyle="[^"]*"', re.IGNORECASE)
-_B_STYLE_RE = re.compile(r'(<b)\s+style="[^"]*"(\s*>)', re.IGNORECASE)
 
 
-def _button_anchor(anchor: str, module: str) -> str:
-    """Restyle a claimed action anchor as a button cell, idempotently.
+def png_button_anchor(anchor: str, module: str) -> str:
+    """Restyle a claimed action anchor as a PNG button, idempotently.
 
-    Play/Trailer get the large primary button; every other claimed link
-    (Magnet, IMDb, TMDb, EpGuides) gets the smaller secondary one. The
-    anchor text stays exactly the label (``▶ Play``, ``Trailer``, ...) so
-    label-based claiming and the native reader's button extraction keep
-    working; the colour lives on the cell's ``bgcolor`` as well as in the
-    inline styles, for readers that drop CSS backgrounds.
+    The href/target/rel the anchor already carries are kept; only the
+    label content becomes the button image. Re-running on an already-PNG
+    anchor rebuilds the identical fragment, so existing items convert in
+    place on the next publish and then settle.
     """
-    if module in _PRIMARY_MODULES:
-        bg = _BUTTON_BG[module]
-        style = _BUTTON_STYLE.format(bg=bg)
-        cell_padding = "0"
-        radius = "8px"
-    else:
-        bg = _SECONDARY_BUTTON_BG[module]
-        style = secondary_button_style(module)
-        cell_padding = "0"
-        radius = "6px"
+    from scripts.button_assets import BUTTON_BASE_URL, BUTTON_SPECS
 
-    def restyle(match: re.Match[str]) -> str:
-        opening = _STYLE_ATTR_RE.sub("", match.group(0))
-        return opening[:-1] + f' style="{style}">'
-
-    anchor = _ANCHOR_OPEN_RE.sub(restyle, anchor, count=1)
-    anchor = _B_STYLE_RE.sub(r"\1\2", anchor)
+    label, width, height = BUTTON_SPECS[module]
+    opening = _ANCHOR_OPEN_RE.search(anchor)
+    if opening is None:  # pragma: no cover - claimed anchors always open
+        return anchor
+    open_tag = _STYLE_ATTR_RE.sub("", opening.group(0))
     return (
-        f'<td bgcolor="{bg}" align="center" '
-        f'style="background:{bg};border:none;border-radius:{radius};'
-        f'padding:{cell_padding};text-align:center;">{anchor}</td>'
+        f"{open_tag}"
+        f'<img src="{BUTTON_BASE_URL}{module}.png" alt="{label}" '
+        f'width="{width}" height="{height}" '
+        f'style="border:0;vertical-align:middle;margin:4px 8px 4px 0;">'
+        f"</a>"
     )
 
 
-def _button_row(cells: list[str]) -> str:
-    """One button row as a table.
-
-    The anchor's own padding (which Inoreader keeps) gives the button its
-    bulk and the cell's ``bgcolor`` paints that whole box, so the cell
-    itself needs no padding -- adding it would double-pad in readers
-    that honour CSS.
-    """
-    return (
-        '<table class="feed-links" border="0" cellpadding="0" '
-        'cellspacing="8" style="border-collapse:separate;'
-        'border-spacing:8px 4px;margin:4px 0;"><tr>'
-        + "".join(cells)
-        + "</tr></table>"
-    )
+def _button_row(anchors: list[str]) -> str:
+    """One button row: the PNG anchors in a generated-marker paragraph."""
+    return '<p class="feed-links" style="margin:8px 0;">' + "".join(anchors) + "</p>"
 
 
 def compose_description(
@@ -361,7 +341,7 @@ def compose_description(
     date_paragraph = ""
 
     if module_enabled(modules, "poster"):
-        img_match = _POSTER_UNIT_RE.search(desc)
+        img_match = _poster_match(desc)
         if img_match:
             poster = img_match.group(0)
             spans.append((img_match.start(), img_match.end()))
@@ -396,10 +376,16 @@ def compose_description(
         claimed = False
         for match in _ANCHOR_RE.finditer(desc):
             if _anchor_text(match.group(0)) in labels:
-                if name in _PRIMARY_MODULES:
-                    primary_links.append(_button_anchor(match.group(0), name))
-                else:
-                    links.append(_button_anchor(match.group(0), name))
+                # First anchor wins; later duplicates are claimed and
+                # dropped, so a duplicated action link can never ship
+                # as two buttons.
+                if not claimed:
+                    if name in _PRIMARY_MODULES:
+                        primary_links.append(
+                            png_button_anchor(match.group(0), name)
+                        )
+                    else:
+                        links.append(png_button_anchor(match.group(0), name))
                 spans.append((match.start(), match.end()))
                 claimed = True
         if claimed:
@@ -453,7 +439,7 @@ def compose_description(
             buttons += _button_row(links)
         # A poster the disabled poster module left in the body still anchors
         # the buttons; without one they lead, where they cannot be missed.
-        img = _POSTER_UNIT_RE.search(out)
+        img = _poster_match(out)
         out = out[: img.end()] + buttons + out[img.end() :] if img else buttons + out
     if fallback:
         out += fallback

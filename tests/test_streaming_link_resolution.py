@@ -116,7 +116,7 @@ class TestSeriesUrlSignal:
         description = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
         assert "https://www.imdb.com/title/tt19231492/" in description
         assert "https://www.themoviedb.org/tv/196322" in description
-        assert description.index("IMDb</b>") < description.index("TMDb</b>")
+        assert description.index('alt="IMDb"') < description.index('alt="TMDb"')
 
     def test_movie_url_item_still_searches_movies(self, tmp_path):
         feed = tmp_path / "bingebang-movies.xml"
@@ -136,7 +136,7 @@ class TestSeriesUrlSignal:
         item = ET.parse(feed).getroot().find("channel/item")
         description = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
         assert "https://www.themoviedb.org/movie/999" in description
-        assert description.index("IMDb</b>") < description.index("TMDb</b>")
+        assert description.index('alt="IMDb"') < description.index('alt="TMDb"')
 
 
 class TestFallbackFillsMissingImdbId:

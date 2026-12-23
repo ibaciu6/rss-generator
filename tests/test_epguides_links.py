@@ -415,7 +415,7 @@ class TestOneLinkPerItem:
         path = self._tv_feed(tmp_path, "The Show S01E02")
         self._process(path, {"theshow": "TheShow"})
         desc = self._description(path)
-        assert desc.count(">EpGuides</b></a>") == 1, desc
+        assert desc.count('alt="EpGuides"') == 1, desc
         assert "epguides.com/TheShow/" in desc
         assert "epguides.com/The+Show" not in desc
 

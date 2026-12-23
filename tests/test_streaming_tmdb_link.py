@@ -44,7 +44,7 @@ def test_tmdb_link_is_below_imdb_and_idempotent(tmp_path):
     text = feed.read_text(encoding="utf-8")
     description = ET.parse(feed).getroot().find("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded").text
     assert "https://www.themoviedb.org/movie/12345" in text
-    assert description.index("IMDb</b>") < description.index("TMDb</b>")
+    assert description.index('alt="IMDb"') < description.index('alt="TMDb"')
 
     before = feed.read_text(encoding="utf-8")
     _run(feed, info)
@@ -70,7 +70,7 @@ def test_missing_tmdb_id_uses_search_link_below_existing_imdb(tmp_path):
     _run(feed, info)
     description = ET.parse(feed).getroot().find("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded").text
     assert "https://www.themoviedb.org/search?query=The%20Show" in description
-    assert description.index("IMDb</b>") < description.index("TMDb</b>")
+    assert description.index('alt="IMDb"') < description.index('alt="TMDb"')
 
 
 def test_tmdb_above_imdb_is_moved_underneath_and_converges(tmp_path):
@@ -98,8 +98,8 @@ def test_tmdb_above_imdb_is_moved_underneath_and_converges(tmp_path):
 
     _run(feed, info)
     description = ET.parse(feed).getroot().find("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded").text
-    assert description.index("IMDb</b>") < description.index("TMDb</b>")
-    assert description.count("TMDb</b>") == 1
+    assert description.index('alt="IMDb"') < description.index('alt="TMDb"')
+    assert description.count('alt="TMDb"') == 1
 
     before = feed.read_text(encoding="utf-8")
     _run(feed, info)
@@ -157,7 +157,9 @@ def test_order_is_repaired_without_a_lookup(tmp_path):
     order = [
         label
         for a in re.findall(r"<a\b[^>]*>(.*?)</a>", description, re.S)
-        if (label := re.sub("<[^>]+>", "", a).strip())
+        if (label := (re.sub("<[^>]+>", "", a).strip()
+                      or (re.search(r'alt="([^"]+)"', a).group(1)
+                          if 'alt="' in a else ""))) and not label.endswith(" poster")
     ]
     assert order == ["▶ Play", "Trailer", "IMDb", "TMDb"], order
     assert stats["skipped"] == 0, "a position repair is not a skipped item"
@@ -197,7 +199,7 @@ def test_unresolvable_item_is_still_repaired(tmp_path):
     assert stats["skipped"] == 1, "the lookup must still have failed"
     assert changed, "a failed lookup must not suppress the position repair"
     description = ET.parse(feed).getroot().find("channel/item/{http://purl.org/rss/1.0/modules/content/}encoded").text
-    assert description.index("IMDb</b>") < description.index("TMDb</b>")
+    assert description.index('alt="IMDb"') < description.index('alt="TMDb"')
 
 
 def test_fresh_block_is_written_in_the_canonical_order(tmp_path):
@@ -218,7 +220,9 @@ def test_fresh_block_is_written_in_the_canonical_order(tmp_path):
     order = [
         label
         for a in re.findall(r"<a\b[^>]*>(.*?)</a>", description, re.S)
-        if (label := re.sub("<[^>]+>", "", a).strip())
+        if (label := (re.sub("<[^>]+>", "", a).strip()
+                      or (re.search(r'alt="([^"]+)"', a).group(1)
+                          if 'alt="' in a else ""))) and not label.endswith(" poster")
     ]
     assert order == ["▶ Play", "Trailer", "IMDb", "TMDb"], order
 
@@ -270,7 +274,9 @@ def test_published_item_converges_to_the_canonical_order(tmp_path):
     order = [
         label
         for a in re.findall(r"<a\b[^>]*>(.*?)</a>", description, re.S)
-        if (label := re.sub("<[^>]+>", "", a).strip())
+        if (label := (re.sub("<[^>]+>", "", a).strip()
+                      or (re.search(r'alt="([^"]+)"', a).group(1)
+                          if 'alt="' in a else ""))) and not label.endswith(" poster")
     ]
     assert order == ["▶ Play", "Trailer", "IMDb", "TMDb", "EpGuides"], order
     assert "<br><br>" not in description

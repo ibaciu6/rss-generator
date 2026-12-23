@@ -866,7 +866,8 @@ def _build_epguides_search_link(series_title: str) -> str:
 # is theirs. Matching only our own `/find?` meant the EpGuides link was appended
 # after the prose on every cinema item instead of sitting with the other two.
 _IMDB_ANCHOR_END = re.compile(
-    r'<a href="https://www\.imdb\.com/find/?\?[^"]*"[^>]*>\s*<b[^>]*>IMDb</b>\s*</a>',
+    r'<a href="https://www\.imdb\.com/find/?\?[^"]*"[^>]*>'
+    r'(?:\s*<b[^>]*>IMDb</b>\s*|\s*<img\b[^>]*\balt="IMDb"[^>]*>\s*)</a>',
     re.IGNORECASE,
 )
 
@@ -889,7 +890,8 @@ def _insert_after_imdb(text: str, link: str) -> str:
 # `_build_epguides_search_link` used to emit, leading <br> included so a
 # rewrite leaves no stray separator behind.
 _STALE_EPGUIDES_SEARCH_RE = re.compile(
-    r'(?:<br>)?<a href="https://epguides\.com/search/\?[^"]*"[^>]*>\s*<b[^>]*>EpGuides</b>\s*</a>',
+    r'(?:<br>)?<a href="https://epguides\.com/search/\?[^"]*"[^>]*>'
+    r'(?:\s*<b[^>]*>EpGuides</b>\s*|\s*<img\b[^>]*\balt="EpGuides"[^>]*>\s*)</a>',
     re.IGNORECASE,
 )
 
@@ -899,6 +901,11 @@ _CONTENT_ENCODED = "{http://purl.org/rss/1.0/modules/content/}encoded"
 def _has_stale_epguides_link(item: ET.Element) -> bool:
     """True when an item still carries the dead EpGuides site-search link."""
     return bool(_STALE_EPGUIDES_SEARCH_RE.search(_item_body(item)))
+
+
+def _has_epguides_label(text: str) -> bool:
+    """Whether an EpGuides link is present, text-labelled or PNG button."""
+    return "EpGuides</b>" in text or 'alt="EpGuides"' in text
 
 
 def _attach_epguides_link(
@@ -946,10 +953,10 @@ def _attach_epguides_link(
             # A proper link alongside a stale one means the pair was written by
             # different runs; keep the proper one rather than duplicating it.
             node.text = (
-                text if "EpGuides</b>" in text else _insert_after_imdb(text, eg_link)
+                text if _has_epguides_label(text) else _insert_after_imdb(text, eg_link)
             )
             added = True
-        elif "EpGuides</b>" not in text:
+        elif not _has_epguides_label(text):
             node.text = _insert_after_imdb(text, eg_link)
             added = True
     return added
@@ -1041,8 +1048,8 @@ def _has_path(blob: str, want: str, path_want: str) -> bool:
 # Guarding per link rather than per pair is what closes that gap without
 # reopening the other one: a site that ships an IMDb search and no trailer link
 # still gets the trailer, because the two decisions are separate.
-_TRAILER_LABEL_RE = re.compile(r">\s*Trailer\s*<", re.IGNORECASE)
-_IMDB_LABEL_RE = re.compile(r">\s*IMDb\s*<", re.IGNORECASE)
+_TRAILER_LABEL_RE = re.compile(r">\s*Trailer\s*<|\balt=\"Trailer\"", re.IGNORECASE)
+_IMDB_LABEL_RE = re.compile(r">\s*IMDb\s*<|\balt=\"IMDb\"", re.IGNORECASE)
 
 
 def _has_trailer_link(blob: str) -> bool:
@@ -1317,7 +1324,8 @@ _IMDB_ANCHOR_RE = re.compile(
 # not a stray copy of the block link.
 _TMDB_ANCHOR_RE = re.compile(
     r'<a\b[^>]*href="[^"]*themoviedb\.org[^"]*"[^>]*>'
-    r'(?:<[^>]+>)?\s*TMDb\s*(?:</[^>]+>)?\s*</a>',
+    r'(?:(?:<[^>]+>)?\s*TMDb\s*(?:</[^>]+>)?|<img\b[^>]*\balt="TMDb"[^>]*>)'
+    r'\s*</a>',
     re.IGNORECASE,
 )
 
@@ -1415,7 +1423,8 @@ def _move_tmdb_under_imdb(blob: str) -> str:
 # A Trailer anchor, recognised by its label: this module's YouTube search link
 # or a site's own. The href is a search URL, so it names no stable host.
 _TRAILER_ANCHOR_RE = re.compile(
-    r'<a\b[^>]*>(?:<b[^>]*>)?\s*Trailer\s*(?:</b>)?</a>',
+    r'<a\b[^>]*>(?:(?:<b[^>]*>)?\s*Trailer\s*(?:</b>)?'
+    r'|<img\b[^>]*\balt="Trailer"[^>]*>)</a>',
     re.IGNORECASE,
 )
 
@@ -1453,7 +1462,11 @@ def _canonical_link_order(blob: str) -> str:
     # moves below would tear the row apart and never converge.
     if 'class="feed-links"' in blob:
         positions = [
-            blob.find(f">{label}</b>")
+            min(
+                (pos for pos in (blob.find(f">{label}</b>"),
+                                 blob.find(f'alt="{label}"')) if pos >= 0),
+                default=-1,
+            )
             for label in ("▶ Play", "Trailer", "IMDb", "TMDb", "EpGuides")
         ]
         present = [pos for pos in positions if pos >= 0]
@@ -1490,7 +1503,7 @@ def _normalize_item_link_order(item: ET.Element) -> bool:
 
 def _has_tmdb_link(blob: str) -> bool:
     """Whether a labelled TMDb anchor already links to a movie/TV page."""
-    if not re.search(r"TMDb</b>", blob or "", re.IGNORECASE):
+    if not re.search(r'TMDb</b>|alt="TMDb"', blob or "", re.IGNORECASE):
         return False
     for host, path in _links(blob):
         segments = path.strip("/").split("/")
@@ -1679,7 +1692,10 @@ def _append_player_links(
         if not el.text:
             continue
         for link, guard in links:
-            if guard not in el.text:
+            # The composer may have turned the label into a PNG button:
+            # its alt is the same guard in the other spelling.
+            alt_guard = f'alt="{guard.removesuffix("</b>")}"'
+            if guard not in el.text and alt_guard not in el.text:
                 el.text = el.text + "<br>" + link
                 written += 1
     return written
@@ -2295,7 +2311,7 @@ def process_feed(
             and is_tv
             and series_search_title
             and not epguides_slug
-            and (has_stale_epguides or "EpGuides</b>" not in description)
+            and (has_stale_epguides or not _has_epguides_label(description))
         )
         if is_miss and epguides_misses is not None:
             epguides_misses.setdefault(path, []).append(item)
