@@ -182,12 +182,15 @@ _SANITISE_ALLOWED_TAGS = frozenset(
 # article images arrive, and they are inert unless reader JS acts on them.
 # ``class`` is deliberately absent: article markup rendered in the reader
 # must not invoke reader UI classes. The pipeline's own generated markers
-# (feed-links/feed-meta/feed-synopsis on <p>/<table>) are the sole exception,
+# (feed-links/feed-meta/feed-synopsis/feed-fallback on <p>/<table>)
+# are the sole exception,
 # enforced by value in the cleaner and the trigger scan.
 _SANITISE_GLOBAL_ATTRS = frozenset(
     {"id", "title", "lang", "dir", "style", "role", "translate"}
 )
-_GENERATED_CLASSES = frozenset({"feed-links", "feed-meta", "feed-synopsis"})
+_GENERATED_CLASSES = frozenset(
+    {"feed-links", "feed-meta", "feed-synopsis", "feed-fallback"}
+)
 # Presentational cell colour: the generated action buttons carry their
 # background here because some readers (Inoreader) strip inline CSS
 # backgrounds. Hex only, so the attribute can never smuggle anything else.
@@ -1799,6 +1802,15 @@ _FEED_META_HTML_RE = re.compile(
 _FEED_SYNOPSIS_HTML_RE = re.compile(
     r'<p\s+class="feed-synopsis">(.*?)</p>', re.IGNORECASE | re.DOTALL
 )
+# The generated empty-body fallback paragraph, classed as finalise_item
+# writes it or classless as older publishes shipped it (the sanitiser
+# used to strip the class). Exact generated phrase only, so a source
+# article quoting similar words in prose is never touched.
+_FEED_FALLBACK_HTML_RE = re.compile(
+    r'<p(?:\s+class="feed-fallback")?>\s*No summary was provided by the '
+    r'source\.\s*<a\b[^>]*>\s*Read at the source\s*</a>\.\s*</p>',
+    re.IGNORECASE | re.DOTALL,
+)
 # Hard-coded link colours (#007bff blue, #6600cc purple, #01b4e4) clash with
 # dark/Catppuccin reader themes; generated links inherit the reader's theme.
 _LABEL_COLOUR_RE = re.compile(
@@ -1999,45 +2011,54 @@ def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
     # read-at-the-source line instead of a blank/title-only item.
     # The class marker makes it idempotent; generation's keep-last-good
     # carry (below) is preferred whenever a previous body exists.
-    if 'class="feed-fallback"' not in cleaned:
-        prose = _FEED_DAY_HTML_RE.sub(" ", cleaned)
-        prose = _FEED_LINKS_HTML_RE.sub(" ", prose)
-        prose = _ANCHOR_HTML_RE.sub(
-            lambda m: " "
-            if _html_to_text(m.group(0)).lower() in _KNOWN_LINK_LABELS
-            else m.group(0),
-            prose,
+    # The fallback fires at generate time, before enrichment adds a
+    # synopsis/meta/player link, so an existing fallback is stale the
+    # moment the item carries real content: strip it then (classed or
+    # classless -- older publishes lost the class to the sanitiser).
+    # Only a still-truly-empty body keeps/gets the line.
+    without_fallback = _FEED_FALLBACK_HTML_RE.sub("", cleaned)
+    prose = _FEED_DAY_HTML_RE.sub(" ", without_fallback)
+    prose = _FEED_LINKS_HTML_RE.sub(" ", prose)
+    prose = _ANCHOR_HTML_RE.sub(
+        lambda m: " "
+        if _html_to_text(m.group(0)).lower() in _KNOWN_LINK_LABELS
+        else m.group(0),
+        prose,
+    )
+    prose_text = _html_to_text(_IMG_HTML_RE.sub(" ", prose))
+    prose_core = prose_text.strip(" ·|•-–—")
+    link = (item.findtext("link") or "").strip()
+    # Truly empty (image/labels only) or title-only prose. A short
+    # real excerpt is content, however brief. An unmatched release
+    # item (air-date line + codec tag, no poster) is the one
+    # short-but-nonempty shape that still counts as empty. Items
+    # carrying generated streaming furniture (player link, meta
+    # line) are complete by construction and never touched -- the
+    # fallback would also fight the layout composer's fixed point.
+    empty = (
+        not prose_core
+        or prose_text == title
+        or (
+            'id="feed-day"' in without_fallback
+            and len(prose_text) < 30
+            and not img_match
         )
-        prose_text = _html_to_text(_IMG_HTML_RE.sub(" ", prose))
-        prose_core = prose_text.strip(" ·|•-–—")
-        link = (item.findtext("link") or "").strip()
-        # Truly empty (image/labels only) or title-only prose. A short
-        # real excerpt is content, however brief. An unmatched release
-        # item (air-date line + codec tag, no poster) is the one
-        # short-but-nonempty shape that still counts as empty. Items
-        # carrying generated streaming furniture (player link, meta
-        # line) are complete by construction and never touched -- the
-        # fallback would also fight the layout composer's fixed point.
-        empty = (
-            not prose_core
-            or prose_text == title
-            or (
-                'id="feed-day"' in cleaned
-                and len(prose_text) < 30
-                and not img_match
-            )
+    )
+    complete = (
+        bool(_PLAYER_HREF_RE.search(without_fallback))
+        or 'class="feed-meta"' in without_fallback
+        or 'class="feed-synopsis"' in without_fallback
+    )
+    if complete or not empty:
+        cleaned = without_fallback
+    elif link.lower().startswith(("http://", "https://")):
+        cleaned = without_fallback + (
+            '<p class="feed-fallback">No summary was provided by the '
+            f'source. <a href="{_html_escape(link, quote=True)}">'
+            "Read at the source</a>.</p>"
         )
-        if (
-            empty
-            and not _PLAYER_HREF_RE.search(cleaned)
-            and 'class="feed-meta"' not in cleaned
-            and link.lower().startswith(("http://", "https://"))
-        ):
-            cleaned += (
-                '<p class="feed-fallback">No summary was provided by the '
-                f'source. <a href="{_html_escape(link, quote=True)}">'
-                "Read at the source</a>.</p>"
-            )
+    else:
+        cleaned = without_fallback
 
     # The poster is the natural click target: wrap it in the player link
     # when the item has one and it is not already wrapped.
