@@ -8,174 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 05:13:00 +0000</lastBuildDate>
-    <pubDate>Wed, 23 Dec 2026 05:13:00 +0000</pubDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:29:20 +0000</lastBuildDate>
+    <pubDate>Wed, 23 Dec 2026 08:29:20 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal</title>
-      <link>https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html</link>
-      <description>The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities ( KEV ) catalog, citing evidence of active exploitation.</description>
-      <content:encoded>&lt;div style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgadBeBfpJcI_A3-4oKb_nEPO5_l5w3Tn5rm4vo234lwCWjFbo0LD_YEpDFRA-LYgAWQkkW94HaTzZexeZ83uJEFnKyYjXUsX8C-IZAla1CSL6uS_Uv1HJ3DdRTdaPT-My7OHSpOGQ8ObZpt20NgmCARMyY_dsfIX-ruTK0C-BGCzHvBUWKYBtFL7LxFpBw/s1600/ping-drupal.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgadBeBfpJcI_A3-4oKb_nEPO5_l5w3Tn5rm4vo234lwCWjFbo0LD_YEpDFRA-LYgAWQkkW94HaTzZexeZ83uJEFnKyYjXUsX8C-IZAla1CSL6uS_Uv1HJ3DdRTdaPT-My7OHSpOGQ8ObZpt20NgmCARMyY_dsfIX-ruTK0C-BGCzHvBUWKYBtFL7LxFpBw/s1600/ping-drupal.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;added&lt;/a&gt; three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;KEV&lt;/a&gt;) catalog, citing evidence of active exploitation.&lt;/p&gt;
-&lt;p&gt;The first vulnerability is CVE-2026-133146 (CVSS score: 9.5), an incomplete list of disallowed inputs vulnerability in Ping Identity PingAM that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access.&lt;/p&gt;
-&lt;p&gt;"The issue affects default, unhardened self-hosted deployments when self-service registration is exposed in the top-level realm, including certain deployments using PingIDM or ForgeOps," CISA said about CVE-2026-133146.&lt;/p&gt;
-&lt;p&gt;The addition of the vulnerability to the KEV catalog comes as CISA removed CVE-2026-80325 and CVE-2026-80326 (CVSS scores: 9.3), two critical flaws affecting Ping Identity PingIDM (formerly ForgeRock Identity Management), from the list. The vulnerabilities were &lt;a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" rel="noopener noreferrer" target="_blank"&gt;added to the list&lt;/a&gt; earlier this month.&lt;/p&gt;
-&lt;p&gt;"Following further review and coordination with government and private sector partners, CISA has determined that there is insufficient evidence to support the continued inclusion of CVE-2026-80325 and CVE-2026-80326 in the Known Exploited Vulnerabilities (KEV) catalog," the agency &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Also added to the KEV catalog is &lt;a href="https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-151754&lt;/a&gt; (CVSS score: 9.2), an operating system command injection vulnerability in Barracuda ESG that could allow an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands.&lt;/p&gt;
-&lt;p&gt;"We have identified exploitation activity affecting a limited number of ESG appliances," Barracuda confirmed in an advisory this week.&lt;/p&gt;
-&lt;p&gt;"Successful exploitation does not require valid credentials. If exploited, this vulnerability could allow a remote, unauthenticated attacker to execute commands on the appliance and, as observed in the activity we investigated, obtain root access to the device, install persistent malicious files, and remove log entries."&lt;/p&gt;
-&lt;p&gt;Data from Censys has &lt;a href="https://censys.com/advisory/cve-2026-151754/" rel="noopener noreferrer" target="_blank"&gt;identified&lt;/a&gt; roughly 3,440 ESG appliances with internet-accessible mail services, with the U.S. accounting for nearly 980, followed by China, Germany, Japan, and Poland. The number of devices that are actually vulnerable is unknown.&lt;/p&gt;
-&lt;p&gt;Rounding off the list is a critical-rated missing authorization flaw in the Drupal core JSON:API module (&lt;a href="https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-154269&lt;/a&gt;, CVSS score: 5.3) that an unauthenticated remote attacker could exploit to access and disclose information that should otherwise be restricted.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;"This issue is being exploited in the wild," Drupal said. "Sites that use another web services module (such as GraphQL) should ensure they install the latest security updates for those modules as well."&lt;/p&gt;
-&lt;p&gt;Federal Civilian Executive Branch (FCEB) agencies have been recommended to apply the necessary patches by December 20, 2026, to secure their networks against potential security threats.&lt;/p&gt;
-&lt;h3&gt;18 Other Flaws Added to KEV Catalog&lt;/h3&gt;
-&lt;p&gt;The disclosure also follows CISA's addition of &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;multiple vulnerabilities&lt;/a&gt; to the KEV catalog due to them being exploited in the wild in artificial intelligence (AI)-assisted campaigns using tools like ARTEX, CyberStrikeAI, DeepSeek Harness – Red Team, and PentAGI, according to CSIRT Italia. These include -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;CVE-2022-0342 - Zyxel Multiple Firewalls Improper Authentication Vulnerability&lt;/li&gt;
-&lt;li&gt;CVE-2023-45648 - Apache Tomcat Improper Input Validation Vulnerability &lt;/li&gt;
-&lt;li&gt;CVE-2024-25608 - Liferay Portal and DXP Open Redirect Vulnerability &lt;/li&gt;
-&lt;li&gt;CVE-2024-37152 - Argo Project Argo CD Improper Authentication Vulnerability&lt;/li&gt;
-&lt;li&gt;CVE-2024-38474 - Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability&lt;/li&gt;
-&lt;li&gt;CVE-2025-4123 - Grafana Cross-Site Scripting and Open Redirect Vulnerability&lt;/li&gt;
-&lt;li&gt;CVE-2025-4388 - Liferay Portal and DXP Cross-Site Scripting Vulnerability&lt;/li&gt;
-&lt;li&gt;CVE-2025-4576 - Liferay Portal and DXP Cross-Site Scripting Vulnerability&lt;/li&gt;
-&lt;li&gt;CVE-2025-29927 - Vercel Next.js Improper Authorization Vulnerability &lt;/li&gt;
-&lt;li&gt;CVE-2025-46337 - ADOdb SQL Injection Vulnerability&lt;/li&gt;
-&lt;li&gt;CVE-2025-54249 - Adobe Experience Manager Server-Side Request Forgery Vulnerability&lt;/li&gt;
-&lt;li&gt;CVE-2026-41225 - F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability &lt;/li&gt;
-&lt;li&gt;CVE-2026-58072 - Veeam Service Provider Console Path Traversal Vulnerability &lt;/li&gt;
-&lt;li&gt;CVE-2026-58073 - Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability&lt;/li&gt;
-&lt;li&gt;CVE-2026-86934 - Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;"The operational flow adapts to the instructions provided: starting from a subnetwork specified by the operator, the system initiates reconnaissance of the assets within the assigned perimeter, assesses their potential for compromise, and proceeds to search for and exploit vulnerabilities, prioritizing known vulnerabilities and interfaces accessible without authentication," CSIRT Italia &lt;a href="https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;"Following the compromise of an endpoint, the system can deploy tunnels and remote control components, using the device as a pivot point to reach the internal network and repeat reconnaissance and compromise activities on systems not directly accessible from the internet."&lt;/p&gt;
-&lt;p&gt;Another set of three vulnerabilities that have been added to the KEV catalog affect Apple software and Google Chromium -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2022-32793" rel="noopener noreferrer" target="_blank"&gt;CVE-2022-32793&lt;/a&gt; (CVSS score: 7.5) - An out-of-bounds write vulnerability in the GPU Drivers component of Apple iOS, iPadOS, macOS, tvOS, and watchOS that could allow an application to disclose kernel memory.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2022-26771" rel="noopener noreferrer" target="_blank"&gt;CVE-2022-26771&lt;/a&gt; (CVSS score: 8.4) - A memory corruption vulnerability in the IOSurfaceAccelerator component of Apple iOS, iPadOS, watchOS, and tvOS that could allow a malicious application to execute arbitrary code with kernel privileges.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3157" rel="noopener noreferrer" target="_blank"&gt;CVE-2024-3157&lt;/a&gt; (CVSS score: 8.3) - An out-of-bounds write vulnerability in the Compositing component of Google Chromium that could allow a remote attacker who has compromised the GPU process to perform a sandbox escape via specific UI gestures potentially.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Their addition follows a &lt;a href="https://www.lighthousereports.com/investigation/hidden-exploits/" rel="noopener noreferrer" target="_blank"&gt;joint investigation&lt;/a&gt; &lt;a href="https://securitylab.amnesty.org/latest/2026/12/the-spyware-supply-chain-behind-intellexas-zero-day-arsenal/" rel="noopener noreferrer" target="_blank"&gt;published&lt;/a&gt; by Amnesty International, Lighthouse Reports, Inside Story, Haaretz, and Mother Jones that &lt;a href="https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html" rel="noopener noreferrer" target="_blank"&gt;outed&lt;/a&gt; U.S. cybersecurity company Kryptos Logic as a key supplier of zero-day exploits to &lt;a href="https://thehackernews.com/2025/12/intellexa-leaks-reveal-zero-days-and.html" rel="noopener noreferrer" target="_blank"&gt;Intellexa&lt;/a&gt;, the Israeli company behind the Predator mercenary spyware, from at least 2021 until March 2024.&lt;/p&gt;
-&lt;p&gt;Kryptos Logic exploits have been used to target journalists and political opposition figures, including Greek journalist &lt;a href="https://thehackernews.com/2026/07/european-parliament-member.html" rel="noopener noreferrer" target="_blank"&gt;Thanasis Koukakis&lt;/a&gt; and Egyptian political activist &lt;a href="https://thehackernews.com/2023/09/latest-apple-zero-days-used-to-hack.html" rel="noopener noreferrer" target="_blank"&gt;Ahmed Eltantawy&lt;/a&gt;, with evidence indicating that Intellexa was also an early user of the &lt;a href="https://thehackernews.com/2026/10/p7-darksword-ios-exploit-kit-adds.html" rel="noopener noreferrer" target="_blank"&gt;DarkSword&lt;/a&gt; iOS exploit kit in 2025 before its public exposure and subsequent proliferation.&lt;/p&gt;
-&lt;p&gt;"Notably Intellexa had a version of DarkSword ported to target iOS 26 devices, unlike the versions available to other threat actors in 2025 which only had implemented support for earlier iOS 18 versions," Amnesty International said.&lt;/p&gt;
-&lt;p&gt;DarkSword has also been found to retain code comments and constants from Kryptos Logic iOS exploit source code, suggesting that DarkSword's developers had access to Kryptos Logic code. The U.S. company has since revealed that it is not the author of DarkSword.&lt;/p&gt;
-&lt;p&gt;Earlier this month, Meta-owned WhatsApp &lt;a href="https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html" rel="noopener noreferrer" target="_blank"&gt;urged&lt;/a&gt; Apple iOS users to update their devices to the latest version to counter threats posed by iOS exploit kits, which have been used to infect vulnerable iPhones running older versions of the mobile operating system with data- and cryptocurrency-stealing malware.&lt;/p&gt;
-&lt;p&gt;The Hidden Exploits investigation has also exposed Claritas Insight Services for marketing a sophisticated zero-day exploit named ToughBrass (one of which includes &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2024-5436" rel="noopener noreferrer" target="_blank"&gt;CVE-2024-5436&lt;/a&gt;) in early 2024 to remotely target and infect Snapchat users on both iOS and Android. Intellexa is assessed to have used the exploit in the wild later that year.&lt;/p&gt;
-&lt;p&gt;Claritas has denied that it "knowingly supplied" any exploits to Intellexa. Snapchat, for its part, said the vulnerability was patched before it was used in the wild, and no users were targeted or impacted by the exploit.&lt;/p&gt;
-&lt;p&gt;Intellexa is also said to have used a Chrome render exploit CVE-2023-4762, in an Android full chain with an exploit for CVE-2024-3157 to escape the Chrome sandbox. In September 2023, Google &lt;a href="https://thehackernews.com/2023/09/latest-apple-zero-days-used-to-hack.html" rel="noopener noreferrer" target="_blank"&gt;revealed&lt;/a&gt; that it had detected an exploit chain that weaponized CVE-2023-4762 to deliver Predator on Android devices.&lt;/p&gt;
-&lt;p&gt;"The Chrome sandbox escape component targeted Chrome's Mojo inter-process communication (IPC)," Amnesty International said. "Internal strings contained in the Chrome sandbox escape component reference a framework named 'Exploitium' and specific exploits implemented as part of that framework, in this case 'chopin.'"&lt;/p&gt;
-&lt;p&gt;The new version of the chopin Chrome sandbox escape framework has since been observed targeting another Chrome flaw (&lt;a href="https://thehackernews.com/2024/05/chrome-zero-day-alert-update-your.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2024-4671&lt;/a&gt;) in &lt;a href="https://thehackernews.com/2024/08/russian-hackers-exploit-safari-and.html" rel="noopener noreferrer" target="_blank"&gt;attacks&lt;/a&gt; conducted by a Russian state-backed actor tracked as APT29.&lt;/p&gt;
-&lt;p&gt;Further analysis has determined that Intellexa's Chopin exploit for CVE-2024-3157 and the in-the-wild chopin exploit for CVE-2024-4671 are closely structurally related, and almost certainly originate from the same developer (i.e., Kryptos Logic).&lt;/p&gt;
-&lt;p&gt;What's more, an Intellexa chain built for targeting iPhones targeting iOS versions up to iOS 17.2.1 has been found to contain a privilege escalation exploit called Gruber that's part of a broader privilege escalation framework internally known as Primus. The same exploits have also appeared in another iOS exploit kit dubbed &lt;a href="https://thehackernews.com/2026/03/coruna-ios-exploit-kit-uses-23-exploits.html" rel="noopener noreferrer" target="_blank"&gt;Coruna&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;"This evidence suggests that [...] Kryptos Logic had access to the Primus framework while its exploits were still zero-days," Amnesty said, adding the company was integrating the Primus framework along with new Safari exploits and supplying them to Intellexa in late 2023 and early 2024.&lt;/p&gt;
-&lt;p&gt;Given that Coruna was likely developed, at least in part, by L3Harris Trenchant, the trail indicates that Kryptos Logic had access to exploits developed by the hacking and surveillance tech division.&lt;/p&gt;
-&lt;p&gt;"It is unclear whether Kryptos Logic obtained access to the Primus framework as a customer of L3Harris Trenchant, or if the sharing of these capabilities occurred as part of a formal collaboration between the companies or some other sharing arrangement," Amnesty said.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html</guid>
-      <category>cyber</category>
-      <pubDate>Fri, 18 Dec 2026 14:26:08 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgadBeBfpJcI_A3-4oKb_nEPO5_l5w3Tn5rm4vo234lwCWjFbo0LD_YEpDFRA-LYgAWQkkW94HaTzZexeZ83uJEFnKyYjXUsX8C-IZAla1CSL6uS_Uv1HJ3DdRTdaPT-My7OHSpOGQ8ObZpt20NgmCARMyY_dsfIX-ruTK0C-BGCzHvBUWKYBtFL7LxFpBw/s1600/ping-drupal.jpg" /><rssgen:body state="cached" fetched="2026-12-19T15:12:20+00:00" source="8b6a7e6b55fdc709745da85a25af1336" /></item>
-    <item>
-      <title>Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0</title>
-      <link>https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html</link>
-      <description>The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks.</description>
-      <content:encoded>&lt;div style="clear: both;"&gt;&lt;a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhftNx9aqTa_S2zEbQtAj6kpYvqkEalb-koI4bxXEaU-rjnBwdu06tpTUH1L50wa3enzGf-Rq6toVbTtslEKBfQ5sYRTHfkRVZXUWyXTibt1pxEGssdJgqlrmAc_vhP099obNlcvPHWhFYFvSFcAwLB8Q4-IgtJcPCjbIERRKaaeL17XhyphenhyphenE8REd3Enn3w0/s1600/apache-traffic.jpg" style="display: block;padding: 1em 0;text-align: center;clear: left;float: left;"&gt;&lt;img alt="" data-original-height="470" data-original-width="900" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhftNx9aqTa_S2zEbQtAj6kpYvqkEalb-koI4bxXEaU-rjnBwdu06tpTUH1L50wa3enzGf-Rq6toVbTtslEKBfQ5sYRTHfkRVZXUWyXTibt1pxEGssdJgqlrmAc_vhP099obNlcvPHWhFYFvSFcAwLB8Q4-IgtJcPCjbIERRKaaeL17XhyphenhyphenE8REd3Enn3w0/s1600/apache-traffic.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;p&gt;The Apache Software Foundation has fixed 39 security flaws in&lt;strong&gt; Apache Traffic Server&lt;/strong&gt;, an open-source caching proxy that sits in front of websites and content delivery networks.&lt;/p&gt;
-&lt;p&gt;Two of the most serious let an attacker slip hidden requests past the proxy, and a third makes it skip IP-based access rules in some 10.2.x configurations.&lt;/p&gt;
-&lt;p&gt;The fixes are in versions 9.2.17 and 10.2.2, released on Tuesday. Two flaws carry the maximum CVSS 3.1 score of 10.0, though the project rates both as Important and they drop to 7.8 under CVSS 4.0. No exploitation of any of the 39 has been reported so far.&lt;/p&gt;
-&lt;p&gt;The 10.0 scores belong to &lt;strong&gt;CVE-2026-150577&lt;/strong&gt;, one of the two smuggling flaws, and &lt;strong&gt;CVE-2026-150543&lt;/strong&gt;, the access-rule flaw. The third headline issue, &lt;strong&gt;CVE-2026-150536&lt;/strong&gt;, scores 9.3 under CVSS 3.1 and 9.2 under CVSS 4.0, and it affects far more releases than either.&lt;/p&gt;
-&lt;p&gt;Apache rates 5 of the 39 Important, 33 Moderate and 1 Low. Eight reach a critical-range score of 9.0 or higher under at least one of the two CVSS versions.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;CVE-2026-150577&lt;/strong&gt; causes the proxy to treat a request with two Transfer-Encoding: chunked header lines as having no body, the project's &lt;a href="https://trafficserver.apache.org/security-2026-12.html" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt; says. The proxy then reads that body as more requests on the same connection.&lt;/p&gt;
-&lt;p&gt;That disagreement over where a request ends is the basis of request smuggling: whatever inspected the traffic earlier saw a single request, so the hidden ones can reach the systems behind the proxy unchecked. Only releases from 9.2.15 and 10.1.4 onward, through 10.2.1, are affected.&lt;/p&gt;
-&lt;p&gt;The second smuggling flaw, CVE-2026-150536, affects every 9.x and 10.x release up to and including 10.2.1. Traffic Server identifies well-known headers by a hash of the name plus its length, without comparing the name itself, so a crafted name that collides with a real header is treated as that header. The &lt;a href="https://github.com/apache/trafficserver/commit/3035976" rel="noopener noreferrer" target="_blank"&gt;name-comparison fix&lt;/a&gt; now checks the bytes of the name.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The access-rule flaw, CVE-2026-150543, affects only 10.2.0 and 10.2.1. On those releases, the proxy skips IP-based remap ACL rules when the proxy.config.acl.subjects setting selects PLUGIN and no plugin has supplied a verified client address, leaving the resources those rules protect reachable.&lt;/p&gt;
-&lt;p&gt;A fourth Important-rated bug, CVE-2026-150582, lets clients bypass ip_allow method restrictions, for example by sending a denied method in lower case. Masaori Koshiba reported the chunked-header flaw, and Omkhar Arasaratnam and Abraxas Labs the access-rule flaw.&lt;/p&gt;
-&lt;table style="border-collapse: collapse;border: 1px solid rgb(204, 204, 204);width: 100%;"&gt;
-&lt;tbody&gt;
-&lt;tr style="background-color: #f2f2f2;"&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        CVE
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        What it allows
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        CVSS 3.1/4.0
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Affected releases
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Fixed in
-      &lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        CVE-2026-150577
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        Request smuggling via duplicated chunked headers
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        10.0/7.8
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        9.2.15 to 9.2.16, 10.1.4 to 10.1.5, 10.2.0 to 10.2.1
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        9.2.17/10.2.2
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        CVE-2026-150536
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        Request smuggling via header-name hash collisions
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        9.3/9.2
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        9.0.0 to 9.2.16, 10.0.0 to 10.1.5, 10.2.0 to 10.2.1
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        9.2.17/10.2.2
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        CVE-2026-150543
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        IP-based remap ACL rules fail open when the &lt;code&gt;PLUGIN&lt;/code&gt; subject has no verified client address
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        10.0/7.8
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        10.2.0 to 10.2.1
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        10.2.2
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;The chunked-header flaw is a regression from an earlier hardening change, security firm Corgea said in a &lt;a href="https://corgea.com/research/apache-traffic-server-december-2026-request-smuggling-39-cves" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt; this week. The hardening change, made in April, rejects requests in which chunked is not the final transfer encoding.&lt;/p&gt;
-&lt;p&gt;It first shipped in &lt;a href="https://trafficserver.apache.org/security-2026-07.html" rel="noopener noreferrer" target="_blank"&gt;July's security release&lt;/a&gt;, which fixed 34 flaws of its own, six of them request smuggling.&lt;/p&gt;
-&lt;p&gt;This week's fix updates the same check also to reject a chunked value repeated across duplicate header lines, as the &lt;a href="https://github.com/apache/trafficserver/commit/fb5a8c8" rel="noopener noreferrer" target="_blank"&gt;corrective commit&lt;/a&gt; shows. Traffic Server's HTTP handling has drawn attention this year: in August, PortSwigger research exposed a &lt;a href="https://thehackernews.com/2026/08/ai-assisted-http-terminator-finds-novel.html" rel="noopener noreferrer" target="_blank"&gt;separate desync zero-day&lt;/a&gt; in the proxy, which the researchers said was patched.&lt;/p&gt;
-&lt;h3&gt;What to Install&lt;/h3&gt;
-&lt;p&gt;Users on 9.x should move to 9.2.17, and users on both 10.1.x and 10.2.x to 10.2.2, the advisory's per-branch instructions say. No new 10.1.x build shipped with this batch. Both builds are on the project's &lt;a href="https://trafficserver.apache.org/downloads.html" rel="noopener noreferrer" target="_blank"&gt;download page&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Two of the 39, CVE-2026-150542 and CVE-2026-150548, already had 10.x fixes in the earlier 10.2.1 release. The first of the pair now also gets its 9.x fix, in 9.2.17, while the second lists no 9.x versions as affected.&lt;/p&gt;
-&lt;p&gt;For deployments that cannot update yet, Corgea suggests removing unneeded optional plugins and rejecting requests that carry more than one Transfer-Encoding line or repeat the chunked value at a front-end proxy or web application firewall. No similar edge rule reliably blocks the header-collision flaw, the firm says.&lt;/p&gt;
-&lt;p&gt;Canada's Centre for Cyber Security urged administrators to apply the updates in a &lt;a href="https://www.cyber.gc.ca/en/alerts-advisories/apache-software-foundation-security-advisory-av26-1280" rel="noopener noreferrer" target="_blank"&gt;patch advisory&lt;/a&gt; on Thursday.&lt;/p&gt;
-&lt;p&gt;None of the three highest-scored flaws appeared in CISA's Known Exploited Vulnerabilities catalog as of Friday, and a check the firm ran on Thursday found no exploit code, no exploitation reports, and no KEV entries for any of the 39.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html</guid>
-      <category>cyber</category>
-      <pubDate>Fri, 18 Dec 2026 16:43:35 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhftNx9aqTa_S2zEbQtAj6kpYvqkEalb-koI4bxXEaU-rjnBwdu06tpTUH1L50wa3enzGf-Rq6toVbTtslEKBfQ5sYRTHfkRVZXUWyXTibt1pxEGssdJgqlrmAc_vhP099obNlcvPHWhFYFvSFcAwLB8Q4-IgtJcPCjbIERRKaaeL17XhyphenhyphenE8REd3Enn3w0/s1600/apache-traffic.jpg" /><rssgen:body state="cached" fetched="2026-12-19T15:12:20+00:00" source="90560a22472a6a50c6ad18dd63467d8a" /></item>
     <item>
       <title>How to Prove Your AI Guardrails Stop Real Attacks</title>
       <link>https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html</link>
@@ -1487,9 +1322,9 @@
       <title>Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials</title>
       <link>https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html</link>
       <description>Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database.</description>
-      <content:encoded>&lt;img alt="Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxNEFx_R0C6NrZVnE5WfG7yJeik4EietbMimnVF5W5cJpOsq_d8KizsxGVZeXy4U-8mKro52aEfVOE5RFtls_qh9vRQ6GO9CZswY44VOhyQup8Som50k3DnQT9ugaF1H5tCt9p_ZwjCGeVMAX0AQUlaFvmmT5Zp2Y5yf8TlXFux4Pr27qjhdfIQHQgENj5/s1700-nu-rw-lo-l85-e365/python-code.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxNEFx_R0C6NrZVnE5WfG7yJeik4EietbMimnVF5W5cJpOsq_d8KizsxGVZeXy4U-8mKro52aEfVOE5RFtls_qh9vRQ6GO9CZswY44VOhyQup8Som50k3DnQT9ugaF1H5tCt9p_ZwjCGeVMAX0AQUlaFvmmT5Zp2Y5yf8TlXFux4Pr27qjhdfIQHQgENj5/s1700-nu-rw-lo-l85-e365/python-code.jpg" alt="Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. &lt;/p&gt;
-&lt;p&gt;According to reports from &lt;a href="https://www.aikido.dev/blog/pymilvus-compromised" rel="noopener noreferrer" target="_blank"&gt;Aikido&lt;/a&gt;, &lt;a href="https://www.endorlabs.com/learn/pymilvus-3-0-6-a-credential-stealer-reached-pypi-through-the-projects-own-merge-bot-and-release-workflow" rel="noopener noreferrer" target="_blank"&gt;Endor Labs&lt;/a&gt;, &lt;a href="https://research.jfrog.com/post/pymilvus-pypi-compromise/" rel="noopener noreferrer" target="_blank"&gt;JFrog&lt;/a&gt;, &lt;a href="https://safedep.io/blog/pymilvus-pypi-compromise" rel="noopener noreferrer" target="_blank"&gt;SafeDep&lt;/a&gt;, &lt;a href="https://socket.dev/blog/pymilvus-compromise" rel="noopener noreferrer" target="_blank"&gt;Socket&lt;/a&gt;, and &lt;a href="https://www.stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer" rel="noopener noreferrer" target="_blank"&gt;StepSecurity&lt;/a&gt;, version 3.0.6 of the PyPI package has been found to ship with a buggy credential stealer through the project's own release pipeline.&lt;/p&gt;
+&lt;p&gt;According to reports from &lt;a href="https://www.aikido.dev/blog/pymilvus-compromised"&gt;Aikido&lt;/a&gt;, &lt;a href="https://www.endorlabs.com/learn/pymilvus-3-0-6-a-credential-stealer-reached-pypi-through-the-projects-own-merge-bot-and-release-workflow"&gt;Endor Labs&lt;/a&gt;, &lt;a href="https://research.jfrog.com/post/pymilvus-pypi-compromise/"&gt;JFrog&lt;/a&gt;, &lt;a href="https://www.ox.security/blog/pymilvus-hijacked-official-milvus-python-sdk-ships-a-credential-stealer-via-github-pypi-3-3m-monthly-downloads-affected/"&gt;OX Security&lt;/a&gt;, &lt;a href="https://safedep.io/blog/pymilvus-pypi-compromise" rel="noopener noreferrer" target="_blank"&gt;SafeDep&lt;/a&gt;, &lt;a href="https://socket.dev/blog/pymilvus-compromise" rel="noopener noreferrer" target="_blank"&gt;Socket&lt;/a&gt;, and &lt;a href="https://www.stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer" rel="noopener noreferrer" target="_blank"&gt;StepSecurity&lt;/a&gt;, version 3.0.6 of the PyPI package has been found to ship with a buggy credential stealer through the project's own release pipeline.&lt;/p&gt;
 &lt;p&gt;The malicious version was live on the package repository for about 30 minutes on December 22, 2026, before it was removed. The &lt;a href="https://pypi.org/project/pymilvus/#history" rel="noopener noreferrer" target="_blank"&gt;latest safe version&lt;/a&gt; is 3.0.5. The project's workflow also uploaded version 3.1.0rc122 to TestPyPI before 3.0.6 was uploaded to PyPI.&lt;/p&gt;
 &lt;p&gt;"The stealer starts when Python code runs 'import pymilvus,'" SafeDep researcher Kunal Singh said. "The stealer has a bug. It crashes while collecting files and never reaches the code that sends them. The published version should not leak any data."&lt;/p&gt;
 &lt;p&gt;The attack has been traced back to a &lt;a href="https://github.com/milvus-io/pymilvus/commit/89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be" rel="noopener noreferrer" target="_blank"&gt;single GitHub commit&lt;/a&gt; made by sre-ci-robot, the project's GitHub automation account, with the attacker abusing the repository's existing release workflow to publish the malicious package through PyPI's Trusted Publishing mechanism. The commit, made to "pymilvus/__init__.py," added over 160 lines under the guise of a "module initialization update." &lt;/p&gt;
@@ -1519,7 +1354,7 @@
       <guid isPermaLink="false">https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html</guid>
       <category>cyber</category>
       <pubDate>Tue, 22 Dec 2026 20:23:38 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxNEFx_R0C6NrZVnE5WfG7yJeik4EietbMimnVF5W5cJpOsq_d8KizsxGVZeXy4U-8mKro52aEfVOE5RFtls_qh9vRQ6GO9CZswY44VOhyQup8Som50k3DnQT9ugaF1H5tCt9p_ZwjCGeVMAX0AQUlaFvmmT5Zp2Y5yf8TlXFux4Pr27qjhdfIQHQgENj5/s1700-nu-rw-lo-l85-e365/python-code.jpg" /><rssgen:body state="cached" fetched="2026-12-22T17:06:14+00:00" source="d119dced784fc3e14fb91040fe082eea" /></item>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxNEFx_R0C6NrZVnE5WfG7yJeik4EietbMimnVF5W5cJpOsq_d8KizsxGVZeXy4U-8mKro52aEfVOE5RFtls_qh9vRQ6GO9CZswY44VOhyQup8Som50k3DnQT9ugaF1H5tCt9p_ZwjCGeVMAX0AQUlaFvmmT5Zp2Y5yf8TlXFux4Pr27qjhdfIQHQgENj5/s1700-nu-rw-lo-l85-e365/python-code.jpg" /><rssgen:body state="cached" fetched="2026-12-23T08:55:20+00:00" source="67ae583393a848d3a6c4e7b797a9a945" /></item>
     <item>
       <title>New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA</title>
       <link>https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html</link>
@@ -1645,5 +1480,68 @@
       <category>cyber</category>
       <pubDate>Tue, 22 Dec 2026 23:12:41 +0530</pubDate>
     <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYsnUafazldnm0KvACdYa1j1dkDtOmE7EguDRizQUmBKF4P2r0DjapJt5TB7rGNJuAjN-doRBrBfqETVXq-xqOHAX6A1oXjhYut83Veoa3IND-VVjbKM3SF7QJ2uFZVKwL-YjwgsQ6M1mnG11ydemCZUgDh0dPdv1TQRsaDpPEdsrD6yEhFAZStN5a-UM/s1700-nu-rw-lo-l85-e365/www.jpg" /><rssgen:body state="cached" fetched="2026-12-22T22:16:16+00:00" source="4607b9f99dee4e333d304b592e06526f" /></item>
+    <item>
+      <title>Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created</title>
+      <link>https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html</link>
+      <description>Attackers who gained access to customers' Microsoft environments using credentials stolen from Ivanti's cloud service desk created their own secrets for other applications there and signed in with them, Microsoft said. That means replacing the stolen credentials alone can leave the attackers a way back in.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjVun_beq5IZAYU_P78Bku1Us-xrBv17HsAPif8v_BQN1rHLAUcpY-QJVrPYQv5zsHqbPN-bs0IDlSbyheKCHR1vdAHE3bQ-VpdMl6dIoynj-ozMPSsFGXw4J__l55GLTKtwRuFxbXnRukwSYm3OsJ8VeFcg0LN1sG1BYfzCAPXCNXTPkXLuGeu7eTBPZ0/s1700-nu-rw-lo-l85-e365/ivanti-ms.jpg" alt="Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;Attackers who gained access to customers' Microsoft environments using credentials stolen from Ivanti's cloud service desk created their own secrets for other applications there and signed in with them, Microsoft said.&lt;/p&gt;
+&lt;p&gt;That means replacing the stolen credentials alone can leave the attackers a way back in.&lt;/p&gt;
+&lt;p&gt;The company matched key IDs recorded in later successful sign-ins to client secrets that the attackers had added, some of which were set to expire in December 2028. It has not reported any use of an added credential after a customer rotated or disabled its original Ivanti integration.&lt;/p&gt;
+&lt;p&gt;In some affected environments, where the compromised applications also had Azure access, the group tracked as&lt;strong&gt; Storm-3429 &lt;/strong&gt;retrieved storage account keys and administrator credentials for Azure Kubernetes Service clusters. Nothing in the report says those keys or cluster credentials were then used.&lt;/p&gt;
+&lt;p&gt;Monday's &lt;a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html" rel="noopener noreferrer" target="_blank"&gt;service shutdown&lt;/a&gt; came after Ivanti found that a database storing credentials customers had supplied for integrations had been accessed.&lt;/p&gt;
+&lt;p&gt;Hundreds of customers have reported attempted use of the stolen credentials, and the vendor says the credentials were used on a limited number of customers' environments, without giving a number.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;Its &lt;a href="https://status.ivanticloud.com/incidents/7s1snlgcr914" rel="noopener noreferrer" target="_blank"&gt;incident status&lt;/a&gt; page still showed the ITSM and IT Asset Management cloud environments suspended as of 05:00 UTC today. A separate FedRAMP environment remains online, with no impact observed so far.&lt;/p&gt;
+&lt;p&gt;Microsoft said in the &lt;a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/" rel="noopener noreferrer" target="_blank"&gt;investigation report&lt;/a&gt; published yesterday that the attackers used the stolen credentials to obtain application tokens. With those tokens, they added client secrets and certificates to other applications and service principals in the same tenants between December 18 and 21.&lt;/p&gt;
+&lt;p&gt;Most attempts failed, and additions succeeded in multiple tenants. The added certificates were set to run until January 2027.&lt;/p&gt;
+&lt;p&gt;Its &lt;a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html" rel="noopener noreferrer" target="_blank"&gt;earlier warning&lt;/a&gt; had told customers to look for credentials added to applications without authorization. The report ties the later sign-ins to those additions through the credentials' key IDs:&lt;/p&gt;
+&lt;p&gt;"The ServicePrincipalCredentialKeyId values in those sign-in records matched the key IDs of the newly added client secrets, which confirms that the actor set up, and used, access that doesn't depend on the original credentials," the report said.&lt;/p&gt;
+&lt;p&gt;In the cases it examined, the attackers also searched mailboxes via Microsoft Graph for terms such as password, secret, VPN, and API key, and then retrieved the full bodies of selected messages. Rotating application credentials does not protect secrets that have already been read from a mailbox.&lt;/p&gt;
+&lt;p&gt;The security company &lt;strong&gt;Nomios &lt;/strong&gt;said in its &lt;a href="https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-technical-analysis/" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt; that it observed a shared mailbox search for credential terms and individual messages, followed by requests, all through read operations. It found no credentials, owners, or permissions added to applications in the environments it examined.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Obsidian Security&lt;/strong&gt; recorded 4 successful sign-ins across 3 organizations in a burst that lasted about a minute last Sunday, and failed attempts at a fourth, according to its &lt;a href="https://www.obsidiansecurity.com/incident-watch/ivanti-integration-suspicious-client-secret-sign-ins-in-multiple-customer-tenants" rel="noopener noreferrer" target="_blank"&gt;sign-in analysis&lt;/a&gt;. When sign-ins resumed about 17 hours later, all 3 organizations had disabled the compromised application, and every attempt to sign in failed.&lt;/p&gt;
+&lt;h3&gt;What Affected Customers Should Do Now&lt;/h3&gt;
+&lt;p&gt;The investigation window starts on December 17, the day the vendor first recorded activity.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Preserve Entra ID sign-in and audit logs, Microsoft Graph activity records and mailbox audit events from December 17 now. Free-tier logs are kept for 7 days, so the first days' records can start dropping off as soon as tomorrow, and paid tiers keep 30 days (&lt;a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention" rel="noopener noreferrer" target="_blank"&gt;retention periods&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Review every application and service principal for secrets, certificates, owners or permissions added since December 17, and check sign-in logs for use of any credential you did not add.&lt;/li&gt;
+&lt;li&gt;Replace the credentials that were supplied to the service at each connected system, email and identity first, and remove the old ones. The vendor's &lt;a href="https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US" rel="noopener noreferrer" target="_blank"&gt;security notice&lt;/a&gt; lists about 30 credential categories and says matching updates on its side can wait until service is restored.&lt;/li&gt;
+&lt;li&gt;Rotate any secrets that were stored in searched mailboxes. Replacing application credentials does not cover them.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Microsoft assesses that the activity was automated with an agentic offensive framework, software that runs attack steps on its own, and its report does not name which tool.&lt;/p&gt;
+&lt;p&gt;Ivanti has named ARTEX, an &lt;a href="https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html" rel="noopener noreferrer" target="_blank"&gt;AI attack tool&lt;/a&gt;, and called the incident "This has been an automated attack originating from AI tooling, including at least ARTEX, that has abused legitimate functionality. At this time, we do not believe that there is a Zero-day vulnerability being used in these attacks. However, our investigation is ongoing, and we will update this article if our understanding changes."&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html</guid>
+      <category>cyber</category>
+      <pubDate>Wed, 23 Dec 2026 13:36:55 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjVun_beq5IZAYU_P78Bku1Us-xrBv17HsAPif8v_BQN1rHLAUcpY-QJVrPYQv5zsHqbPN-bs0IDlSbyheKCHR1vdAHE3bQ-VpdMl6dIoynj-ozMPSsFGXw4J__l55GLTKtwRuFxbXnRukwSYm3OsJ8VeFcg0LN1sG1BYfzCAPXCNXTPkXLuGeu7eTBPZ0/s1700-nu-rw-lo-l85-e365/ivanti-ms.jpg" /><rssgen:body state="cached" fetched="2026-12-23T08:55:22+00:00" source="4f94b0e6a2c4a403a48fb4f3273e06da" /></item>
+    <item>
+      <title>WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats</title>
+      <link>https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html</link>
+      <description>WhatsApp has begun rolling out hybrid post-quantum protection for the end-to-end encryption of one-on-one chats on mobile and the web, parent company Meta said on Monday. The upgrade pairs the existing encryption with newer methods designed to withstand future quantum computers.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi41Fie7giF0gQcCBsD6SHEX8JINQtaXBKyC_u3eSP5RnhttKzW4PXKJy21t3cFTjAaG-y9iXNksx6AM9fSodHXGYQPiWwVc14c63HxPfzRtOkNkivuDz-OQIMmpsND7_De2dTb5IYeyPfbIrCpmP_21EU-KZkawQsBiyf9A2Nm8-qmHe2caFs8ufwUtOc/s1700-nu-rw-lo-l85-e365/whatsapp-post-quantum.jpg" alt="WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;&lt;strong&gt;WhatsApp &lt;/strong&gt;has begun rolling out hybrid post-quantum protection for the end-to-end encryption of one-on-one chats on mobile and the web, parent company Meta said on Monday.&lt;/p&gt;
+&lt;p&gt;The upgrade pairs the existing encryption with newer methods designed to withstand future quantum computers. The risk it addresses is that chats recorded today could be decrypted years from now.&lt;/p&gt;
+&lt;p&gt;Those chats are encrypted end-to-end by default, so only the people in a conversation can read them. The connection between the app and WhatsApp's servers already provides quantum-resistant protection, and the new work extends that protection to the message encryption itself.&lt;/p&gt;
+&lt;p&gt;"We've also begun rolling out hybrid post-quantum protection in WhatsApp's end-to-end encryption," the company said. One-to-one messages on mobile and web come first, with more of the service and more platforms to follow in the first half of 2027.&lt;/p&gt;
+&lt;p&gt;The announcement does not say how many chats have the upgrade so far. It also gives no way to tell whether a particular conversation is covered.&lt;/p&gt;
+&lt;p&gt;Messaging services are moving years before any capable quantum computer exists because recorded traffic can wait for one. The company tied its own faster schedule to advances in AI.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;Recent AI-assisted cryptanalysis has reduced the estimated security margins of today's encryption standards, it said in its &lt;a href="https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/" rel="noopener noreferrer" target="_blank"&gt;migration update&lt;/a&gt;, adding that this does not mean such attacks can break encryption today.&lt;/p&gt;
+&lt;p&gt;In a &lt;a href="https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html" rel="noopener noreferrer" target="_blank"&gt;government warning&lt;/a&gt; on December 2, the White House's Office of the National Cyber Director, the NSA and CISA said recent frontier AI models had solved previously unsolved math problems with implications for cryptography. The advances "do not present an immediate and widespread threat" to that cryptography, the agencies said, while urging quick upgrades.&lt;/p&gt;
+&lt;p&gt;OpenAI and Anthropic said on December 6 that their researchers had found the &lt;a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html" rel="noopener noreferrer" target="_blank"&gt;cryptography weaknesses&lt;/a&gt; behind the warning, and that the quantum-resistant standards meant to replace today's algorithms are unaffected.&lt;/p&gt;
+&lt;h3&gt;What Users Can and Cannot Check&lt;/h3&gt;
+&lt;p&gt;WhatsApp's announcement asks nothing of users. There is no setting to turn on and no reset to run.&lt;/p&gt;
+&lt;p&gt;The announcement lists no app version that includes the change on Android, iOS, or the web, so an up-to-date app does not indicate whether a chat is covered.&lt;/p&gt;
+&lt;p&gt;An atom-shaped icon indicating post-quantum protection for a message has appeared in &lt;a href="https://wabetainfo.com/whatsapp-is-testing-post-quantum-encryption-on-android/" rel="noopener noreferrer" target="_blank"&gt;beta reporting&lt;/a&gt; from WABetaInfo, a site that tracks WhatsApp's test builds. The site found the icon in Android beta 2.26.49.2 on December 9 and said the feature was not yet available for beta testing.&lt;/p&gt;
+&lt;p&gt;The WhatsApp work sits inside a company-wide deadline. Meta says its planned protections will be complete by the end of 2027, with critical systems and products handled first.&lt;/p&gt;
+&lt;p&gt;A hybrid design layers a newer, quantum-resistant algorithm on top of a proven older one, so an attacker has to break both. The company has picked ML-KEM for establishing encryption keys and ML-DSA for digital signatures, though the update does not say which design the WhatsApp rollout itself uses.&lt;/p&gt;
+&lt;p&gt;The plan covers both authentication and encryption. Certificate authorities, hardware-backed signing, and software delivery and recovery share dependencies that need early work, and a key built into hardware for years is much harder to change than a library in a service.&lt;/p&gt;
+&lt;p&gt;Microsoft set the same end-of-2027 deadline for itself last week, moving up its target for shifting critical products and services to hybrid cryptography from 2029. It tied the &lt;a href="https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html" rel="noopener noreferrer" target="_blank"&gt;revised timeline&lt;/a&gt; to AI progress against the math behind cryptography.&lt;/p&gt;
+&lt;p&gt;WhatsApp is not the first messenger to make this move. Signal began rolling out its quantum-resistant &lt;a href="https://thehackernews.com/2023/09/signal-messenger-introduces-pqxdh.html" rel="noopener noreferrer" target="_blank"&gt;PQXDH upgrade&lt;/a&gt; in September 2023, and Apple added the &lt;a href="https://thehackernews.com/2024/02/apple-unveils-pq3-protocol-post-quantum.html" rel="noopener noreferrer" target="_blank"&gt;PQ3 protocol&lt;/a&gt; to iMessage in February 2024.&lt;/p&gt;
+&lt;p&gt;More than 3 billion people use WhatsApp every month, a &lt;a href="https://techcrunch.com/2025/05/01/whatsapp-now-has-more-than-3-billion-users/" rel="noopener noreferrer" target="_blank"&gt;user milestone&lt;/a&gt; Mark Zuckerberg reported on Meta's first-quarter 2025 earnings call. The service has had end-to-end encryption by default since its &lt;a href="https://thehackernews.com/2016/04/whatsapp-end-to-end-encryption.html" rel="noopener noreferrer" target="_blank"&gt;original encryption rollout&lt;/a&gt; finished in April 2016.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html</guid>
+      <category>cyber</category>
+      <pubDate>Wed, 23 Dec 2026 13:51:46 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi41Fie7giF0gQcCBsD6SHEX8JINQtaXBKyC_u3eSP5RnhttKzW4PXKJy21t3cFTjAaG-y9iXNksx6AM9fSodHXGYQPiWwVc14c63HxPfzRtOkNkivuDz-OQIMmpsND7_De2dTb5IYeyPfbIrCpmP_21EU-KZkawQsBiyf9A2Nm8-qmHe2caFs8ufwUtOc/s1700-nu-rw-lo-l85-e365/whatsapp-post-quantum.jpg" /><rssgen:body state="cached" fetched="2026-12-23T08:55:24+00:00" source="9d7793e5ffeda700e61ed93a58b457b2" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
