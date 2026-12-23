@@ -1314,17 +1314,23 @@ class TestOpenInPlayerUserscriptLink:
         )
 
     def test_the_setup_toggle_sits_in_the_top_bar_actions(self, page):
-        """Setup is a quiet top-bar action beside the theme picker, clear
-        of the title it used to stack under."""
+        """Setup is the quiet top-bar action, clear of the title; the
+        theme picker lives inside its panel, hidden until opened."""
         _manual(page, "")
 
         heading = page.locator("#titleHeading").bounding_box()
         toggle = page.locator("#setupToggle").bounding_box()
-        theme = page.locator("#themeSelect").bounding_box()
 
         assert toggle["x"] > heading["x"] + heading["width"]
-        assert toggle["x"] > theme["x"]
         assert toggle["height"] >= 44
+        assert not page.is_visible("#themeSelect")
+
+        page.locator("#setupToggle").click()
+        assert page.is_visible("#themeSelect")
+        panel = page.locator("#setupPanel").bounding_box()
+        theme = page.locator("#themeSelect").bounding_box()
+        assert panel["x"] <= theme["x"] < panel["x"] + panel["width"]
+        assert panel["y"] <= theme["y"] < panel["y"] + panel["height"]
 
     def test_the_userscript_file_exists_and_targets_tmdb_pages(self):
         script = Path(__file__).resolve().parents[1] / "player" / "tmdb-open-in-player.user.js"
@@ -1424,6 +1430,8 @@ class TestPlayerThemes:
         assert '<option value="catppuccin" selected>' in page
         assert 'id="themeSelect"' in page
         assert 'for="themeSelect"' in page
+        # The picker sits inside the Setup panel, not the top bar.
+        assert page.index('id="setupPanel"') < page.index('id="themeSelect"')
 
     def test_catppuccin_is_mocha(self):
         page = self._page()
@@ -1449,6 +1457,7 @@ class TestPlayerThemesInBrowser:
         page.emulate_media(color_scheme="light")
         _open(page, MOVIE)
         assert page.evaluate("document.documentElement.dataset.theme") == "catppuccin"
+        page.locator("#setupToggle").click()
         page.select_option("#themeSelect", "dark")
         assert page.evaluate("document.documentElement.dataset.theme") == "dark"
         page.select_option("#themeSelect", "catppuccin")
@@ -1643,7 +1652,10 @@ class TestPlayerRedesign:
             ".filter(e => !e.disabled && e.offsetParent !== null)"
             ".map(e => e.id || e.textContent.trim())"
         )
-        keys = ["themeSelect", "setupToggle", "nextServer",
+        # The theme picker is inside the closed Setup panel, so a D-pad
+        # walk does not land on it until Setup is opened.
+        assert "themeSelect" not in order
+        keys = ["setupToggle", "nextServer",
                 "openInNewWindow", "prevEpisode", "nextEpisode",
                 "player"]
         positions = [order.index(k) for k in keys]

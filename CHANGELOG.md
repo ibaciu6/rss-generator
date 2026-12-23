@@ -1,3 +1,12 @@
+# [2026-12-23] - Player theme selection moved under Setup
+
+- **The player's theme picker now lives inside the Setup panel**
+  instead of the top bar, decluttering the header; the "Theme" label
+  is visible there. The stored choice (`rss-player-theme`) and the
+  pre-paint application are unchanged. Note the Android/Fire TV app
+  hides the Setup box, so theme selection is no longer reachable
+  in-app until that injection is narrowed.
+
 # [2026-12-23] - One single poster per feed item
 
 - **Streaming items no longer ship three images** (poster +

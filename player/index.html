@@ -151,7 +151,7 @@
             min-height: 100dvh;
         }
         /* Title first: the top bar names what is playing (H1 + meta), with
-           the theme picker and Setup as quiet actions on the right. The
+           Setup as the quiet action on the right (theme picker inside it). The
            video is the hero below it; every control lives in the deck
            under the stage, and the manual lookup collapses away. */
         .topbar {
@@ -331,11 +331,13 @@
         .recovery { display: flex; gap: 8px; flex-wrap: wrap; }
         .theme-picker {
             display: flex;
-            gap: 6px;
+            gap: 8px;
             align-items: center;
-            /* The word labels the select for assistive tech; the select
-               itself already names the current theme on screen. */
-            font-size: 0;
+            /* Inside the Setup panel the word is visible: it labels the
+               row, the select names the current theme. */
+            flex-basis: 100%;
+            justify-content: space-between;
+            font-size: 14px;
             color: var(--muted);
             white-space: nowrap;
         }
@@ -549,10 +551,8 @@
         @media (max-width: 640px) {
             .topbar { padding: 8px 12px; gap: 8px; }
             h1 { font-size: 17px; white-space: normal; }
-            .theme-picker select { max-width: 118px; }
             .info { font-size: 12px; }
             .back span { display: none; }
-            .theme-picker { font-size: 0; }
             main { padding: 12px 12px 28px; }
             body.has-episode-nav main { padding-bottom: 104px; }
             .stage { border-radius: 10px; }
@@ -593,18 +593,18 @@
             <p class="info" id="info" role="status" aria-live="polite"></p>
         </div>
         <div class="topactions">
-            <label class="theme-picker" for="themeSelect">Theme
-                <select id="themeSelect" title="Player colour theme; remembered on this device">
-                    <option value="catppuccin" selected>Catppuccin</option>
-                    <option value="dark">Dark</option>
-                    <option value="midnight">Midnight</option>
-                    <option value="slate">Slate</option>
-                    <option value="light">Light</option>
-                </select>
-            </label>
             <div class="setup-box">
                 <button type="button" class="server-btn" id="setupToggle" aria-expanded="false" aria-controls="setupPanel" title="Show setup options">Setup</button>
                 <div class="setup-panel" id="setupPanel" hidden>
+                    <label class="theme-picker" for="themeSelect">Theme
+                        <select id="themeSelect" title="Player colour theme; remembered on this device">
+                            <option value="catppuccin" selected>Catppuccin</option>
+                            <option value="dark">Dark</option>
+                            <option value="midnight">Midnight</option>
+                            <option value="slate">Slate</option>
+                            <option value="light">Light</option>
+                        </select>
+                    </label>
                     <a class="manual-link" href="https://www.greasemonkey.com/" target="_blank" rel="noopener noreferrer" title="Userscript manager (Firefox) needed to install the Open-in-player script.">Greasemonkey &#8599;</a>
                     <a class="manual-link" href="https://github.com/uBlockOrigin/uBOL-home#ubo-lite" target="_blank" rel="noopener noreferrer" title="uBO Lite content blocker to filter ads on embed players.">uBO Lite &#8599;</a>
                     <a class="manual-link" id="openInPlayerScriptLink" href="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-open-in-player.user.js" target="_blank" rel="noopener noreferrer" title="Install this userscript to add an 'Open in RSS Player' button on TMDb movie/TV pages.">Userscript &#8599;</a>
@@ -1171,9 +1171,9 @@
             if (grabButton) grabButton.addEventListener('click', grab);
         }
 
-        // The Setup button in the top bar expands to reveal the userscript
-        // manager (Greasemonkey)
-        // and the Open-in-player userscript; clicking again folds it back.
+        // The Setup button in the top bar expands to reveal the theme
+        // picker, the userscript manager (Greasemonkey) and the
+        // Open-in-player userscript; clicking again folds it back.
         function initSetupToggle() {
             const toggle = document.getElementById('setupToggle');
             const panel = document.getElementById('setupPanel');
