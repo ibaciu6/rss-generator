@@ -1368,9 +1368,9 @@ plus a `/api` JSON endpoint that returns parsed feeds.
   **‹ Previous episode** / **Next episode ›** stepper lives in the deck's
   second row with the current `S·E` marker between the buttons, and becomes
   a fixed bottom bar on phones — the same nav element, so there is one
-  stepper with one state. The theme picker and the **Setup** toggle
-  (userscript manager and Open-in-player links, opening as a dropdown) sit
-  in the top bar beside the title. The player cannot frame TMDb pages anymore:
+  stepper with one state. The **Setup** toggle sits in the top bar
+  beside the title; its dropdown panel holds the theme picker plus the
+  userscript manager and Open-in-player links. The player cannot frame TMDb pages anymore:
   `themoviedb.org` blocks
   cross-site iframe navigations (returns a `403` "Request blocked" page when the
   request is made as a cross-site iframe; normal requests return `200`). Because
