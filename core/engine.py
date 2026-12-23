@@ -1181,6 +1181,19 @@ class GenerationEngine:
             for group in groups
         )
 
+    @staticmethod
+    def _page_url_candidates(base: str, page_num: int) -> list[str]:
+        """Pagination URL shapes for page ``page_num`` of ``base``.
+
+        Path form first (WordPress), query form second. A base that
+        already carries a query string gets ``&page=`` appended.
+        """
+        separator = "&" if "?" in base else "?"
+        return [
+            f"{base}/page/{page_num}/",
+            f"{base}{separator}page={page_num}",
+        ]
+
     async def _fetch_extra_pages(
         self,
         site: SiteConfig,
@@ -1189,41 +1202,95 @@ class GenerationEngine:
         require_markers: bool,
         items: list[ParsedItem],
     ) -> list[ParsedItem]:
-        """Fetch pages 2..N for WordPress-style pagination and append items."""
+        """Fetch pages 2..N and append their distinct items.
+
+        Two pagination shapes are tried per page, in order: the
+        WordPress path form (``{base}/page/{n}/``, fsonline) and the
+        query form (``{base}?page={n}``, FMovies-style listings such
+        as hydrahd). A candidate only counts when it yields items
+        whose links were not already seen: a wrong pattern typically
+        redirects back to page 1 or 404s, and accepting its duplicate
+        items silently degraded hydrahd-movies to its 24-item first
+        page in every publish after the cap was widened to 72
+        (2026-12-23 health check) -- the duplicates were deduped
+        downstream and nothing logged the loss. The winning shape is
+        tried first for the next page, and a page where no shape
+        yields a new item logs a warning naming every URL tried, so
+        the degradation is visible in the run log instead of only in
+        the published item count.
+        """
         base = site.url.rstrip("/")
+        seen_links = {item.link for item in items if item.link}
+        preferred = 0
         for page_num in range(2, site.pages + 1):
-            page_url = f"{base}/page/{page_num}/"
-            try:
-                result = await fetcher.fetch(
-                    page_url,
-                    method=method,
-                    playwright_wait_selector=site.playwright_wait_selector,
-                    playwright_scroll_to=site.playwright_scroll_to,
-                )
-                page_items = self._parser.parse_items(
-                    result.content,
-                    item_selector=site.item_selector,
-                    title_selector=site.title_selector,
-                    link_selector=site.link_selector,
-                    description_selector=site.description_selector,
-                    date_selector=site.date_selector,
-                    allow_empty_title=site.allow_empty_title,
-                    title_transform=site.title_transform,
-                    category_selector=site.category_selector,
-                )
-                items.extend(page_items)
+            candidates = self._page_url_candidates(base, page_num)
+            ordered = candidates[preferred:] + candidates[:preferred]
+            tried: list[str] = []
+            accepted = False
+            for page_url in ordered:
+                tried.append(page_url)
+                try:
+                    result = await fetcher.fetch(
+                        page_url,
+                        method=method,
+                        playwright_wait_selector=site.playwright_wait_selector,
+                        playwright_scroll_to=site.playwright_scroll_to,
+                    )
+                    page_items = self._parser.parse_items(
+                        result.content,
+                        item_selector=site.item_selector,
+                        title_selector=site.title_selector,
+                        link_selector=site.link_selector,
+                        description_selector=site.description_selector,
+                        date_selector=site.date_selector,
+                        allow_empty_title=site.allow_empty_title,
+                        title_transform=site.title_transform,
+                        category_selector=site.category_selector,
+                    )
+                except Exception as exc:
+                    logger.warning(
+                        "site.page_fetch_failed",
+                        site=site.name,
+                        page=page_num,
+                        url=page_url,
+                        error=str(exc),
+                    )
+                    continue
+                new_items = []
+                for item in page_items:
+                    if item.link and item.link not in seen_links:
+                        seen_links.add(item.link)
+                        new_items.append(item)
+                if not new_items:
+                    logger.warning(
+                        "site.page_no_new_items",
+                        site=site.name,
+                        page=page_num,
+                        url=page_url,
+                        final_url=result.url,
+                        parsed=len(page_items),
+                    )
+                    continue
+                items.extend(new_items)
+                preferred = candidates.index(page_url)
+                accepted = True
                 logger.info(
                     "site.page_fetched",
                     site=site.name,
                     page=page_num,
-                    items=len(page_items),
+                    url=page_url,
+                    items=len(new_items),
                 )
-            except Exception as exc:
+                break
+            if not accepted:
                 logger.warning(
-                    "site.page_fetch_failed",
+                    "site.pages_degraded",
                     site=site.name,
                     page=page_num,
-                    error=str(exc),
+                    tried=tried,
+                    total_items=len(items),
+                    note="extra page yielded no distinct items; "
+                    "feed window is one listing page",
                 )
         logger.info(
             "site.pages_done",
