@@ -316,6 +316,7 @@ def quality_alerts(
     *,
     mode: str | None = None,
     max_items: int | None = None,
+    pages: int | None = None,
 ) -> list[dict]:
     """Regression alerts for one feed: this run vs the previous stats.
 
@@ -357,6 +358,31 @@ def quality_alerts(
                     f"at cap {max_items} with a {window:.0f}h window "
                     f"(< {OMISSION_WINDOW_HOURS:.0f}h): a long schedule gap "
                     "omits items before they publish"
+                ),
+            }
+        )
+    elif (
+        window is not None
+        and max_items
+        and pages
+        and pages > 1
+        and items < max_items
+        and window < OMISSION_WINDOW_HOURS
+    ):
+        # Configured to widen the window with extra listing pages but
+        # publishing below cap inside a short window: the extra pages
+        # yielded no distinct items (hydrahd-movies, 2026-12-23: cap
+        # 72 / 3 pages, published 24 items / 16.6h, and the at-cap
+        # alert above could never fire). Same omission risk, named
+        # as the pagination degradation it is.
+        alerts.append(
+            {
+                "kind": "omission-risk",
+                "detail": (
+                    f"configured for {pages} pages / cap {max_items} but "
+                    f"published {items} items with a {window:.0f}h window "
+                    f"(< {OMISSION_WINDOW_HOURS:.0f}h): extra listing "
+                    "pages yielded no distinct items"
                 ),
             }
         )
@@ -518,6 +544,7 @@ def write_feed_stats(
                 quality,
                 mode=counters.get("mode"),
                 max_items=counters.get("max_items"),
+                pages=counters.get("pages"),
             )
             + preservation_alerts(
                 {

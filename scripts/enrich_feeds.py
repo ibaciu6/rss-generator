@@ -194,6 +194,7 @@ async def main(argv: list[str] | None = None) -> int:
             "player_servers": site.player_servers,
             "content_modules": profile.content_modules,
             "max_items": site.max_items,
+            "pages": site.pages,
             "enabled": site.enabled,
             "body_source": site.body_source,
             "meta_fallback": site.meta_fallback,
@@ -393,6 +394,7 @@ async def main(argv: list[str] | None = None) -> int:
                 # (omission-window alert), and this feed's TMDb traffic.
                 stats["mode"] = mode
                 stats["max_items"] = site_cfg.get("max_items")
+                stats["pages"] = site_cfg.get("pages")
                 if mode == "streaming" and api_key:
                     delta = tmdb.counters_delta(tmdb_before)
                     stats["tmdb_calls"] = delta["calls"]

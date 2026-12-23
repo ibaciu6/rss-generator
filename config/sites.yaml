@@ -368,8 +368,11 @@ sites:
     # spanned ~0-20h, shorter than observed publish gaps
     # (up to ~16h) plus reader polling lag, so items could
     # fall off before ever being published. 3 pages x cap 72
-    # roughly triples the window; /page/N/ verified distinct
-    # on fsonline + hydrahd 2026-12-22.
+    # roughly triples the window. Pagination shape is NOT the
+    # WordPress /page/N/ form here: that yielded no distinct
+    # items in production (24 items / 16.6h in every publish
+    # after 2026-12-22), so the engine falls back to ?page=N
+    # and logs site.pages_degraded if neither shape works.
     max_items: 72
     pages: 3
     # SSR degradation guard: below this the listing fell

@@ -1,3 +1,20 @@
+# [2026-12-23] - HydraHD pagination actually widens the window
+
+- **hydrahd-movies was still publishing one listing page** (24 items,
+  ~16.6h window) in every run after the 2026-12-22 widening to
+  cap 72 / 3 pages: the WordPress `/page/N/` shape yields no distinct
+  items on that site, the duplicates were deduped downstream, and
+  nothing logged the loss -- while fsonline, a real WordPress
+  listing, paginates to 72 items as intended. Extra-page fetching
+  now tries `/page/N/` then `?page=N`, accepts only a page carrying
+  links not already seen, prefers the winning shape for the next
+  page, and logs `site.pages_degraded` naming every URL tried when
+  no shape yields a distinct item. The omission-risk alert also
+  fires below cap when a `pages > 1` feed publishes a short window,
+  so this degradation class is visible in feed-stats instead of
+  only in the item count. GUIDs unchanged; older items re-enter
+  once on the first publish where pagination lands.
+
 # [2026-12-23] - Player theme selection moved under Setup
 
 - **The player's theme picker now lives inside the Setup panel**

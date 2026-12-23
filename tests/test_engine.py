@@ -1481,3 +1481,109 @@ def test_romanian_month_dates_parse() -> None:
     parsed = Parser._try_parse_date("22 decembrie 2026")
     assert parsed is not None
     assert (parsed.year, parsed.month, parsed.day) == (2026, 12, 22)
+
+
+def _listing_html(*slugs: str) -> str:
+    cards = "".join(
+        f'<article><h2>{slug}</h2><a href="https://example.com/{slug}">x</a></article>'
+        for slug in slugs
+    )
+    return f"<html><body>{cards}</body></html>"
+
+
+def _paged_site() -> SiteConfig:
+    return SiteConfig(
+        name="paged-demo",
+        url="https://example.com/movies",
+        method="http",
+        item_selector="//article",
+        title_selector=".//h2/text()",
+        link_selector=".//a/@href",
+        feed_file="paged-demo.xml",
+        category="movies",
+        kind="movie",
+        max_items=72,
+        pages=3,
+        min_items=2,
+    )
+
+
+def test_extra_pages_fall_back_to_query_pagination(tmp_path: Path) -> None:
+    """hydrahd shape: /page/N/ redirects to page 1 (duplicates only),
+    ?page=N carries the older items. The distinct-item acceptance
+    must reject the duplicate page and take the query page, then
+    prefer the query shape for page 3 without re-trying the path."""
+    calls: list[str] = []
+
+    class _Fetcher:
+        async def fetch(self, url: str, method: str = "http", validator=None, **kwargs):
+            calls.append(url)
+            if url.endswith("?page=2"):
+                content = _listing_html("c", "d")
+            elif url.endswith("?page=3"):
+                content = _listing_html("e", "f")
+            else:  # page 1 and the /page/N/ duplicates of it
+                content = _listing_html("a", "b")
+            result = type(
+                "FetchResult", (), {"url": url, "content": content, "status_code": 200}
+            )()
+            if validator is not None:
+                validator(result)
+            return result
+
+    site = _paged_site()
+    engine = GenerationEngine(Config(sites=[site]), tmp_path)
+    items = asyncio.run(engine._extract_items(site, _Fetcher()))
+    assert [i.link.rsplit("/", 1)[-1] for i in items] == ["a", "b", "c", "d", "e", "f"]
+    assert "https://example.com/movies/page/2/" in calls
+    assert "https://example.com/movies?page=2" in calls
+    # Winning shape first: page 3 never re-tries the path form.
+    assert "https://example.com/movies/page/3/" not in calls
+
+
+def test_extra_pages_path_pagination_still_preferred(tmp_path: Path) -> None:
+    """fsonline shape: /page/N/ yields distinct items, so the query
+    shape is never requested."""
+    calls: list[str] = []
+
+    class _Fetcher:
+        async def fetch(self, url: str, method: str = "http", validator=None, **kwargs):
+            calls.append(url)
+            if url.endswith("/page/2/"):
+                content = _listing_html("c", "d")
+            elif url.endswith("/page/3/"):
+                content = _listing_html("e", "f")
+            else:
+                content = _listing_html("a", "b")
+            result = type(
+                "FetchResult", (), {"url": url, "content": content, "status_code": 200}
+            )()
+            if validator is not None:
+                validator(result)
+            return result
+
+    site = _paged_site()
+    engine = GenerationEngine(Config(sites=[site]), tmp_path)
+    items = asyncio.run(engine._extract_items(site, _Fetcher()))
+    assert len(items) == 6
+    assert not any("?page=" in url for url in calls)
+
+
+def test_extra_pages_no_distinct_items_keeps_first_page_only(tmp_path: Path) -> None:
+    """Both shapes duplicate page 1: publish page 1 exactly once --
+    duplicates must not inflate the item list toward the cap."""
+    class _Fetcher:
+        async def fetch(self, url: str, method: str = "http", validator=None, **kwargs):
+            result = type(
+                "FetchResult",
+                (),
+                {"url": url, "content": _listing_html("a", "b"), "status_code": 200},
+            )()
+            if validator is not None:
+                validator(result)
+            return result
+
+    site = _paged_site()
+    engine = GenerationEngine(Config(sites=[site]), tmp_path)
+    items = asyncio.run(engine._extract_items(site, _Fetcher()))
+    assert [i.link.rsplit("/", 1)[-1] for i in items] == ["a", "b"]

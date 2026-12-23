@@ -197,6 +197,30 @@ class TestStatsDurability:
             max_items=24,
         ) == []
 
+    def test_omission_risk_alert_when_extra_pages_yield_nothing(self):
+        # hydrahd-movies 2026-12-23: cap 72 / 3 pages configured, but
+        # published 24 items / 16.6h -- below cap, so the at-cap alert
+        # never fired. Pagination degradation must alert too.
+        alerts = quality_alerts(
+            None,
+            {"newest_age_days": 0.1, "items": 24, "window_hours": 16.6},
+            mode="streaming", max_items=72, pages=3,
+        )
+        assert [a["kind"] for a in alerts] == ["omission-risk"]
+        assert "extra listing" in alerts[0]["detail"]
+        # Same numbers without extra pages configured: no alert.
+        assert quality_alerts(
+            None,
+            {"newest_age_days": 0.1, "items": 24, "window_hours": 16.6},
+            mode="streaming", max_items=72,
+        ) == []
+        # Pagination working (wide window): no alert.
+        assert quality_alerts(
+            None,
+            {"newest_age_days": 0.1, "items": 72, "window_hours": 50.0},
+            mode="streaming", max_items=72, pages=3,
+        ) == []
+
     def test_history_appends_and_prunes(self, tmp_path):
         _feed_xml(tmp_path / "x.xml")
         write_feed_stats(tmp_path, {"x.xml": {"fetch_attempts": 2}})
