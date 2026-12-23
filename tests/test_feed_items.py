@@ -80,13 +80,11 @@ def test_movie_item_gets_metadata_media_categories_and_direct_trailer(tmp_path):
     assert "Director: Grace Hopper" in body
     # One single poster: no backdrop banner beside it.
     assert "feed-backdrop" not in body and "back.jpg" not in body
-    assert body.count("<img") == 1
+    assert body.count("image.tmdb.org") == 1  # one poster; buttons are PNGs
     # 6: Play/Trailer are large buttons under the poster; the secondary
     # links keep the small colour-free row after the body.
-    assert '<table class="feed-links"' in body
-    assert 'bgcolor="#a6e3a1"' in body and 'bgcolor="#cba6f7"' in body
-    assert " · " in body
-    assert "background:#a6e3a1" in body and "background:#cba6f7" in body
+    assert '<p class="feed-links"' in body
+    assert "buttons/play.png" in body and "buttons/trailer.png" in body
     assert body.index("▶ Play") < body.index("Trailer") < body.index("IMDb")
     assert 'alt="The Show (2026) poster"' in body
     # 8: direct trailer, not a search.
@@ -195,7 +193,7 @@ def test_finalise_keeps_one_poster_stripping_banner_and_attachment():
     content.set("url", "https://image.tmdb.org/t/p/w500/poster.jpg")
     assert finalise_item(item) is True
     body = item.findtext(ENC) or ""
-    assert body.count("<img") == 1
+    assert body.count("image.tmdb.org") == 1  # one poster; buttons are PNGs
     assert "poster.jpg" in body and "back.jpg" not in body
     assert item.find(f"{MEDIA}content") is None
     thumb = item.find(f"{MEDIA}thumbnail")
