@@ -1819,9 +1819,20 @@ _LABEL_COLOUR_RE = re.compile(
     r'(<b)\s+style="color:#[0-9a-fA-F]{3,8};?"(\s*>)', re.IGNORECASE
 )
 _PLAYER_HREF_RE = re.compile(
-    r'<a\b[^>]*href="([^"]*/player/\?[^"]*)"[^>]*>\s*<b[^>]*>\s*▶\s*Play\s*</b>',
+    r'<a\b[^>]*href="([^"]*/player/\?[^"]*)"[^>]*>\s*'
+    r'(?:<b[^>]*>\s*▶\s*Play\s*</b>|<img\b[^>]*\balt="▶ Play"[^>]*>)',
     re.IGNORECASE,
 )
+# A generated PNG button image: furniture, never the poster/thumbnail.
+_BUTTON_IMG_RE = re.compile(r"/feeds/buttons/\w+\.png", re.IGNORECASE)
+
+
+def _first_content_img(body: str) -> re.Match[str] | None:
+    """First body image that is not a generated PNG button."""
+    for match in _IMG_HTML_RE.finditer(body):
+        if not _BUTTON_IMG_RE.search(match.group(0)):
+            return match
+    return None
 
 
 def _html_to_text(fragment: str) -> str:
@@ -1899,6 +1910,12 @@ def summary_from_html(body: str, limit: int = 320) -> str:
 
         def _drop_known_anchor(match: re.Match) -> str:
             label = _html_to_text(match.group(0)).lower()
+            if not label:
+                alt = _IMG_ALT_RE.search(match.group(0))
+                if alt:
+                    label = _html_unescape(
+                        alt.group(1) or alt.group(2) or ""
+                    ).strip().lower()
             return " " if label in _KNOWN_LINK_LABELS else match.group(0)
 
         text = _ANCHOR_HTML_RE.sub(_drop_known_anchor, text)
@@ -1976,7 +1993,10 @@ def _strip_generated_banners(body: str) -> str:
     banner keeps it rather than going imageless. A wrapping ``<p>``
     that held only the banner goes with it.
     """
-    tags = list(_IMG_HTML_RE.finditer(body))
+    tags = [
+        m for m in _IMG_HTML_RE.finditer(body)
+        if not _BUTTON_IMG_RE.search(m.group(0))
+    ]
     banners = [m for m in tags if _is_generated_banner(m.group(0))]
     if not banners or len(banners) >= len(tags):
         return body
@@ -2017,7 +2037,7 @@ def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
     # publishes come out here, whichever stage finalises last.
     cleaned = _strip_generated_banners(cleaned)
 
-    img_match = _IMG_HTML_RE.search(cleaned)
+    img_match = _first_content_img(cleaned)
     poster_src = None
     if img_match:
         src_match = _IMG_SRC_RE.search(img_match.group(0))
@@ -2041,7 +2061,7 @@ def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
             else:
                 new_tag = tag[:-1].rstrip("/ ").rstrip() + f' alt="{alt} poster">'
             cleaned = cleaned[: img_match.start()] + new_tag + cleaned[img_match.end():]
-            img_match = _IMG_HTML_RE.search(cleaned)
+            img_match = _first_content_img(cleaned)
 
     if poster_src is None:
         # No image in the body: a declared media tag / image enclosure
@@ -2077,12 +2097,17 @@ def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
     without_fallback = _FEED_FALLBACK_HTML_RE.sub("", cleaned)
     prose = _FEED_DAY_HTML_RE.sub(" ", without_fallback)
     prose = _FEED_LINKS_HTML_RE.sub(" ", prose)
-    prose = _ANCHOR_HTML_RE.sub(
-        lambda m: " "
-        if _html_to_text(m.group(0)).lower() in _KNOWN_LINK_LABELS
-        else m.group(0),
-        prose,
-    )
+    def _drop_label_anchor(match: re.Match) -> str:
+        label = _html_to_text(match.group(0)).lower()
+        if not label:
+            alt = _IMG_ALT_RE.search(match.group(0))
+            if alt:
+                label = _html_unescape(
+                    alt.group(1) or alt.group(2) or ""
+                ).strip().lower()
+        return " " if label in _KNOWN_LINK_LABELS else match.group(0)
+
+    prose = _ANCHOR_HTML_RE.sub(_drop_label_anchor, prose)
     prose_text = _html_to_text(_IMG_HTML_RE.sub(" ", prose))
     prose_core = prose_text.strip(" ·|•-–—")
     link = (item.findtext("link") or "").strip()
@@ -2153,7 +2178,7 @@ def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
         # media:content is rendered by Inoreader as an "Attachments"
         # duplicate of the poster the body already shows. Keep it only
         # when the body has no image, where it is the sole visible one.
-        body_has_image = bool(_IMG_HTML_RE.search(cleaned))
+        body_has_image = _first_content_img(cleaned) is not None
         if body_has_image:
             for el in item.findall(f"{{{MEDIA_NS}}}content"):
                 item.remove(el)
@@ -2224,6 +2249,8 @@ def _normalize_description_html(description: str, poster_width: int | None = Non
     if wrapper is None:
         return text
     for img in wrapper.find_all("img"):
+        if "/feeds/buttons/" in (img.get("src") or ""):
+            continue  # generated PNG button: its own size is the design
         # Drop any height carried over from the source markup so the fixed
         # width + aspect ratio decide the rendered height. Keep (or set) an
         # explicit ``width`` attribute so RSS readers that strip CSS still

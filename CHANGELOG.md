@@ -1,3 +1,16 @@
+# [2026-12-23] - PNG action buttons
+
+- **Play/Trailer and the secondary Magnet/IMDb/TMDb/EpGuides buttons are
+  hosted PNGs now.** Inoreader strips inline CSS backgrounds, and the
+  table-cell `bgcolor` fallback rendered coloured but jagged/overlapping
+  in its mobile app. Each button is an image with the exact label as
+  `alt` text, so claiming and native-reader extraction keep working.
+  The PNGs ride as base64 text in `scripts/button_assets.py` (never
+  committed as binary) and `generate_reader` writes them under
+  `feeds/buttons/` at publish time, the `feeds/reader-pwa/` pattern, so
+  they deploy with `feeds/` and no workflow change. Existing items
+  convert in place on the next publish; GUIDs unchanged.
+
 # [2026-12-23] - HydraHD pagination actually widens the window
 
 - **hydrahd-movies was still publishing one listing page** (24 items,

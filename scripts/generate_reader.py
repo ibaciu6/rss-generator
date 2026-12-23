@@ -54,6 +54,8 @@ from local_reader import (
     parse_feed,
 )
 
+from scripts.button_assets import write_button_assets
+
 # Imported by its package path, unlike the flat `local_reader` above: the
 # sys.path fix on line 43 only covers `scripts/`, and this module needs the repo
 # root (the same PYTHONPATH=. that generate_index.py already requires).
@@ -441,6 +443,8 @@ def generate_reader(
     # publish workflow copies it into the Pages artifact.
     page = build_page()
     write_pwa_assets(feeds_dir, page)
+    # PNG action buttons under feeds/buttons/, published with feeds/.
+    write_button_assets(feeds_dir)
     (output_file.parent / "sw.js").write_text(
         sw_source(version_stamp(page)), encoding="utf-8"
     )

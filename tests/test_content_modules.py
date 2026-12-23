@@ -179,7 +179,7 @@ def test_stray_episode_title_is_removed_but_body_html_survives() -> None:
 
     assert "Fallen" not in out
     assert '<p class="synopsis"><strong>Body:</strong> The story continues.</p>' in out
-    assert POSTER in out and "▶ Play</b>" in out and "font-size:18px" in out
+    assert POSTER in out and 'alt="▶ Play"' in out and "buttons/play.png" in out
     assert compose_description(out, ("air-date", "poster", "play")) == out
 
 
@@ -191,13 +191,12 @@ def test_the_layout_is_date_poster_buttons_then_body() -> None:
     )
     assert out.startswith(f"{DATE}<br>{POSTER}")
     assert out.index("▶ Play") < out.index("Trailer") < out.index("Body text")
-    assert "background:#a6e3a1" in out  # Play button
-    assert "background:#cba6f7" in out  # Trailer button
-    # Inoreader strips inline CSS backgrounds, so the colour also rides
-    # on the table cell's presentational bgcolor attribute.
-    assert 'bgcolor="#a6e3a1"' in out and 'bgcolor="#cba6f7"' in out
-    assert '<table class="feed-links"' in out
-    assert out.count("font-size:18px") == 2
+    # Hosted PNG buttons: Inoreader strips CSS backgrounds and rendered
+    # the bgcolor table cells jagged, so the colour is in the image.
+    assert "buttons/play.png" in out and 'alt="▶ Play"' in out
+    assert "buttons/trailer.png" in out and 'alt="Trailer"' in out
+    assert '<p class="feed-links"' in out
+    assert 'width="178"' in out  # large primary button
     assert compose_description(out, ("air-date", "poster", "play", "trailer")) == out
 
 
@@ -222,14 +221,10 @@ def test_the_full_registry_order_is_play_trailer_then_secondary_buttons() -> Non
     assert positions == sorted(positions)
     # Large buttons under the poster, smaller buttons under those, then body.
     assert positions[-1] < out.index("Body")
-    assert out.count("font-size:18px") == 2  # Play + Trailer only
-    assert out.count("font-size:14px") == 4  # Magnet/IMDb/TMDb/EpGuides
-    assert "background:#fab387" in out  # Magnet
-    assert "background:#f9e2af" in out  # IMDb
-    assert "background:#89b4fa" in out  # TMDb
-    assert "background:#94e2d5" in out  # EpGuides
-    for bg in ("#fab387", "#f9e2af", "#89b4fa", "#94e2d5"):
-        assert f'bgcolor="{bg}"' in out
+    for name in ("play", "trailer", "magnet", "imdb", "tmdb", "epguides"):
+        assert f"buttons/{name}.png" in out
+    assert 'width="178"' in out  # large Play
+    assert 'width="118"' in out  # smaller IMDb
     assert compose_description(out, modules) == out
 
 
@@ -241,7 +236,7 @@ def test_a_disabled_poster_is_never_deleted() -> None:
     assert out.startswith(POSTER)
     assert "Body" in out
     assert out.index("Trailer") < out.index("Body")
-    assert "background:#cba6f7" in out
+    assert "buttons/trailer.png" in out
 
 
 def test_a_disabled_play_link_stays_where_the_source_put_it() -> None:
@@ -273,8 +268,8 @@ def test_the_air_date_is_built_from_pubdate_when_missing() -> None:
 def test_every_player_server_label_counts_as_the_play_module() -> None:
     old = '<a href="https://cinesrc.st/x"><b>CineSrc</b></a>'
     out = compose_description(f"{POSTER}<br>Body<br>{old}", ("poster", "play"))
-    assert out.index("CineSrc") < out.index("Body")
-    assert "background:#a6e3a1" in out
+    assert out.index('alt="▶ Play"') < out.index("Body")
+    assert "buttons/play.png" in out
 
 
 def test_an_empty_module_list_is_a_no_op() -> None:
@@ -323,17 +318,16 @@ def test_secondary_buttons_sit_under_the_poster_without_primary() -> None:
     desc = f"{POSTER}<br>Body<br>{MAGNET}<br>{IMDB}"
     out = compose_description(desc, ("poster", "magnet", "imdb"))
     assert out.index("Magnet") < out.index("IMDb") < out.index("Body")
-    assert out.count("font-size:14px") == 2
+    assert out.count("buttons/") == 2
     assert compose_description(out, ("poster", "magnet", "imdb")) == out
 
 
-def test_legacy_paragraph_buttons_convert_to_table_cells() -> None:
+def test_legacy_paragraph_buttons_convert_to_png() -> None:
     legacy = (
         f'{POSTER}<p class="feed-links">'
         '<a href="https://x.test/player/?tmdb=1" '
         'style="background:#a6e3a1;"><b>\u25b6 Play</b></a></p>Body'
     )
     out = compose_description(legacy, ("poster", "play"))
-    assert '<p class="feed-links">' not in out
-    assert 'bgcolor="#a6e3a1"' in out
+    assert "buttons/play.png" in out and 'alt="▶ Play"' in out
     assert compose_description(out, ("poster", "play")) == out
