@@ -77,7 +77,9 @@ def test_finalise_wraps_the_poster_not_the_button() -> None:
     body = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
     assert body.index("/player/?tmdb=1") < body.index("image.tmdb.org")
     thumb = item.find(f"{{{MEDIA_NS}}}thumbnail")
-    assert thumb is not None and "image.tmdb.org" in (thumb.get("url") or "")
+    assert thumb is not None and (thumb.get("url") or "").startswith(
+        "https://image.tmdb.org/"
+    )
     # Idempotent: a second finalise changes nothing.
     assert finalise_item(item) is False
 
