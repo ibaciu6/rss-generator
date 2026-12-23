@@ -1587,3 +1587,84 @@ def test_extra_pages_no_distinct_items_keeps_first_page_only(tmp_path: Path) -> 
     engine = GenerationEngine(Config(sites=[site]), tmp_path)
     items = asyncio.run(engine._extract_items(site, _Fetcher()))
     assert [i.link.rsplit("/", 1)[-1] for i in items] == ["a", "b"]
+
+
+def _previous_feed(tmp_path: Path, slugs: list[str]) -> None:
+    items = "".join(
+        "<item>"
+        f"<title>{slug} (2026)</title>"
+        f"<link>https://example.com/{slug}</link>"
+        f"<guid>https://example.com/{slug}</guid>"
+        "<pubDate>Tue, 22 Dec 2026 12:38:56 +0000</pubDate>"
+        "<category>movies</category>"
+        f"<content:encoded><![CDATA[<p>Enriched {slug}</p>]]></content:encoded>"
+        "</item>"
+        for slug in slugs
+    )
+    (tmp_path / "paged-demo.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<rss version="2.0" '
+        'xmlns:content="http://purl.org/rss/1.0/modules/content/">'
+        f"<channel><title>Demo</title>{items}</channel></rss>",
+        encoding="utf-8",
+    )
+
+
+class _FirstPageOnlyFetcher:
+    """Pagination yields no distinct items, the hydrahd production shape."""
+
+    async def fetch(self, url: str, method: str = "http", validator=None, **kwargs):
+        result = type(
+            "FetchResult",
+            (),
+            {"url": url, "content": _listing_html("a", "b"), "status_code": 200},
+        )()
+        if validator is not None:
+            validator(result)
+        return result
+
+
+def test_paged_site_retains_previous_items_below_cap(tmp_path: Path) -> None:
+    """Extra pages yield nothing: items that fell off page 1 are
+    retained from the previous publish so the window accumulates
+    toward the cap instead of resetting to one listing page.
+    Fresh items win duplicates; retained keep body/GUID/date."""
+    _previous_feed(tmp_path, ["b", "c", "d"])
+    site = _paged_site()
+    engine = GenerationEngine(Config(sites=[site]), tmp_path)
+    items = asyncio.run(engine._collect_items(site, _FirstPageOnlyFetcher()))
+    assert [i.link.rsplit("/", 1)[-1] for i in items] == ["a", "b", "c", "d"]
+    retained = items[2]
+    assert retained.guid == "https://example.com/c"
+    assert retained.description == "<p>Enriched c</p>"
+    assert retained.pub_date is not None
+    assert retained.categories == ["movies"]
+
+
+def test_retention_respects_cap(tmp_path: Path) -> None:
+    _previous_feed(tmp_path, [f"old{n}" for n in range(100)])
+    site = _paged_site()
+    engine = GenerationEngine(Config(sites=[site]), tmp_path)
+    items = asyncio.run(engine._collect_items(site, _FirstPageOnlyFetcher()))
+    assert len(items) == 72
+    assert items[0].link.endswith("/a")
+
+
+def test_no_retention_when_pagination_fills_cap(tmp_path: Path) -> None:
+    """fsonline shape: pagination reaches the cap, previous items
+    that fell off are not resurrected."""
+    _previous_feed(tmp_path, ["stale"])
+    site = _paged_site()
+    site = SiteConfig(**{**site.__dict__, "max_items": 2})
+    engine = GenerationEngine(Config(sites=[site]), tmp_path)
+    items = asyncio.run(engine._collect_items(site, _FirstPageOnlyFetcher()))
+    assert [i.link.rsplit("/", 1)[-1] for i in items] == ["a", "b"]
+
+
+def test_no_retention_for_unpaged_site(tmp_path: Path) -> None:
+    _previous_feed(tmp_path, ["stale"])
+    site = _paged_site()
+    site = SiteConfig(**{**site.__dict__, "pages": 1})
+    engine = GenerationEngine(Config(sites=[site]), tmp_path)
+    items = asyncio.run(engine._collect_items(site, _FirstPageOnlyFetcher()))
+    assert [i.link.rsplit("/", 1)[-1] for i in items] == ["a", "b"]
