@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 02:28:57 +0000</lastBuildDate>
-    <pubDate>Wed, 23 Dec 2026 02:28:57 +0000</pubDate>
+    <lastBuildDate>Wed, 23 Dec 2026 05:13:28 +0000</lastBuildDate>
+    <pubDate>Wed, 23 Dec 2026 05:13:28 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Kaspersky Security Bulletin 2026. Statistics</title>
@@ -32,7 +32,7 @@
       <category>Backdoor</category>
       <category>Malware</category>
       <pubDate>Tue, 08 Dec 2026 07:05:39 +0000</pubDate>
-    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08070222/KSB-2026-statistics-featured-02-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08070222/KSB-2026-statistics-featured-02-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>AMR</dc:creator></item>
+    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08070222/KSB-2026-statistics-featured-02-990x400.jpg" /><dc:creator>AMR</dc:creator></item>
     <item>
       <title>Critical RCE vulnerability in Microsoft IIS ASP.NET (CVE-2026-142748)</title>
       <link>https://securelist.com/tr/cve-2026-142748-nemesiis/122238/</link>
@@ -130,7 +130,7 @@ AND ((match(DeviceCustomString4,'(?i)(findstr|reg\s+query).*AutoGenKeys') OR mat
       <guid isPermaLink="false">https://securelist.com/tr/cve-2026-142748-nemesiis/122238/</guid>
       <category>cyber</category>
       <pubDate>Thu, 10 Dec 2026 14:00:31 +0000</pubDate>
-    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/10135247/MS-NemesIIS-scaled-1-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/10135247/MS-NemesIIS-scaled-1-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Kaspersky</dc:creator></item>
+    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/10135247/MS-NemesIIS-scaled-1-990x400.jpg" /><dc:creator>Kaspersky</dc:creator></item>
     <item>
       <title>How we use ML tools to detect lateral movement</title>
       <link>https://securelist.com/ml-algorithm-for-detecting-lateral-movement/122219/</link>
@@ -147,7 +147,7 @@ AND ((match(DeviceCustomString4,'(?i)(findstr|reg\s+query).*AutoGenKeys') OR mat
 &lt;li&gt;New hosts: out of all the hosts a user logs on to, we track new ones that the user has not logged on to before.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;We searched Windows events with IDs 4624 (successful logon) and 4625 (failed logon). From these events, we selected only network logons, that is, events with a LogonType value of 3 or 10.&lt;/p&gt;
-&lt;div data-id="7815"&gt;&lt;div&gt;&lt;div&gt;&lt;img alt="" decoding="async" sizes="auto, (max-width: 709px) 100vw, 709px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png 709w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-243x300.png 243w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-284x350.webp 284w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-227x280.webp 227w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;div&gt;&lt;img alt="Sample Windows events with IDs 4624 and 4625" decoding="async" sizes="auto, (max-width: 419px) 100vw, 419px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png 419w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-237x300.png 237w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-277x350.webp 277w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-221x280.webp 221w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div data-id="9583"&gt;&lt;div&gt;&lt;div&gt;&lt;img alt="" decoding="async" sizes="auto, (max-width: 709px) 100vw, 709px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1.png 709w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-243x300.png 243w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-284x350.webp 284w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185646/ml-algorithm-for-detecting1-227x280.webp 227w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;div&gt;&lt;img alt="Sample Windows events with IDs 4624 and 4625" decoding="async" sizes="auto, (max-width: 419px) 100vw, 419px" src="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png" srcset="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2.png 419w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-237x300.png 237w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-277x350.webp 277w, https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/08185709/ml-algorithm-for-detecting2-221x280.webp 221w" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Sample Windows events with IDs 4624 and 4625&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Key fields for detection:&lt;/p&gt;
 &lt;ul&gt;
@@ -287,7 +287,7 @@ As a result, potential anomalies may be missed, so we don’t include the new va
       <category>Security technologies</category>
       <category>Security technology</category>
       <pubDate>Fri, 11 Dec 2026 10:00:07 +0000</pubDate>
-    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/10123440/lateral-movement-with-ml-featured-image-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/10123440/lateral-movement-with-ml-featured-image-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Dmitry Anikin, Denis Kulik, Kaspersky Security Services</dc:creator></item>
+    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/10123440/lateral-movement-with-ml-featured-image-990x400.jpg" /><dc:creator>Dmitry Anikin, Denis Kulik, Kaspersky Security Services</dc:creator></item>
     <item>
       <title>The cloud’s External layer: how pentesters cross the first trust boundary</title>
       <link>https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280/</link>
@@ -503,7 +503,7 @@ The practical takeaway is simple: any field where a customer can supply a URL is
       <category>Publications</category>
       <category>Cloud Computing</category>
       <pubDate>Mon, 14 Dec 2026 10:00:49 +0000</pubDate>
-    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/11144001/cloud2-trust-boundary_securelist-featured_1200x600-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/11144001/cloud2-trust-boundary_securelist-featured_1200x600-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Matvey Bukhtoyarov, Kaspersky Security Services</dc:creator></item>
+    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/11144001/cloud2-trust-boundary_securelist-featured_1200x600-990x400.jpg" /><dc:creator>Matvey Bukhtoyarov, Kaspersky Security Services</dc:creator></item>
     <item>
       <title>Tracking Silver Fox in Belarus: from messenger phishing to ValleyRAT</title>
       <link>https://securelist.com/tr/valleyrat-targets-belarus/122281/</link>
@@ -721,7 +721,7 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>Instant Messengers</category>
       <category>Targeted attacks</category>
       <pubDate>Tue, 15 Dec 2026 08:48:06 +0000</pubDate>
-    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15054631/silver-fox_securelist-featured_1200x600-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15054631/silver-fox_securelist-featured_1200x600-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Kaspersky</dc:creator></item>
+    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15054631/silver-fox_securelist-featured_1200x600-990x400.jpg" /><dc:creator>Kaspersky</dc:creator></item>
     <item>
       <title>Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution</title>
       <link>https://securelist.com/python-pickle-exploitation/122317/</link>
@@ -893,7 +893,7 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>Security technologies</category>
       <category>Microsoft Windows</category>
       <pubDate>Wed, 16 Dec 2026 08:00:30 +0000</pubDate>
-    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15205720/pickles1_securelist-featured_1200x600-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15205720/pickles1_securelist-featured_1200x600-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Ilya Martynov</dc:creator></item>
+    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15205720/pickles1_securelist-featured_1200x600-990x400.jpg" /><dc:creator>Ilya Martynov</dc:creator></item>
     <item>
       <title>Threat landscape for industrial automation systems. Q3 2026</title>
       <link>https://securelist.com/industrial-threat-report-q3-2026/122383/</link>
@@ -985,7 +985,7 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>Malware Statistics</category>
       <category>Industrial control systems</category>
       <pubDate>Thu, 17 Dec 2026 14:28:47 +0000</pubDate>
-    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17101704/industrial-threat-report_3_securelist-featured_1200x600_x2-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17101704/industrial-threat-report_3_securelist-featured_1200x600_x2-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Kaspersky ICS CERT</dc:creator></item>
+    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17101704/industrial-threat-report_3_securelist-featured_1200x600_x2-990x400.jpg" /><dc:creator>Kaspersky ICS CERT</dc:creator></item>
     <item>
       <title>A new Rekoobe variant seen in the wild</title>
       <link>https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/</link>
@@ -1194,7 +1194,7 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>Malware descriptions</category>
       <category>Malware Technologies</category>
       <pubDate>Fri, 18 Dec 2026 08:00:20 +0000</pubDate>
-    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18070803/rekoobe-featured-image-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18070803/rekoobe-featured-image-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Cristian Souza, Kaspersky Security Services</dc:creator></item>
+    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18070803/rekoobe-featured-image-990x400.jpg" /><dc:creator>Cristian Souza, Kaspersky Security Services</dc:creator></item>
     <item>
       <title>A structured approach to SIEM operations: from onboarding log sources to detecting incidents</title>
       <link>https://securelist.com/structured-approach-to-siem-operations/122372/</link>
@@ -1406,7 +1406,7 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>Security technologies</category>
       <category>Linux</category>
       <pubDate>Mon, 21 Dec 2026 10:00:34 +0000</pubDate>
-    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18135556/siem_2_securelist-featured_1200x600_x2-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18135556/siem_2_securelist-featured_1200x600_x2-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Andrey Tamoykin, Kaspersky Security Services</dc:creator></item>
+    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/18135556/siem_2_securelist-featured_1200x600_x2-990x400.jpg" /><dc:creator>Andrey Tamoykin, Kaspersky Security Services</dc:creator></item>
     <item>
       <title>How I taught a fly to detect vishing emails</title>
       <link>https://securelist.com/fruit-fly-connectome-versus-vishing-emails/122441/</link>
@@ -1510,6 +1510,6 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>Research</category>
       <category>Phishing</category>
       <pubDate>Tue, 22 Dec 2026 08:00:17 +0000</pubDate>
-    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/21083830/fly-connectome-featured-image-990x400.jpg" /><media:content url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/21083830/fly-connectome-featured-image-990x400.jpg" medium="image" type="image/jpeg" /><dc:creator>Roman Dedenok</dc:creator></item>
+    <media:thumbnail url="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/21083830/fly-connectome-featured-image-990x400.jpg" /><dc:creator>Roman Dedenok</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
