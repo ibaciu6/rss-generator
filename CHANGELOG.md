@@ -1,3 +1,19 @@
+# [2026-12-23] - HydraHD window accumulates across publishes
+
+- **hydrahd-movies was still one listing page** (24 items, ~16.6h)
+  after two publishes exercising the `?page=N` fallback: neither
+  pagination shape yields distinct items for that site in
+  production, while fsonline paginates to its 72 cap. A paged feed
+  below cap now retains previous-publish items that have fallen
+  off page 1 (fresh items win duplicates by link/GUID; retained
+  items keep enriched body, GUID and pubDate), so the window
+  accumulates across publishes up to the cap instead of resetting
+  to one page every run. Retention runs only after the fresh
+  listing passes min-items/staleness checks and never at cap, so
+  working pagination is untouched and a stub/dead source is not
+  masked. GUIDs unchanged; the retained window proves itself as
+  the item count climbs past 24 on subsequent publishes.
+
 # [2026-12-23] - PNG action buttons
 
 - **Play/Trailer and the secondary Magnet/IMDb/TMDb/EpGuides buttons are

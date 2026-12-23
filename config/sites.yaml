@@ -373,6 +373,10 @@ sites:
     # items in production (24 items / 16.6h in every publish
     # after 2026-12-22), so the engine falls back to ?page=N
     # and logs site.pages_degraded if neither shape works.
+    # Neither shape yielded distinct items in production either
+    # (still 24 / 16.6h after two publishes, 2026-12-23), so a
+    # paged feed below cap now retains previous-publish items
+    # that fell off page 1, accumulating toward cap 72.
     max_items: 72
     pages: 3
     # SSR degradation guard: below this the listing fell

@@ -683,6 +683,107 @@ class GenerationEngine:
                 f"({newest.date().isoformat()}); threshold is "
                 f"{STALE_FEED_MAX_AGE_DAYS} days"
             )
+        if identity_namespace is None:
+            items = self._retain_previous_items(site, items)
+        return items
+
+    def _retain_previous_items(
+        self, site: SiteConfig, items: list[ParsedItem]
+    ) -> list[ParsedItem]:
+        """Top a paged feed up to its cap from the previous publish.
+
+        A ``pages > 1`` site whose pagination yields no distinct items
+        in production (hydrahd-movies: neither ``/page/N/`` nor
+        ``?page=N`` produced a new link across two publishes after
+        PR #140, so it stayed at its 24-item first page against a
+        cap of 72) would otherwise reset its window to one listing
+        page every run -- the omission risk the widened cap exists
+        to prevent. Retaining the previous publish's items that have
+        since fallen off page 1 lets the window accumulate across
+        publishes up to the cap instead. Fresh items keep listing
+        order and win every duplicate (by link or GUID); retained
+        items follow in published order with their enriched body,
+        GUID and pubDate intact, so enrichment's idempotency guards
+        leave them alone and readers see no reshuffle. Runs only
+        after the fresh listing passed the min-items and staleness
+        checks, so retention can never mask a stub or a dead source,
+        and only below cap, so a site whose pagination works
+        (fsonline at 72) is untouched.
+        """
+        if site.pages <= 1 or not site.max_items or len(items) >= site.max_items:
+            return items
+        rss_path = self._feeds_dir / site.feed_file
+        try:
+            root = ET.parse(rss_path).getroot()
+        except (OSError, ET.ParseError):
+            return items
+        channel = root.find("channel")
+        if channel is None:
+            return items
+        seen_links = {item.link for item in items if item.link}
+        seen_guids = {item.guid for item in items if item.guid}
+        retained: list[ParsedItem] = []
+        for element in channel.findall("item"):
+            if len(items) + len(retained) >= site.max_items:
+                break
+            title = (element.findtext("title") or "").strip()
+            link = (element.findtext("link") or "").strip()
+            guid = (element.findtext("guid") or "").strip() or None
+            if not title or not link:
+                continue
+            if link in seen_links or (guid and guid in seen_guids):
+                continue
+            body = (
+                element.findtext(
+                    "{http://purl.org/rss/1.0/modules/content/}encoded"
+                )
+                or element.findtext("description")
+                or None
+            )
+            pub_date = None
+            raw_date = element.findtext("pubDate")
+            if raw_date:
+                try:
+                    parsed = parsedate_to_datetime(raw_date.strip())
+                except (TypeError, ValueError):
+                    parsed = None
+                if parsed is not None:
+                    pub_date = (
+                        parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+                    )
+            retained.append(
+                ParsedItem(
+                    title=title,
+                    link=link,
+                    description=body,
+                    pub_date=pub_date,
+                    categories=[
+                        category.text.strip()
+                        for category in element.findall("category")
+                        if category.text and category.text.strip()
+                    ],
+                    author=(
+                        element.findtext(
+                            "{http://purl.org/dc/elements/1.1/}creator"
+                        )
+                        or None
+                    ),
+                    guid=guid,
+                )
+            )
+            seen_links.add(link)
+            if guid:
+                seen_guids.add(guid)
+        if retained:
+            logger.info(
+                "site.retained_previous",
+                site=site.name,
+                fresh=len(items),
+                retained=len(retained),
+                total=len(items) + len(retained),
+                cap=site.max_items,
+            )
+            items = [*items, *retained]
         return items
 
     @staticmethod
