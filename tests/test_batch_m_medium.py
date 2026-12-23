@@ -13,7 +13,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-from core.feed import finalise_item, generate_rss
+from core.feed import finalise_item, generate_rss, sanitise_article_html
 from scraper.parser import ParsedItem, Parser, clean_author
 from scripts.enrichers.article_enricher import (
     ArticleEnrichConfig,
@@ -272,6 +272,36 @@ def test_finalise_empty_body_fallback():
     item = _item("<p>Magnet</p>", link="magnet:?xt=urn:btih:abc")
     finalise_item(item)
     assert "feed-fallback" not in (item.findtext(ENC) or "")
+
+
+def test_finalise_strips_stale_fallback_once_content_arrives():
+    fallback_classed = (
+        '<p class="feed-fallback">No summary was provided by the source. '
+        '<a href="https://x.ro/a">Read at the source</a>.</p>'
+    )
+    fallback_classless = fallback_classed.replace(' class="feed-fallback"', "")
+    # Synopsis/meta/player arrived after the fallback was stamped at
+    # generate time: the line is stale in both its shipped shapes.
+    for fallback in (fallback_classed, fallback_classless):
+        for body in (
+            '<p class="feed-synopsis">A real synopsis.</p>' + fallback,
+            '<p class="feed-meta">★ 8.0 · 2026</p>' + fallback,
+            '<p>A real excerpt sentence from the site.</p>' + fallback,
+        ):
+            item = _item(body)
+            finalise_item(item)
+            assert "No summary was provided" not in (item.findtext(ENC) or "")
+            assert "No summary was provided" not in (
+                item.findtext("description") or ""
+            )
+            assert not finalise_item(item)  # idempotent
+    # Still truly empty (image only): the fallback stays, normalised
+    # to the classed marker, and the class survives sanitising.
+    item = _item('<img src="https://x.ro/a.jpg"/>' + fallback_classless)
+    finalise_item(item)
+    assert 'class="feed-fallback"' in (item.findtext(ENC) or "")
+    assert not finalise_item(item)
+    assert 'class="feed-fallback"' in sanitise_article_html(fallback_classed)
 
 
 def test_generation_keeps_last_good_body_when_fresh_is_empty(tmp_path):
