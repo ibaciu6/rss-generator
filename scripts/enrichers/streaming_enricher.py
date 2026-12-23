@@ -2826,10 +2826,10 @@ def process_feed(
             ):
                 changed = True
 
-        # Synopsis, backdrop/still and the metadata line, in that insertion
-        # order after the poster so they read metadata, banner, synopsis,
-        # then the link row the composer builds. An episode publishes its
-        # own overview; the series overview is only the fallback.
+        # Synopsis and the metadata line after the poster -- one single
+        # poster per item, no backdrop/episode-still banner (finalise_item
+        # strips banners older publishes still carry). An episode
+        # publishes its own overview; the series overview is the fallback.
         overview = (
             episode_info.overview if episode_info and episode_info.overview
             else getattr(info, "overview", None)
@@ -2850,26 +2850,6 @@ def process_feed(
                     changed = True
                 elif not _has_synopsis(text):
                     el.text = _insert_after_poster(text, synopsis)
-                    changed = True
-        banner = ""
-        if episode_info is not None and episode_info.still_url:
-            banner = (
-                f'<p class="feed-episode"><img class="feed-episode-still" '
-                f'src="{escape(episode_info.still_url, quote=True)}" '
-                f'alt="{escape(title_el.text or "", quote=True)} still" '
-                f'loading="lazy"></p>'
-            )
-        elif info.backdrop_url:
-            banner = (
-                f'<p class="feed-backdrop-wrap"><img class="feed-backdrop" '
-                f'src="{escape(info.backdrop_url, quote=True)}" '
-                f'alt="{escape(title_el.text or "", quote=True)} backdrop" '
-                f'loading="lazy"></p>'
-            )
-        if banner:
-            for el in targets:
-                if "feed-backdrop" not in (el.text or "") and "feed-episode-still" not in (el.text or ""):
-                    el.text = _insert_after_poster(el.text or "", banner)
                     changed = True
         metadata = (
             _metadata_html(info, episode_info, player_season, player_episode)

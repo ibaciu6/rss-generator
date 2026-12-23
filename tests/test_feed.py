@@ -146,9 +146,11 @@ def test_generate_rss_profile_poster_width_posts_smaller_posters(tmp_path: Path)
     # Source bytes are downscaled too: TMDB w780 -> w185 for a 150px column.
     assert "w185/foo.jpg" in item_desc
     assert "w780" not in item_desc
-    # w500 only as media:content; the body poster is the w185 downscale.
-    assert item_desc.count("w500") == 1
-    assert "media:content" in item_desc
+    # No media:content duplicate: the body poster is the w185 downscale
+    # and media:thumbnail carries the card image.
+    assert "w500" not in item_desc
+    assert "media:content" not in item_desc
+    assert "media:thumbnail" in item_desc
 
 
 def test_generate_rss_downscales_cinemagia_webservice_poster(tmp_path: Path) -> None:

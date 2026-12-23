@@ -1780,7 +1780,9 @@ ET.register_namespace("rssgen", BODY_CACHE_NS)
 # air-date line and link labels. Every stage that writes an item now ends
 # with finalise_item(): content:encoded holds the body, description holds
 # a plain-text summary derived from it, and the poster is also published
-# as media:thumbnail/media:content so card views stop guessing from HTML.
+# as media:thumbnail so card views stop guessing from HTML (media:content
+# only when the body shows no image -- otherwise readers render it as an
+# attachment duplicate of the body poster).
 # No <enclosure>: podcast clients treat enclosures as downloadable episodes.
 
 _KNOWN_LINK_LABELS = frozenset(
@@ -1936,6 +1938,59 @@ def _media_url_variants(src: str) -> tuple[str, str]:
     return src, src
 
 
+# Quote-aware: titles carry apostrophes ("Grey's Anatomy ... still").
+_IMG_ALT_RE = re.compile(r"""\balt\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.IGNORECASE)
+_IMG_CLASS_RE = re.compile(r"""\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.IGNORECASE)
+
+
+def _is_generated_banner(tag: str) -> bool:
+    """A generated backdrop/episode-still ``<img>``, classed or classless.
+
+    Fresh enrichment stamps ``feed-backdrop``/``feed-episode-still``
+    classes, but the sanitiser strips them before publishing, so the
+    copies already in feeds are recognised by their TMDb src plus an
+    alt ending in "backdrop"/"still" -- the exact shape the enricher
+    generated. A blog's own image with a similar alt on another host
+    is article content and survives.
+    """
+    class_match = _IMG_CLASS_RE.search(tag)
+    classes = (class_match.group(1) or class_match.group(2) or "").split() \
+        if class_match else []
+    if "feed-backdrop" in classes or "feed-episode-still" in classes:
+        return True
+    src_match = _IMG_SRC_RE.search(tag)
+    alt_match = _IMG_ALT_RE.search(tag)
+    if not src_match or not alt_match:
+        return False
+    alt = _html_unescape(alt_match.group(1) or alt_match.group(2) or "")
+    alt = alt.strip().lower()
+    return _is_tmdb_image(_html_unescape(src_match.group(1)).strip()) and (
+        alt.endswith(" backdrop") or alt.endswith(" still")
+    )
+
+
+def _strip_generated_banners(body: str) -> str:
+    """Drop generated backdrop/still images: one single poster per item.
+
+    Only when another image remains -- an item whose sole image is the
+    banner keeps it rather than going imageless. A wrapping ``<p>``
+    that held only the banner goes with it.
+    """
+    tags = list(_IMG_HTML_RE.finditer(body))
+    banners = [m for m in tags if _is_generated_banner(m.group(0))]
+    if not banners or len(banners) >= len(tags):
+        return body
+    for match in reversed(banners):
+        start, end = match.start(), match.end()
+        before = body[:start].rstrip()
+        after = body[end:].lstrip()
+        open_p = re.search(r"<p\b[^>]*>$", before, re.IGNORECASE)
+        if open_p and after.lower().startswith("</p>"):
+            start, end = open_p.start(), len(body) - len(after) + len("</p>")
+        body = body[:start] + body[end:]
+    return body
+
+
 def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
     """Split summary/body and stamp media tags on one ``<item>``. Idempotent.
 
@@ -1958,6 +2013,9 @@ def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
         body = ""
     # Theme-neutral generated links, wherever an older stage coloured them.
     cleaned = _LABEL_COLOUR_RE.sub(r"\1\2", body)
+    # One single poster: generated backdrop/still banners from older
+    # publishes come out here, whichever stage finalises last.
+    cleaned = _strip_generated_banners(cleaned)
 
     img_match = _IMG_HTML_RE.search(cleaned)
     poster_src = None
@@ -2091,10 +2149,21 @@ def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
 
     if poster_src:
         thumb_url, content_url = _media_url_variants(poster_src)
-        for tag, url, extra in (
-            ("thumbnail", thumb_url, {"width": "342", "height": "513"}),
-            ("content", content_url, {"medium": "image", "type": "image/jpeg"}),
-        ):
+        # One single poster: media:thumbnail feeds card/list views, but
+        # media:content is rendered by Inoreader as an "Attachments"
+        # duplicate of the poster the body already shows. Keep it only
+        # when the body has no image, where it is the sole visible one.
+        body_has_image = bool(_IMG_HTML_RE.search(cleaned))
+        if body_has_image:
+            for el in item.findall(f"{{{MEDIA_NS}}}content"):
+                item.remove(el)
+                changed = True
+        media_tags = [("thumbnail", thumb_url, {"width": "342", "height": "513"})]
+        if not body_has_image:
+            media_tags.append(
+                ("content", content_url, {"medium": "image", "type": "image/jpeg"})
+            )
+        for tag, url, extra in media_tags:
             el = item.find(f"{{{MEDIA_NS}}}{tag}")
             if el is None:
                 el = ET.SubElement(item, f"{{{MEDIA_NS}}}{tag}")

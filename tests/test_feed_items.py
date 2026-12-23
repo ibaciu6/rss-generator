@@ -78,8 +78,9 @@ def test_movie_item_gets_metadata_media_categories_and_direct_trailer(tmp_path):
     assert "★ 7.8" in body and "1h 47m" in body and "Horror, Thriller" in body
     assert "Cast: Ada Lovelace, Alan Turing" in body
     assert "Director: Grace Hopper" in body
-    # 10: backdrop banner.
-    assert 'class="feed-backdrop"' in body
+    # One single poster: no backdrop banner beside it.
+    assert "feed-backdrop" not in body and "back.jpg" not in body
+    assert body.count("<img") == 1
     # 6: Play/Trailer are large buttons under the poster; the secondary
     # links keep the small colour-free row after the body.
     assert '<table class="feed-links"' in body
@@ -99,7 +100,9 @@ def test_movie_item_gets_metadata_media_categories_and_direct_trailer(tmp_path):
     thumb = item.find(f"{MEDIA}thumbnail")
     content = item.find(f"{MEDIA}content")
     assert thumb is not None and thumb.get("url").endswith("/w342/poster.jpg")
-    assert content is not None and content.get("url").endswith("/w500/poster.jpg")
+    # No media:content: the body already shows the poster, and readers
+    # render media:content as an attachment duplicate of it.
+    assert content is None
     assert item.find("enclosure") is None
     # 7: genre categories beside the feed's own.
     categories = [el.text for el in item.findall("category")]
@@ -144,7 +147,7 @@ def test_episode_item_gets_episode_name_overview_and_still(tmp_path):
     assert item.findtext("title") == 'The Show (2026) - 1x3 "The Turning"'
     assert "The episode where everything turns." in body
     assert "A plot worth reading" not in body  # not the series overview
-    assert 'class="feed-episode-still"' in body
+    assert "feed-episode-still" not in body and "still.jpg" not in body
     assert "S1 E3" in body and "aired 2026-12-14" in body and "42m" in body
     assert "S01" in [el.text for el in item.findall("category")]
     assert item.findtext(f"{DC}date") == "2026-12-14"
@@ -174,6 +177,65 @@ def test_finalise_item_is_idempotent_and_never_encloses():
     assert finalise_item(item) is False
     assert item.find("enclosure") is None
     assert item.findtext("description") == "Plot."
+
+
+def test_finalise_keeps_one_poster_stripping_banner_and_attachment():
+    # Published shape: poster + classless backdrop (sanitiser ate the
+    # class) + media:content duplicate of the poster.
+    item = ET.Element("item")
+    ET.SubElement(item, "title").text = "Film (2026)"
+    ET.SubElement(item, "description").text = (
+        '<img src="https://image.tmdb.org/t/p/w342/poster.jpg" '
+        'alt="Film (2026) poster">'
+        '<p><img src="https://image.tmdb.org/t/p/w780/back.jpg" '
+        'alt="Grey\'s Film (2026) backdrop" loading="lazy"></p>'
+        '<p class="feed-synopsis">Plot.</p>'
+    )
+    content = ET.SubElement(item, f"{MEDIA}content")
+    content.set("url", "https://image.tmdb.org/t/p/w500/poster.jpg")
+    assert finalise_item(item) is True
+    body = item.findtext(ENC) or ""
+    assert body.count("<img") == 1
+    assert "poster.jpg" in body and "back.jpg" not in body
+    assert item.find(f"{MEDIA}content") is None
+    thumb = item.find(f"{MEDIA}thumbnail")
+    assert thumb is not None and thumb.get("url").endswith("/w342/poster.jpg")
+    assert finalise_item(item) is False
+
+
+def test_finalise_strips_classed_still_but_keeps_blog_images():
+    item = ET.Element("item")
+    ET.SubElement(item, "title").text = "Show - 1x3"
+    ET.SubElement(item, "description").text = (
+        '<img src="https://image.tmdb.org/t/p/w342/poster.jpg">'
+        '<p class="feed-episode"><img class="feed-episode-still" '
+        'src="https://image.tmdb.org/t/p/w780/still.jpg" '
+        'alt="Show still"></p>'
+        # A blog's own image is article content, alt wording included.
+        '<p><img src="https://blog.example/backdrop.jpg" '
+        'alt="Stage backdrop"></p>'
+        "<p>Text.</p>"
+    )
+    finalise_item(item)
+    body = item.findtext(ENC) or ""
+    assert "still.jpg" not in body
+    assert "blog.example/backdrop.jpg" in body
+    assert item.find(f"{MEDIA}content") is None
+
+
+def test_finalise_keeps_media_content_when_body_has_no_image():
+    # The 37 body-imageless items: media:content is their only visible
+    # image, so it stays (with the thumbnail normalised from it).
+    item = ET.Element("item")
+    ET.SubElement(item, "title").text = "Article"
+    ET.SubElement(item, "description").text = "<p>Text only.</p>"
+    content = ET.SubElement(item, f"{MEDIA}content")
+    content.set("url", "https://blog.example/lead.jpg")
+    finalise_item(item)
+    kept = item.find(f"{MEDIA}content")
+    assert kept is not None and kept.get("url") == "https://blog.example/lead.jpg"
+    assert item.find(f"{MEDIA}thumbnail") is not None
+    assert finalise_item(item) is False
 
 
 def _generate(path: Path, items, **kwargs) -> ET.Element:
