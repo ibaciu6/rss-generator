@@ -1,3 +1,16 @@
+# [2026-12-23] - Stale "No summary was provided" line removed
+
+- **Items with a synopsis no longer also say "No summary was provided
+  by the source."** The empty-body fallback fired at generate time,
+  before enrichment added synopsis/meta/Play, and was never retracted
+  (452 of 1,208 published items carried it, 438 of them wrongly).
+  `finalise_item` now strips the fallback -- classed or classless, as
+  older publishes shipped it -- whenever the item carries real
+  content, and only a still-truly-empty body keeps the line. The
+  `feed-fallback` class is allowlisted in the sanitiser so the marker
+  survives publishing. Existing items clean up in place on the next
+  publish; GUIDs unchanged.
+
 # [2026-12-23] - Gabriel Ursan "Cafeaua cu știri" editions merged into the feed
 
 - **gabriel-ursan.xml now includes the daily "Cafeaua cu știri"
