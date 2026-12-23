@@ -167,20 +167,16 @@ def fix_poster_style(desc: str, feed_name: str = "") -> str:
 
     def _replace(m):
         tag = m.group(0)
-        # Backdrop/still banners are wide images, not posters: full column
-        # width, no 300px pin, and the w780 source stays (downscaling to
-        # poster width would blur the banner it exists to be).
-        banner = 'class="feed-backdrop"' in tag or 'class="feed-episode-still"' in tag
         # Downscale the source URL so readers fetch small poster bytes, not the
         # full-resolution originals the sources stamp into descriptions.
         src_m = IMG_SRC_RE.search(tag)
-        if src_m and not banner:
+        if src_m:
             old_src = src_m.group(0)[6:-1]
             new_src = downscale_image_src(old_src, width)
             tag = tag.replace(src_m.group(0), f' src="{new_src}"')
         # Remove any existing style attribute
         tag = re.sub(r'\sstyle="[^"]*"', '', tag)
-        if poster_feed or banner:
+        if poster_feed:
             # Only posters are re-pinned to a fixed width; an article feed keeps
             # whatever width the site chose, minus the attribute we just set.
             tag = IMG_WIDTH_RE.sub('', tag)
@@ -191,12 +187,7 @@ def fix_poster_style(desc: str, feed_name: str = "") -> str:
         # in front of it, and poster_style already starts with a space, so each
         # pass added one more and every <img> in the feed grew a byte per run.
         # fix_feeds re-runs on every deploy, so this compounded silently.
-        chosen_style = (
-            'style="width:100%;max-width:780px;height:auto;display:block;'
-            'border-radius:4px;" loading="lazy"'
-            if banner
-            else poster_style
-        )
+        chosen_style = poster_style
         tag = tag.rstrip()
         closing = " />" if tag.endswith("/>") else ">"
         tag = tag[: -len(closing.strip())].rstrip() + f" {chosen_style}{closing}"

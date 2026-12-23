@@ -2268,8 +2268,11 @@ These are the things that will silently corrupt output if you get them wrong.
     stage that writes an item ends with `core.feed.finalise_item()`: the
     full HTML lives only in `content:encoded`, `description` is a plain
     summary derived from it, and the poster is mirrored as
-    `media:thumbnail`/`media:content` (never `<enclosure>` -- podcast
-    clients would download it). Guards that ask "does this item already
+    `media:thumbnail` for card views (`media:content` only when the
+    body shows no image -- otherwise Inoreader renders it as an
+    attachment duplicate; never `<enclosure>` -- podcast clients
+    would download it). One single poster per item: no generated
+    backdrop/episode-still banner beside it. Guards that ask "does this item already
     carry X" must read the body (`_item_body()`), not `description`: the
     summary carries none of the marker classes, so a guard reading it
     fires again every run and the item never settles. Transforms write
