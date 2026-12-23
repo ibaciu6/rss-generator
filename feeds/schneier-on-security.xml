@@ -8,37 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 10:37:21 +0000</lastBuildDate>
-    <pubDate>Wed, 23 Dec 2026 10:37:21 +0000</pubDate>
+    <lastBuildDate>Wed, 23 Dec 2026 12:58:55 +0000</lastBuildDate>
+    <pubDate>Wed, 23 Dec 2026 12:58:55 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Stealing Cryptocurrency Using Look-Alike Addresses</title>
-      <link>https://www.schneier.com/blog/archives/2026/12/stealing-cryptocurrency-using-look-alike-addresses.html</link>
-      <description>One of the worst aspects of cryptocurrency is the inability to undo transaction mistakes. This means that if a scammer convinces you to transfer money to them, you have no recourse. You’ve lost the money. This scam is new to me.</description>
-      <content:encoded>&lt;p&gt;One of the worst aspects of cryptocurrency is the inability to undo transaction mistakes. This means that if a scammer convinces you to transfer money to them, you have no recourse. You’ve lost the money.&lt;/p&gt;
-&lt;p&gt;This scam is new to me. Imagine that your cryptocurrency wallet has a list of recent accounts you’ve given money to. If I can slip an account that looks almost identical to an account you’re used to paying, then you might accidentally pay that account instead of the account you intend to pay.&lt;/p&gt;
-&lt;p&gt;The way this works in practice is that scammers find accounts that repeatedly send payments to particular wallets—this is cryptocurrency, remember, so there is no transaction privacy, only anonymity—and send worthless transactions to potential victims from look-alike accounts, hoping that the victim will make the mistake.&lt;/p&gt;
-&lt;p&gt;This scam exploits the fact that addresses are long and unreadable, so people copy them from their own transaction history. The attacker generates an address whose first and last few characters match an address the victim paid before, then sends the victim a worthless transfer from it so the fake appears in their history.&lt;/p&gt;
-&lt;p&gt;This is happening. &lt;a href="https://freezecheck.org/research/poisoning-losses-en.html"&gt;Here’s a report&lt;/a&gt;.&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;Key findings:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;At least 89.0 million USDT in under three years. 3,894 payments of 10 USDT or more from 3,833 wallets went to 3,817 look-alike addresses. The counting rules are strict, so this is a lower bound: in a multi-victim TRON case reported publicly in August 2026, 10.2M in stablecoins reached the collection wallet, and the payments that pass these rules account for 1.8M of it.
-&lt;li&gt;Fewer victims, the same money. 2024: 2,155 payments, 33.9M USDT. 2025: 1,247 payments, 27.6M. 2026 through November 10: 449 payments, 26.9M. About five times fewer payments than in 2024 and almost the same sum.
-&lt;li&gt;A few large payments carry the total. The median loss is 3,200 USDT. 165 payments of 100,000 USDT or more make up 55.2M (62%); 9 payments of 1M or more make up 21.0M (24%).
-&lt;li&gt;The largest: 4,500,000 USDT on March 22, 2024, less than a minute after a lure arrived. The same wallet had sent 5M USDT to the real address two minutes earlier.
-&lt;li&gt;Three characters at the start, five at the end. In almost all cases the fake matches the real address in the first 3­4 characters after T and the last 5­7. The most common match, 3 and 5, accounts for 2,077 payments.
-&lt;li&gt;Half the mistakes come within a day. Median time from the last lure to the mistaken payment is about 25 hours; 20% happen within an hour, 49% within a day.
-&lt;li&gt;Many notice right away. In 1,552 cases (23.4M USDT) the victim then sent the same amount to the real address.
-&lt;li&gt;Tether froze none of the 3,817 look-alike addresses that received the money,&lt;/li&gt;&lt;/li&gt;&lt;/li&gt;&lt;/li&gt;&lt;/li&gt;&lt;/li&gt;&lt;/li&gt;&lt;/li&gt;&lt;/ul&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Yet another reason to stay far, far away from cryptocurrencies.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/stealing-cryptocurrency-using-look-alike-addresses.html</guid>
-      <category>cyber</category>
-      <category>Uncategorized</category>
-      <category>cryptocurrency</category>
-      <category>scams</category>
-      <pubDate>Fri, 11 Dec 2026 12:04:04 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-20T02:21:29+00:00" source="7b87ec3fb72b278cea3100a40d756191" /></item>
     <item>
       <title>Friday Squid Blogging: Giant Squid Photo from Antarctic Ocean</title>
       <link>https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html</link>
@@ -55,7 +27,7 @@
       <category>Uncategorized</category>
       <category>squid</category>
       <pubDate>Fri, 11 Dec 2026 22:06:33 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-22T12:50:44+00:00" source="f6060ac5aa0f59d95ebc0cd477843de8" /></item>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-23T13:12:48+00:00" source="f6060ac5aa0f59d95ebc0cd477843de8" /></item>
     <item>
       <title>AI Solves J.O. Mauborgone’s 1915 Cipher</title>
       <link>https://www.schneier.com/blog/archives/2026/12/ai-solves-j-o-mauborgones-1915-cipher.html</link>
@@ -86,7 +58,7 @@
       <category>cyber</category>
       <category>Uncategorized</category>
       <pubDate>Mon, 14 Dec 2026 17:09:37 +0000</pubDate>
-    <dc:creator>B. Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-22T12:50:54+00:00" source="3ececb9ece574d40f26dd5a21fd6a6ed" /></item>
+    <dc:creator>B. Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-23T13:12:55+00:00" source="3ececb9ece574d40f26dd5a21fd6a6ed" /></item>
     <item>
       <title>AI Recovers Typing from Audio</title>
       <link>https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html</link>
@@ -113,7 +85,7 @@
       <category>AI</category>
       <category>exploits</category>
       <pubDate>Wed, 16 Dec 2026 12:02:57 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-22T12:51:06+00:00" source="cac93e98a4e083c0ca77f53bfde8ce6f" /></item>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-23T13:13:08+00:00" source="cac93e98a4e083c0ca77f53bfde8ce6f" /></item>
     <item>
       <title>New Cryptanalytic Results Against ECC</title>
       <link>https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html</link>
@@ -147,7 +119,7 @@
       <category>data destruction</category>
       <category>shredders</category>
       <pubDate>Fri, 18 Dec 2026 12:01:55 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-22T12:51:16+00:00" source="150661b2360b129c54ce3d2a57f6b9b9" /></item>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-23T13:13:15+00:00" source="150661b2360b129c54ce3d2a57f6b9b9" /></item>
     <item>
       <title>Friday Squid Blogging: Two Hours of Squid</title>
       <link>https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-two-hours-of-squid.html</link>
@@ -161,7 +133,7 @@
       <category>Uncategorized</category>
       <category>squid</category>
       <pubDate>Fri, 18 Dec 2026 22:03:46 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-22T12:51:22+00:00" source="1d081af0faaf852edf24a16f5d4398d8" /></item>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-23T13:13:19+00:00" source="1d081af0faaf852edf24a16f5d4398d8" /></item>
     <item>
       <title>Meta Spies on Muse Conversations</title>
       <link>https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html</link>
@@ -179,5 +151,37 @@
       <category>LLM</category>
       <pubDate>Mon, 21 Dec 2026 12:02:10 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-22T01:45:38+00:00" source="30c6d7867fdcaaf91cdcbd9585e992f0" /></item>
+    <item>
+      <title>Anthropic’s Offer to Fund Biology Research</title>
+      <link>https://www.schneier.com/blog/archives/2026/12/anthropics-offer-to-fund-biology-research.html</link>
+      <description>This essay was written with Barath Raghavan, and originally appeared in The Guardian. AI is coming for biology. Last week, Anthropic announced new possible breakthroughs in biology research, ones that might have been under our noses all along.</description>
+      <content:encoded>&lt;p&gt;&lt;em&gt;This essay was written with Barath Raghavan, and originally appeared in &lt;a href="https://www.theguardian.com/commentisfree/2026/dec/22/anthropic-biology-research-ai"&gt;The Guardian&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;AI is coming for biology.&lt;/p&gt;
+&lt;p&gt;Last week, Anthropic &lt;a href="https://www.anthropic.com/conjectures"&gt;announced&lt;/a&gt; new possible breakthroughs in biology research, ones that might have been under our noses all along. By trawling through decades of research papers, genomic databases and other public sources, their AI models found hints of surprising new biological concepts, mechanisms and technologies to go with them.&lt;/p&gt;
+&lt;p&gt;These are hypotheses: things that Claude is suggesting &lt;em&gt;might&lt;/em&gt; be true. Unlike mathematics, where AIs can determine truth without consulting the real world, biology requires experimentation—and that requires human scientists. To bridge this gap, &lt;a href="https://www.theguardian.com/technology/anthropic"&gt;Anthropic&lt;/a&gt; is offering up to $100m in grants, both cash and Claude credits, to academic researchers to check the hundreds of conjectures Claude generated.&lt;/p&gt;
+&lt;p&gt;This might sound like a great deal for professors and their graduate students whose research has been brought to a virtual standstill by current federal grant chaos. It’s not.&lt;/p&gt;
+&lt;p&gt;Anthropic’s offer turns what it means to be a scientist on its head, and undermines what scientific research is and how we benefit from it.&lt;/p&gt;
+&lt;p&gt;The fundamental shift here is an inversion of roles. Instead of scientists trying to understand the world, and using technological tools—such as AI—to assist them, this approach makes the AI the principal investigator.&lt;/p&gt;
+&lt;p&gt;At best, human researchers become tools operated by the AI model: outsourced lab hands hired to do the dirty work and check the computer’s guesses. More likely, the researchers are training their own replacement: an even-more-powerful centralized, privately held AI model.&lt;/p&gt;
+&lt;p&gt;This is the poison pill hidden in these grants. Anthropic purports to be generous in its licensing of the results from its grant funding; universities keep any intellectual property resulting from this funding. But that’s not what matters here. Within six months, Anthropic &lt;a href="https://www.anthropic.com/conjectures"&gt;expects grant recipients&lt;/a&gt; to publish not only successes, but also negative results to qualify for follow-on funding. While it’s useful for scientists to learn about each other’s failures, Anthropic is probably demanding it because they need both positive and negative signals to make Claude ever more powerful and profitable.&lt;/p&gt;
+&lt;p&gt;This grant structure financially benefits Anthropic far more than the researchers. Because now that they have &lt;a href="https://www.404media.co/times-person-of-the-year-dario-amodei-is-a-piracy-kingpin/"&gt;gobbled every book&lt;/a&gt; they can get their hands on and scraped every corner of the internet, the AI companies are after the one thing that they don’t have: tactile knowledge of the real world.&lt;/p&gt;
+&lt;p&gt;At the same time, Anthropic keeps private the models, the tens of thousands of discarded leads, and the details of the filtering process behind the 270 conjectures. Only the downstream half of the scientific method is visible to the public.&lt;/p&gt;
+&lt;p&gt;We keep hearing that AI labs need to hit the brakes: slow the rate of advancement of AI models, or even stop all AI work. That this is the stance of some at frontier AI labs, &lt;a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2"&gt;including Anthropic’s CEO&lt;/a&gt;, gives away the game. It presents AI as an all-or-nothing bargain: either agree to our terms and give us the information and power to further disempower you, or stop us and nobody benefits.&lt;/p&gt;
+&lt;p&gt;We think there’s a third option: to realize the benefits of AI-driven advances without centralizing ownership, control or power.&lt;/p&gt;
+&lt;p&gt;As the people with actual wet labs and deep expertise in biological research, university and research lab leaders should use their leverage to negotiate a better bargain.&lt;/p&gt;
+&lt;p&gt;Since public knowledge and data were used to produce the conjectures, any follow-on experiments must further public knowledge, with no private gatekeepers. This includes both biological results and any AI advances that stem from the work. Equivalent funding should go towards developing open AI models.&lt;/p&gt;
+&lt;p&gt;There should be no requirement that researchers integrate Claude models into their workflows, and ways for them to avoid lock-in if they do.&lt;/p&gt;
+&lt;p&gt;For centuries, science has advanced through exploration, data collection, experimentation, and debate—all in the public arena. A research idea not only has to withstand the scrutiny of one’s own collaborators and institution, but peer reviewers and the scientific community at large.&lt;/p&gt;
+&lt;p&gt;Fellow scientists challenge ideas, propose alternatives and scrutinize experiments and data. Sometimes this results in long-running and fierce contests over fundamental concepts. In the end, knowledge, tools, techniques and data accumulate to the public. We all benefit directly from this; it’s the source of all the breakthroughs we have seen over the last century.&lt;/p&gt;
+&lt;p&gt;It’s also the source of all the breakthroughs in AI, including these conjectures from Anthropic. Claude didn’t generate these conjectures out of thin air; they were built upon biological data and knowledge produced by humans: billions of dollars of public research funds, and decades of hard work of professors and students working for far less than what Anthropic pays its staff.&lt;/p&gt;
+&lt;p&gt;Tools have been fundamental to the advancement of science. Galileo could only make the discoveries he did by building new tools for those discoveries. Key developments in the understanding of the genetic roots of cancer &lt;a href="https://www.degruyterbrill.com/document/doi/10.4159/harvard.9780674332874/html"&gt;depended&lt;/a&gt; on new lab tools and technologies that scientists could freely share and build upon.&lt;/p&gt;
+&lt;p&gt;AI is the latest such tool, one with enormous power and potential. But a tool can cut you if you hold it wrong—or if someone else grabs the handle.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/anthropics-offer-to-fund-biology-research.html</guid>
+      <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>AI</category>
+      <category>LLM</category>
+      <pubDate>Wed, 23 Dec 2026 12:01:00 +0000</pubDate>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-23T13:13:31+00:00" source="57d54fc091d9f22a520917ed73563431" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
