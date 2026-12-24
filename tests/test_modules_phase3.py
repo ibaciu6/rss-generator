@@ -331,10 +331,13 @@ class TestRedditDisabled:
         # updates his reader subscription himself).
         sites = _sites()
         assert "reddit-scenereleases" not in sites
-        site = sites["predb-releases"]
-        assert site.enabled is True
-        assert site.json_parser == "predb"
-        assert site.feed_file == "predb-releases.xml"
+        # Split into movies/episodes 2026-12-24.
+        assert "predb-releases" not in sites
+        for name in ("predb-movies", "predb-episodes"):
+            site = sites[name]
+            assert site.enabled is True
+            assert site.json_parser == "predb"
+            assert site.feed_file == f"{name}.xml"
 
     def test_enrich_full_sweep_skips_the_stale_file(self, tmp_path):
         for name in ("blog.xml", "reddit-scenereleases.xml"):

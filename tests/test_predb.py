@@ -108,6 +108,33 @@ class TestCuratePredb:
             "Show.S01.1080p.WEB.H264-AAA",
         }
 
+    def test_kind_split_filters_before_cap(self):
+        # Movies/episodes split (2026-12-24): filter runs before
+        # dedupe/cap so each feed fills its own cap. Edge cases: an
+        # x265 TV pack in the movie section (marker wins) and a
+        # date-based special without a marker (section wins).
+        items = self._items([
+            _row("Movie.2026.1080p.WEB-DL.x264-GRP", pretime=500),
+            _row("Show.S01E01.1080p.WEB.H264-GRP", section="TV-X264",
+                 pretime=400),
+            _row("Pack.S02.2160p.WEB.H265-GRP", section="X265-HD",
+                 pretime=300),
+            _row("Special.2026.12.24.1080p.WEB.H264-GRP",
+                 section="TV-HD", pretime=200),
+        ])
+        movies = Parser.curate_predb_items(items, cap=90, kind="movie")
+        episodes = Parser.curate_predb_items(
+            items, cap=90, kind="series")
+        assert [i.title for i in movies] == [
+            "Movie.2026.1080p.WEB-DL.x264-GRP"]
+        assert {i.title for i in episodes} == {
+            "Show.S01E01.1080p.WEB.H264-GRP",
+            "Pack.S02.2160p.WEB.H265-GRP",
+            "Special.2026.12.24.1080p.WEB.H264-GRP",
+        }
+        # No kind keeps the combined behaviour.
+        assert len(Parser.curate_predb_items(items, cap=90)) == 4
+
     def test_cap_and_newest_first(self):
         rows = [
             _row(f"Movie{i}.2026.1080p.WEB-DL.x264-GRP", pretime=1000 + i)
@@ -193,17 +220,29 @@ def test_config_site_shape():
     cfg = load_config(REPO_ROOT / "config" / "sites.yaml")
     sites = {s.name: s for s in cfg.sites}
     assert "reddit-scenereleases" not in sites
-    site = sites["predb-releases"]
-    assert site.enabled and site.json_parser == "predb"
-    assert site.feed_file == "predb-releases.xml"
-    assert site.display_name == "Scene Releases"
-    assert site.source_link() == "https://predb.net/"
-    assert len(site.fallback_urls) == 2
-    assert all(urlparse(u).netloc == "api.predb.net"
-               for u in [site.url, *site.fallback_urls])
-    assert all("tag=-foreign" in u for u in [site.url, *site.fallback_urls])
-    # Omission headroom (measured 2026-12-19): ~73 curated/day and
-    # scheduled-run gaps up to ~20h, so the API window and cap must
-    # cover well over a day or items fall out unpublished.
-    assert all("limit=100" in u for u in [site.url, *site.fallback_urls])
-    assert site.max_items == 90
+    # Split 2026-12-24: movies and episodes no longer compete for
+    # one cap; both fetch all sections and filter by kind.
+    assert "predb-releases" not in sites
+    for name, feed_file, display, kind in (
+        ("predb-movies", "predb-movies.xml", "PreDB Movies", "movie"),
+        ("predb-episodes", "predb-episodes.xml", "PreDB Episodes",
+         "series"),
+    ):
+        site = sites[name]
+        assert site.enabled and site.json_parser == "predb"
+        assert site.feed_file == feed_file
+        assert site.display_name == display
+        assert site.kind == kind and site.category == "releases"
+        assert site.source_link() == "https://predb.net/"
+        assert len(site.fallback_urls) == 2
+        assert all(urlparse(u).netloc == "api.predb.net"
+                   for u in [site.url, *site.fallback_urls])
+        assert all("tag=-foreign" in u
+                   for u in [site.url, *site.fallback_urls])
+        # Omission headroom (measured 2026-12-19): ~73 curated/day
+        # combined and scheduled-run gaps up to ~20h, so the API
+        # window and cap must cover well over a day per feed or
+        # items fall out unpublished.
+        assert all("limit=100" in u
+                   for u in [site.url, *site.fallback_urls])
+        assert site.max_items == 90

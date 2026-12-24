@@ -1,7 +1,7 @@
 """Profile registry: resolved-once behaviour, pinned per site.
 
 The snapshot below was taken from the pre-Phase-2 code (the seven
-hardcoded category sets) for all 57 configured sites. Phase 2 is a
+hardcoded category sets) for all 58 configured sites. Phase 2 is a
 behaviour-identical refactor: if a row changes, either the change is
 deliberate and reviewed, or a stage will publish different feeds.
 """
@@ -60,7 +60,8 @@ SNAPSHOT = {
     'rapid7-cybersecurity-blog': ('cyber', 'article', 'Cyber', 'cyber', 'Cyber Security', 'article', 'syndicated', (), False, False, False),
     'razvanbb': ('blogs', 'article', 'Blogs', 'blogs', 'Blogs', 'article', 'article', (), False, False, False),
     'recorder': ('news', 'article', 'News', 'news', 'News', 'article', 'article', (), False, False, False),
-    'predb-releases': ('releases', 'release', 'Torrents', 'torrents', 'Torrents', 'streaming', 'article', ('air-date', 'poster', 'synopsis', 'play', 'trailer', 'magnet', 'imdb', 'tmdb', 'epguides'), True, True, True),
+    'predb-episodes': ('releases', 'series', 'Torrents', 'torrents', 'Torrents', 'streaming', 'article', ('air-date', 'poster', 'synopsis', 'play', 'trailer', 'magnet', 'imdb', 'tmdb', 'epguides'), True, True, True),
+    'predb-movies': ('releases', 'movie', 'Torrents', 'torrents', 'Torrents', 'streaming', 'article', ('air-date', 'poster', 'synopsis', 'play', 'trailer', 'magnet', 'imdb', 'tmdb', 'epguides'), True, True, True),
     'revoblog': ('blogs', 'article', 'Blogs', 'blogs', 'Blogs', 'article', 'article', (), False, False, False),
     'ridomovies-movies': ('movies', 'movie', 'Movies', 'movies', 'Movies', 'streaming', 'article', ('air-date', 'poster', 'synopsis', 'play', 'trailer', 'magnet', 'imdb', 'tmdb', 'epguides'), True, False, True),
     'schneier-on-security': ('cyber', 'article', 'Cyber', 'cyber', 'Cyber Security', 'article', 'article', (), False, False, False),

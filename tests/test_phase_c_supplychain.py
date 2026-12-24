@@ -413,4 +413,4 @@ class TestConfigValidation:
 
     def test_real_config_still_loads(self):
         config = load_config(ROOT / "config/sites.yaml")
-        assert len(config.sites) == 57
+        assert len(config.sites) == 58

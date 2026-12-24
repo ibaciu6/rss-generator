@@ -352,8 +352,8 @@ class TestRealConfig:
     def test_four_catalogs_53_enabled_feeds(self):
         config = load_config(REPO_ROOT / "config" / "sites.yaml")
         enabled = [s for s in config.sites if s.enabled]
-        assert len(config.sites) == 57
-        assert len(enabled) == 53
+        assert len(config.sites) == 58
+        assert len(enabled) == 54
         pairs = {s.name: s.backup_site for s in enabled if s.backup_site}
         assert pairs == {
             "filmehd-movies": "serialeonline-movies",
@@ -472,8 +472,8 @@ class TestOpml:
             for outline in root.iter("outline")
             if outline.get("type") == "rss"
         ]
-        assert len(urls) == 53
-        assert len(set(urls)) == 53
+        assert len(urls) == 54
+        assert len(set(urls)) == 54
         assert all(url.startswith("https://") for url in urls)
         for name in (
             "filmehd-movies", "filmehd-episodes",

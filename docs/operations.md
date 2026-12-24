@@ -97,7 +97,7 @@ feed's window should cover ~24h. Measured from the published feeds
 
 | Feed(s) | Window | Bound |
 |---|---|---|
-| predb-releases | ~33h at cap 90 | API limit 100/section; fixed 2026-12-19 |
+| predb-movies / predb-episodes | >24h each at cap 90 | API limit 100/section; split 2026-12-24 so movies/episodes stop competing for one cap |
 | hydrahd, ridomovies, filmehd (×2), serialeonline (×2) | 9–12h at cap 24 | source listing page shows 24; cap = page size, raising the cap alone adds nothing without pagination |
 | uindex movies/tv | 10–12h at cap 50 | source top-list size |
 | cinejoy-movies | ~13h (20 of cap 25) | source listing size |

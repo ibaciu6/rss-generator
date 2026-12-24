@@ -1293,7 +1293,11 @@ function itemKey(feedFile, it) { return guidKey(feedFile, it.guid || it.link || 
    file is renamed (the reader subscription itself is the user's to
    update; their marks are ours to keep). */
 const FEED_ALIASES = {
-  'reddit-scenereleases.xml': 'predb-releases.xml',
+  // Scene split (2026-12-24): one old file, two new ones -- marks
+  // migrate to the movies side; episode GUIDs there never match, so
+  // episode marks simply do not carry in the web reader.
+  'reddit-scenereleases.xml': 'predb-movies.xml',
+  'predb-releases.xml': 'predb-movies.xml',
   // Mirror failover (2026-12-20): each duplicate pair collapsed to one
   // feed; both old files migrate their marks to it. Item GUIDs also
   // changed to identity GUIDs, so existing items still reshuffle once.

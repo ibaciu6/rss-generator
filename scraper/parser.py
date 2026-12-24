@@ -807,16 +807,36 @@ class Parser:
                 break
         return rank
 
+    @staticmethod
+    def predb_is_tv(item: ParsedItem) -> bool:
+        """TV if the section is TV-* or the title carries Sxx(Eyy).
+
+        Both signals: an x265 TV pack can surface in the X265 section
+        (marker catches it) and a date-based special can lack the
+        marker (section catches it). Section rides in categories.
+        """
+        if any(c.upper().startswith("TV") for c in item.categories):
+            return True
+        flat = re.sub(r"[._\-]+", " ", item.title).lower()
+        return re.search(r"\bs\d{1,2}(?:e\d{1,3})?\b", flat) is not None
+
     @classmethod
     def curate_predb_items(
-        cls, items: list[ParsedItem], cap: int = 25
+        cls, items: list[ParsedItem], cap: int = 25,
+        kind: str | None = None,
     ) -> list[ParsedItem]:
         """Merge section results into the curated feed list.
 
+        `kind` movie/series filters to that media type BEFORE dedupe
+        and cap, so the split feeds each fill their own cap instead
+        of competing for one (2026-12-24); None/release keeps all.
         Dedupe by title+year/season keeping the best quality (newest
-        wins ties), then newest-first capped at `cap` -- the old
-        subreddit feed's ~25-item shape instead of the raw firehose.
+        wins ties), then newest-first capped at `cap`.
         """
+        if kind == "movie":
+            items = [i for i in items if not cls.predb_is_tv(i)]
+        elif kind == "series":
+            items = [i for i in items if cls.predb_is_tv(i)]
         best: dict[str, ParsedItem] = {}
         for item in items:
             key = cls._predb_dedupe_key(item.title)
