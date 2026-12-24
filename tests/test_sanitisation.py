@@ -203,6 +203,41 @@ class TestSanitiseArticleHtml:
         assert "data-src" in once  # lazy-video target is preserved
         assert sanitise_article_html(once) == once
 
+    def test_youtube_iframe_becomes_thumbnail_link(self) -> None:
+        # Error 153: the forced sandbox hides the Referer YouTube
+        # requires, so embeds publish as thumbnail links instead.
+        html = (
+            '<p>Text</p><iframe src="https://www.youtube-nocookie.com/'
+            'embed/o2Q3j9KLLuU" sandbox="allow-scripts '
+            'allow-presentation" referrerpolicy="strict-origin-when-'
+            'cross-origin" allowfullscreen="" loading="lazy" '
+            'title="YouTube video"></iframe>'
+        )
+        out = sanitise_article_html(html)
+        assert "<iframe" not in out
+        assert 'href="https://www.youtube.com/watch?v=o2Q3j9KLLuU"' in out
+        assert "https://i.ytimg.com/vi/o2Q3j9KLLuU/hqdefault.jpg" in out
+        assert sanitise_article_html(out) == out
+
+    def test_youtube_lazy_placeholder_becomes_thumbnail_link(self) -> None:
+        html = (
+            "<div data-incorporare='&lt;iframe src=&quot;https://www."
+            "youtube-nocookie.com/embed/5mDWVhI5AwA&quot;&gt;&lt;/iframe&gt;'>"
+            "<span>Incarca acest continut de pe YouTube</span></div>"
+        )
+        out = sanitise_article_html(html)
+        assert "data-incorporare" not in out
+        assert "Incarca" not in out
+        assert 'href="https://www.youtube.com/watch?v=5mDWVhI5AwA"' in out
+        assert sanitise_article_html(out) == out
+
+    def test_non_youtube_iframe_stays_sandboxed(self) -> None:
+        out = sanitise_article_html(
+            '<iframe src="https://player.vimeo.com/video/123"></iframe>'
+        )
+        assert "<iframe" in out
+        assert 'sandbox="allow-scripts allow-presentation"' in out
+
     def test_target_blank_links_gain_noopener(self) -> None:
         out = sanitise_article_html(
             '<p onclick="x()"><a href="https://e/" target="_blank">l</a></p>'

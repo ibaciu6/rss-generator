@@ -340,6 +340,42 @@ _IFRAME_REFERRER_POLICIES = frozenset(
     {"no-referrer", "strict-origin-when-cross-origin", "same-origin"}
 )
 
+# YouTube embeds become thumbnail links, never iframes: the forced
+# sandbox (no allow-same-origin) gives the frame an opaque origin, so
+# YouTube receives no usable Referer and answers Error 153 in
+# Inoreader, whose WebView may send no Referer either. A thumbnail
+# linking to the watch page works in every reader.
+_YOUTUBE_EMBED_RE = re.compile(
+    r"https://(?:www\.)?youtube(?:-nocookie)?\.com/embed/"
+    r"([A-Za-z0-9_-]{11})(?:[?&#/\"'<> ]|$)",
+    re.IGNORECASE,
+)
+_YOUTUBE_LAZY_ATTRS = ("data-incorporare", "data-embed", "data-lazy-embed")
+_YOUTUBE_TRIGGER_RE = re.compile(
+    r"youtube(?:-nocookie)?\.com/embed/[A-Za-z0-9_-]{11}"
+    r"|data-(?:incorporare|embed|lazy-embed)\s*=",
+    re.IGNORECASE,
+)
+
+
+def _youtube_video_id(value: str | None) -> str | None:
+    match = _YOUTUBE_EMBED_RE.search(_html_unescape(value or ""))
+    return match.group(1) if match else None
+
+
+def _youtube_thumbnail_link(soup: BeautifulSoup, video_id: str):
+    link = soup.new_tag(
+        "a", href=f"https://www.youtube.com/watch?v={video_id}",
+        target="_blank", rel="noopener noreferrer",
+    )
+    img = soup.new_tag(
+        "img", src=f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg",
+        alt="\u25b6 YouTube video", loading="lazy",
+    )
+    link.append(img)
+    return link
+
+
 
 def _iframe_src_allowed(value: str) -> bool:
     """Absolute https (or the about:blank placeholder) only.
@@ -1189,6 +1225,8 @@ def _needs_body_cleanup(html: str) -> bool:
         return True
     if "featured-image" in html.lower() or _LEADING_BARE_URL_SCAN_RE.search(html):
         return True
+    if _YOUTUBE_TRIGGER_RE.search(html):
+        return True
     seen: set[str] = set()
     for tag in _IMG_TAG_SCAN_RE.findall(html):
         attrs = {
@@ -1471,10 +1509,23 @@ def sanitise_article_html(html: str) -> str:
     ):
         node.extract()
 
+    youtube_changed = False
     for tag in list(soup.find_all(True)):
         if tag.parent is None:
             continue  # already decomposed with an ancestor
         name = tag.name.lower()
+        video_id = None
+        if name == "iframe":
+            video_id = _youtube_video_id(tag.get("src"))
+        else:
+            for attr in _YOUTUBE_LAZY_ATTRS:
+                if tag.get(attr):
+                    video_id = _youtube_video_id(tag.get(attr))
+                    break
+        if video_id:
+            tag.replace_with(_youtube_thumbnail_link(soup, video_id))
+            youtube_changed = True
+            continue
         if name == "noscript":
             # Mirror removal_modules: a noscript wrapping the real photo is
             # unwrapped, a text-only one (bot interstitial) is dropped.
@@ -1579,7 +1630,7 @@ def sanitise_article_html(html: str) -> str:
                 node.extract()
 
     junk_changed = _clean_body_junk(soup)
-    if not needs_sanitising and not junk_changed:
+    if not needs_sanitising and not junk_changed and not youtube_changed:
         # The broad cleanup scan fired but the cleaner kept everything
         # (a sole-image logo, punctuation inside <code>): hand back the
         # input untouched rather than a re-serialisation that would
