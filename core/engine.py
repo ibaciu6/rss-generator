@@ -487,7 +487,10 @@ class GenerationEngine:
         )
         try:
             items = await self._collect_items(
-                backup, fetcher, identity_namespace=site.name
+                backup,
+                fetcher,
+                identity_namespace=site.name,
+                previous_feed_file=site.feed_file,
             )
         except _StaleSource as stale:
             if primary_stale:
@@ -529,7 +532,10 @@ class GenerationEngine:
         previous_guids, _ = self._previous_feed_state(site)
         try:
             items = await self._collect_items(
-                backup, fetcher, identity_namespace=site.name
+                backup,
+                fetcher,
+                identity_namespace=site.name,
+                previous_feed_file=site.feed_file,
             )
         except Exception as exc:
             logger.warning(
@@ -611,6 +617,7 @@ class GenerationEngine:
         fetcher: Fetcher,
         *,
         identity_namespace: str | None = None,
+        previous_feed_file: str | None = None,
     ) -> list[ParsedItem]:
         """Extract and vet one source's items; raise on any degradation.
 
@@ -683,12 +690,21 @@ class GenerationEngine:
                 f"({newest.date().isoformat()}); threshold is "
                 f"{STALE_FEED_MAX_AGE_DAYS} days"
             )
-        if identity_namespace is None:
-            items = self._retain_previous_items(site, items)
+        items = self._retain_previous_items(
+            site,
+            items,
+            feed_file=previous_feed_file or site.feed_file,
+            identity_namespace=identity_namespace,
+        )
         return items
 
     def _retain_previous_items(
-        self, site: SiteConfig, items: list[ParsedItem]
+        self,
+        site: SiteConfig,
+        items: list[ParsedItem],
+        *,
+        feed_file: str | None = None,
+        identity_namespace: str | None = None,
     ) -> list[ParsedItem]:
         """Top a paged feed up to its cap from the previous publish.
 
@@ -708,11 +724,15 @@ class GenerationEngine:
         after the fresh listing passed the min-items and staleness
         checks, so retention can never mask a stub or a dead source,
         and only below cap, so a site whose pagination works
-        (fsonline at 72) is untouched.
+        (fsonline at 72) is untouched. Mirror feeds retain too:
+        ``feed_file`` is the primary's published feed (the backup's
+        own file is never published) and duplicates are matched by
+        identity GUID as well as link, since the same item's link
+        differs by host.
         """
         if site.pages <= 1 or not site.max_items or len(items) >= site.max_items:
             return items
-        rss_path = self._feeds_dir / site.feed_file
+        rss_path = self._feeds_dir / (feed_file or site.feed_file)
         try:
             root = ET.parse(rss_path).getroot()
         except (OSError, ET.ParseError):
@@ -733,6 +753,22 @@ class GenerationEngine:
                 continue
             if link in seen_links or (guid and guid in seen_guids):
                 continue
+            identity = None
+            if identity_namespace:
+                # Mirror feeds: the same item's link differs by host,
+                # so dedupe retained items by identity too (a legacy
+                # link GUID in the previous publish must not resurrect
+                # a duplicate of a fresh item). Keep the published
+                # GUID when there is one; only fill a missing one.
+                identity = identity_guid(
+                    namespace=identity_namespace,
+                    kind=site.resolved_kind,
+                    title=title,
+                    link=link,
+                )
+                if identity in seen_guids:
+                    continue
+                guid = guid or identity
             body = (
                 element.findtext(
                     "{http://purl.org/rss/1.0/modules/content/}encoded"
@@ -774,6 +810,8 @@ class GenerationEngine:
             seen_links.add(link)
             if guid:
                 seen_guids.add(guid)
+            if identity:
+                seen_guids.add(identity)
         if retained:
             logger.info(
                 "site.retained_previous",

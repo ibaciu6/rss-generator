@@ -534,6 +534,8 @@ def test_high_volume_streaming_windows_cover_publish_gaps() -> None:
         "hydrahd-movies",
         "seriale-online-episodes",
         "seriale-online-movies",
+        "filmehd-movies",
+        "serialeonline-movies",
     ):
         site = by_name[name]
         assert site.pages >= 3, name
