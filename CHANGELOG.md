@@ -10,6 +10,20 @@
   `alt` labels unchanged. Existing items restyle in place on the
   next publish; GUIDs unchanged.
 
+# [2026-12-24] - Feed items wrap and autosize on phone screens
+
+- **Scene-release titles no longer force horizontal scrolling in
+  Inoreader.** A dotted release name is one long token with no legal
+  line-break point, so the title ran off the right edge and the whole
+  item panned sideways. Long dotted tokens now carry an invisible
+  zero-width space after each dot (title and poster alt; GUIDs
+  unchanged, idempotent), existing items convert on the next publish.
+  Posters are responsive: `width:min(260px,100%);max-width:100%`
+  (was a fixed 300px with no max-width), so they cap at 260px and can
+  never overflow a narrower reader; article featured images get
+  `max-width:min(300px,100%)`. Generated meta/air-date paragraphs
+  carry `overflow-wrap:anywhere`.
+
 # [2026-12-24] - Scene Releases split into PreDB Movies / PreDB Episodes
 
 - **Movies and episodes no longer compete for one cap.** The combined

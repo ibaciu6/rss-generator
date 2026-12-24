@@ -260,7 +260,7 @@ def test_the_air_date_is_built_from_pubdate_when_missing() -> None:
         ("air-date", "poster"),
         pub_date="Fri, 13 Nov 2026 00:00:00 +0000",
     )
-    assert out.startswith('<p id="feed-day">')
+    assert out.startswith('<p id="feed-day"')
     assert "2026-11-13" in out
     assert out.index("feed-day") < out.index("<img")
 

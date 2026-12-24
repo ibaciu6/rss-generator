@@ -82,7 +82,7 @@ def test_generate_rss_source_url_overrides_the_channel_link(tmp_path: Path) -> N
 
 
 def test_generate_rss_enforces_poster_img_bounds_and_tmdb_size(tmp_path: Path) -> None:
-    """Poster images get a fixed 300px width and capped height; TMDB paths are downscaled to w342."""
+    """Poster images get a responsive 260px-capped width and capped height; TMDB paths are downscaled to w342."""
     desc = (
         '<img src="https://image.tmdb.org/t/p/w780/foo.jpg" width="800" height="1200" '
         'style="max-width:999px;">'
@@ -107,10 +107,10 @@ def test_generate_rss_enforces_poster_img_bounds_and_tmdb_size(tmp_path: Path) -
     assert "w342/foo.jpg" in item_desc
     assert "w780" not in item_desc
     # Fixed rendered width: both inline CSS and HTML attr so readers that strip
-    # styles still render every poster at 300px wide.
-    assert "width:300px" in item_desc
-    assert 'width="300"' in item_desc
-    assert "max-height:450px" in item_desc
+    # styles still render every poster at 260px wide.
+    assert "width:min(260px,100%)" in item_desc
+    assert 'width="260"' in item_desc
+    assert "max-height:390px" in item_desc
     assert "height:auto" in item_desc
     # Source dimensions must not leak through.
     assert 'width="800"' not in item_desc
@@ -139,7 +139,7 @@ def test_generate_rss_profile_poster_width_posts_smaller_posters(tmp_path: Path)
         poster_width=150,
     )
     item_desc = out.read_text(encoding="utf-8")
-    assert "width:150px" in item_desc
+    assert "width:min(150px,100%)" in item_desc
     assert 'width="150"' in item_desc
     assert "max-height:225px" in item_desc
     assert "width:300px" not in item_desc
@@ -239,3 +239,42 @@ def test_generate_rss_strips_xml_illegal_chars_and_event_handlers(
     desc = root.findtext("channel/item/description") or ""
     assert "body text" in desc
     assert "onclick" not in desc
+
+
+def test_wrap_dotted_title_gives_phone_readers_break_points() -> None:
+    from core.feed import wrap_dotted_title
+
+    title = "Untold.Chess.Mates.2026.DV.2160p.WEB.h265-EDITH"
+    wrapped = wrap_dotted_title(title)
+    assert wrapped.replace("\u200b", "") == title
+    assert "Untold.\u200bChess.\u200bMates." in wrapped
+    assert wrap_dotted_title(wrapped) == wrapped  # idempotent
+    # Ordinary titles and short dotted tokens are untouched.
+    assert wrap_dotted_title("A normal title. With sentences.") == (
+        "A normal title. With sentences."
+    )
+    assert wrap_dotted_title("example.com news") == "example.com news"
+
+
+def test_finalise_item_wraps_dotted_title_alt_and_generated_paragraphs() -> None:
+    from core.feed import finalise_item
+
+    item = ET.fromstring(
+        "<item><title>Untold.Chess.Mates.2026.DV.2160p.WEB.h265-EDITH</title>"
+        "<link>https://example.com/1</link><guid>predb:abc</guid>"
+        "<description>&lt;p id=\"feed-day\"&gt;&lt;strong&gt;Air date:&lt;/strong&gt; "
+        "2026-04-07&lt;/p&gt;"
+        "&lt;img src=\"https://image.tmdb.org/t/p/w342/x.jpg\" "
+        "alt=\"Untold.Chess.Mates.2026.DV.2160p.WEB.h265-EDITH poster\"&gt;"
+        "&lt;p class=\"feed-meta\"&gt;★ 7.7 · 2026&lt;/p&gt;"
+        "&lt;p&gt;Synopsis text here.&lt;/p&gt;</description></item>"
+    )
+    assert finalise_item(item)
+    assert "Untold.\u200bChess." in (item.findtext("title") or "")
+    assert item.findtext("guid") == "predb:abc"  # GUID untouched
+    body = item.findtext(
+        "{http://purl.org/rss/1.0/modules/content/}encoded"
+    ) or ""
+    assert 'alt="Untold.\u200bChess.' in body
+    assert body.count("overflow-wrap:anywhere") == 2
+    assert not finalise_item(item)  # idempotent

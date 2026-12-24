@@ -14,6 +14,7 @@ from urllib.parse import unquote
 
 from core.config import load_config, resolve_feed_files
 from core.feed import (
+    POSTER_IMG_WIDTH,
     downscale_image_src,
     feed_xml_error,
     finalise_item,
@@ -156,7 +157,7 @@ def fix_poster_style(desc: str, feed_name: str = "") -> str:
     """
     poster_feed = _is_poster_feed(feed_name)
     profile = FEED_PROFILES.get(feed_name)
-    width = profile.poster_width if profile is not None else 300
+    width = profile.poster_width if profile is not None else POSTER_IMG_WIDTH
     if poster_feed:
         poster_style = f'style="{poster_style_for(width)}" width="{width}" loading="lazy"'
     else:

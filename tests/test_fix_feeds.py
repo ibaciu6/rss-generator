@@ -96,9 +96,9 @@ def test_fix_poster_style_applies_pinned_size() -> None:
     desc = '<img src="https://image.tmdb.org/t/p/w780/p.jpg" width="800" style="max-width:999px;">'
     out = fix_poster_style(desc)
     assert 'src="https://image.tmdb.org/t/p/w342/p.jpg"' in out
-    assert "width:300px" in out
-    assert "max-height:450px" in out
-    assert 'width="300"' in out
+    assert "width:min(260px,100%)" in out
+    assert "max-height:390px" in out
+    assert 'width="260"' in out
     assert 'loading="lazy"' in out
     assert 'width="800"' not in out
     assert "max-width:999px" not in out
@@ -116,7 +116,7 @@ def test_fix_poster_style_uses_the_profile_width(monkeypatch) -> None:
     out = fix_poster_style(
         '<img src="https://image.tmdb.org/t/p/w780/p.jpg">', "small-feed.xml"
     )
-    assert "width:150px" in out
+    assert "width:min(150px,100%)" in out
     assert "max-height:225px" in out
     assert 'width="150"' in out
     assert "w185/p.jpg" in out
@@ -133,8 +133,8 @@ def test_fix_description_html_strips_and_resizes() -> None:
     out = fix_description_html(desc, "uindex-movies.xml")
     assert "Seeds" not in out
     assert "Leechers" not in out
-    assert "width:300px" in out
-    assert 'width="300"' in out
+    assert "width:min(260px,100%)" in out
+    assert 'width="260"' in out
 
 
 def test_trailing_link_separator_is_removed() -> None:
@@ -466,9 +466,9 @@ class TestArticleImagesAreNotPosterSized:
 
     def test_a_poster_feed_is_still_pinned(self):
         out = fix_poster_style('<img src="https://image.tmdb.org/t/p/w780/p.jpg">', self.POSTER)
-        assert "width:300px" in out
-        assert 'width="300"' in out
-        assert "max-width:100%" not in out
+        assert "width:min(260px,100%)" in out
+        assert 'width="260"' in out
+        assert "max-width:100%" in out
 
     def test_an_article_keeps_the_width_the_site_chose(self):
         out = fix_poster_style(
@@ -494,7 +494,7 @@ class TestArticleImagesAreNotPosterSized:
         """A site added today is more likely a poster feed than not, and a
         surprise in either direction is worse than the status quo."""
         out = fix_poster_style('<img src="https://cdn.example.com/a.png">')
-        assert "width:300px" in out
+        assert "width:min(260px,100%)" in out
 
 
 class TestDuplicateDescription:
@@ -577,7 +577,7 @@ class TestDuplicateDescription:
         text = ff.ET.parse(feeds_dir / "reddit.xml").getroot().findtext(
             "channel/item/{http://purl.org/rss/1.0/modules/content/}encoded"
         )
-        assert 'width="300"' in text
+        assert 'width="260"' in text
         assert "second-longer" in text
 
     def test_single_description_is_untouched(self, tmp_path, monkeypatch):
@@ -894,7 +894,7 @@ class TestMagnetLinkThroughTheFullPass:
         assert text.count('href="magnet:') == 1
         assert text.index("<img") < text.index("magnet:") < text.index("New episode")
         # The poster keeps the pinned poster-feed width the stage above set.
-        assert 'width="300"' in text
+        assert 'width="260"' in text
         # Two layers of escaping, one URI: XML escaped the fragment on write and
         # the fragment carries the URI's `&` as `&amp;`. An RSS client decodes
         # both and hands the client the magnet it was given.
@@ -961,7 +961,7 @@ class TestAirDatePlacement:
         )
         out = fix_description_html(TVMAZE_DESC_WITH_TRAILING_DATE, "tvmaze-followed-ical.xml")
 
-        assert out.startswith('<p id="feed-day">')
+        assert out.startswith('<p id="feed-day"')
         assert out.index("feed-day") < out.index("<img")
         assert out.count("feed-day") == 1
         # The stray episode name is removed while the generated body/link order remains.
@@ -1004,7 +1004,7 @@ class TestAirDatePlacement:
             "tvmaze-followed-ical.xml",
             "Fri, 13 Nov 2026 00:00:00 +0000",
         )
-        assert out.startswith('<p id="feed-day">')
+        assert out.startswith('<p id="feed-day"')
         assert "2026-11-13" in out
         assert "Fallen" not in out
         assert "Actual episode synopsis." in out
