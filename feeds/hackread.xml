@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 23:04:27 +0000</lastBuildDate>
-    <pubDate>Wed, 23 Dec 2026 23:04:27 +0000</pubDate>
+    <lastBuildDate>Thu, 24 Dec 2026 03:23:35 +0000</lastBuildDate>
+    <pubDate>Thu, 24 Dec 2026 03:23:35 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Apple Approved Fake Meta Muse Apps That Could Steal Facebook Sessions</title>
@@ -477,7 +477,7 @@
       <title>Node.js RCE Exploit Found Just Three Days After Flaw Disclosure</title>
       <link>https://hackread.com/node-js-rce-exploit-found-after-flaw-disclosure/</link>
       <description>A Python attack script identified by ReversingLabs can use a newly disclosed Node.js vulnerability to target applications running user-supplied JavaScript. More importantly, it builds the malicious JSON input inside the target application, bypassing request-size and JSON-depth limits that stop publicly available…</description>
-      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/node-js-rce-exploit-found-after-flaw-disclosure.jpg" alt="Node.js RCE Exploit Found Just Three Days After Flaw Disclosure poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="Node.js RCE Exploit Found Just Three Days After Flaw Disclosure poster" src="https://hackread.com/wp-content/uploads/2026/12/node-js-rce-exploit-found-after-flaw-disclosure.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;A Python attack script identified by ReversingLabs can use a newly disclosed Node.js vulnerability to target applications running user-supplied JavaScript. More importantly, it builds the malicious JSON input inside the target application, bypassing request-size and JSON-depth limits that stop publicly available proof-of-concept (PoC) exploits.&lt;/p&gt;
 &lt;p&gt;ReversingLabs identified the script on December 20. Just three days after &lt;a href="https://hackread.com/clickfix-attack-node-js-malware-tor-steal-crypto/" rel="noopener noreferrer" target="_blank"&gt;Node.js&lt;/a&gt; disclosed the flaw, tracked as &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-143945" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-143945&lt;/a&gt;. This memory-corruption vulnerability affects the V8 JavaScript engine in Node.js 26.0.0 to 26.15.0 and 27.0.0 pre-releases up to alpha0.3.0, whereas Node.js 22 and 24 aren’t affected. The project released a fix in version 26.15.1 for Node.js 26.&lt;/p&gt;
 &lt;h3 id="what-the-python-script-does"&gt;&lt;strong&gt;What the Python Script Does?&lt;/strong&gt;&lt;/h3&gt;
@@ -498,6 +498,6 @@
       <category>Cyber Attack</category>
       <category>Cybersecurity</category>
       <pubDate>Wed, 23 Dec 2026 17:53:00 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2026-12-23T23:14:49+00:00" source="1b3a886434364e59e1c7ff507af15e24" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/node-js-rce-exploit-found-after-flaw-disclosure.jpg" /></item>
+    <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/node-js-rce-exploit-found-after-flaw-disclosure.jpg" /><dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2026-12-23T23:14:49+00:00" source="1b3a886434364e59e1c7ff507af15e24" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
