@@ -1,3 +1,19 @@
+# [2026-12-24] - Repeated boilerplate stripped across six feeds
+
+- **Donation cards, related-article cards and product/book/affiliate
+  promos no longer repeat in every item.** pressone's donation
+  blockquote (10/10 items) and classless related-article cards,
+  snoop's donation aside (7/10, `donation-cta` now wired there),
+  hackingpassion's Hacking Book promo (5/10, Sources list kept),
+  malwarebytes' Scam Guard / Personal Data Remover / SCAN NOW tails,
+  and digital-citizen's "Vezi prețul: Cumpără" affiliate block
+  (13/20, new `affiliate-price` module) are removed by whole-block
+  anchored patterns; gabriel-ursan editions also lose the repeated
+  "Nu e sfat de investiții" disclaimer (93 copies) and the
+  "Ne vedem mâine…" sign-off. Verified against the published feeds:
+  every marker count goes to zero, idempotent, GUIDs unchanged;
+  existing items clean in place on the next publish.
+
 # [2026-12-24] - Gabriel Ursan closing boilerplate stripped
 
 - **The "Cafeaua cu știri" newsletter pitch and AI disclaimer no

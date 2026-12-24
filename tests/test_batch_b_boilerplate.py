@@ -423,3 +423,123 @@ def test_gabriel_tail_phrases_in_mid_article_prose_kept():
         + PROSE + PROSE
     )
     assert "formularul de mai jos" in _text(_apply(html, "boilerplate"))
+
+
+# ---- repeated boilerplate sweep (2026-12-24 audit) -------------------------
+
+
+def test_pressone_donation_blockquote_and_related_cards():
+    card = (
+        "<div><div><a href='https://pressone.ro/alt-articol'>"
+        "<h3>Alt articol recomandat cititorilor</h3></a>"
+        "<p>Un rezumat suficient de lung al articolului recomandat, "
+        "scris ca să umple cardul de recomandare din mijlocul textului.</p>"
+        "</div></div>"
+    )
+    html = PROSE + card + (
+        "<div><blockquote><p>Avem nevoie de ajutorul tău. Dacă aceste "
+        "articole te ajută, cu o sumă mică pe lună ne poți ajuta și tu "
+        "pe noi. <a href='https://pressone.ro/sustine'>Poți face "
+        "diferența chiar acum cu un singur click! Îți mulțumim!</a>"
+        "</p></blockquote></div>"
+    ) + PROSE
+    out = _apply(html, "donation-cta", "related-posts")
+    assert "Avem nevoie de ajutorul" not in _text(out)
+    assert "Alt articol recomandat" not in _text(out)
+    assert "third paragraph" in _text(out)
+    # A linked heading over a short note is a section, not a card.
+    section = PROSE + (
+        "<div><a href='https://pressone.ro/x'><h3>Secțiune</h3></a>"
+        "<p>Notă scurtă.</p></div>"
+    )
+    assert "Secțiune" in _text(_apply(section, "related-posts"))
+
+
+def test_snoop_donation_aside():
+    html = PROSE + (
+        "<aside><div>Susține Snoop</div><div>Nu avem patroni și nu "
+        "primim bani de la partide! Dacă ai o companie, poți direcționa "
+        "până la 20% din impozitul pe profit către Snoop.</div>"
+        "<a href='https://snoop.ro/sustine'>REDIRECȚIONEAZĂ</a></aside>"
+    ) + PROSE
+    out = _text(_apply(html, "donation-cta"))
+    assert "Susține Snoop" not in out
+    assert "third paragraph" in out
+
+
+def test_hacking_book_promo_keeps_sources():
+    html = PROSE + PROSE + (
+        "<p>What happens after you press Enter? The Hacking Book shows "
+        "you what happens after you press Enter.</p>"
+        "<p>“A textbook for newbies and a reference for vets.” "
+        "Loyd Blankenship</p>"
+        "<p>Order the paperback here (paid link): "
+        "→ https://link.amazon/B0eAVADTC</p>"
+        "<p><em>Sources:</em></p><p>Vendor advisory</p>"
+    )
+    out = _text(_apply(html, "course-promo"))
+    assert "Hacking Book" not in out
+    assert "link.amazon" not in out
+    assert "Sources:" in out
+    assert "Vendor advisory" in out
+
+
+def test_malwarebytes_promo_variants():
+    for tail in (
+        "<hr/><p><strong>Scammers know more about you than you "
+        "think.</strong></p><p>Malwarebytes Mobile Security protects "
+        "you from phishing and scam texts.</p>",
+        "<hr/><p><strong>Your name, address, and phone number may "
+        "already be for sale.</strong></p><p>Malwarebytes Personal "
+        "Data Remover finds them and gets your information removed."
+        "</p><div><p><a href='https://malwarebytes.com/x'>"
+        "SCAN NOW</a></p></div>",
+    ):
+        out = _apply(PROSE + tail, "product-promo")
+        assert "Scammers know" not in _text(out)
+        assert "SCAN NOW" not in _text(out)
+        assert "third paragraph" in _text(out)
+
+
+def test_digital_citizen_affiliate_price_block():
+    html = PROSE + (
+        "<div><div><div><span>Vezi prețul:</span></div>"
+        "<div><a aria-label='Cumpără de la eMAG' "
+        "href='https://l.profitshare.ro/l/1'><span>Cumpără</span></a>"
+        "</div><div><a aria-label='Cumpără de la Garmin' "
+        "href='https://www.dpbolvw.net/click-1'><span>Cumpără</span>"
+        "</a></div></div></div>"
+    ) + PROSE
+    out = _text(_apply(html, "affiliate-price"))
+    assert "Vezi prețul" not in out
+    assert "third paragraph" in out
+    # A price mentioned in prose stays.
+    prose = PROSE + "<p>Vezi prețul: este mai mic decât anul trecut, "\
+        "spune producătorul în comunicatul oficial de presă.</p>"
+    assert "Vezi prețul" in _text(_apply(prose, "affiliate-price"))
+
+
+def test_gabriel_investment_disclaimer_and_signoff():
+    html = (
+        PROSE
+        + "<p><em>Nu e sfat de investiții. Aici doar povestim ce s-a "
+          "întâmplat; decizia o iei tu, cu capul tău.</em></p>"
+        + PROSE
+        + "<p>Cam asta a fost cafeaua de azi, cu știri bune și rele. "
+          "Ne vedem mâine cu o ediție nouă.</p>"
+    )
+    out = _text(_apply(html, "boilerplate"))
+    assert "Nu e sfat de investiții" not in out
+    assert "Ne vedem mâine" not in out
+    assert "Cam asta a fost cafeaua de azi" in out
+
+
+def test_boilerplate_sweep_wiring():
+    import yaml
+
+    with open("config/sites.yaml") as fh:
+        sites = yaml.safe_load(fh)["sites"]
+    assert "related-posts" in sites["pressone"]["removals"]
+    assert "donation-cta" in sites["pressone"]["removals"]
+    assert "donation-cta" in sites["snoop"]["removals"]
+    assert "affiliate-price" in sites["digital-citizen"]["removals"]

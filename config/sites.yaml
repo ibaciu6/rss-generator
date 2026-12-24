@@ -909,6 +909,7 @@ sites:
     - blank-embeds
     - boilerplate
     - byline-head
+    - affiliate-price
   torrentfreak:
     display_name: TorrentFreak
     # Origin first (Phase D): GUID == link and origin links match the
@@ -1001,6 +1002,7 @@ sites:
     - page-shell
     - subscribe-forms
     - donation-cta
+    - related-posts
     - site-footer
     - gnews-banner
     - social-share
@@ -1050,6 +1052,7 @@ sites:
     # but `gnews-banner` matches the "Adaugă-ne ca sursă" text and takes the
     # whole wrapper, both buttons included.
     - gnews-banner
+    - donation-cta
   vedem-just:
     display_name: Vedem Just
     url: https://vedemjust.ro/feed/

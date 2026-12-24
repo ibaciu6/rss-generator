@@ -45,6 +45,7 @@ Module catalogue (from the 40-site / 555-article scan):
   newsletter-tail  newsletter signup card tail (buletin-de-bucuresti)
   text-paragraphs  plain-text wall -> paragraphs, trailing ® dropped
                    (the-register)
+  affiliate-price  "Vezi prețul: Cumpără" affiliate block (digital-citizen)
 """
 from __future__ import annotations
 
@@ -347,6 +348,30 @@ def _remove_related(soup: BeautifulSoup) -> int:
                 and len(_norm_block_text(el)) <= 900:
             el.decompose()
             n += 1
+    # pressone's classless related cards, mid-article: a div holding
+    # exactly a headline link (a > h3) plus an excerpt paragraph, the
+    # whole card linking to another article on the same site. The
+    # exact shape + size cap is what separates it from a prose section
+    # that happens to carry a linked heading.
+    for div in list(soup.find_all("div")):
+        if div.parent is None:
+            continue
+        children = [c for c in div.find_all(recursive=False)
+                    if getattr(c, "name", None)]
+        if len(children) != 2:
+            continue
+        anchor, excerpt = children
+        if anchor.name != "a" or excerpt.name != "p":
+            continue
+        href = anchor.get("href") or ""
+        if not href.startswith(("http://", "https://")):
+            continue
+        if anchor.find("h3") is None or len(_norm_block_text(div)) > 650:
+            continue
+        if len(_norm_block_text(excerpt)) < 80:
+            continue
+        div.decompose()
+        n += 1
     hosts = []
     for el in soup.find_all(string=_RELATED_TEXT):
         host = _block_parent(el, ("div", "section", "aside"))
@@ -355,7 +380,7 @@ def _remove_related(soup: BeautifulSoup) -> int:
     for host in hosts:
         host.decompose()
         n += 1
-    return n
+    return n + (_prune_empty_wrappers(soup) if n else 0)
 
 
 @module("social-share")
@@ -1065,6 +1090,24 @@ def _remove_donation_cta(soup: BeautifulSoup) -> int:
         for el in _outermost(soup.select(sel)):
             el.decompose()
             n += 1
+    # pressone's donation blockquote and snoop's donation aside are
+    # whole blocks whose exact opening pitch names them; the prose
+    # guard above would refuse to climb out of the blockquote, so
+    # match the block itself, size-capped and requiring a link.
+    for el in list(soup.find_all(("blockquote", "aside", "div"))):
+        if el.parent is None:
+            continue
+        text = _norm_block_text(el)
+        if len(text) > 700 or el.find("a") is None:
+            continue
+        if text.startswith(
+            "Avem nevoie de ajutorul tău. Dacă aceste articole te ajută"
+        ) or (
+            text.startswith("Susține Snoop")
+            and "Nu avem patroni și nu primim bani de la partide" in text
+        ):
+            el.decompose()
+            n += 1
     hosts = []
     for el in soup.find_all(string=_DONATION_TEXT):
         host = _block_parent(el, ("div", "section", "aside"))
@@ -1320,6 +1363,16 @@ _GABRIEL_AI_TAIL_RE = re.compile(
     r"baza video-ului\.?$",
     re.IGNORECASE,
 )
+_GABRIEL_INVESTMENT_RE = re.compile(
+    r"^Nu e sfat de investiții\. Aici doar povestim ce s-a întâmplat; "
+    r"decizia o iei tu, cu capul tău\.?$",
+    re.IGNORECASE,
+)
+_GABRIEL_SIGNOFF_RE = re.compile(
+    r"\bNe vedem mâine,? (?:cu o (?:ediție nouă|cafea nouă|nouă ediție)"
+    r"|la o nouă cafea cu știri)\b",
+    re.IGNORECASE,
+)
 # "CITEȘTE ȘI: <headline link>" related-link paragraphs (buletin, mid-
 # article as well as tail). The link-dominance check in the module is
 # what tells this apart from prose starting "Citește și ..." -- APADOR-
@@ -1386,6 +1439,17 @@ def _remove_boilerplate(soup: BeautifulSoup) -> int:
         text = _norm_block_text(block)
         if index < 3 and (_HEAD_DATE_RE.match(text) or _HEAD_CAPTION_RE.match(text)):
             drop.append(block)
+            continue
+        if _GABRIEL_INVESTMENT_RE.match(text):
+            # Exact whole block, repeated after every crypto story
+            # (93 copies across 31 editions), mid-article included.
+            drop.append(block)
+            continue
+        if in_tail(index, 8) and _GABRIEL_SIGNOFF_RE.search(text):
+            if _GABRIEL_SIGNOFF_RE.match(text):
+                drop.append(block)
+            elif _cut_block_at(block, _GABRIEL_SIGNOFF_RE):
+                drop.append(None)
             continue
         if _READ_ALSO_RE.match(text) and len(text) <= 320 and _link_dominant(
             block, text, prefix_len=len("CITEȘTE ȘI")
@@ -1619,7 +1683,11 @@ def _climb_promo_container(block, max_text: int):
 
 _COURSE_PROMO_RE = re.compile(
     r"Ethical Hacking Complete Course|Join my complete ethical hacking course"
-    r"|^Hacking is not a hobby but a way of life\.?$",
+    r"|^Hacking is not a hobby but a way of life\.?$"
+    r"|What happens after you press Enter\? The Hacking Book"
+    r"|A textbook for newbies and a reference for vets"
+    r"|Order the paperback here \(paid link\)"
+    r"|link\.amazon/B0eAVADTC",
     re.IGNORECASE,
 )
 
@@ -1641,6 +1709,11 @@ def _remove_course_promo(soup: BeautifulSoup) -> int:
                 and block.parent is not None:
             block.decompose()
             n += 1
+    if n:
+        for el in list(soup.find_all(("ul", "ol"))):
+            if not _norm_block_text(el) and el.parent is not None:
+                el.decompose()
+        n += _prune_empty_wrappers(soup)
     return n
 
 
@@ -1649,7 +1722,14 @@ _PRODUCT_PROMO_RE = re.compile(
     r"|incognito window can only do so much"
     r"|Scam Guard helps you|Available with Malwarebytes Premium"
     r"|got their eye on your personal information"
-    r"|Stop threats before they can do any harm",
+    r"|Stop threats before they can do any harm"
+    r"|Scammers know more about you than you think"
+    r"|Malwarebytes Mobile Security protects you"
+    r"|Your name, address, and phone number may already"
+    r"|Malwarebytes Personal Data Remover finds them"
+    r"|What do cybercriminals know about you"
+    r"|free Digital Footprint scan"
+    r"|^SCAN NOW$",
     re.IGNORECASE,
 )
 
@@ -1733,6 +1813,51 @@ def _remove_newsletter_tail(soup: BeautifulSoup) -> int:
             n += 1
     if n:
         n += _drop_edge_hrs(soup)
+        n += _prune_empty_wrappers(soup)
+    return n
+
+
+_AFFILIATE_HREF_RE = re.compile(
+    r"profitshare\.ro|2performant\.com|dpbolvw\.net|tradedoubler\.com", re.IGNORECASE
+)
+
+
+@module("affiliate-price")
+def _remove_affiliate_price(soup: BeautifulSoup) -> int:
+    """Affiliate "Vezi prețul: Cumpără / Cumpără" block (digital-citizen).
+
+    Mid-review price buttons linking through affiliate networks. The
+    outermost div whose whole text is the label plus buy buttons and
+    whose links are affiliate links goes; a prose paragraph quoting
+    a price carries neither shape.
+    """
+    n = 0
+    for div in list(soup.find_all("div")):
+        if div.parent is None:
+            continue
+        text = _norm_block_text(div)
+        if not text.startswith("Vezi prețul:") or len(text) > 120:
+            continue
+        anchors = div.find_all("a")
+        if not anchors or not all(
+            _norm_block_text(a) == "Cumpără"
+            and str(a.get("aria-label", "")).startswith("Cumpără de la")
+            for a in anchors
+        ):
+            continue
+        if not any(
+            _AFFILIATE_HREF_RE.search(a.get("href") or "") for a in anchors
+        ) and len(anchors) < 2:
+            continue
+        # Only the outermost such div: a parent with the same text
+        # would be removed instead on its own pass.
+        parent = div.parent
+        if getattr(parent, "name", None) == "div" and \
+                _norm_block_text(parent) == text:
+            continue
+        div.decompose()
+        n += 1
+    if n:
         n += _prune_empty_wrappers(soup)
     return n
 
