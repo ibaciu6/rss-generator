@@ -13,12 +13,16 @@ PLAY_PNG = (
     '<a href="https://ibaciu6.github.io/rss-generator/player/?tmdb=1" '
     'target="_blank" rel="noopener noreferrer">'
     '<img src="https://ibaciu6.github.io/rss-generator/feeds/buttons/play.png" '
-    'alt="▶ Play" width="178" height="64" '
-    'style="border:0;vertical-align:middle;margin:4px 8px 4px 0;"></a>'
+    'alt="▶ Play" width="180" height="64" '
+    'style="width:180px;height:64px;border:0;vertical-align:middle;'
+    'margin:4px 8px 4px 0;"></a>'
 )
 
 
-def test_button_assets_are_real_pngs_at_2x_display_size(tmp_path) -> None:
+def test_button_assets_are_real_pngs_at_1x_display_size(tmp_path) -> None:
+    # 1x, not 2x: Inoreader's Android app ignores width/height attributes
+    # and renders at intrinsic size (2026-12-24), so intrinsic must equal
+    # display size or the buttons render huge/full-width there.
     paths = write_button_assets(tmp_path)
     assert set(paths) == set(BUTTON_SPECS)
     for name, (_label, width, height) in BUTTON_SPECS.items():
@@ -26,8 +30,20 @@ def test_button_assets_are_real_pngs_at_2x_display_size(tmp_path) -> None:
         assert data == button_png(name)
         assert data.startswith(b"\x89PNG\r\n\x1a\n")
         # IHDR width/height are the first two big-endian ints after the tag.
-        assert abs(int.from_bytes(data[16:20], "big") - width * 2) <= 1
-        assert abs(int.from_bytes(data[20:24], "big") - height * 2) <= 1
+        assert int.from_bytes(data[16:20], "big") == width
+        assert int.from_bytes(data[20:24], "big") == height
+
+
+def test_button_anchor_carries_inline_style_size() -> None:
+    # Second guard for readers that honour style but not attributes.
+    legacy = (
+        f"{POSTER}"
+        '<a href="https://ibaciu6.github.io/rss-generator/player/?tmdb=1">'
+        "<b>▶ Play</b></a>Body"
+    )
+    out = compose_description(legacy, ("poster", "play"))
+    assert 'style="width:180px;height:64px;' in out
+    assert compose_description(out, ("poster", "play")) == out
 
 
 def test_legacy_table_buttons_convert_to_png_and_settle() -> None:
@@ -87,7 +103,7 @@ def test_finalise_wraps_the_poster_not_the_button() -> None:
 def test_poster_style_never_resizes_buttons() -> None:
     desc = f"{POSTER}<br>{PLAY_PNG}"
     out = fix_poster_style(desc, "fsonline-movies.xml")
-    assert 'alt="▶ Play" width="178" height="64"' in out
+    assert 'alt="▶ Play" width="180" height="64"' in out
     assert fix_poster_style(out, "fsonline-movies.xml") == out
 
 

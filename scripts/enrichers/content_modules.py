@@ -306,7 +306,8 @@ def png_button_anchor(anchor: str, module: str) -> str:
         f"{open_tag}"
         f'<img src="{BUTTON_BASE_URL}{module}.png" alt="{label}" '
         f'width="{width}" height="{height}" '
-        f'style="border:0;vertical-align:middle;margin:4px 8px 4px 0;">'
+        f'style="width:{width}px;height:{height}px;border:0;'
+        f'vertical-align:middle;margin:4px 8px 4px 0;">'
         f"</a>"
     )
 

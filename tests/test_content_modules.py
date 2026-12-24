@@ -196,7 +196,7 @@ def test_the_layout_is_date_poster_buttons_then_body() -> None:
     assert "buttons/play.png" in out and 'alt="▶ Play"' in out
     assert "buttons/trailer.png" in out and 'alt="Trailer"' in out
     assert '<p class="feed-links"' in out
-    assert 'width="178"' in out  # large primary button
+    assert 'width="180"' in out  # large primary button
     assert compose_description(out, ("air-date", "poster", "play", "trailer")) == out
 
 
@@ -223,8 +223,8 @@ def test_the_full_registry_order_is_play_trailer_then_secondary_buttons() -> Non
     assert positions[-1] < out.index("Body")
     for name in ("play", "trailer", "magnet", "imdb", "tmdb", "epguides"):
         assert f"buttons/{name}.png" in out
-    assert 'width="178"' in out  # large Play
-    assert 'width="118"' in out  # smaller IMDb
+    assert 'width="180"' in out  # large Play
+    assert 'width="112"' in out  # smaller IMDb
     assert compose_description(out, modules) == out
 
 
