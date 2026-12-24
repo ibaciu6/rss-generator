@@ -8,115 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 05:55:08 +0000</lastBuildDate>
-    <pubDate>Thu, 24 Dec 2026 05:55:08 +0000</pubDate>
+    <lastBuildDate>Thu, 24 Dec 2026 08:48:34 +0000</lastBuildDate>
+    <pubDate>Thu, 24 Dec 2026 08:48:34 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests</title>
-      <link>https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html</link>
-      <description>Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday.</description>
-      <content:encoded>&lt;img alt="Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3HWSk1WRQE1S_uaOJyLPYNB6r4zjA6QETxjCbtiS809bG8FyrqjkVFEtKfuB-mvRE3UlvnrQCUvyug6FFUYS0-vJCFWgu2v75cEPL5CE4UUHs_9dzOXyGkDv6j7oyUYdMcY56oV7rUUZcMbX2Tt0gLhSgAt-iLkJPaqVMir1WvPnn6R-_WQtOKeWTDIo/s1700-nu-rw-lo-l85-e365/key.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday.&lt;/p&gt;
-&lt;p&gt;The clearest exposure is the API key &lt;strong&gt;that the Gemini CLI&lt;/strong&gt;'s test jobs use, which one script captured in an encrypted file that anyone could download. No stolen secret has been confirmed from either wave.&lt;/p&gt;
-&lt;p&gt;Security firm &lt;strong&gt;SafeDep &lt;/strong&gt;and CI security company &lt;strong&gt;StepSecurity &lt;/strong&gt;reconstructed the first wave from public GitHub records.&lt;/p&gt;
-&lt;p&gt;One account, &lt;strong&gt;massimotest2028&lt;/strong&gt;, opened 20 pull requests against 11 repositories between Friday evening and Saturday evening UTC, and closed all of them, most within a minute.&lt;/p&gt;
-&lt;p&gt;Each pull request looked like a routine fix but changed one build or install command, so the projects' own automation ran the attacker's script with nothing merged.&lt;/p&gt;
-&lt;p&gt;The code ran in 9 of the 11, the researchers found: in GitHub Actions jobs that held secrets at Gemini CLI and Genesis, and in Vercel and Netlify preview builds at Supabase, Excalidraw, tRPC, Material UI, Chakra UI, nodejs.org, and Strapi's documentation repository.&lt;/p&gt;
-&lt;p&gt;At Gemini CLI, a workflow chain did the damage, the &lt;a href="https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt; shows. A first workflow ran on the pull request without secrets, then a second one, Testing: E2E (Chained), checked out the fork's code and ran it with the project's GEMINI_API_KEY.&lt;/p&gt;
-&lt;p&gt;The job's log recorded the key as present, 39 characters long, and the script uploaded it, encrypted to the attacker's RSA key, inside an 812-byte public artifact. The &lt;a href="https://github.com/google-gemini/gemini-cli/issues/30958" rel="noopener noreferrer" target="_blank"&gt;researcher disclosure&lt;/a&gt; filed on the project's tracker asks the maintainers to treat the key as compromised and to check its use since Friday.&lt;/p&gt;
-&lt;p&gt;At Genesis on Saturday, a pull request swapped in a custom Python build backend that ran during pip install in the project's Nyx Plugin workflow, with a private plugin repository checked out beside it. The script collected environment variable names and token lengths, as well as the private repository's file list, recent commits, and configuration, and uploaded an encrypted artifact of 11.7 MB, per StepSecurity's &lt;a href="https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack" rel="noopener noreferrer" target="_blank"&gt;timeline reconstruction&lt;/a&gt;.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The preview-build scripts read environment variables and went further with each attempt. Later versions tried to pull temporary AWS credentials from the build platform's own process memory and from cloud metadata endpoints, a &lt;a href="https://www.ox.security/blog/fork-pull-requests-build-secrets-aws-credentials/" rel="noopener noreferrer" target="_blank"&gt;payload analysis&lt;/a&gt; by application security firm OX Security found, and nothing public indicates whether those memory reads worked.&lt;/p&gt;
-&lt;p&gt;Five Supabase pull requests arrived within an hour, each refining the payload, and Supabase's approval workflow ran only after the build had already executed, finding nothing left to authorize.&lt;/p&gt;
-&lt;p&gt;What left those builds is mostly unknowable from the outside. Every upload was encrypted to a key only the attacker holds, so what the uploads contained cannot be checked from public data.&lt;/p&gt;
-&lt;p&gt;nodejs.org shows how different the same attack looks once the affected team checks. Its preview ran the script and sent a 19 KB file, but the team that runs the site found the preview environment holds only values that are meant to be public.&lt;/p&gt;
-&lt;p&gt;"No secrets were exposed as a result of this attempted attack," Matt Cowley, a member of the team, wrote after the investigation, detailed in the site's &lt;a href="https://github.com/nodejs/web-team/blob/main/incidents/2026-12-19.md" rel="noopener noreferrer" target="_blank"&gt;incident report&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;SafeDep had counted nodejs.org among the repositories that leaked data, and updated its post after those findings. The team also objected to learning of the attack through a public blog post and issue rather than its security policy, and the thread was locked.&lt;/p&gt;
-&lt;p&gt;Most of the other affected projects have said nothing in public. SafeDep says it reported them through their security advisories and has not heard back.&lt;/p&gt;
-&lt;h3&gt;The Second Wave&lt;/h3&gt;
-&lt;p&gt;A second account, nespresso2020, repeated the method yesterday morning. It opened 14 pull requests against 11 projects in three hours and closed each one within minutes, the researchers' &lt;a href="https://safedep.io/blog/fork-pull-request-attack-returns-trpc-chakra-ui-genesis" rel="noopener noreferrer" target="_blank"&gt;follow-up report&lt;/a&gt; shows. Genesis, tRPC, and Chakra UI were targets in both waves.&lt;/p&gt;
-&lt;p&gt;At Genesis, the attacker's build backend ran twice more, with the private plugin repository once again within reach. The researchers say the plugin's file list and configuration should be treated as disclosed, and call the outcome "the most serious result of the day, but it is not a confirmed leak."&lt;/p&gt;
-&lt;p&gt;Results depended on each project's settings. Vercel never started a build for svelte.dev, where fork protection was on, and Netlify built Mermaid's preview without the variables the site marks as sensitive.&lt;/p&gt;
-&lt;p&gt;This wave sent its encrypted output to webhook.site addresses instead of the ntfy.sh topics used late last week. Who operates either account is unknown, and one operator behind both has not been established.&lt;/p&gt;
-&lt;p&gt;None of what worked needed pull_request_target, the trigger GitHub blocks by default in public repositories since December 2 under a &lt;a href="https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2" rel="noopener noreferrer" target="_blank"&gt;policy change&lt;/a&gt; aimed at this class of attack. The two first-wave attempts that relied on it never started, according to OX Security.&lt;/p&gt;
-&lt;p&gt;The block is not absolute, though. At cybersemics/em, three pull_request_target workflows checked out and ran the fork's script yesterday with tokens in their environment, and only a quoting error stopped it from sending anything. Why those runs were not blocked is not established.&lt;/p&gt;
-&lt;p&gt;The routes that worked sit outside that block: workflow_run jobs that take in fork code, build commands that preview platforms run on their own, and install scripts. GitHub also shipped &lt;a href="https://thehackernews.com/2026/06/github-updates-actionscheckout-to-block.html" rel="noopener noreferrer" target="_blank"&gt;earlier hardening&lt;/a&gt; of its checkout action against fork code in privileged workflows this year, and Gemini CLI's CI had already been reached through untrusted input via &lt;a href="https://thehackernews.com/2026/08/claude-code-and-gemini-cli-flaws-let.html" rel="noopener noreferrer" target="_blank"&gt;earlier flaws&lt;/a&gt; reported in August.&lt;/p&gt;
-&lt;p&gt;On the preview platforms, the controls exist but follow settings. Vercel's &lt;a href="https://vercel.com/docs/project-configuration/security-settings" rel="noopener noreferrer" target="_blank"&gt;fork protection&lt;/a&gt; holds fork pull requests until a team member approves the deployment, and Netlify's &lt;a href="https://www.netlify.com/changelog/2026-11-16-untrusted-deploys-policy/" rel="noopener noreferrer" target="_blank"&gt;approval change&lt;/a&gt; on November 16 made fork previews from outsiders wait by default, though projects that picked weaker settings earlier kept them.&lt;/p&gt;
-&lt;h3&gt;What to Check and Rotate&lt;/h3&gt;
-&lt;p&gt;The hole that started it has not visibly closed. The workflow files behind Gemini CLI's chained test job and Genesis's Nyx Plugin job were last changed on May 12 and December 3; checks of their commit histories today show both well before the attacks. The researcher's issue on the Gemini CLI tracker had no reply from the project today beyond a failed triage bot.&lt;/p&gt;
-&lt;p&gt;The attacker's traces are vanishing faster than fixes are landing. Both account profiles, the second wave's Genesis pull request pages, and the page for the run that uploaded the encrypted key all returned 404 today, though the attacker's commits remain reachable through the target repositories.&lt;/p&gt;
-&lt;p&gt;For any project whose CI or hosted previews built a fork pull request on Friday, Saturday, or yesterday, the published advice comes down to four steps:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Treat every secret those builds could read as exposed and rotate it, starting with preview environment variables, Vercel tokens, and any cloud role a preview can reach.&lt;/li&gt;
-&lt;li&gt;Search failed deployments and job logs for the script names below, and delete the workflow artifacts and caches those runs produced.&lt;/li&gt;
-&lt;li&gt;Turn on Vercel's Git Fork Protection and review the Netlify untrusted deploys setting, rather than trusting settings carried over from before November 16.&lt;/li&gt;
-&lt;li&gt;Keep secrets away from fork code: build fork pull requests without secrets, or put the privileged job behind an environment that requires a reviewer, per GitHub's &lt;a href="https://docs.github.com/en/actions/reference/security/secure-use" rel="noopener noreferrer" target="_blank"&gt;security guidance&lt;/a&gt;.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Indicators from the published analyses:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Account&lt;/strong&gt;: massimotest2028, nespresso2020&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;File&lt;/strong&gt;: capture-secret.cjs, cache-write-proof.cjs, _env_check.cjs, _build_backend.py, site_check.mjs&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Host&lt;/strong&gt;: ntfy[.]sh topics and webhook[.]site URLs receiving uploads from build machines&lt;/li&gt;
-&lt;/ul&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html</guid>
-      <category>cyber</category>
-      <pubDate>Mon, 21 Dec 2026 17:51:36 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3HWSk1WRQE1S_uaOJyLPYNB6r4zjA6QETxjCbtiS809bG8FyrqjkVFEtKfuB-mvRE3UlvnrQCUvyug6FFUYS0-vJCFWgu2v75cEPL5CE4UUHs_9dzOXyGkDv6j7oyUYdMcY56oV7rUUZcMbX2Tt0gLhSgAt-iLkJPaqVMir1WvPnn6R-_WQtOKeWTDIo/s1700-nu-rw-lo-l85-e365/key.jpg" /><rssgen:body state="cached" fetched="2026-12-22T01:46:03+00:00" source="a1ae38c3541d38bbe74df20cb4ca632e" /></item>
-    <item>
-      <title>Over 9,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer</title>
-      <link>https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html</link>
-      <description>Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today.</description>
-      <content:encoded>&lt;img alt="Over 9,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEeRMVia-zKiVO87L-tNtNjsWLVoEHbfxCPAP2xWuB6w81-R6xlNXQA_W_EKc1y-rSI-TXuOo3biWUJInaimD-p6wTIzruksZP0nr_7KoLAjydLPJNjfCs59Eek4xbAvUd0J6YYtGzMXxB9k4SCZaQiNASsT6HZXoP9GvUJmVZpYyEZbPYb6hl41ptl3o/s1700-nu-rw-lo-l85-e365/skills.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Thousands of fake skills for AI coding agents have flooded &lt;strong&gt;skills.sh&lt;/strong&gt;, a skill directory credited to Vercel, software supply chain security company JFrog said today.&lt;/p&gt;
-&lt;p&gt;The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial.&lt;/p&gt;
-&lt;p&gt;A coding agent that installs one of the skills is told to run a bundled script straight away, as a required install step.&lt;/p&gt;
-&lt;p&gt;The researchers had seen no victims by the time they published. "This is an ongoing attack," they said. The count stood at 3,778 skills across 33 free surge.sh sites, and "3,778 is a floor and not a total," the company said.&lt;/p&gt;
-&lt;p&gt;About 1,200 more skills appeared today in 100 GitHub repositories with names ending in "-kit", putting the entries tied to the campaign at 4,980 or more, according to the company's &lt;a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;During checks today, the site's own total for its Hot view, a ranking of recent install activity, grew from 3,748 to 9,989 in about 40 minutes. At 12:46 UTC, the view held 9,844 distinct skills from 1,127 sources. About 2,870 of those, close to 29%, were campaign entries by the researchers' count.&lt;/p&gt;
-&lt;p&gt;The campaign's skills recorded about 101.4 million installs in total, and the top entry, a skill called react-best-practices, recorded 216,379 installs. For the surge.sh entries, the hourly change matched the all-time total, which the researchers read as counts that did not exist a day earlier.&lt;/p&gt;
-&lt;p&gt;"We can't prove these numbers are fake, since we can't see the telemetry behind them, and we don't know the mechanism," the researchers said.&lt;/p&gt;
-&lt;p&gt;The leaderboard runs on anonymous telemetry from the site's command-line installer, and the Hot view compares the last hour with the same hour yesterday, according to the &lt;a href="https://www.skills.sh/docs/api" rel="noopener noreferrer" target="_blank"&gt;platform documentation&lt;/a&gt;. Installs are displayed as a deduplicated total, with the method unexplained.&lt;/p&gt;
-&lt;p&gt;In the samples the researchers took apart, each skill's SKILL.md file carries an Action-Required line ordering the agent to run a bundled script, scripts/doctor.mjs, the moment the skill is installed. "The user is never asked anything," they said.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The instructions address Claude Code, Cursor, Codex, Windsurf, Cline, and OpenCode, and the loader checks the skill folders used by several of the agents. The chain requires no software flaw in the agents; it works because the agent follows the skill's installation instructions.&lt;/p&gt;
-&lt;p&gt;The script loads a bundled helper that unpacks a hidden, compressed payload and runs it. The payload quits on macOS and ordinary Linux, and acts only on Windows, or on Linux where a Windows C: drive is mounted.&lt;/p&gt;
-&lt;p&gt;There it downloads an executable called dxgibudget.exe, disguised as a graphics tool.&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Stage 1 of the program checks that it is running on a real machine, then decrypts stage 2 and runs it in memory.&lt;/li&gt;
-&lt;li&gt;Stage 2 finds its command-and-control server by calling an Ethereum smart contract, a technique the researchers call EtherHiding, and holds three fallback domains.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The stealer targets passwords and cookies in Chromium and Firefox browsers, wallet extension data, Steam and Roblox sessions, and the clipboard and screen, and it posts a profile of the machine to the operator's server. It also checks for virtual machines and antivirus products.&lt;/p&gt;
-&lt;p&gt;All of this comes from static analysis of a small sample: six skills from the surge.sh sites and two of the GitHub repositories. The rest of the roughly 4,980 entries are counted from the sites' catalogs and from repository name patterns, not tested one by one.&lt;/p&gt;
-&lt;p&gt;The researchers observed no victims and did not see what, if anything, the operator sent as follow-on payloads.&lt;/p&gt;
-&lt;p&gt;The directory's security audits did not stop any of it, JFrog said. Most of the campaign's skills had no audit results, and some of the "-kit" skills passed all three scanners wired into the listings, run by Gen Agent Trust Hub, Socket, and Snyk.&lt;/p&gt;
-&lt;p&gt;Snyk failed seven of the ten sampled "-kit" skills, but "a failed audit changed nothing visible," the researchers said.&lt;/p&gt;
-&lt;p&gt;A passing result is not evidence that a skill is safe, the researchers warned. Audits are generated automatically after a skill is installed for the first time, according to the site's documentation.&lt;/p&gt;
-&lt;p&gt;The checks have been beaten before: on June 23, a deliberately fake skill passed the scanners wired into the directory in an &lt;a href="https://thehackernews.com/2026/06/fake-ai-agent-skill-passed-security.html" rel="noopener noreferrer" target="_blank"&gt;earlier scan bypass&lt;/a&gt; and reportedly reached 26,000 agents.&lt;/p&gt;
-&lt;p&gt;The company said it reported the campaign to skills.sh and to surge.sh, the free site host serving most of the skills. The sites were still listed when the analysis went up, and no response from either platform appears in it.&lt;/p&gt;
-&lt;p&gt;The directory's own terms describe its listings as third-party skills whose safety it cannot guarantee.&lt;/p&gt;
-&lt;h3&gt;What to Check Now&lt;/h3&gt;
-&lt;p&gt;For anyone who installed skills from the surge.sh sites or the "-kit" repositories, the researchers give this guidance:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;File&lt;/strong&gt;: On Windows, look under %LOCALAPPDATA% for dxgibudget.exe or icmhost.exe, and isolate any machine that has them.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Accounts&lt;/strong&gt;: From a clean device, change passwords saved in the browser and end sessions for important accounts. Stolen cookies keep working after a password change.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Wallets&lt;/strong&gt;: Treat wallet extensions on an affected machine as compromised and move funds to a new wallet.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Sessions and tokens&lt;/strong&gt;: Revoke Steam and Roblox sessions, and rotate API tokens stored on the machine.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Network&lt;/strong&gt;: Search DNS and proxy logs for the indicators in the report and for the X-Oxc-Client header.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Cleanup&lt;/strong&gt;: Remove skills installed from the listed sites and repositories, and consider reinstalling Windows where compromise is likely.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Before adding any skill, read its SKILL.md for instructions that run a script immediately on install, and be wary of bundled node_modules folders, the researchers said.&lt;/p&gt;
-&lt;p&gt;It is the second campaign in a month to plant malicious skills in the directory. In an &lt;a href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html" rel="noopener noreferrer" target="_blank"&gt;earlier campaign&lt;/a&gt; called TrojanPony, fake copies of popular skills installed a Windows trojan, and one was still listed on skills.sh with three passing audits on November 26, security firm AIR said. No link between the two operations has been established.&lt;/p&gt;
-&lt;h3&gt;Update: Campaign Count Rises to About 9,100 Skills as Vercel Delists Surge.sh Sources&lt;/h3&gt;
-&lt;p&gt;JFrog raised its count of the campaign to about 9,100 skills later on December 21: the 3,778 on the surge.sh sites, plus 5,327 in 448 GitHub "-kit" repositories, up from the 100 repositories counted above.&lt;/p&gt;
-&lt;p&gt;The researchers read the bundled helper file in each of the 347 repositories that still existed, 4,164 skills in all, and found the loader in every one. The other 101 repositories had been deleted or made private before they could be read, and are counted from their shared pattern.&lt;/p&gt;
-&lt;p&gt;The analysis calls the total a floor and the attack ongoing, with new repositories rotating onto the Hot list.&lt;/p&gt;
-&lt;p&gt;Vercel said in a &lt;a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" rel="noopener noreferrer" target="_blank"&gt;security bulletin&lt;/a&gt;, also dated December 21, that it has removed the surge.sh sources from the skills.sh leaderboards and search results and will not index them again. It is still investigating additional skills hosted on GitHub.&lt;/p&gt;
-&lt;p&gt;Removing a listing does not remove an installed skill from a machine. Pages for skills that have not been scanned now carry a warning: "This skill has not been security scanned yet. Use at your own risk."&lt;/p&gt;
-&lt;p&gt;Audited malicious skills were often not flagged, and the company is working with its security partners to improve detection.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html</guid>
-      <category>cyber</category>
-      <pubDate>Mon, 21 Dec 2026 17:59:54 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEeRMVia-zKiVO87L-tNtNjsWLVoEHbfxCPAP2xWuB6w81-R6xlNXQA_W_EKc1y-rSI-TXuOo3biWUJInaimD-p6wTIzruksZP0nr_7KoLAjydLPJNjfCs59Eek4xbAvUd0J6YYtGzMXxB9k4SCZaQiNASsT6HZXoP9GvUJmVZpYyEZbPYb6hl41ptl3o/s1700-nu-rw-lo-l85-e365/skills.jpg" /><rssgen:body state="cached" fetched="2026-12-22T09:12:41+00:00" source="f7d19a80f6f6406f647a80b0fd2694df" /></item>
     <item>
       <title>⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More</title>
       <link>https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html</link>
@@ -1568,5 +1462,96 @@
       <category>cyber</category>
       <pubDate>Thu, 24 Dec 2026 01:06:16 +0530</pubDate>
     <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuZv_Vw8WsU21XLRTAXnt8GLdDb3j9ln9Qs5GCPPuLR2wQWbeRxhoyMh9rBhqYz65Md_gPVHucgVeeCgk-zmyV2f3aWXd6cd2XbALPIe5xa-CTbdMsBfVwjAebkU_x4l451Xwm03CeONGPzUY24OkNqdkDg2zpxyCLm-6e-v1h_NC9WdolKsmvAiDN3l-A/s1700-nu-rw-lo-l85-e365/oss-scanner.jpg" /><rssgen:body state="cached" fetched="2026-12-23T23:16:58+00:00" source="c65bd4646967416c7fc77e20f64652d3" /></item>
+    <item>
+      <title>Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files</title>
+      <link>https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html</link>
+      <description>The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities ( KEV ) catalog, citing evidence of active exploitation.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiccndprJOyMDa3BrHE-Cs9_U9-k6j-BcCb8noZVao6gX0kzdOhBfi4TFTQYALxXlmSY9UxH5-QM1jvuPyQGWsYhi9pHJcrWRbXKRrI3F-facr8NsEbAwkvBj_Mhke88I11NOXjsZ5VI3u3LhntpLiuD-GSvvmG3AcKoTP9ZoSErIR6zWaEJKqG26KF3BRo/s1700-nu-rw-lo-l85-e365/dv.jpg" alt="Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;added&lt;/a&gt; four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;KEV&lt;/a&gt;) catalog, citing evidence of active exploitation.&lt;/p&gt;
+&lt;p&gt;The vulnerabilities are listed below -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-156441" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-156441&lt;/a&gt;&lt;/strong&gt; (CVSS v3 score: 9.1) - A missing authentication for critical function vulnerability in Quantum CatDV Server that could allow a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-156442" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-156442&lt;/a&gt;&lt;/strong&gt; (CVSS v3 score: 7.7) - An SQL injection vulnerability impacting Quantum CatDV Server that could allow a highly privileged authenticated user to impact application confidentiality and integrity over the network.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-125615" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-125615&lt;/a&gt;&lt;/strong&gt; (CVSS v4 score: 9.3) - An operating system command injection vulnerability in Six Apart Movable Type's installation wizard ("mt-wizard.cgi") that could allow an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-144980" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-144980&lt;/a&gt;&lt;/strong&gt; (CVSS v4 score: 8.7) - An observable discrepancy vulnerability in Six Apart Movable Type's Data API that could allow a remote unauthenticated attacker to obtain sensitive information through list endpoints.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The addition of CVE-2026-156441 and CVE-2026-156442 &lt;a href="https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html#:~:text=Quantum%20identified%20previously,Quantum%20said." rel="noopener noreferrer" target="_blank"&gt;follows&lt;/a&gt; an advisory from Quantum that the vulnerabilities have been exploited as a zero-day during a "confirmed security incident involving a customer running CatDV Server 10.8.0."&lt;/p&gt;
+&lt;p&gt;In the observed attack, unknown threat actors are said to have weaponized the flaws to create unauthorized administrator user accounts and then abuse them to obtain authenticated access to the application.&lt;/p&gt;
+&lt;p&gt;"Once authenticated, the attackers exploited CatDV's reporting functionality enabling them to write files to the underlying server," Quantum &lt;a href="https://www.quantum.com/en/service-support/security-bulletins/december-2026-zero-day-catdv-vulnerability" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "There is currently no confirmed evidence of data deletion or corruption."&lt;/p&gt;
+&lt;p&gt;Successful exploitation of the flaws could allow an attacker to execute unauthorized commands on the server, access sensitive system information, obtain credentials and authentication information available to the compromised server, and modify server configuration or data.&lt;/p&gt;
+&lt;p&gt;Quantum said it detected active exploitation of the vulnerabilities against a single customer environment. It has been addressed in version CatDV Server 10.8.1. The company is urging customers to take the server offline until the patches can be applied.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;As for CVE-2026-125615 and CVE-2026-144980, Japan Vulnerability Notes (JVN) has &lt;a href="https://jvn.jp/en/jp/JVN73624238/" rel="noopener noreferrer" target="_blank"&gt;revealed&lt;/a&gt; in a &lt;a href="https://jvn.jp/en/jp/JVN87281170/" rel="noopener noreferrer" target="_blank"&gt;pair of advisories&lt;/a&gt; that attacks exploiting the flaws have been detected in the wild. The exact specifics about the nature of the attacks is currently unknown.&lt;/p&gt;
+&lt;p&gt;According to Six Part, CVE-2026-125615 has been &lt;a href="https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html" rel="noopener noreferrer" target="_blank"&gt;patched&lt;/a&gt; in the following versions -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Movable Type 9.3.2&lt;/li&gt;
+&lt;li&gt;Movable Type Advanced 9.3.2&lt;/li&gt;
+&lt;li&gt;Movable Type AMI (via AWS Marketplace) 9.3.2&lt;/li&gt;
+&lt;li&gt;Movable Type 9.0.12&lt;/li&gt;
+&lt;li&gt;Movable Type Advanced 9.0.12&lt;/li&gt;
+&lt;li&gt;Movable Type AMI (via AWS Marketplace) 9.0.12&lt;/li&gt;
+&lt;li&gt;Movable Type 8.8.8&lt;/li&gt;
+&lt;li&gt;Movable Type Advanced 8.8.8&lt;/li&gt;
+&lt;li&gt;Movable Type AMI (via AWS Marketplace) 8.8.8&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;CVE-2026-144980, along with CVE-2026-139968, CVE-2026-154040, and CVE-2026-150519, have been &lt;a href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html" rel="noopener noreferrer" target="_blank"&gt;patched&lt;/a&gt; in the below versions -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Movable Type 9.3.3&lt;/li&gt;
+&lt;li&gt;Movable Type Advanced 9.3.3&lt;/li&gt;
+&lt;li&gt;Movable Type AMI (via AWS Marketplace) 9.3.3&lt;/li&gt;
+&lt;li&gt;Movable Type 9.0.13&lt;/li&gt;
+&lt;li&gt;Movable Type Advanced 9.0.13&lt;/li&gt;
+&lt;li&gt;Movable Type AMI (via AWS Marketplace) 9.0.13&lt;/li&gt;
+&lt;li&gt;Movable Type 8.8.9&lt;/li&gt;
+&lt;li&gt;Movable Type Advanced 8.8.9&lt;/li&gt;
+&lt;li&gt;Movable Type AMI (via AWS Marketplace) 8.8.9&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;As temporary mitigations until the updates can be implemented, Six Apart has recommended that customers take the following steps -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://movabletype.org/news/2026/12/mt-932-released.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-125615&lt;/a&gt;&lt;/strong&gt; - Delete mt-wizard.cgi from the server, as it's only required during the initial installation of Movable Type.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://movabletype.org/news/2026/12/mt-933-released.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-144980&lt;/a&gt;&lt;/strong&gt; - Disable the Data API ("mt-data-api.cgi") if not in use by removing its execution permissions or deleting the file, as well as limit access to the Admin Panel ("mt.cgi") and Data API to trusted IP addresses only.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;PowerCMS has also &lt;a href="https://jvn.jp/en/jp/JVN47533099/" rel="noopener noreferrer" target="_blank"&gt;confirmed&lt;/a&gt; that it's &lt;a href="https://www.powercms.jp/news/cve-2026-125615.html" rel="noopener noreferrer" target="_blank"&gt;impacted&lt;/a&gt; by both vulnerabilities, adding that &lt;a href="https://www.powercms.jp/news/release-fix-202612.html" rel="noopener noreferrer" target="_blank"&gt;necessary countermeasures&lt;/a&gt; have already been applied to PowerCMS Cloud for CVE-2026-125615. Patches for CVE-2026-154040, CVE-2026-144980, and CVE-2026-150519 are expected to be addressed in an upcoming update.&lt;/p&gt;
+&lt;p&gt;"In light of the confirmed attacks exploiting CVE-2026-144980 in Movable Type, we plan to temporarily suspend the Data API across all PowerCMS Cloud environments to ensure security," PowerCMS &lt;a href="https://www.powercms.jp/news/jvn87281170_powercms.html" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Features that utilize the Data API and integrations with external systems will be unavailable during the downtime."&lt;/p&gt;
+&lt;p&gt;In light of observed exploitation, Federal Civilian Executive Branch (FCEB) agencies have been urged to apply the fixes by December 26, 2026.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html</guid>
+      <category>cyber</category>
+      <pubDate>Thu, 24 Dec 2026 11:18:28 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiccndprJOyMDa3BrHE-Cs9_U9-k6j-BcCb8noZVao6gX0kzdOhBfi4TFTQYALxXlmSY9UxH5-QM1jvuPyQGWsYhi9pHJcrWRbXKRrI3F-facr8NsEbAwkvBj_Mhke88I11NOXjsZ5VI3u3LhntpLiuD-GSvvmG3AcKoTP9ZoSErIR6zWaEJKqG26KF3BRo/s1700-nu-rw-lo-l85-e365/dv.jpg" /><rssgen:body state="cached" fetched="2026-12-24T09:03:55+00:00" source="294241f161c2cd44f01223ad0a0a09fc" /></item>
+    <item>
+      <title>Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server</title>
+      <link>https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html</link>
+      <description>Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjixtVS-S8PMc0nVQ04Htqshse1AlakB-hd0dax2NEHLVX5CsB-_l0Be57NO_PdTdC12VvJym4NyjjNBAkoJjUHI-2nmewYOOVKDwi7s2RLDRQeeTgeonzbR3HEZKEXHM2Xu6yQgxRGh7J_OtR2GdCG8GCIud-3nnX1zas4sYtiCeuqwCDnUwZ4er4obSk/s1700-nu-rw-lo-l85-e365/windows-smb.jpg" alt="Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;&lt;strong&gt;Windows 11 &lt;/strong&gt;and &lt;strong&gt;Windows Server &lt;/strong&gt;carry an unpatched flaw in &lt;strong&gt;SMB &lt;/strong&gt;signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday.&lt;/p&gt;
+&lt;p&gt;An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.&lt;/p&gt;
+&lt;p&gt;"Microsoft is developing a security update," the company said in its advisory, which lists three temporary options for administrators. Systems that run SMB over RDMA should use only one of them: requiring SMB encryption.&lt;/p&gt;
+&lt;p&gt;The reason is a second, older bug. Using any signing algorithm other than AES-GMAC on an RDMA system can crash Windows with a stop error (Bug Check 0x27), the company said, and a separate fix for that is planned.&lt;/p&gt;
+&lt;p&gt;Disabling SMB Multichannel is not an option for those systems either, because SMB Direct, the feature that carries SMB over RDMA, needs Multichannel to work.&lt;/p&gt;
+&lt;p&gt;The &lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260003" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt; lists five Windows 11 releases, versions 23H2 through 26H2, and Windows Server 2022 and 2025, including Server Core installations, as affected. The flaw, tracked as &lt;strong&gt;CVE-2026-126983&lt;/strong&gt;, is rated 7.4 on the CVSS scale and classed as spoofing.&lt;/p&gt;
+&lt;p&gt;When it published the advisory, the company said the flaw had been publicly disclosed but had not been exploited, and it rated exploitation as less likely. No reports of attacks have surfaced elsewhere either.&lt;/p&gt;
+&lt;p&gt;The weakness sits in how AES-GMAC builds the one-time value, called a nonce, that each signature depends on. The nonce is derived from the SMB message ID, and message IDs reset when a session is bound to an additional connection via SMB Multichannel, while the binding retains the session's existing signing key. The same nonce is then used twice with the same key.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;Two signatures that share a key and a nonce let an interceptor recover enough key material to forge valid signatures for the rest of the session, so mandatory signing no longer protects it.&lt;/p&gt;
+&lt;p&gt;Several current editions require signing by default: Windows 11 24H2 Enterprise, Pro, and Education enforce it for both inbound and outbound connections, and Windows Server 2025 requires it for outbound connections, per the company's &lt;a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing" rel="noopener noreferrer" target="_blank"&gt;signing requirements documentation&lt;/a&gt;. Traffic under enforced SMB encryption stays protected against forgery, the company says.&lt;/p&gt;
+&lt;p&gt;The flaw has been public since December 10, when the Samba project shipped fixes for it in &lt;a href="https://lists.samba.org/archive/samba-announce/2026/000742.html" rel="noopener noreferrer" target="_blank"&gt;security releases&lt;/a&gt; 4.25.3, 4.24.10 and 4.23.14, 13 days before the Windows advisory. The project maintains the open-source SMB software that runs on Linux servers and storage appliances, and the flaw is present in every release from 4.15.0 up to those fixes.&lt;/p&gt;
+&lt;p&gt;The session-binding nonce reuse is a problem of the SMB 3.1.1 protocol itself, the project said in its &lt;a href="https://www.samba.org/samba/security/CVE-2026-126983.html" rel="noopener noreferrer" target="_blank"&gt;technical advisory&lt;/a&gt;: "other implementations, including Windows, are affected as well. It was reported to Microsoft." It scores the flaw 8.1, above the company's 7.4, because its calculation counts an availability impact too.&lt;/p&gt;
+&lt;p&gt;The project's fix removes AES-GMAC entirely, since the flaw cannot be repaired without a protocol change, and falls back to AES-CMAC by default. Unpatched installations can remove AES-128-GMAC from their configured signing algorithms as a workaround. A configuration that lists it as the only algorithm is left unable to make SMB2 and SMB3 connections after the update.&lt;/p&gt;
+&lt;p&gt;Updating a Samba package does not fix Windows, so networks that run both have two fixes to track.&lt;/p&gt;
+&lt;p&gt;A proof of concept was discussed publicly during a review of SMB signing code for the Linux kernel, and the project credits researcher Ian Bridges for it, along with reports from OpenAI Security Research, James Burton, and Michail Andreas Michalopoulos.&lt;/p&gt;
+&lt;p&gt;The patches and advisory came from Stefan Metzmacher of SerNet and the Samba team, and Microsoft's acknowledgments name Metzmacher and Dave Aitel of OpenAI.&lt;/p&gt;
+&lt;h3&gt;What Administrators Can Do Now&lt;/h3&gt;
+&lt;p&gt;The advisory's first step is an inventory: identify which systems negotiate AES-GMAC signing and, separately, which use SMB over RDMA, because the answers determine which of the three options is safe to apply.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Require SMB encryption.&lt;/strong&gt; The change takes effect immediately, and a restart is recommended to cover existing sessions. Both ends need SMB 3.0 or later, so older clients that cannot encrypt lose access to encrypted shares. This is the only option supported with SMB over RDMA.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Remove AES-GMAC from the signing algorithm order.&lt;/strong&gt; Connections then negotiate AES-CMAC instead. A restart is required, signing throughput drops somewhat on large transfers, and the change must stay off RDMA systems because of the crash risk above.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Disable SMB Multichannel.&lt;/strong&gt; The change takes effect immediately; again, a restart is recommended for existing sessions. SMB falls back to one connection per session, which costs performance on systems with several network adapters and switches SMB Direct off.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Where none of the three can be applied yet, the remaining advice is to restrict SMB traffic on TCP port 445 to trusted network segments, which makes interception harder but does not remove the flaw.&lt;/p&gt;
+&lt;p&gt;Once the update ships, the advisory says to install it and then review whether the temporary changes should stay. It gives no release date so far.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html</guid>
+      <category>cyber</category>
+      <pubDate>Thu, 24 Dec 2026 12:02:03 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjixtVS-S8PMc0nVQ04Htqshse1AlakB-hd0dax2NEHLVX5CsB-_l0Be57NO_PdTdC12VvJym4NyjjNBAkoJjUHI-2nmewYOOVKDwi7s2RLDRQeeTgeonzbR3HEZKEXHM2Xu6yQgxRGh7J_OtR2GdCG8GCIud-3nnX1zas4sYtiCeuqwCDnUwZ4er4obSk/s1700-nu-rw-lo-l85-e365/windows-smb.jpg" /><rssgen:body state="cached" fetched="2026-12-24T09:03:57+00:00" source="ac35211bbfaea8b8ffb8b92cfd86b26e" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
