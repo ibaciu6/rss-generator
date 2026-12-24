@@ -1,3 +1,15 @@
+# [2026-12-24] - PNG action buttons shrunk for Inoreader
+
+- **Play/Trailer/secondary buttons no longer render huge in
+  Inoreader's Android app.** It ignores the `width`/`height`
+  attributes and rendered the 2x PNGs at intrinsic size, full-width
+  (verified on device 2026-12-24). The assets are now exactly 1x
+  display size (Play 180x64, Trailer 170x52, Magnet 130x39, IMDb
+  112x40, TMDb 120x40, EpGuides 154x40) and the markup also carries
+  inline `style="width:…px;height:…px"` as a second guard; exact
+  `alt` labels unchanged. Existing items restyle in place on the
+  next publish; GUIDs unchanged.
+
 # [2026-12-24] - Scene Releases split into PreDB Movies / PreDB Episodes
 
 - **Movies and episodes no longer compete for one cap.** The combined
