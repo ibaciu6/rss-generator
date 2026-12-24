@@ -8,14 +8,14 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 08:48:21 +0000</lastBuildDate>
-    <pubDate>Thu, 24 Dec 2026 08:48:21 +0000</pubDate>
+    <lastBuildDate>Thu, 24 Dec 2026 11:37:12 +0000</lastBuildDate>
+    <pubDate>Thu, 24 Dec 2026 11:37:12 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>What Happens to Agentic AI Security When Nobody Owns the Agent?</title>
       <link>https://hackread.com/what-happens-to-agentic-ai-security-owning-agent/</link>
       <description>A customer service manager leaves a company. IT has a list of accounts to disable, a laptop to collect, and some email to forward. Not on the list is an AI agent that the manager set up to help with support tickets. The agent reads past orders and can request refunds of up to $100.</description>
-      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/what-happens-to-agentic-ai-security-owning-agent-1024x683.jpg" alt="What Happens to Agentic AI Security When Nobody Owns the Agent? poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="What Happens to Agentic AI Security When Nobody Owns the Agent? poster" src="https://hackread.com/wp-content/uploads/2026/12/what-happens-to-agentic-ai-security-owning-agent-1024x683.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;A customer service manager leaves a company. IT has a list of accounts to disable, a laptop to collect, and some email to forward. Not on the list is an AI agent that the manager set up to help with support tickets.&lt;/p&gt;
 &lt;p&gt;The agent reads past orders and can request refunds of up to $100. It runs under its own service account, so revoking the manager’s access leaves it untouched. Nobody inherits it, and nobody watches it. Months later, an attacker opens a support ticket with instructions buried in the text. The agent follows them, pulling other customers’ order histories and requesting $99 refunds on orders the attacker placed and kept. No alert fires, because the agent is doing what it has always been allowed to do.&lt;/p&gt;
 &lt;p&gt;An agent nobody owns keeps its access, keeps acting, and gives attackers a trusted identity that nobody is watching. The fix is to give every agent two named owners before it goes live. A business logic owner decides what it may do. A technical owner controls the credentials that let it do those things.&lt;/p&gt;
@@ -62,12 +62,12 @@
       <category>Artificial Intelligence</category>
       <category>Agentic AI</category>
       <pubDate>Mon, 21 Dec 2026 16:20:35 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:15+00:00" source="01bd2dfcb4ace20b89a939e3c5c9d966" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/what-happens-to-agentic-ai-security-owning-agent-1024x683.jpg" /></item>
+    <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/what-happens-to-agentic-ai-security-owning-agent-1024x683.jpg" /><dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:15+00:00" source="01bd2dfcb4ace20b89a939e3c5c9d966" /></item>
     <item>
       <title>Best Static Analysis Tools for C# and .NET Enterprise Applications (2026)</title>
       <link>https://hackread.com/best-static-analysis-tools-c-net-enterprise-applications/</link>
       <description>Compare the six best static analysis tools for C# and .NET in 2026, covering enterprise security, code quality, compliance, deployment and pricing. Most enterprise .NET teams should keep the free SDK analyzers on and add one platform for the gap they need to close.</description>
-      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/best-static-analysis-tools-c-net-enterprise-applications-7-1024x576.jpg" alt="Best Static Analysis Tools for C# and .NET Enterprise Applications (2026) poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="Best Static Analysis Tools for C# and .NET Enterprise Applications (2026) poster" src="https://hackread.com/wp-content/uploads/2026/12/best-static-analysis-tools-c-net-enterprise-applications-7-1024x576.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;Compare the six best static analysis tools for C# and .NET in 2026, covering enterprise security, code quality, compliance, deployment and pricing.&lt;/p&gt;
 &lt;p&gt;Most enterprise .NET teams should keep the free SDK analyzers on and add one platform for the gap they need to close. Parasoft’s dotTEST fits teams that must report against PCI DSS, HIPAA or DISA ASD STIG. SonarQube Server fits shared pull-request gates. Black Duck Coverity fits teams that mix .NET with C and C++. Checkmarx, OpenText Fortify and Veracode fit centrally run security scanning.&lt;/p&gt;
 &lt;p&gt;Every tool here is judged on the same five criteria: what it is built for, the languages it covers, the standards it reports against, how it is deployed and how it is priced.&lt;/p&gt;
@@ -209,12 +209,12 @@
       <category>cyber</category>
       <category>Technology</category>
       <pubDate>Mon, 21 Dec 2026 17:10:09 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/best-static-analysis-tools-c-net-enterprise-applications-7-1024x576.jpg" /><rssgen:body state="cached" fetched="2026-12-24T09:00:18+00:00" source="3a45c64b7f830e304e6683063af0f9fe" /></item>
+    <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/best-static-analysis-tools-c-net-enterprise-applications-7-1024x576.jpg" /><dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:18+00:00" source="3a45c64b7f830e304e6683063af0f9fe" /></item>
     <item>
       <title>Ardian Confirms CRM Breach as WhiteArmor Hackers Claim 500GB Data Theft</title>
       <link>https://hackread.com/ardian-crm-breach-whitearmor-hackers-data-theft/</link>
       <description>French private investment firm Ardian has confirmed a cybersecurity incident involving its customer relationship management ( CRM ) system, following claims by a threat actor operating under the name WhiteArmor that it stole more than 500GB of company data.</description>
-      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/ardian-crm-breach-whitearmor-hackers-data-theft.jpg" alt="Ardian Confirms CRM Breach as WhiteArmor Hackers Claim 500GB Data Theft poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="Ardian Confirms CRM Breach as WhiteArmor Hackers Claim 500GB Data Theft poster" src="https://hackread.com/wp-content/uploads/2026/12/ardian-crm-breach-whitearmor-hackers-data-theft.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;French private investment firm Ardian has confirmed a cybersecurity incident involving its customer relationship management (&lt;a data-id="4961" data-type="post_tag" href="https://hackread.com/tag/CRM/" rel="noopener noreferrer" target="_blank"&gt;CRM&lt;/a&gt;) system, following claims by a threat actor operating under the name WhiteArmor that it stole more than 500GB of company data.&lt;/p&gt;
 &lt;p&gt;The Paris-based company, which manages or advises on approximately $200 billion in assets, said the incident had affected some of its internal systems, leaving its Trustview investor platform unavailable until further notice.&lt;/p&gt;
 &lt;p&gt;In a &lt;a href="https://www.ardian.com/gaeinjeongbo-yuchul-ganeungseongeul-annaedeulibnida" rel="noopener noreferrer" target="_blank"&gt;security notice&lt;/a&gt; issued for individuals in South Korea, Ardian said it became aware of unauthorised access to its CRM system on December 17, 2026, at 8:50 am Paris time. The company restricted access to the affected system and enlisted external cybersecurity specialists to investigate. &lt;/p&gt;
@@ -254,12 +254,12 @@
       <category>Cyber Attacks</category>
       <category>Security</category>
       <pubDate>Mon, 21 Dec 2026 18:39:31 +0000</pubDate>
-    <dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:20+00:00" source="8f4561458f983c5a88a85d53baea0c91" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/ardian-crm-breach-whitearmor-hackers-data-theft.jpg" /></item>
+    <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/ardian-crm-breach-whitearmor-hackers-data-theft.jpg" /><dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:20+00:00" source="8f4561458f983c5a88a85d53baea0c91" /></item>
     <item>
       <title>How to Buy Crypto Safely Online: A Security Checklist for First-Time Buyers</title>
       <link>https://hackread.com/how-to-buy-crypto-security-checklist-first-time-buyers/</link>
       <description>Online scams targeting cryptocurrency users remain a major concern, particularly during the holiday season. While blockchain technology offers built-in security features, first-time buyers still face several challenges when purchasing cryptocurrency safely and avoiding fraud.</description>
-      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/how-to-buy-crypto-security-checklist-first-time-buyers-1024x683.jpg" alt="How to Buy Crypto Safely Online: A Security Checklist for First-Time Buyers poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="How to Buy Crypto Safely Online: A Security Checklist for First-Time Buyers poster" src="https://hackread.com/wp-content/uploads/2026/12/how-to-buy-crypto-security-checklist-first-time-buyers-1024x683.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;Online scams targeting cryptocurrency users remain a major concern, particularly during the &lt;a data-id="59984" data-type="post" href="https://hackread.com/holiday-christmas-scams-should-be-aware-of/" rel="noopener noreferrer" target="_blank"&gt;holiday season&lt;/a&gt;. While blockchain technology offers built-in security features, first-time buyers still face several challenges when purchasing cryptocurrency safely and avoiding fraud.&lt;/p&gt;
 &lt;p&gt;First-time buyers can reduce these risks by following a few practical security measures. The following checklist outlines what to consider before you &lt;a href="https://utorg.com/buy/" rel="noopener noreferrer" target="_blank"&gt;buy crypto&lt;/a&gt;, helping you protect your funds and personal information.&lt;/p&gt;
 &lt;h3 id="check-the-address"&gt;&lt;strong&gt;Check the Address&lt;/strong&gt;&lt;/h3&gt;
@@ -286,12 +286,12 @@
       <category>Blockchain</category>
       <category>Cryptocurrency</category>
       <pubDate>Mon, 21 Dec 2026 20:27:35 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/how-to-buy-crypto-security-checklist-first-time-buyers-1024x683.jpg" /><rssgen:body state="cached" fetched="2026-12-24T09:00:22+00:00" source="73a1552effd5989af89923f58601e122" /></item>
+    <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/how-to-buy-crypto-security-checklist-first-time-buyers-1024x683.jpg" /><dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:22+00:00" source="73a1552effd5989af89923f58601e122" /></item>
     <item>
       <title>How AI Is Changing Phishing Training</title>
       <link>https://hackread.com/how-ai-is-changing-phishing-training/</link>
       <description>The email was forgettable. A supplier wanted to know whether an overdue invoice would make Friday’s payment run. The follow-up arrived in chat, where a familiar display name asked the accounts team to get it sorted before lunch. Imagine pausing the exchange there. Which message would an employee report?</description>
-      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/how-ai-is-changing-phishing-training.jpg" alt="How AI Is Changing Phishing Training poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="How AI Is Changing Phishing Training poster" src="https://hackread.com/wp-content/uploads/2026/12/how-ai-is-changing-phishing-training.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;The email was forgettable. A supplier wanted to know whether an overdue invoice would make Friday’s payment run. The follow-up arrived in chat, where a familiar display name asked the accounts team to get it sorted before lunch.&lt;/p&gt;
 &lt;p&gt;Imagine pausing the exchange there. Which message would an employee report? Neither contains an obvious spelling mistake, an unusual attachment or even a demand for money. The risk becomes clearer only when the supplier asks to change the destination account.&lt;/p&gt;
 &lt;p&gt;&lt;a data-id="129181" data-type="post" href="https://hackread.com/why-developers-care-about-generative-ai-experts/" rel="noopener noreferrer" target="_blank"&gt;Generative AI&lt;/a&gt; is changing how cybercriminals conduct phishing attacks, making fraudulent business correspondence easier to produce, personalise and adapt. Traditional phishing training that focuses on spelling mistakes, suspicious attachments and unusual language is becoming less effective. Employees must learn to verify the sender’s identity and authority, regardless of how convincing a message appears.&lt;/p&gt;
@@ -342,12 +342,12 @@
       <category>Artificial Intelligence</category>
       <category>Phishing Scam</category>
       <pubDate>Mon, 21 Dec 2026 22:00:00 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:24+00:00" source="b95b8cea5430e2913abdcededb66b767" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/how-ai-is-changing-phishing-training.jpg" /></item>
+    <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/how-ai-is-changing-phishing-training.jpg" /><dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:24+00:00" source="b95b8cea5430e2913abdcededb66b767" /></item>
     <item>
       <title>Guitar Center Data Breach Exposes Financial Information of 4.4 Million People</title>
       <link>https://hackread.com/guitar-center-data-breach-exposes-info-4m-people/</link>
       <description>Guitar Center, one of the largest musical instrument retailers in the United States, has disclosed a data breach affecting 4,372,397 individuals, involving the exposure of payment card and financial account information.</description>
-      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/Guitar-Center-data-breach.png" alt="Guitar Center Data Breach Exposes Financial Information of 4.4 Million People poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="Guitar Center Data Breach Exposes Financial Information of 4.4 Million People poster" src="https://hackread.com/wp-content/uploads/2026/12/Guitar-Center-data-breach.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;Guitar Center, one of the largest musical instrument retailers in the United States, has disclosed a &lt;a data-id="149069" data-type="post" href="https://hackread.com/tag/Data-Breaches/" rel="noopener noreferrer" target="_blank"&gt;data breach&lt;/a&gt; affecting 4,372,397 individuals, involving the exposure of payment card and financial account information.&lt;/p&gt;
 &lt;p&gt;The California-based retailer detected the security incident on November 27, 2026, and submitted breach notifications to state regulators on December 16. The company is scheduled to begin notifying affected individuals on December 23.&lt;/p&gt;
 &lt;p&gt;According to a &lt;a href="https://www.mass.gov/doc/2026-2261-guitar-center-inc/download" rel="noopener noreferrer" target="_blank"&gt;breach notification&lt;/a&gt; (PDF) filed with Massachusetts authorities, the compromised information includes the following:&lt;/p&gt;
@@ -369,12 +369,12 @@
       <category>Cyber Attack</category>
       <category>Cybersecurity</category>
       <pubDate>Mon, 21 Dec 2026 22:30:37 +0000</pubDate>
-    <dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:27+00:00" source="bab4ca7f1a3994935d19ee486b059420" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/Guitar-Center-data-breach.png" /></item>
+    <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/Guitar-Center-data-breach.png" /><dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:27+00:00" source="bab4ca7f1a3994935d19ee486b059420" /></item>
     <item>
       <title>SugarBabies Dating Site Leak Exposes 2.2M Photos, Videos and ID Docs</title>
       <link>https://hackread.com/sugarbabies-dating-site-leak-photos-videos-id-docs/</link>
       <description>A publicly accessible cloud storage repository held more than 2.2 million files associated with dating and companionship services. The exposed data was sensitive, including photos of users holding their identification documents, high-resolution facial images, and other identification documents.</description>
-      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/sugarbabies-dating-site-leak-photos-videos-id-docs.png" alt="SugarBabies Dating Site Leak Exposes 2.2M Photos, Videos and ID Docs poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="SugarBabies Dating Site Leak Exposes 2.2M Photos, Videos and ID Docs poster" src="https://hackread.com/wp-content/uploads/2026/12/sugarbabies-dating-site-leak-photos-videos-id-docs.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;A publicly accessible cloud storage repository held more than 2.2 million files associated with dating and companionship services. The exposed data was sensitive, including photos of users holding their identification documents, high-resolution facial images, and other identification documents.&lt;/p&gt;
 &lt;p&gt;Security researcher &lt;a data-id="28248" data-type="post_tag" href="https://hackread.com/tag/Jeremiah-Fowler/" rel="noopener noreferrer" target="_blank"&gt;Jeremiah Fowler&lt;/a&gt; discovered the exposed files, and his report to ExpressVPN was shared with Hackread.com. The files included dating profile images and usernames, creating a risk that users’ real identities could be connected to private dating profiles.&lt;/p&gt;
 &lt;h3 id="what-was-found"&gt;&lt;strong&gt;What was Found&lt;/strong&gt;&lt;/h3&gt;
@@ -399,12 +399,12 @@
       <category>Leaks</category>
       <category>Privacy</category>
       <pubDate>Tue, 22 Dec 2026 12:21:09 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:29+00:00" source="2047aedc31f423cf553e774bb998d1cb" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/sugarbabies-dating-site-leak-photos-videos-id-docs.png" /></item>
+    <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/sugarbabies-dating-site-leak-photos-videos-id-docs.png" /><dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:29+00:00" source="2047aedc31f423cf553e774bb998d1cb" /></item>
     <item>
       <title>US Indicts Two ShinyHunters Hackers Over $30M Extortion Scheme</title>
       <link>https://hackread.com/us-indicts-two-shinyhunters-hackers-extortion-scheme/</link>
       <description>The US Department of Justice (DOJ) has unsealed an indictment against two alleged members of the ShinyHunters hacking group over a cybercrime operation involving more than 60 corporate data breaches, over $30 million in extortion demands and the operation of BreachForums, one of the world’s largest cybercrime forums.</description>
-      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/us-indicts-two-shinyhunters-hackers-extortion-scheme.jpg" alt="US Indicts Two ShinyHunters Hackers Over $30M Extortion Scheme poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="US Indicts Two ShinyHunters Hackers Over $30M Extortion Scheme poster" src="https://hackread.com/wp-content/uploads/2026/12/us-indicts-two-shinyhunters-hackers-extortion-scheme.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;The US Department of Justice (DOJ) has unsealed an indictment against two alleged members of the &lt;a href="https://hackread.com/tag/ShinyHunters/" rel="noopener noreferrer" target="_blank"&gt;ShinyHunters hacking group&lt;/a&gt; over a cybercrime operation involving more than 60 corporate data breaches, over $30 million in extortion demands and the operation of BreachForums, one of the world’s largest cybercrime forums.&lt;/p&gt;
 &lt;p&gt;The defendants have been identified as Adel Zohair El Mainy, 23, of Bolbec, France, and Rafael Lenoir, 27, of Valdalliere, France. Both are French nationals and have been in custody in France since their respective arrests in June and September 2025.&lt;/p&gt;
 &lt;p&gt;The &lt;a href="https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted" rel="noopener noreferrer" target="_blank"&gt;indictment&lt;/a&gt;, unsealed on December 21, 2026, was originally returned by a federal grand jury in the Western District of Washington in December 2025. Both defendants also face prosecution in France following cooperation between American and French law enforcement authorities.&lt;/p&gt;
@@ -442,12 +442,12 @@
       <category>Adel Zohair El Mainy</category>
       <category>Cyber Attack</category>
       <pubDate>Tue, 22 Dec 2026 18:44:02 +0000</pubDate>
-    <dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:31+00:00" source="4adea16f781eb7415280a020912476af" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/us-indicts-two-shinyhunters-hackers-extortion-scheme.jpg" /></item>
+    <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/us-indicts-two-shinyhunters-hackers-extortion-scheme.jpg" /><dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:31+00:00" source="4adea16f781eb7415280a020912476af" /></item>
     <item>
       <title>Node.js RCE Exploit Found Just Three Days After Flaw Disclosure</title>
       <link>https://hackread.com/node-js-rce-exploit-found-after-flaw-disclosure/</link>
       <description>A Python attack script identified by ReversingLabs can use a newly disclosed Node.js vulnerability to target applications running user-supplied JavaScript. More importantly, it builds the malicious JSON input inside the target application, bypassing request-size and JSON-depth limits that stop publicly available…</description>
-      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/node-js-rce-exploit-found-after-flaw-disclosure.jpg" alt="Node.js RCE Exploit Found Just Three Days After Flaw Disclosure poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="Node.js RCE Exploit Found Just Three Days After Flaw Disclosure poster" src="https://hackread.com/wp-content/uploads/2026/12/node-js-rce-exploit-found-after-flaw-disclosure.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;A Python attack script identified by ReversingLabs can use a newly disclosed Node.js vulnerability to target applications running user-supplied JavaScript. More importantly, it builds the malicious JSON input inside the target application, bypassing request-size and JSON-depth limits that stop publicly available proof-of-concept (PoC) exploits.&lt;/p&gt;
 &lt;p&gt;ReversingLabs identified the script on December 20. Just three days after &lt;a href="https://hackread.com/clickfix-attack-node-js-malware-tor-steal-crypto/" rel="noopener noreferrer" target="_blank"&gt;Node.js&lt;/a&gt; disclosed the flaw, tracked as &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-143945" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-143945&lt;/a&gt;. This memory-corruption vulnerability affects the V8 JavaScript engine in Node.js 26.0.0 to 26.15.0 and 27.0.0 pre-releases up to alpha0.3.0, whereas Node.js 22 and 24 aren’t affected. The project released a fix in version 26.15.1 for Node.js 26.&lt;/p&gt;
 &lt;h3 id="what-the-python-script-does"&gt;&lt;strong&gt;What the Python Script Does?&lt;/strong&gt;&lt;/h3&gt;
@@ -468,7 +468,7 @@
       <category>Cyber Attack</category>
       <category>Cybersecurity</category>
       <pubDate>Wed, 23 Dec 2026 17:53:00 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:33+00:00" source="1b3a886434364e59e1c7ff507af15e24" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/node-js-rce-exploit-found-after-flaw-disclosure.jpg" /></item>
+    <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/node-js-rce-exploit-found-after-flaw-disclosure.jpg" /><dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:33+00:00" source="1b3a886434364e59e1c7ff507af15e24" /></item>
     <item>
       <title>Akamai Mitigated Over 1,000 DDoS Attacks on Rockstar Games Since August</title>
       <link>https://hackread.com/akamai-mitigated-ddos-attacks-rockstar-games/</link>
@@ -499,7 +499,6 @@
 &lt;a href="https://hackread.com/author/deeba/" rel="author noopener noreferrer" target="_blank"&gt;
 							Deeba Ahmed						&lt;/a&gt;
 &lt;/h5&gt;
-
 &lt;div&gt;
 &lt;div&gt;
 								Deeba is a veteran cybersecurity reporter at Hackread.com with over a decade of experience covering cybercrime, vulnerabilities, and security events. Her expertise and in-depth analysis make her a key contributor to the platform’s trusted coverage.							&lt;/div&gt;
@@ -514,6 +513,6 @@
       <category>Cyber Attacks</category>
       <category>Akamai</category>
       <pubDate>Thu, 24 Dec 2026 06:20:20 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:35+00:00" source="8a55947e99bcbe6ea57ec5eceaddfa96" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-games.jpg" /></item>
+    <media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-games.jpg" /><dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2026-12-24T09:00:35+00:00" source="8a55947e99bcbe6ea57ec5eceaddfa96" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
