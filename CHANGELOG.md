@@ -1,3 +1,18 @@
+# [2026-12-24] - Scene Releases split into PreDB Movies / PreDB Episodes
+
+- **Movies and episodes no longer compete for one cap.** The combined
+  `predb-releases` feed (44 movies / 46 episodes in its 90 slots on
+  2026-12-24, so a season dump pushed movies out) is replaced by
+  `predb-movies.xml` ("PreDB Movies", kind movie) and
+  `predb-episodes.xml` ("PreDB Episodes", kind series), cap 90 each,
+  same Torrents folder; OPML goes 53 → 54 feeds. Both fetch all PreDB
+  sections and filter by kind before dedupe/cap (TV = TV-* section or
+  Sxx(Eyy) marker, so x265 TV packs and date-based specials land
+  correctly), and the declared kind forces the right TMDb index.
+  GUIDs unchanged; the old file is removed by the publish orphan
+  sweep, web-reader marks migrate to the movies side, and the reader
+  subscription moves via OPML (items arrive unread once).
+
 # [2026-12-24] - Repeated boilerplate stripped across six feeds
 
 - **Donation cards, related-article cards and product/book/affiliate

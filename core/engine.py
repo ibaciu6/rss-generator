@@ -1138,7 +1138,7 @@ class GenerationEngine:
         if not collected:
             raise RuntimeError("No items from PreDB API")
         return self._parser.curate_predb_items(
-            collected, cap=site.max_items or 25
+            collected, cap=site.max_items or 25, kind=site.kind
         )
 
     async def _extract_json_items(self, site: SiteConfig, fetcher: Fetcher) -> list[ParsedItem]:

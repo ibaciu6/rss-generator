@@ -400,23 +400,23 @@ class TestReaderDurability:
             STARRED_SNAPSHOTS = { 'reddit-scenereleases.xml::g2': {
               feed: 'reddit-scenereleases.xml', guid: 'g2', title: 'Film',
               link: 'https://e.test/f', date: '', snippet: 's', thumb: '',
-              author: '', feedName: 'Scene Releases', starredAt: 1000 } };
+              author: '', feedName: 'PreDB Movies', starredAt: 1000 } };
             persistSnapshots();
             const evBefore = JSON.parse(localStorage.getItem(EVENTS_KEY))
               .starred['reddit-scenereleases.xml::g2'];
-            syncReadState([{ file: 'predb-releases.xml', guids: ['g1', 'g2'] }]);
+            syncReadState([{ file: 'predb-movies.xml', guids: ['g1', 'g2'] }]);
             console.log(JSON.stringify({
               read: [...READ], starred: [...STARRED],
               snapKeys: Object.keys(STARRED_SNAPSHOTS),
-              snapFeed: STARRED_SNAPSHOTS['predb-releases.xml::g2'].feed,
-              evKept: stateEvents().starred['predb-releases.xml::g2'] === evBefore,
+              snapFeed: STARRED_SNAPSHOTS['predb-movies.xml::g2'].feed,
+              evKept: stateEvents().starred['predb-movies.xml::g2'] === evBefore,
             }));
         """))
         data = json.loads(out)
-        assert data["read"] == ["predb-releases.xml::g1"]
-        assert data["starred"] == ["predb-releases.xml::g2"]
-        assert data["snapKeys"] == ["predb-releases.xml::g2"]
-        assert data["snapFeed"] == "predb-releases.xml"
+        assert data["read"] == ["predb-movies.xml::g1"]
+        assert data["starred"] == ["predb-movies.xml::g2"]
+        assert data["snapKeys"] == ["predb-movies.xml::g2"]
+        assert data["snapFeed"] == "predb-movies.xml"
         assert data["evKept"] is True
 
     def test_stale_tab_save_does_not_tombstone_other_tab(self):

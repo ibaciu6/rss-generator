@@ -383,20 +383,30 @@ sites:
     # through to fallbacks instead of publishing a stub.
     min_items: 10
     language: en
-  predb-releases:
-    # Replaces reddit-scenereleases (disabled 2026-12-19: .rss 404,
-    # robots disallow, API app creation closed). PreDB.net's documented
-    # public JSON API welcomes API use (30 req/60s); url + fallback_urls
-    # are section queries, ALL fetched and merged/deduped per run
-    # (json_parser: predb). TV-HD alone is stale (newest 2026-10-13 when
-    # probed 2026-12-19), so TV-X264 carries fresh TV. Metadata only:
-    # items link the predb.net info page, never download links.
-    # Measured 2026-12-19: ~73 curated items/day, so cap 25 covered
-    # only ~10h while scheduled runs often gap 3-20h (GitHub drops/
-    # delays hourly crons) -- items fell out before ever publishing.
-    # limit=100/section + max_items 90 covers ~33h, beyond the worst
-    # observed gap; the API window (100 X265 rows ~= 35h) is the bound.
-    display_name: Scene Releases
+  # Scene releases split by media type (2026-12-24): the combined
+  # predb-releases feed mixed movies and episodes competing for one
+  # 90-item cap (44/46 on 2026-12-24), so a season dump pushed movies
+  # out and vice versa. Both feeds fetch ALL sections and filter by
+  # kind before dedupe/cap (TV = TV-* section or Sxx(Eyy) marker), so
+  # an x265 TV pack or a date-based special still lands correctly;
+  # kind movie/series also forces the right TMDb index. 6 API calls
+  # per run total, far under the 30/60s limit. GUIDs unchanged; the
+  # old predb-releases.xml is removed by the publish orphan sweep and
+  # the reader subscription moves to the two new feeds via OPML.
+  # Replaces reddit-scenereleases (disabled 2026-12-19: .rss 404,
+  # robots disallow, API app creation closed). PreDB.net's documented
+  # public JSON API welcomes API use; url + fallback_urls are section
+  # queries, ALL fetched and merged/deduped per run (json_parser:
+  # predb). TV-HD alone is stale (newest 2026-10-13 when probed
+  # 2026-12-19), so TV-X264 carries fresh TV. Metadata only: items
+  # link the predb.net info page, never download links.
+  # Measured 2026-12-19: ~73 curated items/day combined, so cap 25
+  # covered only ~10h while scheduled runs often gap 3-20h (GitHub
+  # drops/delays hourly crons) -- items fell out before publishing.
+  # limit=100/section + max_items 90 each keeps a >24h window per
+  # feed; the API window (100 rows/section) is the bound.
+  predb-movies:
+    display_name: PreDB Movies
     url: https://api.predb.net/?section=X265&tag=-foreign&limit=100
     fallback_urls:
     - https://api.predb.net/?section=TV-X264&tag=-foreign&limit=100
@@ -404,12 +414,24 @@ sites:
     source_url: https://predb.net/
     method: http
     json_parser: predb
-    feed_file: predb-releases.xml
-    # kind release: the feed mixes film releases and TV packs, so the
-    # per-item marker heuristic decides media type per item (a declared
-    # movie/series kind would force every item into one TMDb index).
+    feed_file: predb-movies.xml
     category: releases
-    kind: release
+    kind: movie
+    language: en
+    max_items: 90
+    keep_titles: true
+  predb-episodes:
+    display_name: PreDB Episodes
+    url: https://api.predb.net/?section=X265&tag=-foreign&limit=100
+    fallback_urls:
+    - https://api.predb.net/?section=TV-X264&tag=-foreign&limit=100
+    - https://api.predb.net/?section=TV-HD&tag=-foreign&limit=100
+    source_url: https://predb.net/
+    method: http
+    json_parser: predb
+    feed_file: predb-episodes.xml
+    category: releases
+    kind: series
     language: en
     max_items: 90
     keep_titles: true
