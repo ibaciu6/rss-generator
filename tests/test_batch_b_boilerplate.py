@@ -372,3 +372,54 @@ def test_blog_feeds_wire_related_posts():
         if site.get("category") in ("blogs", "local"):
             assert "related-posts" in site.get("removals", []), _name
             assert "boilerplate" in site.get("removals", []), _name
+
+
+def test_gabriel_cafeaua_newsletter_and_disclaimer_tails():
+    # Both disclaimer endings: verified-by-Gabriel (to 2026-11-30)
+    # and auto-published (from 2026-12-01). The <hr/> between the
+    # newsletter line and the disclaimer must not dangle.
+    for ending in (
+        ", și verificată de Gabriel înainte de publicare.",
+        ". Edițiile se publică automat.",
+    ):
+        html = PROSE + (
+            "<p>Dacă vrei „Cafeaua cu știri” direct pe email, în "
+            "fiecare dimineață, abonează-te la newsletter din "
+            "formularul de mai jos.</p><hr/>"
+            "<p><em>Rubrica „Cafeaua cu știri” este documentată și "
+            "scrisă cu ajutorul AI (Claude), pe baza surselor citate "
+            f"la fiecare știre{ending}</em></p>"
+        )
+        out = _apply(html, "boilerplate")
+        assert "formularul de mai jos" not in _text(out)
+        assert "Rubrica" not in _text(out)
+        assert "<hr" not in out
+        assert "third paragraph" in _text(out)
+
+
+def test_gabriel_regular_youtube_and_ai_tails():
+    html = PROSE + (
+        "<p>Dacă ți-a fost de folos, "
+        "<a href='https://www.youtube.com/@GabrielUrsanVlog'>"
+        "abonează-te la canalul meu de YouTube</a>: acolo explic "
+        "simplu AI, tehnologie, investiții și crypto.</p>"
+        "<p><em>Textul de mai sus este scris cu ajutorul AI "
+        "(Claude), pe baza video-ului.</em></p>"
+    )
+    out = _text(_apply(html, "boilerplate"))
+    assert "abonează-te" not in out
+    assert "Textul de mai sus" not in out
+    assert "third paragraph" in out
+
+
+def test_gabriel_tail_phrases_in_mid_article_prose_kept():
+    # An edition discussing newsletters: the exact sentences quoted
+    # mid-article, with real prose after them, are content.
+    html = (
+        PROSE
+        + "<p>Dacă vrei „Cafeaua cu știri” direct pe email, în "
+          "fiecare dimineață, abonează-te la newsletter din "
+          "formularul de mai jos.</p>"
+        + PROSE + PROSE
+    )
+    assert "formularul de mai jos" in _text(_apply(html, "boilerplate"))

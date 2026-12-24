@@ -1,3 +1,15 @@
+# [2026-12-24] - Gabriel Ursan closing boilerplate stripped
+
+- **The "Cafeaua cu știri" newsletter pitch and AI disclaimer no
+  longer close every edition** (31/31 editions carried them), and
+  the regular articles' YouTube-subscribe line plus "Textul de mai
+  sus este scris cu ajutorul AI" tail go too (7/7 articles). The
+  `boilerplate` removal module matches the exact closing blocks --
+  both disclaimer endings, before and after the 2026-12-01 wording
+  change -- whole-block anchored and tail-guarded, so an edition
+  discussing newsletters in prose keeps that prose. Existing items
+  clean in place on the next publish; GUIDs unchanged.
+
 # [2026-12-24] - YouTube embeds are thumbnail links
 
 - **YouTube Error 153 in Inoreader fixed at the source.** The
