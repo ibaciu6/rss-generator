@@ -1,3 +1,15 @@
+# [2026-12-24] - YouTube embeds are thumbnail links
+
+- **YouTube Error 153 in Inoreader fixed at the source.** The
+  sanitiser's forced iframe sandbox (no `allow-same-origin`, by
+  design) gives the frame an opaque origin, so YouTube receives no
+  usable Referer and refuses to play. YouTube embed iframes -- and
+  gabriel-ursan's `data-incorporare` lazy placeholders -- now publish
+  as a thumbnail linking to the watch page, which works in
+  Inoreader, the web reader and the native app. Existing items
+  convert in place on the next publish; GUIDs unchanged. Other
+  embeds keep the sandbox.
+
 # [2026-12-23] - HydraHD window accumulates across publishes
 
 - **hydrahd-movies was still one listing page** (24 items, ~16.6h)
