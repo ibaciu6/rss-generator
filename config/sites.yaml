@@ -188,7 +188,14 @@ sites:
     feed_file: filmehd-movies.xml
     kind: movie
     category: movies
-    max_items: 24
+    # Omission window (2026-12-24): cap 24 on one listing page
+    # spanned 15.8h, shorter than observed publish gaps plus
+    # reader polling lag. 3 pages x cap 72 roughly triples the
+    # window; backup matched so failover keeps the same window.
+    # Pagination is first exercised by the CI publish; if it
+    # yields no distinct items, retain-previous accumulates.
+    max_items: 72
+    pages: 3
     # SSR degradation guard: below this the listing fell
     # through to fallbacks instead of publishing a stub.
     min_items: 10
@@ -269,7 +276,14 @@ sites:
     feed_file: serialeonline-movies.xml
     kind: movie
     category: movies
-    max_items: 24
+    # Omission window (2026-12-24): cap 24 on one listing page
+    # spanned 15.8h, shorter than observed publish gaps plus
+    # reader polling lag. 3 pages x cap 72 roughly triples the
+    # window; backup matched so failover keeps the same window.
+    # Pagination is first exercised by the CI publish; if it
+    # yields no distinct items, retain-previous accumulates.
+    max_items: 72
+    pages: 3
     # SSR degradation guard: below this the listing fell
     # through to fallbacks instead of publishing a stub.
     min_items: 10

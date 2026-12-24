@@ -1641,6 +1641,57 @@ def test_paged_site_retains_previous_items_below_cap(tmp_path: Path) -> None:
     assert retained.categories == ["movies"]
 
 
+def test_mirror_site_retains_previous_items_by_identity(
+    tmp_path: Path,
+) -> None:
+    """Mirror shape: retention reads the primary's published feed
+    (the backup's own feed_file is never published) and dedupes by
+    identity GUID, since the same item's link differs by host. A
+    legacy link GUID must not resurrect a duplicate of a fresh
+    item; retained items keep their published GUID, and a missing
+    GUID is filled with the identity GUID."""
+    (tmp_path / "paged-demo.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<rss version="2.0" '
+        'xmlns:content="http://purl.org/rss/1.0/modules/content/">'
+        "<channel><title>Demo</title>"
+        "<item><title>b</title>"
+        "<link>https://mirror.example/b</link>"
+        "<guid>https://mirror.example/b</guid>"
+        "<pubDate>Tue, 22 Dec 2026 12:38:56 +0000</pubDate>"
+        "<content:encoded><![CDATA[<p>Old b</p>]]></content:encoded>"
+        "</item>"
+        "<item><title>c</title>"
+        "<link>https://mirror.example/c</link>"
+        "<guid>urn:rss-generator:paged-demo:movie:c:no-year</guid>"
+        "<pubDate>Tue, 22 Dec 2026 12:38:56 +0000</pubDate>"
+        "<content:encoded><![CDATA[<p>Enriched c</p>]]></content:encoded>"
+        "</item>"
+        "<item><title>d</title>"
+        "<link>https://mirror.example/d</link>"
+        "<pubDate>Tue, 22 Dec 2026 12:38:56 +0000</pubDate>"
+        "</item>"
+        "</channel></rss>",
+        encoding="utf-8",
+    )
+    site = _paged_site()
+    site = SiteConfig(**{**site.__dict__, "feed_file": "backup-demo.xml"})
+    engine = GenerationEngine(Config(sites=[site]), tmp_path)
+    items = asyncio.run(
+        engine._collect_items(
+            site,
+            _FirstPageOnlyFetcher(),
+            identity_namespace="paged-demo",
+            previous_feed_file="paged-demo.xml",
+        )
+    )
+    assert [i.title for i in items] == ["a", "b", "c", "d"]
+    assert items[2].link == "https://mirror.example/c"
+    assert items[2].guid == "urn:rss-generator:paged-demo:movie:c:no-year"
+    assert items[2].description == "<p>Enriched c</p>"
+    assert items[3].guid == "urn:rss-generator:paged-demo:movie:d:no-year"
+
+
 def test_retention_respects_cap(tmp_path: Path) -> None:
     _previous_feed(tmp_path, [f"old{n}" for n in range(100)])
     site = _paged_site()

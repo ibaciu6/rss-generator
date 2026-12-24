@@ -1,3 +1,18 @@
+# [2026-12-24] - FilmeHD Movies omission window widened
+
+- **FilmeHD Movies no longer risks dropping items between
+  publishes.** Cap 24 on one listing page spanned 15.8h on
+  2026-12-24, shorter than observed publish gaps plus reader
+  polling lag. `filmehd-movies` and its backup
+  `serialeonline-movies` now fetch 3 pages with cap 72 (the
+  fsonline shape), roughly tripling the window; GUIDs unchanged.
+  Pagination is first exercised by the CI publish. Retain-previous
+  now also covers paged mirror feeds: if pagination yields no
+  distinct items in production, the window accumulates from the
+  primary's previous publish instead of resetting to page 1,
+  deduped by identity GUID since the same item's link differs by
+  host.
+
 # [2026-12-24] - PNG action buttons shrunk for Inoreader
 
 - **Play/Trailer/secondary buttons no longer render huge in
