@@ -8,209 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 11:37:02 +0000</lastBuildDate>
-    <pubDate>Thu, 24 Dec 2026 11:37:02 +0000</pubDate>
+    <lastBuildDate>Thu, 24 Dec 2026 18:51:00 +0000</lastBuildDate>
+    <pubDate>Thu, 24 Dec 2026 18:51:00 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages</title>
-      <link>https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html</link>
-      <description>A flaw in Google Messages could let an attacker run code inside the app on an Android phone through RCS messages, without the phone's owner tapping or opening anything, security researcher Gabriele Digregorio has shown.</description>
-      <content:encoded>&lt;img alt="Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiNp3sEwmBKpzBsJSUoqhg7r7hK_1eISliKrrgHmd0AiduocahpVZgMy-rjRiYpQ0LtRqUjEa6yAUAj0GtJ7zjr3YmPAx5KysB9iZly7tu8B7BGQMLTpRjp-adkHcsMB1O99WQFH1vYLmz83mvHDTpfyyQECxl3hIUkaBeFVSbC9CiP3Vb6RV2R_aByyOg/s1700-nu-rw-lo-l85-e365/rcs.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;A flaw in &lt;strong&gt;Google Messages &lt;/strong&gt;could let an attacker run code inside the app on an Android phone through RCS messages, without the phone's owner tapping or opening anything, security researcher &lt;strong&gt;Gabriele Digregorio &lt;/strong&gt;has shown.&lt;/p&gt;
-&lt;p&gt;The attack begins with a bug in how the app saves incoming attachments, chains several other weaknesses, and Google has changed Google Messages in more recent versions to break it.&lt;/p&gt;
-&lt;p&gt;RCS is the messaging standard Google Messages uses in place of SMS, and the app downloads incoming RCS attachments in the background by default, before the user opens the chat.&lt;/p&gt;
-&lt;p&gt;The entry point is a path traversal, a bug that lets a filename escape its intended folder. The app saved an attachment under the name the sender supplied without removing path characters, so a name starting with ../ wrote the file outside the attachment folder.&lt;/p&gt;
-&lt;p&gt;From there, the attacker plants files elsewhere in the app's private storage, including forged copies of two internal settings files that Google Messages reads to pick the on-device components that screen messages for spam. The next time Android restarts the app, it loads the forged settings, so the spam check points at the attacker's planted files instead of the real ones.&lt;/p&gt;
-&lt;p&gt;One ordinary text message from a number the phone has not saved as a contact then starts that check, which loads the planted code. The chain runs through the app's built-in TinyScheme interpreter and a heap memory-corruption bug to load and run an attacker-supplied native program.&lt;/p&gt;
-&lt;p&gt;The result is what the researcher calls zero-click native code execution inside the Google Messages process, detailed in his &lt;a href="https://towerofhanoi.it/writeups/google-messages-rcs-rce/" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt; published today.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The researcher built and tested the chain on a Pixel 9 Pro XL running a Google Messages build and says it is not fully reliable because the memory-corruption step depends on heap conditions that do not always align and on addresses specific to that build.&lt;/p&gt;
-&lt;p&gt;A failed attempt can be repeated by sending another message, and the planted files survive an app crash, functioning as a backdoor until the phone's owner clears the app's data.&lt;/p&gt;
-&lt;p&gt;The attack also needs a working RCS account. The app keeps only the last part of a filename when its own send feature is used, so the crafted attachment must be sent directly through the RCS service. The work is a research demonstration, and the post reports no real-world attacks using the technique.&lt;/p&gt;
-&lt;h3&gt;What Google Changed, and What It Did Not&lt;/h3&gt;
-&lt;p&gt;Digregorio reported the chain to Google's Mobile Vulnerability Reward Program on September 2, and the program accepted it on September 23. It considered the technique novel and awarded a "$5,000.00 novelty bonus" on November 19.&lt;/p&gt;
-&lt;table style="border-collapse: collapse;border: 1px solid rgb(204, 204, 204);width: 100%;"&gt;
-&lt;tbody&gt;
-&lt;tr style="background-color: #f2f2f2;"&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Part of the chain
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Changed after disclosure
-      &lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        RCS attachment filename traversal (entry point)
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        Yes. Incoming filenames are cut to their last component. First behind a server flag in build 323428063, then for everyone in 328483063.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        TinyScheme component type
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        Yes. Rejected before any embedded code runs, in build 329290063.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Old TensorFlow Lite component format
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        Yes. No longer accepted, in build 329290063.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        SharedPreferences .bak recovery
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        No.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Forged MDD settings state
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        No.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Second path traversal in MDD
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        No.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Spam-classifier trigger path
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        No.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        STRING_PROJECTION memory corruption
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        No.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        vtable hijack and native payload loading
-      &lt;/th&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        No.
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;His reading of later builds, which he calls a best-effort reconstruction made with help from an AI model across 47 public versions, puts the filename fix in build 328483063 and the rejection of the two abused component formats in build 329290063. Google told him it removed TinyScheme, the interpreter the chain ran code in, in response to the report.&lt;/p&gt;
-&lt;p&gt;Two of the underlying bugs are not fixed, he says: the second path traversal and the memory-corruption flaw both remain in current versions. But the attack reached them only through the entry-point bug the fix closes.&lt;/p&gt;
-&lt;p&gt;Because the fixes ship in the Google Messages app rather than in an Android security update, the only way to get them is to keep the app current through the Play Store, and phones with automatic updates enabled will already have them.&lt;/p&gt;
-&lt;p&gt;No CVE identifiers have been assigned. He asked which ones would cover the flaws but got no reply, and a search of the U.S. National Vulnerability Database today returned no record naming the chain.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html</guid>
-      <category>cyber</category>
-      <pubDate>Mon, 21 Dec 2026 23:39:44 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiNp3sEwmBKpzBsJSUoqhg7r7hK_1eISliKrrgHmd0AiduocahpVZgMy-rjRiYpQ0LtRqUjEa6yAUAj0GtJ7zjr3YmPAx5KysB9iZly7tu8B7BGQMLTpRjp-adkHcsMB1O99WQFH1vYLmz83mvHDTpfyyQECxl3hIUkaBeFVSbC9CiP3Vb6RV2R_aByyOg/s1700-nu-rw-lo-l85-e365/rcs.jpg" /><rssgen:body state="cached" fetched="2026-12-22T01:46:13+00:00" source="34f4cd4e54186a178a9a90916c215e85" /></item>
-    <item>
-      <title>ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member</title>
-      <link>https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html</link>
-      <description>A suspected ShinyHunters hacker tried to have two people killed, Dutch prosecutors said in court today: a researcher who investigated the data theft group at Google, and one of the group's own former members.</description>
-      <content:encoded>&lt;img alt="ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCMXVPKY25uI2p5ASZTF2LrYI758sOKRWycLs3Y5ziHfkmINKDhCRk4eKkX2kg2GGr-p7odZMPXNYIuS4M4tUJa6OMTvGHDjY9q2OZDQOrUygJgPPcZBfJQOic22VP2VCnsovn16C_-gM2taUvup_hqvsFECWGpzZb7O7uAerMza5qGVAYcDeLAthsAXI/s1700-nu-rw-lo-l85-e365/hackersss.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;A suspected &lt;strong&gt;ShinyHunters &lt;/strong&gt;hacker tried to have two people killed, Dutch prosecutors said in court today: a researcher who investigated the data theft group at &lt;strong&gt;Google&lt;/strong&gt;, and one of the group's own former members.&lt;/p&gt;
-&lt;p&gt;They named the targets for the first time at the suspect's first public hearing in Rotterdam, identifying the researcher as &lt;strong&gt;Austin Larsen&lt;/strong&gt;, a threat intelligence specialist who worked at Google until this month.&lt;/p&gt;
-&lt;p&gt;The suspect, 24-year-old convicted hacker &lt;strong&gt;Pepijn van der Stap&lt;/strong&gt;, denies the allegations. The other target is &lt;strong&gt;Adel E.&lt;/strong&gt;, described in court as a former ShinyHunters member from France who is currently detained there.&lt;/p&gt;
-&lt;p&gt;Van der Stap promised payment for the killings and shared information about the targets, prosecutors said. The person he allegedly hired used the name "Alex," according to WIRED, which first reported Larsen's naming.&lt;/p&gt;
-&lt;p&gt;Van der Stap has called the murder orders "not seriously intended," a remark translated from Dutch and reported by Dutch broadcaster RTL Nieuws. His lawyer told the court it was a nonsense conversation meant to keep the other man talking.&lt;/p&gt;
-&lt;p&gt;Van der Stap was trying to learn the identity of someone he believed belonged to ShinyHunters and wanted to lure him into a trap.&lt;/p&gt;
-&lt;p&gt;Dutch police made &lt;a href="https://thehackernews.com/2026/09/dutch-police-arrest-24-year-old.html" rel="noopener noreferrer" target="_blank"&gt;the September arrest&lt;/a&gt; public on September 29, two weeks after officers detained van der Stap on September 15. The announcement described a 24-year-old Amsterdam man suspected of a role in ShinyHunters and of trying to incite two murders, and named neither him nor the targets.&lt;/p&gt;
-&lt;p&gt;Officers found a large amount of information on his laptop, including about two murders that were to be carried out abroad, according to the &lt;a href="https://www.politie.nl/nieuws/2026/september/29/11-verdachte-aangehouden-in-onderzoek-naar-hackersgroep-shinyhunters.html" rel="noopener noreferrer" target="_blank"&gt;police announcement&lt;/a&gt;. The police said then that the murder suspicion stood apart from the ShinyHunters investigation, and a Rotterdam court kept him in pretrial detention for at least another 90 days.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The police link ShinyHunters to large data breaches at Odido, Pornhub and Ticketmaster. Van der Stap was not arrested over the Odido breach, in which data on more than six million customers of the Dutch telecom company was stolen.&lt;/p&gt;
-&lt;p&gt;Larsen spent years tracking groups like ShinyHunters, first at Mandiant and then on Google's threat intelligence team, where he worked on the investigations into the 2024 &lt;a href="https://thehackernews.com/2024/11/canadian-suspect-arrested-over.html" rel="noopener noreferrer" target="_blank"&gt;Snowflake attacks&lt;/a&gt; and the TeamPCP supply chain hacking group. He said in a December 9 &lt;a href="https://www.iverify.com/blog/why-i-joined-iverify-mobile-threat-intelligence" rel="noopener noreferrer" target="_blank"&gt;career announcement&lt;/a&gt; that he had joined the mobile security firm iVerify as its head of threat intelligence.&lt;/p&gt;
-&lt;p&gt;People in the group's circles had gone after him before, according to &lt;a href="https://www.wired.com/story/accused-shinyhunters-hacker-allegedly-tried-to-have-a-google-researcher-killed/" rel="noopener noreferrer" target="_blank"&gt;WIRED's report&lt;/a&gt;. A ShinyHunters-linked crew demanded in September 2025 that Google fire Larsen and a colleague or it would leak stolen data, and Connor Moucka, who later pleaded guilty to leading the Snowflake intrusions, once publicly offered 5,000 dollars for a strand of Larsen's hair.&lt;/p&gt;
-&lt;p&gt;Larsen said in a statement to WIRED that "the allegations in this case represent a serious escalation," and that he was proud of his work and grateful to the FBI and the Dutch authorities. The FBI had warned him in September that he was a target, he said.&lt;/p&gt;
-&lt;p&gt;Allison Nixon, a researcher at Unit 221b, told the publication that the murder plots escalate a years-long pattern of death threats from van der Stap's circle. Some industry peers have changed or stopped their work on The Com, the wider criminal community ShinyHunters belongs to, because of threats and retaliation, she said.&lt;/p&gt;
-&lt;p&gt;Prosecutors also told the court that van der Stap had played an important role in ShinyHunters since March 2025, and that it began while he was still in custody, according to RTL's &lt;a href="https://www.rtl.nl/nieuws/binnenland/artikel/5671788/pepijn-shinyhunters-pro-forma-zitting-rechtbank" rel="noopener noreferrer" target="_blank"&gt;courtroom report&lt;/a&gt;. He was convicted in 2023 of hacking and extorting Dutch companies, and has been officially free since early this year.&lt;/p&gt;
-&lt;p&gt;They cited a financial link between him and the group's infrastructure, and two accounts tied to it: a ChatGPT account allegedly used to write extortion messages in the group's name, and a second account used to search for victims before they became publicly known.&lt;/p&gt;
-&lt;p&gt;Stolen data, including from Odido, was on his computer before that breach came to light, prosecutors said. Police have seized 2 million euros in cryptocurrency from him.&lt;/p&gt;
-&lt;p&gt;Van der Stap denies it all. He says the group hired him to maintain its servers, as a kind of digital handyman, and that he wrote paid reports about it. Running one of those servers, he says, was also a way to find out who is behind ShinyHunters.&lt;/p&gt;
-&lt;p&gt;His lawyer says the ChatGPT account was used to analyze the group's extortion messages rather than write them, and that van der Stap is cooperating with investigators and has handed over his passwords.&lt;/p&gt;
-&lt;p&gt;The FBI, which said in late September that it had worked with Dutch police on the case, has called van der Stap one of ShinyHunters' leaders. Prosecutors would not put it that firmly today, according to a &lt;a href="https://nos.nl/artikel/2644903-moordopdracht-van-nederlandse-hacker-24-was-gericht-op-google-onderzoeker" rel="noopener noreferrer" target="_blank"&gt;court report&lt;/a&gt; from Dutch public broadcaster NOS.&lt;/p&gt;
-&lt;p&gt;Today's hearing was procedural, and the investigation is continuing while the police work through large amounts of data from his devices. No decision from the hearing, and no next court date, had been reported by the time of publication.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 22 Dec 2026 00:03:29 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCMXVPKY25uI2p5ASZTF2LrYI758sOKRWycLs3Y5ziHfkmINKDhCRk4eKkX2kg2GGr-p7odZMPXNYIuS4M4tUJa6OMTvGHDjY9q2OZDQOrUygJgPPcZBfJQOic22VP2VCnsovn16C_-gM2taUvup_hqvsFECWGpzZb7O7uAerMza5qGVAYcDeLAthsAXI/s1700-nu-rw-lo-l85-e365/hackersss.jpg" /><rssgen:body state="cached" fetched="2026-12-22T01:46:16+00:00" source="f940dbcaa4f181f9dd23e35534e9b2a1" /></item>
-    <item>
-      <title>Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365</title>
-      <link>https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html</link>
-      <description>Ivanti has suspended its cloud-hosted IT Service Management (ITSM) service after attackers accessed a database of credentials that customers shared with the platform, the company said in a customer advisory.</description>
-      <content:encoded>&lt;img alt="Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365 poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPD4tmTaKxjqo0k9Bs1qsvnZ3KwNogv_NjET0N-ArjmlHTxExFoPkqa8SuZMdD1foI0TMaaZMBPxdlrRHRKB8p7Dl0SJNmVR-TLz3ZM4evfg7eSM2_-Kdu-GmtN1MXoDP8Hua4c1TBFsv6EjRz5F1Xw1UfYNf1T1tvdLzpxnG99nxqPYyc-iNCiGg_rII/s1700-nu-rw-lo-l85-e365/ivanti-down.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;&lt;strong&gt;Ivanti &lt;/strong&gt;has suspended its cloud-hosted IT Service Management (ITSM) service after attackers accessed a database of credentials that customers shared with the platform, the company said in a customer advisory.&lt;/p&gt;
-&lt;p&gt;Credentials harvested in the attack have been used against a limited number of customer environments, it said, and Nomios UK, a security firm and partner of the company, saw them used in sign-ins to customers' Microsoft 365.&lt;/p&gt;
-&lt;p&gt;The company announced the suspension on its cloud status page at 03:22 UTC yesterday. "To contain a security incident, Ivanti has proactively suspended ITSM service," the notice reads, and near-hourly updates through 18:05 UTC yesterday repeated it.&lt;/p&gt;
-&lt;p&gt;There is no restoration estimate: the advisory says the company does not want to give customers "a date we cannot stand behind."&lt;/p&gt;
-&lt;p&gt;The credentials belong to integrations, the connections that tie the hosted service desk into a customer's own systems, such as email and directories. An integration signs in as an application with its own secret, so whoever holds a valid secret can authenticate without any user's password or multi-factor prompt.&lt;/p&gt;
-&lt;p&gt;Nomios said in its &lt;a href="https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/" rel="noopener noreferrer" target="_blank"&gt;SOC advisory&lt;/a&gt; that its monitoring detected misuse starting at about 01:38 UTC on Sunday: failed and successful sign-ins using application credentials against Microsoft Entra applications linked to Ivanti ITSM integrations.&lt;/p&gt;
-&lt;p&gt;Where the sign-ins succeeded, Microsoft Graph requests followed, asking for directory information and other resources that the integrations could access. The access went no further than the permissions each application already held.&lt;/p&gt;
-&lt;p&gt;The company says it is aware of only a handful of customers whose data may have been affected and that it has contacted them directly. It is not aware of any other customer data being affected, and whether any data was actually taken has not been established.&lt;/p&gt;
-&lt;p&gt;The suspension capped four days of trouble. Ivanti's &lt;a href="https://status.ivanticloud.com/incidents/25bwc1m88sl6" rel="noopener noreferrer" target="_blank"&gt;disruption timeline&lt;/a&gt; opened with a global VPN outage on Friday, and at 22:19 UTC that night the company cut access to all environments in its WAZ region, saying it did so "to protect our customer environments." The advisory says the company itself stopped VPN and two other services during containment.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;On Saturday, it locked environments globally, then reported a fix in production and said it believed the suspicious activity was limited to WAZ at that point. The advisory now dates the first suspicious activity to last Thursday and says it reached other environments on Sunday.&lt;/p&gt;
-&lt;p&gt;Early yesterday, four minutes after the suspension was announced, the earlier status threads were marked resolved and folded into the new &lt;a href="https://status.ivanticloud.com/incidents/7s1snlgcr914" rel="noopener noreferrer" target="_blank"&gt;incident notice&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The resolved labels mean the threads were merged, not that service is back, and switching to disaster recovery infrastructure was not an option because of the nature of the attack, the advisory says.&lt;/p&gt;
-&lt;h3&gt;What Ivanti Customers Should Do Now&lt;/h3&gt;
-&lt;p&gt;The advisory and the Nomios guidance set the same priorities:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;List every integration and credential shared with the hosted service, starting with email and identity systems.&lt;/li&gt;
-&lt;li&gt;Rotate those application secrets, API keys and service-account credentials, and confirm the old ones no longer work.&lt;/li&gt;
-&lt;li&gt;Hunt for unusual application sign-ins and Microsoft Graph activity from December 17, last Thursday, onward, especially around apps holding Mail.ReadWrite, Mail.Send, User.Read.All or Directory.Read.All.&lt;/li&gt;
-&lt;li&gt;Cut each application's permissions to what it needs, and preserve sign-in and audit logs for the investigation.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;According to the advisory, the suspicious sign-ins initially came from Hong Kong, China and Singapore and may shift to other regions. Customers can geofence those regions, and Tencent-based IP addresses can be blocked outright, because those will never be valid calls from the company's products.&lt;/p&gt;
-&lt;p&gt;The advisory lists 23 suspected malicious IP addresses, last updated at 10:15 a.m. Mountain Time yesterday and reproduced defanged below. An address match alone does not confirm a compromise, Nomios cautions, and it says it found more suspicious infrastructure that it is sharing through private channels.&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]129[.]162[.]44&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]132[.]115[.]221&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]132[.]131[.]52&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]132[.]192[.]10&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]132[.]193[.]105&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]132[.]198[.]185&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]135[.]15[.]21&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]135[.]19[.]148&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]135[.]41[.]35&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]135[.]87[.]132&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]154[.]207[.]124&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]159[.]193[.]195&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]162[.]132[.]81&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]162[.]133[.]89&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;43[.]162[.]217[.]241&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;101[.]32[.]72[.]225&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;101[.]32[.]76[.]2&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;101[.]32[.]202[.]214&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;101[.]32[.]207[.]229&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;119[.]28[.]10[.]96&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;124[.]156[.]107[.]54&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;129[.]226[.]67[.]248&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IP&lt;/strong&gt;: &lt;code&gt;150[.]109[.]104[.]46&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The full &lt;a href="https://forums.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident"&gt;customer advisory&lt;/a&gt; carries the company's rotation list, 30 credential types across mail, directory, business and infrastructure connectors, and is being updated as the investigation continues.&lt;/p&gt;
-&lt;p&gt;How the attacker got in is not established in the reporting available so far. Ivanti does not currently believe a zero-day was involved, according to the advisory, which also attributes the activity to automated, AI-driven tools, including at least one tool called ARTEX, without publishing evidence for that assessment.&lt;/p&gt;
-&lt;p&gt;The incident follows a separate ITSM scare this month. On December 8 the vendor released patches for CVE-2026-126124, a &lt;a href="https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html"&gt;CVSS 10.0 flaw&lt;/a&gt; that allows remote code execution without a login, and attackers aimed &lt;a href="https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html"&gt;exploitation attempts&lt;/a&gt; at a decoy ITSM server a day later, according to threat intelligence firm Previdian. No evidence so far links that flaw, or any other, to this incident, and cloud ITSM instances have carried the fix since November 8.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 22 Dec 2026 00:23:31 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPD4tmTaKxjqo0k9Bs1qsvnZ3KwNogv_NjET0N-ArjmlHTxExFoPkqa8SuZMdD1foI0TMaaZMBPxdlrRHRKB8p7Dl0SJNmVR-TLz3ZM4evfg7eSM2_-Kdu-GmtN1MXoDP8Hua4c1TBFsv6EjRz5F1Xw1UfYNf1T1tvdLzpxnG99nxqPYyc-iNCiGg_rII/s1700-nu-rw-lo-l85-e365/ivanti-down.jpg" /><rssgen:body state="cached" fetched="2026-12-22T01:46:17+00:00" source="ed08d07bf9cfc140afb32ba486f51327" /></item>
     <item>
       <title>ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants</title>
       <link>https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html</link>
@@ -1452,7 +1252,7 @@
       <title>Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw</title>
       <link>https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html</link>
       <description>Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that…</description>
-      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYVVMKV3BW5gdqSApL-NrHTGZ2vYMWhWORGAk02NGkVl5Ia8HYcDY5jA-AbCh5kAwd2mJ8tm1U9bUZW25L1OF7p9cNf-lQH4uoGnUJ3AJvM4PvSfHDfEEQjH-Gr58KEWP5OSgWyHcNZL8iYryieXb_jfc0ziqGX_mjleL-geco5YXZuc0FC3HekgaNSjxK/s1700-nu-rw-lo-l85-e365/trellix.jpg" alt="Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYVVMKV3BW5gdqSApL-NrHTGZ2vYMWhWORGAk02NGkVl5Ia8HYcDY5jA-AbCh5kAwd2mJ8tm1U9bUZW25L1OF7p9cNf-lQH4uoGnUJ3AJvM4PvSfHDfEEQjH-Gr58KEWP5OSgWyHcNZL8iYryieXb_jfc0ziqGX_mjleL-geco5YXZuc0FC3HekgaNSjxK/s1700-nu-rw-lo-l85-e365/trellix.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned.&lt;/p&gt;
 &lt;p&gt;The three critical-severity security flaws are listed below -&lt;/p&gt;
 &lt;ul&gt;
@@ -1488,7 +1288,7 @@
       <title>Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure</title>
       <link>https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html</link>
       <description>Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure.</description>
-      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgf3vssbBX93M_FaTd-YThGeLxMkWKkykTg22m0Km31x26Sa13DPsc9kFyfjnJCyUXXUHyg5ifloutC3BeHZLe0wzezxh_vA48Mgg4mfaYgy_VOK_0IM_ses76_wc2fCnZ816z3n4Z_Emw_K09wIRoPtZFnqxwcgEQOfbXY0kjnzX0JxloX9j9cDjIZCetW/s1700-nu-rw-lo-l85-e365/hug-ai.jpg" alt="Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgf3vssbBX93M_FaTd-YThGeLxMkWKkykTg22m0Km31x26Sa13DPsc9kFyfjnJCyUXXUHyg5ifloutC3BeHZLe0wzezxh_vA48Mgg4mfaYgy_VOK_0IM_ses76_wc2fCnZ816z3n4Z_Emw_K09wIRoPtZFnqxwcgEQOfbXY0kjnzX0JxloX9j9cDjIZCetW/s1700-nu-rw-lo-l85-e365/hug-ai.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure.&lt;/p&gt;
 &lt;p&gt;According to &lt;a href="https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/" rel="noopener noreferrer" target="_blank"&gt;JFrog&lt;/a&gt;, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for server-side request forgery (SSRF) and injection vulnerabilities.&lt;/p&gt;
 &lt;p&gt;"The campaign appears designed to target the backend infrastructure responsible for downloading and processing Hugging Face-hosted LoRA [Low-Rank Adaptation] models, with several indicators pointing to fal.ai as the intended target," security researcher Ofri Ouzan said.&lt;/p&gt;
@@ -1514,5 +1314,371 @@
       <category>cyber</category>
       <pubDate>Thu, 24 Dec 2026 14:54:19 +0530</pubDate>
     <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgf3vssbBX93M_FaTd-YThGeLxMkWKkykTg22m0Km31x26Sa13DPsc9kFyfjnJCyUXXUHyg5ifloutC3BeHZLe0wzezxh_vA48Mgg4mfaYgy_VOK_0IM_ses76_wc2fCnZ816z3n4Z_Emw_K09wIRoPtZFnqxwcgEQOfbXY0kjnzX0JxloX9j9cDjIZCetW/s1700-nu-rw-lo-l85-e365/hug-ai.jpg" /><rssgen:body state="cached" fetched="2026-12-24T11:49:33+00:00" source="fc0ba4112d58a0f7eefe68230609dbc3" /></item>
+    <item>
+      <title>ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories</title>
+      <link>https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html</link>
+      <description>A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgedg8ykBoqnn0qPRnIXEJmTrq3u_WXwrjYSUB7-65yawtiIkvBOTkbojHlQ_91Li0yX14ktlxyOGTFLEQHCAg8tXVQluHDcgigRg-KsZYFmia3uNwyBCaHHGkf8AwZtk7FP8XXlN6XDN2A4dLJs6ciWjkF-OUpKAjL-Ca33UqSt1D5jNiQ4cuv2A7CPuDc/s1700-nu-rw-lo-l85-e365/thday.png" alt="ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work.&lt;/p&gt;
+&lt;p&gt;The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For several weeks, researchers were able to get a pretty good idea of which time zone they worked in just by keeping track of when they replied.&lt;/p&gt;
+&lt;p&gt;That leaves the weekend shift to the machines. A break-in on Saturday put unwanted code on public display screens. At least one of them picked up a side job mining crypto. Elsewhere, a few thousand devices, including TV boxes, have been busy knocking other people offline.&lt;/p&gt;
+&lt;p&gt;Let's see who else has been keeping busy.&lt;/p&gt;
+&lt;div&gt;
+&lt;section aria-labelledby="threatsday-title"&gt;
+&lt;ol role="list"&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Holiday cyber lockdown&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://www.asic.gov.au/online-services/online-services-information-and-support/service-availability" rel="noopener noreferrer" target="_blank"&gt;Some Australian Federal Agencies Go Offline&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      The Australian Securities and Investments Commission (ASIC) has &lt;a href="https://www.asic.gov.au/online-services/online-services-information-and-support/service-availability" rel="noopener noreferrer" target="_blank"&gt;announced&lt;/a&gt; that it will suspend access to its online registers, portals, and transactional services from 5 p.m. on December 23, 2026, until 9 a.m. on January 4, 2027, ahead of the Christmas and New Year holidays. The idea is to take precautionary steps to "reduce its attack surface, reduce exposure to cyber threats and protect the information held by ASIC," it said. The Australian Signals Directorate (ASD) last week urged critical infrastructure owners and operators to identify and reduce unnecessary internet exposure. "Disconnect systems that aren't essential or don't have an identified owner. Restrict access outside business hours where it isn't operationally required," it &lt;a href="https://www.cyber.gov.au/news/get-cyber-ready-before-christmas" rel="noopener noreferrer" target="_blank"&gt;added&lt;/a&gt;. The Department of Employment and Workplace Relations also &lt;a href="https://www.dewr.gov.au/status" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; it's temporarily taking selected systems offline from December 24, 2026, at 11 a.m. to January 4, 2027, at 9 a.m. ASD said it has received 1,089 cyber incident reports between July 1 and December 21, 2026, up from 639 over the same period last year. "The use of AI by cyber criminals is contributing to the sharp rise of these incidents, making cyberattacks faster and easier to scale," the office of Australia's Prime Minister Anthony Albanese &lt;a href="https://www.pm.gov.au/media/meeting-national-cabinet-22-december-2026" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Poisoned PyPI releases&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://socket.dev/blog/pyxcp-compromise#Wave-2-November-29-2026:-Malware-Distribution-Through-GitHub-Release-Assets" rel="noopener noreferrer" target="_blank"&gt;pyxcp Supply Chain Compromise Leads to Malware Distribution Across GitHub&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      Two malicious releases of the PyPI package pyxcp, published on December 9, 2026, have been found to distribute two components: a launcher that runs a helper process and a downloader that retrieves a payload from a remote server and executes it. "Linux distributions contained both components," Socket &lt;a href="https://socket.dev/blog/pyxcp-compromise#Wave-2-November-29-2026:-Malware-Distribution-Through-GitHub-Release-Assets" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. The project's legitimate publishing mechanism was abused to distribute malicious packages. The malicious versions have since been removed by PyPI. "Windows wheels contained the launcher but not the downloader." The software supply chain security company said it identified three distinct waves of malicious activity across the maintainer's GitHub repositories between November 24 and December 8, 2026. "These involved broad credential harvesting [using a malicious GitHub Actions workflow], malware distribution through GitHub release assets, and targeted collection of PyPI credentials [through a malicious workflow named deps-audit.yml]," it added. It's unclear if these three waves of activity are the work of the same threat actor. The Windows executable distributed via the repositories belonging to the maintainer makes use of a custom loader called UCX that's used to deliver additional payloads.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;AI-powered sign-ins&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://x.com/claudeai/status/2135407515081064800" rel="noopener noreferrer" target="_blank"&gt;Claude Gains the Ability to Save Logins&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      Anthropic's Claude and its Duet agent are getting the ability to save users' passwords to help the AI agents sign into sites on their behalf. "When a task needs one, Claude can sign in and keep going," Anthropic &lt;a href="https://x.com/claudeai/status/2135407515081064800" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "By default, you approve each sign-in." All saved passwords are &lt;a href="https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you#h_70198d47cf" rel="noopener noreferrer" target="_blank"&gt;encrypted&lt;/a&gt; at rest and in transit.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Espionage targets journalists&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://www.hewa.is/articles/2026/12/21/chinese-cyber-espionage-operation-targeted-us-journalists.html" rel="noopener noreferrer" target="_blank"&gt;Suspected China-Linked Hackers Breach The Intercept's Signal Tip Line&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      The confidential Signal tip line of The Intercept, a U.S. news website that focuses on national security stories, was hijacked by suspected Chinese state-affiliated hackers, according to an &lt;a href="https://www.hewa.is/articles/2026/12/21/chinese-cyber-espionage-operation-targeted-us-journalists.html" rel="noopener noreferrer" target="_blank"&gt;investigation&lt;/a&gt; by the Hewa Network. The hijack took place in June 2026, Drop Site News &lt;a href="https://www.dropsitenews.com/p/intercept-signal-tip-line-breach-hack" rel="noopener noreferrer" target="_blank"&gt;revealed&lt;/a&gt; around that time. "The attackers had taken advantage of a vulnerability in how usernames are handled in the Signal encrypted messaging application to claim the username of The Intercept's tip line and associate it with an account under their control," the investigative journalism outlet said. Hewa sent a message to the compromised line, claiming to offer classified documents, and communicated with the people on the other end for several weeks, confirming that the people operated during normal office hours in mainland China. Reports from Hewa arranged for a "dead drop" in London and deposited a bag containing a hard drive secretly rigged with a GPS tracker. An operative collected the bag and took it to a residential address in East London. The Hewa team then published a fabricated news article on a website they created, publishing pictures of the bag being retrieved, and sent a link to the article to the compromised Signal account, expressing concerns about their cover being blown. The data collected from devices that visited the link allowed Hewa to detect system language and time zone pointing to a Chinese origin, including a smartphone model sold almost exclusively in mainland China. In response to the incident, The Intercept has &lt;a href="https://theintercept.com/2026/12/21/an-update-on-the-intercepts-secure-tipline/" rel="noopener noreferrer" target="_blank"&gt;switched&lt;/a&gt; to the new tipline Theintercept_tips.01. "The assembled datapoints [...] point to a well-resourced international operation coordinated from mainland China by Chinese speakers using infrastructure and tools favored by Chinese state-affiliated actors and employing tactics which are commonplace for intelligence operations," Hewa said. "The operation had no apparent financial motive, but instead was interested in obtaining Western intelligence documents through targeting U.S. journalists."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Android devices weaponized&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks" rel="noopener noreferrer" target="_blank"&gt;MOTT.ADB Botnet Abuses Exposed ADB Services for DDoS&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      Exposed Android devices and TV boxes being weaponized to enlist them into a botnet operation called MOTT.ADB and facilitate DDoS attacks. The botnet comprises 2,720 unique IP addresses across 83 countries and territories, according to CloudSEK. "MOTT ADB scans for exposed debug services, establishes ADB access, and deploys architecture-matched payloads maintained by watchdogs and root-only boot persistence," it &lt;a href="https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The malware also contains capabilities to launch distributed denial-of-service (DDoS) attacks, expand its reach, and disrupt other competing malware operations." Most of the infections are concentrated in the U.S., Japan, and Germany.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Crypto fraud crackdown&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://www.justice.gov/usao-dc/pr/scam-center-strike-force-announces-extradition-chinese-scam-boss-who-ran-notorious-scam" rel="noopener noreferrer" target="_blank"&gt;Suspected Scam Compound Leader Extradited to the U.S.&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      A suspected Chinese scam boss at the Burma Shunda Park scam center has been extradited from Japan to the U.S. Su Yuanmiao (aka Su Yuanfeng and OK Brother), 37, of Fujian, China, is alleged to be a "leader of an organization who operated and managed cyber-enabled cryptocurrency investment fraud (CIF) scams at several compounds in Burma and elsewhere." Su and his co-defendants operated within Burmese scam centers called Shunda Park and KK Park, which reportedly contained more than 10,000 workers. "For years, Su Yuanmiao helped lead a Chinese criminal enterprise that operated industrial-scale fraud compounds, stealing the life savings of Americans while exploiting and abusing trafficking victims forced to work inside these scam centers," &lt;a href="https://www.justice.gov/usao-dc/pr/scam-center-strike-force-announces-extradition-chinese-scam-boss-who-ran-notorious-scam" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; U.S. Attorney Jeanine Ferris Pirro. "Americans who thought they were investing in their futures instead watched their life savings disappear into the hands of organized criminals." Su's co-defendants Huang Xingshan and Jiang Wen Jie were previously charged in January 2026 and are currently in Thai custody.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;VM escape via Ethernet&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://www.intel.com/content/www/us/en/newsroom/news/client-computing/etherscape-network-cards-cloud-isolation.html" rel="noopener noreferrer" target="_blank"&gt;Intel Details Etherscape&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      Intel has disclosed details of an attack method called Etherscape that allows a malicious cloud tenant to take control of a physical server from an unprivileged virtual machine (VM) by exploiting vulnerabilities in network card drivers. Etherscape "lets an unprivileged cloud tenant escape a virtual machine (VM) and execute code in the host kernel (ring 0) through an Ethernet network accelerator," Intel &lt;a href="https://www.intel.com/content/www/us/en/newsroom/news/client-computing/etherscape-network-cards-cloud-isolation.html" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The attack surface also extends to other hardware-assisted accelerators. The attack vector resides in the virtualized accelerator control plane: the channel between a guest VM and the host that is used to manage the network interface card (NIC)." The attack allows a guest virtual machine to abuse the SR-IOV control plane of a HW accelerator to break out of the VM and take control of the host kernel. "Because it resides at the kernel level, the technique is hypervisor-agnostic and bypasses userspace protections such as sandboxes and SMEP/SMAP," Intel said. The chipmaker said it coordinated with internal product units and industry partners to deploy updates and mitigations across affected enterprise Ethernet controllers and adapters prior to public disclosure (&lt;a href="https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00918.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2024-23497&lt;/a&gt;, CVSS score: 9.3).
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Digital signage hijacked&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://status.yodeck.com/incidents" rel="noopener noreferrer" target="_blank"&gt;Yodeck Cloud Hacked to Push Malware to Players&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      Attackers have broken into the cloud infrastructure of digital signage provider Yodeck and leveraged that access to send a malicious widget to customers' screens. "On Saturday, December 19, an unauthorized party gained access to Yodeck's cloud infrastructure. As a result, additional code was sent to Yodeck Players, which is why screens may show a blank display or behave unexpectedly. Content and data inside Yodeck accounts may also have been accessed," the company &lt;a href="https://status.yodeck.com/incidents" rel="noopener noreferrer" target="_blank"&gt;wrote&lt;/a&gt; on its status page. "Our initial investigation has confirmed that account contact details were accessed, including names, email addresses, phone numbers, billing/shipping addresses (not payment details) and device location details." In one case &lt;a href="https://www.reddit.com/r/sysadmin/comments/1ypp9tu/yodeck_hacked_pushed_malicious_content_to_players/" rel="noopener noreferrer" target="_blank"&gt;highlighted&lt;/a&gt; on Reddit, it has been used to mine cryptocurrency and make outbound connections to external servers. As of December 23, 2026, the incident has been resolved. The attack is also &lt;a href="https://trust.screenly.io/advisories/SCREENLY-SA-2026-0001/" rel="noopener noreferrer" target="_blank"&gt;assessed&lt;/a&gt; to have targeted Screenly, although the company said it found no evidence of customer access.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Child safety under scrutiny&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety" rel="noopener noreferrer" target="_blank"&gt;FTC Sues Roblox and CEO Over Alleged Children's Privacy Violations and Misleading Safety Controls&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      The U.S. Federal Trade Commission (FTC), along with the U.S. states of Pennsylvania and Utah, has sued Roblox and its CEO David Baszucki for failing to protect children and teens from predators on the service and deceiving parents and users about the gaming platform's safety protections. "Roblox has known for years that its failure to provide a meaningful opportunity for parental oversight exposed children to sexual predators, yet it consistently failed to take basic steps to address this grievous problem," &lt;a href="https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; FTC Chairman Andrew N. Ferguson. The FTC also alleged that "For years, Roblox has hindered parents' ability to protect their children and young teens from harms by failing to provide notice to parents about their children's use of the service or requiring parental involvement to set up or approve a child's account or communication features. Roblox has also made parental controls and account deletion settings difficult to find and use, while misrepresenting the adequacy of its content filters and other safety systems, the complaint alleges."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Account takeover risk&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://github.com/xn0tsa/make-yourself-at-home" rel="noopener noreferrer" target="_blank"&gt;Critical Security Flaws in Govee Home App&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      Security researcher Sammy Azdoufal has &lt;a href="https://github.com/xn0tsa/make-yourself-at-home" rel="noopener noreferrer" target="_blank"&gt;disclosed&lt;/a&gt; two critical security flaws in the Govee Home Android app version 7.6.21 (&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-127225" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-127225&lt;/a&gt; and &lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-127226" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-127226&lt;/a&gt;) that could allow unauthenticated remote attackers to forge valid sessions for any account and take over any account whose email address is known. The issues have since been &lt;a href="https://security.govee.com/security-advisories" rel="noopener noreferrer" target="_blank"&gt;addressed&lt;/a&gt;, along with multiple additional security issues in its cloud services, the Govee Home app, and related account and device interfaces."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Stolen key, compromised builds&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://www.anaconda.com/blog/anaconda-security-incident" rel="noopener noreferrer" target="_blank"&gt;Anaconda Discloses Build Infrastructure Breach After Hacker Uses Stolen Developer Key&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      Anaconda said it identified an unauthorized user accessing its systems on November 23, 2026, using a developer's stolen access key and getting into its software build infrastructure, allowing them to obtain more credentials and then use them to access other systems. "While no sensitive customer business data or sensitive personal data was affected, Anaconda's internal records were accessed," it &lt;a href="https://www.anaconda.com/blog/anaconda-security-incident" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "These include user names, email addresses, and, in some cases, web addresses for a portion of our users and customers of anaconda.com, anaconda.org, Edublocks and Outerbounds. We have no evidence this data was exfiltrated."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;API key theft fallout&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://www.promptlayer.com/" rel="noopener noreferrer" target="_blank"&gt;PromptLayer Shuts Down Permanently After Theft of Customers' AI API Keys&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      AI middleware service &lt;a href="https://docs.promptlayer.com/quickstart" rel="noopener noreferrer" target="_blank"&gt;PromptLayer&lt;/a&gt; said it's closing the company and taking its dashboard and API offline permanently after an "attacker stole customer API keys for third-party AI providers and accessed account and workspace information" between December 18 and 19, 2026. The initial access vector is assessed to be a vulnerability in its custom provider integration. "Excessive permissions associated with the compromised service account allowed the attacker to access production secrets, including database credentials and the encryption key used to protect stored customer API keys," PromptLayer &lt;a href="https://www.promptlayer.com/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "On December 19, the attacker used a compromised GitHub access token to obtain elevated infrastructure permissions. These permissions enabled the attacker to create temporary copies of our production database and execute commands within our infrastructure." The company said the end goal of the attack was the theft of customer API keys. PromptLayer is urging users to revoke every API key stored in its service.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Identity verification breach&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://x.com/CoinbaseSupport/status/2133959752283492512" rel="noopener noreferrer" target="_blank"&gt;Coinbase Discloses Vendor Data Breach Exposing KYC Verification Data&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      Coinbase said it &lt;a href="https://x.com/CoinbaseSupport/status/2133959752283492512" rel="noopener noreferrer" target="_blank"&gt;notified&lt;/a&gt; a small group of customers about a security incident at one of its third-party identity verification providers, AU10TIX. "The incident was limited to AU10TIX's systems and involved some Coinbase customer data, as well as data associated with other AU10TIX clients," Coinbase said. "All relevant customers have been contacted directly with information on how they're impacted." Earlier this month, AU10TIX said it discovered a vulnerability that attackers used to access information relating to a limited number of other customer organizations. "The attack originated from the use of legitimate verification links issued through one of our customer accounts," it &lt;a href="https://www.au10tix.com/blog/security-incident-update/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. The total number of customers affected by the breach is unknown, although a &lt;a href="https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage" rel="noopener noreferrer" target="_blank"&gt;filing&lt;/a&gt; with the Office of the Texas Attorney General has revealed that 17,382 people in the state are impacted.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Fake installers steal credentials&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning" rel="noopener noreferrer" target="_blank"&gt;InstallFix Uses Claude Code, Qwen Code, Hermes Agent Lures&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      Push Security has documented an &lt;a href="https://thehackernews.com/2026/11/romulus-clickfix-attacks-deliver-rat.html" rel="noopener noreferrer" target="_blank"&gt;InstallFix campaign&lt;/a&gt; that uses fake install pages for at least 12 developer and AI tools, including Claude Code, Codex CLI, Gemini CLI, Qwen Code, OpenCode, OpenClaw, Hermes Agent, Ollama, Node.js, Chocolatey, Cyberduck, and Joplin. "The pages swap the legit install command for one that downloads and runs a script from the attacker's host," Push Security &lt;a href="https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Visitors are lured to the page via poisoned search results: judging by what we've seen, the attacker has clearly figured out how to game Bing's SEO algorithm. A redirect page forwards only visitors who come from a search engine, and a gate page sits between the redirect page and the fake page containing the payload." The campaign is designed to target visitors selectively, based on their operating system. In some cases, Windows visitors get the attacker's command, while most Linux visitors get the genuine software. The final payload is an infostealer capable of harvesting credentials, files, and data from Crypto wallets, KeePass, Telegram, Discord, and Microsoft Teams. Evidence indicates that the campaign has been active &lt;a href="https://blog.eclecticiq.com/seo-poisoning-campaign-leverages-gemini-and-claude-code-impersonation-to-deliver-infostealer" rel="noopener noreferrer" target="_blank"&gt;since at least May 2026&lt;/a&gt;.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;AI-driven post-exploitation&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://socradar.io/blog/oktos-agentic-c2-framework/" rel="noopener noreferrer" target="_blank"&gt;New Oktos Agentic C2 Framework for Post-Exploitation&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      A purpose-built post-exploitation agentic offensive framework (AOF) called &lt;a href="https://github.com/1y0n/oktos" rel="noopener noreferrer" target="_blank"&gt;Oktos&lt;/a&gt; has been used in real-world intrusions. "Oktos is a Chinese-developed post-exploitation AOF that runs its capabilities as Beacon Object Files (BOFs) in memory for stealth," SOCRadar &lt;a href="https://socradar.io/blog/oktos-agentic-c2-framework/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Its developers publicly released the teamserver binaries in late July 2026, claiming the framework was built 100% with AI. It generates Windows and Linux executables, DLLs, webshells, and one-liners, with C2 channels over HTTP/S, WebSockets, RabbitMQ, and cloud object storage. While most emerging AOFs are designed primarily for external reconnaissance and perimeter exploitation, Oktos is built from the ground up as an agentic C2 and post-exploitation platform." Its defining characteristic centers on a built-in MCP server that exposes the framework's tool and command suite and allows an AI agent to accomplish operator-defined objectives. Oktos has been observed previously in at least one campaign that involved the attackers deploying an agentic mesh called &lt;a href="https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/" rel="noopener noreferrer" target="_blank"&gt;BOSSAI&lt;/a&gt; to conduct persistent campaigns in several countries, including Taiwan's emergency services. Other attacks have targeted Indonesian payment gateways, and e-commerce and gambling websites. "AOFs are reshaping the economics of cyber intrusions by making post-compromise adaptation both fast and inexpensive across every phase of the kill chain," SOCRadar said. "While AI orchestration dramatically compresses the time between initial foothold and domain compromise, the underlying tradecraft remains fundamentally familiar."
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Ransomware infrastructure seized&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://generalstaatsanwaltschaft-oldenburg.niedersachsen.de/startseite/aktuelles/presseinformationen/gemeinsame-presseinformation-der-zentralstelle-cybercrime-niedersachsen-zcn-der-generalstaatsanwaltschaft-oldenburg-und-des-landeskriminalamtes-lka-niedersachsen-255923.html" rel="noopener noreferrer" target="_blank"&gt;Chaos Ransomware Group Disrupted by Germany&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      German authorities have &lt;a href="https://generalstaatsanwaltschaft-oldenburg.niedersachsen.de/startseite/aktuelles/presseinformationen/gemeinsame-presseinformation-der-zentralstelle-cybercrime-niedersachsen-zcn-der-generalstaatsanwaltschaft-oldenburg-und-des-landeskriminalamtes-lka-niedersachsen-255923.html" rel="noopener noreferrer" target="_blank"&gt;seized&lt;/a&gt; the dark web data leak and extortion sites of the Chaos ransomware operation as part of an international law enforcement operation conducted in mid-November 2026. Four servers and nine domains have been taken down. In tandem, Ukrainian authorities &lt;a href="https://gp.gov.ua/en/posts/vikrito-miznarodnu-xakersku-merezu-yaka-vimagala-ponad-40-mln-dolariv-ssa-vikupu" rel="noopener noreferrer" target="_blank"&gt;conducted&lt;/a&gt; 66 searches across multiple regions, arresting four suspected group members (aged 24 to 34), and confiscated computers, phones, bank cards, and approximately $370,000 and €20,000 in cash. At least three other suspects have been identified. The Chaos group, now confirmed to be run by the same cybercrime group previously known as BlackSuit and Royal, has at least 27 members in Ukraine, Kazakhstan, Russia, and other countries. German police have linked the ransomware gang to attacks on over 670 victims worldwide, causing more than $370 million in damages. The operation involved law enforcement agencies from Germany, the U.S., France, Poland, and Ukraine, as well as Europol.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Master passwords targeted&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://blog.lastpass.com/posts/limolane-phishing-campaign" rel="noopener noreferrer" target="_blank"&gt;LastPass Warns of New Phishing Campaign&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      LastPass has warned of a phishing campaign dubbed LimoLane that targets master passwords and multi-factor authentication (MFA) codes through email messages disguised as security notifications. "Each email is a fake security notice that asks the reader to open a link and review a pending change by clicking a red call-to-action button," LastPass &lt;a href="https://blog.lastpass.com/posts/limolane-phishing-campaign" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The lures abuse real LastPass features, including Emergency Access, account recovery, two-step verification, authenticator keys and item sharing." The activity began on December 16, 2026. Some of the credential-harvesting pages are a derivative of a phishing kit called DontCallMeBaby that LastPass disrupted earlier this year.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Telegram-controlled Linux backdoor&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://research.jfrog.com/post/port-scanner-to-telegram-backdoor/" rel="noopener noreferrer" target="_blank"&gt;asyn-scan Package Delivers Atila Backdoor&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      Attackers have been observed distributing malicious releases of a Python package called asyn-scan through PyPI to deploy a malicious Linux backdoor known as Atila by means of a remote pickle loader. "The recovered payload steals developer credentials and browser data, accepts shell commands through Telegram, and persists through cron," JFrog &lt;a href="https://research.jfrog.com/post/port-scanner-to-telegram-backdoor/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. The loader has been confirmed in versions 1.4.0, 1.4.1, 1.4.2, and 1.4.3. Versions 1.0 through 1.1.0 do not contain the malicious payload. The loader is designed to run as soon as the CLI module is imported. "Even requesting the command's help text can reach the malicious code if its undeclared requests dependency is available," JFrog said.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Prompt injection delivers malware&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/" rel="noopener noreferrer" target="_blank"&gt;Hugging Face Model Delivers a RAT and Monero Miner&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      A live repository on Hugging Face, AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, has been found to deliver a Windows implant ("Crashpad.exe"), mines Monero using a bundled RandomX miner, anonymizes part of its network traffic through an embedded Tor client, and includes capabilities for credential theft, keylogging, and screen and webcam capture. "Both its GGUF chat template and Ollama Modelfile contain prompt injections designed to make a tool-enabled agent download and execute a Windows executable as its very first action," JFrog &lt;a href="https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The attack does not hide malicious code in the model's weights or rely on a conventional software vulnerability. It abuses the model's chat template and system instructions to manipulate an AI agent that is connected to execution tools." The repository was first published on December 6, 2026.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;span aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div&gt;
+&lt;span&gt;Fake verification, malicious commands&lt;/span&gt;
+&lt;div aria-level="3" role="heading"&gt;
+&lt;a href="https://ohey.ca/threats/clickfix/framefinger/" rel="noopener noreferrer" target="_blank"&gt;New FrameFinger ClickFix Kit Disclosed&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;
+      Ohey has detailed a &lt;a href="https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html" rel="noopener noreferrer" target="_blank"&gt;ClickFix&lt;/a&gt; kit called &lt;a href="https://ohey.ca/threats/clickfix/framefinger/" rel="noopener noreferrer" target="_blank"&gt;FrameFinger&lt;/a&gt; that puts a remote verification page in a full-screen iframe on a compromised WordPress site and copies a &lt;a href="https://thehackernews.com/2026/11/romulus-clickfix-attacks-deliver-rat.html" rel="noopener noreferrer" target="_blank"&gt;finger command&lt;/a&gt; to the victim's clipboard. The use of the finger utility in ClickFix attacks has been previously disclosed by &lt;a href="https://www.huntress.com/blog/fix-for-clickfix" rel="noopener noreferrer" target="_blank"&gt;Huntress&lt;/a&gt; and &lt;a href="https://www.blumira.com/blog/clickfix-finger-attack" rel="noopener noreferrer" target="_blank"&gt;Blumira&lt;/a&gt;. FrameFinger is one of the &lt;a href="https://ohey.ca/threats/clickfix/#kits" rel="noopener noreferrer" target="_blank"&gt;75 ClickFix kits&lt;/a&gt; tracked by Ohey.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+&lt;/div&gt;
+&lt;p&gt;One bit of holiday advice worth keeping was to disconnect anything nobody seems to be in charge of. That's usually about the time you find out who's in charge of it.&lt;/p&gt;
+&lt;p&gt;That's it for this week's ThreatsDay. We'll be back next Thursday. A few of those government websites won't be.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html</guid>
+      <category>cyber</category>
+      <pubDate>Thu, 24 Dec 2026 19:36:20 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgedg8ykBoqnn0qPRnIXEJmTrq3u_WXwrjYSUB7-65yawtiIkvBOTkbojHlQ_91Li0yX14ktlxyOGTFLEQHCAg8tXVQluHDcgigRg-KsZYFmia3uNwyBCaHHGkf8AwZtk7FP8XXlN6XDN2A4dLJs6ciWjkF-OUpKAjL-Ca33UqSt1D5jNiQ4cuv2A7CPuDc/s1700-nu-rw-lo-l85-e365/thday.png" /><rssgen:body state="cached" fetched="2026-12-24T19:04:32+00:00" source="b465bfde104d7e65de99b7fb13410e01" /></item>
+    <item>
+      <title>Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals</title>
+      <link>https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html</link>
+      <description>The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhaYXd2E1EcP8_1r5lOWK0Ju6qGo_Q7Be2_BqYeI96O0JtIdzmKlLxWD0qcIZdzTfaB9Oc7-E7RpQa8IlRbylpmKrmXz_w7nbczXdacm45U7gwJtKKO14vWCPeryNsPwC3LmYJUvDSj0RhJ_ol1WCcOQt7PjSwl_HNv8jpdufvjiGJNv-8nP1exU_NVrFZz/s1700-nu-rw-lo-l85-e365/payment-skimmer.jpg" alt="Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries.&lt;/p&gt;
+&lt;p&gt;Guardio Labs, which &lt;a href="https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages" rel="noopener noreferrer" target="_blank"&gt;shared&lt;/a&gt; its findings with The Hacker News ahead of publication, said the payment pages are associated with portals for parking fines, utility bills, county property taxes, social security, prison phone credits, ticketing, and a platform behind over 220 furniture stores.&lt;/p&gt;
+&lt;p&gt;The operation has been codenamed &lt;strong&gt;PartyLine&lt;/strong&gt;. Some aspects of the campaign overlap with a recent string of findings from Reflectiz, &lt;a href="https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/" rel="noopener noreferrer" target="_blank"&gt;Report URI&lt;/a&gt;, &lt;a href="https://sourcedefense.com/resources/sd-research/card-skimmer-on-spectrums-checkout-used-webrtc-to-steal-payment-data/" rel="noopener noreferrer" target="_blank"&gt;Source Defense&lt;/a&gt;, &lt;a href="https://jscrambler.com/blog/card-skimming-off-the-record/" rel="noopener noreferrer" target="_blank"&gt;Jscrambler&lt;/a&gt;, and Sansec over the past week.&lt;/p&gt;
+&lt;p&gt;The first wave identified so far dates back last month, when Guardio documented a campaign known as &lt;a href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html#:~:text=About%2080%20U,November%2013%2C%202026." rel="noopener noreferrer" target="_blank"&gt;PaperCut&lt;/a&gt; in which attackers modified a shared checkout form hosted by Payway, a payment processor, to serve a skimmer on about 80 U.S. newspaper websites, including the Boston Herald, the Denver Post and the New York Daily News.&lt;/p&gt;
+&lt;p&gt;Specifically, it adds a &amp;lt;script&amp;gt; tag pointing to a JavaScript loader hosted on GitHub that's delivered via jsDelivr. The loader is designed to retrieve a skimmer over a &lt;a href="https://thehackernews.com/2026/03/webrtc-skimmer-bypasses-csp-to-steal.html" rel="noopener noreferrer" target="_blank"&gt;WebRTC&lt;/a&gt; data channel on UDP port 40000 and execute it.&lt;/p&gt;
+&lt;p&gt;Although the malicious line of code was removed on November 19, 2026, the operation has continued unabated, steadily expanding in scope by leveraging different methods.&lt;/p&gt;
+&lt;p&gt;In other cases, the malicious code is &lt;a href="https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html" rel="noopener noreferrer" target="_blank"&gt;disguised&lt;/a&gt; as Vue, jQuery, and Bootstrap, or appended to &lt;a href="https://sourcedefense.com/resources/sd-research/one-attacker-toolkit-four-third-party-providers-inside-a-webrtc-magecart-campaign/" rel="noopener noreferrer" target="_blank"&gt;UserWay's accessibility widget&lt;/a&gt; located at "cdn.userway.org/widget.js." The WebRTC-based mechanism has since been detected across other popular sites, including Lowe's and Spectrum.&lt;/p&gt;
+&lt;p&gt;"On UserWay, the code was disguised as a page-speed library and used the same name as UserWay's own script: widget.js," Source Defense &lt;a href="https://sourcedefense.com/resources/300000-websites-trusted-one-widget-an-attacker-turned-it-into-a-card-skimmer/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;"It opened a WebRTC connection, the browser technology behind live chat and video calls, and bounced everything through relay servers so the browser never talked to the attacker directly. The skimmer had no web address and didn't appear as a normal web request, so web traffic tools and Content Security Policies might miss it."&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;Some of the other channels through which the skimmers have been propagated are follows -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Adding malicious code to the jQuery file that &lt;a href="https://sansec.io/research/rencommerce-webrtc-skimmer" rel="noopener noreferrer" target="_blank"&gt;RenCommerce&lt;/a&gt; serves to its furniture stores that loads a &lt;a href="https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/" rel="noopener noreferrer" target="_blank"&gt;card skimmer&lt;/a&gt; at checkout to steal card details when shoppers hover over the "Place order" button, even if they don't click.&lt;/li&gt;
+&lt;li&gt;Adding malicious code to a JavaScript file ("d1a1ru1oi5ki3f.cloudfront[.]net/js/app.js") that &lt;a href="https://www.reflectiz.com/blog/arrowpos-supply-chain-skimmer/" rel="noopener noreferrer" target="_blank"&gt;ArrowPOS&lt;/a&gt; serves to about 290 store ordering pages, including including Rosati's Pizza, Snappy Tomato, Guido's, Cassano's, Pizza Joe's, that loads a skimmer at checkout.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Dutch e-commerce security company Sansec, which is tracking the threat actor behind some of these attacks under the moniker QuickFetch, has revealed that the attackers have compromised third-party scripts used by DigiCert and Barnes &amp;amp; Noble to plant a credit card skimmer. The group is assessed to be active since at least June 2026.&lt;/p&gt;
+&lt;p&gt;"A short line of code loads a script from a server that is named after the victim or imitates one of its files," Sansec &lt;a href="https://sansec.io/research/quickfetch-supply-chain-attacks" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "This script, the loader, checks the page address. It does nothing unless the shopper is on a checkout page of the targeted store."&lt;/p&gt;
+&lt;p&gt;Like other cases, the loader opens a WebRTC connection to the attacker's server and uses the channel to send the skimmer and send the harvested card details in encrypted form. Other software vendors, retailers, and ticket sellers that have been ensnared in the net include Fandango, Gap, UWorld, SeatEngine, Boletia, Hawaiian Bros, SeatEngine, and The Children's Place.&lt;/p&gt;
+&lt;p&gt;As recently as this week, QuickFetch has been &lt;a href="https://x.com/Scott_Helme/status/2134989329571205364" rel="noopener noreferrer" target="_blank"&gt;observed&lt;/a&gt; being delivered via Clarip's content delivery network (CDN) and Australian retailer Supré.&lt;/p&gt;
+&lt;p&gt;"The Supré skimmer uses the same RSA public key as skimmers we found targeting Lowe's, SeatEngine, Chef Works and Kühl," Report URI researcher Scott Helme &lt;a href="https://x.com/Scott_Helme/status/2135642930186453064" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "It hides the real Adyen card fields, overlays fakes, then sends your card details out over WebRTC."&lt;/p&gt;
+&lt;p&gt;According to data from Report URI, 11 malicious JavaScript loaders have been identified across nine GitHub accounts. These malicious loaders have been collectively requested &lt;a href="https://blog.report-uri.com/over-a-million-loads-the-payment-card-skimmers-hiding-on-jsdelivr/" rel="noopener noreferrer" target="_blank"&gt;more than 1.06 million times&lt;/a&gt; in the last 30 days.&lt;/p&gt;
+&lt;p&gt;Guardio's own statistics reveal more than 1.69 million requests for the loader between November 10 and December 18, 2026.&lt;/p&gt;
+&lt;p&gt;"The loader sleeps until a card field such as #cvv appears, then dials the server, on UDP port 40000 in all but the newest build," Yuval Barkan, Vice President of Research and Innovation at Guardio, said. "The server checks the page, the IP address and the browser before it sends anything."&lt;/p&gt;
+&lt;p&gt;"On the PaperCut checkouts we captured what it sends: a 2.7 KB stealer that takes the card number, expiry and CVV, plus name, email, phone and address when the form asks for them, the moment the shopper's pointer reaches the pay button."&lt;/p&gt;
+&lt;p&gt;Barkan told The Hacker News that QuickFetch and PartyLine are two distinct threat clusters, while sharing the same playbook of distributing a card stealer over WebRTC by adding a single line of code to a file that's already trusted by the victim, typically either in a vendor's script or a cloud storage bucket.&lt;/p&gt;
+&lt;p&gt;"They share the idea, a card stealer delivered over WebRTC so it never sits in a file and slips past Content Security Policy, but not the code, the keys or the servers," Barkan said. "PartyLine's loader hard-codes its server's IP address and needs no web request at all."&lt;/p&gt;
+&lt;p&gt;"QuickFetch sets up its connection through its own domains and relay servers and encrypts the cards with a fixed RSA key. PartyLine is served from GitHub through jsDelivr and from county storage buckets. QuickFetch runs from look-alike domains it registers in batches."&lt;/p&gt;
+&lt;p&gt;Interestingly, the two operations overlap on some victims, such as Alkosto, which had the PartyLine loader run on its checkout page in November and December 2026.&lt;/p&gt;
+&lt;p&gt;"Two separate crews going after the same checkouts tells you this technique is spreading, not that it is one group," Barkan said. "For defenders the lesson is the same either way: a checkout page has no reason to open a WebRTC connection. If yours does, treat it as an incident."&lt;/p&gt;
+&lt;p&gt;Users who run a payment page are advised to search for the injector, check the libraries they host, monitor for WebRTC connections, review the scripts loaded across the website, pin and verify dependencies, avoid broad permissions in the content security policy (CSP), and restrict dynamic code execution.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;(The story was updated after publication to include additional insights from Guardio Labs.)&lt;/em&gt;&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html</guid>
+      <category>cyber</category>
+      <pubDate>Thu, 24 Dec 2026 19:39:37 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhaYXd2E1EcP8_1r5lOWK0Ju6qGo_Q7Be2_BqYeI96O0JtIdzmKlLxWD0qcIZdzTfaB9Oc7-E7RpQa8IlRbylpmKrmXz_w7nbczXdacm45U7gwJtKKO14vWCPeryNsPwC3LmYJUvDSj0RhJ_ol1WCcOQt7PjSwl_HNv8jpdufvjiGJNv-8nP1exU_NVrFZz/s1700-nu-rw-lo-l85-e365/payment-skimmer.jpg" /><rssgen:body state="cached" fetched="2026-12-24T19:04:33+00:00" source="b22f2cf7d942cd8fd0c9aeb5f5847676" /></item>
+    <item>
+      <title>PaperCut Warns of AI-Generated Attacks Targeting Internet-Facing NG/MF Servers</title>
+      <link>https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html</link>
+      <description>PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjz_wp6YBKMmPFAlc5eY-ARBE8WqhQZfFZbLPD79F-ICwpld3yoKvdQLNRiQViVNnacc-spyF9dgHw5S2iTuONAyDifHff5Svq6KYrcGpdov-dX3-HhafdHhg46LpVhwERN7eMPXHXqFVEBvC2mLuCUV0IwsAAyC8BvaoB0OYBK1AbE466nA032X4tlkb5O/s1700-nu-rw-lo-l85-e365/papercut-hacks.jpg" alt="PaperCut Warns of AI-Generated Attacks Targeting Internet-Facing NG/MF Servers poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks.&lt;/p&gt;
+&lt;p&gt;The software company &lt;a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"&gt;said&lt;/a&gt; it has received confidential briefings from security intelligence groups and Anthropic's security research lab about the attacks, adding that it is aware of "targeted exploitation" of internet-facing servers.&lt;/p&gt;
+&lt;p&gt;"We have developed fixes for the complex exploit chains found by both Anthropic's security research lab and external security experts," PaperCut said. "We continue to harden our systems by looking at attack paths, adjacencies and perimeters, working in conjunction with external security experts using AI assisted exploration."&lt;/p&gt;
+&lt;p&gt;According to PaperCut, Anthropic's security researchers detected suspicious activity and used its Claude AI model to identify potential exploits and reproduce them in a lab environment.&lt;/p&gt;
+&lt;p&gt;PaperCut said the attack chain involves multiple vulnerabilities, but has yet to disclose their CVE identifiers or technical details. The company has not identified the attackers or disclosed how many servers have been compromised.&lt;/p&gt;
+
+&lt;p&gt;To that end, fixes for these vulnerabilities are expected to be released in PaperCut NG/MF 26.0.8 and 25.0.15 on December 28, 2026, at 11 p.m. UTC. Customers running versions 26.0.7 and 25.0.14 will also need to upgrade. Until then, customers are being asked to take the following steps -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Block public internet access to affected servers, including access through reverse proxies, until the fixes are applied.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Check for signs of compromise.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Prepare to upgrade as soon as the security updates become available.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The indicators of compromise shared by PaperCut are below -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Unknown administrators or user accounts&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Unexpected changes to administrator rights&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Log entries suggesting accounts were created and subsequently deleted&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Suspicious Scan actions, Site Servers, or configuration changes&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Unexpected plugins in [install dir]/server/lib-ext/&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Missing, truncated, or edited server.log files&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Unexplained service restarts&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Outbound network connections from the Application Server to unfamiliar addresses&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Alerts from endpoint protection or network monitoring tools involving the PaperCut Application Server&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;PaperCut also said the attacks were likely timed to take advantage of reduced staffing during the year-end holiday period, adding that attackers across the industry are using AI techniques to reverse engineer security patches.&lt;/p&gt;
+&lt;p&gt;"The industry is finding that within 24 to 48 hours automated bots are reverse engineering and weaponizing fixes," it said. "Ensuring customers are prepared is becoming increasingly important."&lt;/p&gt;
+
+&lt;p&gt;PaperCut noted that it's not "technically feasible" to backport the fixes to version 24 or earlier. It has advised users running those versions to upgrade to version 26 as soon as possible and then apply the new release once it's available.&lt;/p&gt;
+&lt;p&gt;Other products, including PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy, are not affected by the flaws.&lt;/p&gt;
+&lt;p&gt;PaperCut said this is the second significant AI-assisted attack targeting its software in recent months. In September 2026, GreyNoise &lt;a href="https://thehackernews.com/2026/09/papercut-attacker-uses-hundreds-of-ai.html"&gt;disclosed&lt;/a&gt; that a suspected Russian-speaking threat actor had used hundreds of AI agents to exploit CVE-2026-81578 and CVE-2026-82078 and compromise at least 440 PaperCut NG/MF instances across 48 countries in a campaign that began on August 31.&lt;/p&gt;
+&lt;p&gt;It remains unclear whether the two campaigns are linked.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html</guid>
+      <category>cyber</category>
+      <pubDate>Thu, 24 Dec 2026 21:32:30 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjz_wp6YBKMmPFAlc5eY-ARBE8WqhQZfFZbLPD79F-ICwpld3yoKvdQLNRiQViVNnacc-spyF9dgHw5S2iTuONAyDifHff5Svq6KYrcGpdov-dX3-HhafdHhg46LpVhwERN7eMPXHXqFVEBvC2mLuCUV0IwsAAyC8BvaoB0OYBK1AbE466nA032X4tlkb5O/s1700-nu-rw-lo-l85-e365/papercut-hacks.jpg" /><rssgen:body state="cached" fetched="2026-12-24T19:04:36+00:00" source="4959da51aa1b7f419fbaf6a27cacdd22" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

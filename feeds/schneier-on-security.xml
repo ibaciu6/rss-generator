@@ -8,26 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 11:37:14 +0000</lastBuildDate>
-    <pubDate>Thu, 24 Dec 2026 11:37:14 +0000</pubDate>
+    <lastBuildDate>Thu, 24 Dec 2026 18:51:37 +0000</lastBuildDate>
+    <pubDate>Thu, 24 Dec 2026 18:51:37 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Friday Squid Blogging: Giant Squid Photo from Antarctic Ocean</title>
-      <link>https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html</link>
-      <description>Friday Squid Blogging: Giant Squid Photo from Antarctic Ocean Nice photo. As usual, you can also use this squid post to talk about the security stories in the news that I haven’t covered. Blog moderation policy.</description>
-      <content:encoded>
-&lt;div&gt;
-&lt;h2&gt;Friday Squid Blogging: Giant Squid Photo from Antarctic Ocean&lt;/h2&gt;
-&lt;p&gt;Nice &lt;a href="https://www.surfer.com/news/giant-squid-antarctic-photos"&gt;photo&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;As usual, you can also use this squid post to talk about the security stories in the news that I haven’t covered.&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.schneier.com/blog/archives/2024/06/new-blog-moderation-policy.html"&gt;Blog moderation policy.&lt;/a&gt;&lt;/p&gt;
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html</guid>
-      <category>cyber</category>
-      <category>Uncategorized</category>
-      <category>squid</category>
-      <pubDate>Fri, 11 Dec 2026 22:06:33 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-23T13:12:48+00:00" source="f6060ac5aa0f59d95ebc0cd477843de8" /></item>
     <item>
       <title>AI Solves J.O. Mauborgone’s 1915 Cipher</title>
       <link>https://www.schneier.com/blog/archives/2026/12/ai-solves-j-o-mauborgones-1915-cipher.html</link>
@@ -58,7 +41,7 @@
       <category>cyber</category>
       <category>Uncategorized</category>
       <pubDate>Mon, 14 Dec 2026 17:09:37 +0000</pubDate>
-    <dc:creator>B. Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-23T13:12:55+00:00" source="3ececb9ece574d40f26dd5a21fd6a6ed" /></item>
+    <dc:creator>B. Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-24T19:03:45+00:00" source="3ececb9ece574d40f26dd5a21fd6a6ed" /></item>
     <item>
       <title>AI Recovers Typing from Audio</title>
       <link>https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html</link>
@@ -85,7 +68,7 @@
       <category>AI</category>
       <category>exploits</category>
       <pubDate>Wed, 16 Dec 2026 12:02:57 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-23T13:13:08+00:00" source="cac93e98a4e083c0ca77f53bfde8ce6f" /></item>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-24T19:03:54+00:00" source="cac93e98a4e083c0ca77f53bfde8ce6f" /></item>
     <item>
       <title>New Cryptanalytic Results Against ECC</title>
       <link>https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html</link>
@@ -119,7 +102,7 @@
       <category>data destruction</category>
       <category>shredders</category>
       <pubDate>Fri, 18 Dec 2026 12:01:55 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-23T13:13:15+00:00" source="150661b2360b129c54ce3d2a57f6b9b9" /></item>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-24T19:03:58+00:00" source="150661b2360b129c54ce3d2a57f6b9b9" /></item>
     <item>
       <title>Friday Squid Blogging: Two Hours of Squid</title>
       <link>https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-two-hours-of-squid.html</link>
@@ -133,7 +116,7 @@
       <category>Uncategorized</category>
       <category>squid</category>
       <pubDate>Fri, 18 Dec 2026 22:03:46 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-23T13:13:19+00:00" source="1d081af0faaf852edf24a16f5d4398d8" /></item>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-24T19:04:04+00:00" source="1d081af0faaf852edf24a16f5d4398d8" /></item>
     <item>
       <title>Meta Spies on Muse Conversations</title>
       <link>https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html</link>
@@ -183,5 +166,21 @@
       <category>LLM</category>
       <pubDate>Wed, 23 Dec 2026 12:01:00 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-23T13:13:31+00:00" source="57d54fc091d9f22a520917ed73563431" /></item>
+    <item>
+      <title>Anthropic’s 222 Cryptography Research Results</title>
+      <link>https://www.schneier.com/blog/archives/2026/12/anthropics-222-cryptography-research-results.html</link>
+      <description>Without fanfare or explanation, Anthropic created a Github repository with 222 cryptography research papers. Initial perusals aren’t very positive: Takeaway: AI-assisted theorem proving is genuinely useful for formalizing well-scoped mathematics, and some of the pure-math and complexity notes in this repository check…</description>
+      <content:encoded>&lt;p&gt;Without fanfare or explanation, Anthropic created a &lt;a href="https://github.com/anthropics/crypto-notes/tree/main/notes"&gt;Github repository&lt;/a&gt; with 222 cryptography research papers. &lt;a href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/"&gt;Initial perusals&lt;/a&gt; aren’t very positive:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;Takeaway:&lt;/p&gt;
+&lt;p&gt;AI-assisted theorem proving is genuinely useful for formalizing well-scoped mathematics, and some of the pure-math and complexity notes in this repository check out cleanly.&lt;/p&gt;
+&lt;p&gt;What breaks down here is the gap between volume-driven headlines and engineering reality. In the theoretical notes, “public-key encryption from symmetric cryptography” repeatedly turns out to mean unrunnable constructions with 2^2^2^2^42,000-bit keys built on broken MACs or universe-wide toy ciphers. In the applied notes that touch NIST standards and shipping Rust code, the same Lean badges sit over quantum reductions slower than brute force (000007), quantum password proofs that collapse after 80,700 logins (000005), modified NIST finalists that assume away their own unforgeability (000006), constant-time proofs that leak decrypted ML-KEM secrets on Apple M2 silicon (000003), and an 88-standard specification library with an estimated 80 to 170 undocumented omissions (000014).&lt;/p&gt;
+&lt;p&gt;Dumping 222 dense notes in one release ensures that titles and “proved in Lean” badges travel far faster than anyone can check the fine print. A formal proof only guarantees that a conclusion follows from its definitions and assumptions. Deciding whether those definitions match real hardware, whether the assumptions hold up, and whether the bounds mean anything at real sizes is still design-level cryptographic judgment.&lt;/p&gt;&lt;/blockquote&gt;</content:encoded>
+      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/anthropics-222-cryptography-research-results.html</guid>
+      <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>AI</category>
+      <category>cryptography</category>
+      <pubDate>Thu, 24 Dec 2026 12:07:46 +0000</pubDate>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-24T19:04:13+00:00" source="450c8dfd452f13256aa20e1525409994" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
