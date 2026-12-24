@@ -1736,21 +1736,60 @@ def downscale_image_src(src: str, width: int) -> str:
 #
 # Single source of truth: scripts/fix_feeds.py imports these constants when it
 # re-normalizes descriptions, so change the size here only.
-POSTER_IMG_WIDTH = 300
-POSTER_IMG_MAX_HEIGHT = 450
+POSTER_IMG_WIDTH = 260
+POSTER_IMG_MAX_HEIGHT = 390
 POSTER_IMG_STYLE = (
-    f"width:{POSTER_IMG_WIDTH}px;height:auto;"
+    f"width:min({POSTER_IMG_WIDTH}px,100%);max-width:100%;height:auto;"
     f"max-height:{POSTER_IMG_MAX_HEIGHT}px;"
     "object-fit:contain;display:block;border-radius:4px;"
 )
 
 def poster_style_for(width: int) -> str:
-    """Poster <img> style for a given width, keeping the 2:3 max-height ratio."""
+    """Responsive poster style: capped width, never wider than the reader."""
     return (
-        f"width:{width}px;height:auto;"
+        f"width:min({width}px,100%);max-width:100%;height:auto;"
         f"max-height:{round(width * 1.5)}px;"
         "object-fit:contain;display:block;border-radius:4px;"
     )
+
+
+# Scene-release titles are one long dotted token with no spaces, so a
+# phone reader has no legal line-break point and the whole item pans
+# sideways (Inoreader, 2026-12-24). A zero-width space after each dot
+# is invisible but gives the title renderer break opportunities.
+_ZERO_WIDTH_SPACE = "\u200b"
+
+
+def wrap_dotted_title(title: str) -> str:
+    """Insert ZWSPs after dots in long dotted tokens; idempotent."""
+    def _wrap(match: re.Match) -> str:
+        token = match.group(0)
+        if len(token) < 24 or token.count(".") < 3:
+            return token
+        return re.sub(r"\.(?!" + _ZERO_WIDTH_SPACE + ")", "." + _ZERO_WIDTH_SPACE, token)
+
+    return re.sub(r"\S+", _wrap, title or "")
+
+
+_GENERATED_PARA_RE = re.compile(
+    r'<p\b(?=[^>]*\b(?:id="feed-day"|class="feed-meta"))[^>]*>',
+    re.IGNORECASE,
+)
+
+
+def _wrap_generated_paragraphs(body: str) -> str:
+    """overflow-wrap on generated meta/air-date paragraphs (idempotent)."""
+    def _add(match: re.Match) -> str:
+        tag = match.group(0)
+        if "overflow-wrap" in tag:
+            return tag
+        style = re.search(r'\bstyle="([^"]*)"', tag, re.IGNORECASE)
+        if style:
+            sep = "" if style.group(1).rstrip().endswith(";") or not style.group(1) else ";"
+            return tag[: style.start(1)] + style.group(1) + sep + "overflow-wrap:anywhere;" + tag[style.end(1):]
+        return tag[:-1] + ' style="overflow-wrap:anywhere;">'
+
+    return _GENERATED_PARA_RE.sub(_add, body)
 
 
 # Poster width is a profile property (core/profiles.py poster_width);
@@ -1850,7 +1889,7 @@ _FEED_LINKS_HTML_RE = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 _FEED_META_HTML_RE = re.compile(
-    r'<p\s+class="feed-meta">(.*?)</p>', re.IGNORECASE | re.DOTALL
+    r'<p\s+class="feed-meta"[^>]*>(.*?)</p>', re.IGNORECASE | re.DOTALL
 )
 _FEED_SYNOPSIS_HTML_RE = re.compile(
     r'<p\s+class="feed-synopsis">(.*?)</p>', re.IGNORECASE | re.DOTALL
@@ -2077,7 +2116,11 @@ def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
         body = encoded_el.text
     elif desc_el is not None and desc_el.text:
         body = desc_el.text
-    title = (item.findtext("title") or "").strip()
+    title_el = item.find("title")
+    title = wrap_dotted_title((item.findtext("title") or "").strip())
+    if title_el is not None and title_el.text != title:
+        title_el.text = title
+        changed = True
     if body.strip() == title:
         # Description fell back to the title and there is no body:
         # publishing the title as the article is the defect, not a body.
@@ -2087,6 +2130,14 @@ def finalise_item(item: ET.Element, *, summary: str | None = None) -> bool:
     # One single poster: generated backdrop/still banners from older
     # publishes come out here, whichever stage finalises last.
     cleaned = _strip_generated_banners(cleaned)
+    cleaned = _wrap_generated_paragraphs(cleaned)
+    # Existing poster alt text carries the dotted title too.
+    cleaned = re.sub(
+        r'(\balt=")([^"]*)(")',
+        lambda m: m.group(1) + wrap_dotted_title(m.group(2)) + m.group(3),
+        cleaned,
+        flags=re.IGNORECASE,
+    )
 
     img_match = _first_content_img(cleaned)
     poster_src = None
@@ -2647,7 +2698,7 @@ def generate_rss(
         item_guid = strip_xml_illegal_chars(item.guid or "").strip() or absolute_link
         fe = fg.add_entry()
         fe.id(item_guid)
-        fe.title(strip_xml_illegal_chars(item.title or ""))
+        fe.title(wrap_dotted_title(strip_xml_illegal_chars(item.title or "")))
         fe.link(href=absolute_link)
         # Body cache: decide before the source description is written, so
         # a reused/refresh body replaces the excerpt generation would
@@ -2744,7 +2795,7 @@ def generate_rss(
                 content_modules is None or "air-date" in content_modules
             ):
                 date_line = (
-                    f'<br><p id="feed-day">'
+                    f'<br><p id="feed-day" style="overflow-wrap:anywhere;">'
                     f"<strong>Air date:</strong> "
                     f"{item.pub_date.strftime('%Y-%m-%d')}</p>"
                 )

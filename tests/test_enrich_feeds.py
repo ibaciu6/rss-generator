@@ -1069,7 +1069,9 @@ class TestMixedSceneFeedNotKindLocked:
         assert any(h == "image.tmdb.org" for h in hosts)
         assert "tt13138834" in desc
         # keep_titles still publishes the tracker name verbatim.
-        assert item.findtext("title") == "Time.2021.S03.1080p.iP.WEB-DL.AAC2.0.H.264-playWEB"
+        assert (item.findtext("title") or "").replace("\u200b", "") == (
+            "Time.2021.S03.1080p.iP.WEB-DL.AAC2.0.H.264-playWEB"
+        )  # verbatim modulo invisible wrap points
 
 
 class TestHostileAmbientProxyEnv:

@@ -1199,7 +1199,7 @@ def _metadata_html(
         lines.append(" · ".join(bits))
     if people:
         lines.append(" · ".join(people))
-    return f'<p class="feed-meta"{marker}>' + "<br>".join(lines) + "</p>"
+    return f'<p class="feed-meta"{marker} style="overflow-wrap:anywhere;">' + "<br>".join(lines) + "</p>"
 
 
 def _has_metadata(blob: str) -> bool:
@@ -1258,7 +1258,7 @@ def _set_air_date(targets: list[ET.Element], value: str | None) -> bool:
     """Create/refresh the generated air-date paragraph from TMDb's date."""
     if not value or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
         return False
-    paragraph = f'<p id="feed-day"><strong>Air date:</strong> {value}</p>'
+    paragraph = f'<p id="feed-day" style="overflow-wrap:anywhere;"><strong>Air date:</strong> {value}</p>'
     changed = False
     for el in targets:
         text = el.text or ""

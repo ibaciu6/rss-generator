@@ -179,7 +179,7 @@ _FEED_FALLBACK_RE = re.compile(
     r'<p\s+class="feed-fallback">.*?</p>', re.IGNORECASE | re.DOTALL
 )
 _FEED_DAY_RE = re.compile(
-    r'(?:<br\s*/?>\s*)?<p id="feed-day">.*?</p>', re.IGNORECASE | re.DOTALL
+    r'(?:<br\s*/?>\s*)?<p id="feed-day"[^>]*>.*?</p>', re.IGNORECASE | re.DOTALL
 )
 _EDGE_BR_RE = re.compile(
     r"^(?:\s*<br\s*/?>)+\s*|\s*(?:<br\s*/?>\s*)+$", re.IGNORECASE
@@ -246,7 +246,7 @@ def air_date_html(value: str | None) -> str:
         except ValueError:
             return ""
     return (
-        f'<p id="feed-day"><strong>Air date:</strong> '
+        f'<p id="feed-day" style="overflow-wrap:anywhere;"><strong>Air date:</strong> '
         f"{parsed.strftime('%Y-%m-%d')}</p>"
     )
 

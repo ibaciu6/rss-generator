@@ -97,7 +97,7 @@ def test_every_site_resolves_to_its_pre_refactor_snapshot() -> None:
         )
         assert got == SNAPSHOT[site.name], site.name
         assert p.postprocess == POSTPROCESS_STEP_NAMES, site.name
-        assert p.poster_width == 300, site.name
+        assert p.poster_width == 260, site.name
 
 
 def test_reader_folders_and_index_sections_are_unchanged() -> None:

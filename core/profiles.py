@@ -19,7 +19,7 @@ by :func:`resolve_profile`. Resolution order, highest first:
 3. **Capability default** -- what the source demonstrably is: ``body:
    syndicated``/``excerpt`` (measured, Phase 1) decides article
    fetching, and ``kind`` decides series-ness for EpGuides/air-date.
-4. **Global default** -- every postprocess step, 300px posters, the
+4. **Global default** -- every postprocess step, 260px posters, the
    default ad selectors.
 
 The three axes that used to be conflated in ``category`` are separate:
@@ -89,7 +89,7 @@ class CategoryProfile:
     content_modules: tuple[str, ...]
     play: bool  # ▶ Play link by default
     poster_feed: bool  # fix stage pins images to poster width
-    poster_width: int = 300
+    poster_width: int = 260
     torrent_links: bool = False  # per-server player anchors by default
     first_seen_pubdate: bool = False  # pubDate = first seen, not source date
 

@@ -798,7 +798,7 @@ def _build_featured_image_tag(img_url: str, base_url: str | None = None) -> str:
             return ""
     return (
         f'<img src="{escape(img_url, quote=True)}" '
-        f'style="max-width:300px;max-height:450px;width:auto;'
+        f'style="max-width:min(300px,100%);max-height:450px;width:auto;'
         f'height:auto;object-fit:contain;display:block;border-radius:4px;" '
         f'width="300"/>'
     )
