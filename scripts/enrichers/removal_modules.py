@@ -1291,6 +1291,35 @@ _GALLERY_LABEL_RE = re.compile(r"^(?:Galerie foto|Photo gallery)$", re.IGNORECAS
 _THANK_YOU_READER_RE = re.compile(
     r"^Thank you for being a .{1,40} reader\.?$", re.IGNORECASE
 )
+# gabriel-ursan tails (measured 2026-12-24: 31/31 "Cafeaua cu știri"
+# editions and 7/7 regular articles). Whole-block anchored and
+# tail-guarded below, so an edition discussing newsletters in prose
+# keeps that prose; only the exact closing blocks go. The disclaimer
+# ending changed on 2026-12-01, hence the alternation.
+_CAFE_NEWSLETTER_RE = re.compile(
+    r'^Dacă vrei [„"\']Cafeaua cu știri[”"\'] direct pe email, în '
+    r"fiecare dimineață, abonează-te la newsletter din formularul de "
+    r"mai jos\.?$",
+    re.IGNORECASE,
+)
+_CAFE_DISCLAIMER_RE = re.compile(
+    r'^Rubrica [„"\']Cafeaua cu știri[”"\'] este documentată și scrisă '
+    r"cu ajutorul AI \(Claude\), pe baza surselor citate la fiecare "
+    r"știre(?:, și verificată de Gabriel înainte de publicare|\. "
+    r"Edițiile se publică automat)\.?$",
+    re.IGNORECASE,
+)
+_GABRIEL_YOUTUBE_TAIL_RE = re.compile(
+    r"^Dacă ți-a fost de folos, abonează-te la canalul meu de YouTube"
+    r"\s*:\s*acolo explic simplu AI, tehnologie, investiții și "
+    r"crypto\.?$",
+    re.IGNORECASE,
+)
+_GABRIEL_AI_TAIL_RE = re.compile(
+    r"^Textul de mai sus este scris cu ajutorul AI \(Claude\), pe "
+    r"baza video-ului\.?$",
+    re.IGNORECASE,
+)
 # "CITEȘTE ȘI: <headline link>" related-link paragraphs (buletin, mid-
 # article as well as tail). The link-dominance check in the module is
 # what tells this apart from prose starting "Citește și ..." -- APADOR-
@@ -1336,7 +1365,9 @@ def _remove_boilerplate(soup: BeautifulSoup) -> int:
     tail, SecurityAffairs' "Follow me on Twitter" + byline/tagline
     tail, APADOR-CH's "Etichete:" tag list, buletin's "CITEȘTE ȘI"
     related links, b365's "Te-ar mai putea interesa și:" list,
-    computerblog's trailing "Galerie foto" label (the photos stay --
+    gabriel-ursan's Cafeaua newsletter/AI-disclaimer and regular
+    YouTube-subscribe/AI-disclaimer tails, computerblog's trailing
+    "Galerie foto" label (the photos stay --
     they are content), TorrentFreak's "From: TF, for the latest news…",
     and head junk: "Data publicării …" (ministerul), a photo-caption
     first line (buletin/pressone), and a caption duplicated verbatim
@@ -1400,6 +1431,10 @@ def _remove_boilerplate(soup: BeautifulSoup) -> int:
             _WP_APPEARED_RE.match(text)
             or _MEDIUM_FOOTER_RE.match(text)
             or _THANK_YOU_READER_RE.match(text)
+            or _CAFE_NEWSLETTER_RE.match(text)
+            or _CAFE_DISCLAIMER_RE.match(text)
+            or _GABRIEL_YOUTUBE_TAIL_RE.match(text)
+            or _GABRIEL_AI_TAIL_RE.match(text)
             or (in_tail(index, 3) and _POSTED_TAIL_RE.match(text))
             or (in_tail(index, 3) and _FROM_TF_RE.match(text))
             or (in_tail(index, 3) and _GALLERY_LABEL_RE.match(text))
