@@ -51,7 +51,7 @@ def test_action_versions_aligned():
     """
     import re
 
-    expected = {"checkout": "v6", "setup-python": "v7", "cache": "v6"}
+    expected = {"checkout": "v7", "setup-python": "v7", "cache": "v6"}
     seen: dict[str, set[str]] = {}
     for path in sorted(WORKFLOWS.glob("*.yml")):
         for line in path.read_text(encoding="utf-8").splitlines():
