@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 23:31:43 +0000</lastBuildDate>
-    <pubDate>Thu, 24 Dec 2026 23:31:43 +0000</pubDate>
+    <lastBuildDate>Fri, 25 Dec 2026 04:30:13 +0000</lastBuildDate>
+    <pubDate>Fri, 25 Dec 2026 04:30:13 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants</title>
@@ -1620,13 +1620,12 @@
       <title>PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers</title>
       <link>https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html</link>
       <description>PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks.</description>
-      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjz_wp6YBKMmPFAlc5eY-ARBE8WqhQZfFZbLPD79F-ICwpld3yoKvdQLNRiQViVNnacc-spyF9dgHw5S2iTuONAyDifHff5Svq6KYrcGpdov-dX3-HhafdHhg46LpVhwERN7eMPXHXqFVEBvC2mLuCUV0IwsAAyC8BvaoB0OYBK1AbE466nA032X4tlkb5O/s1700-nu-rw-lo-l85-e365/papercut-hacks.jpg" alt="PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjz_wp6YBKMmPFAlc5eY-ARBE8WqhQZfFZbLPD79F-ICwpld3yoKvdQLNRiQViVNnacc-spyF9dgHw5S2iTuONAyDifHff5Svq6KYrcGpdov-dX3-HhafdHhg46LpVhwERN7eMPXHXqFVEBvC2mLuCUV0IwsAAyC8BvaoB0OYBK1AbE466nA032X4tlkb5O/s1700-nu-rw-lo-l85-e365/papercut-hacks.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks.&lt;/p&gt;
 &lt;p&gt;The software company &lt;a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"&gt;said&lt;/a&gt; it has received confidential briefings from security intelligence groups and Anthropic's security research lab about the attacks, adding that it is aware of "targeted exploitation" of internet-facing servers.&lt;/p&gt;
 &lt;p&gt;"We have developed fixes for the complex exploit chains found by both Anthropic's security research lab and external security experts," PaperCut said. "We continue to harden our systems by looking at attack paths, adjacencies and perimeters, working in conjunction with external security experts using AI assisted exploration."&lt;/p&gt;
 &lt;p&gt;According to PaperCut, Anthropic's security researchers detected suspicious activity and used its Claude AI model to identify potential exploits and reproduce them in a lab environment.&lt;/p&gt;
 &lt;p&gt;PaperCut said the attack chain involves multiple vulnerabilities, but has yet to disclose their CVE identifiers or technical details. The company has not identified the attackers or disclosed how many servers have been compromised.&lt;/p&gt;
-
 &lt;p&gt;To that end, fixes for these vulnerabilities are expected to be released in PaperCut NG/MF 26.0.8 and 25.0.15 on December 28, 2026, at 11 p.m. UTC. Customers running versions 26.0.7 and 25.0.14 will also need to upgrade. Until then, customers are being asked to take the following steps -&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -1671,7 +1670,6 @@
 &lt;/ul&gt;
 &lt;p&gt;PaperCut also said the attacks were likely timed to take advantage of reduced staffing during the year-end holiday period, adding that attackers across the industry are using AI techniques to reverse engineer security patches.&lt;/p&gt;
 &lt;p&gt;"The industry is finding that within 24 to 48 hours automated bots are reverse engineering and weaponizing fixes," it said. "Ensuring customers are prepared is becoming increasingly important."&lt;/p&gt;
-
 &lt;p&gt;PaperCut noted that it's not "technically feasible" to backport the fixes to version 24 or earlier. It has advised users running those versions to upgrade to version 26 as soon as possible and then apply the new release once it's available.&lt;/p&gt;
 &lt;p&gt;Other products, including PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy, are not affected by the flaws.&lt;/p&gt;
 &lt;p&gt;PaperCut said this is the second significant AI-assisted attack targeting its software in recent months. In September 2026, GreyNoise &lt;a href="https://thehackernews.com/2026/09/papercut-attacker-uses-hundreds-of-ai.html"&gt;disclosed&lt;/a&gt; that a suspected Russian-speaking threat actor had used hundreds of AI agents to exploit CVE-2026-81578 and CVE-2026-82078 and compromise at least 440 PaperCut NG/MF instances across 48 countries in a campaign that began on August 31.&lt;/p&gt;
