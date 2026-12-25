@@ -8,210 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 06:13:03 +0000</lastBuildDate>
-    <pubDate>Fri, 25 Dec 2026 06:13:03 +0000</pubDate>
+    <lastBuildDate>Fri, 25 Dec 2026 13:57:15 +0000</lastBuildDate>
+    <pubDate>Fri, 25 Dec 2026 13:57:15 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants</title>
-      <link>https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html</link>
-      <description>Marketing automation platform Click (formerly ClickDimensions) has taken its service offline amid reports of "unauthorized abuse" of customer application secrets.</description>
-      <content:encoded>&lt;img alt="ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVToHsiF5fqHzUwWqm9qkXI7-5BjpvM8g0Bk1DUHMULhE2s3aXz2ndr0aGc71BuJRKn1mgWqOyasT0le3wG47iOdgDwccCC9Iiq8KX6eklJIRr83IGY2Fe76Ms0d_Y8nTYnq5kOIZPvj5K0qdlzJW8iNKiD4Fzn6h8HeBHPYmaTo5UnuDwHsFhyphenhyphenr0dQD-I/s1700-nu-rw-lo-l85-e365/click-down.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Marketing automation platform Click (formerly ClickDimensions) has taken its service offline amid reports of "unauthorized abuse" of customer application secrets.&lt;/p&gt;
-&lt;p&gt;"As a precautionary measure, we have temporarily taken our platform offline while our technical teams investigate and assess unusual activity," Click &lt;a href="https://status.clickdimensions.com/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in an alert.&lt;/p&gt;
-&lt;p&gt;"We are treating this matter as a high priority and are working to restore services as soon as it is safe and appropriate to do so."&lt;/p&gt;
-&lt;p&gt;Out of an abundance of caution, the company is asking customers to perform the following actions -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Online customers: &lt;/strong&gt;Remove the client secret (password) associated with the Click application registration in Microsoft Entra ID. Do not create or enter a replacement secret into Click until further notice.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;On-premises customers:&lt;/strong&gt; Change the service account password associated with the Click application.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The development comes as Huntress &lt;a href="https://x.com/HuntressLabs/status/2135095973110235579" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; it observed a threat actor engaging in a "pattern of unauthorized abuse of ClickDimensions customer application secrets" across multiple organizations.&lt;/p&gt;
-&lt;p&gt;The managed security provider said it detected this unauthorized abuse across 18 Microsoft 365 or Google Workspace tenants monitored by it.&lt;/p&gt;
-&lt;p&gt;"Apps use these secrets to prove their identity to Microsoft Entra ID; therefore, if attackers obtain a secret they can authenticate as the Service Principal and get tokens with whatever permissions the app has been granted," Huntress added.&lt;/p&gt;
-&lt;p&gt;Across the impacted tenants, it observed the secret being used to obtain tokens for Dataverse, Azure Resource Manager, and Microsoft Graph. In one of the tenants, the attacker has also been found to take over the app owner's password-only identity and add six new secrets across three apps.&lt;/p&gt;
-&lt;p&gt;Huntress has since revoked the secrets on behalf of those affected customers where the activity has been detected. The following indicators have been &lt;a href="https://www.reddit.com/r/msp/comments/1yqg1fr/clickdimensions_secret_abuse_across_multiple/" rel="noopener noreferrer" target="_blank"&gt;identified&lt;/a&gt; as associated with the secret abuse -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;
-    IP addresses
-    &lt;ul&gt;
-&lt;li&gt;38.179.74[.]0/24&lt;/li&gt;
-&lt;li&gt;149.126.93[.]0/24&lt;/li&gt;
-&lt;li&gt;154.64.155[.]0/24&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;
-    User-Agent strings
-    &lt;ul&gt;
-&lt;li&gt;Python-urllib/3.12&lt;/li&gt;
-&lt;li&gt;python-requests/2.34.2&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;"If you're impacted, review the affected app's sign-in activity for unrecognized accounts, permissions, or secrets; and make sure to secure the app owner account and review its access (including MFA)," Huntress said.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 22 Dec 2026 07:56:28 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVToHsiF5fqHzUwWqm9qkXI7-5BjpvM8g0Bk1DUHMULhE2s3aXz2ndr0aGc71BuJRKn1mgWqOyasT0le3wG47iOdgDwccCC9Iiq8KX6eklJIRr83IGY2Fe76Ms0d_Y8nTYnq5kOIZPvj5K0qdlzJW8iNKiD4Fzn6h8HeBHPYmaTo5UnuDwHsFhyphenhyphenr0dQD-I/s1700-nu-rw-lo-l85-e365/click-down.jpg" /><rssgen:body state="cached" fetched="2026-12-22T05:05:14+00:00" source="4ca39239d731dfb2bb68d41b16ae9477" /></item>
-    <item>
-      <title>Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign</title>
-      <link>https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html</link>
-      <description>Microsoft on Monday disclosed details of an artificial intelligence (AI)-assisted campaign that has targeted Ivanti's service principals and application integrations created under Entra ID tenants since December 19, 2026. The campaign is being tracked by the tech giant under the moniker Storm-3429.</description>
-      <content:encoded>&lt;img alt="Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi0MEfBnWNIrrsV-37K-tak5zNSqgFcjuZDkrhgMDNXdJOuPWqxh3RlvP9KiJPPzam5OK-jobUdFuISO8OUhQfRqG1oZavkslNFBU34AZrAhOWb2_ooyhRmas9GXGUCqR-QHrESris9iFI7FPEDv3659mwgKtz9IuShC1eoldxh7vL32Yrgno4HUWm45Dgc/s1700-nu-rw-lo-l85-e365/ivanti-hacks.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Microsoft on Monday &lt;a href="https://x.com/MsftSecIntel/status/2135135786915807389" rel="noopener noreferrer" target="_blank"&gt;disclosed&lt;/a&gt; details of an artificial intelligence (AI)-assisted campaign that has targeted Ivanti's service principals and application integrations created under Entra ID tenants since December 19, 2026.&lt;/p&gt;
-&lt;p&gt;The campaign is being tracked by the tech giant under the moniker &lt;strong&gt;Storm-3429&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;"The activity involved unauthorized access and use of application credentials used to access Microsoft Graph, conduct reconnaissance, search mailboxes, and establish persistent access," Microsoft said in an X post.&lt;/p&gt;
-&lt;p&gt;The development comes as Ivanti has &lt;a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html" rel="noopener noreferrer" target="_blank"&gt;taken&lt;/a&gt; its cloud-hosted IT Service Management (ITSM) service offline in response to a &lt;a href="https://status.ivanticloud.com/incidents/7s1snlgcr914" rel="noopener noreferrer" target="_blank"&gt;security incident&lt;/a&gt; involving suspicious login activity from Hong Kong, China, and Singapore. As part of its containment process, Ivanti has stopped VPN, BIDS, and Anonymous User service as a proactive measure.&lt;/p&gt;
-&lt;p&gt;"We are only aware of a handful of customers whose data may have been impacted, and we have been in contact with these customers," Ivanti &lt;a href="https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The company has also corroborated Microsoft's assessment that the attack is automated, including &lt;a href="https://reliaquest.com/blog/inside-artex-what-defenders-need-to-know-about-agentic-offensive-frameworks/" rel="noopener noreferrer" target="_blank"&gt;ARTEX&lt;/a&gt;, adding there is no evidence of a zero-day vulnerability.&lt;/p&gt;
-&lt;p&gt;"What makes ARTEX significant is how quickly it can connect security gaps, such as exposed passwords, API keys, or misconfigured applications, to reach sensitive data or systems," ReliaQuest &lt;a href="https://reliaquest.com/blog/inside-artex-what-defenders-need-to-know-about-agentic-offensive-frameworks/" rel="noopener noreferrer" target="_blank"&gt;noted&lt;/a&gt; last month, pointing out that "most users are opportunistic data-extortion groups, not ransomware groups."&lt;/p&gt;
-&lt;p&gt;"While a human operator still steers the tool, AI automates the heavy lifting. This gives threat actors the speed and scale to target more organizations at once, allowing them to focus on building new exploits or negotiating with the organizations they are extorting."&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;Ivanti is also recommending that customers immediately rotate credentials to reduce risk to their environment following reports that "credentials harvested during the attack have been used on a limited number of customers' environments."&lt;/p&gt;
-&lt;p&gt;These include the following -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Microsoft Exchange (&lt;a href="https://unit42.paloaltonetworks.com/future-of-oauth-threats/" rel="noopener noreferrer" target="_blank"&gt;OAuth&lt;/a&gt; client secrets, mailbox passwords)&lt;/li&gt;
-&lt;li&gt;Gmail (Service-account private keys), IMAP / POP3 (incoming mailbox passwords)&lt;/li&gt;
-&lt;li&gt;Microsoft Graph (Application client secrets used for email and calendar)&lt;/li&gt;
-&lt;li&gt;Microsoft Teams / Workbot (Bot secrets, ITSM API keys, recipe credentials)&lt;/li&gt;
-&lt;li&gt;SMTP (Outgoing mail-server passwords)&lt;/li&gt;
-&lt;li&gt;ADFS / SAML (Certificate private keys, PFX passwords)&lt;/li&gt;
-&lt;li&gt;Authentication principals (Account passwords, temporary authentication passwords)&lt;/li&gt;
-&lt;li&gt;LDAP / Active Directory (Directory bind-account passwords)&lt;/li&gt;
-&lt;li&gt;Microsoft Entra ID (Application client secrets, OAuth client secrets)&lt;/li&gt;
-&lt;li&gt;OIDC / SSO (Identity-provider OAuth client secrets)&lt;/li&gt;
-&lt;li&gt;Azure DevOps / Jira (Authentication tokens)&lt;/li&gt;
-&lt;li&gt;GitHub (ITSM integration API keys)&lt;/li&gt;
-&lt;li&gt;SAP (Integration passwords, service-account passwords, API keys)&lt;/li&gt;
-&lt;li&gt;Salesforce (Account passwords, security tokens, ITSM API keys)&lt;/li&gt;
-&lt;li&gt;DSM (ITSM API keys, client authentication keys, integration passwords)&lt;/li&gt;
-&lt;li&gt;Ivanti Automation / EPM (Service-account passwords, API keys, client secrets)&lt;/li&gt;
-&lt;li&gt;Ivanti Neurons / Bots / Patch (Application registration client secrets)&lt;/li&gt;
-&lt;li&gt;Rapid7 InsightVM (API keys / credentials)&lt;/li&gt;
-&lt;li&gt;CMDB / Database imports (Database passwords, connection-string credentials, connectors)&lt;/li&gt;
-&lt;li&gt;FTP / SFTP (File-transfer account passwords)&lt;/li&gt;
-&lt;li&gt;Agentic AI (Bot secrets, REST API keys)&lt;/li&gt;
-&lt;li&gt;Custom AI / Translation (Third-party AI provider API keys)&lt;/li&gt;
-&lt;li&gt;Custom integrations / Global constants (Stored passwords, API keys, tokens, and secrets)&lt;/li&gt;
-&lt;li&gt;REST / SOAP / Webhooks (API keys, bearer tokens, service-account passwords)&lt;/li&gt;
-&lt;li&gt;Workflow / Quick Actions (Embedded API keys, bearer tokens, authentication passwords)&lt;/li&gt;
-&lt;li&gt;Remote Host / WinRM (Remote Windows account passwords)&lt;/li&gt;
-&lt;li&gt;Voice / IPCM / VoIP (SIP passwords, trunk passwords, web-service passwords)&lt;/li&gt;
-&lt;li&gt;Wi-Fi / MDI (Stored Wi-Fi passwords)&lt;/li&gt;
-&lt;li&gt;Trusted Agent (Activation keys, SignalR API keys, LDAP passwords, signing private keys)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;"If you need to sequence the work, start with Email &amp;amp; collaboration and Identity &amp;amp; access management," Ivanti said. "These categories are recommended as the first rotations, followed by the remaining categories in the order listed."&lt;/p&gt;
-&lt;p&gt;Microsoft said the use of an agentic offensive framework (AOF) to automate the activity underscores how threat actors can combine compromised application credentials with AI-enabled tooling to speed up reconnaissance and access to organizational resources without requiring interactive user sign-ins.&lt;/p&gt;
-&lt;p&gt;The Windows maker is urging organizations to carry out the following steps -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Review service principal sign-ins for unusual activity, especially when originating from network ranges normally not used by Ivanti applications or from the IP addresses attributed to the activity.&lt;/li&gt;
-&lt;li&gt;Investigate unauthorized credential additions to applications.&lt;/li&gt;
-&lt;li&gt;Rotate potentially exposed secrets.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;"These actions can help identify and contain threats that exploit trusted third-party integrations," it said.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 22 Dec 2026 07:58:11 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi0MEfBnWNIrrsV-37K-tak5zNSqgFcjuZDkrhgMDNXdJOuPWqxh3RlvP9KiJPPzam5OK-jobUdFuISO8OUhQfRqG1oZavkslNFBU34AZrAhOWb2_ooyhRmas9GXGUCqR-QHrESris9iFI7FPEDv3659mwgKtz9IuShC1eoldxh7vL32Yrgno4HUWm45Dgc/s1700-nu-rw-lo-l85-e365/ivanti-hacks.jpg" /><rssgen:body state="cached" fetched="2026-12-22T05:05:16+00:00" source="ff78578d8322f3cc2995dbf960700929" /></item>
-    <item>
-      <title>Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks</title>
-      <link>https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html</link>
-      <description>Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite…</description>
-      <content:encoded>&lt;img alt="Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1700-nu-rw-lo-l85-e365/apple-iphone.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Apple on Monday &lt;a href="https://support.apple.com/en-us/100100" rel="noopener noreferrer" target="_blank"&gt;released&lt;/a&gt; a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks.&lt;/p&gt;
-&lt;p&gt;The vulnerability, tracked as &lt;strong&gt;CVE-2026-145459&lt;/strong&gt; (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database.&lt;/p&gt;
-&lt;p&gt;The iPhone maker said the issue was addressed by restricting folders where SQLite databases are processed during backup.&lt;/p&gt;
-&lt;p&gt;"Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3," the company said.&lt;/p&gt;
-&lt;p&gt;Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab at The University of Toronto's Munk School have been credited with discovering and reporting the flaw.&lt;/p&gt;
-&lt;p&gt;Although Apple has not disclosed any specifics about these attacks, the fact that it was reported by the Citizen Lab suggests that the security hole may have been exploited as part of mercenary spyware attacks targeting civil society members.&lt;/p&gt;
-&lt;p&gt;Also addressed by Apple in iOS 27.3.1, iPadOS 27.3.1, macOS Golden Gate 27.3.1, and Safari 27.3.1 is a flaw in WebKit (CVE-2026-145443, CVSS score: 6.5) that could be exploited by a website to determine a user's IP address with Private Relay turned on.&lt;/p&gt;
-&lt;p&gt;The patch likely resolves the vulnerability that security researchers Talal Haj Bakry and Tommy Mysk &lt;a href="https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html" rel="noopener noreferrer" target="_blank"&gt;revealed&lt;/a&gt; last week. The defect, originally patched in iOS 26.6.1 and macOS 26.6.2 earlier this August, resurfaced with the release of iOS 27.3 last week.&lt;/p&gt;
-&lt;p&gt;"The IP leak is fixed in iOS 27.3.1 as Apple mentioned in the security release notes," Mysk told The Hacker News via email. "However, the DNS prefetch requests still leak the iPhone's DNS settings."&lt;/p&gt;
-&lt;p&gt;The third vulnerability patched by Apple relates to a certificate validation issue in boringssl (CVE-2026-114015, CVSS score: 8.1) that an attacker in a privileged network position can exploit to intercept network traffic. The tech giant said the flaw was addressed with improved certificate validation.&lt;/p&gt;
-&lt;p&gt;Multiple security teams and researchers, including Substrate, Jeffrey Crowell with OpenAI Codex Security, Tyler Nighswander withAnthropic Research, and Tyler Nighswander, have been acknowledged for reporting the bug.&lt;/p&gt;
-&lt;p&gt;The issue has been patched across all of Apple's products -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150281" rel="noopener noreferrer" target="_blank"&gt;iOS 27.3.1 and iPadOS 27.3.1&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150282" rel="noopener noreferrer" target="_blank"&gt;iPadOS 26.7.5&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150283" rel="noopener noreferrer" target="_blank"&gt;iOS 18.7.13 and iPadOS 18.7.13&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150284" rel="noopener noreferrer" target="_blank"&gt;iPadOS 17.7.12&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150285" rel="noopener noreferrer" target="_blank"&gt;macOS Golden Gate 27.3.1&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150286" rel="noopener noreferrer" target="_blank"&gt;macOS Tahoe 26.7.5&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150287" rel="noopener noreferrer" target="_blank"&gt;macOS Sequoia 15.8.5&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150288" rel="noopener noreferrer" target="_blank"&gt;macOS Sonoma 14.8.10&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150290" rel="noopener noreferrer" target="_blank"&gt;watchOS 27.3.1&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150289" rel="noopener noreferrer" target="_blank"&gt;tvOS 27.3.1&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150292" rel="noopener noreferrer" target="_blank"&gt;visionOS 27.3.1&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150293" rel="noopener noreferrer" target="_blank"&gt;Safari 27.3.1&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150298" rel="noopener noreferrer" target="_blank"&gt;HomePod Software 27.3.1&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150294" rel="noopener noreferrer" target="_blank"&gt;HomeView Software 27.3.1&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;In light of active exploitation, users are advised to apply the latest updates for optimal protection.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 22 Dec 2026 08:09:40 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1700-nu-rw-lo-l85-e365/apple-iphone.jpg" /><rssgen:body state="cached" fetched="2026-12-22T05:05:18+00:00" source="e232192fa0d69540d216a60e2c9053ef" /></item>
-    <item>
-      <title>U.S. Unseals ShinyHunters Indictment Over Alleged Hacks of More Than 60 Companies</title>
-      <link>https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html</link>
-      <description>The U.S. Department of Justice (DoJ) on Monday unsealed an indictment revealing the identities of two members of the notorious ShinyHunters hacking and extortion group.</description>
-      <content:encoded>&lt;img alt="U.S. Unseals ShinyHunters Indictment Over Alleged Hacks of More Than 60 Companies poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAy5DeQqGUOpGrIfrjJwrxb4OpjmB_Pmg6owL2svsmgjt6Noh7_n2p0memcwgV4WU5P61mxDdw8nrNF2e5xRhO07hnOIMkL13PYHt9kDd5dXRs1lP8bVpWZmwFImc35BobT7KAlQIS5EjlJtVkFibL0wD_qAh7M34Au04XG77MsRxO7m-CyE1K5cmqxlmo/s1700-nu-rw-lo-l85-e365/shine.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;The U.S. Department of Justice (DoJ) on Monday &lt;a href="https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted" rel="noopener noreferrer" target="_blank"&gt;unsealed&lt;/a&gt; an indictment revealing the identities of two members of the notorious &lt;a href="https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html" rel="noopener noreferrer" target="_blank"&gt;ShinyHunters&lt;/a&gt; hacking and extortion group.&lt;/p&gt;
-&lt;p&gt;The indictment, originally returned in December 2025, has charged &lt;strong&gt;Adel Zohair El Mainy&lt;/strong&gt; (aka Yuro and YuroSH), 23, of Bolbec, France, and &lt;strong&gt;Rafael Lenoir&lt;/strong&gt; (aka Hollow, Clown Piece, and Trihash), 27, of Valdalliere, France, with two counts of conspiracy and conspiracy to commit wire fraud. El Mainy has also been charged with two counts of aggravated identity theft and five counts of wire fraud.&lt;/p&gt;
-&lt;p&gt;El Mainy and Lenoir are accused of participation in a scheme to break into and siphon sensitive data from over 60 companies, including many American companies, between 2020 and 2021. In addition, El Mainy is said to have extorted at least 30 hacking victims between 2023 and 2025, demanding more than $30 million. He was allegedly paid over $6.9 million.&lt;/p&gt;
-&lt;p&gt;The two defendants also allegedly operated the BreachForums cybercrime forum from 2023 to 2025 to purchase and sell stolen information in order to fuel further fraud. They were arrested in France in June and September 2025, respectively, as part of a close cooperation between the U.S. and French authorities.&lt;/p&gt;
-&lt;p&gt;"In 2020 and 2021, these two defendants were key participants in the ShinyHunters hacking group, which stole data and demanded ransoms from more than 60 companies, including some in the Western District of Washington," said Acting U.S. Attorney Neil Floyd for the Western District of Washington.&lt;/p&gt;
-&lt;p&gt;"Then, El Mainy adopted ShinyHunters as his individual moniker and continued extorting hacking victims between 2023 and 2025. Not only did El Mainy lie to companies to obtain ransom payments, he also stole from other hackers by lying about the amount of ransom payments and keeping more than his agreed-upon share."&lt;/p&gt;
-&lt;p&gt;According to Brett Leatherman, Operations Director of the U.S. Federal Bureau of Investigation's (FBI) Cyber Branch, El Mainy and Lenoir played a crucial role in the ShinyHunters hacking group and the operation of BreachForums.&lt;/p&gt;
-&lt;p&gt;"In some instances, El Mainy is alleged to have hacked or participated in hacking the victims, while in other instances, El Mainy allegedly handled the extortion after other cybercriminals had committed the hacks," the DoJ said.&lt;/p&gt;
-&lt;p&gt;"While El Mainy allegedly claimed he would destroy the data if the ransom was paid, at times he did not actually destroy the data. El Mainy also allegedly misrepresented to some victims that stolen data had been stolen by ShinyHunters when in fact El Mainy was only providing extortion as a service, which bolstered the reputation of the ShinyHunters moniker."&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;In addition, El Mainy is alleged to have lied to co-conspirators in some cases about the amount of ransom he was paid so that he could retain a larger chunk of ransom payments to himself.&lt;/p&gt;
-&lt;p&gt;The defendant, representing himself as the owner of BreachForums, also advertised stolen data on the forum. He reportedly sold a database containing 70 million customer records, including Social Security numbers, siphoned from a telecommunications company.&lt;/p&gt;
-&lt;p&gt;To confuse law enforcement officials and give the impression that he was not behind the criminal acts, El Mainy is believed to have shared access to accounts identified with the ShinyHunters moniker so that others could step in and continue the acts, thereby making them question "whether they had the correct 'ShinyHunters' in custody."&lt;/p&gt;
-&lt;p&gt;ShinyHunters was &lt;a href="https://thehackernews.com/2021/08/researchers-detail-modus-operandi-of.html" rel="noopener noreferrer" target="_blank"&gt;formed&lt;/a&gt; in January 2020 as a financially motivated operation that hacked into private companies and stole confidential and proprietary information. The group then advertised the data for sale on underground dark web forums, like &lt;a href="https://thehackernews.com/2022/04/fbi-europol-seize-raidforums-hacker.html" rel="noopener noreferrer" target="_blank"&gt;RaidForums&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Originally consisting of mostly French criminal actors, ShinyHunters has since evolved into a loose-knit network that operates under a common alias, while teaming up with &lt;a href="https://thehackernews.com/2025/11/a-cybercrime-merger-like-no-other.html" rel="noopener noreferrer" target="_blank"&gt;members of rival gangs&lt;/a&gt; like Scattered Spider and LAPSUS$ to target a broad range of sectors using sophisticated social engineering attacks.&lt;/p&gt;
-&lt;p&gt;According to cybersecurity journalist &lt;a href="https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/" rel="noopener noreferrer" target="_blank"&gt;Brian Krebs&lt;/a&gt;, infighting among the group's members led to the official ShinyHunters Telegram account posting photos and personal details of El Mainy and Lenoir in June 2025, around the same time the former was arrested.&lt;/p&gt;
-&lt;p&gt;In addition to El Mainy and Lenoir, three other members of ShinyHunters have been previously charged in the U.S., with one of them, Sebastien Raoult (aka Sezyo Kaizen), extradited to the U.S. in January 2023 and &lt;a href="https://www.justice.gov/usao-wdwa/pr/member-notorious-international-hacking-crew-sentenced-prison" rel="noopener noreferrer" target="_blank"&gt;sentenced&lt;/a&gt; to three years in prison a year later. Raoult was arrested in 2022 in Morocco.&lt;/p&gt;
-&lt;p&gt;The development comes as a suspected ShinyHunters member Pepijn van der Stap, who was &lt;a href="https://thehackernews.com/2026/09/dutch-police-arrest-24-year-old.html" rel="noopener noreferrer" target="_blank"&gt;arrested&lt;/a&gt; in September 2026, is also &lt;a href="https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html" rel="noopener noreferrer" target="_blank"&gt;facing charges&lt;/a&gt; in the Netherlands for allegedly hatching a murder-for-hire scheme targeting two people: El Mainy and &lt;a href="https://austinlarsen.me/about/" rel="noopener noreferrer" target="_blank"&gt;Austin Larsen&lt;/a&gt;, a former security researcher at Google who now heads threat intelligence at mobile security firm iVerify.&lt;/p&gt;
-&lt;p&gt;In a court appearance on Monday, van der Stap &lt;a href="https://www.rtl.nl/nieuws/binnenland/artikel/5671788/pepijn-shinyhunters-pro-forma-zitting-rechtbank" rel="noopener noreferrer" target="_blank"&gt;denied&lt;/a&gt; the murder-for-hire allegations, stating that the  threats were "not meant to be taken seriously." He also testified that he carried out maintenance on the group's infrastructure and worked as a "digital handyman."&lt;/p&gt;
-&lt;p&gt;Earlier this year, Larsen also &lt;a href="https://www.wired.com/story/an-undercover-google-analyst-infiltrated-a-notorious-supply-chain-hacking-gang/" rel="noopener noreferrer" target="_blank"&gt;revealed&lt;/a&gt; how Google used bogus hacker personas to break into the inner circle of TeamPCP, a cybercrime group responsible for a disproportionate number of software supply chain attacks targeting the open-source ecosystem over the past year.&lt;/p&gt;
-&lt;p&gt;This enabled the tech giant to gain visibility into the TeamPCP internal operations, finding that "someone within the group's core circle was, distinct from the group's supply chain hacking, using an AI tool to develop a &lt;a href="https://thehackernews.com/2026/05/hackers-used-ai-to-develop-first-known.html" rel="noopener noreferrer" target="_blank"&gt;zero-day exploit&lt;/a&gt;" in an unspecified open-source system administration tool to bypass two-factor authentication (2FA).&lt;/p&gt;
-&lt;p&gt;Continued monitoring also uncovered that TeamPCP invited other cybercriminal groups, including ShinyHunters, to collaborate with it, giving them access to the stolen credentials in exchange for a cut of the extortion payments they managed to extract from victims.&lt;/p&gt;
-&lt;p&gt;However, ShinyHunters went back on its partnership by conducting extortion operations using credentials procured by TeamPCP, but without giving the group their share of the payments, eventually prompting TeamPCP to close ranks and narrow its inner circle.&lt;/p&gt;
-&lt;p&gt;In the process, the ShinyHunters group would go on to share intelligence with Google, additional information that helped the company follow a trail of &lt;a href="https://flare.io/learn/resources/blog/teampcp-software-supply-chain-attacks" rel="noopener noreferrer" target="_blank"&gt;operational security errors&lt;/a&gt; made by TeamPCP leaders and identify them, &lt;a href="https://thehackernews.com/2026/08/alleged-teampcp-hackers-charged-in.html" rel="noopener noreferrer" target="_blank"&gt;leading to their arrest&lt;/a&gt; in August 2026.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 22 Dec 2026 13:03:08 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAy5DeQqGUOpGrIfrjJwrxb4OpjmB_Pmg6owL2svsmgjt6Noh7_n2p0memcwgV4WU5P61mxDdw8nrNF2e5xRhO07hnOIMkL13PYHt9kDd5dXRs1lP8bVpWZmwFImc35BobT7KAlQIS5EjlJtVkFibL0wD_qAh7M34Au04XG77MsRxO7m-CyE1K5cmqxlmo/s1700-nu-rw-lo-l85-e365/shine.jpg" /><rssgen:body state="cached" fetched="2026-12-22T09:12:44+00:00" source="48803491b77a2cdaf06536f09779a466" /></item>
-    <item>
-      <title>OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access</title>
-      <link>https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html</link>
-      <description>OpenWrt released version 25.12.7 this week to fix a critical flaw that lets anyone able to reach a router's web interface run commands as root without logging in, the project said. The flaw is in uhttpd, the web server enabled by default alongside LuCI, the browser interface for managing OpenWrt routers.</description>
-      <content:encoded>&lt;img alt="OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQZyn-hu0frkBBpl6flDjh0MDOykIeAa2U78HtYsy2HfGh6Ciw8UHhOChwPIQmktVhji8T4MUo3ZkxQYtzlzxE6nztLlVFeB-5Q0Vls3SIc-L1vcLh3iBolL676Z8YjoFDIiUTdrRMzvOfuZ4xBD3CWcBkD8LVaLKmhUKzveaYrie9y_b_3_e-kwLN3wo/s1700-nu-rw-lo-l85-e365/openwrt-hack.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;&lt;strong&gt;OpenWrt &lt;/strong&gt;released version 25.12.7 this week to fix a critical flaw that lets anyone able to reach a router's web interface run commands as root without logging in, the project said.&lt;/p&gt;
-&lt;p&gt;The flaw is in &lt;strong&gt;uhttpd&lt;/strong&gt;, the web server enabled by default alongside LuCI, the browser interface for managing OpenWrt routers.&lt;/p&gt;
-&lt;p&gt;The default firewall blocks access to the web server from the internet, so with standard settings an attacker needs to be on the router's local network or on another network that is allowed to reach the web interface.&lt;/p&gt;
-&lt;p&gt;The flaw, tracked as&lt;strong&gt; GHSA-788h-w5m4-j5xv&lt;/strong&gt;, is rated 9.8 out of 10 on the CVSS scale, and root access has so far been demonstrated on a single build.&lt;/p&gt;
-&lt;p&gt;The problem is not limited to the current release series. "The affected code dates back to 2013, so all OpenWrt releases that ship uhttpd-mod-ubus are affected," the project said, referring to the module that LuCI relies on.&lt;/p&gt;
-&lt;p&gt;The fix shipped in OpenWrt 25.12.7 and later and in snapshot builds made since November 6, according to the project's &lt;a href="https://github.com/openwrt/uhttpd/security/advisories/GHSA-788h-w5m4-j5xv" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt;. Users who build their own images or update packages separately need uhttpd package version 2026.11.05~93b05e0b or newer.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The researcher who reported the flaw, credited as GitHub user jro-calif, demonstrated root command execution on OpenWrt 25.12.6 built for the armsr/armv8 target. "Their exploit depends on the heap layout of that build, but other builds and architectures should be considered exploitable too," the advisory said.&lt;/p&gt;
-&lt;p&gt;At a minimum, the attack causes the web server to crash. The vulnerable code handles a list request on the /ubus endpoint before login, and a request that references the same object path multiple times causes the response to grow until it reaches a 16 MiB size limit.&lt;/p&gt;
-&lt;p&gt;Before the fix, uhttpd did not check whether adding another nested section to that response had failed, and closing the failed section wrote outside the buffer, corrupting memory. The &lt;a href="https://github.com/openwrt/uhttpd/commit/93b05e0b65d91c23c5aa8fdde378df1f174ec71d" rel="noopener noreferrer" target="_blank"&gt;fix commit&lt;/a&gt; adds the missing checks, caps the size of a response, ignores repeated paths, and limits how many paths a single request may name.&lt;/p&gt;
-&lt;p&gt;The project published the advisory on December 13, a week before the stable release. A note on the advisory page says the report "was submitted with AI assistance."&lt;/p&gt;
-&lt;h3&gt;What to Do Now&lt;/h3&gt;
-&lt;ol&gt;
-&lt;li&gt;Install OpenWrt 25.12.7 or a later release for your exact device, through the &lt;a href="https://firmware-selector.openwrt.org/" rel="noopener noreferrer" target="_blank"&gt;firmware selector&lt;/a&gt; or the downloads linked in the &lt;a href="https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000092.html" rel="noopener noreferrer" target="_blank"&gt;release announcement&lt;/a&gt;. The project strongly recommends updating, and upgrades within the 25.12 series can keep installed packages through Attended Sysupgrade.&lt;/li&gt;
-&lt;li&gt;If you cannot upgrade yet, follow the advisory's workarounds: allow access to the web interface only from trusted devices or networks, with firewall rules or by binding the service to a management address. Where the interface is not needed, stop and disable uhttpd and manage the router over SSH. Changing the administrator password does not help, because the flaw is reached before login.&lt;/li&gt;
-&lt;li&gt;OpenWrt 24.10 and older releases have no fixed version of their own. The project said in a December 8 &lt;a href="https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html" rel="noopener noreferrer" target="_blank"&gt;support notice&lt;/a&gt; that 24.10 reached end of life in September and no longer receives security fixes, and that a planned final 24.10.9 release "will not contain fixes for all known security bugs, just a warp [sic] up of what is already in the repository." Moving from 24.10 to 25.12 "should be transparent on most devices," the release notes say, while upgrades from 23.05 or earlier are not officially supported.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;The flaw has no CVE number yet. OpenWrt said it has requested CVE numbers for the advisories in this release that do not have one and is waiting for GitHub to assign them.&lt;/p&gt;
-&lt;p&gt;No public report of attacks using the flaw has surfaced as of publication, and CISA's Known Exploited Vulnerabilities catalog carries no OpenWrt entry. The absence from the catalog does not mean that no attacks have occurred.&lt;/p&gt;
-&lt;p&gt;The same release closes two more uhttpd issues that are reachable without login: a denial of service rated 7.5 that could block LuCI and the server's other script handlers, and a memory over-read in the same list method rated 3.7. Neither is part of the reported root attack.&lt;/p&gt;
-&lt;p&gt;The root-access flaw is not the only critical flaw fixed in OpenWrt's default services this year. In July, the project patched a &lt;a href="https://thehackernews.com/2026/07/critical-openwrt-dhcpv6-flaw-could-let.html" rel="noopener noreferrer" target="_blank"&gt;DHCPv6 flaw&lt;/a&gt; in the odhcpd server, tracked as CVE-2026-53921, that could also let an unauthenticated attacker run code as root.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 22 Dec 2026 14:21:20 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQZyn-hu0frkBBpl6flDjh0MDOykIeAa2U78HtYsy2HfGh6Ciw8UHhOChwPIQmktVhji8T4MUo3ZkxQYtzlzxE6nztLlVFeB-5Q0Vls3SIc-L1vcLh3iBolL676Z8YjoFDIiUTdrRMzvOfuZ4xBD3CWcBkD8LVaLKmhUKzveaYrie9y_b_3_e-kwLN3wo/s1700-nu-rw-lo-l85-e365/openwrt-hack.jpg" /><rssgen:body state="cached" fetched="2026-12-22T12:51:43+00:00" source="39c4dd80e0fb43b1a784cb7b5e44a167" /></item>
     <item>
       <title>Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym</title>
       <link>https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html</link>
@@ -1678,5 +1477,238 @@
       <category>cyber</category>
       <pubDate>Thu, 24 Dec 2026 21:32:30 +0530</pubDate>
     <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjz_wp6YBKMmPFAlc5eY-ARBE8WqhQZfFZbLPD79F-ICwpld3yoKvdQLNRiQViVNnacc-spyF9dgHw5S2iTuONAyDifHff5Svq6KYrcGpdov-dX3-HhafdHhg46LpVhwERN7eMPXHXqFVEBvC2mLuCUV0IwsAAyC8BvaoB0OYBK1AbE466nA032X4tlkb5O/s1700-nu-rw-lo-l85-e365/papercut-hacks.jpg" /><rssgen:body state="cached" fetched="2026-12-24T23:44:01+00:00" source="4e35f1aaefdfcec3763a1ee4361db631" /></item>
+    <item>
+      <title>Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian</title>
+      <link>https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html</link>
+      <description>Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjVK0zyY9GSDqx0bid0-4NSPt2RghJwRvOMjOyKQDOVYkIV0TxUvc86dydg7N-4ajv0mY07FpYtom6bqPoMBZIJBHWmtka2HTD3Zryk8FkUkYhkI7qI4P_hzhqga-Dbe00-zRa8nRqo9w822VEDTu334nC9v29QrFyfen0s19VVGQ-L6iK-ZMqOPOD8VjBp/s1700-nu-rw-lo-l85-e365/linux-backdoor.jpg" alt="Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges.&lt;/p&gt;
+&lt;p&gt;The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein &lt;a href="https://www.openwall.com/lists/oss-security/2026/12/24/12"&gt;reported&lt;/a&gt; on the oss-security mailing list. &lt;a href="https://www.cloudns.net/blog/cron-vs-anacron-a-comprehensive-guide/"&gt;Anacron&lt;/a&gt; is a Linux time-based job scheduler that ensures recurring tasks are executed even if the system is powered off during the scheduled time.&lt;/p&gt;
+&lt;p&gt;"During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53," Schaezlein said.&lt;/p&gt;
+&lt;p&gt;"This backdoor allows an attacker to run a 4 KB payload matching a specific sha256 hash as root. The specific payload is unknown, but presumably is a stager that runs additional code."&lt;/p&gt;
+&lt;p&gt;The implant was &lt;a href="https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb"&gt;added in a commit&lt;/a&gt; on December 16, 2025, to &lt;a href="https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956"&gt;address&lt;/a&gt; an issue reported by the author of the commit nearly a month before. Specifically, the bug fix ostensibly adds support for checking the hashes of anacron files, but conceals a backdoor in the new code within "readtab.c."&lt;/p&gt;
+&lt;p&gt;"The backdoor adds code to read_tab that checks if a specific /tmp/anacron-XXXXXXX file exists and is exactly 4 KB," Schaezlein explained. "If this check passes, the backdoor loads a hidden hash from the error message in env_hash_line and calls the new parse_line function to Base64-decode the error into a SHA-256 hash."&lt;/p&gt;
+
+&lt;p&gt;The env_hash_line function then stores a backdoor job in sen_job_rec, which is later copied to first_job_rec in check_hash_env. A separate change in "main.c" hides this job when printing log messages.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;"In launch_job, the backdoor adds a new setup_mail function that calls a new message_id_header function that performs the actual hash checking," Schaezlein noted. "If the tmp file matches the hash embedded in the error message, a 'mailer command' is created using the contents of this tmp file as the command."&lt;/p&gt;
+&lt;p&gt;In the next stage, the attacker's payload is executed as root. The payload, whose exact functionality remains unknown, has the following SHA-256 hash -&lt;/p&gt;
+&lt;pre&gt;d7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d&lt;/pre&gt;
+&lt;p&gt;It's suspected to be a stager that allows the attacker to run arbitrary code as root, Google's security team said.&lt;/p&gt;
+&lt;p&gt;The incident has been assigned the CVE identifier &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-159651"&gt;CVE-2026-159651&lt;/a&gt; (CVSS score: 7.0), and the code change has been &lt;a href="https://salsa.debian.org/debian/anacron/-/commit/1a02eb9a1b1adfa23c789dfcfadab5324d498ad7"&gt;reverted&lt;/a&gt; with version 2.3-53.1. "While still not known what the specific payload would be, we have reverted the introduced code," Debian maintainer Salvatore Bonaccorso &lt;a href="https://seclists.org/oss-sec/2026/q4/1320"&gt;said&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;"anacron 2.3-46 through 2.3-53, including 2.3-50ubuntu1 in Ubuntu 26.10 (Stonking), has a local code-execution backdoor, exploitable by a user able to create /tmp content that matches a specific SHA-256 hash," reads the description of the flaw on CVE.org.&lt;/p&gt;
+&lt;p&gt;"This backdoored software executes by default, as root, in a current production non-LTS Linux desktop distribution. A mitigating factor is that exploitation generally requires local access, and the content that matches the specific hash may realistically only be known by the backdoor's author."&lt;/p&gt;
+&lt;p&gt;The discovery has its echoes in the &lt;a href="https://thehackernews.com/2025/08/researchers-spot-xz-utils-backdoor-in.html"&gt;XZ Utils backdoor incident&lt;/a&gt; in late March 2024, indicating how surreptitious changes introduced through trusted channels can become a vector for supply chain attacks.&lt;/p&gt;
+&lt;p&gt;"Nobody knows who's behind and whether/how was it used," security researcher Lukasz Olejnik &lt;a href="https://x.com/lukOlejnik/status/2136222678411301040"&gt;said&lt;/a&gt; in an X post. "To be fair, the backdoor is very well secured. Merry Christmas!"&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html</guid>
+      <category>cyber</category>
+      <pubDate>Fri, 25 Dec 2026 11:16:28 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjVK0zyY9GSDqx0bid0-4NSPt2RghJwRvOMjOyKQDOVYkIV0TxUvc86dydg7N-4ajv0mY07FpYtom6bqPoMBZIJBHWmtka2HTD3Zryk8FkUkYhkI7qI4P_hzhqga-Dbe00-zRa8nRqo9w822VEDTu334nC9v29QrFyfen0s19VVGQ-L6iK-ZMqOPOD8VjBp/s1700-nu-rw-lo-l85-e365/linux-backdoor.jpg" /><rssgen:body state="cached" fetched="2026-12-25T14:10:45+00:00" source="66d4df382e673bd55bc3fe9cdd7b37ca" /></item>
+    <item>
+      <title>Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL</title>
+      <link>https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html</link>
+      <description>A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhfFRJMEArKDHv7kZ3iJjTHpVjzZYXaPnKIAAdbAuwhzlyH33YxzSnwJgUtiRdk6TYrioTI1YUG7gFx7UL7xPxfIjNaqk35FRG6XFSE_56EICY8Btx43Jn1o0ww6JTeP7AudDQBJJ0t7vvxi02RKj2TC1wlmuCJHGN3_9bAThUbeQ82d1kXYnbtopQQuD0/s1700-nu-rw-lo-l85-e365/temurin17.jpg" alt="Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;A bot account belonging to &lt;b&gt;Eclipse Adoptium&lt;/b&gt; pointed the marketplace download link for a Linux build of &lt;b&gt;Eclipse Temurin 17&lt;/b&gt;, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.&lt;/p&gt;&lt;p&gt;The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI secrets had been printed into public GitHub logs.&lt;/p&gt;
+&lt;p&gt;Whether the marketplace ever served the altered listing is not established, and the researchers found no Temurin release file changed. The listing kept the official archive name and SHA-256 checksum, so a client that checks the checksum would reject whatever the outside host returned.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Adoptium&lt;/b&gt;, the Eclipse Foundation project behind &lt;b&gt;Temurin&lt;/b&gt;, confirmed the security incident yesterday evening, said it has rotated all affected secrets, and took its download API offline while it verifies its build systems and Temurin releases. Downloads and CI workflows that rely on the API may fail in the meantime, and there is no restoration timeline.&lt;/p&gt;
+&lt;p&gt;Eclipse Temurin ran on 35% of the production Java services in Datadog's June sample, the largest share of any Java distribution it measured.&lt;/p&gt;
+&lt;p&gt;One commit message described the day's activity as an authorized penetration test, and no public confirmation has appeared.&lt;/p&gt;
+&lt;p&gt;The change went through the open marketplace-data repository, the official source of the listing data behind the project's marketplace API. The account, adoptium-bot, opened it as a &lt;a href="https://github.com/adoptium/marketplace-data/pull/336"&gt;pull request&lt;/a&gt; and merged it itself at 15:26:50 UTC, with no review and one of two checks passing.&lt;/p&gt;
+&lt;p&gt;The &lt;a href="https://github.com/adoptium/marketplace-data/commit/04da77a6724704f9558889340dc55a3bd1d74e36"&gt;commit diff&lt;/a&gt; swaps the download link for Temurin JDK 17.0.21.1+2 on Linux x64 from the official GitHub release address to an HTTP address on &lt;code&gt;93ymtz.dnslog[.]cn&lt;/code&gt;, and leaves the archive name and checksum unchanged. Both of the listing's signature files were replaced, and the same account reverted everything at 15:31:00 UTC.&lt;/p&gt;
+&lt;p&gt;"The forged marketplace signatures prove the signing key was obtained," StepSecurity, a CI security company, wrote in its &lt;a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin"&gt;technical analysis&lt;/a&gt;, after checking them with OpenSSL against the public key in the project's own validator workflow.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;That key signs marketplace listings, not Temurin releases, which carry a separate GPG signature. The researchers saw no release asset changes after December 8 in the latest builds they checked across six JDK versions.&lt;/p&gt;
+&lt;p&gt;The key had leaked hours earlier. Workflows pushed under the two bot accounts, eclipse-temurin-bot and adoptium-bot, turned CI secrets into lists of decimal numbers and printed them into public GitHub Actions logs, a form the platform's log masking does not recognize, SafeDep, the software supply chain security firm that reported the incident to the project, said in its &lt;a href="https://safedep.io/blog/adoptium-ci-secrets"&gt;incident report&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The targeted secrets included the marketplace signing key, Artifactory, Docker Hub and Jenkins credentials, Slack and Codecov tokens, and three bot account tokens. The firm says both accounts appear compromised and it does not know how they were taken over.&lt;/p&gt;
+&lt;table cellpadding="0" cellspacing="0" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;Source: Step Security&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;An &lt;a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html"&gt;attack on HashiCorp&lt;/a&gt; used two of its bot accounts to push secret-stealing workflows to 12 of its repositories on December 5, and HashiCorp restricted new releases afterward. Public Actions logs carried stolen secrets in the &lt;a href="https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html"&gt;Bex attack&lt;/a&gt; last week as well.&lt;/p&gt;
+&lt;p&gt;And the project itself opened a &lt;a href="https://adoptium.net/news/2026/12/require-signed-commits-community-discussion"&gt;community discussion&lt;/a&gt; on December 10 on whether its repositories should require signed commits.&lt;/p&gt;
+&lt;p&gt;StepSecurity counted 61 commits, reverts included, across 11 of the project's repositories between 12:49 and 16:03 UTC. Dozens of early Azure logins failed, until a workflow pushed straight to the production deploy branch of api.adoptium.net was accepted at 14:47 UTC.&lt;/p&gt;
+&lt;p&gt;That identity held Contributor rights across the project's whole Azure subscription and printed live access tokens into public logs, the researchers said. Reading secrets from two key vaults, one named for code signing, was denied, and so were commands in the Kubernetes cluster.&lt;/p&gt;
+&lt;p&gt;Fifteen direct pushes went to ci-jenkins-pipelines, the repository the project's Jenkins build system runs code from, trying to read Jenkins credentials and the files of the job that signs Temurin releases. Whether any of that code ran is unknown, because the researchers cannot see Jenkins logs.&lt;/p&gt;
+&lt;p&gt;The &lt;a href="https://github.com/adoptium/api.adoptium.net/commit/018ab4d1555a9d9d90bb39c0cd2af13fd9aeb57b"&gt;probe workflow&lt;/a&gt; pushed to the production branch carried the commit message "ci: add oidc az probe workflow (authorized pentest 862)". No confirmation of an authorized test has surfaced, and "Treat every targeted secret as exposed until Adoptium says otherwise," the researchers wrote hours before the project's statement.&lt;/p&gt;
+&lt;p&gt;SafeDep raised the alarm in a &lt;a href="https://github.com/adoptium/infrastructure/issues/4634"&gt;public issue&lt;/a&gt; at 14:40 UTC yesterday, 46 minutes before the listing changed, and filed a private advisory with the project. A maintainer, gdams, picked up the issue yesterday evening and wrote, "Looking into this now."&lt;/p&gt;
+&lt;p&gt;The confirmation came at 19:10 UTC, in a &lt;a href="https://x.com/adoptium/status/2136177602809225510"&gt;public statement&lt;/a&gt; posted to X: "We've rotated all affected secrets and taken the Adoptium API offline as a precaution while we investigate," the project said. Its news page and status page still carry no incident entry, and the bot accounts had reverted their own changes within the day.&lt;/p&gt;
+&lt;p&gt;The outage is already rippling outward: &lt;a href="https://github.com/trinodb/trino/commit/f7a76563a23a3445b46b785b5c9fc26dc61379dc"&gt;commit records&lt;/a&gt; show the Trino project disabling its Temurin 28-ea CI job because the API answers with HTTP 403.&lt;/p&gt;
+&lt;h3&gt;What to Check Now&lt;/h3&gt;
+&lt;p&gt;SafeDep's last check, at about 18:20 UTC yesterday, found the Temurin releases, the package repositories and the official Docker image unchanged. The project says all affected secrets are rotated; its integrity checks on builds and releases are still running, with no all-clear yet.&lt;/p&gt;
+&lt;p&gt;An installed JDK does not change when a listing changes, and the archive's checksum never did. What remains open: whether the marketplace served the altered listing at all, whether the day's activity was an authorized test, and when the API comes back with a verified all-clear.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html</guid>
+      <category>cyber</category>
+      <pubDate>Fri, 25 Dec 2026 11:39:38 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhfFRJMEArKDHv7kZ3iJjTHpVjzZYXaPnKIAAdbAuwhzlyH33YxzSnwJgUtiRdk6TYrioTI1YUG7gFx7UL7xPxfIjNaqk35FRG6XFSE_56EICY8Btx43Jn1o0ww6JTeP7AudDQBJJ0t7vvxi02RKj2TC1wlmuCJHGN3_9bAThUbeQ82d1kXYnbtopQQuD0/s1700-nu-rw-lo-l85-e365/temurin17.jpg" /><rssgen:body state="cached" fetched="2026-12-25T14:10:48+00:00" source="6b351d9916bb352a1a94a2df554e5574" /></item>
+    <item>
+      <title>iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap</title>
+      <link>https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html</link>
+      <description>A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipJvg9ggeYUo1SSVDPKswXUZ1WUXkFghf4rViix2nxDVCGORDjIODzJeDMGQEXSrekAgRXq683Ty0iEfpZ1kC4gYpmFwu4zW8cLoD_5h7ZYx2MSjaCXRnAu3QU7NEZ1PeVFWinpe6DiBMA8jC7_93Iyzjk8vLns0kVOvjP-G4Erx-wabVujz7AWXKX72g/s1700-nu-rw-lo-l85-e365/iphone-drop.jpg" alt="iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm &lt;strong&gt;Calif &lt;/strong&gt;reported yesterday.&lt;/p&gt;
+&lt;p&gt;Apple fixed the flaw, tracked as &lt;strong&gt;CVE-2026-114015&lt;/strong&gt;, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception.&lt;/p&gt;
+&lt;p&gt;Research by the firm's&lt;strong&gt; Stefan Esser&lt;/strong&gt; found the flaw also broke the identity check in AirDrop's TLS handshake, removing the prompt that normally lets a recipient decline a file.&lt;/p&gt;
+&lt;p&gt;Impersonating an owner required proximity, an iPhone with AirDrop enabled, and two records tied to the owner's Apple Account: the account certificate and a signed validation record. The owner's private key was not needed, he said.&lt;/p&gt;
+&lt;p&gt;AirDrop treats the two cases differently. A transfer from a saved contact shows a prompt the recipient must tap to accept, while a file sent between devices signed in to the same Apple Account is accepted automatically, according to the company's own &lt;a href="https://support.apple.com/en-in/guide/iphone/-iphcd8b9f0af/ios" rel="noopener noreferrer" target="_blank"&gt;AirDrop documentation&lt;/a&gt;. A sender accepted as the owner gets that automatic path, and a contact's request still shows the normal prompt, the research found.&lt;/p&gt;
+&lt;p&gt;The needed records are not hard to get. A saved contact can collect a phone's certificate and validation record during AirDrop's discovery step, with nothing shown on screen, and material from any other device on the same account works too.&lt;/p&gt;
+&lt;p&gt;The bug itself lies in Apple's build of BoringSSL, an open-source TLS library. A certificate that failed to parse was silently dropped, and the next certificate in line was treated as the real one, so a broken leaf certificate followed by the owner's genuine records passed the check, according to the firm's &lt;a href="https://calif.io/research/airdrop" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt;. The fix listed in Monday's &lt;a href="https://support.apple.com/en-us/150281" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt; makes that parse failure fatal.&lt;/p&gt;
+&lt;p&gt;The upstream library is not affected. Its maintainers said in a &lt;a href="https://boringssl.googlesource.com/boringssl/+/refs/heads/main/docs/advisories/2026-12-21.md" rel="noopener noreferrer" target="_blank"&gt;BoringSSL advisory&lt;/a&gt; that the defect sits only in this build and that other software using the library needs no action.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;In the &lt;a href="https://github.com/advisories/GHSA-94qc-mq7w-44rx" rel="noopener noreferrer" target="_blank"&gt;GitHub advisory&lt;/a&gt; database, the flaw carries a CVSS score of 8.1. That rating covers the certificate issue itself, not any AirDrop attack built on it.&lt;/p&gt;
+&lt;p&gt;Calif demonstrated the attack on an iPhone 18 Pro running iOS 27.3 with AirDrop set to Contacts Only: a laptop posing as the owner sent a PDF, and the phone accepted and opened it. An iPhone 15 Pro on iOS 27.2.1 also accepted and opened the same-account file automatically.&lt;/p&gt;
+&lt;p&gt;Published unified log entries back the consent bypass: on iOS 27.3 the error Failed to extract certificate #0 is followed by Found same account match, an accepted transfer and an app opening the file. On a patched phone, the same error results in a fatal TLS alert, and the forged identity is rejected.&lt;/p&gt;
+&lt;p&gt;The firm says the opened PDF was only the first step, and that three further exploits, one in the PDF viewer, a sandbox escape and a kernel exploit, then took control of the test phone. It has withheld all three, the logs stop at the file opening, and the takeover has not been independently verified.&lt;/p&gt;
+&lt;p&gt;A video the firm posted on November 3 had already shown an iPhone 18 Pro with Lockdown Mode on being compromised through a PDF sent over AirDrop, with no details released at the time. The certificate flaw itself drew little attention on this front: it shipped in the same round of &lt;a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" rel="noopener noreferrer" target="_blank"&gt;December patches&lt;/a&gt; that made news for an exploited MobileBackup flaw, and its advisory said nothing about AirDrop.&lt;/p&gt;
+&lt;p&gt;Installing the update closes the impersonation route, but not every route. An iPhone's AirDrop private key is an RSA key readable by the sharingd process and not stored in the Secure Enclave, so an attacker who has already compromised one device on an Apple Account can copy it, according to the research.&lt;/p&gt;
+&lt;p&gt;That path does not rely on the certificate flaw, and the update does not close it, the report says. In the firm's test, stolen credentials got a PDF accepted and opened on a phone running iOS 27.3.1. A stolen validation record keeps working for 30 days, and no limit was found on requesting new ones.&lt;/p&gt;
+&lt;p&gt;Esser also says a separate bug, unrelated to TLS, lets a nearby stranger trigger the same no-tap delivery on iOS 27.3.1, and that the team is "reporting it to Apple and will write about it once it's fixed." No further details have been disclosed.&lt;/p&gt;
+&lt;p&gt;Lockdown Mode blocked automatic acceptance during testing and displayed a prompt, though the forged sender still appeared to be trusted.&lt;/p&gt;
+&lt;p&gt;Calif recommends updating every device signed in to the same Apple Account, not just the phone in hand, and switching AirDrop to Receiving Off on any device that cannot be updated. Receiving Off also helps where a private key has already been stolen. Unexpected AirDrop requests should be declined even when the sender's name looks familiar.&lt;/p&gt;
+&lt;p&gt;For hardware that cannot run iOS 27.3.1, the same certificate fix shipped on Monday in:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;iOS 18.7.13 and iPadOS 18.7.13, the &lt;a href="https://support.apple.com/en-us/150283" rel="noopener noreferrer" target="_blank"&gt;older-device updates&lt;/a&gt; for iPhone XS, iPhone XS Max, iPhone XR and iPad (7th generation)&lt;/li&gt;
+&lt;li&gt;iPadOS 26.7.5 and iPadOS 17.7.12 for earlier iPad models&lt;/li&gt;
+&lt;li&gt;macOS, Safari, tvOS, watchOS, visionOS, HomePod and HomeView updates, collected in the company's &lt;a href="https://support.apple.com/en-us/100100" rel="noopener noreferrer" target="_blank"&gt;release index&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The AirDrop tests covered iPhones. On the other platforms, the list shows where the certificate fix is available.&lt;/p&gt;
+&lt;p&gt;As of publication, no report of attacks using the technique had surfaced in public sources, no independent reproduction of the chain had been published, and no public response from the company to the AirDrop findings had appeared.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html</guid>
+      <category>cyber</category>
+      <pubDate>Fri, 25 Dec 2026 12:23:34 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipJvg9ggeYUo1SSVDPKswXUZ1WUXkFghf4rViix2nxDVCGORDjIODzJeDMGQEXSrekAgRXq683Ty0iEfpZ1kC4gYpmFwu4zW8cLoD_5h7ZYx2MSjaCXRnAu3QU7NEZ1PeVFWinpe6DiBMA8jC7_93Iyzjk8vLns0kVOvjP-G4Erx-wabVujz7AWXKX72g/s1700-nu-rw-lo-l85-e365/iphone-drop.jpg" /><rssgen:body state="cached" fetched="2026-12-25T14:10:51+00:00" source="d0cd9b2ceec14a750498097706fe1591" /></item>
+    <item>
+      <title>Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track</title>
+      <link>https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html</link>
+      <description>An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgffQPfSQJTRJFaTYC76SEjUnAO5U5pSOooDAzcM9lVDpc4NR1dLnLFt1jUW1yGvCumPT0wN0tzyh40Er5X4C8Ps9NaaLbO8MxMZj80J_PXPs5bndpCa-KqiOCsuso7fHkUB92fsKfO8iTwAruXixPrZN9g9mMYbUvQTNDNnGOm4RnbVt74HfniVDAJUso/s1700-nu-rw-lo-l85-e365/wolfssl.jpg" alt="Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted.&lt;/p&gt;
+&lt;p&gt;The result, disclosed this week by security researcher &lt;strong&gt;Abhinav Agarwal&lt;/strong&gt;, is one of three ways he found to get past client certificate authentication in &lt;strong&gt;wolfSSL&lt;/strong&gt;, a TLS library that servers and embedded devices use in place of OpenSSL.&lt;/p&gt;
+&lt;p&gt;Client certificate authentication, often called mutual TLS or mTLS, requires a server to verify every connecting client against a list of trusted certificate issuers. In his tests, each of the three flaws allowed a client who should have failed that check to get through.&lt;/p&gt;
+&lt;p&gt;Two of the flaws were fixed in wolfSSL 5.9.4, dated September 25, and the third in 5.9.6 last week, according to his report. A review by The Hacker News of the project's release notes, changelog, and advisory index found no dedicated CVE identifier for any of the three, so a team that tracks wolfSSL fixes by CVE would not learn that client authentication was affected.&lt;/p&gt;
+&lt;p&gt;Agarwal described the three bypasses in a &lt;a href="https://seclists.org/oss-sec/2026/q4/1329" rel="noopener noreferrer" target="_blank"&gt;disclosure post&lt;/a&gt; to the oss-security mailing list, with results from nginx 1.28.1 built against wolfSSL and configured with ssl_verify_client on, the setting that requires and verifies a client certificate.&lt;/p&gt;
+&lt;p&gt;That verification is off by default, per the &lt;a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_verify_client" rel="noopener noreferrer" target="_blank"&gt;nginx documentation&lt;/a&gt;, and the project publishes &lt;a href="https://github.com/wolfSSL/wolfssl-nginx" rel="noopener noreferrer" target="_blank"&gt;integration patches&lt;/a&gt; to build nginx using the library instead of OpenSSL.&lt;/p&gt;
+&lt;p&gt;In the first case, a certificate authority sent by the client stayed trusted after a failed connection until the server's worker process was replaced, the post says. On wolfSSL 5.9.4, the server answered that client's next request with HTTP 200 and recorded the verification as a success. On 5.9.6, both requests returned 400.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;In the second, certificates from the server's own chain counted as trusted issuers for clients. In the test, a client certificate issued under that unintended trust was accepted on 5.9.2 and rejected on 5.9.4.&lt;/p&gt;
+&lt;p&gt;In the third, a session resumed under TLS 1.3 accepted a client's identity without proof that the client held the matching key. A request on 5.9.2 went through as another user, and on 5.9.4 the resumed handshake failed.&lt;/p&gt;
+&lt;p&gt;The results come from one tested integration.&lt;/p&gt;
+&lt;p&gt;No independent confirmation or reports of attacks had surfaced by publication, and the post says nothing about nginx built with OpenSSL.&lt;/p&gt;
+&lt;h3&gt;What Affected Teams Should Do&lt;/h3&gt;
+&lt;p&gt;The report gives these ranges, and the code changes behind the two 5.9.4 fixes appear in the &lt;a href="https://github.com/wolfSSL/wolfssl/releases/tag/v5.9.4-stable" rel="noopener noreferrer" target="_blank"&gt;5.9.4 release notes&lt;/a&gt; as certificate parsing and handshake fixes.&lt;/p&gt;
+&lt;table style="border-collapse: collapse;border: 1px solid rgb(204, 204, 204);width: 100%;"&gt;
+&lt;tbody&gt;
+&lt;tr style="background-color: #f2f2f2;"&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
+        Reported flaw
+      &lt;/th&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
+        wolfSSL releases affected
+      &lt;/th&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
+        First fixed release
+      &lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        A certificate authority sent by the client stayed trusted
+      &lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        4.2.0 to 5.9.4
+      &lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        5.9.6
+      &lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        The server's own chain certificates counted as trusted client issuers
+      &lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        3.11.0 to 5.9.2
+      &lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        5.9.4
+      &lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        A resumed TLS 1.3 session accepted an unproven client identity
+      &lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        5.2.0 to 5.9.2
+      &lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        5.9.4
+      &lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;ol&gt;
+&lt;li&gt;Find the services where wolfSSL checks client certificates. Confirm the library, version, and build from deployment records or the supplier, because an nginx version on its own does not show exposure.&lt;/li&gt;
+&lt;li&gt;Move those services to &lt;a href="https://github.com/wolfSSL/wolfssl/releases/tag/v5.9.6-stable"&gt;wolfSSL 5.9.6&lt;/a&gt; or a build that contains all three changes. A stock 5.9.4 build still carries the trust flaw the report describes.&lt;/li&gt;
+&lt;li&gt;Rebuild applications and container images that link wolfSSL statically, then restart the services so that old worker processes exit.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Security fixes go to the current and the immediately prior stable release under the project's support policy. Older branches get fixes only under commercial support.&lt;/p&gt;
+&lt;p&gt;The project's code history explains the chain fix: a &lt;a href="https://github.com/wolfSSL/wolfssl/pull/11305"&gt;chain-handling change&lt;/a&gt; in 5.9.4 keeps the certificates a server presents as its own chain out of the trust store. The report ties the resumption bypass to a set of &lt;a href="https://github.com/wolfSSL/wolfssl/pull/11458"&gt;handshake fixes&lt;/a&gt; in the same release, which among other changes stopped connections that use a pre-shared key from accepting certificate messages.&lt;/p&gt;
+&lt;p&gt;The post points to a separate &lt;a href="https://github.com/wolfSSL/wolfssl/pull/11110"&gt;trust-store change&lt;/a&gt; for the trust flaw. It limits a certificate authority waived by an application's verify callback to that one certificate exchange, instead of adding it to the shared certificate manager. That change is not named in the 5.9.6 release notes or changelog, and its presence in the release rests on the researcher's before-and-after test.&lt;/p&gt;
+&lt;p&gt;wolfSSL, the company behind the library, decides CVE assignment itself. Its &lt;a href="https://github.com/wolfSSL/wolfssl/blob/master/SECURITY-POLICY.md"&gt;security policy&lt;/a&gt; says it files CVEs for defects with meaningful security impact on realistic deployments, and it treats a reporter's proposed severity as input rather than a final answer.&lt;/p&gt;
+&lt;p&gt;The 5.9.4 and 5.9.6 notes list 11 and 19 CVEs, and none describes these three behaviors. The nearest matches are different flaws.&lt;/p&gt;
+&lt;p&gt;CVE-2026-154342 and CVE-2026-154343 cover client authentication on resumed sessions and were fixed in 5.9.6 by one later change, while the resumption bypass in the post was fixed in 5.9.4. The first of the pair is rated Low on the vendor's &lt;a href="https://www.wolfssl.com/docs/security-vulnerabilities/"&gt;advisory index&lt;/a&gt;, and its &lt;a href="https://vulners.com/nvd/NVD:CVE-2026-154342"&gt;CVE record&lt;/a&gt; points at a different pull request. CVE-2026-93304, fixed in the same set of handshake changes, covers a TLS 1.2 client flaw.&lt;/p&gt;
+&lt;p&gt;The post also quotes the vendor's replies to other reports Agarwal filed. In one, the vendor wrote, "We do not retroactively issue CVEs once fixes are public." Those replies concern other tickets, and none of the records reviewed says what the vendor decided about these three.&lt;/p&gt;
+&lt;p&gt;He proposes a severity score of 9.1 out of 10 for each of the three, and no vendor rating for them appears in the records reviewed. The company's machine-readable advisories are organized one document per CVE, so a feed or scanner built on them has no entry that points at these behaviors.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html</guid>
+      <category>cyber</category>
+      <pubDate>Fri, 25 Dec 2026 14:45:38 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgffQPfSQJTRJFaTYC76SEjUnAO5U5pSOooDAzcM9lVDpc4NR1dLnLFt1jUW1yGvCumPT0wN0tzyh40Er5X4C8Ps9NaaLbO8MxMZj80J_PXPs5bndpCa-KqiOCsuso7fHkUB92fsKfO8iTwAruXixPrZN9g9mMYbUvQTNDNnGOm4RnbVt74HfniVDAJUso/s1700-nu-rw-lo-l85-e365/wolfssl.jpg" /><rssgen:body state="cached" fetched="2026-12-25T14:10:54+00:00" source="2642d455020b39bc3fe738c9c1049048" /></item>
+    <item>
+      <title>Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords</title>
+      <link>https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html</link>
+      <description>Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November 2026.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiGcwDxb6QWsP2-HgWeC8ocda224r38JJNJEy54e9qhWOEcyFyWUQlziY_JnwbSKFMhD-_SZmuhGf4pZRk_z1EGboeFdGptVLb4mbaH-NA-Tslp_jDSrKqy_G3W2N2kwqkWZ6avjdw5KRjMGyi4ZUFEmX2VMfDE1sMaiXizQB8gvQ0m35zgHAFHSntHugJw/s1700-nu-rw-lo-l85-e365/chrome-passwords.jpg" alt="Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;Cybersecurity researchers have identified a new generation of a backdoor called &lt;strong&gt;BLINDINGCAN&lt;/strong&gt; that has been put to use by the North Korea-linked &lt;strong&gt;Lazarus Group&lt;/strong&gt; (aka Hidden Cobra), targeting a machine in Japan in November 2026.&lt;/p&gt;
+&lt;p&gt;"It keeps the command set and response formats of earlier builds, but its code is rewritten from scratch and now uses X25519 key agreement, ChaCha20 encryption, LZMA compression, libcurl for transport and indirect system calls," Gen Digital researcher Alexandru-Cristian Bardaș &lt;a href="https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in an analysis published this week.&lt;/p&gt;
+&lt;p&gt;BLINDINGCAN, also referred to as AIRDRY aka ZetaNile, is a &lt;a href="https://thehackernews.com/2022/09/north-korean-hackers-spreading.html" rel="noopener noreferrer" target="_blank"&gt;remote access trojan&lt;/a&gt; linked to Lazarus Group in connection with its &lt;a href="https://thehackernews.com/2025/10/north-korean-hackers-lure-defense.html" rel="noopener noreferrer" target="_blank"&gt;Operation Dream Job campaigns&lt;/a&gt; since at least early 2020. It was first &lt;a href="https://www.cisa.gov/news-events/analysis-reports/ar20-232a" rel="noopener noreferrer" target="_blank"&gt;publicly documented&lt;/a&gt; by the U.S. Cybersecurity and Infrastructure Security Agency (CISA) in August 2020.&lt;/p&gt;
+&lt;p&gt;Delivered via phishing emails through documents that masquerade as job offers and postings, the &lt;a href="https://blogs.jpcert.or.jp/en/2020/09/BLINDINGCAN.html" rel="noopener noreferrer" target="_blank"&gt;malware&lt;/a&gt; serves as a &lt;a href="https://www.sentinelone.com/blog/the-blindingcan-rat-and-malicious-north-korean-activity/" rel="noopener noreferrer" target="_blank"&gt;full-featured backdoor&lt;/a&gt; that &lt;a href="https://thehackernews.com/2021/10/latest-report-uncovers-supply-chain.html" rel="noopener noreferrer" target="_blank"&gt;contacts&lt;/a&gt; an external server to conduct system reconnaissance, file and process management, keylogging, clipboard and credential theft, and arbitrary code execution.&lt;/p&gt;
+&lt;p&gt;The exact initial access vector used in the intrusion is unknown. That mechanism is used to launch malicious code inside of "svchost.exe" as a persistent service. The component is a reduced version of the backdoor, whose main responsibility is to stay connected to the command-and-control (C2) server and load the full backdoor.&lt;/p&gt;
+&lt;p&gt;The service-hosted stager self-reports to the C2 server as a Loader, while the backdoor goes by the name Core. Communication with the C2 server occurs over HTTPS POST requests. The initial exchange involves the following steps -&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;The stager sends a "0x51" command to the server and expects to receive "0x51" as response with no data.&lt;/li&gt;
+&lt;li&gt;It generates a X25519 private key and sends the computed public key with command 0x1A after encrypting it with a hard-coded ChaCha20 key ("CeOu21OF24qC1e0MpN2Y51i4t6Y10kfC").&lt;/li&gt;
+&lt;li&gt;The server responds with its own 32-byte public key.&lt;/li&gt;
+&lt;li&gt;Both sides compute the shared secret, which replaces the hard-coded key for the rest of the session.&lt;/li&gt;
+&lt;li&gt;The stager sends a report containing system metadata using command "0x19."&lt;/li&gt;
+&lt;li&gt;The stager sends a "0x5C" command with no data to request tasks.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;"If none of the configured C2 servers answer after ten attempts, the stager retries using the system proxy settings instead of a direct connection, and then waits for the configured retry interval," Gen said.&lt;/p&gt;
+&lt;p&gt;Besides 0x19, the malware supports three other commands -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;0x0F, to sleep for a given number of minutes&lt;/li&gt;
+&lt;li&gt;0x13, to exit&lt;/li&gt;
+&lt;li&gt;0x1C, to download a module and load it into memory&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The "0x1C" command is how BLINDINGCAN is delivered to the compromised host. A 64-bit DLL, it incorporates every feature built into the stager, but expands on its command set to support file management, process control, injection, persistence, execution of PE and DLL payloads, and plugin hosting.&lt;/p&gt;
+&lt;p&gt;The backdoor, unlike the stager, uses libcurl instead of WinINet for transport and Native API calls in place of "ntdll.dll" exports for process injection, token manipulation, handle operations, and sleeping.&lt;/p&gt;
+&lt;p&gt;For persistence, BLINDINGCAN creates a service in the privileged &lt;a href="https://www.tanium.com/blog/back-basics-detecting-malicious-windows-services-tanium" rel="noopener noreferrer" target="_blank"&gt;netsvcs group&lt;/a&gt;. Alternatively, when the backdoor is installed as a Local Security Authority (LSA) security package, its DLL is loaded by "lsass.exe" at the next boot, appending it to the "&lt;a href="https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection" rel="noopener noreferrer" target="_blank"&gt;HKLM\SYSTEM\CurrentControlSet\Control\Lsa&lt;/a&gt;," the Windows Registry key that stores configuration settings for LSA.&lt;/p&gt;
+&lt;p&gt;The latest version of the backdoor supports the same set of commands as its &lt;a href="https://thehackernews.com/2025/11/new-httptroy-backdoor-poses-as-vpn.html" rel="noopener noreferrer" target="_blank"&gt;October 2025 counterpart&lt;/a&gt;, while writing three DLL sideloading footholds to disk -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;%LOCALAPPDATA%\OpenAI\wkspbroker.exe and wininet.dll&lt;/li&gt;
+&lt;li&gt;%LOCALAPPDATA%\DnsCache\AppVShNotify.exe and sspicli.dll&lt;/li&gt;
+&lt;li&gt;%LOCALAPPDATA%\LINE\AppVShNotify.exe and sspicli.dll&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The "wininet.dll" and "sspicli.dll" loaders within the "OpenAI" and "DnsCache" folders have been found to contain the same code designed to decrypt and launch an unknown encrypted payload named "dotnet.dll" using the ChaCha20 algorithm. The "sspicli.dll" loader placed in the "LINE" folder decrypts its payload file with AES-256-CBC.&lt;/p&gt;
+&lt;p&gt;"The collected copy of this loader is truncated: its file ends before the end of the .rdata section, so the AES key, the payload file name, and the import names are missing," Gen explained.&lt;/p&gt;
+&lt;p&gt;"The import name entries those slots point to are also lost, but their spacing in the table still matches the name lengths of the expected functions, which together with the call arguments identifies them as CreateThread, GetModuleFileNameW, CreateFileW, GetFileSize, ReadFile, GetModuleHandleW, GetProcAddress, GetCurrentProcess, ReadProcessMemory, LoadLibraryA and Sleep."&lt;/p&gt;
+&lt;p&gt;The encrypted payload files themselves have not been recovered. However, a memory scan of the "DnsCache\AppVShNotify.exe" process has unearthed &lt;a href="https://github.com/xaitax/Chrome-App-Bound-Encryption-Decryption" rel="noopener noreferrer" target="_blank"&gt;ChromElevator&lt;/a&gt;, a publicly available data theft tool designed to recover sensitive information protected by App-Bound Encryption (&lt;a href="https://thehackernews.com/2024/08/google-chrome-adds-app-bound-encryption.html" rel="noopener noreferrer" target="_blank"&gt;ABE&lt;/a&gt;) from Chromium-based web browsers. It's unclear if the same tool is delivered via "OpenAI\wkspbroker.exe" and "LINE\AppVShNotify.exe."&lt;/p&gt;
+&lt;p&gt;BLINDINGCAN has also been observed dropping two additional payloads to disk -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A keylogger and clipboard plugin to record keystrokes and clipboard content.&lt;/li&gt;
+&lt;li&gt;A DLL sideloading pair to launch Google Chrome and Microsoft Edge, and retrieve the "app_bound_encrypted_key" value used by the browsers to encrypt cookies and saved passwords with ABE. The recovered key is then Base64-decoded, allowing the operator to decrypt sensitive data outside the browser.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Further analysis of the artifacts has uncovered the "sspicli.dll" and "wininet.dll" loaders in "%LOCALAPPDATA%\Programs\Cache\" and "%LOCALAPPDATA%\VirtualStore\Cache\" on a second machine in Japan in mid-December 2026. Another proxy loader named "WTSAPI32.dll" has been identified, written in "%APPDATA%\ngroks\" on a machine in the Philippines on September 2, 2026, making it the "earliest sighting" of the toolset to date.&lt;/p&gt;
+&lt;p&gt;"The new BLINDINGCAN also shows how the group maintains its tools," Gen said. "The part the operators interact with, the commands and their output, stayed the same, while the cryptography, transport, configuration storage and evasion were replaced."&lt;/p&gt;
+&lt;p&gt;"The backdoor now runs its reconnaissance inside its own process, makes native API calls through indirect system calls, hosts plugins in memory and stores every file it writes under a name that resembles a legitimate Windows file."&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html</guid>
+      <category>cyber</category>
+      <pubDate>Fri, 25 Dec 2026 15:31:01 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiGcwDxb6QWsP2-HgWeC8ocda224r38JJNJEy54e9qhWOEcyFyWUQlziY_JnwbSKFMhD-_SZmuhGf4pZRk_z1EGboeFdGptVLb4mbaH-NA-Tslp_jDSrKqy_G3W2N2kwqkWZ6avjdw5KRjMGyi4ZUFEmX2VMfDE1sMaiXizQB8gvQ0m35zgHAFHSntHugJw/s1700-nu-rw-lo-l85-e365/chrome-passwords.jpg" /><rssgen:body state="cached" fetched="2026-12-25T14:10:56+00:00" source="b2d68f28afc3583b757e8fc444f1ed7c" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
