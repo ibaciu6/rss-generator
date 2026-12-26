@@ -1,3 +1,16 @@
+# [2026-12-26] - Hardcoded test-date audit
+
+- **Audited remaining hardcoded fixture dates after the publish
+  date bomb.** The merge-listing engine test still used fixed
+  Dec 2026 dates and would have crossed the 90-day stale-feed
+  threshold in Mar 2027; it now uses relative dates. Other fixed
+  dates are parser/format fixtures or explicitly injected `now`
+  values, not compared against the wall clock. The separate
+  Tests run 51927932194 on the #151 merge commit failed while
+  the publish workflow's tests passed on the same SHA and the
+  full suite passes locally, consistent with a flaky browser
+  test rather than a date bomb. No production code changed.
+
 # [2026-12-26] - Publish test-step date bomb defused
 
 - **The hourly publish stopped on 2026-12-26 because two engine
