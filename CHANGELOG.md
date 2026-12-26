@@ -1,3 +1,14 @@
+# [2026-12-26] - Publish test-step date bomb defused
+
+- **The hourly publish stopped on 2026-12-26 because two engine
+  tests failed, not because feed fetching broke.** Their WordPress
+  fallback fixtures hardcoded `date_gmt` 2026-09-26; once that date
+  crossed the engine's 90-day stale-feed threshold, the engine
+  correctly dropped the fixture feed as stale and the tests found
+  no output file. The fixtures now date their item one day before
+  the run, so the fallback path is exercised at any calendar date.
+  No production code changed.
+
 # [2026-12-24] - FilmeHD Movies omission window widened
 
 - **FilmeHD Movies no longer risks dropping items between

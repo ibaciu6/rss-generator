@@ -10,6 +10,18 @@ from core.engine import STALE_FEED_MAX_AGE_DAYS, GenerationEngine
 from scraper.parser import ParsedItem
 
 
+def _recent_wp_date() -> str:
+    """A wp-json ``date_gmt`` one day ago.
+
+    Hardcoding a calendar date here is a time bomb: the engine drops a
+    feed whose newest item is older than STALE_FEED_MAX_AGE_DAYS (90),
+    so a fixed fixture date silently turns these fallback tests red
+    ~90 days later -- exactly what stalled the hourly publish on
+    2026-12-26, when the 2026-09-26 fixture crossed the threshold.
+    """
+    return (datetime.now(UTC) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%S")
+
+
 class _FailingFetcher:
     async def fetch(self, url: str, method: str = "http", validator=None, **kwargs):
         raise RuntimeError("challenge page")
@@ -29,7 +41,7 @@ class _FallbackFetcher:
                 {
                     "url": url,
                     "content": (
-                        '[{"date_gmt":"2026-09-26T04:56:18","link":"https://sitefilme.com/post-a/",'
+                        f'[{{"date_gmt":"{_recent_wp_date()}","link":"https://sitefilme.com/post-a/",'
                         '"title":{"rendered":"Recovered Post"},"excerpt":{"rendered":"<p>Recovered</p>"}}]'
                     ),
                     "status_code": 200,
@@ -272,7 +284,7 @@ def test_wordpress_fallback_skips_html_listing_markers_on_json(tmp_path: Path) -
                     {
                         "url": url,
                         "content": (
-                            '[{"date_gmt":"2026-09-26T04:56:18",'
+                            f'[{{"date_gmt":"{_recent_wp_date()}",'
                             '"link":"https://wp-marker-mismatch.example/hello/",'
                             '"title":{"rendered":"From API"}}]'
                         ),
