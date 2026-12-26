@@ -8,34 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 19:55:27 +0000</lastBuildDate>
-    <pubDate>Fri, 25 Dec 2026 19:55:27 +0000</pubDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:07:41 +0000</lastBuildDate>
+    <pubDate>Sat, 26 Dec 2026 00:07:41 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Attackers Exploit Critical Trellix HX Vulnerabilities Before Patches</title>
-      <link>https://securityaffairs.com/206270/security/attackers-exploit-critical-trellix-hx-vulnerabilities-before-patches.html</link>
-      <description>Trellix confirms attacks exploiting three critical HX vulnerabilities, allowing remote access to exposed appliances. Immediate patching advised. Trellix has disclosed three critical vulnerabilities in its HX endpoint security appliances. Attackers exploited the flaws before the company released a fix.</description>
-      <content:encoded>
-&lt;h2&gt;Trellix confirms attacks exploiting three critical HX vulnerabilities, allowing remote access to exposed appliances. Immediate patching advised.&lt;/h2&gt;
-&lt;p&gt;Trellix has disclosed three critical vulnerabilities in its HX endpoint security appliances. Attackers exploited the flaws before the company released a fix. This week, the Canadian Centre for Cyber Security warned organizations about the vulnerabilities and confirmed reports of attacks in the wild.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“Trellix indicates that a vulnerability impacting Trellix HX is exploited in the wild.” reads the &lt;a href="https://www.cyber.gc.ca/en/alerts-advisories/trellix-security-advisory-av26-1293"&gt;advisory&lt;/a&gt; published by the Canadian Centre for Cyber Security.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;Trellix published a security advisory that covers three vulnerabilities in HX, a platform that helps companies monitor computers for malicious activity and investigate security incidents. The company confirmed zero-day attacks on December 5, after receiving reports from a small number of customers. Attackers can remotely take control of an internet-exposed appliance without logging in.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“Trellix has released updates to HX appliances to remediate a zero-day vulnerability for which we had received reports of exploitation from a small number of HX customers.” &lt;a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/"&gt;states the cybersecurity vendor&lt;/a&gt;. “Our investigation determined that the zero-day vulnerability could allow an unauthenticated user to gain control of an HX appliance that is internet-facing.”&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;All three flaws are rated critical. CVE-2026-13403 is a server-side request forgery (SSRF) vulnerability that allows unauthenticated attackers to send requests and execute commands remotely. CVE-2026-107105 is an authentication bypass that allows attackers to upload arbitrary files. CVE-2026-107101 is another authentication bypass that can expose restricted information.&lt;/p&gt;
-&lt;p&gt;Trellix’s wording suggests only one of them was a zero-day, but it doesn’t say which. ENISA confirms active exploitation of the issues and added [&lt;a href="https://euvd.enisa.europa.eu/enisa/EUVD-2026-155649" rel="noopener noreferrer" target="_blank"&gt;1,&lt;/a&gt; &lt;a href="https://euvd.enisa.europa.eu/enisa/EUVD-2026-155651" rel="noopener noreferrer" target="_blank"&gt;2&lt;/a&gt;, &lt;a href="https://euvd.enisa.europa.eu/enisa/EUVD-2026-155652" rel="noopener noreferrer" target="_blank"&gt;3&lt;/a&gt;] all three flaws to its Known Exploited Vulnerabilities catalog.&lt;/p&gt;
-&lt;p&gt;Trellix released the fixes in several stages. It shipped an initial patch on December 7 and notified customers. On December 12, it started sending automatic updates to HX appliances. Security Content 999.108, or 999.208 for Managed Defense customers, followed on December 14. &lt;/p&gt;
-&lt;p&gt;On December 16, Trellix released another hotfix for HX-DMZ appliances and updated its indicators of compromise (IoCs). The content update includes the earlier fixes and does not require a reboot. However, the required version depends on the HX release in use.&lt;/p&gt;
-&lt;p&gt;Trellix urges customers to patch all HX appliances immediately. Attackers need network access to the controller’s web service used by agents to exploit the flaws. This makes offline or strongly segmented deployments much less exposed, but Trellix still recommends applying the fixes to them.&lt;/p&gt;
-&lt;p&gt;Customers also need to check whether someone got in before the patch. Trellix shares indicators of compromise on request and has released updates that help find and remove malicious code. If a customer finds signs of compromise, the advice is to rotate PKI keys and redeploy agents, and to disconnect HX-DMZ appliances from the network and patch them with the HX-DMZ hotfix. &lt;/p&gt;
-&lt;p&gt;Trellix also lists hardening steps. They include limiting direct internet access to the controller, filtering agent traffic through a proxy that blocks the /femex/ path, and restricting the web interface and SSH to trusted addresses. None of that replaces the patch, but it shrinks the number of people who can knock on the door. &lt;/p&gt;
-&lt;p&gt;Several questions remain unanswered. The company hasn’t said who carried out the attacks, what their goals were or how many customers were affected. &lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://securityaffairs.com/206270/security/attackers-exploit-critical-trellix-hx-vulnerabilities-before-patches.html</guid>
-      <category>cyber</category>
-      <category>Breaking News</category>
-      <category>Hacking</category>
-      <category>Security</category>
-      <pubDate>Wed, 23 Dec 2026 19:42:50 +0000</pubDate>
-    <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2026/05/image-5.png" /><media:content url="https://securityaffairs.com/wp-content/uploads/2026/05/image-5.png" medium="image" type="image/png" /></item>
     <item>
       <title>Anthropic Says Its OSS Scanner Helped Fix More Than 21,000 Vulnerabilities</title>
       <link>https://securityaffairs.com/206287/ai/anthropic-says-its-oss-scanner-helped-fix-more-than-21000-vulnerabilities.html</link>
@@ -306,5 +281,38 @@
       <category>Security</category>
       <pubDate>Fri, 25 Dec 2026 19:02:42 +0000</pubDate>
     <media:thumbnail url="https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/image-48.png?resize=683%2C1024&amp;ssl=1" /><dc:creator>Pierluigi Paganini</dc:creator></item>
+    <item>
+      <title>Attackers Exploit Coinbase Software Flaw to Steal $85 million</title>
+      <link>https://securityaffairs.com/206468/cyber-crime/attackers-exploit-coinbase-software-flaw-to-steal-85-million.html</link>
+      <description>Coinbase fixed a deposit-processing bug exploited by attackers to steal company funds and is now trying to recover what it lost. Coinbase confirmed on Christmas morning that attackers had exploited a software bug to steal company money. The flaw affected the way the exchange processes deposits.</description>
+      <content:encoded>
+&lt;h2&gt;Coinbase fixed a deposit-processing bug exploited by attackers to steal company funds and is now trying to recover what it lost.&lt;/h2&gt;
+&lt;p&gt;Coinbase confirmed on Christmas morning that attackers had exploited a software bug to steal company money. The flaw affected the way the exchange processes deposits. The Crypto exchange says it has fixed the bug and is trying to recover the stolen money. The company described the loss as “a small amount” of its own funds.&lt;/p&gt;
+&lt;figure&gt;&lt;div&gt;
+&lt;div&gt;&lt;blockquote data-dnt="true" data-width="500"&gt;&lt;p dir="ltr" lang="en"&gt;There was no access to Coinbase systems or accounts. A small amount of Coinbase corporate cash was taken through a bug in the platform. The bug has been patched, and we are pursuing the individuals responsible and working to recover the funds. This incident does not impact…&lt;/p&gt;— Coinbase Support (@CoinbaseSupport) &lt;a href="https://x.com/CoinbaseSupport/status/2136434487609184487?ref_src=twsrc%5Etfw"&gt;December 25, 2026&lt;/a&gt;&lt;/blockquote&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;Coinbase says customer funds are safe and that the attackers did not access its systems or user accounts. Chief Security Officer Jeff Lunglhofer confirmed this in a post on X:&lt;/p&gt;
+&lt;figure&gt;&lt;div&gt;
+&lt;div&gt;&lt;blockquote data-dnt="true" data-width="500"&gt;&lt;p dir="ltr" lang="en"&gt;Important: there's no impact to customer funds.&lt;br/&gt;&lt;br/&gt;Earlier this morning we detected a deposit processing bug that was exploited to take a small amount of our corporate cash.&lt;br/&gt;&lt;br/&gt;We've patched the bug. We're now pursuing the individuals responsible, and working to recover the funds.… &lt;a href="https://t.co/JhGuoktfZZ"&gt;https://t.co/JhGuoktfZZ&lt;/a&gt;&lt;/p&gt;— Jeff Lunglhofer (@JLunglhofer) &lt;a href="https://x.com/JLunglhofer/status/2136448524996812950?ref_src=twsrc%5Etfw"&gt;December 25, 2026&lt;/a&gt;&lt;/blockquote&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;The incident still left someone with an estimated $85 million Christmas present, and it wasn’t Coinbase’s shareholders.&lt;/p&gt;
+&lt;p&gt;Blockchain investigator MLM Onchain &lt;a href="https://t.me/mlmonchain/1524"&gt;first spotted&lt;/a&gt; the hack, flagging about $80 million in withdrawals from Coinbase over several hours. Most of it moved as USDC, the stablecoin pegged to the dollar. Blockchain analytics platform &lt;a href="https://t.me/lookonchainchannel/11770" rel="noopener noreferrer" target="_blank"&gt;Lookonchain&lt;/a&gt; later linked 40 wallets to the theft and put the total at $85.6 million.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“Most of the money moved through USDC, a stablecoin pegged to the US dollar.” the website beincrypto &lt;a href="https://beincrypto.com/coinbase-christmas-hack-q3-profit/"&gt;reports&lt;/a&gt;.”Blockchain analytics platform &lt;a href="https://t.me/lookonchainchannel/11770" rel="noopener noreferrer" target="_blank"&gt;Lookonchain&lt;/a&gt; subsequently identified 40 potentially connected wallets and estimated the theft at $85.6 million.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The attackers didn’t sit on the money. &lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“The funds have since been converted into 42,454 Ethereum and 18.68 million DAI.” continues the website.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt; Coinbase hasn’t confirmed the figure, or whether every flagged withdrawal was part of the attack.&lt;/p&gt;
+&lt;p&gt;Coinbase reported $8.6 billion in cash and cash equivalents at the end of September in its &lt;a href="https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm"&gt;latest SEC filing&lt;/a&gt;. Compared with that amount, the estimated theft represents about 1%. That is probably what the company means when it calls the loss “small.”&lt;/p&gt;
+&lt;p&gt;But the company’s earnings tell a different story. Coinbase made just $61.7 million in operating profit in Q3. Its much higher net profit of $718.7 million came mainly from $715 million in gains on its cryptocurrency holdings. If Lookonchain’s estimate is correct, the Christmas theft is 39% larger than Coinbase’s entire operating profit for the quarter.&lt;/p&gt;
+&lt;p&gt;Just 51 days earlier, after Binance &lt;a href="https://securityaffairs.com/202369/cyber-crime/binance-hack-how-fake-job-interviews-and-ai-abuse-led-to-a-6-34-billion-attack.html"&gt;suffered&lt;/a&gt; a hack in October, Coinbase published a &lt;a href="https://www.coinbase.com/blog/how-coinbase-protects-customer-assets"&gt;detailed explanation of how it protects assets&lt;/a&gt;. One statement now stands out: &lt;a href="https://www.coinbase.com/blog/how-coinbase-protects-customer-assets"&gt;“We can halt some or all fund movements the moment something looks wrong.”&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Coinbase has not explained whether these controls also protected the company funds stolen in this incident. It has also not said how long attackers exploited the bug before the theft was detected.&lt;/p&gt;
+&lt;p&gt;This is not the first time Coinbase has lost its own money because of a security issue. In August 2025, a corporate wallet mistakenly approved transactions through a 0x swapper contract. MEV bots then took around $300,000 in token fees. Customer funds were not affected in that incident either. The estimated Christmas loss is almost 300 times larger.&lt;/p&gt;
+&lt;p&gt;Coinbase had only recently started making an operating profit again after losing money in the first two quarters of 2026. With less than a week left in the financial year, how much money it recovers could affect its fourth-quarter results.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://securityaffairs.com/206468/cyber-crime/attackers-exploit-coinbase-software-flaw-to-steal-85-million.html</guid>
+      <category>cyber</category>
+      <category>Breaking News</category>
+      <category>Cyber Crime</category>
+      <category>Hacking</category>
+      <pubDate>Fri, 25 Dec 2026 23:24:29 +0000</pubDate>
+    <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2021/10/coinbase.jpg" /><media:content url="https://securityaffairs.com/wp-content/uploads/2021/10/coinbase.jpg" medium="image" type="image/jpeg" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

@@ -8,26 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 19:55:08 +0000</lastBuildDate>
-    <pubDate>Fri, 25 Dec 2026 19:55:08 +0000</pubDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:09:13 +0000</lastBuildDate>
+    <pubDate>Sat, 26 Dec 2026 00:09:13 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>AI Solves J.O. Mauborgone’s 1915 Cipher</title>
-      <link>https://www.schneier.com/blog/archives/2026/12/ai-solves-j-o-mauborgones-1915-cipher.html</link>
-      <description>Another historical cipher is solved using AI. The cipher: A challenge cipher of 499 letters in 100 groups, sent from Manila on 21 October 1915 by First Lieutenant J. O. Mauborgne, 8th Infantry, to the Director of the Army Signal School at Fort Leavenworth; the school circulated it on 13 December 1915.</description>
-      <content:encoded>&lt;p&gt;Another historical cipher is &lt;a href="https://cyphersolver.com/mauborgne1915.html"&gt;solved&lt;/a&gt; using AI.&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;The cipher: A challenge cipher of 499 letters in 100 groups, sent from Manila on 21 October 1915 by First Lieutenant J. O. Mauborgne, 8th Infantry, to the Director of the Army Signal School at Fort Leavenworth; the school circulated it on 13 December 1915. Two sealed envelopes, the plaintext and the method, were to be opened months later; neither is known.&lt;/p&gt;
-&lt;p&gt;Where: The original sheet is lost. Louis Kruh found it among Army Signal School papers in the New York Public Library and printed it in 1993; the library could not find it again. No image is known.&lt;/p&gt;
-&lt;p&gt;The system: A running key with odd shifts: each plaintext letter is moved back by an odd number of places set by the key letter under it, so every cipher letter has the opposite alphabet parity to its plaintext letter. The key text is the first two paragraphs of Part V, p. 357, of the Engineer Field Manual, with “Field fortification” replaced by “It”.&lt;/p&gt;
-&lt;p&gt;How it was deciphered: By the contributor’s record, Claude Fable 5.2 (Anthropic), working at his direction, found the key text and the plaintext from the ciphertext alone on 11 November 2026. Checked here with a second decoder: the rule reproduces 489 of 499 letters, and 495 positions have an odd shift.&lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;AI’s ability to go through an enormous amount of data, and combining different sources of data in different ways, make it uniquely capable of solving these historical systems.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/ai-solves-j-o-mauborgones-1915-cipher.html</guid>
-      <category>cyber</category>
-      <category>Uncategorized</category>
-      <category>AI</category>
-      <category>cryptanalysis</category>
-      <pubDate>Mon, 14 Dec 2026 12:04:40 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-20T02:21:41+00:00" source="2355989d15909e28e97a47c8de1352d8" /></item>
     <item>
       <title>Upcoming Speaking Engagements</title>
       <link>https://www.schneier.com/blog/archives/2026/12/upcoming-speaking-engagements-63.html</link>
@@ -182,5 +165,16 @@
       <category>cryptography</category>
       <pubDate>Thu, 24 Dec 2026 12:07:46 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-24T19:04:13+00:00" source="450c8dfd452f13256aa20e1525409994" /></item>
+    <item>
+      <title>Friday Squid Blogging: El Nino Bringing More Jumbo Squid to California</title>
+      <link>https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-el-nino-bringing-more-jumbo-squid-to-california.html</link>
+      <description>Scientists are warning that this season’s El Nino will result in more jumbo squid off the Calfornia coast.</description>
+      <content:encoded>Scientists are warning that this season’s El Nino will result in more jumbo squid off the Calfornia coast.</content:encoded>
+      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-el-nino-bringing-more-jumbo-squid-to-california.html</guid>
+      <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>squid</category>
+      <pubDate>Fri, 25 Dec 2026 22:01:41 +0000</pubDate>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="fetch" source="035ae5fe465233d2a1c28170d21f5b63" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
