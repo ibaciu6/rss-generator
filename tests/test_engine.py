@@ -1357,6 +1357,23 @@ def test_rss_merge_listing_items_merged_sorted_deduped(tmp_path: Path) -> None:
     shared item keeps its identity), relative links resolved."""
     feeds_dir = tmp_path / "feeds"
     feeds_dir.mkdir()
+    # Relative dates: hardcoded Dec 2026 fixtures would cross the
+    # 90-day stale-feed threshold in Mar 2027 (same bomb as #151).
+    from email.utils import format_datetime
+
+    months = [
+        "ianuarie", "februarie", "martie", "aprilie", "mai", "iunie",
+        "iulie", "august", "septembrie", "octombrie", "noiembrie",
+        "decembrie",
+    ]
+    now = datetime.now(UTC)
+
+    def ro_title(days_ago: int) -> str:
+        day = now - timedelta(days=days_ago)
+        return f"Cafeaua, {day.day} {months[day.month - 1]} {day.year}"
+
+    def rfc(days_ago: int) -> str:
+        return format_datetime(now - timedelta(days=days_ago))
 
     class _MergeFetcher:
         async def fetch(self, url: str, method: str = "http", validator=None, **kwargs):
@@ -1366,27 +1383,27 @@ def test_rss_merge_listing_items_merged_sorted_deduped(tmp_path: Path) -> None:
                     "<title>Blog</title>"
                     "<item><title>Regular</title>"
                     "<link>https://example.com/regular/</link>"
-                    "<pubDate>Sun, 20 Dec 2026 08:00:00 +0000</pubDate></item>"
+                    f"<pubDate>{rfc(2)}</pubDate></item>"
                     "<item><title>Shared</title>"
                     "<link>https://example.com/cafeaua-18/</link>"
-                    "<pubDate>Fri, 18 Dec 2026 08:00:00 +0000</pubDate></item>"
+                    f"<pubDate>{rfc(4)}</pubDate></item>"
                     "</channel></rss>"
                 )
             elif url.endswith("/page/2/"):
                 content = (
                     "<html><body><article><h2>"
-                    '<a href="/cafeaua-15/">Cafeaua, 15 decembrie 2026</a>'
+                    f'<a href="/cafeaua-15/">{ro_title(7)}</a>'
                     "</h2></article></body></html>"
                 )
             else:
                 content = (
                     "<html><body>"
                     "<article><h2>"
-                    '<a href="/cafeaua-22/">Cafeaua, 22 decembrie 2026</a>'
+                    f'<a href="/cafeaua-22/">{ro_title(0)}</a>'
                     "</h2><p>excerpt</p></article>"
                     "<article><h2>"
                     '<a href="https://example.com/cafeaua-18/">'
-                    "Cafeaua, 18 decembrie 2026</a>"
+                    f"{ro_title(4)}</a>"
                     "</h2></article>"
                     "</body></html>"
                 )
@@ -1418,12 +1435,9 @@ def test_rss_merge_listing_items_merged_sorted_deduped(tmp_path: Path) -> None:
     root = ET.parse(feeds_dir / "merge-demo.xml").getroot()
     items = root.findall("./channel/item")
     titles = [i.findtext("title") for i in items]
-    assert sorted(titles) == [
-        "Cafeaua, 15 decembrie 2026",
-        "Cafeaua, 22 decembrie 2026",
-        "Regular",
-        "Shared",
-    ]
+    assert sorted(titles) == sorted(
+        [ro_title(7), ro_title(0), "Regular", "Shared"]
+    )
     guids = [i.findtext("guid") for i in items]
     assert "https://example.com/cafeaua-22/" in guids
     assert guids.count("https://example.com/cafeaua-18/") == 1
