@@ -8,99 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:08:18 +0000</lastBuildDate>
-    <pubDate>Sat, 26 Dec 2026 00:08:18 +0000</pubDate>
+    <lastBuildDate>Sat, 26 Dec 2026 09:27:29 +0000</lastBuildDate>
+    <pubDate>Sat, 26 Dec 2026 09:27:29 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes</title>
-      <link>https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html</link>
-      <description>The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied its store of hashed account passwords, the organization said yesterday.</description>
-      <content:encoded>&lt;img alt="Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYsnUafazldnm0KvACdYa1j1dkDtOmE7EguDRizQUmBKF4P2r0DjapJt5TB7rGNJuAjN-doRBrBfqETVXq-xqOHAX6A1oXjhYut83Veoa3IND-VVjbKM3SF7QJ2uFZVKwL-YjwgsQ6M1mnG11ydemCZUgDh0dPdv1TQRsaDpPEdsrD6yEhFAZStN5a-UM/s1700-nu-rw-lo-l85-e365/www.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;The &lt;strong&gt;World Wide Web Consortium&lt;/strong&gt; (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied its store of hashed account passwords, the organization said yesterday.&lt;/p&gt;
-&lt;p&gt;The attacker got in late last week and moved through internal systems for 32 hours before being cut off.&lt;/p&gt;
-&lt;p&gt;The attacker also read or copied several staff and board mailboxes, and member records, internal documents, and source code were within reach.&lt;/p&gt;
-&lt;p&gt;The flaw is in the &lt;strong&gt;Nu HTML Checker&lt;/strong&gt;, the open-source software behind the validator, which organizations can also run as their own web service.&lt;/p&gt;
-&lt;p&gt;Its maintainers released a fix today and told anyone running the checker as a web service to upgrade and to look for signs that their own servers were attacked.&lt;/p&gt;
-&lt;p&gt;The flaw lets anyone who can send requests to a checker running as a web service run commands on the server, with no login or user interaction needed, the maintainers said in their &lt;a href="https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt;. They rate it critical, with a CVSS score of 9.8. The flaw is tracked as &lt;strong&gt;GHSA-h42g-x9f9-rgvr&lt;/strong&gt; and has no CVE identifier.&lt;/p&gt;
-&lt;p&gt;The fix is in version 26.12.22. Running commands needs a Saxon build that allows its Java extension calls: the Saxon 9.1 bundled in vnu.jar, vnu.war, the npm package and the Docker image does, and so do the Saxon-PE and Saxon-EE editions. The Maven artifact comes with Saxon-HE, which refuses those calls, so an attacker there can read files on the server but not run commands.&lt;/p&gt;
-&lt;p&gt;The attacker used the flaw to run commands on the validator's servers, then moved deeper with SSH keys and system passwords found along the way, including credentials the configuration and backup systems rely on, the organization said in its &lt;a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener noreferrer" target="_blank"&gt;incident report&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;That gave the attacker read access to many of its servers, its configuration management system and its source code repositories. An alert about an access token the organization had not created led to the discovery the next day, and the attacker's access was cut off that same day.&lt;/p&gt;
-&lt;p&gt;The copied directory is the one that stores account credentials, and the organization has not said how many password hashes it held. "Passwords are not stored in plain text, but hashes can be attacked offline," the report says.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The attacker searched the stolen mail for payment, banking and cryptocurrency terms, which the organization takes as a sign of a financial motive. Some of the messages relate to invoices and bank transfers, as does ordinary business mail. The organization has found no evidence to date that this information has been misused.&lt;/p&gt;
-&lt;p&gt;Everything the attacker could read is treated as exposed: internal databases holding member and participant records; internal documents and support tickets, some of which are restricted to members and the board; source code; configuration; and the credentials that its servers use to communicate securely with each other.&lt;/p&gt;
-&lt;p&gt;The organization verified that its specifications and published documents were unchanged and found no evidence that the attacker sent email from its systems.&lt;/p&gt;
-&lt;p&gt;Every account holder now needs a new password. The organization recommends:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Set a new password through the &lt;a href="https://www.w3.org/account/recover/" rel="noopener noreferrer" target="_blank"&gt;account recovery page&lt;/a&gt;, and change it on any other service where it was reused.&lt;/li&gt;
-&lt;li&gt;Confirm any message that appears to come from the organization and asks for an urgent payment or new bank details through a channel you already trust.&lt;/li&gt;
-&lt;li&gt;Watch for phishing that quotes real conversations: the organization never asks for a password by email.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;"The attack spread because a single compromised public service could reach too much of our internal network, and because some long-standing credentials gave broad access," the report says.&lt;/p&gt;
-&lt;p&gt;In response, every credential its systems use is being replaced, from database passwords to TLS certificates, and the affected servers have been cleaned or rebuilt. The organization plans to isolate services that process content from the internet, harden its backup and configuration systems, move secrets into a dedicated secrets manager and add alerting that catches unusual activity within minutes.&lt;/p&gt;
-&lt;p&gt;The validator and five other checking services remain offline, according to their &lt;a href="https://status.w3.org/incidents/rldclvrkyfxb" rel="noopener noreferrer" target="_blank"&gt;service status&lt;/a&gt; pages. The validator will stay down until the fix is in place and the service runs in a more isolated environment.&lt;/p&gt;
-&lt;h3&gt;What Self-Hosted Checker Operators Should Do&lt;/h3&gt;
-&lt;p&gt;The flaw that let the attacker into W3C comes down to how the checker service handled schemas, the rule files it checks documents against. The service fetched and compiled any schema a request named.&lt;/p&gt;
-&lt;p&gt;A Schematron schema could then call Java functions through the bundled Saxon component, including the function that runs system commands, and could also read files on the server, the advisory says.&lt;/p&gt;
-&lt;p&gt;Version 26.12.22 closes the route: the service now accepts only the schemas it loads at startup from its presets file and its built-in checkers, Schematron support has been removed, and Saxon is no longer bundled or declared as a dependency.&lt;/p&gt;
-&lt;p&gt;Exposure before the fix depends on how the checker runs:&lt;/p&gt;
-&lt;table style="border-collapse: collapse;border: 1px solid rgb(204, 204, 204);width: 100%;"&gt;
-&lt;tbody&gt;
-&lt;tr style="background-color: #f2f2f2;"&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Deployment
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Exposure before 26.12.22
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Action
-      &lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        Web service run from &lt;code&gt;vnu.jar&lt;/code&gt;, &lt;code&gt;vnu.war&lt;/code&gt;, the npm &lt;code&gt;vnu-jar&lt;/code&gt; package or the Docker image
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        Command execution and file reads by anyone who can send requests
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        Upgrade to 26.12.22 or later and investigate past exposure
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        Service built on the Maven artifact &lt;code&gt;nu.validator:validator&lt;/code&gt; with its declared Saxon-HE
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        File reads remain possible, command execution is refused
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        Upgrade, and work out which files the service account could read
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        Command-line checker with operator-supplied input
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        Not affected by itself
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        Check for wrappers that pass untrusted schema URLs to the CLI or to &lt;code&gt;SimpleDocumentValidator&lt;/code&gt;
-&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;Operators who cannot upgrade yet should keep untrusted clients away from the service, or put a reverse proxy in front of it that rejects any request whose schema or preset parameter is not exactly a value from the presets file. The filter has to cover POST bodies as well as query strings, because the checker's own form sends both parameters as multipart form data.&lt;/p&gt;
-&lt;p&gt;"Treat a server that's been reachable this way as possibly compromised," the maintainers wrote. They advise checking access logs for schema or preset values not from the presets file, and rotating every credential that the checker's user account can read.&lt;/p&gt;
-&lt;p&gt;POST bodies do not appear in most access logs, so a clean log search does not rule out an attack. The checker also fetches whatever URL it is given by design, so it should not be able to reach internal services at all.&lt;/p&gt;
-&lt;p&gt;The fixed packages were published to npm and Maven Central today, according to registry records.&lt;/p&gt;
-&lt;p&gt;The organization has not said how many accounts, mailboxes, or records are affected, nor who was behind the intrusion. A fuller report is promised once the investigation is complete.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 22 Dec 2026 23:12:41 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYsnUafazldnm0KvACdYa1j1dkDtOmE7EguDRizQUmBKF4P2r0DjapJt5TB7rGNJuAjN-doRBrBfqETVXq-xqOHAX6A1oXjhYut83Veoa3IND-VVjbKM3SF7QJ2uFZVKwL-YjwgsQ6M1mnG11ydemCZUgDh0dPdv1TQRsaDpPEdsrD6yEhFAZStN5a-UM/s1700-nu-rw-lo-l85-e365/www.jpg" /><rssgen:body state="cached" fetched="2026-12-22T22:16:16+00:00" source="4607b9f99dee4e333d304b592e06526f" /></item>
     <item>
       <title>Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created</title>
       <link>https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html</link>
@@ -1572,7 +1482,7 @@
       <title>INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects</title>
       <link>https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html</link>
       <description>A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime.</description>
-      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha71F6gEIq3KLJzbk5w4PMcjDpVN5Dx6Lf_dwRSQZfAg-78sWmGbcYJdefTaZXK70mWMKnATdcLr0WIwnetOghUVFI3lL1WRd7lrTomhy59uT5__oADJLWPXEv5mbVo7wyMzHBIDYGACCKrZlp3WLGZyz_aFJCdD3sgv02YSgYPxIS1nOdsJaGvbTPTr5H/s1700-nu-rw-lo-l85-e365/1000132574.png" alt="INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img alt="INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha71F6gEIq3KLJzbk5w4PMcjDpVN5Dx6Lf_dwRSQZfAg-78sWmGbcYJdefTaZXK70mWMKnATdcLr0WIwnetOghUVFI3lL1WRd7lrTomhy59uT5__oADJLWPXEv5mbVo7wyMzHBIDYGACCKrZlp3WLGZyz_aFJCdD3sgv02YSgYPxIS1nOdsJaGvbTPTr5H/s1700-nu-rw-lo-l85-e365/1000132574.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;A global law enforcement operation has led to the &lt;a href="https://www.google.com/url?q=https://www.interpol.int/en/News-and-Events/News/2026/International-effort-to-tackle-financial-crime-seizes-USD-142-million-in-assets&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798238728185200&amp;amp;usg=AOvVaw1HUxHiaWSVG8tprjIZDxn5" rel="noopener noreferrer" target="_blank"&gt;identification of 5,760 suspects&lt;/a&gt; and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime.&lt;/p&gt;
 &lt;p&gt;The five-month-long effort, dubbed &lt;strong&gt;Operation HAECHI-VII&lt;/strong&gt;, took place between July and November 2026 and targeted various kinds of cyber-enabled financial fraud, including voice phishing, romance scams, online sextortion, investment fraud, money laundering associated with illegal online gambling, Business Email Compromise (BEC) fraud, and e-commerce fraud.&lt;/p&gt;
 &lt;p&gt;Coordinated by INTERPOL, authorities blocked approximately 163,000 bank accounts and froze 50 virtual asset wallets. The seized assets include about $132 million in government-backed currency, $8 million in virtual assets, and $2 million in physical assets such as properties and cars.&lt;/p&gt;
@@ -1593,5 +1503,51 @@
       <category>cyber</category>
       <pubDate>Sat, 26 Dec 2026 03:40:54 +0530</pubDate>
     <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha71F6gEIq3KLJzbk5w4PMcjDpVN5Dx6Lf_dwRSQZfAg-78sWmGbcYJdefTaZXK70mWMKnATdcLr0WIwnetOghUVFI3lL1WRd7lrTomhy59uT5__oADJLWPXEv5mbVo7wyMzHBIDYGACCKrZlp3WLGZyz_aFJCdD3sgv02YSgYPxIS1nOdsJaGvbTPTr5H/s1700-nu-rw-lo-l85-e365/1000132574.png" /><rssgen:body state="cached" fetched="2026-12-26T00:19:56+00:00" source="2f0711ac5c835bd6aac2b53407ef64ff" /></item>
+    <item>
+      <title>WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data</title>
+      <link>https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html</link>
+      <description>Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjTelDWq9y4przbxE0Hw7powLII86BiEoAtNCkhy7eNEZ3VjeVB3tXHrSL98glQ3miIvvv8jyXM6mU9EMTrMmpKYBZLXXkrDjKeySOlBIC-dtabKtXGJVNdLoBgWfMTJKPT0sp99WICESP1d87anpzH8P33eRgzVA77yz_-T-L597YBLGX94T1kk8j2_w4J/s1700-nu-rw-lo-l85-e365/1000132634.png" alt="WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that &lt;a href="https://www.google.com/url?q=https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798268194528965&amp;amp;usg=AOvVaw188r2DZCHxAXsFQD4VfBAd" rel="noopener noreferrer" target="_blank"&gt;recently came to light&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;According to &lt;a href="https://www.google.com/url?q=https://www.abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798268194529212&amp;amp;usg=AOvVaw1LncpkkEFrub4VRIlz5nJ0" rel="noopener noreferrer" target="_blank"&gt;ABC News&lt;/a&gt;, the skimmer was present on the retailer's checkout page from November 10 until December 24, 2026. In a statement shared with Australia's public broadcaster, a spokesperson for the company said the skimmer has since been removed from the site.&lt;/p&gt;
+&lt;p&gt;The compromise of Supré's website has been attributed by Ohey and Sansec to a threat actor tracked as &lt;strong&gt;KghRtc&lt;/strong&gt; (aka QuickFetch), with the skimmer leveraging WebRTC to steal card information.&lt;/p&gt;
+&lt;p&gt;The development comes as &lt;a href="https://www.google.com/url?q=https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798268194529608&amp;amp;usg=AOvVaw1Jy6fCnRkw-9tYYWnOHkWq" rel="noopener noreferrer" target="_blank"&gt;multiple skimmer crews&lt;/a&gt; have been attributed to a massive surge in attacks targeting online retail, ticketing, accessibility, and furniture platforms in recent days.&lt;/p&gt;
+&lt;p&gt;These attacks don't directly compromise the websites themselves. Rather, they hit open-source content delivery networks (CDNs) like jsDelivr, accessibility widgets, ad and analytics scripts, and rogue Google Tag Manager containers to deliver the skimmer malware.&lt;/p&gt;
+&lt;p&gt;According to reports published by security researcher Matt Kirkland and Sansec, KghRtc has been observed changing third-party scripts hosted by Clarip, OneLink, NextBee, Adora POS, ArrowPOS, SeatEngine, Queue-Fair, UserWay, SkyGlue, Preciso, and NuCitrus as a distribution vector.&lt;/p&gt;
+&lt;p&gt;"When a shopper reaches checkout, KghRtc hijacks the browser's video-call channel so stolen cards never appear in ordinary web logs," Kirkland said.&lt;/p&gt;
+&lt;p&gt;"Its loader negotiates a WebRTC session over HTTPS encrypted with AES-256-GCM, receives credentials for a &lt;a href="https://www.google.com/url?q=https://developers.cloudflare.com/realtime/turn/what-is-turn/&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798268194530199&amp;amp;usg=AOvVaw0SKpxJ1WSw6EleVIiBjo2M" rel="noopener noreferrer" target="_blank"&gt;TURN&lt;/a&gt; relay (a forwarding server that carries video-call traffic past firewalls), pulls the actual card-stealing script over the data channel, and sends RSA-1024-encrypted card and gift-card fields back the same way."&lt;/p&gt;
+&lt;p&gt;December's card skimmers have so far hit six kinds of "choke points," per Ohey -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Accessibility widgets (UserWay, accessiBe)&lt;/li&gt;
+&lt;li&gt;Privacy and consent banners (Clarip, Seers)&lt;/li&gt;
+&lt;li&gt;Ad, analytics, and translation tags (TransPerfect OneLink, BrightEdge, Preciso, SkyGlue, NuCitrus)&lt;/li&gt;
+&lt;li&gt;Vertical commerce, payment and ticketing CDNs, and county-hosted S3 buckets (RenCommerce, SeatEngine, Laissez-Passer, Theater Toolkit, ArrowPOS, Lunchbox, Payway, Grupo Aviatur, Funraisin, Capture CAMA)&lt;/li&gt;
+&lt;li&gt;Public open-source CDNs (jsDelivr backed by GitHub)&lt;/li&gt;
+&lt;li&gt;Rogue Google Tag Manager containers&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The disclosure also follows a decision by Electrolux to disable online payment gateways on its Australian websites following the &lt;a href="https://www.google.com/url?q=https://ozbreach.com/reports/electrolux-card-skimmer&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798268194530961&amp;amp;usg=AOvVaw1drIaHdqpH0tlErsAflw1Q" rel="noopener noreferrer" target="_blank"&gt;discovery&lt;/a&gt; of an RTCGnaw-linked skimmer, &lt;a href="https://www.google.com/url?q=https://www.abc.net.au/news/2026-12-25/card-skimming-attack-confirmed-on-electrolux-australia-websites/107537006&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798268194531105&amp;amp;usg=AOvVaw0lbyHsIZvCSs1MBRspqKmF" rel="noopener noreferrer" target="_blank"&gt;ABC News&lt;/a&gt; and &lt;a href="https://www.google.com/url?q=https://www.news.com.au/finance/business/retail/supre-issues-apology-payment-details-of-up-to-32k-customers-breached/news-story/cb8432af226b09e3eb7f7b0efeb1f680&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798268194531257&amp;amp;usg=AOvVaw0Z_ETQkrBeiiyEk8oTrWgu" rel="noopener noreferrer" target="_blank"&gt;News.com.au&lt;/a&gt; reported. Affected websites include Electrolux, Westinghouse, AEG Australia, Beef Eater BBQ, and Unilux Accessories -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;shop.electrolux.com[.]au&lt;/li&gt;
+&lt;li&gt;shop.westinghouse.com[.]au&lt;/li&gt;
+&lt;li&gt;shop.aegaustralia.com[.]au&lt;/li&gt;
+&lt;li&gt;shop.beefeaterbbq.com[.]au&lt;/li&gt;
+&lt;li&gt;shop.uniluxaccessories.com[.]au&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;"It looks like the Electrolux skimmers were there for ~4 months," Report URI security researcher Scott Helme &lt;a href="https://www.google.com/url?q=https://x.com/Scott_Helme/status/2136168700222820435&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798268194531783&amp;amp;usg=AOvVaw23EkpN3tPdEaLg075er749" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in an X post. "Evidence shows the skimmer was on the first two by 3 Sep, and on all five by 8 Sep."&lt;/p&gt;
+&lt;p&gt;Also affected by the same RTCGnaw are other stores, Ohey noted -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;battlefoam[.]com&lt;/li&gt;
+&lt;li&gt;directpetsuppliesperth.com[.]au&lt;/li&gt;
+&lt;li&gt;westkiss[.]com&lt;/li&gt;
+&lt;li&gt;thelane[.]com&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;As &lt;a href="https://www.google.com/url?q=https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798268194532362&amp;amp;usg=AOvVaw3gQl_ubl02CI3PE-dUGILK" rel="noopener noreferrer" target="_blank"&gt;previously reported&lt;/a&gt; by The Hacker News, &lt;a href="https://www.google.com/url?q=https://ohey.ca/threats/web-skimmers/rtcgnaw/&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798268194532461&amp;amp;usg=AOvVaw1swChXhNyxwjsi6yr0zx4k" rel="noopener noreferrer" target="_blank"&gt;RTCGnaw&lt;/a&gt; (aka &lt;a href="https://www.google.com/url?q=https://report-uri.com/threat-intel/hybridws-websocket-loader&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798268194532571&amp;amp;usg=AOvVaw1r7kS4SUON0P3hb6Rtf0oy" rel="noopener noreferrer" target="_blank"&gt;hybridWs&lt;/a&gt;) is a Magecart card skimmer that relies on blockchain smart contracts to deliver a shop-specific skimmer. The skimmer is equipped to collect the card number, expiry date, security code and every billing field, including name, address, phone, and email address. As of December 25, 2025, the skimmer code &lt;a href="https://www.google.com/url?q=https://ohey.ca/research/christmas-2026-checkout-skimmers/&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798268194532699&amp;amp;usg=AOvVaw1Xhi6FodIfE1dw7ryOvceP" rel="noopener noreferrer" target="_blank"&gt;has been removed&lt;/a&gt; from all five Electrolux Australia stores.&lt;/p&gt;
+&lt;p&gt;The captured data is exfiltrated as an image request, via a path like "/media/cache/2026-10-29/pixel.gif." Once the data is sent, the page displays an error message "The card was declined. Please try again." and displays the payment processor's real form, in this case, Stripe.&lt;/p&gt;
+&lt;p&gt;"Some builds fetch the next script over WebRTC, the browser feature behind video calls," Ohey &lt;a href="https://www.google.com/url?q=https://ohey.ca/threats/web-skimmers/rtcgnaw/&amp;amp;sa=D&amp;amp;source=editors&amp;amp;ust=1798268194533025&amp;amp;usg=AOvVaw1cRorYfTbNN_T-pThBw9aA" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The loader writes the other side's connection details itself, opens a data channel to the operator's server and runs the script that arrives in pieces. The script never appears as a file in the page's ordinary web requests."&lt;/p&gt;
+&lt;p&gt;"When the channel fails or stays silent for ten seconds, one build falls back to a WebSocket whose path ends in the shop's own hostname. The open channel works in both directions, so later code can send data back through it."&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html</guid>
+      <category>cyber</category>
+      <pubDate>Sat, 26 Dec 2026 12:16:11 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjTelDWq9y4przbxE0Hw7powLII86BiEoAtNCkhy7eNEZ3VjeVB3tXHrSL98glQ3miIvvv8jyXM6mU9EMTrMmpKYBZLXXkrDjKeySOlBIC-dtabKtXGJVNdLoBgWfMTJKPT0sp99WICESP1d87anpzH8P33eRgzVA77yz_-T-L597YBLGX94T1kk8j2_w4J/s1700-nu-rw-lo-l85-e365/1000132634.png" /><rssgen:body state="cached" fetched="2026-12-26T09:40:02+00:00" source="7322e74b3e537beb781ca34326d94cd9" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
