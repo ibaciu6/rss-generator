@@ -8,34 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 01:36:53 +0000</lastBuildDate>
-    <pubDate>Sun, 27 Dec 2026 01:36:53 +0000</pubDate>
+    <lastBuildDate>Sun, 27 Dec 2026 08:55:51 +0000</lastBuildDate>
+    <pubDate>Sun, 27 Dec 2026 08:55:51 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>KFC Japan Data Breach May Expose Personal Information of 17.45 Million Users</title>
-      <link>https://securityaffairs.com/206366/uncategorized/kfc-japan-data-breach-may-expose-personal-information-of-17-45-million-users.html</link>
-      <description>KFC Japan warns that a data breach at a cloud provider may have exposed personal information of up to 17.45 million app members. KFC Japan has disclosed a data breach involving a cloud-based analytics service run by an external provider.</description>
-      <content:encoded>
-&lt;h2&gt;KFC Japan warns that a data breach at a cloud provider may have exposed personal information of up to 17.45 million app members.&lt;/h2&gt;
-&lt;p&gt;KFC Japan has disclosed a data breach involving a cloud-based analytics service run by an external provider. The incident may have exposed personal information belonging to as many as 17.45 million members of the company’s mobile app, although KFC says this figure represents the population under investigation, not the confirmed number of victims.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“We have recently discovered that unauthorized access by a third party occurred to a cloud-based data analysis service provided by an external vendor that we use, and that some of our customers’ personal information may have been leaked.” reads the &lt;a href="https://japan.kfc.co.jp/news_release/8208"&gt;incident notice&lt;/a&gt; published by the company. “We sincerely apologize for the great concern and inconvenience this has caused to our customers and all parties involved. We would like to inform you of the details we have discovered so far and our response as follows.”&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;The company said the unauthorized access took place on December 18, 2026. Attackers also carried out operations to extract customer data, which the company discovered the following day.&lt;/p&gt;
-&lt;p&gt;The data potentially accessed includes membership numbers, names, phone numbers and dates of birth. Some customers’ email addresses may also have been exposed, along with KFC prepaid card numbers and PINs. The information may also include IDs linked to external services, such as Ponta and V Member accounts.&lt;/p&gt;
-&lt;p&gt;KFC says it doesn’t store credit card details, so this information wasn’t exposed. The app also uses email-based authentication and doesn’t store login passwords.&lt;/p&gt;
-&lt;p&gt;The breach may extend beyond customers. KFC is investigating whether attackers also accessed employees’ personal information and is still working to establish the scope of the incident.&lt;/p&gt;
-&lt;p&gt;The company says it blocked the access route in cooperation with its cloud service provider and suspended some KFC prepaid card functions because of the risk of fraudulent use. It has also notified Japan’s Personal Information Protection Commission and contacted relevant organizations.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“After becoming aware of this matter, we have worked with the service provider to block the unauthorized access route and take measures to prevent further damage, and we are also investigating to identify the scope of the impact.” continues the notice. “In addition, considering the possibility of fraudulent use of KFC cards (prepaid cards), we have already suspended some functions.”&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;KFC says customers can continue using the app to place orders, make online reservations and collect Christmas bookings in stores. The company warns customers to watch out for fake calls, text messages and emails pretending to come from KFC or its partners. It says it will never ask customers to provide their PINs, passwords or credit card details by phone, SMS or email.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“Please be careful of suspicious phone calls, SMS messages, emails, etc. that impersonate our company or related services. Please refrain from accessing suspicious URLs, opening attachments, or entering personal information. We will never ask for your PIN, password, or credit card information by phone, SMS, email, etc.” the company warns. “Please note that you can use the KFC app to order, make online reservations, and pick up Christmas reservations at the store as usual.”&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;The company hasn’t confirmed how many people were affected or whether the stolen information has been misused. It will continue investigating with the service provider and other relevant parties, and says it may contact affected customers once it has established the full impact. Customers who spot unauthorized activity involving their KFC cards or other services are advised to contact the company’s support team.&lt;/p&gt;
-&lt;p&gt;The disclosure comes just before Christmas Eve, traditionally one of KFC Japan’s busiest days of the year. For now, the company says its app and restaurant services remain available, but customers should be alert to phishing attempts that could exploit the exposed information.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://securityaffairs.com/206366/uncategorized/kfc-japan-data-breach-may-expose-personal-information-of-17-45-million-users.html</guid>
-      <category>cyber</category>
-      <category>Uncategorized</category>
-      <category>Cybercrime</category>
-      <category>data breach</category>
-      <pubDate>Thu, 24 Dec 2026 17:54:34 +0000</pubDate>
-    <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2026/12/image-46-scaled.png" /><media:content url="https://securityaffairs.com/wp-content/uploads/2026/12/image-46-scaled.png" medium="image" type="image/png" /></item>
     <item>
       <title>Singapore Healthcare Breach: Attackers Accessed Data of 1.1 Million People</title>
       <link>https://securityaffairs.com/206378/data-breach/singapore-healthcare-breach-attackers-accessed-data-of-1-1-million-people.html</link>
@@ -357,5 +332,30 @@ ss -ltnp&lt;/code&gt;&lt;/pre&gt;
       <category>Hacking</category>
       <pubDate>Sun, 27 Dec 2026 00:02:40 +0000</pubDate>
     <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2026/12/image-31.png" /><media:content url="https://securityaffairs.com/wp-content/uploads/2026/12/image-31.png" medium="image" type="image/png" /></item>
+    <item>
+      <title>Orlando Health Confirms Artex AI Cyberattack Behind Hospital IT Outage</title>
+      <link>https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html</link>
+      <description>Orlando Health confirms an Artex AI attack forced hospitals to use paper records as it works to restore systems and contain the breach. Orlando Health has confirmed what it had only hinted at for a week: the IT outage that sent its hospitals back to paper charts was caused by Artex, the AI-driven hacking tool that’s…</description>
+      <content:encoded>
+&lt;h2&gt;Orlando Health confirms an Artex AI attack forced hospitals to use paper records as it works to restore systems and contain the breach.&lt;/h2&gt;
+&lt;p&gt;Orlando Health has confirmed what it had only hinted at for a week: the IT outage that sent its hospitals back to paper charts was caused by &lt;a data-id="203188" data-type="post" href="https://securityaffairs.com/203188/ai/artex-how-cybercriminals-use-ai-agents-to-scale-their-attacks.html"&gt;Artex&lt;/a&gt;, the AI-driven hacking tool that’s been chewing through organizations worldwide since the summer. The Florida health system didn’t stumble into this disclosure. It built a whole landing page to manage it.&lt;/p&gt;
+&lt;p&gt;On the evening of December 20, the organization deliberately shut down some IT systems to protect patients, staff and the organization.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“Orlando Health made the purposeful and proactive decision to take offline select information technology systems out of an abundance of caution to protect our patients, team members and organization following a recent cyberattack.” reads the &lt;a href="https://www.orlandohealth.com/updates"&gt;company’s notice&lt;/a&gt;. “We are working with industry experts to restore affected systems and are making progress. And because this is becoming increasingly common, we also are sharing learnings with other healthcare systems.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Orlando Health later explained what it was dealing with. The organization was fighting a cyberattack involving Artex, an AI-powered hacking tool used in attacks around the world. Naming the tool in its FAQ is a small but welcome sign of transparency. Many organizations share far less information in the first days after an attack.&lt;/p&gt;
+&lt;p&gt;The attack disrupted daily hospital operations. Emergency rooms across Florida remained open, but staff had to use pen and paper instead of digital systems. Patients needing imaging tests had to bring printed orders or ask their doctors to provide them by phone. The state also approved special watermarked paper for prescriptions. Epic, the electronic health record provider, sent 400 Chromebooks to help staff keep working while the systems were offline.&lt;/p&gt;
+&lt;p&gt;Money and routine operations got their own carve-out in the updates. &lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“Payroll will be processed as scheduled and team members can expect their pay on the regularly scheduled pay date. A note for timekeepers and managers: All punches must be recorded by the time clock during downtime into YourTime and timesheets delivered to payroll by Tuesday, December 29, at 5:00pm EST. In order to accomplish this, you will need to reset your UKG password.” continues the notice. “On Saturday, December 26 and Sunday, December 27, virtual password reset sessions will be held from 8am to 8pm EST. To join a session or if you need assistance, please contact your site HR representative.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt; Cafeteria card readers came back online around the same time, with transactions from earlier in the week finally settling against customers’ banks.&lt;/p&gt;
+&lt;p&gt;None of this happened in a vacuum. Artex is an open-source penetration-testing framework released in July that uses AI agents to find vulnerabilities, escalate privileges and pull data with barely any human steering it. The FBI flagged it twice this year, once warning that multiple threat actors were running it against government, healthcare, tech, defense and financial targets, and again urging organizations to automate their incident response just to keep pace with how fast these attacks move.&lt;/p&gt;
+&lt;p&gt;Orlando Health is not the only organization affected by Artex. The &lt;a href="https://securityaffairs.com/203483/hacking/european-commission-cyberattack-artex-ai-tool-suspected-in-prolonged-disruption.html"&gt;European Commission&lt;/a&gt; and &lt;a href="https://securityaffairs.com/206378/data-breach/singapore-healthcare-breach-attackers-accessed-data-of-1-1-million-people.html"&gt;Singapore Healthcare&lt;/a&gt; have also linked cyberattacks to the tool. &lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“Based on our investigation to date, we believe the incident is contained. We are now working with our consultants to obtain an attestation of a clean bill of health.” the notice concludes. “This will enable us to begin restoration planning with our third-party application vendors, including Epic.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;That attestation is the gate before vendors like Epic can even start restoration planning, so “contained” and “back to normal” are still two different dates on the calendar.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html</guid>
+      <category>cyber</category>
+      <category>Artificial Intelligence</category>
+      <category>Breaking News</category>
+      <category>Cyber Crime</category>
+      <pubDate>Sun, 27 Dec 2026 08:21:10 +0000</pubDate>
+    <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2026/12/image-52.png" /><media:content url="https://securityaffairs.com/wp-content/uploads/2026/12/image-52.png" medium="image" type="image/png" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
