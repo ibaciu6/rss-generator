@@ -8,42 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 20:46:02 +0000</lastBuildDate>
-    <pubDate>Sun, 27 Dec 2026 20:46:02 +0000</pubDate>
+    <lastBuildDate>Mon, 28 Dec 2026 01:15:40 +0000</lastBuildDate>
+    <pubDate>Mon, 28 Dec 2026 01:15:40 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Attackers Exploit Coinbase Software Flaw to Steal $85 million</title>
-      <link>https://securityaffairs.com/206468/cyber-crime/attackers-exploit-coinbase-software-flaw-to-steal-85-million.html</link>
-      <description>Coinbase fixed a deposit-processing bug exploited by attackers to steal company funds and is now trying to recover what it lost. Coinbase confirmed on Christmas morning that attackers had exploited a software bug to steal company money. The flaw affected the way the exchange processes deposits.</description>
-      <content:encoded>
-&lt;h2&gt;Coinbase fixed a deposit-processing bug exploited by attackers to steal company funds and is now trying to recover what it lost.&lt;/h2&gt;
-&lt;p&gt;Coinbase confirmed on Christmas morning that attackers had exploited a software bug to steal company money. The flaw affected the way the exchange processes deposits. The Crypto exchange says it has fixed the bug and is trying to recover the stolen money. The company described the loss as “a small amount” of its own funds.&lt;/p&gt;
-&lt;figure&gt;&lt;div&gt;
-&lt;div&gt;&lt;blockquote data-dnt="true" data-width="500"&gt;&lt;p dir="ltr" lang="en"&gt;There was no access to Coinbase systems or accounts. A small amount of Coinbase corporate cash was taken through a bug in the platform. The bug has been patched, and we are pursuing the individuals responsible and working to recover the funds. This incident does not impact…&lt;/p&gt;— Coinbase Support (@CoinbaseSupport) &lt;a href="https://x.com/CoinbaseSupport/status/2136434487609184487?ref_src=twsrc%5Etfw"&gt;December 25, 2026&lt;/a&gt;&lt;/blockquote&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/figure&gt;
-&lt;p&gt;Coinbase says customer funds are safe and that the attackers did not access its systems or user accounts. Chief Security Officer Jeff Lunglhofer confirmed this in a post on X:&lt;/p&gt;
-&lt;figure&gt;&lt;div&gt;
-&lt;div&gt;&lt;blockquote data-dnt="true" data-width="500"&gt;&lt;p dir="ltr" lang="en"&gt;Important: there's no impact to customer funds.&lt;br/&gt;&lt;br/&gt;Earlier this morning we detected a deposit processing bug that was exploited to take a small amount of our corporate cash.&lt;br/&gt;&lt;br/&gt;We've patched the bug. We're now pursuing the individuals responsible, and working to recover the funds.… &lt;a href="https://t.co/JhGuoktfZZ"&gt;https://t.co/JhGuoktfZZ&lt;/a&gt;&lt;/p&gt;— Jeff Lunglhofer (@JLunglhofer) &lt;a href="https://x.com/JLunglhofer/status/2136448524996812950?ref_src=twsrc%5Etfw"&gt;December 25, 2026&lt;/a&gt;&lt;/blockquote&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/figure&gt;
-&lt;p&gt;The incident still left someone with an estimated $85 million Christmas present, and it wasn’t Coinbase’s shareholders.&lt;/p&gt;
-&lt;p&gt;Blockchain investigator MLM Onchain &lt;a href="https://t.me/mlmonchain/1524"&gt;first spotted&lt;/a&gt; the hack, flagging about $80 million in withdrawals from Coinbase over several hours. Most of it moved as USDC, the stablecoin pegged to the dollar. Blockchain analytics platform &lt;a href="https://t.me/lookonchainchannel/11770" rel="noopener noreferrer" target="_blank"&gt;Lookonchain&lt;/a&gt; later linked 40 wallets to the theft and put the total at $85.6 million.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“Most of the money moved through USDC, a stablecoin pegged to the US dollar.” the website beincrypto &lt;a href="https://beincrypto.com/coinbase-christmas-hack-q3-profit/"&gt;reports&lt;/a&gt;.”Blockchain analytics platform &lt;a href="https://t.me/lookonchainchannel/11770" rel="noopener noreferrer" target="_blank"&gt;Lookonchain&lt;/a&gt; subsequently identified 40 potentially connected wallets and estimated the theft at $85.6 million.”&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;The attackers didn’t sit on the money. &lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“The funds have since been converted into 42,454 Ethereum and 18.68 million DAI.” continues the website.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt; Coinbase hasn’t confirmed the figure, or whether every flagged withdrawal was part of the attack.&lt;/p&gt;
-&lt;p&gt;Coinbase reported $8.6 billion in cash and cash equivalents at the end of September in its &lt;a href="https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm"&gt;latest SEC filing&lt;/a&gt;. Compared with that amount, the estimated theft represents about 1%. That is probably what the company means when it calls the loss “small.”&lt;/p&gt;
-&lt;p&gt;But the company’s earnings tell a different story. Coinbase made just $61.7 million in operating profit in Q3. Its much higher net profit of $718.7 million came mainly from $715 million in gains on its cryptocurrency holdings. If Lookonchain’s estimate is correct, the Christmas theft is 39% larger than Coinbase’s entire operating profit for the quarter.&lt;/p&gt;
-&lt;p&gt;Just 51 days earlier, after Binance &lt;a href="https://securityaffairs.com/202369/cyber-crime/binance-hack-how-fake-job-interviews-and-ai-abuse-led-to-a-6-34-billion-attack.html"&gt;suffered&lt;/a&gt; a hack in October, Coinbase published a &lt;a href="https://www.coinbase.com/blog/how-coinbase-protects-customer-assets"&gt;detailed explanation of how it protects assets&lt;/a&gt;. One statement now stands out: &lt;a href="https://www.coinbase.com/blog/how-coinbase-protects-customer-assets"&gt;“We can halt some or all fund movements the moment something looks wrong.”&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;Coinbase has not explained whether these controls also protected the company funds stolen in this incident. It has also not said how long attackers exploited the bug before the theft was detected.&lt;/p&gt;
-&lt;p&gt;This is not the first time Coinbase has lost its own money because of a security issue. In August 2025, a corporate wallet mistakenly approved transactions through a 0x swapper contract. MEV bots then took around $300,000 in token fees. Customer funds were not affected in that incident either. The estimated Christmas loss is almost 300 times larger.&lt;/p&gt;
-&lt;p&gt;Coinbase had only recently started making an operating profit again after losing money in the first two quarters of 2026. With less than a week left in the financial year, how much money it recovers could affect its fourth-quarter results.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://securityaffairs.com/206468/cyber-crime/attackers-exploit-coinbase-software-flaw-to-steal-85-million.html</guid>
-      <category>cyber</category>
-      <category>Breaking News</category>
-      <category>Cyber Crime</category>
-      <category>Hacking</category>
-      <pubDate>Fri, 25 Dec 2026 23:24:29 +0000</pubDate>
-    <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2021/10/coinbase.jpg" /><media:content url="https://securityaffairs.com/wp-content/uploads/2021/10/coinbase.jpg" medium="image" type="image/jpeg" /></item>
     <item>
       <title>CVE-2026-159651: Google Uncovers Hidden Root Backdoor in Linux Anacron</title>
       <link>https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html</link>
@@ -461,5 +428,29 @@ ss -ltnp&lt;/code&gt;&lt;/pre&gt;
       <category>Security</category>
       <pubDate>Sun, 27 Dec 2026 19:12:45 +0000</pubDate>
     <media:thumbnail url="https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/La-fabbrica-del-cybercrimine_en.png?resize=683%2C1024&amp;ssl=1" /><dc:creator>Pierluigi Paganini</dc:creator></item>
+    <item>
+      <title>Vodafone UK Contacts 25,000 Customers After Cyberattack</title>
+      <link>https://securityaffairs.com/206666/data-breach/vodafone-uk-contacts-25000-customers-after-cyberattack.html</link>
+      <description>Vodafone says hackers accessed limited data from fewer than 25,000 UK customers, adding to a wave of cyberattacks hitting British companies. Vodafone is the latest British company to report a cyberattack this December.</description>
+      <content:encoded>
+&lt;h2&gt;Vodafone says hackers accessed limited data from fewer than 25,000 UK customers, adding to a wave of cyberattacks hitting British companies.&lt;/h2&gt;
+&lt;p&gt;Vodafone is the latest British company to report a cyberattack this December. The telecom operator said hackers accessed parts of its systems on December 22 and obtained information about some of its UK customers. The number affected is small compared with its 30 million customers, but the timing adds to a growing wave of attacks.&lt;/p&gt;
+&lt;p&gt;The telco giant said its communication services were not affected.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“The FTSE 100-listed company, which operates the largest mobile phone network in the UK and has about 30 million customers, said the breach on 22 December affected “limited parts” of its systems and compromised “limited information about some customers”.” &lt;a href="https://www.theguardian.com/business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack"&gt;reported The Guardian&lt;/a&gt;. “It said fewer than 25,000 customers were affected and it had immediately taken the systems concerned offline. After the move, the telecoms company contacted each of these customers to advise them what steps they could take to protect themselves, it said. The incident had not affected communication services, it added.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Vodafone’s response is also worth noting. Their investigation confirmed that an outside party accessed some customer information. The company did not disclose technical details about the intrusion, a circumstance that is common in the early stages of a data breach investigation.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“We identified unauthorised access to limited parts of our digital environment and immediately took the affected systems offline to restrict that access.” reads the company’s statement. “Our investigation confirmed that an unauthorised third party accessed limited information about some customers. We notified affected customers directly about the incident, the information that may have been accessed, our response and steps they can take to protect themselves.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The exposed information varied from one customer to the next, so Vodafone contacted each person directly rather than send out a generic warning. That’s more work than a template email, but it’s also more useful if you’re the one affected.&lt;/p&gt;
+&lt;p&gt;Vodafone isn’t fighting this battle alone this month. Sainsbury’s, &lt;a data-id="205338" data-type="post" href="https://securityaffairs.com/205338/data-breach/ryanair-wasnt-alone-wizz-air-and-jet2-confirm-data-breaches.html"&gt;Ryanair, Wizz Air, Jet2, Premier Inn&lt;/a&gt;, New Look, AJ Bell, Hargreaves Lansdown and Eurostar have all reported attacks in the same stretch of December, which starts to look less like a string of coincidences and more like a season. The UK’s Information Commissioner’s Office said in mid-December that the country is now facing more than 100 cyberattacks a week that touch personal data, with 3,270 reported breaches in the first nine months of 2026 alone, already closing in on last year’s total.&lt;/p&gt;
+&lt;p&gt;There’s a bit of corporate backstory worth knowing here too. Vodafone took full control of Vodafone Three earlier this year, buying out Hong Kong’s CK Hutchison in a £4.3 billion deal that created the UK’s biggest mobile operator, serving around 28 million mobile customers and 1.9 million fixed broadband customers. A merger that size means more systems, more legacy infrastructure and more places for something to go wrong, though nothing suggests the integration itself played a role here.&lt;/p&gt;
+&lt;p&gt;Vodafone’s closing message leans on reassurance more than detail. &lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“We’ve detected no further suspicious activity since the incident.” the statement concludes. “We’ve notified UK authorities and regulators as standard practice and will continue taking steps to protect affected customers.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Whether that holds depends on what the investigation turns up next, and whether this ends up being the last Christmas-season breach disclosure of 2026, or just the latest one.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://securityaffairs.com/206666/data-breach/vodafone-uk-contacts-25000-customers-after-cyberattack.html</guid>
+      <category>cyber</category>
+      <category>Breaking News</category>
+      <category>Cyber Crime</category>
+      <category>Data Breach</category>
+      <pubDate>Sun, 27 Dec 2026 21:57:18 +0000</pubDate>
+    <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2014/06/VODAFONE.jpg" /><media:content url="https://securityaffairs.com/wp-content/uploads/2014/06/VODAFONE.jpg" medium="image" type="image/jpeg" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
