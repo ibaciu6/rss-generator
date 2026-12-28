@@ -234,8 +234,15 @@ def test_config_site_shape():
         assert site.display_name == display
         assert site.kind == kind and site.category == "releases"
         assert site.source_link() == "https://predb.net/"
-        assert len(site.fallback_urls) == 3
-        assert any("section=TV-WEB-HD" in u for u in site.fallback_urls)
+        assert len(site.fallback_urls) == 4
+        # Exact section names only: section=TV-WEB-HD returns 0 rows
+        # live (2026-12-28), it does not prefix-match the codecs.
+        for section in ("TV-WEB-HD-X264", "TV-WEB-HD-X265",
+                        "TV-HD-X264"):
+            assert any(f"section={section}&" in u
+                       for u in site.fallback_urls)
+        assert not any("section=TV-WEB-HD&" in u
+                       for u in site.fallback_urls)
         assert all(urlparse(u).netloc == "api.predb.net"
                    for u in [site.url, *site.fallback_urls])
         assert all("tag=-foreign" in u

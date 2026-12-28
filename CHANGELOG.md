@@ -1,3 +1,14 @@
+# [2026-12-28] - PreDB exact TV sections
+
+- **PreDB episodes unfreeze: exact section names.** Live probing
+  2026-12-28 showed section matching is exact: `section=TV-WEB-HD`
+  (added earlier today) returns 0 rows, `TV-HD` is stale since
+  2026-10-13 and `TV-X264` is a trickle. Both PreDB feeds now query
+  `TV-WEB-HD-X264`, `TV-WEB-HD-X265` and `TV-HD-X264` (all fresh
+  same-day) alongside `TV-X264`; a test pins the exact names and
+  forbids the empty prefix query. Expect a one-time backfill of
+  fresh episodes displacing the 2026-12-24 dump.
+
 # [2026-12-28] - Frozen-feed failsafe
 
 - **A silently frozen streaming feed now fails the run.** PreDB
