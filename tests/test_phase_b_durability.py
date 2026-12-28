@@ -524,3 +524,27 @@ class TestReaderDurability:
         assert data["read"] == ["a.xml::9"]
         raw_calls = [s for s in data["seen"] if "gist.githubusercontent" in s["url"]]
         assert raw_calls and raw_calls[0]["auth"] is False
+
+
+def test_frozen_escalates_omission_risk_when_newest_over_2d():
+    # PreDB episodes 2026-12-24: at cap, 18h window, newest 3.4d old,
+    # generation succeeding on a frozen set -> frozen, not summary-only.
+    alerts = quality_alerts(
+        None,
+        {"newest_age_days": 3.4, "items": 90, "window_hours": 17.7},
+        mode="streaming", max_items=90,
+    )
+    assert [a["kind"] for a in alerts] == ["frozen"]
+    # Fresh at-cap feed stays omission-risk; quiet article feed never frozen.
+    fresh = quality_alerts(
+        None,
+        {"newest_age_days": 0.1, "items": 90, "window_hours": 17.7},
+        mode="streaming", max_items=90,
+    )
+    assert [a["kind"] for a in fresh] == ["omission-risk"]
+    article = quality_alerts(
+        None,
+        {"newest_age_days": 3.4, "items": 90, "window_hours": 17.7},
+        mode="article", max_items=90,
+    )
+    assert "frozen" not in [a["kind"] for a in article]

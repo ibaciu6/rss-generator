@@ -281,3 +281,20 @@ def test_enrich_failure_needs_issue_and_fingerprint_ignores_error_detail() -> No
     b = FeedHealth(failed=["site-a: HTTP 503 from origin"], enrich_outcome="failure")
     assert a.needs_issue
     assert a.fingerprint == b.fingerprint
+
+
+def test_fail_if_frozen_gate(tmp_path) -> None:
+    import json as _json
+
+    from scripts.ci_feed_summary import FeedHealth, main
+
+    stats = tmp_path / "feed-stats.json"
+    stats.write_text(_json.dumps({"feeds": {"x.xml": {"alerts": [
+        {"kind": "frozen", "detail": "newest 3.4d old"}]}}}))
+    assert main(["fail-if-frozen", "--stats-file", str(stats)]) == 1
+    stats.write_text(_json.dumps({"feeds": {"x.xml": {"alerts": []}}}))
+    assert main(["fail-if-frozen", "--stats-file", str(stats)]) == 0
+    # Frozen is issue-worthy, never summary-only.
+    health = FeedHealth(quality_alerts=[
+        {"file": "x.xml", "kind": "frozen", "detail": "d"}])
+    assert health.needs_issue
