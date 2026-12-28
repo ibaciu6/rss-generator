@@ -18,6 +18,14 @@ Three small jobs, all offline and unit-tested in
     the feed files present, ``logs/failed_feeds.txt`` and the quarantine
     report. Pure rendering: the workflow owns the ``gh`` calls.
 
+``fail-if-frozen``
+    Failsafe gate for a separate workflow job: exit 1 when any feed in
+    ``feed-stats.json`` carries a ``frozen`` alert (streaming feed at
+    cap in a <24h window with newest item >2d old -- the PreDB
+    episodes freeze of 2026-12-24, where generation succeeded for
+    days on an unchanged set). Runs after publish in its own job so
+    the run goes red without blocking feeds or the Pages deploy.
+
 ``inject-player-key``
     Substitute the player TMDb key placeholder in the staged Pages copy.
     A plain Python ``str.replace`` (not ``sed``), so a key containing ``/``
@@ -547,6 +555,8 @@ def _cmd_summary(args: argparse.Namespace) -> int:
     if args.github_output:
         with args.github_output.open("a", encoding="utf-8") as handle:
             handle.write(f"needs_issue={'true' if health.needs_issue else 'false'}\n")
+            frozen = any(a.get("kind") == "frozen" for a in health.quality_alerts)
+            handle.write(f"frozen={'true' if frozen else 'false'}\n")
             handle.write(f"fingerprint={health.fingerprint}\n")
     for line in health.failed:
         print(f"::warning::Failed feed: {line}")
@@ -566,6 +576,28 @@ def _cmd_summary(args: argparse.Namespace) -> int:
         "fail" if health.generate_outcome not in ("", "success", "skipped")
         else "success"
     )
+    return 0
+
+
+def _cmd_fail_if_frozen(args: argparse.Namespace) -> int:
+    stats_path = args.stats_file or (args.feeds_dir / "feed-stats.json")
+    try:
+        doc = json.loads(stats_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"::error::cannot read {stats_path}: {exc}")
+        return 1
+    frozen = [
+        (name, alert.get("detail", ""))
+        for name, entry in sorted((doc.get("feeds") or {}).items())
+        for alert in entry.get("alerts") or []
+        if alert.get("kind") == "frozen"
+    ]
+    for name, detail in frozen:
+        print(f"::error::frozen feed {name}: {detail}")
+    if frozen:
+        print(f"Failsafe: {len(frozen)} frozen feed(s) -- failing the run.")
+        return 1
+    print("Failsafe: no frozen feeds.")
     return 0
 
 
@@ -609,6 +641,11 @@ def main(argv: list[str] | None = None) -> int:
     summary.add_argument("--issue-body-file", type=Path, default=None)
     summary.add_argument("--github-output", type=Path, default=None)
     summary.set_defaults(func=_cmd_summary)
+
+    frozen = sub.add_parser("fail-if-frozen", help="exit 1 if any feed is frozen")
+    frozen.add_argument("--feeds-dir", type=Path, default=Path("feeds"))
+    frozen.add_argument("--stats-file", type=Path, default=None)
+    frozen.set_defaults(func=_cmd_fail_if_frozen)
 
     inject = sub.add_parser("inject-player-key", help="substitute the player TMDb key placeholder")
     inject.add_argument("--path", type=Path, required=True)

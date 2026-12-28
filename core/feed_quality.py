@@ -116,6 +116,16 @@ STALE_CRITICAL_DAYS = 30
 # generalised). Summary-only: the fix is a cap/source change or an
 # external trigger, and the alert is the standing reminder.
 OMISSION_WINDOW_HOURS = 24.0
+# Failsafe (2026-12-28, PreDB episodes): a streaming feed that is at
+# cap (or paged below cap) inside a <24h window AND whose newest item
+# is over 2 days old is not merely omission-risky -- its source has
+# stopped producing matching items (e.g. a section rename) while
+# generation keeps succeeding on the same frozen set. That escalates
+# to "frozen": issue-worthy in the health summary and failed by the
+# workflow's failsafe job, so a silent freeze turns the run red
+# within ~2 days instead of waiting for a human to notice. Quiet
+# blogs and uncapped listings never match the signature.
+FROZEN_AGE_DAYS = 2.0
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
@@ -383,6 +393,24 @@ def quality_alerts(
                     f"published {items} items with a {window:.0f}h window "
                     f"(< {OMISSION_WINDOW_HOURS:.0f}h): extra listing "
                     "pages yielded no distinct items"
+                ),
+            }
+        )
+    if (
+        mode == "streaming"
+        and age is not None
+        and age > FROZEN_AGE_DAYS
+        and any(a["kind"] == "omission-risk" for a in alerts)
+    ):
+        alerts = [a for a in alerts if a["kind"] != "omission-risk"]
+        alerts.append(
+            {
+                "kind": "frozen",
+                "detail": (
+                    f"newest item {age:.1f}d old inside a {window:.0f}h "
+                    f"window at/near cap {max_items}: source stopped "
+                    "producing matching items (section/filter mismatch?) "
+                    "while generation succeeds on a frozen set"
                 ),
             }
         )

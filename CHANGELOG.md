@@ -1,3 +1,15 @@
+# [2026-12-28] - Frozen-feed failsafe
+
+- **A silently frozen streaming feed now fails the run.** PreDB
+  episodes froze on 2026-12-24 while generation kept succeeding;
+  the only signal was a summary-only omission-risk line. A streaming
+  feed at/near cap inside a <24h window whose newest item is >2 days
+  old now escalates to a `frozen` alert: it opens the health issue
+  and `ci_feed_summary.py fail-if-frozen` exits 1 for a separate
+  workflow failsafe job (patch handed over; the GitHub App cannot
+  push workflow files), turning the run red after publish without
+  blocking feeds or Pages. Quiet blogs/uncapped listings unaffected.
+
 # [2026-12-28] - PreDB episodes unfrozen
 
 - **Added the missing PreDB TV-WEB-HD section to both PreDB feeds.**
