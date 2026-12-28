@@ -1,3 +1,11 @@
+# [2026-12-28] - PreDB episodes unfrozen
+
+- **Added the missing PreDB TV-WEB-HD section to both PreDB feeds.**
+  Episodes froze on 2026-12-24 because current scene TV pres land
+  in TV-WEB-HD-X264/X265, which neither TV-X264 nor TV-HD matched.
+  Both sites now also query `section=TV-WEB-HD`; GUIDs unchanged,
+  expect a one-time backfill displacing the Dec 24 dump.
+
 # [2026-12-26] - Hardcoded test-date audit
 
 - **Audited remaining hardcoded fixture dates after the publish
