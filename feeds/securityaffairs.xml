@@ -8,38 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 08:15:39 +0000</lastBuildDate>
-    <pubDate>Mon, 28 Dec 2026 08:15:39 +0000</pubDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:18:09 +0000</lastBuildDate>
+    <pubDate>Mon, 28 Dec 2026 09:18:09 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>CVE-2026-159651: Google Uncovers Hidden Root Backdoor in Linux Anacron</title>
-      <link>https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html</link>
-      <description>Google found a year-old Anacron backdoor in Debian that lets attackers with local access run payloads as root; Ubuntu 26.10 was hit as well. Google researchers found a root backdoor in Debian’s Anacron package that sat in the source for a year.</description>
-      <content:encoded>
-&lt;h2&gt;Google found a year-old Anacron backdoor in Debian that lets attackers with local access run payloads as root; Ubuntu 26.10 was hit as well.&lt;/h2&gt;
-&lt;p&gt;Google researchers found a root backdoor in Debian’s Anacron package that sat in the source for a year. The code lets someone with limited access to a Linux machine run a payload as root, and it shipped in Debian’s development branches, Ubuntu 26.10 and Kali Linux. It’s tracked as CVE-2026-159651.&lt;/p&gt;
-&lt;p&gt;Charlie Schaezlein wrote up the find on the oss-security mailing list, on behalf of Google Security.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53. This backdoor allows an attacker to run a 4KB payload matching a specific sha256 hash as root.” &lt;a href="https://www.openwall.com/lists/oss-security/2026/12/24/12"&gt;Schaezlein wrote&lt;/a&gt;. “The specific payload is unknown, but presumably is a stager that runs additional code.”&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;Anacron is a small Linux tool that runs scheduled jobs on machines that aren’t always on, so missed tasks run when the computer starts again.&lt;/p&gt;
-&lt;p&gt;The affected versions were released through Debian’s unstable, testing, and experimental branches. Debian 13 (Trixie), the current stable release, uses version 2.3-43, which does not contain the backdoor. Ubuntu 26.10 included the vulnerable package, while Kali Linux imported the fixed version from Debian on December 25.&lt;/p&gt;
-&lt;p&gt;The backdoor was added in a code change presented as a bug fix. The same person, using the name Henri P, submitted both the bug report and the code. The change was supposed to check the integrity of job scripts before Anacron ran them and improve log messages. Debian’s changelog dates the change to version 2.3-46, released on December 18, 2025. But the code did more than promised: it added integrity checks and secretly hid a backdoor that could give an attacker root access.&lt;/p&gt;
-&lt;p&gt;Schaezlein says the backdoor is spread across several parts of the code, including config parsing, hash checking, job execution and email notifications. A secret is tucked into an error message: a Base64 string that holds the expected hash of the payload, followed by the path /usr/sbin/anacron. &lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“The backdoor adds code to read_tab that checks if a specific /tmp/anacron-XXXXXXX file exists and is exactly 4KB.” Schaezlein added “If this check passes, the backdoor loads a hidden hash from the error message in env_hash_line and calls the new parse_line function to base64 decode the error into a sha256 hash.”&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;The filename isn’t random. The seven characters come from the system time, so an attacker can work out the names for the next few seconds, and the researchers’ test script does exactly that. A change in main.c also hides the backdoor job when Anacron prints log messages, so the normal logs won’t show it.&lt;/p&gt;
-&lt;p&gt;The last step turns an email feature into a command runner. &lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“In launch_job, the backdoor adds a new setup_mail function that calls a new message_id_header function that performs the actual hash checking. If the tmp file matches the hash embedded in the error message, a “mailer command” is created using the contents of this tmp file as the command.” the researcher wrote.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;Anacron then forks and runs that command as root.&lt;/p&gt;
-&lt;p&gt;Because /tmp is usually open to unprivileged users, anyone who already has a foothold on the system could use it to reach root. It only works for one payload, the one matching the embedded hash. Google never recovered that payload, and it suspects a stager that downloads or runs more code.&lt;/p&gt;
-&lt;p&gt;Google tested the mechanism by changing a vulnerable binary to accept its own harmless test string. The command ran with root privileges without any legitimate scheduled task configured. Google reported it privately to the Debian Security Team on December 23. The next day, Debian security team member Sébastien Delafond reverted the malicious commit and removed the backdoor in version 2.3-53.1.&lt;/p&gt;
-&lt;p&gt;Anyone on an affected version should upgrade to a fixed package and check the system for signs of compromise. It’s still unclear whether attackers ever used the backdoor, or whether other distributions picked up the affected packages. Google’s closing lines in the post give the limits of what it knows: &lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“We cannot say what this payload is, but it seems likely this is some stager that allows the attacker to run arbitrary code as root.” Schaezlein concluded. “We tested this locally and confirmed the backdoor works by swapping the attacker’s hash for our own string that runs “id &amp;gt; /tmp/backdoor”.” &lt;/em&gt;&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html</guid>
-      <category>cyber</category>
-      <category>Breaking News</category>
-      <category>Security</category>
-      <category>backdoor</category>
-      <pubDate>Sat, 26 Dec 2026 07:40:51 +0000</pubDate>
-    <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2026/12/image-49.png" /><media:content url="https://securityaffairs.com/wp-content/uploads/2026/12/image-49.png" medium="image" type="image/png" /></item>
     <item>
       <title>Lazarus Rewrites BLINDINGCAN Backdoor After Intrusion in Japan</title>
       <link>https://securityaffairs.com/206492/cyber-warfare-2/lazarus-rewrites-blindingcan-backdoor-after-intrusion-in-japan.html</link>
@@ -384,7 +355,7 @@ ss -ltnp&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Through real-world cases, I explore how this business works, who makes money from it, and how ransomware, cryptocurrency theft, geopolitical conflicts and artificial intelligence are changing the threat landscape.&lt;/p&gt;
 &lt;p&gt;This book goes beyond individual attacks to reveal the people, markets and machinery driving digital crime. Whether you work in cybersecurity, lead a business, study geopolitics or simply want to understand the forces shaping our digital world, this book will help you see the bigger picture.&lt;/p&gt;
 &lt;p&gt;Discover the industry behind the attacks!&lt;/p&gt;
-&lt;figure&gt;&lt;a href="https://www.amazon.com/dp/B0HX94GVF7/"&gt;&lt;img alt="cybercrimine book" decoding="async" fetchpriority="high" sizes="(max-width: 1000px) 100vw, 1000px" src="https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/La-fabbrica-del-cybercrimine_en.png?resize=683%2C1024&amp;amp;ssl=1" srcset="https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/La-fabbrica-del-cybercrimine_en.png?w=1024&amp;amp;ssl=1 1024w, https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/La-fabbrica-del-cybercrimine_en.png?resize=200%2C300&amp;amp;ssl=1 200w, https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/La-fabbrica-del-cybercrimine_en.png?resize=768%2C1152&amp;amp;ssl=1 768w, https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/La-fabbrica-del-cybercrimine_en.png?resize=683%2C1024&amp;amp;ssl=1 683w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;a href="https://www.amazon.com/dp/B0HX94GVF7/"&gt;&lt;img alt="cybercrimine book" decoding="async" sizes="(max-width: 1000px) 100vw, 1000px" src="https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/La-fabbrica-del-cybercrimine_en.png?resize=683%2C1024&amp;amp;ssl=1" srcset="https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/La-fabbrica-del-cybercrimine_en.png?w=1024&amp;amp;ssl=1 1024w, https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/La-fabbrica-del-cybercrimine_en.png?resize=200%2C300&amp;amp;ssl=1 200w, https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/La-fabbrica-del-cybercrimine_en.png?resize=768%2C1152&amp;amp;ssl=1 768w, https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/La-fabbrica-del-cybercrimine_en.png?resize=683%2C1024&amp;amp;ssl=1 683w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/figure&gt;
 &lt;p&gt;&lt;strong&gt;Get your copy&lt;/strong&gt;:&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Get your copy&lt;/strong&gt;:&lt;/p&gt;
 &lt;p&gt; &lt;strong&gt;Available now on Amazon (paperback):&lt;/strong&gt;&lt;/p&gt;
@@ -397,11 +368,11 @@ ss -ltnp&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;&lt;/figure&gt;
 &lt;p&gt; &lt;strong&gt;Available now on Amazon (paperback) [Italian language]:&lt;/strong&gt;&lt;/p&gt;
 &lt;figure&gt;&lt;div&gt;
-&lt;iframe allowfullscreen="" height="550" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-presentation" src="https://read.amazon.co.uk/kp/card?asin=B0HXC98D4Y" style="max-width:100%;" title="LA FABBRICA DEL CYBERCRIME: La nuova industria illegale tra crimine informatico, geopolitica e intelligenza artificiale (Italian Edition)" width="500"&gt;&lt;/iframe&gt;
+&lt;iframe allowfullscreen="" height="550" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-presentation" src="https://read.amazon.co.uk/kp/card?asin=B0HXC98D4Y" style="max-width:100%;" title="LA FABBRICA DEL CYBERCRIME: La nuova industria illegale tra crimine informatico, geopolitica e intelligenza artificiale (Italian Edition)" width="500"&gt;&lt;/iframe&gt;
 &lt;/div&gt;&lt;/figure&gt;
 &lt;p&gt; &lt;strong&gt;Available now on Amazon (Kindle) [Italian language]:&lt;/strong&gt;&lt;/p&gt;
 &lt;figure&gt;&lt;div&gt;
-&lt;iframe allowfullscreen="" height="550" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-presentation" src="https://read.amazon.co.uk/kp/card?asin=B0HXC98D4Y" style="max-width:100%;" title="LA FABBRICA DEL CYBERCRIME: La nuova industria illegale tra crimine informatico, geopolitica e intelligenza artificiale (Italian Edition)" width="500"&gt;&lt;/iframe&gt;
+&lt;iframe allowfullscreen="" height="550" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-presentation" src="https://read.amazon.co.uk/kp/card?asin=B0HXC98D4Y" style="max-width:100%;" title="LA FABBRICA DEL CYBERCRIME: La nuova industria illegale tra crimine informatico, geopolitica e intelligenza artificiale (Italian Edition)" width="500"&gt;&lt;/iframe&gt;
 &lt;/div&gt;&lt;/figure&gt;
 &lt;p&gt;I hope you enjoy reading it as much as I enjoyed researching and writing it!&lt;/p&gt;
 &lt;p&gt;In the meantime, enjoy a new round of the AI Newsletter.&lt;/p&gt;
@@ -452,5 +423,29 @@ ss -ltnp&lt;/code&gt;&lt;/pre&gt;
       <category>Data Breach</category>
       <pubDate>Sun, 27 Dec 2026 21:57:18 +0000</pubDate>
     <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2014/06/VODAFONE.jpg" /><media:content url="https://securityaffairs.com/wp-content/uploads/2014/06/VODAFONE.jpg" medium="image" type="image/jpeg" /></item>
+    <item>
+      <title>EZTV Hacked: Hundreds of TV Downloads Swapped for Windows Malware</title>
+      <link>https://securityaffairs.com/206695/hacking/eztv-hacked-hundreds-of-tv-downloads-swapped-for-windows-malware.html</link>
+      <description>Hackers compromised torrent site EZTV, replacing download links with Windows malware that’s barely detected by antivirus tools. If you use EZTV to download TV shows, you should check your downloads folder. The popular BitTorrent site, known to users for nearly 20 years, has been hacked.</description>
+      <content:encoded>
+&lt;h2&gt;Hackers compromised torrent site EZTV, replacing download links with Windows malware that’s barely detected by antivirus tools.&lt;/h2&gt;
+&lt;p&gt;If you use EZTV to download TV shows, you should check your downloads folder. The popular BitTorrent site, known to users for nearly 20 years, has been hacked. Attackers replaced working episode links with malicious files designed to infect Windows computers.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“The famous TV show download site EZTV has been compromised. Cybercriminals have replaced many download links with files containing malware designed for Windows computers.” reads the &lt;a href="https://frenchbreaches.com/en/blog/eztv-hack-torrent-tv-shows-windows-malware"&gt;report&lt;/a&gt; published by FrenchBreaches.&lt;/em&gt; &lt;em&gt;“Out of 500 links examined, 498 redirected to suspicious ZIP archives instead of the episodes being sought.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Researchers tested 500 links and found 498 of them pointing to suspicious ZIP archives instead of actual video files. That’s not a scattered problem, that’s nearly the entire catalog.&lt;/p&gt;
+&lt;p&gt;The first signs showed up on December 25, when users started noticing their downloads weren’t episodes at all. TorrentFreak, which broke the story, found the damage runs deep into the archive, touching even old content like Game of Thrones episodes that have been sitting on the site since 2016. At least one official EZTV mirror is affected too, so switching to a backup domain won’t save you here.&lt;/p&gt;
+&lt;figure&gt;&lt;a href="https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/image-54.png?ssl=1"&gt;&lt;img alt="" data-recalc-dims="1" decoding="async" fetchpriority="high" sizes="(max-width: 1000px) 100vw, 1000px" src="https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/image-54.png?resize=1024%2C547&amp;amp;ssl=1" srcset="https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/image-54.png?resize=1024%2C547&amp;amp;ssl=1 1024w, https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/image-54.png?resize=300%2C160&amp;amp;ssl=1 300w, https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/image-54.png?resize=767%2C410&amp;amp;ssl=1 767w, https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/image-54.png?w=1515&amp;amp;ssl=1 1515w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/figure&gt;
+&lt;p&gt;The trick itself is simple, and that’s what makes it work. &lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“The distributed files use the names of the episodes users are looking for to make the substitution less noticeable. Instead of getting a video, users retrieve an archive containing, among other things, an executable program for Windows.” continues the report. “Running this program can lead to the download and launch of another malicious file, whose exact functions remain unknown.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Running the program can download a second malicious file, but researchers have not yet fully understood what it does. Users who rely on automatic download tools may receive these files without doing anything themselves.&lt;/p&gt;
+&lt;p&gt;Antivirus software is not detecting most of these files yet. When researchers first checked the file on VirusTotal, only six of 64 security tools detected it as suspicious. This shows how difficult it can be for antivirus software to identify new threats. A file that passes a scan is not necessarily safe. In other words, a clean antivirus scan does not mean the file is harmless. Researchers are still investigating whether the malware can steal passwords, collect personal files or install other malicious software.&lt;/p&gt;
+&lt;p&gt;So far, there is no evidence that attackers directly stole EZTV users’ account details or passwords. It is also unclear how many people downloaded and ran the infected files. EZTV’s operators have not made any public statement about the incident.&lt;/p&gt;
+&lt;p&gt;If you’ve grabbed anything from EZTV recently, don’t open any executable that came bundled with a show. Delete suspicious archives without running them, scan your machine fully, and if you already ran something, unplug from the internet before you do anything else. Change your important passwords too, but do it from a different, clean device. And maybe this is the week to remember that legal streaming exists.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://securityaffairs.com/206695/hacking/eztv-hacked-hundreds-of-tv-downloads-swapped-for-windows-malware.html</guid>
+      <category>cyber</category>
+      <category>Breaking News</category>
+      <category>Cyber Crime</category>
+      <category>Hacking</category>
+      <pubDate>Mon, 28 Dec 2026 08:19:09 +0000</pubDate>
+    <media:thumbnail url="https://i0.wp.com/securityaffairs.com/wp-content/uploads/2026/12/image-54.png?resize=1024%2C547&amp;ssl=1" /><dc:creator>Pierluigi Paganini</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
