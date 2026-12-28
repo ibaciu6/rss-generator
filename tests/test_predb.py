@@ -234,7 +234,8 @@ def test_config_site_shape():
         assert site.display_name == display
         assert site.kind == kind and site.category == "releases"
         assert site.source_link() == "https://predb.net/"
-        assert len(site.fallback_urls) == 2
+        assert len(site.fallback_urls) == 3
+        assert any("section=TV-WEB-HD" in u for u in site.fallback_urls)
         assert all(urlparse(u).netloc == "api.predb.net"
                    for u in [site.url, *site.fallback_urls])
         assert all("tag=-foreign" in u
