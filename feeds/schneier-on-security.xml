@@ -8,23 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 09:17:33 +0000</lastBuildDate>
-    <pubDate>Mon, 28 Dec 2026 09:17:33 +0000</pubDate>
+    <lastBuildDate>Mon, 28 Dec 2026 18:11:33 +0000</lastBuildDate>
+    <pubDate>Mon, 28 Dec 2026 18:11:33 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Upcoming Speaking Engagements</title>
-      <link>https://www.schneier.com/blog/archives/2026/12/upcoming-speaking-engagements-63.html</link>
-      <description>This is a current list of where and when I am scheduled to speak: I’m speaking at Capricon 47 in Chicago, Illinois, USA. The convention runs January 28-31, 2027, and my talk is on Friday the 29th. The list is maintained on this page.</description>
-      <content:encoded>&lt;p&gt;This is a current list of where and when I am scheduled to speak:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;I’m speaking at &lt;a href="https://capricon.org/"&gt;Capricon 47&lt;/a&gt; in Chicago, Illinois, USA. The convention runs January 28-31, 2027, and my talk is on Friday the 29th.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The list is maintained on &lt;a href="https://www.schneier.com/events/"&gt;this page&lt;/a&gt;.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/upcoming-speaking-engagements-63.html</guid>
-      <category>cyber</category>
-      <category>Uncategorized</category>
-      <pubDate>Mon, 14 Dec 2026 17:09:37 +0000</pubDate>
-    <dc:creator>B. Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-28T01:38:20+00:00" source="3ececb9ece574d40f26dd5a21fd6a6ed" /></item>
     <item>
       <title>AI Recovers Typing from Audio</title>
       <link>https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html</link>
@@ -176,5 +162,23 @@
       <category>squid</category>
       <pubDate>Fri, 25 Dec 2026 22:01:41 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="fetch" source="035ae5fe465233d2a1c28170d21f5b63" /></item>
+    <item>
+      <title>Backdoor in Debian Linux</title>
+      <link>https://www.schneier.com/blog/archives/2026/12/backdoor-in-debian-linux.html</link>
+      <description>Google just discovered a backdoor in Debian Linux: During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53. This backdoor allows an attacker to run a 4KB payload matching a specific sha256 hash as root.</description>
+      <content:encoded>&lt;p&gt;Google just discovered a &lt;a href="https://www.openwall.com/lists/oss-security/2026/12/24/12"&gt;backdoor&lt;/a&gt; in Debian Linux:&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53. This backdoor allows an attacker to run a 4KB payload matching a specific sha256 hash as root. The specific payload is unknown, but presumably is a stager that runs additional code.&lt;/p&gt;
+&lt;p&gt;This backdoor was added in&lt;br/&gt;
+&lt;a href="https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb"&gt;https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb&lt;/a&gt;&lt;br/&gt;
+to fix &lt;a href="https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956"&gt;https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956&lt;/a&gt;, a bug&lt;br/&gt;
+reported by the author of the commit. The bug fix adds support for checking the hashes of anacron files, but hides a backdoor in the new code.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;That’s one year between when the backdoor was inserted and when it was discovered. One of my hopes for automatic AI vulnerability finding is that it will become a lot harder to slip backdoors into software.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/backdoor-in-debian-linux.html</guid>
+      <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>backdoors</category>
+      <category>Linux</category>
+      <pubDate>Mon, 28 Dec 2026 12:03:41 +0000</pubDate>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-28T18:25:03+00:00" source="c878864b071d0e897f7d1bbfdaeaeef7" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
