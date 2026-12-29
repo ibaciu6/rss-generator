@@ -425,8 +425,8 @@ EPISODE = (
 
 @requires_chromium
 class TestEpisodeStepper:
-    """A TV episode has neighbours, so the control deck carries
-    Previous/Next beside the metadata links (a fixed bottom bar on phones).
+    """A TV episode has neighbours, so the top bar carries
+    Previous/Next beside Setup, on the same line.
     A step is a plain navigation of
     the player's own URL: it changes only the season/episode pair and keeps
     every parameter that still names the same title. A movie, or a series page
@@ -442,19 +442,56 @@ class TestEpisodeStepper:
             "Next episode \u203a",
         ]
 
-    def test_the_stepper_is_promoted_into_the_deck(self, page):
+    def test_the_stepper_sits_in_the_topbar_beside_setup(self, page):
         """Episode stepping is a playback control, not part of the manual
-        lookup: it sits in the deck under the stage, names the current
-        episode between the buttons, and the lookup stays collapsed."""
+        lookup: it sits in the top bar on the same line as Setup, names the
+        current episode between the buttons, and the lookup stays
+        collapsed."""
         _open(page, EPISODE)
 
-        assert page.locator(".deck #episodeNav").count() == 1
+        assert page.locator(".topactions #episodeNav").count() == 1
+        assert page.locator(".deck #episodeNav").count() == 0
         assert page.locator("#manual #episodeNav").count() == 0
         assert page.inner_text("#episodeNow") == "S1 · E8"
         stage = page.locator(".stage").bounding_box()
         nav = page.locator("#episodeNav").bounding_box()
-        assert nav["y"] > stage["y"] + stage["height"] - 1
+        setup = page.locator("#setupToggle").bounding_box()
+        assert nav["y"] + nav["height"] <= stage["y"] + 1
+        # Same line as Setup: vertical ranges overlap, nav left of it.
+        assert nav["y"] < setup["y"] + setup["height"]
+        assert setup["y"] < nav["y"] + nav["height"]
+        assert nav["x"] + nav["width"] <= setup["x"] + 1
         assert not page.evaluate("document.getElementById('lookup').open")
+
+    def test_a_late_frame_load_retracts_the_error_overlay(self, page):
+        """An embed can be playing while its document is still loading
+        past the 15s timeout (VidFast on Next episode): the timeout
+        error must come down when the load event finally fires, hint
+        included, instead of sitting over the video."""
+        _open(page, EPISODE)
+        # Settle the frame first: the aborted embed's own load event can
+        # arrive late on a slow runner and would retract the error this
+        # test is about to stage, racing the assertion below.
+        page.evaluate(
+            "() => new Promise(resolve => {"
+            " const f = document.getElementById('player');"
+            " f.addEventListener('load', resolve, { once: true });"
+            " setTimeout(resolve, 2000); f.src = 'about:blank'; })"
+        )
+        page.evaluate(
+            "() => { const e = document.getElementById('error');"
+            " e.querySelector('div').textContent ="
+            " 'VidFast did not load in the frame.';"
+            " document.getElementById('errorHint').hidden = false;"
+            " e.style.display = 'block'; }"
+        )
+        assert page.is_visible("#error")
+        page.evaluate(
+            "document.getElementById('player')"
+            ".dispatchEvent(new Event('load'))"
+        )
+        assert not page.is_visible("#error")
+        assert page.evaluate("document.getElementById('errorHint').hidden")
 
     def test_next_steps_one_episode_forward(self, page):
         _open(page, EPISODE)
@@ -1625,15 +1662,20 @@ class TestPlayerRedesign:
         )
         assert "\\2713" in check or "✓" in check
 
-    def test_the_episode_nav_is_a_bottom_bar_on_phones(self, page):
+    def test_the_episode_nav_stays_in_the_topbar_on_phones(self, page):
         page.set_viewport_size({"width": 390, "height": 844})
         _open(page, EPISODE)
         nav = page.locator("#episodeNav").bounding_box()
+        setup = page.locator("#setupToggle").bounding_box()
         assert page.eval_on_selector(
             "#episodeNav", "e => getComputedStyle(e).position"
-        ) == "fixed"
-        assert nav["y"] + nav["height"] >= 844 - 2
+        ) != "fixed"
+        assert nav["y"] < 120
+        assert nav["y"] < setup["y"] + setup["height"]
+        assert setup["y"] < nav["y"] + nav["height"]
+        assert page.is_visible("#prevEpisode")
         assert page.is_visible("#nextEpisode")
+        assert page.is_visible("#setupToggle")
 
         page.set_viewport_size({"width": 1280, "height": 800})
         assert page.eval_on_selector(
@@ -1655,9 +1697,8 @@ class TestPlayerRedesign:
         # The theme picker is inside the closed Setup panel, so a D-pad
         # walk does not land on it until Setup is opened.
         assert "themeSelect" not in order
-        keys = ["setupToggle", "nextServer",
-                "openInNewWindow", "prevEpisode", "nextEpisode",
-                "player"]
+        keys = ["prevEpisode", "nextEpisode", "setupToggle",
+                "nextServer", "openInNewWindow", "player"]
         positions = [order.index(k) for k in keys]
         assert positions == sorted(positions), order
         # Server chips precede try-next; lookup summary follows the frame.

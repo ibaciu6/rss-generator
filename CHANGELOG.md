@@ -1,3 +1,16 @@
+# [2026-12-29] - Player episode nav and false error overlay
+
+- **Previous/Next episode moved to the top bar**, on the same line as
+  Setup (short labels on phones; no more fixed bottom bar covering
+  the deck).
+- **False "did not load" overlay fixed.** An embed can be playing
+  while its document is still loading past the 15s timeout (VidFast
+  after Next episode), and the timeout error — plus the
+  "?tmdb=ID" parameter hint — stayed over the video. The load
+  handler is now attached before `src` is set and retracts the
+  error whenever the frame load fires; the hint only shows for
+  parameter errors, not load timeouts.
+
 # [2026-12-28] - PreDB exact TV sections
 
 - **PreDB episodes unfreeze: exact section names.** Live probing

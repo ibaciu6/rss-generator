@@ -100,6 +100,16 @@ class TestPlayerRegistrySingleSource:
         assert "did not load in the frame" in page
         assert "15000" in page
 
+    def test_load_handler_is_attached_before_src(self):
+        # The handler must be in place before the frame is pointed at the
+        # embed, and a late load must retract the timeout error (the
+        # embed can be playing while its document still loads).
+        page = (ROOT / "player" / "index.html").read_text(encoding="utf-8")
+        load_url = page[page.index("function loadUrl"):]
+        assert load_url.index("player.onload") < load_url.index("player.src = url")
+        onload = load_url[load_url.index("player.onload"):load_url.index("player.src = url")]
+        assert "error.style.display = 'none'" in onload
+
 
 class TestFeedBurnerOrigin:
     def test_origin_first_feedburner_fallback(self):
