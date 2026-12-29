@@ -151,9 +151,10 @@
             min-height: 100dvh;
         }
         /* Title first: the top bar names what is playing (H1 + meta), with
-           Setup as the quiet action on the right (theme picker inside it). The
-           video is the hero below it; every control lives in the deck
-           under the stage, and the manual lookup collapses away. */
+           episode stepping and Setup as the actions on the right (theme
+           picker inside Setup). The video is the hero below it; the server
+           controls live in the deck under the stage, and the manual lookup
+           collapses away. */
         .topbar {
             background: var(--panel-bg);
             border-bottom: 1px solid var(--control-border);
@@ -184,7 +185,7 @@
             text-overflow: ellipsis;
         }
         .info { font-size: 13px; color: var(--muted); margin-top: 2px; }
-        .topactions { display: flex; gap: 8px; align-items: center; }
+        .topactions { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; }
         main {
             max-width: 1280px;
             margin: 0 auto;
@@ -262,6 +263,8 @@
             padding: 0 20px;
             max-width: 560px;
         }
+        .error-hint { margin-top: 8px; font-size: 12px; }
+        .error-hint[hidden] { display: none; }
         .deck {
             margin-top: 16px;
             background: var(--control-bg);
@@ -351,7 +354,8 @@
             font: inherit;
             font-size: 14px;
         }
-        .episode-nav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .episode-nav { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; }
+        .topactions .episode-nav .server-btn { padding: 0 14px; }
         /* `display: flex` above would otherwise win over [hidden]. */
         .episode-nav[hidden] { display: none; }
         .ep-now { font-size: 16px; font-weight: 600; padding: 0 4px; white-space: nowrap; }
@@ -546,15 +550,14 @@
             * { transition: none !important; }
         }
         /* Phones: the stage leads, chips fill their rows, and episode
-           stepping becomes a bottom bar under the thumb -- the same nav
-           element, fixed, so there is one stepper with one state. */
+           stepping stays in the top bar beside Setup with short labels,
+           so Previous/Next never cover the video or the deck. */
         @media (max-width: 640px) {
             .topbar { padding: 8px 12px; gap: 8px; }
             h1 { font-size: 17px; white-space: normal; }
             .info { font-size: 12px; }
             .back span { display: none; }
             main { padding: 12px 12px 28px; }
-            body.has-episode-nav main { padding-bottom: 104px; }
             .stage { border-radius: 10px; }
             .deck { padding: 14px; }
             .server-buttons { flex-basis: 100%; }
@@ -567,21 +570,11 @@
             .manual input[name="pageurl"] { width: auto; }
             .manual-page-fields { flex-basis: 100%; }
             .manual-page-fields label { flex: 1 1 100%; }
-            .deck .episode-nav {
-                position: fixed;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                z-index: 20;
-                background: var(--panel-bg);
-                border-top: 1px solid var(--control-border);
-                padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-                flex-wrap: nowrap;
-            }
-            .deck .episode-nav .server-btn {
-                flex: 1; min-height: 52px; padding: 0 8px; font-size: 14px;
-            }
-            .deck .episode-nav .ep-now { text-align: center; }
+            .topactions { gap: 6px; }
+            .topactions .episode-nav { gap: 6px; }
+            .topactions .episode-nav .server-btn,
+            #setupToggle { padding: 0 10px; font-size: 14px; }
+            .episode-nav .ep-word, .episode-nav .ep-now { display: none; }
         }
     </style>
 </head>
@@ -593,6 +586,11 @@
             <p class="info" id="info" role="status" aria-live="polite"></p>
         </div>
         <div class="topactions">
+            <nav class="episode-nav" id="episodeNav" aria-label="Episode navigation" hidden>
+                <button type="button" class="server-btn" id="prevEpisode">&#8249; Previous <span class="ep-word">episode</span></button>
+                <span class="ep-now" id="episodeNow"></span>
+                <button type="button" class="server-btn" id="nextEpisode">Next <span class="ep-word">episode</span> &#8250;</button>
+            </nav>
             <div class="setup-box">
                 <button type="button" class="server-btn" id="setupToggle" aria-expanded="false" aria-controls="setupPanel" title="Show setup options">Setup</button>
                 <div class="setup-panel" id="setupPanel" hidden>
@@ -614,8 +612,8 @@
     </header>
     <main>
         <!-- DOM order is deck, stage, lookup; flex order paints stage,
-             deck, lookup. A D-pad/tab walk therefore reaches servers,
-             try-next, open-in-new-window and episode nav before entering
+             deck, lookup. A D-pad/tab walk therefore reaches episode nav,
+             Setup, servers, try-next and open-in-new-window before entering
              the embed iframe (which can hold focus), with the lookup
              summary as a landing spot after it. -->
         <section class="deck" aria-label="Playback controls">
@@ -628,11 +626,6 @@
                 </div>
             </div>
             <div class="deck-row">
-                <nav class="episode-nav" id="episodeNav" aria-label="Episode navigation" hidden>
-                    <button type="button" class="server-btn" id="prevEpisode">&#8249; Previous episode</button>
-                    <span class="ep-now" id="episodeNow"></span>
-                    <button type="button" class="server-btn" id="nextEpisode">Next episode &#8250;</button>
-                </nav>
                 <div class="external-links" id="externalLinks" role="group" aria-label="Title information links"></div>
             </div>
             <p class="player-status" id="playerStatus" role="status" aria-live="polite"></p>
@@ -652,7 +645,7 @@
             <div class="loading" id="loading" role="status" aria-live="polite">Loading...</div>
             <div class="error" id="error" role="alert">
                 <div>No player servers available or missing parameters.</div>
-                <div style="margin-top: 8px; font-size: 12px;">Add ?tmdb=ID or ?imdb=tt... and &amp;type=movie|tv</div>
+                <div class="error-hint" id="errorHint">Add ?tmdb=ID or ?imdb=tt... and &amp;type=movie|tv</div>
             </div>
             <a class="open-fallback" id="openFallback" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open the framed page in a new tab">Open in new tab</a>
         </section>
@@ -1206,6 +1199,7 @@
             const player = document.getElementById('player');
             const loading = document.getElementById('loading');
             const error = document.getElementById('error');
+            const errorHint = document.getElementById('errorHint');
             const info = document.getElementById('info');
             const externalLinks = document.getElementById('externalLinks');
 
@@ -1269,6 +1263,7 @@
                 player.style.display = 'none';
                 error.querySelector('div').textContent =
                     'No embed server can play these parameters.';
+                if (errorHint) errorHint.hidden = false;
                 error.style.display = 'block';
                 info.textContent = 'Try a different id, or clear the servers parameter.';
                 return;
@@ -1314,6 +1309,7 @@
                 }
                 loading.style.display = 'block';
                 error.style.display = 'none';
+                if (errorHint) errorHint.hidden = true;
                 if (loadTimer) clearTimeout(loadTimer);
                 // TMDb cannot be framed (cross-site iframe requests are blocked), so
                 // the manual TMDb URL row is only useful in browse/manual mode.
@@ -1333,13 +1329,20 @@
                 } else {
                     fallback.style.display = 'none';
                 }
-                player.src = url;
                 let loaded = false;
+                // Handler first, then src. The load event can also arrive
+                // late -- an embed may already be playing while its
+                // document is still loading past the timeout below -- so a
+                // load retracts the error overlay whenever it fires, not
+                // only the spinner.
                 player.onload = () => {
                     loaded = true;
                     if (loadTimer) clearTimeout(loadTimer);
                     loading.style.display = 'none';
+                    error.style.display = 'none';
+                    if (errorHint) errorHint.hidden = true;
                 };
+                player.src = url;
                 // A framed page that refuses framing or hangs is
                 // indistinguishable from a blank one, and onload may
                 // never fire: after 15s say so and offer the same URL
@@ -1350,6 +1353,7 @@
                     error.querySelector('div').textContent =
                         (label || 'The embed') + ' did not load in the frame. ' +
                         'Try another server, or open it in a new tab.';
+                    if (errorHint) errorHint.hidden = true;
                     error.style.display = 'block';
                     fallback.href = url;
                     fallback.style.display = 'block';
@@ -1361,8 +1365,9 @@
                 const url = buildUrl(serverId, params);
                 if (!url) {
                     loading.style.display = 'none';
-                    error.style.display = 'block';
                     error.querySelector('div').textContent = `Cannot build URL for ${PLAYER_SERVERS[serverId].label} with given parameters.`;
+                    if (errorHint) errorHint.hidden = false;
+                    error.style.display = 'block';
                     return;
                 }
                 loadUrl(url, PLAYER_SERVERS[serverId].is_external, PLAYER_SERVERS[serverId].label);
@@ -1736,7 +1741,6 @@
             if (!nav || !previousButton || !nextButton) return;
             if (!isTvType(params.type) || !params.season || !params.episode) return;
             nav.hidden = false;
-            document.body.classList.add('has-episode-nav');
             const now = document.getElementById('episodeNow');
             if (now) now.textContent = `S${params.season} \u00b7 E${params.episode}`;
 
