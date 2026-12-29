@@ -8,34 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 19:09:41 +0000</lastBuildDate>
-    <pubDate>Mon, 28 Dec 2026 19:09:41 +0000</pubDate>
+    <lastBuildDate>Tue, 29 Dec 2026 02:33:40 +0000</lastBuildDate>
+    <pubDate>Tue, 29 Dec 2026 02:33:40 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Orlando Health Confirms Artex AI Cyberattack Behind Hospital IT Outage</title>
-      <link>https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html</link>
-      <description>Orlando Health confirms an Artex AI attack forced hospitals to use paper records as it works to restore systems and contain the breach. Orlando Health has confirmed what it had only hinted at for a week: the IT outage that sent its hospitals back to paper charts was caused by Artex, the AI-driven hacking tool that’s…</description>
-      <content:encoded>
-&lt;h2&gt;Orlando Health confirms an Artex AI attack forced hospitals to use paper records as it works to restore systems and contain the breach.&lt;/h2&gt;
-&lt;p&gt;Orlando Health has confirmed what it had only hinted at for a week: the IT outage that sent its hospitals back to paper charts was caused by &lt;a data-id="203188" data-type="post" href="https://securityaffairs.com/203188/ai/artex-how-cybercriminals-use-ai-agents-to-scale-their-attacks.html"&gt;Artex&lt;/a&gt;, the AI-driven hacking tool that’s been chewing through organizations worldwide since the summer. The Florida health system didn’t stumble into this disclosure. It built a whole landing page to manage it.&lt;/p&gt;
-&lt;p&gt;On the evening of December 20, the organization deliberately shut down some IT systems to protect patients, staff and the organization.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“Orlando Health made the purposeful and proactive decision to take offline select information technology systems out of an abundance of caution to protect our patients, team members and organization following a recent cyberattack.” reads the &lt;a href="https://www.orlandohealth.com/updates"&gt;company’s notice&lt;/a&gt;. “We are working with industry experts to restore affected systems and are making progress. And because this is becoming increasingly common, we also are sharing learnings with other healthcare systems.”&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;Orlando Health later explained what it was dealing with. The organization was fighting a cyberattack involving Artex, an AI-powered hacking tool used in attacks around the world. Naming the tool in its FAQ is a small but welcome sign of transparency. Many organizations share far less information in the first days after an attack.&lt;/p&gt;
-&lt;p&gt;The attack disrupted daily hospital operations. Emergency rooms across Florida remained open, but staff had to use pen and paper instead of digital systems. Patients needing imaging tests had to bring printed orders or ask their doctors to provide them by phone. The state also approved special watermarked paper for prescriptions. Epic, the electronic health record provider, sent 400 Chromebooks to help staff keep working while the systems were offline.&lt;/p&gt;
-&lt;p&gt;Money and routine operations got their own carve-out in the updates. &lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“Payroll will be processed as scheduled and team members can expect their pay on the regularly scheduled pay date. A note for timekeepers and managers: All punches must be recorded by the time clock during downtime into YourTime and timesheets delivered to payroll by Tuesday, December 29, at 5:00pm EST. In order to accomplish this, you will need to reset your UKG password.” continues the notice. “On Saturday, December 26 and Sunday, December 27, virtual password reset sessions will be held from 8am to 8pm EST. To join a session or if you need assistance, please contact your site HR representative.”&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt; Cafeteria card readers came back online around the same time, with transactions from earlier in the week finally settling against customers’ banks.&lt;/p&gt;
-&lt;p&gt;None of this happened in a vacuum. Artex is an open-source penetration-testing framework released in July that uses AI agents to find vulnerabilities, escalate privileges and pull data with barely any human steering it. The FBI flagged it twice this year, once warning that multiple threat actors were running it against government, healthcare, tech, defense and financial targets, and again urging organizations to automate their incident response just to keep pace with how fast these attacks move.&lt;/p&gt;
-&lt;p&gt;Orlando Health is not the only organization affected by Artex. The &lt;a href="https://securityaffairs.com/203483/hacking/european-commission-cyberattack-artex-ai-tool-suspected-in-prolonged-disruption.html"&gt;European Commission&lt;/a&gt; and &lt;a href="https://securityaffairs.com/206378/data-breach/singapore-healthcare-breach-attackers-accessed-data-of-1-1-million-people.html"&gt;Singapore Healthcare&lt;/a&gt; have also linked cyberattacks to the tool. &lt;/p&gt;
-&lt;p&gt;&lt;em&gt;“Based on our investigation to date, we believe the incident is contained. We are now working with our consultants to obtain an attestation of a clean bill of health.” the notice concludes. “This will enable us to begin restoration planning with our third-party application vendors, including Epic.”&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;That attestation is the gate before vendors like Epic can even start restoration planning, so “contained” and “back to normal” are still two different dates on the calendar.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html</guid>
-      <category>cyber</category>
-      <category>Artificial Intelligence</category>
-      <category>Breaking News</category>
-      <category>Cyber Crime</category>
-      <pubDate>Sun, 27 Dec 2026 08:21:10 +0000</pubDate>
-    <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2026/12/image-52.png" /><media:content url="https://securityaffairs.com/wp-content/uploads/2026/12/image-52.png" medium="image" type="image/png" /></item>
     <item>
       <title>Security Affairs newsletter Round 610 by Pierluigi Paganini – INTERNATIONAL EDITION</title>
       <link>https://securityaffairs.com/206578/breaking-news/security-affairs-newsletter-round-610-by-pierluigi-paganini-international-edition-2.html</link>
@@ -426,5 +401,43 @@
       <category>Intelligence</category>
       <pubDate>Mon, 28 Dec 2026 15:07:53 +0000</pubDate>
     <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2026/12/image-57.png" /><media:content url="https://securityaffairs.com/wp-content/uploads/2026/12/image-57.png" medium="image" type="image/png" /></item>
+    <item>
+      <title>Claude Desktop Secretly Collected 136 Device Data Fields, Researchers Find</title>
+      <link>https://securityaffairs.com/206760/ai/claude-desktop-secretly-collected-136-device-data-fields-researchers-find.html</link>
+      <description>Anthropic removed a hidden Claude Desktop scanner that collected 136 device data fields after researchers exposed the undisclosed feature. Anthropic included a hidden scanner in Claude Desktop, and outside researchers had to examine the app’s code to discover how much information it collected.</description>
+      <content:encoded>
+&lt;h2&gt;Anthropic removed a hidden Claude Desktop scanner that collected 136 device data fields after researchers exposed the undisclosed feature.&lt;/h2&gt;
+&lt;p&gt;Anthropic included a hidden scanner in Claude Desktop, and outside researchers had to examine the app’s code to discover how much information it collected. The company has now removed the feature from its latest releases, but only after researchers exposed it.&lt;/p&gt;
+&lt;p&gt;The component, called Umber Finch, was hidden inside an encrypted file bundled with the app. A Chinese developer known as Wild Variable examined version 20.3155.1 and found that the scanner ran 153 system checks, collecting information across 136 data fields. &lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“The new native addon was successfully loaded into the offline harness and ran successfully: the inner layer actually executed 153 native queries, ultimately generating a JSON report with 136 fields.” reads the &lt;a href="https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md"&gt;report&lt;/a&gt; published by the researcher. “This report describes the offline testing process ( node.exesome inputs are placeholders) and is not equivalent to the actual content reported by Claude at the time.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;This included device identifiers, security chip keys, antivirus status, IP addresses, open network ports, changes to the hosts file, usernames, group memberships, disk encryption and Secure Boot status, and signs that the device was running inside a virtual machine. It also collected counts of keyboard and mouse activity, although researchers found no evidence that it recorded actual keystrokes.&lt;/p&gt;
+&lt;p&gt;The LiteLoaderCC project, which builds an unofficial plugin tool for Claude Desktop, published the technical report that got this noticed in the first place. Anthropic’s server would send a key that unlocked the bundled program and a list of what to check, and the client then sent collected data back as an encrypted payload. In one captured exchange on December 25, the server asked for just 26 of the possible fields, not the full 136.&lt;/p&gt;
+&lt;p&gt;Addy Osmani, who works on Claude Code at Anthropic, confirmed what was happening once outside developers had already published their findings. &lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“This was a test on some Claude Desktop accounts to help us catch account farms and people who resell access to Claude, which is against our policy.”  said Osmani.&lt;/em&gt;&lt;/p&gt;
+&lt;figure&gt;&lt;div&gt;
+&lt;div&gt;&lt;blockquote data-dnt="true" data-width="500"&gt;&lt;p dir="ltr" lang="en"&gt;This was a test on some Claude Desktop accounts to help us catch account farms and people who resell access to Claude, which is against our policy. &lt;br/&gt;&lt;br/&gt;It didn’t read your chats and we’ve turned off the test. We’ll share more about how it works if we decide to make this part of our…&lt;/p&gt;— Addy Osmani (@addyosmani) &lt;a href="https://x.com/addyosmani/status/2137276318526148657?ref_src=twsrc%5Etfw"&gt;December 27, 2026&lt;/a&gt;&lt;/blockquote&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;He added that the test didn’t read chats, and that Anthropic would share more if it decided to fold the check into its permanent abuse defenses.&lt;/p&gt;
+&lt;p&gt;That didn’t land well. Osmani followed up with a second post putting some distance between himself and the decision. &lt;/p&gt;
+&lt;p&gt;&lt;em&gt;“I was not involved in the set of changes here being made, but did push for them to be turned off as soon as I learned about them today. I’ve asked that we hold a higher bar in the future.” he added.&lt;/em&gt;&lt;/p&gt;
+&lt;figure&gt;&lt;div&gt;
+&lt;div&gt;&lt;blockquote data-dnt="true" data-width="500"&gt;&lt;p dir="ltr" lang="en"&gt;I was not involved in the set of changes here being made, but did push for them to be turned off as soon as I learned about them today. I've asked that we hold a higher bar in the future. Genuinely care about developers having a good experience with us.&lt;/p&gt;— Addy Osmani (@addyosmani) &lt;a href="https://x.com/addyosmani/status/2137377593381032216?ref_src=twsrc%5Etfw"&gt;December 28, 2026&lt;/a&gt;&lt;/blockquote&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;Tech site Sulat checked Anthropic’s official downloads and traced the file back to a Linux release from December 15. By Monday, two new versions, 20.3155.2 and 19.39161.8, shipped without it, though the December 24 release, 20.3155.1, still carried it, meaning anyone who hadn’t updated could still have it running. LiteLoaderCC later confirmed the Mac and Windows builds of 20.3155.2 were clean too, though it has no way of knowing whether Anthropic replaced the check with something else.&lt;/p&gt;
+&lt;p&gt;Anthropic &lt;a href="https://news.sulat.com/2026/12/28/claude-desktop-device-check/"&gt;appears to have removed&lt;/a&gt; the Umber Finch file from its latest Claude Desktop releases. However, version 20.3155.1 still contains it, potentially affecting users who have not updated. The file was reportedly designed to identify fake or stolen Claude accounts. It remains unclear whether Anthropic has replaced it with another verification mechanism.&lt;/p&gt;
+&lt;p&gt;A code comment inside the app itself was blunter about the purpose. “It helps tell fake and stolen Claude accounts from real ones,” the note said, which is a reasonable goal explained in a way nobody got to see until someone went digging.&lt;/p&gt;
+&lt;p&gt;Security researcher Nadim Kobeissi, who directs Symbolic Software and had reviewed Claude’s cryptography notes just the week before, didn’t bother with diplomacy. He called the mechanism spyware and told people to uninstall the app outright. LiteLoaderCC, whose report started the whole row, took a calmer tone, saying its findings were “not a panic piece.”&lt;/p&gt;
+&lt;figure&gt;&lt;div&gt;
+&lt;div&gt;&lt;blockquote data-dnt="true" data-width="500"&gt;&lt;p dir="ltr" lang="en"&gt;Claude is malware. Uninstall it now and switch to alternatives.&lt;br/&gt;&lt;br/&gt;What started with Claude secretly undermining work that it deemed counter to its moral framework (see the protein analysis study) has progressed to Anthropic employees now admitting to shipping actual spyware. &lt;a href="https://t.co/ZbbtD7fOVv"&gt;pic.twitter.com/ZbbtD7fOVv&lt;/a&gt;&lt;/p&gt;— Nadim Kobeissi (@kaepora) &lt;a href="https://x.com/kaepora/status/2137397306257506549?ref_src=twsrc%5Etfw"&gt;December 28, 2026&lt;/a&gt;&lt;/blockquote&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;This isn’t the first time Anthropic has added hidden tracking features and removed them after they were discovered. In July, it removed hidden code from Claude Code that checked whether users were based in China. An engineer described it as an experiment to identify resellers and prevent model copying. Alibaba then banned Claude Code, while a Chinese government database flagged the tool as a possible security backdoor.&lt;/p&gt;
+&lt;p&gt;Anthropic has also left several important questions unanswered. Osmani did not say how many accounts were involved, what data was collected, how long it was stored, or whether any users were banned. Anthropic’s privacy policy says it collects device information, operating systems and identifiers to prevent fraud, but it does not mention antivirus software, keyboards or mice. &lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://securityaffairs.com/206760/ai/claude-desktop-secretly-collected-136-device-data-fields-researchers-find.html</guid>
+      <category>cyber</category>
+      <category>Artificial Intelligence</category>
+      <category>Breaking News</category>
+      <category>Hacking</category>
+      <pubDate>Mon, 28 Dec 2026 19:18:30 +0000</pubDate>
+    <dc:creator>Pierluigi Paganini</dc:creator><media:thumbnail url="https://securityaffairs.com/wp-content/uploads/2026/02/Anthropic-Claude-Code-Security.png" /><media:content url="https://securityaffairs.com/wp-content/uploads/2026/02/Anthropic-Claude-Code-Security.png" medium="image" type="image/png" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
