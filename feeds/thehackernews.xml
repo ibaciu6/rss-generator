@@ -8,338 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 11:12:09 +0000</lastBuildDate>
-    <pubDate>Tue, 29 Dec 2026 11:12:09 +0000</pubDate>
+    <lastBuildDate>Tue, 29 Dec 2026 18:02:33 +0000</lastBuildDate>
+    <pubDate>Tue, 29 Dec 2026 18:02:33 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers</title>
-      <link>https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html</link>
-      <description>PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks.</description>
-      <content:encoded>&lt;img alt="PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjz_wp6YBKMmPFAlc5eY-ARBE8WqhQZfFZbLPD79F-ICwpld3yoKvdQLNRiQViVNnacc-spyF9dgHw5S2iTuONAyDifHff5Svq6KYrcGpdov-dX3-HhafdHhg46LpVhwERN7eMPXHXqFVEBvC2mLuCUV0IwsAAyC8BvaoB0OYBK1AbE466nA032X4tlkb5O/s1700-nu-rw-lo-l85-e365/papercut-hacks.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks.&lt;/p&gt;
-&lt;p&gt;The software company &lt;a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"&gt;said&lt;/a&gt; it has received confidential briefings from security intelligence groups and Anthropic's security research lab about the attacks, adding that it is aware of "targeted exploitation" of internet-facing servers.&lt;/p&gt;
-&lt;p&gt;"We have developed fixes for the complex exploit chains found by both Anthropic's security research lab and external security experts," PaperCut said. "We continue to harden our systems by looking at attack paths, adjacencies and perimeters, working in conjunction with external security experts using AI assisted exploration."&lt;/p&gt;
-&lt;p&gt;According to PaperCut, Anthropic's security researchers detected suspicious activity and used its Claude AI model to identify potential exploits and reproduce them in a lab environment.&lt;/p&gt;
-&lt;p&gt;PaperCut said the attack chain involves multiple vulnerabilities, but has yet to disclose their CVE identifiers or technical details. The company has not identified the attackers or disclosed how many servers have been compromised.&lt;/p&gt;
-&lt;p&gt;To that end, fixes for these vulnerabilities are expected to be released in PaperCut NG/MF 26.0.8 and 25.0.15 on December 28, 2026, at 11 p.m. UTC. Customers running versions 26.0.7 and 25.0.14 will also need to upgrade. Until then, customers are being asked to take the following steps -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;Block public internet access to affected servers, including access through reverse proxies, until the fixes are applied.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Check for signs of compromise.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Prepare to upgrade as soon as the security updates become available.&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The indicators of compromise shared by PaperCut are below -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;Unknown administrators or user accounts&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Unexpected changes to administrator rights&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Log entries suggesting accounts were created and subsequently deleted&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Suspicious Scan actions, Site Servers, or configuration changes&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Unexpected plugins in [install dir]/server/lib-ext/&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Missing, truncated, or edited server.log files&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Unexplained service restarts&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Outbound network connections from the Application Server to unfamiliar addresses&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Alerts from endpoint protection or network monitoring tools involving the PaperCut Application Server&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;PaperCut also said the attacks were likely timed to take advantage of reduced staffing during the year-end holiday period, adding that attackers across the industry are using AI techniques to reverse engineer security patches.&lt;/p&gt;
-&lt;p&gt;"The industry is finding that within 24 to 48 hours automated bots are reverse engineering and weaponizing fixes," it said. "Ensuring customers are prepared is becoming increasingly important."&lt;/p&gt;
-&lt;p&gt;PaperCut noted that it's not "technically feasible" to backport the fixes to version 24 or earlier. It has advised users running those versions to upgrade to version 26 as soon as possible and then apply the new release once it's available.&lt;/p&gt;
-&lt;p&gt;Other products, including PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy, are not affected by the flaws.&lt;/p&gt;
-&lt;p&gt;PaperCut said this is the second significant AI-assisted attack targeting its software in recent months. In September 2026, GreyNoise &lt;a href="https://thehackernews.com/2026/09/papercut-attacker-uses-hundreds-of-ai.html"&gt;disclosed&lt;/a&gt; that a suspected Russian-speaking threat actor had used hundreds of AI agents to exploit CVE-2026-81578 and CVE-2026-82078 and compromise at least 440 PaperCut NG/MF instances across 48 countries in a campaign that began on August 31.&lt;/p&gt;
-&lt;p&gt;It remains unclear whether the two campaigns are linked.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html</guid>
-      <category>cyber</category>
-      <pubDate>Thu, 24 Dec 2026 21:32:30 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjz_wp6YBKMmPFAlc5eY-ARBE8WqhQZfFZbLPD79F-ICwpld3yoKvdQLNRiQViVNnacc-spyF9dgHw5S2iTuONAyDifHff5Svq6KYrcGpdov-dX3-HhafdHhg46LpVhwERN7eMPXHXqFVEBvC2mLuCUV0IwsAAyC8BvaoB0OYBK1AbE466nA032X4tlkb5O/s1700-nu-rw-lo-l85-e365/papercut-hacks.jpg" /><rssgen:body state="cached" fetched="2026-12-24T23:44:01+00:00" source="4e35f1aaefdfcec3763a1ee4361db631" /></item>
-    <item>
-      <title>Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian</title>
-      <link>https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html</link>
-      <description>Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges.</description>
-      <content:encoded>&lt;img alt="Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjVK0zyY9GSDqx0bid0-4NSPt2RghJwRvOMjOyKQDOVYkIV0TxUvc86dydg7N-4ajv0mY07FpYtom6bqPoMBZIJBHWmtka2HTD3Zryk8FkUkYhkI7qI4P_hzhqga-Dbe00-zRa8nRqo9w822VEDTu334nC9v29QrFyfen0s19VVGQ-L6iK-ZMqOPOD8VjBp/s1700-nu-rw-lo-l85-e365/linux-backdoor.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges.&lt;/p&gt;
-&lt;p&gt;The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein &lt;a href="https://www.openwall.com/lists/oss-security/2026/12/24/12"&gt;reported&lt;/a&gt; on the oss-security mailing list. &lt;a href="https://www.cloudns.net/blog/cron-vs-anacron-a-comprehensive-guide/"&gt;Anacron&lt;/a&gt; is a Linux time-based job scheduler that ensures recurring tasks are executed even if the system is powered off during the scheduled time.&lt;/p&gt;
-&lt;p&gt;"During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53," Schaezlein said.&lt;/p&gt;
-&lt;p&gt;"This backdoor allows an attacker to run a 4 KB payload matching a specific sha256 hash as root. The specific payload is unknown, but presumably is a stager that runs additional code."&lt;/p&gt;
-&lt;p&gt;The implant was &lt;a href="https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb"&gt;added in a commit&lt;/a&gt; on December 16, 2025, to &lt;a href="https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956"&gt;address&lt;/a&gt; an issue reported by the author of the commit nearly a month before. Specifically, the bug fix ostensibly adds support for checking the hashes of anacron files, but conceals a backdoor in the new code within "readtab.c."&lt;/p&gt;
-&lt;p&gt;"The backdoor adds code to read_tab that checks if a specific /tmp/anacron-XXXXXXX file exists and is exactly 4 KB," Schaezlein explained. "If this check passes, the backdoor loads a hidden hash from the error message in env_hash_line and calls the new parse_line function to Base64-decode the error into a SHA-256 hash."&lt;/p&gt;
-&lt;p&gt;The env_hash_line function then stores a backdoor job in sen_job_rec, which is later copied to first_job_rec in check_hash_env. A separate change in "main.c" hides this job when printing log messages.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;"In launch_job, the backdoor adds a new setup_mail function that calls a new message_id_header function that performs the actual hash checking," Schaezlein noted. "If the tmp file matches the hash embedded in the error message, a 'mailer command' is created using the contents of this tmp file as the command."&lt;/p&gt;
-&lt;p&gt;In the next stage, the attacker's payload is executed as root. The payload, whose exact functionality remains unknown, has the following SHA-256 hash -&lt;/p&gt;
-&lt;pre&gt;d7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d&lt;/pre&gt;
-&lt;p&gt;It's suspected to be a stager that allows the attacker to run arbitrary code as root, Google's security team said.&lt;/p&gt;
-&lt;p&gt;The incident has been assigned the CVE identifier &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-159651"&gt;CVE-2026-159651&lt;/a&gt; (CVSS score: 7.0), and the code change has been &lt;a href="https://salsa.debian.org/debian/anacron/-/commit/1a02eb9a1b1adfa23c789dfcfadab5324d498ad7"&gt;reverted&lt;/a&gt; with version 2.3-53.1. "While still not known what the specific payload would be, we have reverted the introduced code," Debian maintainer Salvatore Bonaccorso &lt;a href="https://seclists.org/oss-sec/2026/q4/1320"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;"anacron 2.3-46 through 2.3-53, including 2.3-50ubuntu1 in Ubuntu 26.10 (Stonking), has a local code-execution backdoor, exploitable by a user able to create /tmp content that matches a specific SHA-256 hash," reads the description of the flaw on CVE.org.&lt;/p&gt;
-&lt;p&gt;"This backdoored software executes by default, as root, in a current production non-LTS Linux desktop distribution. A mitigating factor is that exploitation generally requires local access, and the content that matches the specific hash may realistically only be known by the backdoor's author."&lt;/p&gt;
-&lt;p&gt;The discovery has its echoes in the &lt;a href="https://thehackernews.com/2025/08/researchers-spot-xz-utils-backdoor-in.html"&gt;XZ Utils backdoor incident&lt;/a&gt; in late March 2024, indicating how surreptitious changes introduced through trusted channels can become a vector for supply chain attacks.&lt;/p&gt;
-&lt;p&gt;"Nobody knows who's behind and whether/how was it used," security researcher Lukasz Olejnik &lt;a href="https://x.com/lukOlejnik/status/2136222678411301040"&gt;said&lt;/a&gt; in an X post. "To be fair, the backdoor is very well secured. Merry Christmas!"&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html</guid>
-      <category>cyber</category>
-      <pubDate>Fri, 25 Dec 2026 11:16:28 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjVK0zyY9GSDqx0bid0-4NSPt2RghJwRvOMjOyKQDOVYkIV0TxUvc86dydg7N-4ajv0mY07FpYtom6bqPoMBZIJBHWmtka2HTD3Zryk8FkUkYhkI7qI4P_hzhqga-Dbe00-zRa8nRqo9w822VEDTu334nC9v29QrFyfen0s19VVGQ-L6iK-ZMqOPOD8VjBp/s1700-nu-rw-lo-l85-e365/linux-backdoor.jpg" /><rssgen:body state="cached" fetched="2026-12-25T14:10:45+00:00" source="66d4df382e673bd55bc3fe9cdd7b37ca" /></item>
-    <item>
-      <title>Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL</title>
-      <link>https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html</link>
-      <description>A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.</description>
-      <content:encoded>&lt;img alt="Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhfFRJMEArKDHv7kZ3iJjTHpVjzZYXaPnKIAAdbAuwhzlyH33YxzSnwJgUtiRdk6TYrioTI1YUG7gFx7UL7xPxfIjNaqk35FRG6XFSE_56EICY8Btx43Jn1o0ww6JTeP7AudDQBJJ0t7vvxi02RKj2TC1wlmuCJHGN3_9bAThUbeQ82d1kXYnbtopQQuD0/s1700-nu-rw-lo-l85-e365/temurin17.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;A bot account belonging to &lt;b&gt;Eclipse Adoptium&lt;/b&gt; pointed the marketplace download link for a Linux build of &lt;b&gt;Eclipse Temurin 17&lt;/b&gt;, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.&lt;/p&gt;&lt;p&gt;The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI secrets had been printed into public GitHub logs.&lt;/p&gt;
-&lt;p&gt;Whether the marketplace ever served the altered listing is not established, and the researchers found no Temurin release file changed. The listing kept the official archive name and SHA-256 checksum, so a client that checks the checksum would reject whatever the outside host returned.&lt;/p&gt;
-&lt;p&gt;&lt;b&gt;Adoptium&lt;/b&gt;, the Eclipse Foundation project behind &lt;b&gt;Temurin&lt;/b&gt;, confirmed the security incident yesterday evening, said it has rotated all affected secrets, and took its download API offline while it verifies its build systems and Temurin releases. Downloads and CI workflows that rely on the API may fail in the meantime, and there is no restoration timeline.&lt;/p&gt;
-&lt;p&gt;Eclipse Temurin ran on 35% of the production Java services in Datadog's June sample, the largest share of any Java distribution it measured.&lt;/p&gt;
-&lt;p&gt;One commit message described the day's activity as an authorized penetration test, and no public confirmation has appeared.&lt;/p&gt;
-&lt;p&gt;The change went through the open marketplace-data repository, the official source of the listing data behind the project's marketplace API. The account, adoptium-bot, opened it as a &lt;a href="https://github.com/adoptium/marketplace-data/pull/336"&gt;pull request&lt;/a&gt; and merged it itself at 15:26:50 UTC, with no review and one of two checks passing.&lt;/p&gt;
-&lt;p&gt;The &lt;a href="https://github.com/adoptium/marketplace-data/commit/04da77a6724704f9558889340dc55a3bd1d74e36"&gt;commit diff&lt;/a&gt; swaps the download link for Temurin JDK 17.0.21.1+2 on Linux x64 from the official GitHub release address to an HTTP address on &lt;code&gt;93ymtz.dnslog[.]cn&lt;/code&gt;, and leaves the archive name and checksum unchanged. Both of the listing's signature files were replaced, and the same account reverted everything at 15:31:00 UTC.&lt;/p&gt;
-&lt;p&gt;"The forged marketplace signatures prove the signing key was obtained," StepSecurity, a CI security company, wrote in its &lt;a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin"&gt;technical analysis&lt;/a&gt;, after checking them with OpenSSL against the public key in the project's own validator workflow.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;That key signs marketplace listings, not Temurin releases, which carry a separate GPG signature. The researchers saw no release asset changes after December 8 in the latest builds they checked across six JDK versions.&lt;/p&gt;
-&lt;p&gt;The key had leaked hours earlier. Workflows pushed under the two bot accounts, eclipse-temurin-bot and adoptium-bot, turned CI secrets into lists of decimal numbers and printed them into public GitHub Actions logs, a form the platform's log masking does not recognize, SafeDep, the software supply chain security firm that reported the incident to the project, said in its &lt;a href="https://safedep.io/blog/adoptium-ci-secrets"&gt;incident report&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The targeted secrets included the marketplace signing key, Artifactory, Docker Hub and Jenkins credentials, Slack and Codecov tokens, and three bot account tokens. The firm says both accounts appear compromised and it does not know how they were taken over.&lt;/p&gt;
-&lt;table cellpadding="0" cellspacing="0" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;Source: Step Security&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;An &lt;a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html"&gt;attack on HashiCorp&lt;/a&gt; used two of its bot accounts to push secret-stealing workflows to 12 of its repositories on December 5, and HashiCorp restricted new releases afterward. Public Actions logs carried stolen secrets in the &lt;a href="https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html"&gt;Bex attack&lt;/a&gt; last week as well.&lt;/p&gt;
-&lt;p&gt;And the project itself opened a &lt;a href="https://adoptium.net/news/2026/12/require-signed-commits-community-discussion"&gt;community discussion&lt;/a&gt; on December 10 on whether its repositories should require signed commits.&lt;/p&gt;
-&lt;p&gt;StepSecurity counted 61 commits, reverts included, across 11 of the project's repositories between 12:49 and 16:03 UTC. Dozens of early Azure logins failed, until a workflow pushed straight to the production deploy branch of api.adoptium.net was accepted at 14:47 UTC.&lt;/p&gt;
-&lt;p&gt;That identity held Contributor rights across the project's whole Azure subscription and printed live access tokens into public logs, the researchers said. Reading secrets from two key vaults, one named for code signing, was denied, and so were commands in the Kubernetes cluster.&lt;/p&gt;
-&lt;p&gt;Fifteen direct pushes went to ci-jenkins-pipelines, the repository the project's Jenkins build system runs code from, trying to read Jenkins credentials and the files of the job that signs Temurin releases. Whether any of that code ran is unknown, because the researchers cannot see Jenkins logs.&lt;/p&gt;
-&lt;p&gt;The &lt;a href="https://github.com/adoptium/api.adoptium.net/commit/018ab4d1555a9d9d90bb39c0cd2af13fd9aeb57b"&gt;probe workflow&lt;/a&gt; pushed to the production branch carried the commit message "ci: add oidc az probe workflow (authorized pentest 862)". No confirmation of an authorized test has surfaced, and "Treat every targeted secret as exposed until Adoptium says otherwise," the researchers wrote hours before the project's statement.&lt;/p&gt;
-&lt;p&gt;SafeDep raised the alarm in a &lt;a href="https://github.com/adoptium/infrastructure/issues/4634"&gt;public issue&lt;/a&gt; at 14:40 UTC yesterday, 46 minutes before the listing changed, and filed a private advisory with the project. A maintainer, gdams, picked up the issue yesterday evening and wrote, "Looking into this now."&lt;/p&gt;
-&lt;p&gt;The confirmation came at 19:10 UTC, in a &lt;a href="https://x.com/adoptium/status/2136177602809225510"&gt;public statement&lt;/a&gt; posted to X: "We've rotated all affected secrets and taken the Adoptium API offline as a precaution while we investigate," the project said. Its news page and status page still carry no incident entry, and the bot accounts had reverted their own changes within the day.&lt;/p&gt;
-&lt;p&gt;The outage is already rippling outward: &lt;a href="https://github.com/trinodb/trino/commit/f7a76563a23a3445b46b785b5c9fc26dc61379dc"&gt;commit records&lt;/a&gt; show the Trino project disabling its Temurin 28-ea CI job because the API answers with HTTP 403.&lt;/p&gt;
-&lt;h3&gt;What to Check Now&lt;/h3&gt;
-&lt;p&gt;SafeDep's last check, at about 18:20 UTC yesterday, found the Temurin releases, the package repositories and the official Docker image unchanged. The project says all affected secrets are rotated; its integrity checks on builds and releases are still running, with no all-clear yet.&lt;/p&gt;
-&lt;p&gt;An installed JDK does not change when a listing changes, and the archive's checksum never did. What remains open: whether the marketplace served the altered listing at all, whether the day's activity was an authorized test, and when the API comes back with a verified all-clear.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html</guid>
-      <category>cyber</category>
-      <pubDate>Fri, 25 Dec 2026 11:39:38 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhfFRJMEArKDHv7kZ3iJjTHpVjzZYXaPnKIAAdbAuwhzlyH33YxzSnwJgUtiRdk6TYrioTI1YUG7gFx7UL7xPxfIjNaqk35FRG6XFSE_56EICY8Btx43Jn1o0ww6JTeP7AudDQBJJ0t7vvxi02RKj2TC1wlmuCJHGN3_9bAThUbeQ82d1kXYnbtopQQuD0/s1700-nu-rw-lo-l85-e365/temurin17.jpg" /><rssgen:body state="cached" fetched="2026-12-25T14:10:48+00:00" source="6b351d9916bb352a1a94a2df554e5574" /></item>
-    <item>
-      <title>iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap</title>
-      <link>https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html</link>
-      <description>A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1.</description>
-      <content:encoded>&lt;img alt="iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipJvg9ggeYUo1SSVDPKswXUZ1WUXkFghf4rViix2nxDVCGORDjIODzJeDMGQEXSrekAgRXq683Ty0iEfpZ1kC4gYpmFwu4zW8cLoD_5h7ZYx2MSjaCXRnAu3QU7NEZ1PeVFWinpe6DiBMA8jC7_93Iyzjk8vLns0kVOvjP-G4Erx-wabVujz7AWXKX72g/s1700-nu-rw-lo-l85-e365/iphone-drop.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm &lt;strong&gt;Calif &lt;/strong&gt;reported yesterday.&lt;/p&gt;
-&lt;p&gt;Apple fixed the flaw, tracked as &lt;strong&gt;CVE-2026-114015&lt;/strong&gt;, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception.&lt;/p&gt;
-&lt;p&gt;Research by the firm's&lt;strong&gt; Stefan Esser&lt;/strong&gt; found the flaw also broke the identity check in AirDrop's TLS handshake, removing the prompt that normally lets a recipient decline a file.&lt;/p&gt;
-&lt;p&gt;Impersonating an owner required proximity, an iPhone with AirDrop enabled, and two records tied to the owner's Apple Account: the account certificate and a signed validation record. The owner's private key was not needed, he said.&lt;/p&gt;
-&lt;p&gt;AirDrop treats the two cases differently. A transfer from a saved contact shows a prompt the recipient must tap to accept, while a file sent between devices signed in to the same Apple Account is accepted automatically, according to the company's own &lt;a href="https://support.apple.com/en-in/guide/iphone/-iphcd8b9f0af/ios" rel="noopener noreferrer" target="_blank"&gt;AirDrop documentation&lt;/a&gt;. A sender accepted as the owner gets that automatic path, and a contact's request still shows the normal prompt, the research found.&lt;/p&gt;
-&lt;p&gt;The needed records are not hard to get. A saved contact can collect a phone's certificate and validation record during AirDrop's discovery step, with nothing shown on screen, and material from any other device on the same account works too.&lt;/p&gt;
-&lt;p&gt;The bug itself lies in Apple's build of BoringSSL, an open-source TLS library. A certificate that failed to parse was silently dropped, and the next certificate in line was treated as the real one, so a broken leaf certificate followed by the owner's genuine records passed the check, according to the firm's &lt;a href="https://calif.io/research/airdrop" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt;. The fix listed in Monday's &lt;a href="https://support.apple.com/en-us/150281" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt; makes that parse failure fatal.&lt;/p&gt;
-&lt;p&gt;The upstream library is not affected. Its maintainers said in a &lt;a href="https://boringssl.googlesource.com/boringssl/+/refs/heads/main/docs/advisories/2026-12-21.md" rel="noopener noreferrer" target="_blank"&gt;BoringSSL advisory&lt;/a&gt; that the defect sits only in this build and that other software using the library needs no action.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;In the &lt;a href="https://github.com/advisories/GHSA-94qc-mq7w-44rx" rel="noopener noreferrer" target="_blank"&gt;GitHub advisory&lt;/a&gt; database, the flaw carries a CVSS score of 8.1. That rating covers the certificate issue itself, not any AirDrop attack built on it.&lt;/p&gt;
-&lt;p&gt;Calif demonstrated the attack on an iPhone 18 Pro running iOS 27.3 with AirDrop set to Contacts Only: a laptop posing as the owner sent a PDF, and the phone accepted and opened it. An iPhone 15 Pro on iOS 27.2.1 also accepted and opened the same-account file automatically.&lt;/p&gt;
-&lt;p&gt;Published unified log entries back the consent bypass: on iOS 27.3 the error Failed to extract certificate #0 is followed by Found same account match, an accepted transfer and an app opening the file. On a patched phone, the same error results in a fatal TLS alert, and the forged identity is rejected.&lt;/p&gt;
-&lt;p&gt;The firm says the opened PDF was only the first step, and that three further exploits, one in the PDF viewer, a sandbox escape and a kernel exploit, then took control of the test phone. It has withheld all three, the logs stop at the file opening, and the takeover has not been independently verified.&lt;/p&gt;
-&lt;p&gt;A video the firm posted on November 3 had already shown an iPhone 18 Pro with Lockdown Mode on being compromised through a PDF sent over AirDrop, with no details released at the time. The certificate flaw itself drew little attention on this front: it shipped in the same round of &lt;a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" rel="noopener noreferrer" target="_blank"&gt;December patches&lt;/a&gt; that made news for an exploited MobileBackup flaw, and its advisory said nothing about AirDrop.&lt;/p&gt;
-&lt;p&gt;Installing the update closes the impersonation route, but not every route. An iPhone's AirDrop private key is an RSA key readable by the sharingd process and not stored in the Secure Enclave, so an attacker who has already compromised one device on an Apple Account can copy it, according to the research.&lt;/p&gt;
-&lt;p&gt;That path does not rely on the certificate flaw, and the update does not close it, the report says. In the firm's test, stolen credentials got a PDF accepted and opened on a phone running iOS 27.3.1. A stolen validation record keeps working for 30 days, and no limit was found on requesting new ones.&lt;/p&gt;
-&lt;p&gt;Esser also says a separate bug, unrelated to TLS, lets a nearby stranger trigger the same no-tap delivery on iOS 27.3.1, and that the team is "reporting it to Apple and will write about it once it's fixed." No further details have been disclosed.&lt;/p&gt;
-&lt;p&gt;Lockdown Mode blocked automatic acceptance during testing and displayed a prompt, though the forged sender still appeared to be trusted.&lt;/p&gt;
-&lt;p&gt;Calif recommends updating every device signed in to the same Apple Account, not just the phone in hand, and switching AirDrop to Receiving Off on any device that cannot be updated. Receiving Off also helps where a private key has already been stolen. Unexpected AirDrop requests should be declined even when the sender's name looks familiar.&lt;/p&gt;
-&lt;p&gt;For hardware that cannot run iOS 27.3.1, the same certificate fix shipped on Monday in:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;iOS 18.7.13 and iPadOS 18.7.13, the &lt;a href="https://support.apple.com/en-us/150283" rel="noopener noreferrer" target="_blank"&gt;older-device updates&lt;/a&gt; for iPhone XS, iPhone XS Max, iPhone XR and iPad (7th generation)&lt;/li&gt;
-&lt;li&gt;iPadOS 26.7.5 and iPadOS 17.7.12 for earlier iPad models&lt;/li&gt;
-&lt;li&gt;macOS, Safari, tvOS, watchOS, visionOS, HomePod and HomeView updates, collected in the company's &lt;a href="https://support.apple.com/en-us/100100" rel="noopener noreferrer" target="_blank"&gt;release index&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The AirDrop tests covered iPhones. On the other platforms, the list shows where the certificate fix is available.&lt;/p&gt;
-&lt;p&gt;As of publication, no report of attacks using the technique had surfaced in public sources, no independent reproduction of the chain had been published, and no public response from the company to the AirDrop findings had appeared.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html</guid>
-      <category>cyber</category>
-      <pubDate>Fri, 25 Dec 2026 12:23:34 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipJvg9ggeYUo1SSVDPKswXUZ1WUXkFghf4rViix2nxDVCGORDjIODzJeDMGQEXSrekAgRXq683Ty0iEfpZ1kC4gYpmFwu4zW8cLoD_5h7ZYx2MSjaCXRnAu3QU7NEZ1PeVFWinpe6DiBMA8jC7_93Iyzjk8vLns0kVOvjP-G4Erx-wabVujz7AWXKX72g/s1700-nu-rw-lo-l85-e365/iphone-drop.jpg" /><rssgen:body state="cached" fetched="2026-12-25T14:10:51+00:00" source="d0cd9b2ceec14a750498097706fe1591" /></item>
-    <item>
-      <title>Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track</title>
-      <link>https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html</link>
-      <description>An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted.</description>
-      <content:encoded>&lt;img alt="Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgffQPfSQJTRJFaTYC76SEjUnAO5U5pSOooDAzcM9lVDpc4NR1dLnLFt1jUW1yGvCumPT0wN0tzyh40Er5X4C8Ps9NaaLbO8MxMZj80J_PXPs5bndpCa-KqiOCsuso7fHkUB92fsKfO8iTwAruXixPrZN9g9mMYbUvQTNDNnGOm4RnbVt74HfniVDAJUso/s1700-nu-rw-lo-l85-e365/wolfssl.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted.&lt;/p&gt;
-&lt;p&gt;The result, disclosed this week by security researcher &lt;strong&gt;Abhinav Agarwal&lt;/strong&gt;, is one of three ways he found to get past client certificate authentication in &lt;strong&gt;wolfSSL&lt;/strong&gt;, a TLS library that servers and embedded devices use in place of OpenSSL.&lt;/p&gt;
-&lt;p&gt;Client certificate authentication, often called mutual TLS or mTLS, requires a server to verify every connecting client against a list of trusted certificate issuers. In his tests, each of the three flaws allowed a client who should have failed that check to get through.&lt;/p&gt;
-&lt;p&gt;Two of the flaws were fixed in wolfSSL 5.9.4, dated September 25, and the third in 5.9.6 last week, according to his report. A review by The Hacker News of the project's release notes, changelog, and advisory index found no dedicated CVE identifier for any of the three, so a team that tracks wolfSSL fixes by CVE would not learn that client authentication was affected.&lt;/p&gt;
-&lt;p&gt;Agarwal described the three bypasses in a &lt;a href="https://seclists.org/oss-sec/2026/q4/1329" rel="noopener noreferrer" target="_blank"&gt;disclosure post&lt;/a&gt; to the oss-security mailing list, with results from nginx 1.28.1 built against wolfSSL and configured with ssl_verify_client on, the setting that requires and verifies a client certificate.&lt;/p&gt;
-&lt;p&gt;That verification is off by default, per the &lt;a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_verify_client" rel="noopener noreferrer" target="_blank"&gt;nginx documentation&lt;/a&gt;, and the project publishes &lt;a href="https://github.com/wolfSSL/wolfssl-nginx" rel="noopener noreferrer" target="_blank"&gt;integration patches&lt;/a&gt; to build nginx using the library instead of OpenSSL.&lt;/p&gt;
-&lt;p&gt;In the first case, a certificate authority sent by the client stayed trusted after a failed connection until the server's worker process was replaced, the post says. On wolfSSL 5.9.4, the server answered that client's next request with HTTP 200 and recorded the verification as a success. On 5.9.6, both requests returned 400.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;In the second, certificates from the server's own chain counted as trusted issuers for clients. In the test, a client certificate issued under that unintended trust was accepted on 5.9.2 and rejected on 5.9.4.&lt;/p&gt;
-&lt;p&gt;In the third, a session resumed under TLS 1.3 accepted a client's identity without proof that the client held the matching key. A request on 5.9.2 went through as another user, and on 5.9.4 the resumed handshake failed.&lt;/p&gt;
-&lt;p&gt;The results come from one tested integration.&lt;/p&gt;
-&lt;p&gt;No independent confirmation or reports of attacks had surfaced by publication, and the post says nothing about nginx built with OpenSSL.&lt;/p&gt;
-&lt;h3&gt;What Affected Teams Should Do&lt;/h3&gt;
-&lt;p&gt;The report gives these ranges, and the code changes behind the two 5.9.4 fixes appear in the &lt;a href="https://github.com/wolfSSL/wolfssl/releases/tag/v5.9.4-stable" rel="noopener noreferrer" target="_blank"&gt;5.9.4 release notes&lt;/a&gt; as certificate parsing and handshake fixes.&lt;/p&gt;
-&lt;table style="border-collapse: collapse;border: 1px solid rgb(204, 204, 204);width: 100%;"&gt;
-&lt;tbody&gt;
-&lt;tr style="background-color: #f2f2f2;"&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        Reported flaw
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        wolfSSL releases affected
-      &lt;/th&gt;
-&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
-        First fixed release
-      &lt;/th&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        A certificate authority sent by the client stayed trusted
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        4.2.0 to 5.9.4
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        5.9.6
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        The server's own chain certificates counted as trusted client issuers
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        3.11.0 to 5.9.2
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        5.9.4
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        A resumed TLS 1.3 session accepted an unproven client identity
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        5.2.0 to 5.9.2
-      &lt;/td&gt;
-&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
-        5.9.4
-      &lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;ol&gt;
-&lt;li&gt;Find the services where wolfSSL checks client certificates. Confirm the library, version, and build from deployment records or the supplier, because an nginx version on its own does not show exposure.&lt;/li&gt;
-&lt;li&gt;Move those services to &lt;a href="https://github.com/wolfSSL/wolfssl/releases/tag/v5.9.6-stable"&gt;wolfSSL 5.9.6&lt;/a&gt; or a build that contains all three changes. A stock 5.9.4 build still carries the trust flaw the report describes.&lt;/li&gt;
-&lt;li&gt;Rebuild applications and container images that link wolfSSL statically, then restart the services so that old worker processes exit.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Security fixes go to the current and the immediately prior stable release under the project's support policy. Older branches get fixes only under commercial support.&lt;/p&gt;
-&lt;p&gt;The project's code history explains the chain fix: a &lt;a href="https://github.com/wolfSSL/wolfssl/pull/11305"&gt;chain-handling change&lt;/a&gt; in 5.9.4 keeps the certificates a server presents as its own chain out of the trust store. The report ties the resumption bypass to a set of &lt;a href="https://github.com/wolfSSL/wolfssl/pull/11458"&gt;handshake fixes&lt;/a&gt; in the same release, which among other changes stopped connections that use a pre-shared key from accepting certificate messages.&lt;/p&gt;
-&lt;p&gt;The post points to a separate &lt;a href="https://github.com/wolfSSL/wolfssl/pull/11110"&gt;trust-store change&lt;/a&gt; for the trust flaw. It limits a certificate authority waived by an application's verify callback to that one certificate exchange, instead of adding it to the shared certificate manager. That change is not named in the 5.9.6 release notes or changelog, and its presence in the release rests on the researcher's before-and-after test.&lt;/p&gt;
-&lt;p&gt;wolfSSL, the company behind the library, decides CVE assignment itself. Its &lt;a href="https://github.com/wolfSSL/wolfssl/blob/master/SECURITY-POLICY.md"&gt;security policy&lt;/a&gt; says it files CVEs for defects with meaningful security impact on realistic deployments, and it treats a reporter's proposed severity as input rather than a final answer.&lt;/p&gt;
-&lt;p&gt;The 5.9.4 and 5.9.6 notes list 11 and 19 CVEs, and none describes these three behaviors. The nearest matches are different flaws.&lt;/p&gt;
-&lt;p&gt;CVE-2026-154342 and CVE-2026-154343 cover client authentication on resumed sessions and were fixed in 5.9.6 by one later change, while the resumption bypass in the post was fixed in 5.9.4. The first of the pair is rated Low on the vendor's &lt;a href="https://www.wolfssl.com/docs/security-vulnerabilities/"&gt;advisory index&lt;/a&gt;, and its &lt;a href="https://vulners.com/nvd/NVD:CVE-2026-154342"&gt;CVE record&lt;/a&gt; points at a different pull request. CVE-2026-93304, fixed in the same set of handshake changes, covers a TLS 1.2 client flaw.&lt;/p&gt;
-&lt;p&gt;The post also quotes the vendor's replies to other reports Agarwal filed. In one, the vendor wrote, "We do not retroactively issue CVEs once fixes are public." Those replies concern other tickets, and none of the records reviewed says what the vendor decided about these three.&lt;/p&gt;
-&lt;p&gt;He proposes a severity score of 9.1 out of 10 for each of the three, and no vendor rating for them appears in the records reviewed. The company's machine-readable advisories are organized one document per CVE, so a feed or scanner built on them has no entry that points at these behaviors.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html</guid>
-      <category>cyber</category>
-      <pubDate>Fri, 25 Dec 2026 14:45:38 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgffQPfSQJTRJFaTYC76SEjUnAO5U5pSOooDAzcM9lVDpc4NR1dLnLFt1jUW1yGvCumPT0wN0tzyh40Er5X4C8Ps9NaaLbO8MxMZj80J_PXPs5bndpCa-KqiOCsuso7fHkUB92fsKfO8iTwAruXixPrZN9g9mMYbUvQTNDNnGOm4RnbVt74HfniVDAJUso/s1700-nu-rw-lo-l85-e365/wolfssl.jpg" /><rssgen:body state="cached" fetched="2026-12-25T14:10:54+00:00" source="2642d455020b39bc3fe738c9c1049048" /></item>
-    <item>
-      <title>Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords</title>
-      <link>https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html</link>
-      <description>Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November 2026.</description>
-      <content:encoded>&lt;img alt="Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiGcwDxb6QWsP2-HgWeC8ocda224r38JJNJEy54e9qhWOEcyFyWUQlziY_JnwbSKFMhD-_SZmuhGf4pZRk_z1EGboeFdGptVLb4mbaH-NA-Tslp_jDSrKqy_G3W2N2kwqkWZ6avjdw5KRjMGyi4ZUFEmX2VMfDE1sMaiXizQB8gvQ0m35zgHAFHSntHugJw/s1700-nu-rw-lo-l85-e365/chrome-passwords.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Cybersecurity researchers have identified a new generation of a backdoor called &lt;strong&gt;BLINDINGCAN&lt;/strong&gt; that has been put to use by the North Korea-linked &lt;strong&gt;Lazarus Group&lt;/strong&gt; (aka Hidden Cobra), targeting a machine in Japan in November 2026.&lt;/p&gt;
-&lt;p&gt;"It keeps the command set and response formats of earlier builds, but its code is rewritten from scratch and now uses X25519 key agreement, ChaCha20 encryption, LZMA compression, libcurl for transport and indirect system calls," Gen Digital researcher Alexandru-Cristian Bardaș &lt;a href="https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in an analysis published this week.&lt;/p&gt;
-&lt;p&gt;BLINDINGCAN, also referred to as AIRDRY aka ZetaNile, is a &lt;a href="https://thehackernews.com/2022/09/north-korean-hackers-spreading.html" rel="noopener noreferrer" target="_blank"&gt;remote access trojan&lt;/a&gt; linked to Lazarus Group in connection with its &lt;a href="https://thehackernews.com/2025/10/north-korean-hackers-lure-defense.html" rel="noopener noreferrer" target="_blank"&gt;Operation Dream Job campaigns&lt;/a&gt; since at least early 2020. It was first &lt;a href="https://www.cisa.gov/news-events/analysis-reports/ar20-232a" rel="noopener noreferrer" target="_blank"&gt;publicly documented&lt;/a&gt; by the U.S. Cybersecurity and Infrastructure Security Agency (CISA) in August 2020.&lt;/p&gt;
-&lt;p&gt;Delivered via phishing emails through documents that masquerade as job offers and postings, the &lt;a href="https://blogs.jpcert.or.jp/en/2020/09/BLINDINGCAN.html" rel="noopener noreferrer" target="_blank"&gt;malware&lt;/a&gt; serves as a &lt;a href="https://www.sentinelone.com/blog/the-blindingcan-rat-and-malicious-north-korean-activity/" rel="noopener noreferrer" target="_blank"&gt;full-featured backdoor&lt;/a&gt; that &lt;a href="https://thehackernews.com/2021/10/latest-report-uncovers-supply-chain.html" rel="noopener noreferrer" target="_blank"&gt;contacts&lt;/a&gt; an external server to conduct system reconnaissance, file and process management, keylogging, clipboard and credential theft, and arbitrary code execution.&lt;/p&gt;
-&lt;p&gt;The exact initial access vector used in the intrusion is unknown. That mechanism is used to launch malicious code inside of "svchost.exe" as a persistent service. The component is a reduced version of the backdoor, whose main responsibility is to stay connected to the command-and-control (C2) server and load the full backdoor.&lt;/p&gt;
-&lt;p&gt;The service-hosted stager self-reports to the C2 server as a Loader, while the backdoor goes by the name Core. Communication with the C2 server occurs over HTTPS POST requests. The initial exchange involves the following steps -&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;ul&gt;
-&lt;li&gt;The stager sends a "0x51" command to the server and expects to receive "0x51" as response with no data.&lt;/li&gt;
-&lt;li&gt;It generates a X25519 private key and sends the computed public key with command 0x1A after encrypting it with a hard-coded ChaCha20 key ("CeOu21OF24qC1e0MpN2Y51i4t6Y10kfC").&lt;/li&gt;
-&lt;li&gt;The server responds with its own 32-byte public key.&lt;/li&gt;
-&lt;li&gt;Both sides compute the shared secret, which replaces the hard-coded key for the rest of the session.&lt;/li&gt;
-&lt;li&gt;The stager sends a report containing system metadata using command "0x19."&lt;/li&gt;
-&lt;li&gt;The stager sends a "0x5C" command with no data to request tasks.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;"If none of the configured C2 servers answer after ten attempts, the stager retries using the system proxy settings instead of a direct connection, and then waits for the configured retry interval," Gen said.&lt;/p&gt;
-&lt;p&gt;Besides 0x19, the malware supports three other commands -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;0x0F, to sleep for a given number of minutes&lt;/li&gt;
-&lt;li&gt;0x13, to exit&lt;/li&gt;
-&lt;li&gt;0x1C, to download a module and load it into memory&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The "0x1C" command is how BLINDINGCAN is delivered to the compromised host. A 64-bit DLL, it incorporates every feature built into the stager, but expands on its command set to support file management, process control, injection, persistence, execution of PE and DLL payloads, and plugin hosting.&lt;/p&gt;
-&lt;p&gt;The backdoor, unlike the stager, uses libcurl instead of WinINet for transport and Native API calls in place of "ntdll.dll" exports for process injection, token manipulation, handle operations, and sleeping.&lt;/p&gt;
-&lt;p&gt;For persistence, BLINDINGCAN creates a service in the privileged &lt;a href="https://www.tanium.com/blog/back-basics-detecting-malicious-windows-services-tanium" rel="noopener noreferrer" target="_blank"&gt;netsvcs group&lt;/a&gt;. Alternatively, when the backdoor is installed as a Local Security Authority (LSA) security package, its DLL is loaded by "lsass.exe" at the next boot, appending it to the "&lt;a href="https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection" rel="noopener noreferrer" target="_blank"&gt;HKLM\SYSTEM\CurrentControlSet\Control\Lsa&lt;/a&gt;," the Windows Registry key that stores configuration settings for LSA.&lt;/p&gt;
-&lt;p&gt;The latest version of the backdoor supports the same set of commands as its &lt;a href="https://thehackernews.com/2025/11/new-httptroy-backdoor-poses-as-vpn.html" rel="noopener noreferrer" target="_blank"&gt;October 2025 counterpart&lt;/a&gt;, while writing three DLL sideloading footholds to disk -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;%LOCALAPPDATA%\OpenAI\wkspbroker.exe and wininet.dll&lt;/li&gt;
-&lt;li&gt;%LOCALAPPDATA%\DnsCache\AppVShNotify.exe and sspicli.dll&lt;/li&gt;
-&lt;li&gt;%LOCALAPPDATA%\LINE\AppVShNotify.exe and sspicli.dll&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The "wininet.dll" and "sspicli.dll" loaders within the "OpenAI" and "DnsCache" folders have been found to contain the same code designed to decrypt and launch an unknown encrypted payload named "dotnet.dll" using the ChaCha20 algorithm. The "sspicli.dll" loader placed in the "LINE" folder decrypts its payload file with AES-256-CBC.&lt;/p&gt;
-&lt;p&gt;"The collected copy of this loader is truncated: its file ends before the end of the .rdata section, so the AES key, the payload file name, and the import names are missing," Gen explained.&lt;/p&gt;
-&lt;p&gt;"The import name entries those slots point to are also lost, but their spacing in the table still matches the name lengths of the expected functions, which together with the call arguments identifies them as CreateThread, GetModuleFileNameW, CreateFileW, GetFileSize, ReadFile, GetModuleHandleW, GetProcAddress, GetCurrentProcess, ReadProcessMemory, LoadLibraryA and Sleep."&lt;/p&gt;
-&lt;p&gt;The encrypted payload files themselves have not been recovered. However, a memory scan of the "DnsCache\AppVShNotify.exe" process has unearthed &lt;a href="https://github.com/xaitax/Chrome-App-Bound-Encryption-Decryption" rel="noopener noreferrer" target="_blank"&gt;ChromElevator&lt;/a&gt;, a publicly available data theft tool designed to recover sensitive information protected by App-Bound Encryption (&lt;a href="https://thehackernews.com/2024/08/google-chrome-adds-app-bound-encryption.html" rel="noopener noreferrer" target="_blank"&gt;ABE&lt;/a&gt;) from Chromium-based web browsers. It's unclear if the same tool is delivered via "OpenAI\wkspbroker.exe" and "LINE\AppVShNotify.exe."&lt;/p&gt;
-&lt;p&gt;BLINDINGCAN has also been observed dropping two additional payloads to disk -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;A keylogger and clipboard plugin to record keystrokes and clipboard content.&lt;/li&gt;
-&lt;li&gt;A DLL sideloading pair to launch Google Chrome and Microsoft Edge, and retrieve the "app_bound_encrypted_key" value used by the browsers to encrypt cookies and saved passwords with ABE. The recovered key is then Base64-decoded, allowing the operator to decrypt sensitive data outside the browser.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Further analysis of the artifacts has uncovered the "sspicli.dll" and "wininet.dll" loaders in "%LOCALAPPDATA%\Programs\Cache\" and "%LOCALAPPDATA%\VirtualStore\Cache\" on a second machine in Japan in mid-December 2026. Another proxy loader named "WTSAPI32.dll" has been identified, written in "%APPDATA%\ngroks\" on a machine in the Philippines on September 2, 2026, making it the "earliest sighting" of the toolset to date.&lt;/p&gt;
-&lt;p&gt;"The new BLINDINGCAN also shows how the group maintains its tools," Gen said. "The part the operators interact with, the commands and their output, stayed the same, while the cryptography, transport, configuration storage and evasion were replaced."&lt;/p&gt;
-&lt;p&gt;"The backdoor now runs its reconnaissance inside its own process, makes native API calls through indirect system calls, hosts plugins in memory and stores every file it writes under a name that resembles a legitimate Windows file."&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html</guid>
-      <category>cyber</category>
-      <pubDate>Fri, 25 Dec 2026 15:31:01 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiGcwDxb6QWsP2-HgWeC8ocda224r38JJNJEy54e9qhWOEcyFyWUQlziY_JnwbSKFMhD-_SZmuhGf4pZRk_z1EGboeFdGptVLb4mbaH-NA-Tslp_jDSrKqy_G3W2N2kwqkWZ6avjdw5KRjMGyi4ZUFEmX2VMfDE1sMaiXizQB8gvQ0m35zgHAFHSntHugJw/s1700-nu-rw-lo-l85-e365/chrome-passwords.jpg" /><rssgen:body state="cached" fetched="2026-12-25T14:10:56+00:00" source="b2d68f28afc3583b757e8fc444f1ed7c" /></item>
-    <item>
-      <title>Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version</title>
-      <link>https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</link>
-      <description>Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code.</description>
-      <content:encoded>&lt;img alt="Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4_uLFVbjp6P29XsMAVt0_R4fy1GGIyRG9a9A2hFbsKmWBT2NnxnsK8z_hpKmHVKEHUpy09oy04-sEbEl1Tp1ZhZ4GBCow-MRTiLsZUMuv4N__gfyuV7LkE1CzkHgOhvJqAtM64n65GGNxcxbVIlNJPhT-bv3OrrUGJ9U1x04ZqehnwFjHUPrhv9AJARY/s1700-nu-rw-lo-l85-e365/adminer.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;&lt;strong&gt;Adminer &lt;/strong&gt;has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page.&lt;/p&gt;
-&lt;p&gt;The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships.&lt;/p&gt;
-&lt;p&gt;Updating the usual way is not yet enough for Docker users. Shortly after 3:30 p.m. UTC today, the image's latest tag still pointed at 6.3.2, an affected release whose standard build installs the driver the attack needs.&lt;/p&gt;
-&lt;p&gt;The current tags were pushed last week, before the fix existed. Docker Hub counts more than 100 million pulls of the image, a figure for downloads rather than running copies.&lt;/p&gt;
-&lt;p&gt;No attacks on real installations had been publicly reported by publication time, though the advisory includes a working proof of concept.&lt;/p&gt;
-&lt;p&gt;The flaw lies in the order in which Adminer does its work. It opens a connection to the database server that a visitor names before checking the login, and the password is checked only afterward, so a strong password does not block the attack.&lt;/p&gt;
-&lt;p&gt;A NUL byte, a character that marks the end of a text string, placed in the database name does the rest. PHP cuts the connection string at that byte and a closing quote is lost, so the user name the visitor typed is read as connection options, according to the &lt;a href="https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt;.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;One of those options makes OpenSSL load a file as a program library, and the visitor sends that file in the same request. In the published test, the uploaded file ran a test command as the adminer account inside the official image.&lt;/p&gt;
-&lt;p&gt;Version 6.3.1 added a NUL check to the plain pgsql driver, but the PDO variant had none. A request parameter lets a visitor pick the PDO path even where both are installed. Version 6.3.4 puts the check in the shared PDO code, which the advisory says covers every PDO driver.&lt;/p&gt;
-&lt;p&gt;Every Adminer release through 6.3.3 is in the affected range. The published attack needs four things to be true: the pdo_pgsql driver is present, the web server can open a connection out to a host the attacker controls, the temporary directory allows programs to run, and OpenSSL 3.x with engine support is in use.&lt;/p&gt;
-&lt;p&gt;Both official 6.x Docker builds install that driver. The advisory reports the attack shown on the 6.3.3, 6.3.2, 5.4.2, and 5.0.6 images and, with 6.3.3, on Debian 13 under Apache with mod_php and under nginx with PHP-FPM.&lt;/p&gt;
-&lt;p&gt;An organization that uses Adminer only for MySQL can still have the PostgreSQL driver installed. Whether the driver is present depends on the PHP runtime, not on which database the team uses.&lt;/p&gt;
-&lt;p&gt;Code run this way runs as the web server's account, not as root. In the Docker image, that account owns the web directory, so an attacker could change Adminer itself and collect the database logins entered into it, the advisory says. No escape to the Docker host has been demonstrated.&lt;/p&gt;
-&lt;p&gt;The flaw had no CVE number as of publication time. It is tracked as &lt;strong&gt;GHSA-ppcf-545x-q33p&lt;/strong&gt; and, on the Packagist registry, as &lt;strong&gt;PKSA-spqx-vywz-bqz9&lt;/strong&gt;, and it was reported by a researcher credited as thecasual.&lt;/p&gt;
-&lt;p&gt;The same release separately fixes &lt;strong&gt;GHSA-g58q-jvwr-x3pg&lt;/strong&gt;, a flaw in which importing a database dump could execute text from a table row as the administrator's own SQL on MySQL and MariaDB.&lt;/p&gt;
-&lt;p&gt;What to do depends on how Adminer runs:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Replace the deployed PHP file with the &lt;a href="https://www.adminer.org/" rel="noopener noreferrer" target="_blank"&gt;6.3.4 release&lt;/a&gt; or later, and look for any old copies kept under other filenames. The 5.x line is inside the affected range, and the project listed no fixed 5.x release at publication time.&lt;/li&gt;
-&lt;li&gt;Until the update is in place, limit who can access the login page at the network or web server level. "The login-ip plugin does not stop it," the advisory says, and it lists HTTP authentication in front of Adminer and blocking requests with %00 in the query string as options it has not tested.&lt;/li&gt;
-&lt;li&gt;On Docker, confirm the application version inside the running container and recreate the container rather than only pulling, because the &lt;a href="https://hub.docker.com/_/adminer/tags" rel="noopener noreferrer" target="_blank"&gt;tag listing&lt;/a&gt; and the official &lt;a href="https://github.com/docker-library/official-images/blob/master/library/adminer" rel="noopener noreferrer" target="_blank"&gt;build manifest&lt;/a&gt; still mapped latest to 6.3.2 at the time of the check.&lt;/li&gt;
-&lt;li&gt;Search web access logs for requests where the db parameter carries %00 and the user name carries sslkey, then trace the maintainer's own tests left.&lt;/li&gt;
-&lt;li&gt;Treat the update as a first step where a login page was exposed. Patching does not undo earlier tampering, so compare the deployed files with known-good copies and change database logins that were created during an installation that may have been tampered with.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Flaws that fire before Adminer's login check have piled up this year. July brought an unauthenticated code execution flaw through the Microsoft SQL Server driver, whose severity vector today's advisory reuses, and September brought two pre-authentication server-side request forgery flaws in the Elasticsearch and ClickHouse drivers, per the project's &lt;a href="https://packagist.org/packages/vrana/adminer/advisories" rel="noopener noreferrer" target="_blank"&gt;advisory record&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Attackers have used Adminer flaws before. An &lt;a href="https://thehackernews.com/2025/09/cisa-sounds-alarm-on-critical-sudo-flaw.html" rel="noopener noreferrer" target="_blank"&gt;earlier Adminer flaw&lt;/a&gt;, a server-side request forgery tracked as CVE-2021-21311, has sat in CISA's Known Exploited Vulnerabilities catalog since September 2025.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</guid>
-      <category>cyber</category>
-      <pubDate>Fri, 25 Dec 2026 21:23:47 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4_uLFVbjp6P29XsMAVt0_R4fy1GGIyRG9a9A2hFbsKmWBT2NnxnsK8z_hpKmHVKEHUpy09oy04-sEbEl1Tp1ZhZ4GBCow-MRTiLsZUMuv4N__gfyuV7LkE1CzkHgOhvJqAtM64n65GGNxcxbVIlNJPhT-bv3OrrUGJ9U1x04ZqehnwFjHUPrhv9AJARY/s1700-nu-rw-lo-l85-e365/adminer.jpg" /><rssgen:body state="cached" fetched="2026-12-25T20:07:02+00:00" source="3cb34929661bdd40f492a72be7c54ab3" /></item>
     <item>
       <title>Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds</title>
       <link>https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html</link>
@@ -1446,5 +1117,278 @@
       <category>cyber</category>
       <pubDate>Tue, 29 Dec 2026 13:20:25 +0530</pubDate>
     <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWd0uL7sGy1-VZQHmPolv98vhTACJphpWo-LFw5O7iSR9pFzRuII_-EdHZ6FqUIP39U5DFSpYNal1v5kr6OGT29aT94KTkkCBPMDvsDWiObj4PnCExOWYdn0o85fxgfqZiQZsbwztY7j5AbWbyhH-UTUycpLfNdo4jc9X6e2dGREp0_BOKa35JFnvqJ84j/s1700-nu-rw-lo-l85-e365/byte.jpg" /><rssgen:body state="cached" fetched="2026-12-29T09:56:41+00:00" source="b4bc0900c43007fbe082548fff1979c8" /></item>
+    <item>
+      <title>CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws</title>
+      <link>https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html</link>
+      <description>The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added three security flaws impacting Six Apart Movable Type, SonicWall Secure Mobile Access 1000 (SMA 1000) series appliances, and Rocket Software Rocket Terminal Emulator to its Known Exploited Vulnerabilities ( KEV ) catalog, citing evidence…</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjafgdqS3kdSM0LAuH29oY9hTpRX0JepDZHH612pRoqTiFCl5-MJvv7Z3LdiWEJj1AfjhLzplpfTc2cp45X8Afh3QRYH_8531vRKMZJnICr7ZRSbah-MQUMlMZksWVQQ7pDvyt0JTKpqnxk30YnKiaDHrk8QtjfD3bwag0oLppLcpchRvqOSFYzcDNAe1ZP/s1700-nu-rw-lo-l85-e365/SONICWALL-cve.jpg" alt="CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;added&lt;/a&gt; three security flaws impacting Six Apart Movable Type, SonicWall Secure Mobile Access 1000 (SMA 1000) series appliances, and Rocket Software Rocket Terminal Emulator to its Known Exploited Vulnerabilities (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;KEV&lt;/a&gt;) catalog, citing evidence of active exploitation.&lt;/p&gt;
+&lt;p&gt;The vulnerabilities are listed below -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CVE-2026-152654&lt;/strong&gt; (CVSS score: 9.8) - An authentication bypass vulnerability in SonicWall SMA 1000 appliances that could allow an unauthenticated remote attacker with access to the management interface to read appliance configuration and modify security-relevant settings and take over the underlying operating system, if SSH is reachable.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CVE-2026-139968&lt;/strong&gt; (CVSS score: 9.3) - A code injection vulnerability in Six Apart Movable Type that could allow an unauthenticated remote attacker to execute arbitrary Perl code.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CVE-2026-155261&lt;/strong&gt; (CVSS score: 7.0) - A missing authentication for critical function vulnerability in Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) that could allow an unauthenticated remote attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The addition of CVE-2026-152654 to the KEV catalog comes a little over a week after SonicWall &lt;a href="https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html" rel="noopener noreferrer" target="_blank"&gt;acknowledged&lt;/a&gt; that it has been made aware of suspected exploitation attempts targeting the vulnerability, adding exploitation affecting customer systems remains unconfirmed.&lt;/p&gt;
+&lt;p&gt;As for CVE-2026-139968, Six Part has confirmed that it has observed active exploitation of the flaw, although it shared no details related to the activity or who is behind it. Last week, CISA also &lt;a href="https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html" rel="noopener noreferrer" target="_blank"&gt;added&lt;/a&gt; two other flaws in Movable Type (CVE-2026-125615 and CVE-2026-144980) to the KEV catalog, requiring federal agencies to apply the fixes by December 26, 2026.&lt;/p&gt;
+&lt;p&gt;Rocket, in an update to its advisory released last week, said it's aware of "reported exploitation" of CVE-2026-155261, urging RTE Web customers to update to 10.3.1.5. The issue also affects Rocket TE Desktop deployments managed through WDM.&lt;/p&gt;
+&lt;p&gt;"Whether or not they have upgraded, customers should change any mainframe credentials stored in RTE Web or WDM sessions and review access and network logs for unusual activity," Rocket &lt;a href="https://community.rocketsoftware.com/rocket-host-access-24/cve-2026-155261-rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerabilities-update-36712" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Federal Civilian Executive Branch (FCEB) agencies are recommended to update their instances to the latest patched version by December 31, 2026.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 17:33:05 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjafgdqS3kdSM0LAuH29oY9hTpRX0JepDZHH612pRoqTiFCl5-MJvv7Z3LdiWEJj1AfjhLzplpfTc2cp45X8Afh3QRYH_8531vRKMZJnICr7ZRSbah-MQUMlMZksWVQQ7pDvyt0JTKpqnxk30YnKiaDHrk8QtjfD3bwag0oLppLcpchRvqOSFYzcDNAe1ZP/s1700-nu-rw-lo-l85-e365/SONICWALL-cve.jpg" /><rssgen:body state="cached" fetched="2026-12-29T18:17:33+00:00" source="df4e827d3ca9ac1c485ee493c78238f5" /></item>
+    <item>
+      <title>A Defensive Framework to Mitigate Agentic Attacks</title>
+      <link>https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html</link>
+      <description>The intrusion attack no longer needs a person Attackers now hand the whole intrusion to software. Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the result and try again, day and night, with a planner assigning each one its next job.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9mvw6WcdzeNbYb_77FodHlv_ZEZy9fmHjhb2dYkaQQll49EZ-JAUO55BgRl3_q331NaVKzBE8UCxUAWshvXVzQNz_2z0CFHo92-QjW8OojwC3SD6UvVWZLm2fjztN6i5GdZTTbDqMj9FTlvNxvMeI1H3V14Q-u5quNmIRsM4U6pB1cGvd6ExVjE8qGEs/s1700-nu-rw-lo-l85-e365/ctm360.jpg" alt="A Defensive Framework to Mitigate Agentic Attacks poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;h2&gt;The intrusion attack no longer needs a person&lt;/h2&gt;
+&lt;p&gt;Attackers now hand the whole intrusion to software. Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the result and try again, day and night, with a planner assigning each one its next job. To understand the agentic attacks, imagine an orchestra of Agents each with their expertise and a master conducting the attack at machine speed, including kamikaze agents who fall in traps knowingly just to send recon back to the master.&lt;/p&gt;
+&lt;p&gt;The result is a global tsunami: a wave of disruption. In the last week of December 2026 alone, public reporting tied these frameworks to a breach of defense suppliers with access to U.S. federal systems, the theft of 19.25 million records, and an attack on Orlando Health that forced staff onto paper. Our &lt;a href="https://nextgencti.com/agentic-attacks?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=agentic_attacks." rel="noopener noreferrer" target="_blank"&gt;Next-Gen CTI platform&lt;/a&gt; logged 234 public reports on ARTEX (the best-known agentic tool) in the last 30 days. It is not alone: CyberStrikeAI, PentAGI and Cairn follow the same design, and renamed copies appear regularly.&lt;/p&gt;
+&lt;p&gt;Three numbers explain why this is different from earlier automation:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Speed.&lt;/strong&gt; The FBI reported ARTEX intrusions that went from first targeting to privileged access in under three hours. CrowdStrike recorded attackers getting in within 4 minutes, and others taking data within 12 minutes of entry.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scale.&lt;/strong&gt; One group used ARTEX against about 290 organisations in almost 60 countries.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cost.&lt;/strong&gt; The AI model use recovered from one ARTEX server covered nine days of operations for an estimated $1,400 to $2,800.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;None of this relies on a new technique. The agents work through old weaknesses, quickly and thoroughly, and they leave little untried.&lt;/p&gt;
+&lt;h2&gt;Why today's defences lose the race&lt;/h2&gt;
+&lt;p&gt;Most security operations still run at human speed. A sensor raises an alert, an analyst triages it, and someone approves the block. That loop takes hours on a good day and a weekend on a bad one. An agent can be inside within minutes.&lt;/p&gt;
+&lt;p&gt;Microsoft reached the same conclusion after studying CyberStrikeAI intrusions: defenders cannot count on stopping one by hand once it starts. Blocklists do not close the gap either. Tool names and addresses change within minutes, and the agents rotate through proxies. VulnCheck recorded attack traffic from 16 addresses hosting ARTEX consoles, and none of them carried an ARTEX marker.&lt;/p&gt;
+&lt;h2&gt;The answer is an autonomous security stack&lt;/h2&gt;
+&lt;p&gt;A machine-speed attacker can only be met by a machine-speed defender. The durable answer is a security stack that is itself fully autonomous, from the web application firewall through the API gateway and identity layer down to network security. Each layer must detect, decide and act on its own, share what it sees with the others, and leave people to set policy and review decisions afterwards.&lt;/p&gt;
+&lt;p&gt;That stack does not exist yet as something an organisation can buy and switch on. It will take time for the pieces to work together and for boards to trust software with blocking decisions. Organisations under attack this quarter need something they can deploy this week.&lt;/p&gt;
+&lt;h2&gt;What works now: a defensive framework built on behaviour&lt;/h2&gt;
+&lt;p&gt;Until the autonomous stack arrives, the practical defence is to automate the one layer every organisation already owns: the edge. Today's agentic tools are noisy, and that noise can be detected. They ask for files and paths no ordinary user would. They try sign-ins at machine speed and collect errors in bursts.&lt;/p&gt;
+&lt;p&gt;At &lt;a href="https://www.ctm360.com"&gt;CTM360&lt;/a&gt;, we have developed an "Agentic Defense Baseline" (ADB) framework to mitigate &lt;a href="https://nextgencti.com/agentic-attacks?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=agentic_attacks."&gt;agentic attacks&lt;/a&gt;, with eight categories of rules that organisations can implement using their existing firewalls, CDNs and web servers. Because the rules target behaviour, they apply to every agentic framework, including ones that change their name or address. Each rule maps to a step the agent takes.&lt;/p&gt;
+&lt;div&gt;
+&lt;table style="border-collapse: collapse;border: 1px solid rgb(204, 204, 204);width: 100%;"&gt;
+&lt;tbody&gt;
+&lt;tr style="background-color: #f2f2f2;"&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
+          What the agent does
+        &lt;/th&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
+          Rule that catches it
+        &lt;/th&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
+          What the rule does
+        &lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Announces itself in its requests&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;1. Tool names&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Refuses requests that carry a known tool name&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Comes back from another address when blocked&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;2. Known addresses&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Refuses addresses already tied to these tools&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Reads source maps, API documentation and hidden files&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;3. Published files&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Refuses those files on production&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Probes forms and parameters for a flaw&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;4. Test requests&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Refuses the test requests these tools send&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Maps the site by asking for thousands of addresses&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;5. Failed answers&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Slows or blocks a client that collects errors in bursts&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Guesses sign-ins across many accounts&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;6. Sign-in and tokens&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Limits sign-in attempts and refuses unsigned tokens&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Calls every path it has found&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;7. Decoy path&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Blocks any client that calls a fake path you planted&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Tries staging sites and routes around your protection&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;8. Side doors&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Closes the direct routes around your protection&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;p&gt;Three principles make the framework work in practice:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Block, do not only log.&lt;/strong&gt; Test each rule in monitor mode, then switch it to block. Approve the action in advance and review it afterwards.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Trust behaviour over names.&lt;/strong&gt; Rules 1 and 2 are worth loading, but rules 3 to 8 are the ones that survive a renamed tool.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Invent your own decoy.&lt;/strong&gt; A path copied from a public page is useless, because the agents read public pages too.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The rules are written out for 12 edge products, including Cloudflare, AWS, Azure, F5 BIG-IP, Akamai and Imperva, and for NGINX, Apache, HAProxy and IIS. The rules are available at no cost through &lt;a href="https://nextgencti.com/agentic-attacks" rel="noopener noreferrer" target="_blank"&gt;nextgencti.com/agentic-attacks&lt;/a&gt;, with nothing to install.&lt;/p&gt;
+&lt;h3&gt;The other half: leave them less to find, Minimize Attack Surface&lt;/h3&gt;
+&lt;p&gt;Rules slow an agent down. They do not remove what it came for. No edge rule sees an agent that holds a valid session and reads records in bulk, and no edge product can tell whether one user is reading another user's records.&lt;/p&gt;
+&lt;p&gt;So the second half of the framework is exposure. Find what you have on the internet and fix it before an agent goes looking: undocumented API endpoints, forgotten test and staging sites, files left public, open admin panels, and software with known flaws. In one case Cloudflare published, the attacker failed at the protected site, then took 141 user sessions through an unprotected copy of it.&lt;/p&gt;
+&lt;p&gt;Continuously, in real time, Detect, Assess, Consolidate and Protect your External Attack Surface.&lt;/p&gt;
+&lt;h2&gt;Buy time now, build autonomy next&lt;/h2&gt;
+&lt;p&gt;The eight rules and a smaller attack surface will not end agentic attacks. They take away the speed advantage at the edge and remove the easy ways in, which is where most reported intrusions began. That buys the time the industry needs to build defences that run as autonomously as the attacks do.&lt;/p&gt;
+&lt;p&gt;A useful test for any security leader: can you detect and contain a misused account within one hour, at night and at the weekend? If not, start with the edge rules this week.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Access the defensive framework&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The eight defensive rules are available at no cost through &lt;a href="https://nextgencti.com/agentic-attacks?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=agentic_attacks." rel="noopener noreferrer" target="_blank"&gt;Next-Gen CTI by CTM360&lt;/a&gt;, with implementation guidance for 12 edge security products and commonly used web servers.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://nextgencti.com/agentic-attacks?utm_source=thehackernews&amp;amp;utm_medium=article&amp;amp;utm_campaign=agentic_attacks." rel="noopener noreferrer" target="_blank"&gt;&lt;span style="font-size: large;"&gt;Get the rules for your product →&lt;/span&gt;&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;&lt;b&gt;Author:&lt;/b&gt; &lt;a href="https://www.linkedin.com/in/contactmirzaasrarbaig/" rel="noopener noreferrer" target="_blank"&gt;Mirza Asrar Baig&lt;/a&gt; is the Founder and CEO of CTM360.&lt;/em&gt;&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 17:45:11 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9mvw6WcdzeNbYb_77FodHlv_ZEZy9fmHjhb2dYkaQQll49EZ-JAUO55BgRl3_q331NaVKzBE8UCxUAWshvXVzQNz_2z0CFHo92-QjW8OojwC3SD6UvVWZLm2fjztN6i5GdZTTbDqMj9FTlvNxvMeI1H3V14Q-u5quNmIRsM4U6pB1cGvd6ExVjE8qGEs/s1700-nu-rw-lo-l85-e365/ctm360.jpg" /><rssgen:body state="cached" fetched="2026-12-29T18:17:36+00:00" source="e71a2b08c5905ee779cf447c3fa74f8f" /></item>
+    <item>
+      <title>Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code</title>
+      <link>https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html</link>
+      <description>Livewire, a full-stack framework for Laravel, has released patches for a critical security flaw that, if successfully exploited, could result in remote code execution. The vulnerability, which does not have a CVE identifier, is tracked by the GitHub Security Advisories (GHSA) identifier GHSA-cj62-77f8-5j8p.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgck5k4l7XFQjJ7HTdL4C9dAvyDRSfeH67PHrOR_TVBEs5LmxDJjxdeGqKXkZA0i1Ln5VYJxpfEyTJY7I_UmwerfCBqGjU5Aijh3-nLMkDtvpt4nLbeldm3JvuJKtLzE91WesYU3RVn_EXlmHZjEu3Ml0vf3q4ZJ4HKh7SjkwS22mMNDZQQN_tGxwfVWPa_/s1700-nu-rw-lo-l85-e365/php-code.jpg" alt="Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;&lt;a href="https://github.com/livewire/livewire" rel="noopener noreferrer" target="_blank"&gt;Livewire&lt;/a&gt;, a full-stack framework for Laravel, has released patches for a critical security flaw that, if successfully exploited, could result in remote code execution.&lt;/p&gt;
+&lt;p&gt;The vulnerability, which does not have a CVE identifier, is tracked by the GitHub Security Advisories (GHSA) identifier &lt;strong&gt;GHSA-cj62-77f8-5j8p&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;It has been described as a shortcoming arising from the &lt;a href="https://cwe.mitre.org/data/definitions/470.html" rel="noopener noreferrer" target="_blank"&gt;use of unvalidated external input&lt;/a&gt; to dynamically load or invoke classes, methods, or code via reflection, which, in turn, can allow an attacker to execute code or modify critical system state.&lt;/p&gt;
+&lt;p&gt;"Livewire 4.3.2 through 4.4.13 allowed an unauthenticated attacker to get the server to sign crafted data that Livewire later trusted as type information during a component update, letting the attacker instantiate objects of arbitrary classes," Livewire &lt;a href="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in an advisory.&lt;/p&gt;
+&lt;p&gt;"Using classes that ship with Laravel, this can expose the application's APP_KEY and configuration, read database records, and execute arbitrary PHP code on the server."&lt;/p&gt;
+&lt;p&gt;An application is impacted if an attacker can reach any Livewire component that uses the &lt;a href="https://livewire.laravel.com/docs/4.x/pagination" rel="noopener noreferrer" target="_blank"&gt;WithPagination trait&lt;/a&gt;, including components behind open registration. The WithPagination trait enables pagination without full-page reloads in Laravel Livewire.&lt;/p&gt;
+&lt;p&gt;Livewire noted that no other special configuration is required, adding applications running in production mode are affected.&lt;/p&gt;
+&lt;p&gt;The flaw affects the following versions -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&amp;gt;= 4.3.2&lt;/li&gt;
+&lt;li&gt;&amp;lt; 4.4.14&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;It has been addressed in version 4.4.14 of the PHP package ("livewire/livewire"). Livewire has credited &lt;a href="https://github.com/lukmanazri" rel="noopener noreferrer" target="_blank"&gt;@lukmanazri&lt;/a&gt; and &lt;a href="https://github.com/vicevirus" rel="noopener noreferrer" target="_blank"&gt;@vicevirus&lt;/a&gt; with discovering and reporting the flaw.&lt;/p&gt;
+&lt;p&gt;There are no workarounds that address the vulnerability other than updating to the latest version. While Livewire makes no mention of the flaw being exploited in the wild, users who suspect they may have been targeted prior to the upgrade are recommended to rotate their APP_KEY and other credentials stored in the configuration.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 18:01:15 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgck5k4l7XFQjJ7HTdL4C9dAvyDRSfeH67PHrOR_TVBEs5LmxDJjxdeGqKXkZA0i1Ln5VYJxpfEyTJY7I_UmwerfCBqGjU5Aijh3-nLMkDtvpt4nLbeldm3JvuJKtLzE91WesYU3RVn_EXlmHZjEu3Ml0vf3q4ZJ4HKh7SjkwS22mMNDZQQN_tGxwfVWPa_/s1700-nu-rw-lo-l85-e365/php-code.jpg" /><rssgen:body state="cached" fetched="2026-12-29T18:17:39+00:00" source="0de3caf3c7ded203c4940ee153a39888" /></item>
+    <item>
+      <title>New "BunkerBuster" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules</title>
+      <link>https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html</link>
+      <description>A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhqR9xOVgMIxkqZHcG99QOTHYQ3VQDz2B0sVRa2M6uSFTWmzGpn6X7craZC0bCwAWT142EmDEIUY09jAVJKFhD63Pepv3OP5eHZjXlZ61xqRaMwGrjSdhVoEPvlveL84KcPWnuGhxpLIRHcM1yFgkjmgORAjnuBV5XxBQmtfgDyYml0KRryXnp0mYqjyok/s1700-nu-rw-lo-l85-e365/linux-firew.jpg" alt="New &amp;quot;BunkerBuster&amp;quot; Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday.&lt;/p&gt;
+&lt;p&gt;The flaw, called &lt;strong&gt;BunkerBuster &lt;/strong&gt;and tracked as &lt;strong&gt;CVE-2026-157642&lt;/strong&gt;, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month. The demonstration stopped at SSH's password prompt, and no attacks using the flaw have been reported.&lt;/p&gt;
+&lt;p&gt;The kernel team named the fixed releases when it disclosed the issue last week. As of today, Ubuntu, Debian, Red Hat Enterprise Linux, and Amazon Linux have not shipped fixed kernels for their stable releases.&lt;/p&gt;
+&lt;p&gt;Administrators who installed this month's kernel updates for the earlier flaw, CVE-2026-139281, are not covered against the new one. Each flaw has its own patch, and installing one does not fix the other.&lt;/p&gt;
+&lt;p&gt;The bug entered the mainline kernel in version 3.13 in January 2014, and the vulnerable code was also carried into the older 3.10.23 and 3.12.4 releases. The &lt;a href="https://github.com/torvalds/linux/commit/e048a66805d89abb1694a6cdb3353a0ec2322792" rel="noopener noreferrer" target="_blank"&gt;kernel fix&lt;/a&gt;, based on a patch from Ikotas researcher Ryosuke Iwahashi, first appears in these releases:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;6.6 series: 6.6.166&lt;/li&gt;
+&lt;li&gt;6.12 series: 6.12.123&lt;/li&gt;
+&lt;li&gt;6.18 series: 6.18.69&lt;/li&gt;
+&lt;li&gt;7.3 series: 7.3.10&lt;/li&gt;
+&lt;li&gt;7.4 and later: included&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;No fixed release is listed for the 5.10, 5.15, or 6.1 series. That does not mean those kernels are safe, and distributions can backport the fix to the versions they ship. The kernel team says the &lt;a href="https://www.cve.org/CVERecord/?id=CVE-2026-157642" rel="noopener noreferrer" target="_blank"&gt;CVE record&lt;/a&gt; will be updated if fixes are backported.&lt;/p&gt;
+&lt;p&gt;It also recommends updating to the latest stable kernel release rather than applying individual patches, because individual changes are never tested in isolation.&lt;/p&gt;
+&lt;p&gt;Ubuntu rates the flaw Medium, and its &lt;a href="https://ubuntu.com/security/CVE-2026-157642" rel="noopener noreferrer" target="_blank"&gt;status page&lt;/a&gt; lists the standard kernels for 24.04 LTS and newer as work in progress, with older LTS releases marked vulnerable and no fix version named. Cloud and other variant kernels are tracked separately on the same page, and many are still listed as vulnerable. Debian's &lt;a href="https://security-tracker.debian.org/tracker/CVE-2026-157642" rel="noopener noreferrer" target="_blank"&gt;security tracker&lt;/a&gt; shows the security kernels for Debian 12 and 13 as vulnerable.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;Red Hat marks RHEL 8, 9, and 10 kernels as affected, with no update yet. Its record rates the flaw Important with a preliminary CVSS score of 7.6 and describes possible instability or denial of service rather than a firewall bypass.&lt;/p&gt;
+&lt;p&gt;Amazon Linux lists its fixes as pending on its &lt;a href="https://explore.alas.aws.amazon.com/CVE-2026-157642.html" rel="noopener noreferrer" target="_blank"&gt;advisory page&lt;/a&gt;. The flaw is not in CISA's Known Exploited Vulnerabilities catalog as of today.&lt;/p&gt;
+&lt;p&gt;The earlier flaw is what makes the separate fix easy to miss. That bug had been in the kernel since 2006 and carries a 9.1 out of 10 score from Red Hat. It was disclosed on November 30, and The Hacker News covered &lt;a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html" rel="noopener noreferrer" target="_blank"&gt;the earlier bypass&lt;/a&gt; on December 3.&lt;/p&gt;
+&lt;p&gt;The difference shows in Debian's package records. The security kernels for Debian 12 and 13, versions 6.1.195-1 and 6.12.122-1, are listed as fixed in the &lt;a href="https://security-tracker.debian.org/tracker/CVE-2026-139281" rel="noopener noreferrer" target="_blank"&gt;earlier entry&lt;/a&gt; and as vulnerable to BunkerBuster in the current one.&lt;/p&gt;
+&lt;p&gt;The two bugs sit in the same reassembly code but fail differently. When a large IPv6 message arrives split into fragments, the kernel's connection tracking code puts the pieces back together before the firewall checks them. BunkerBuster makes the kernel record the wrong position for the part of the packet that names the destination port when other optional IPv6 headers come before the fragment data.&lt;/p&gt;
+&lt;p&gt;The firewall can then check one port while the kernel delivers the traffic to another, so a packet aimed at a blocked service can match a rule that allows something else, Ikotas found in its &lt;a href="https://ikotaslabs.com/en/news/2026-12-28" rel="noopener noreferrer" target="_blank"&gt;research disclosure&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;In the company's video, a direct connection to TCP port 2222 on an Ubuntu 24.04 LTS server timed out because a firewall rule dropped traffic to that port. A second attempt, made through the flaw, returned the OpenSSH banner while the rule was still in place, and the researchers then signed in with a password as a regular user. "The service's own authentication still applies," the company said.&lt;/p&gt;
+&lt;p&gt;The bypass needs IPv6 fragments from the internet to reach an unpatched server and go through connection-tracking reassembly, and what an attacker can reach depends on what the firewall already permits. The researchers reproduced it on Ubuntu and Arch Linux. How many internet-facing systems could be reached this way is not established, and nothing in the demonstration covers IPv4 rules, separate firewall appliances, or cloud security groups.&lt;/p&gt;
+&lt;p&gt;Until a distribution update arrives, the only temporary measure in the advisories reviewed is Red Hat's &lt;a href="https://access.redhat.com/security/cve/CVE-2026-157642" rel="noopener noreferrer" target="_blank"&gt;mitigation guidance&lt;/a&gt;: disable IPv6 where it is not needed, with the warning that this breaks applications, services, and container networking that depend on it. When updates do arrive, check your distribution's entries for CVE-2026-157642 and CVE-2026-139281 separately.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 18:16:39 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhqR9xOVgMIxkqZHcG99QOTHYQ3VQDz2B0sVRa2M6uSFTWmzGpn6X7craZC0bCwAWT142EmDEIUY09jAVJKFhD63Pepv3OP5eHZjXlZ61xqRaMwGrjSdhVoEPvlveL84KcPWnuGhxpLIRHcM1yFgkjmgORAjnuBV5XxBQmtfgDyYml0KRryXnp0mYqjyok/s1700-nu-rw-lo-l85-e365/linux-firew.jpg" /><rssgen:body state="cached" fetched="2026-12-29T18:17:41+00:00" source="cdc4dcfc29eaaf5fe88b4523069b23c3" /></item>
+    <item>
+      <title>QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough</title>
+      <link>https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html</link>
+      <description>Customers of the German hosting provider netcup must switch their virtual servers off and back on to apply a fix for a high-severity flaw in QEMU, the virtualization software running underneath them. The flaw can allow an attacker with admin rights inside a virtual machine to run code on the host machine itself.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8SlUaWVYy1PjYvrQMuTLc7Czj9mgLuKrAMqcO8uTcQxlD7NHprK8DlL_bW0r8XPwG287Rn89zqmoDvviqM4iy9-VLfvhDeuc9Mi1vPtD90y9rnTxO3oHdJIfnlvJVQHbwa_rlbAMKQAbxsTz62M0ZL5Mn9LPs7yhc4lLSJdlNWm36nMsISZ2zgKrF3uo/s1700-nu-rw-lo-l85-e365/servers.jpg" alt="QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;Customers of the German hosting provider &lt;strong&gt;netcup &lt;/strong&gt;must switch their virtual servers off and back on to apply a fix for a high-severity flaw in QEMU, the virtualization software running underneath them.&lt;/p&gt;
+&lt;p&gt;The flaw can allow an attacker with admin rights inside a virtual machine to run code on the host machine itself. A reboot from inside the server does not count, and the provider says it will power-cycle any server that misses its deadline.&lt;/p&gt;
+&lt;p&gt;The deadlines went out by email rather than in the public notice. In a notification a customer shared on a hosting forum, the cutoff was 06:00 CET this morning, and the affected servers show a "KVM Update" notice in the Server Control Panel until the restart is complete.&lt;/p&gt;
+&lt;p&gt;The company will carry out the power cycle itself after the deadline, without further notice. The shared notification adds that it may intervene sooner if it detects signs of active exploitation.&lt;/p&gt;
+&lt;p&gt;netcup's &lt;a href="https://www.netcup-status.de/2026/12/wichtige-sicherheitsmassnahme-cve-2026-137688-important-security-measure-cve-2026-137688/" rel="noopener noreferrer" target="_blank"&gt;security notice&lt;/a&gt;, posted on Monday, describes the measure only as a security update and makes no mention of any attack or breach. At the time of writing, it still listed the work as in progress.&lt;/p&gt;
+&lt;p&gt;The reason a reboot does not help is that the fix sits on the host, not inside the customer's system. Each virtual server runs as a QEMU process on the provider's hardware, and the process keeps using the old code until the server fully stops and restarts.&lt;/p&gt;
+&lt;p&gt;"A reboot from within the operating system (e.g. using reboot) is not sufficient," says the notification shared on the &lt;a href="https://lowendtalk.com/discussion/225657/cve-2026-137688-happy-christmas-anyone-and-esp-to-all-our-vps-providers" rel="noopener noreferrer" target="_blank"&gt;customer forum&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Proxmox, whose virtualization platform uses QEMU, told its users the same thing: running virtual machines keeps the old version until they are shut down and started again, or moved live to a host that already has the update.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;The flaw, tracked as &lt;strong&gt;CVE-2026-137688&lt;/strong&gt;, is a use-after-free memory bug in vhost-net, QEMU's accelerated network path for virtual network cards. A guest with such a card can re-arm a network queue that QEMU has already freed, and the host kernel then writes data the attacker partly controls into memory the QEMU process no longer owns.&lt;/p&gt;
+&lt;p&gt;Red Hat, which assigned the flaw a preliminary CVSS score of 8.2, said in its &lt;a href="https://access.redhat.com/security/cve/CVE-2026-137688" rel="noopener noreferrer" target="_blank"&gt;CVE advisory&lt;/a&gt; that "exploitation resulting in code execution in the QEMU host process has been demonstrated." The bug was reported privately on November 25 and made public last week.&lt;/p&gt;
+&lt;p&gt;The attack needs admin rights inside the guest, and in hosting that is a low bar. A paying customer already has those rights inside a rented virtual server, while the provider keeps the host.&lt;/p&gt;
+&lt;p&gt;The flaw was found by Özgün Kültekin of the security firm Wakefield, whose &lt;a href="https://gitlab.com/qemu-project/qemu/-/issues/4940" rel="noopener noreferrer" target="_blank"&gt;vulnerability report&lt;/a&gt; to the QEMU project describes full root on the host in lab tests: 22 of 22 runs on Proxmox VE 9.2, where QEMU runs as root without a seccomp sandbox, and repeated successes on Debian 13 and Ubuntu 26.04.&lt;/p&gt;
+&lt;p&gt;On AlmaLinux 10.2 with SELinux enforcing, reaching host root also took a second flaw in the libvirt management layer, which the researcher says has been reported to that project separately. The exploit code is being withheld and offered privately to maintainers.&lt;/p&gt;
+&lt;p&gt;Those results come from controlled tests, not observed attacks. Red Hat says that on its platform QEMU runs as an unprivileged user confined by SELinux, so a guest that escapes into the QEMU process gets only what that confinement allows.&lt;/p&gt;
+&lt;h3&gt;Patch Status&lt;/h3&gt;
+&lt;p&gt;Fixes exist for some platforms, and installing one is only half the job: each virtual machine must then be stopped and started on the new build. As of today, this is where the fixes stand:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Proxmox VE&lt;/strong&gt;: Developers published a fixed pve-qemu-kvm package, version 11.1.3-5, across the platform's repositories the day after disclosure, according to their &lt;a href="https://forum.proxmox.com/threads/cve-2026-137688-any-eta-for-a-patched-pve-qemu-kvm-package.188223/" rel="noopener noreferrer" target="_blank"&gt;forum posts&lt;/a&gt;. A follow-up build, 11.1.3-7, was pushed to the test repository last week to fix a boot problem in VMs that use OVMF (UEFI) firmware with virtiofs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Debian&lt;/strong&gt;: Every release is marked vulnerable in the distribution's &lt;a href="https://security-tracker.debian.org/tracker/CVE-2026-137688" rel="noopener noreferrer" target="_blank"&gt;security tracker&lt;/a&gt;, with no fixed package listed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ubuntu&lt;/strong&gt;: The qemu package is marked "Needs evaluation" for every release in the distribution's &lt;a href="https://ubuntu.com/security/CVE-2026-137688" rel="noopener noreferrer" target="_blank"&gt;tracker entry&lt;/a&gt;, and the flaw is rated Medium priority there.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;QEMU upstream&lt;/strong&gt;: The project tagged versions 11.1.5 and 10.0.17 on Monday. Its &lt;a href="https://gitlab.com/qemu-project/qemu/-/tags" rel="noopener noreferrer" target="_blank"&gt;release tags&lt;/a&gt; carry no notes saying whether they include the fix, and as of late last week the &lt;a href="https://bugzilla.redhat.com/show_bug.cgi?id=2604707" rel="noopener noreferrer" target="_blank"&gt;bug entry&lt;/a&gt; tracking the flaw still listed the proposed patch as not yet merged.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Red Hat&lt;/strong&gt;: The company has issued no fixed packages yet, but it added a workaround to its advisory today: move untrusted VMs' virtio network cards off vhost-net to QEMU's own userspace networking, by adding &amp;lt;backend type='qemu'/&amp;gt; to each virtio interface in the guest's libvirt configuration. The guest must be fully shut down and restarted, and networking remains functional with a modest rise in host CPU usage and slightly lower throughput, the company says. RHEL 6, 7, and 8.4 are not affected because the bug was introduced in QEMU version 5.1.0.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;netcup's notice does not say which package or fix its own hosts received.&lt;/p&gt;
+&lt;p&gt;No attacks using the flaw have been reported in the sources reviewed for this story. It is not in CISA's Known Exploited Vulnerabilities catalog as of today, and the agency's assessment attached to the CVE record listed no known exploitation as of last week.&lt;/p&gt;
+&lt;p&gt;Customers of several other hosting providers described similar emergency maintenance in the same forum thread, from live patching to rolling restarts of host machines.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 21:37:53 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8SlUaWVYy1PjYvrQMuTLc7Czj9mgLuKrAMqcO8uTcQxlD7NHprK8DlL_bW0r8XPwG287Rn89zqmoDvviqM4iy9-VLfvhDeuc9Mi1vPtD90y9rnTxO3oHdJIfnlvJVQHbwa_rlbAMKQAbxsTz62M0ZL5Mn9LPs7yhc4lLSJdlNWm36nMsISZ2zgKrF3uo/s1700-nu-rw-lo-l85-e365/servers.jpg" /><rssgen:body state="cached" fetched="2026-12-29T18:17:43+00:00" source="e34b511f89d504cec2bbbc58e62a8705" /></item>
+    <item>
+      <title>Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code</title>
+      <link>https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html</link>
+      <description>Anthropic on Tuesday said it has removed an "intrusive module" that was quietly slipped into the Claude Desktop app, and that it plans to remove similar code from its Android and iOS apps.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9nyTdbG-fq6iN5KJYG5VZmL4FCPyFjr8IciYaIbJXtyMvm75GKZdDnmhAh7hpwJCGgQye9VvOEPAQIQniiY8ITckTKISSJrhALWcckerUxpDhWfmYGTCc0PcDA5mWI5yJ9BMSnu3dQH2hM6k61Q02YPti5cJ7j7BCfSFJGWspFBKkDETuPxgUDB2FMBoS/s1700-nu-rw-lo-l85-e365/claude-ai.jpg" alt="Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;Anthropic on Tuesday said it has removed an "intrusive module" that was quietly slipped into the Claude Desktop app, and that it plans to remove similar code from its Android and iOS apps.&lt;/p&gt;
+&lt;p&gt;In a statement posted today, the artificial intelligence (AI) company &lt;a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; it discontinued what it described as a "fraud prevention test" that was run on less than 10% of Free, Pro, Max, and Ultra accounts. Anthropic also said the test was neither run on Team or Enterprise accounts, nor on third-party Claude nor Claude for Government.&lt;/p&gt;
+&lt;p&gt;"The test did not read your chats, documents, or anything you typed," it said. "Additionally, we are deleting the information collected as part of this test."&lt;/p&gt;
+&lt;p&gt;The test, Anthropic said, was run between December 15 and 27, 2026, after it detected a spike in account abuse, including "concerted efforts" to create fraudulent accounts in bulk and then resell them to those who have already been banned on the platform or reside in places where the service is not supported.&lt;/p&gt;
+&lt;p&gt;The intention behind the experiment was to better identify the accounts driving this activity and help keep users' accounts secure. The pieces of data collected as part of the test are listed below -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Device identifiers (Machine IDs, hardware serial numbers, and public keys from the computer's security chip)&lt;/li&gt;
+&lt;li&gt;Hardware information (Processor, memory, graphics card, and disk model)&lt;/li&gt;
+&lt;li&gt;System and security settings (Operating system version, disk encryption status, and antivirus status)&lt;/li&gt;
+&lt;li&gt;Network settings (Connection type, including flagging whether a VPN or proxy was in use)&lt;/li&gt;
+&lt;li&gt;Region settings (Time zone, language, and country)&lt;/li&gt;
+&lt;li&gt;Device setup (Whether the machine was accessed remotely or managed by an employer or school)&lt;/li&gt;
+&lt;li&gt;Specific tools (Whether certain programs were present, including tools used to disguise a device)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;The test code has been removed from the following versions of Claude Desktop -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Version 20.3155.2 on the "stable" release channel&lt;/li&gt;
+&lt;li&gt;Version 20.9373.0 or higher on the "latest" release channel&lt;/li&gt;
+&lt;li&gt;Version 19.39161.8 or higher on the "staggered" release channel&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Anthropic also said iOS and Android apps included code related to a similar test, which the company has now disabled to stop it from collecting further data. The captured data so far is also being deleted. The undocumented component will be removed from upcoming releases of the apps.&lt;/p&gt;
+&lt;p&gt;The company's decision to halt the data collection comes after Chinese developer WildVariable01 disclosed the existence of an embedded module named &lt;a href="https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md" rel="noopener noreferrer" target="_blank"&gt;Umber Finch&lt;/a&gt; in a post on X on December 27. "In offline testing of the Windows version, the module performed 153 system queries and generated a report containing 136 fields," WildVariable01 &lt;a href="https://x.com/WildVariable01/status/2137028909870858703" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;According to security researcher Patrick Wardle, the sophisticated device fingerprinting component also exists in the macOS version of Claude Desktop, with the payload collecting 37 pieces of data, such as macOS version, CPU model, RAM, system locale, time zone, system uptime in minutes, and whether hardware acceleration is off, among others.&lt;/p&gt;
+&lt;p&gt;"So, would I classify Umber Finch as spyware in the traditional sense of the word? Based on what I could verify on macOS, I wouldn't," Wardle &lt;a href="https://objective-see.org/blog/blog_0x8B.html" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;"If I were trying to ferret out account farms and the same public key kept showing up in reports from, say, a hundred different Claude accounts, I'd certainly take a closer look. So yes, Anthropic's explanation strikes me as quite plausible."&lt;/p&gt;
+&lt;p&gt;The &lt;a href="https://www.reddit.com/r/singularity/comments/1yw8c4o/update_on_the_intrusive_claude_desktop_scanner/" rel="noopener noreferrer" target="_blank"&gt;discovery&lt;/a&gt; has &lt;a href="https://www.reddit.com/r/ClaudeAI/comments/1yvfv1d/umber_finch_claude_desktop_literally_installs/" rel="noopener noreferrer" target="_blank"&gt;triggered&lt;/a&gt; &lt;a href="https://www.reddit.com/r/Anthropic/comments/1yvlxz7/anthropic_engineer_confirms_putting_a_trojan_in/" rel="noopener noreferrer" target="_blank"&gt;backlash&lt;/a&gt; from &lt;a href="https://www.reddit.com/r/Anthropic/comments/1yw3a42/it_wasnt_just_your_pc_anthropic_confirms_claudes/" rel="noopener noreferrer" target="_blank"&gt;users&lt;/a&gt; who have objected to the lack of transparency and described the module as "&lt;a href="https://www.reddit.com/r/claude/comments/1yvhthd/anthropic_and_the_spyware_situation_that_surfaced/" rel="noopener noreferrer" target="_blank"&gt;literal spyware&lt;/a&gt;," while also raising concerns that the data collection may have violated data privacy laws, specifically those in the European Union.&lt;/p&gt;
+&lt;p&gt;"Preventing fraud is important, but with this test we added code to our app that led to confusion about what data we were collecting, and why," it said.&lt;/p&gt;
+&lt;p&gt;"While our intention was only to gather limited data that would help us prevent abuse, this code was broader than the test required, and could have allowed for access to data that we did not collect. We will find ways to be more transparent with users when conducting similar tests in the future."&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 21:41:45 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9nyTdbG-fq6iN5KJYG5VZmL4FCPyFjr8IciYaIbJXtyMvm75GKZdDnmhAh7hpwJCGgQye9VvOEPAQIQniiY8ITckTKISSJrhALWcckerUxpDhWfmYGTCc0PcDA5mWI5yJ9BMSnu3dQH2hM6k61Q02YPti5cJ7j7BCfSFJGWspFBKkDETuPxgUDB2FMBoS/s1700-nu-rw-lo-l85-e365/claude-ai.jpg" /><rssgen:body state="cached" fetched="2026-12-29T18:17:46+00:00" source="f13c2aae45b1f240f7a16fec823f9779" /></item>
+    <item>
+      <title>Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack</title>
+      <link>https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html</link>
+      <description>Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhE9QFtTmjKb5SuLFh7Q7spn_TsGsve0uD5MrPQfQNqhYyzHMxoQfCVGKJw8wm8v99RImL66TwSF2wvLsq1Ag4sKdQwO4bcC4SFz8GJ4tMxlDodX-K695o6XKPvcFXES97q6KGcY57tQoJigaKAplM8w9so7l4dr_-TWFweWD_hwA80S4m3mEbbUyUHdMq5/s1700-nu-rw-lo-l85-e365/gemini-code.jpg" alt="Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;Google on Tuesday &lt;a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" rel="noopener noreferrer" target="_blank"&gt;disclosed&lt;/a&gt; that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of &lt;a href="https://thehackernews.com/2026/10/googles-gemini-4-carbon-leads.html" rel="noopener noreferrer" target="_blank"&gt;Gemini 4 Hydrogen and Carbon&lt;/a&gt; code.&lt;/p&gt;
+&lt;p&gt;The cyber intrusion, which took place on December 24 and 25, 2026, targeted a standalone cloud testing environment hosting Gemini models.&lt;/p&gt;
+&lt;p&gt;"The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models - &lt;a href="https://deepmind.google/models/model-cards/gemini-4-hydrogen/" rel="noopener noreferrer" target="_blank"&gt;Gemini 4 Hydrogen&lt;/a&gt; and &lt;a href="https://deepmind.google/models/model-cards/gemini-4-carbon/" rel="noopener noreferrer" target="_blank"&gt;Gemini 4 Carbon&lt;/a&gt;," Heather Adkins, vice president of security engineering at Google, and Chris Betz, chief information security officer at Google Cloud, said.&lt;/p&gt;
+&lt;p&gt;The company said it has since blocked the attacker's access to the testing environment, adding there are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data. It did not disclose the precise nature of the flaw.&lt;/p&gt;
+&lt;p&gt;Google also stressed that it found no evidence that the threat actor accessed other models, including its unreleased, next-generation offerings. The company is working with law enforcement to investigate the breach further.&lt;/p&gt;
+&lt;p&gt;The incident, it added, is part of a broader number of attempts to access, distill, or exfiltrate code of artificial intelligence (AI) models from Google and other AI companies.&lt;/p&gt;
+&lt;p&gt;Google said it makes use of automated detection, &lt;a href="https://arxiv.org/abs/2504.13146" rel="noopener noreferrer" target="_blank"&gt;anti-distillation sampling&lt;/a&gt;, and rapid account enforcement, along with the layered controls of Google's Secure AI Framework (&lt;a href="https://thehackernews.com/2025/10/googles-new-ai-doesnt-just-find.html" rel="noopener noreferrer" target="_blank"&gt;SAIF&lt;/a&gt;), to tackle these threats.&lt;/p&gt;
+&lt;p&gt;"Countering fast-moving adversaries targeting leading AI companies requires collective defense," Adkins and Betz said. "We'll keep doing our part by sharing threat intelligence, coordinating with partners, restricting misuse, strengthening our defenses, and helping to raise the bar across the industry."&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 21:41:48 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhE9QFtTmjKb5SuLFh7Q7spn_TsGsve0uD5MrPQfQNqhYyzHMxoQfCVGKJw8wm8v99RImL66TwSF2wvLsq1Ag4sKdQwO4bcC4SFz8GJ4tMxlDodX-K695o6XKPvcFXES97q6KGcY57tQoJigaKAplM8w9so7l4dr_-TWFweWD_hwA80S4m3mEbbUyUHdMq5/s1700-nu-rw-lo-l85-e365/gemini-code.jpg" /><rssgen:body state="cached" fetched="2026-12-29T18:17:48+00:00" source="ff5d9e020dbea37cac29a44e4d23c902" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

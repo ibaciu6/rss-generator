@@ -8,59 +8,14 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 09:40:53 +0000</lastBuildDate>
-    <pubDate>Tue, 29 Dec 2026 09:40:53 +0000</pubDate>
+    <lastBuildDate>Tue, 29 Dec 2026 18:02:30 +0000</lastBuildDate>
+    <pubDate>Tue, 29 Dec 2026 18:02:30 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Akamai Mitigated Over 1,000 DDoS Attacks on Rockstar Games Since August</title>
-      <link>https://hackread.com/akamai-mitigated-ddos-attacks-rockstar-games/</link>
-      <description>Akamai says it mitigated more than 1,000 distributed denial-of-service (DDoS) attacks against Rockstar Games since August 2026. This includes dozens of DDoS attacks during the launch week of Grand Theft Auto VI ( GTA VI ), when the company was busy handling nearly 2 exabytes of game downloads for PlayStation and Xbox…</description>
-      <content:encoded>&lt;img alt="Akamai Mitigated Over 1,000 DDoS Attacks on Rockstar Games Since August poster" src="https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-games.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Akamai says it mitigated more than 1,000 distributed denial-of-service (DDoS) attacks against Rockstar Games since August 2026. This includes dozens of DDoS attacks during the launch week of Grand Theft Auto VI (&lt;a href="https://hackread.com/fake-gta-vi-streaming-client-malware-windows-pc/" rel="noopener noreferrer" target="_blank"&gt;GTA VI&lt;/a&gt;), when the company was busy handling nearly 2 exabytes of game downloads for PlayStation and Xbox players.&lt;/p&gt;
-&lt;p&gt;According to data shared with Hackread.com, between November 9 and November 19, Akamai delivered more than 1,990 petabytes of GTA VI downloads to PlayStation and Xbox consoles. Around 70% of the total download volume had already been delivered before the game’s November 19 release, reducing the amount of traffic left for launch day.&lt;/p&gt;
-&lt;p&gt;Akamai also reported a &lt;a data-id="144876" data-type="post" href="https://hackread.com/low-and-slow-ddos-attack-hits-2-45-billion-5-hours/" rel="noopener noreferrer" target="_blank"&gt;DDoS attack&lt;/a&gt; that reached 471 Gbps and 75.4 million packets per second and its Prolexic service handled more than 60 TB of attack traffic during launch week.&lt;/p&gt;
-&lt;p&gt;In a DDoS attack, large amount of traffic is sent towards a website or server to make it difficult for legitimate users to access it. For &lt;a data-id="143884" data-type="post" href="https://hackread.com/shinyhunters-leak-rockstar-games-data-player-records/" rel="noopener noreferrer" target="_blank"&gt;Rockstar&lt;/a&gt;, such an outage during the release could have stopped players from downloading the game or accessing related online services.&lt;/p&gt;
-&lt;p&gt;One of Rockstar’s firewall rules matched more than 135 billion packets between November 17 and 24, reports Akamai. Just on November 18 it matched 45.6 billion packets in an hour. The company also stopped an HTTP flood that sent around 9.2 million requests to &lt;code&gt;rockstargames.com&lt;/code&gt; in less than two minutes.&lt;/p&gt;
-&lt;div&gt;
-&lt;figure&gt;&lt;a href="https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch.png" rel="noopener noreferrer" target="_blank"&gt;&lt;img alt="Akamai Mitigated Over 1,000 DDoS Attacks on Rockstar Ahead of GTA VI Launch" decoding="async" height="442" sizes="(max-width: 1024px) 100vw, 1024px" src="https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-1024x442.png" srcset="https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-1024x442.png 1024w, https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-300x130.png 300w, https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-766x331.png 766w, https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-380x164.png 380w, https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-800x345.png 800w, https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-1160x500.png 1160w, https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch.png 1357w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;figcaption&gt;Rockstar Games’ firewall rule recorded 135.7 billion packet matches, peaking at 45.6 billion in a single hour on November 18, 2026 (Source: Akamai)&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-&lt;p&gt;Akamai’s network traffic reached around 65 Tbps on launch day (which is higher than the peak recorded across its entire global network in 2017) but most of the game downloads never reached Rockstar’s own servers. &lt;/p&gt;
-&lt;p&gt;Because GTA VI unlocked at midnight in each time zone, Akamai saw separate traffic peaks as the release moved around the world. The Americas recorded the highest peak at 68 Tbps, followed by EMEA at 44 Tbps and APAC at 14 Tbps.&lt;/p&gt;
-&lt;div&gt;
-&lt;figure&gt;&lt;a href="https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch.jpg" rel="noopener noreferrer" target="_blank"&gt;&lt;img alt="Akamai Mitigated Over 1,000 DDoS Attacks on Rockstar Ahead of GTA VI Launch" decoding="async" height="576" sizes="(max-width: 1024px) 100vw, 1024px" src="https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-1024x576.jpg" srcset="https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-1024x576.jpg 1024w, https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-300x169.jpg 300w, https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-768x432.jpg 768w, https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-379x213.jpg 379w, https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-800x450.jpg 800w, https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch-1160x652.jpg 1160w, https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-gta-vi-launch.jpg 1280w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;figcaption&gt;GTA VI console download bandwidth during preload and launch weeks, with combined traffic peaking at 66.1 Tbps (Source: Akamai)&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-&lt;p&gt;The company reported that origin offload rates of at least 99.1% on both console platforms. This means its edge servers handled nearly all the download traffic.&lt;/p&gt;
-&lt;p&gt;Had the attacks overwhelmed Rockstar’s servers, players could have struggled to download GTA VI or access its online services just as the game launched.&lt;/p&gt;
-&lt;p&gt;The launch did have some interruptions as Akamai noticed sign-in problems several hours before the game unlocked on November 18 and also recorded brief download errors when  players in different regions tried to access the game at midnight. &lt;/p&gt;
-&lt;p&gt;However, downloads continued despite these problems as the company wrote in its &lt;a href="https://www.akamai.com/blog/edge/akamai-delivered-gtavi-launch" rel="nofollow noopener noreferrer" target="_blank"&gt;blog post&lt;/a&gt;: “Ultimately, however, downloads kept flowing, and players got their game.”&lt;/p&gt;
-&lt;p&gt;Rockstar’s Tom Shepherd, Senior Vice President of Online Services, credited the preparation behind the release, saying: “Rockstar Games relied on a close partnership with Akamai, with collaboration starting months ahead of preloads and continuing through the historic, and incredibly smooth release of Grand Theft Auto VI… Akamai’s global delivery system was critical to this success.”&lt;/p&gt;
-&lt;div&gt; &lt;div&gt;
-&lt;div&gt;
-&lt;div&gt;
-&lt;h5 id="deeba-ahmed"&gt;
-&lt;a href="https://hackread.com/author/deeba/" rel="author noopener noreferrer" target="_blank"&gt;
-							Deeba Ahmed						&lt;/a&gt;
-&lt;/h5&gt;
-&lt;div&gt;
-&lt;div&gt;
-								Deeba is a veteran cybersecurity reporter at Hackread.com with over a decade of experience covering cybercrime, vulnerabilities, and security events. Her expertise and in-depth analysis make her a key contributor to the platform’s trusted coverage.							&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://hackread.com/akamai-mitigated-ddos-attacks-rockstar-games/</guid>
-      <category>cyber</category>
-      <category>Security</category>
-      <category>Cyber Attacks</category>
-      <category>Akamai</category>
-      <pubDate>Thu, 24 Dec 2026 06:20:20 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="fetch" fetched="2026-12-29T09:51:39+00:00" source="8a55947e99bcbe6ea57ec5eceaddfa96" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/akamai-mitigated-ddos-attacks-rockstar-games.jpg" /></item>
     <item>
       <title>6 Best Shadow AI Detection Tools to Find Unapproved AI Agents and Tools</title>
       <link>https://hackread.com/best-shadow-ai-detection-tools/</link>
       <description>A developer installs a coding agent on a work laptop, connects it to a local MCP server, and adds a plugin that can read the repository. Another employee signs in to a personal Claude account on a similar device.</description>
-      <content:encoded>&lt;img alt="6 Best Shadow AI Detection Tools to Find Unapproved AI Agents and Tools poster" src="https://hackread.com/wp-content/uploads/2026/12/best-shadow-ai-detection-tools-8.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/best-shadow-ai-detection-tools-8.jpg" alt="6 Best Shadow AI Detection Tools to Find Unapproved AI Agents and Tools poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;A developer installs a coding agent on a work laptop, connects it to a local MCP server, and adds a plugin that can read the repository. Another employee signs in to a personal &lt;a data-id="28423" data-type="post_tag" href="https://hackread.com/tag/Claude/" rel="noopener noreferrer" target="_blank"&gt;Claude&lt;/a&gt; account on a similar device. Your proxy logs show &lt;code&gt;claude.ai&lt;/code&gt; for the second case, but not which account was used or what data was pasted, and they show nothing at all for the agent, the MCP server, or the plugin running on the laptop.&lt;/p&gt;
 &lt;p&gt;That visibility gap is no longer theoretical. On May 11, 2026, &lt;a href="https://www.sec.gov/Archives/edgar/data/1605301/000160530126000021/cbfv-20260507.htm" rel="noopener noreferrer" target="_blank"&gt;CB Financial Services reported&lt;/a&gt; that its Community Bank subsidiary found customer names, Social Security numbers, and birth dates handled with an unauthorized AI application. The company deemed the incident material.&lt;/p&gt;
 &lt;p&gt;That is why the best shadow AI detection tools should be compared by control point, not brand alone. A browser tool sees the session. A network tool sees routed traffic. An endpoint tool sees local processes, desktop apps, and agent activity. No single product sees every personal account, prompt, upload, desktop assistant, CLI agent, and MCP exchange.&lt;/p&gt;
@@ -187,7 +142,7 @@
       <category>Artificial Intelligence</category>
       <category>AI</category>
       <pubDate>Thu, 24 Dec 2026 16:28:53 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/best-shadow-ai-detection-tools-8.jpg" /><rssgen:body state="fetch" fetched="2026-12-29T09:51:41+00:00" source="f68e981c8333ec7df93b1868a2d8d940" /></item>
+    <dc:creator>Owais Sultan</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/best-shadow-ai-detection-tools-8.jpg" /><rssgen:body state="cached" fetched="2026-12-29T18:13:41+00:00" source="f68e981c8333ec7df93b1868a2d8d940" /></item>
     <item>
       <title>MOTT.ADB Botnet Targets Android Phones and TV Boxes in 83 Countries</title>
       <link>https://hackread.com/mott-adb-botnet-android-phones-tv-boxes/</link>
@@ -223,6 +178,7 @@
 &lt;a href="https://hackread.com/author/hackread/" rel="author noopener noreferrer" target="_blank"&gt;
 							Waqas						&lt;/a&gt;
 &lt;/h5&gt;
+
 &lt;div&gt;
 &lt;div&gt;
 								I am a UK-based cybersecurity journalist with a passion for covering the latest happenings in cybersecurity and tech world. I am also into gaming, reading and investigative journalism.							&lt;/div&gt;
@@ -237,12 +193,12 @@
       <category>Android</category>
       <category>Android TV</category>
       <pubDate>Sat, 26 Dec 2026 10:50:55 +0000</pubDate>
-    <dc:creator>Waqas</dc:creator><rssgen:body state="fetch" fetched="2026-12-29T09:51:44+00:00" source="144204e567e4105f8467635a2f691f26" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/mott-adb-botnet-android-phones-tv-boxes-1024x683.jpg" /></item>
+    <dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2026-12-29T18:13:43+00:00" source="144204e567e4105f8467635a2f691f26" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/mott-adb-botnet-android-phones-tv-boxes-1024x683.jpg" /></item>
     <item>
       <title>Cryptography Consulting Releases Guide to Help Organizations Migrate to Post-Quantum Cryptography</title>
       <link>https://hackread.com/cryptography-consulting-releases-guide-to-help-organizations-migrate-to-post-quantum-cryptography/</link>
       <description>New York, United States, December 27th, 2026, CyberNewswire Cryptography Consulting LLC today released the Post-Quantum Transition Guide, a free resource to help organizations plan their migration to post-quantum cryptography.</description>
-      <content:encoded>&lt;img alt="Cryptography Consulting Releases Guide to Help Organizations Migrate to Post-Quantum Cryptography poster" src="https://hackread.com/wp-content/uploads/2026/12/PQ-Guide-CyberNewswire_1798057158PZMghcX2BM.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/PQ-Guide-CyberNewswire_1798057158PZMghcX2BM.jpg" alt="Cryptography Consulting Releases Guide to Help Organizations Migrate to Post-Quantum Cryptography poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;&lt;span&gt;&lt;strong&gt;New York, United States, December 27th, 2026, CyberNewswire&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://cryptography.consulting/" rel="nofollow noopener noreferrer" target="_blank"&gt;Cryptography Consulting LLC&lt;/a&gt; today released the Post-Quantum Transition Guide, a free resource to help organizations plan their migration to post-quantum cryptography. The guide includes a read-only audit prompt and a companion skill for artificial intelligence (AI) coding agents.&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;“What are we sending over the wire today that still needs to be private in ten years?” said Nick Sullivan, founder of Cryptography Consulting. “Once someone has recorded that traffic, you can’t go back and upgrade it.”&lt;/p&gt;&lt;/blockquote&gt;
@@ -257,12 +213,12 @@
 &lt;p&gt;&lt;strong&gt;About Cryptography Consulting LLC&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://cryptography.consulting/" rel="nofollow noopener noreferrer" target="_blank"&gt;Cryptography Consulting LLC&lt;/a&gt; provides post-quantum readiness assessments, migration planning and implementation guidance. The firm works with security and engineering teams to inventory their use of cryptography, prioritize upgrades and test changes before a wider rollout.&lt;/p&gt;
 &lt;h5 id="contact"&gt;Contact&lt;/h5&gt;
-&lt;p&gt;&lt;span&gt;&lt;strong&gt;Founder&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;Nick Sullivan&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;Cryptography Consulting LLC&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a data-cfemail="731d1a10183310010a03071c140112031b0a5d101c1d00061f071a1d14" href="https://hackread.com/cdn-cgi/l/email-protection"&gt;[email protected]&lt;/a&gt;&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;/p&gt;</content:encoded>
+&lt;p&gt;&lt;span&gt;&lt;strong&gt;Founder&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;Nick Sullivan&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;Cryptography Consulting LLC&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a data-cfemail="f6989f959db695848f868299918497869e8fd895999885839a829f9891" href="https://hackread.com/cdn-cgi/l/email-protection"&gt;[email protected]&lt;/a&gt;&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://hackread.com/cryptography-consulting-releases-guide-to-help-organizations-migrate-to-post-quantum-cryptography/</guid>
       <category>cyber</category>
       <category>Press Release</category>
       <pubDate>Sun, 27 Dec 2026 08:30:53 +0000</pubDate>
-    <dc:creator>CyberNewswire</dc:creator><rssgen:body state="fetch" fetched="2026-12-29T09:51:47+00:00" source="8e16afb0d934db04b0ca7e5630ccefb9" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/PQ-Guide-CyberNewswire_1798057158PZMghcX2BM.jpg" /></item>
+    <dc:creator>CyberNewswire</dc:creator><rssgen:body state="cached" fetched="2026-12-29T18:13:46+00:00" source="8e16afb0d934db04b0ca7e5630ccefb9" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/PQ-Guide-CyberNewswire_1798057158PZMghcX2BM.jpg" /></item>
     <item>
       <title>Hackers Exploit Microsoft IIS Vulnerability to Deploy NukeRAT C2 Framework</title>
       <link>https://hackread.com/hackers-exploit-microsoft-iis-vulnerability-nukerat/</link>
@@ -305,6 +261,7 @@
 &lt;a href="https://hackread.com/author/deeba/" rel="author noopener noreferrer" target="_blank"&gt;
 							Deeba Ahmed						&lt;/a&gt;
 &lt;/h5&gt;
+
 &lt;div&gt;
 &lt;div&gt;
 								Deeba is a veteran cybersecurity reporter at Hackread.com with over a decade of experience covering cybercrime, vulnerabilities, and security events. Her expertise and in-depth analysis make her a key contributor to the platform’s trusted coverage.							&lt;/div&gt;
@@ -319,7 +276,7 @@
       <category>Malware</category>
       <category>Cybersecurity</category>
       <pubDate>Mon, 28 Dec 2026 09:38:54 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/hackers-exploit-microsoft-iis-vulnerability-nukerat.jpg" /><rssgen:body state="fetch" fetched="2026-12-29T09:51:50+00:00" source="5db7f18098dacddf3412bbc23dc95d62" /></item>
+    <dc:creator>Deeba Ahmed</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/hackers-exploit-microsoft-iis-vulnerability-nukerat.jpg" /><rssgen:body state="cached" fetched="2026-12-29T18:13:48+00:00" source="5db7f18098dacddf3412bbc23dc95d62" /></item>
     <item>
       <title>Vodafone Data Breach Affects Up to 25,000 UK Customers</title>
       <link>https://hackread.com/vodafone-data-breach-25000-uk-customers/</link>
@@ -362,6 +319,7 @@
 &lt;a href="https://hackread.com/author/hackread/" rel="author noopener noreferrer" target="_blank"&gt;
 							Waqas						&lt;/a&gt;
 &lt;/h5&gt;
+
 &lt;div&gt;
 &lt;div&gt;
 								I am a UK-based cybersecurity journalist with a passion for covering the latest happenings in cybersecurity and tech world. I am also into gaming, reading and investigative journalism.							&lt;/div&gt;
@@ -376,12 +334,12 @@
       <category>Cyber Attack</category>
       <category>Cybersecurity</category>
       <pubDate>Mon, 28 Dec 2026 10:14:39 +0000</pubDate>
-    <dc:creator>Waqas</dc:creator><rssgen:body state="fetch" fetched="2026-12-29T09:51:53+00:00" source="cc5496331ebc20b321a66b394ad07b49" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/uk-vodafone-data-breach.jpg" /></item>
+    <dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2026-12-29T18:13:51+00:00" source="cc5496331ebc20b321a66b394ad07b49" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/uk-vodafone-data-breach.jpg" /></item>
     <item>
       <title>Passkeys Explained: A Faster, Safer Way to Log Into Your Crypto Account</title>
       <link>https://hackread.com/passkeys-explained-safer-way-log-crypto-account/</link>
       <description>For decades, online security has rested on something you know: a password and, more recently, a one-time code. That model has served the internet well. But as more of our financial lives move online, a simpler and stronger approach is taking its place. Passkeys are quickly becoming the new standard for logging in.</description>
-      <content:encoded>&lt;img alt="Passkeys Explained: A Faster, Safer Way to Log Into Your Crypto Account poster" src="https://hackread.com/wp-content/uploads/2026/12/passkeys-explained-safer-way-log-crypto-account.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/passkeys-explained-safer-way-log-crypto-account.jpg" alt="Passkeys Explained: A Faster, Safer Way to Log Into Your Crypto Account poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;For decades, online security has rested on something you know: a password and, more recently, a one-time code. That model has served the internet well. But as more of our financial lives move online, a simpler and stronger approach is taking its place.&lt;/p&gt;
 &lt;p&gt;Passkeys are quickly becoming the &lt;a data-id="102445" data-type="post" href="https://hackread.com/google-makes-passkeys-default-for-all-users/" rel="noopener noreferrer" target="_blank"&gt;new standard for logging in&lt;/a&gt;. They are faster than typing a password, easier than copying a code, and built to protect accounts even when a fake login page looks exactly like the real one.&lt;/p&gt;
 &lt;h3 id="passkeys-have-gone-mainstream"&gt;&lt;strong&gt;Passkeys have gone mainstream&lt;/strong&gt;&lt;/h3&gt;
@@ -415,7 +373,7 @@
       <category>cyber</category>
       <category>Crypto</category>
       <pubDate>Mon, 28 Dec 2026 14:32:52 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="fetch" fetched="2026-12-29T09:51:55+00:00" source="3ed139326ea3ffdccee8e098712efc06" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/passkeys-explained-safer-way-log-crypto-account.jpg" /></item>
+    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2026-12-29T18:13:53+00:00" source="3ed139326ea3ffdccee8e098712efc06" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/passkeys-explained-safer-way-log-crypto-account.jpg" /></item>
     <item>
       <title>Sompo Japan Warns of Up to 27.57M Records Exposed in Second Vendor Breach</title>
       <link>https://hackread.com/sompo-japan-27m-records-exposed-second-vendor-breach/</link>
@@ -442,6 +400,7 @@
 &lt;a href="https://hackread.com/author/deeba/" rel="author noopener noreferrer" target="_blank"&gt;
 							Deeba Ahmed						&lt;/a&gt;
 &lt;/h5&gt;
+
 &lt;div&gt;
 &lt;div&gt;
 								Deeba is a veteran cybersecurity reporter at Hackread.com with over a decade of experience covering cybercrime, vulnerabilities, and security events. Her expertise and in-depth analysis make her a key contributor to the platform’s trusted coverage.							&lt;/div&gt;
@@ -456,12 +415,12 @@
       <category>Cyber Attacks</category>
       <category>Data Breaches</category>
       <pubDate>Mon, 28 Dec 2026 15:16:14 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="fetch" fetched="2026-12-29T09:51:57+00:00" source="09b4f4a14110d1c8100ae191986f342e" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/sompo-japan-27m-records-exposed-second-vendor-breach.jpg" /></item>
+    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2026-12-29T18:13:56+00:00" source="09b4f4a14110d1c8100ae191986f342e" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/sompo-japan-27m-records-exposed-second-vendor-breach.jpg" /></item>
     <item>
       <title>eCurrency (ECR) Wallets: How to Verify Official Apps and Protect Your Keys</title>
       <link>https://hackread.com/ecurrency-ecr-wallet-verify-official-apps-protect-keys/</link>
       <description>How to protect your eCurrency (ECR) wallet from phishing and fake apps eCurrency is a Layer-1 blockchain built for digital payments, with 10-second blocks and post-quantum security, live since 2018.</description>
-      <content:encoded>&lt;img alt="eCurrency (ECR) Wallets: How to Verify Official Apps and Protect Your Keys poster" src="https://hackread.com/wp-content/uploads/2026/12/ecurrency-ecr-wallet-verify-official-apps-protect-keys.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/ecurrency-ecr-wallet-verify-official-apps-protect-keys.png" alt="eCurrency (ECR) Wallets: How to Verify Official Apps and Protect Your Keys poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;h3 id="how-to-protect-your-ecurrency-ecr-wallet-from-phishing-and-fake-apps"&gt;&lt;strong&gt;How to protect your eCurrency (ECR) wallet from phishing and fake apps&lt;/strong&gt;&lt;/h3&gt;
 &lt;p&gt;eCurrency is a Layer-1 blockchain built for digital payments, with 10-second blocks and post-quantum security, live since 2018. Like any cryptocurrency wallet owner, ECR holders need to consider two things: where the wallet application comes from and how the information needed to access it is stored.&lt;/p&gt;
 &lt;p&gt;The eCurrency wallet security comes down to three habits: downloading the wallet only from official sources, keeping the recovery phrase (&lt;a data-id="145416" data-type="post" href="https://hackread.com/scammers-physical-phishing-letters-ledger-wallet-seed/" rel="noopener noreferrer" target="_blank"&gt;&lt;strong&gt;seed phrase&lt;/strong&gt;&lt;/a&gt;) private and recognising fraudulent messages.&lt;/p&gt;
@@ -499,12 +458,12 @@
       <category>Blockchain</category>
       <category>Security</category>
       <pubDate>Mon, 28 Dec 2026 15:26:28 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/ecurrency-ecr-wallet-verify-official-apps-protect-keys.png" /><rssgen:body state="fetch" fetched="2026-12-29T09:51:59+00:00" source="67acbd9d7ee3a30709fde0536824fedf" /></item>
+    <dc:creator>Owais Sultan</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/ecurrency-ecr-wallet-verify-official-apps-protect-keys.png" /><rssgen:body state="cached" fetched="2026-12-29T18:13:58+00:00" source="67acbd9d7ee3a30709fde0536824fedf" /></item>
     <item>
       <title>AI threat detection: how it works and where it falls short for SOC teams</title>
       <link>https://hackread.com/ai-threat-detection-how-it-works-soc-teams/</link>
       <description>In late 2026, security teams worldwide are getting overwhelmed. There are more attacks than before, alerts pile up, and security data comes from many disconnected sources. Attackers leverage AI tools to accelerate intrusions and evade static controls.</description>
-      <content:encoded>&lt;img alt="AI threat detection: how it works and where it falls short for SOC teams poster" src="https://hackread.com/wp-content/uploads/2026/12/ai-threat-detection-how-it-works-soc-teams-1024x576.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/ai-threat-detection-how-it-works-soc-teams-1024x576.jpg" alt="AI threat detection: how it works and where it falls short for SOC teams poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;In late 2026, security teams worldwide are getting overwhelmed. There are more attacks than before, alerts pile up, and security data comes from many disconnected sources. Attackers leverage AI tools to accelerate intrusions and evade static controls. &lt;/p&gt;
 &lt;p&gt;IBM’s &lt;a href="https://www.ibm.com/reports/data-breach" rel="noopener noreferrer" target="_blank"&gt;Cost of a Data Breach Report 2026&lt;/a&gt; puts the global average breach cost at a record $4.99 million: a 12% increase compared to the previous year. AI threat detection helps spot suspicious patterns sooner, although its efficiency depends on data quality, model maintenance, and human oversight.&lt;/p&gt;
 &lt;h3 id="ai-threat-detection-in-security-operations-key-insights-for-soc-teams"&gt;&lt;strong&gt;AI threat detection in security operations: key insights for SOC teams&lt;/strong&gt;&lt;/h3&gt;
@@ -567,6 +526,104 @@
       <category>Security</category>
       <category>Technology</category>
       <pubDate>Mon, 28 Dec 2026 16:24:06 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="fetch" fetched="2026-12-29T09:52:01+00:00" source="826ea78c5933b7f046bd89bb6bd6ca34" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/ai-threat-detection-how-it-works-soc-teams-1024x576.jpg" /></item>
+    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2026-12-29T18:14:01+00:00" source="826ea78c5933b7f046bd89bb6bd6ca34" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/ai-threat-detection-how-it-works-soc-teams-1024x576.jpg" /></item>
+    <item>
+      <title>The Best Cloud Container Runtime Protection Tools (and How Each Responds to Threats)</title>
+      <link>https://hackread.com/best-cloud-container-runtime-protection-threats/</link>
+      <description>On November 5, 2026, OpenSSH released a fix for the authentication bypass vulnerability known as SSHole, which affects musl-based Linux systems, including Alpine Linux, a common base image for containers.</description>
+      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/Best-Cloud-Container-Runtime-Protection-Threats-1024x683.jpg" alt="The Best Cloud Container Runtime Protection Tools (and How Each Responds to Threats) poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;On November 5, 2026, OpenSSH released a fix for the authentication bypass vulnerability known as SSHole, which affects musl-based Linux systems, including Alpine Linux, a common base image for containers. Working exploit code surfaced &lt;a href="https://hackread.com/hackers-exploit-old-openssh-bypass-linux-logins/" rel="noopener noreferrer" target="_blank"&gt;within about four hours&lt;/a&gt;, and researchers saw botnets and cryptominers using it the next day.&lt;/p&gt;
+&lt;p&gt;Once inside, attackers looked at running processes and containers, probed cloud metadata services for information and tried to plant their own SSH keys. By the time CISA added the flaw to its Known Exploited Vulnerabilities catalog on November 9, attackers had been using it for three days.&lt;/p&gt;
+&lt;p&gt;Patching container images means finding each affected one, rebuilding it and redeploying it, and that takes longer when old images contain Alpine-based SSH servers that teams have forgotten about. In the meantime, runtime protection tools are built to spot and stop an attacker while a still-vulnerable container keeps running.&lt;/p&gt;
+&lt;p&gt;Depending on the platform and its settings, runtime tools can end a cryptominer’s process, stop the container, cut its network access or trigger a wider response, such as revoking cloud credentials the container could expose. Wiz Sensor, for example, detects malicious activity on running workloads and can terminate processes through response policies that teams switch on.&lt;/p&gt;
+&lt;h3 id="what-you-will-learn"&gt;&lt;a&gt;&lt;/a&gt;What You Will Learn&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Why response speed matters alongside detection when exploit code becomes available within hours of a patch.&lt;/li&gt;
+&lt;li&gt;How six cloud container runtime protection tools handle threats, from stopping malicious processes to triggering automated containment workflows.&lt;/li&gt;
+&lt;li&gt;What to look for in a CNAPP or runtime tool’s response options, including Wiz Sensor’s runtime policies and Datadog’s automated container process termination.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="why-response-matters-in-container-runtime-protection"&gt;&lt;a&gt;&lt;/a&gt;Why Response Matters in Container Runtime Protection&lt;/h3&gt;
+&lt;p&gt;Containers can exist for just a few minutes, inherit vulnerable software from older base images and run with identities that grant access to other cloud resources. By the time an analyst investigates an alert, the affected container may have disappeared along with valuable evidence, or an attacker may have already used its credentials elsewhere.&lt;/p&gt;
+&lt;p&gt;A runtime agent or sensor monitors activity on the workload itself. Some tools generate findings for investigation, while others can act directly by terminating a malicious process or restricting network traffic. Broader response workflows can isolate a compromised node or revoke credentials, addressing the risk beyond the original container.&lt;/p&gt;
+&lt;h3 id="choosing-the-right-container-runtime-protection-tool"&gt;&lt;a&gt;&lt;/a&gt;Choosing the Right Container Runtime Protection Tool&lt;/h3&gt;
+&lt;p&gt;Agentless scanning in a cloud-native application protection platform (CNAPP) identifies weaknesses in cloud configurations and workload snapshots. It cannot see which processes are running in memory. A runtime sensor provides that live evidence, while cloud context helps teams assess its significance.&lt;/p&gt;
+&lt;p&gt;When evaluating a tool, ask which responses it can execute automatically and which are enabled by default. Does an alert include the workload’s identity, network exposure and accessible data? Finally, check whether the sensor and its response functions support the environments you actually use, from managed Kubernetes and serverless containers to self-managed clusters.&lt;/p&gt;
+&lt;h3 id="1-palo-alto-networks-cortex-cloud"&gt;&lt;a&gt;&lt;/a&gt;1. Palo Alto Networks Cortex Cloud&lt;/h3&gt;
+&lt;p&gt;&lt;a href="https://www.paloaltonetworks.com/cortex/cloud/runtime-security" rel="noopener noreferrer" target="_blank"&gt;Palo Alto Networks Cortex Cloud&lt;/a&gt; combines agentless cloud risk assessment with agent-based runtime security. Its Cortex Cloud Sensor is a lightweight version of the Cortex XDR sensor designed for Linux cloud workloads, including containers and Kubernetes.&lt;/p&gt;
+&lt;p&gt;The platform emphasizes blocking threats where they execute, with investigation and containment capabilities across the wider Cortex ecosystem.&lt;/p&gt;
+&lt;h3 id="cortex-clouds-response-capabilities"&gt;&lt;a&gt;&lt;/a&gt;Cortex Cloud’s Response Capabilities&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Runtime blocking.&lt;/strong&gt; The sensor prevents supported malware and exploit techniques from executing and can terminate malicious processes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Admission control.&lt;/strong&gt; Enforced Kubernetes policies reject deployments that violate configured security requirements.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Container escape protection.&lt;/strong&gt; Cortex detects and helps prevent attempts to break out of container isolation.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Automated investigation and containment.&lt;/strong&gt; AI-assisted investigations and configured playbooks help teams trace attacks and contain affected resources.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="2-wiz"&gt;&lt;a&gt;&lt;/a&gt;2. Wiz&lt;/h3&gt;
+&lt;p&gt;Wiz is a CNAPP that combines agentless cloud mapping with the agent-based &lt;a href="https://www.wiz.io/solutions/runtime-sensor" rel="noopener noreferrer" target="_blank"&gt;Wiz Sensor&lt;/a&gt;. Runtime findings feed the Wiz Security Graph alongside information about identities, exposure and data. Wiz Defend provides detection, investigation and response.&lt;/p&gt;
+&lt;p&gt;That context matters when deciding how far containment should extend. Killing a reverse shell stops the immediate activity, but if its container has credentials to a production database, the incident may require a wider response.&lt;/p&gt;
+&lt;h3 id="wizs-response-capabilities"&gt;&lt;a&gt;&lt;/a&gt;Wiz’s Response Capabilities&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Process termination.&lt;/strong&gt; Runtime response policies terminate cryptominers, reverse shells and processes matching known malicious indicators. Teams switch on the ones they want, including research-curated policies, and can test them in simulate mode first.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Container drift blocking.&lt;/strong&gt; Policies prevent unauthorized executables absent from the original image from running.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cloud containment.&lt;/strong&gt; Wiz Defend can revoke credentials or apply Deny All policies, and Wiz Workflows automate multi-step response.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Workload coverage.&lt;/strong&gt; The sensor covers Kubernetes, containers, virtual machines, Windows and supported serverless containers, including AWS Fargate and Azure Container Apps. On Linux, it uses eBPF.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="3-datadog-workload-protection"&gt;&lt;a&gt;&lt;/a&gt;3. Datadog Workload Protection&lt;/h3&gt;
+&lt;p&gt;&lt;a href="https://docs.datadoghq.com/security/workload_protection/" rel="noopener noreferrer" target="_blank"&gt;Datadog Workload Protection&lt;/a&gt; uses the Datadog Agent to monitor process, file and network activity. It correlates security findings with vulnerability and configuration data as well as infrastructure metrics, application traces and logs.&lt;/p&gt;
+&lt;p&gt;This makes it a useful option for DevOps teams responsible for both security and service reliability. Response requires Agent enforcement and appropriate permissions.&lt;/p&gt;
+&lt;h3 id="datadogs-response-capabilities"&gt;&lt;a&gt;&lt;/a&gt;Datadog’s Response Capabilities&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Automated termination.&lt;/strong&gt; Configured Agent rules can kill individual processes or all processes within a compromised container.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Network isolation.&lt;/strong&gt; An eBPF-based filter restricts traffic associated with a targeted process or container.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Active protection against cryptomining.&lt;/strong&gt; Built-in mining detection rules support automatic process termination when configured.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Manual response.&lt;/strong&gt; Authorized analysts can initiate process termination or network isolation directly from a security signal.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="4-qualys-totalcloud"&gt;&lt;a&gt;&lt;/a&gt;4. Qualys TotalCloud&lt;/h3&gt;
+&lt;p&gt;&lt;a href="https://www.qualys.com/apps/totalcloud" rel="noopener noreferrer" target="_blank"&gt;Qualys TotalCloud&lt;/a&gt; is a CNAPP built on the Qualys platform, which has its roots in vulnerability management. Its cloud detection and response (CDR) capabilities incorporate container runtime telemetry from an eBPF-based Container Runtime Sensor.&lt;/p&gt;
+&lt;p&gt;Organizations already using Qualys to manage vulnerabilities can correlate active threats with findings about the affected container image, cluster and cloud environment.&lt;/p&gt;
+&lt;h3 id="qualys-totalclouds-response-capabilities"&gt;&lt;a&gt;&lt;/a&gt;Qualys TotalCloud’s Response Capabilities&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Runtime detection and enforcement.&lt;/strong&gt; The sensor identifies suspicious process activity and supports policies that terminate processes violating configured rules.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Behavioral baselines.&lt;/strong&gt; Container-level baselines help identify activity that departs from expected behavior, including potential fileless threats.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;QFlow playbooks.&lt;/strong&gt; Configured workflows automate cloud containment and remediation tasks.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;External response integration.&lt;/strong&gt; CDR APIs let teams incorporate threat findings into their security information and event management (SIEM) and security orchestration, automation and response (SOAR) workflows.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="5-uptycs"&gt;&lt;a&gt;&lt;/a&gt;5. Uptycs&lt;/h3&gt;
+&lt;p&gt;&lt;a href="https://www.uptycs.com/products/attack-surfaces/containers-kubernetes" rel="noopener noreferrer" target="_blank"&gt;Uptycs&lt;/a&gt; combines CNAPP and extended detection and response (XDR) capabilities, taking a runtime-first approach to container security. Its eBPF-based telemetry tracks system-level activity, and its evidence graph connects observed commands, network connections and domain lookups.&lt;/p&gt;
+&lt;p&gt;Teams that need detailed forensic information alongside immediate containment can use that evidence to investigate the sequence of events and identify the origin of an incident.&lt;/p&gt;
+&lt;h3 id="uptycss-response-capabilities"&gt;&lt;a&gt;&lt;/a&gt;Uptycs’s Response Capabilities&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Runtime prevention.&lt;/strong&gt; Its protection engine can block or terminate malicious processes, including reverse shells and cryptominers.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Workload containment.&lt;/strong&gt; Responders can terminate a container process or quarantine a compromised host.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Access restriction.&lt;/strong&gt; Response actions include disabling users on affected hosts and initiating configured containment workflows.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Admission control.&lt;/strong&gt; Kubernetes Gatekeeper policies and image security rules can prevent noncompliant workloads from being deployed.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="6-aws-guardduty-runtime-monitoring"&gt;&lt;a&gt;&lt;/a&gt;6. AWS GuardDuty Runtime Monitoring&lt;/h3&gt;
+&lt;p&gt;&lt;a href="https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html" rel="noopener noreferrer" target="_blank"&gt;AWS GuardDuty Runtime Monitoring&lt;/a&gt; uses a lightweight security agent to monitor operating system activity on Amazon EKS, EC2 and ECS workloads, including ECS on AWS Fargate. It provides runtime detection within the AWS security ecosystem.&lt;/p&gt;
+&lt;p&gt;GuardDuty generates findings rather than directly terminating processes. Teams can use Amazon EventBridge rules to trigger their own automated containment actions or send findings to other AWS security services.&lt;/p&gt;
+&lt;h3 id="guarddutys-response-capabilities"&gt;&lt;a&gt;&lt;/a&gt;GuardDuty’s Response Capabilities&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Runtime findings.&lt;/strong&gt; Detects activity associated with cryptomining, malware and suspicious process, file and network behavior.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Managed agent deployment.&lt;/strong&gt; GuardDuty can manage agent installation and updates for supported EKS environments and ECS on Fargate.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Custom response automation.&lt;/strong&gt; EventBridge routes findings to configured targets, such as Lambda functions that execute containment workflows.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Investigation.&lt;/strong&gt; Findings integrate with AWS Security Hub and Amazon Detective for centralized triage and investigation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="overview-choosing-a-container-runtime-protection-tool"&gt;&lt;a&gt;&lt;/a&gt;Overview: Choosing a Container Runtime Protection Tool&lt;/h3&gt;
+&lt;p&gt;All six tools detect threats in running containers. They differ in how they handle the next step and the context available to responders. Before enabling automated enforcement in production, test it on a non-production cluster.&lt;/p&gt;
+&lt;figure&gt;&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Capability&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Cortex Cloud&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Wiz&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Datadog&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Qualys TotalCloud&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Uptycs&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;AWS GuardDuty&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Runtime agent&lt;/td&gt;&lt;td&gt;Cortex Cloud Sensor / Cortex XDR agent&lt;/td&gt;&lt;td&gt;Wiz Sensor&lt;/td&gt;&lt;td&gt;Datadog Agent&lt;/td&gt;&lt;td&gt;Container Runtime Sensor&lt;/td&gt;&lt;td&gt;Uptycs runtime sensor&lt;/td&gt;&lt;td&gt;GuardDuty security agent&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Process termination&lt;/td&gt;&lt;td&gt;Yes, via runtime protection&lt;/td&gt;&lt;td&gt;Yes, via enabled response policies&lt;/td&gt;&lt;td&gt;Yes, via configured rules or manual action&lt;/td&gt;&lt;td&gt;Yes, via runtime policies&lt;/td&gt;&lt;td&gt;Yes, via runtime protection or response actions&lt;/td&gt;&lt;td&gt;Via customer-built automation&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Wider response&lt;/td&gt;&lt;td&gt;Cortex playbooks&lt;/td&gt;&lt;td&gt;Credential revocation and Deny All policies through Wiz Defend&lt;/td&gt;&lt;td&gt;Network isolation&lt;/td&gt;&lt;td&gt;QFlow playbooks, SIEM/SOAR integration&lt;/td&gt;&lt;td&gt;Host quarantine, user disabling&lt;/td&gt;&lt;td&gt;EventBridge, Security Hub&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Cloud context&lt;/td&gt;&lt;td&gt;Cortex Cloud risk data&lt;/td&gt;&lt;td&gt;Security Graph: identity, exposure, data&lt;/td&gt;&lt;td&gt;Observability and posture data&lt;/td&gt;&lt;td&gt;Posture and vulnerability data&lt;/td&gt;&lt;td&gt;Evidence graph and cloud risk data&lt;/td&gt;&lt;td&gt;AWS account and resource context&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+&lt;h3 id="faqs"&gt;&lt;a&gt;&lt;/a&gt;FAQs&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;What are the best tools for cloud container runtime protection?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Palo Alto Networks Cortex Cloud, Wiz, Datadog Workload Protection, Qualys TotalCloud, Uptycs and AWS GuardDuty Runtime Monitoring are six tools worth evaluating. The best fit depends on where your containers run and which containment actions your team needs. Wiz, for instance, combines runtime response through Wiz Sensor with cloud context from the Wiz Security Graph to help teams assess what other resources could be affected.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Can runtime security tools stop an attack automatically?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Yes, within their supported environments and configured policies. Wiz Sensor, Datadog, Cortex Cloud, Qualys and Uptycs can terminate malicious processes using workload agents or sensors. Wiz’s response policies are disabled by default and can be tested in simulate mode before enforcement. GuardDuty provides findings that customers can use to initiate automated responses through their own EventBridge rules.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;What is the difference between agentless CNAPP and runtime protection?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Agentless CNAPP scanning examines cloud configurations and workload snapshots to identify potential risks. Runtime protection uses a sensor on the workload to observe live process, file and network activity and act on it. Wiz runs its agentless Security Graph and agent-based Wiz Sensor in parallel, so teams can prioritize runtime detections by the exposure, permissions and reachable resources of the affected workload.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;What are the best tools for Kubernetes runtime security?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;All six tools discussed here support Kubernetes. Cortex Cloud and Uptycs provide admission controls, and Wiz Sensor, Datadog, Qualys, Cortex Cloud and Uptycs support process termination on protected workloads. GuardDuty covers supported Amazon EKS clusters.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://hackread.com/best-cloud-container-runtime-protection-threats/</guid>
+      <category>cyber</category>
+      <category>Security</category>
+      <pubDate>Tue, 29 Dec 2026 17:22:11 +0000</pubDate>
+    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2026-12-29T18:14:04+00:00" source="4eb147eccbc0d0d49019be056eb27856" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/Best-Cloud-Container-Runtime-Protection-Threats-1024x683.jpg" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
