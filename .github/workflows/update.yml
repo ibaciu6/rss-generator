@@ -514,6 +514,27 @@ jobs:
             echo "Closed feed health issue #$number."
           fi
 
+  # Failsafe (2026-12-28): a streaming feed frozen on an unchanged set
+  # while generation succeeds (PreDB episodes, 2026-12-24) must turn
+  # the run red. Separate job after publish, reading the just-published
+  # feed-stats from main, so feeds and the Pages deploy are never
+  # blocked -- only the run's conclusion fails, which notifies.
+  failsafe:
+    runs-on: ubuntu-latest
+    needs: generate-and-publish
+    if: always() && needs.generate-and-publish.result != 'skipped'
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout published main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Fail the run if any feed is frozen
+        run: PYTHONPATH=. python3 scripts/ci_feed_summary.py fail-if-frozen --feeds-dir feeds
+
   deploy:
     runs-on: ubuntu-latest
     needs: generate-and-publish
