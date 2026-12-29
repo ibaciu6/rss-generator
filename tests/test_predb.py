@@ -223,10 +223,11 @@ def test_config_site_shape():
     # Split 2026-12-24: movies and episodes no longer compete for
     # one cap; both fetch all sections and filter by kind.
     assert "predb-releases" not in sites
-    for name, feed_file, display, kind in (
-        ("predb-movies", "predb-movies.xml", "PreDB Movies", "movie"),
+    for name, feed_file, display, kind, cap in (
+        ("predb-movies", "predb-movies.xml", "PreDB Movies", "movie",
+         90),
         ("predb-episodes", "predb-episodes.xml", "PreDB Episodes",
-         "series"),
+         "series", 200),
     ):
         site = sites[name]
         assert site.enabled and site.json_parser == "predb"
@@ -253,4 +254,4 @@ def test_config_site_shape():
         # items fall out unpublished.
         assert all("limit=100" in u
                    for u in [site.url, *site.fallback_urls])
-        assert site.max_items == 90
+        assert site.max_items == cap
