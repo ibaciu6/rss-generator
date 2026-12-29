@@ -469,6 +469,15 @@ class TestEpisodeStepper:
         error must come down when the load event finally fires, hint
         included, instead of sitting over the video."""
         _open(page, EPISODE)
+        # Settle the frame first: the aborted embed's own load event can
+        # arrive late on a slow runner and would retract the error this
+        # test is about to stage, racing the assertion below.
+        page.evaluate(
+            "() => new Promise(resolve => {"
+            " const f = document.getElementById('player');"
+            " f.addEventListener('load', resolve, { once: true });"
+            " setTimeout(resolve, 2000); f.src = 'about:blank'; })"
+        )
         page.evaluate(
             "() => { const e = document.getElementById('error');"
             " e.querySelector('div').textContent ="
