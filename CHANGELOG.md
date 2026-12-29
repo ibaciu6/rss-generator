@@ -1,3 +1,14 @@
+# [2026-12-29] - PreDB Episodes cap widened
+
+- **PreDB Episodes cap 90 → 200.** After the exact-section fix the
+  feed flowed again but sat at cap 90/90 with only a 12.9h window
+  (~7 episodes/hour burst inflow), so a ~16h publish gap plus
+  reader polling lag could push items out before they were seen.
+  The five section queries return ~303 distinct episodes, so the
+  fetch window does not bind and cap 200 keeps ~28h even at burst
+  rate. Movies stay at 90 (below cap). Expect a one-time backfill
+  of ~110 older episodes as unread on first publish.
+
 # [2026-12-29] - Player episode nav and false error overlay
 
 - **Previous/Next episode moved to the top bar**, on the same line as
