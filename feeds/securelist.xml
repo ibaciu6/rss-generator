@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 07:08:02 +0000</lastBuildDate>
-    <pubDate>Tue, 29 Dec 2026 07:08:02 +0000</pubDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:40:39 +0000</lastBuildDate>
+    <pubDate>Tue, 29 Dec 2026 09:40:39 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>The cloud’s External layer: how pentesters cross the first trust boundary</title>
@@ -1662,9 +1662,9 @@ Modularity lets you maintain parallel version streams for the same package. For 
 &lt;p&gt;This communication method is often used to control botnets. In this setup, only one node on the network needs a connection to the external C2 server. The other hosts connect to that node and pass commands along the chain. Attackers use this setup to control multiple hosts without exposing all infected machines to detection at once.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://securelist.com/tr/how-malware-communicates-with-c2-servers/122579/</guid>
       <category>cyber</category>
-      <category>P2P networks</category>
-      <category>Threat hunting</category>
-      <category>Metasploit</category>
+      <category>AdaptixC2</category>
+      <category>Beacon</category>
+      <category>CobaltStrike</category>
       <pubDate>Mon, 28 Dec 2026 11:00:16 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/2026/12/28102350/c2-communication-101-featured-image-990x400.jpg" /><dc:creator>Valery Akulenko, Denis Savenkov, Alexander Chudnov, Kirill Rassokhin</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>

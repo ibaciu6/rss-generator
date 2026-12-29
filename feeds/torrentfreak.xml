@@ -8,75 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 07:03:28 +0000</lastBuildDate>
-    <pubDate>Tue, 29 Dec 2026 07:03:28 +0000</pubDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:40:55 +0000</lastBuildDate>
+    <pubDate>Tue, 29 Dec 2026 09:40:55 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Proton VPN Says It Has Never Blocked a Site on LaLiga’s Piracy Blocklists (Update)</title>
-      <link>https://torrentfreak.com/proton-vpn-says-it-has-never-blocked-a-site-on-laligas-piracy-blocklists/</link>
-      <description>VPNs have long been a thorn in the side of LaLiga, as they can be used to bypass the ISP blocking orders the league has secured in Spanish courts. In February, the football league announced that a commercial court in Córdoba had ordered Proton VPN and NordVPN to block pirate streams too.</description>
-      <content:encoded>&lt;p&gt;&lt;img alt="protonvpn" decoding="async" sizes="auto, (max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/protonvpn-600x337.webp" srcset="https://torrentfreak.com/images/protonvpn-600x337.webp 600w, https://torrentfreak.com/images/protonvpn-300x169.webp 300w, https://torrentfreak.com/images/protonvpn-150x84.webp 150w, https://torrentfreak.com/images/protonvpn.webp 644w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;VPNs have long been a thorn in the side of &lt;a href="https://en.wikipedia.org/wiki/La_Liga"&gt;LaLiga&lt;/a&gt;, as they can be used to bypass the ISP blocking orders the league has secured in Spanish courts.&lt;/p&gt;
-&lt;p&gt;In February, the football league announced that a commercial court in Córdoba had &lt;a href="https://torrentfreak.com/spanish-court-orders-protonvpn-and-nordvpn-to-block-pirate-football-streams/"&gt;ordered Proton VPN and NordVPN&lt;/a&gt; to block pirate streams too. The injunction was granted without hearing the VPN providers. &lt;/p&gt;
-&lt;p&gt;The blocking order is dynamic, allowing LaLiga and Telefónica Audiovisual Digital to add new targets at any time. Since mid-August, new piracy blocklists have arrived on a weekly basis, Proton says.&lt;/p&gt;
-&lt;p&gt;“Proton has never blocked any of the sites on these lists shared by LaLiga,” Proton’s Head of Legal Marc Løebekken writes in a &lt;a href="https://proton.me/blog/eu-piracy-watch-list"&gt;blog post&lt;/a&gt; published on Thursday.&lt;/p&gt;
-&lt;h2&gt;217,080 Entries in 14 Minutes&lt;/h2&gt;
-&lt;p&gt;The blog post shares Proton’s response to the European Commission’s Counterfeit and Piracy Watch List consultation. &lt;/p&gt;
-&lt;p&gt;In that letter, the company asked the Commission not to list &lt;a href="https://protonvpn.com/"&gt;Proton VPN&lt;/a&gt;. This is partly a response to LaLiga, which previously &lt;a href="https://torrentfreak.com/laliga-wants-major-vpns-on-eu-piracy-watch-list-over-affiliate-marketing/"&gt;asked&lt;/a&gt; for Proton VPN and three other VPN providers to be added, citing affiliate marketing that promotes circumventing blocking orders. &lt;/p&gt;
-&lt;p&gt;Proton calls that accusation categorically untrue. In addition, the letter provides more context to the Spanish blocking efforts, describing how LaLiga’s blocklists arrive.&lt;/p&gt;
-&lt;p&gt;One of them reached Proton at 20:46 on Saturday, October 17, just 14 minutes before Valencia CF was due to kick off against Athletic Club. According to the blog post, it held 217,080 entries, with 80,110 distinct URLs pointing to 5,357 hostnames and IP addresses.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;14 minutes&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/proton-letter-14-minutes.png"&gt;&lt;img alt="14 minutes" decoding="async" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/proton-letter-14-minutes.png" srcset="https://torrentfreak.com/images/proton-letter-14-minutes.png 1293w, https://torrentfreak.com/images/proton-letter-14-minutes-300x72.png 300w, https://torrentfreak.com/images/proton-letter-14-minutes-600x144.png 600w, https://torrentfreak.com/images/proton-letter-14-minutes-150x36.png 150w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;That left about four milliseconds per entry, the blog post notes. Even checking only the 5,357 hostnames and IP addresses, at one minute each, would take about 89 hours.&lt;/p&gt;
-&lt;p&gt;“It is evident to any reader of these lists that LaLiga conducts no manual review of these lists for lawfulness, yet they expect service providers to implement them within hours,” Proton tells the Commission.&lt;/p&gt;
-&lt;p&gt;Earlier lists included seemingly non-infringing content. This included LaLiga’s own logo, hosted on its website and on Wikimedia Commons, as well as pages on GitHub and pictures of the Spanish and German flags, Proton says. &lt;/p&gt;
-&lt;p&gt;The company tells TorrentFreak that the logo and flag entries were in a list it received at the end of August.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Logos and flags&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;The October list was also one of the longest, Proton explains. From late August to late November, the average list had more than 120,000 entries, with 56,000 unique URLs pointing to nearly 5,000 hostnames and IP addresses.&lt;/p&gt;
-&lt;h2&gt;From 16 Domains to Weekly Lists&lt;/h2&gt;
-&lt;p&gt;Proton’s Head of Legal tells TorrentFreak that the lists have grown far beyond the original order.&lt;/p&gt;
-&lt;p&gt;“Proton is fighting this on multiple grounds. This includes the fact that LaLiga is abusing the initial court order which was granted to them over an initial list of 16 domains with possibility to add more. That has now snowballed into the tens of thousands of links shared every week,” Løebekken says.&lt;/p&gt;
-&lt;p&gt;He adds that LaLiga has also asked for IP addresses to be blocked, which risks taking down legitimate websites. &lt;/p&gt;
-&lt;p&gt;IP addresses were part of the order from the start. Spanish tech news site Bandaancha, which reviewed the published decisions, &lt;a href="https://bandaancha.eu/articulos/estas-son-16-dominios-14-ips-laliga-11714"&gt;reported&lt;/a&gt; that they listed 16 domains hosted on 14 IP addresses. These belong to CDNs such as Cloudflare and Akamai, as well as hosting companies, so they are certainly used by thousands of other domains, the site writes.&lt;/p&gt;
-&lt;p&gt;Proton says it can’t share the lists it received, as they are part of ongoing court proceedings, so it’s not possible for TorrentFreak to confirm the lists urls and IPs independently.&lt;/p&gt;
-&lt;h2&gt;LaLiga: No Size Limit&lt;/h2&gt;
-&lt;p&gt;LaLiga initially didn’t respond to the blog post, but sent a statement after publication (see &lt;a href="#update"&gt;update&lt;/a&gt; below).&lt;/p&gt;
-&lt;p&gt;After Bandaancha &lt;a href="https://bandaancha.eu/articulos/proton-desvela-listados-bloqueos-le-12017"&gt;reported&lt;/a&gt; on it, the league sent the site a &lt;a href="https://bandaancha.eu/articulos/rectificacion-laliga-12018"&gt;rectification notice&lt;/a&gt; under Spanish law, which was published the next day.&lt;/p&gt;
-&lt;p&gt;LaLiga describes the claim that it sent Proton 217,000 unreviewed URLs, as Bandaancha’s headline put it, as “incorrect, tendentious and self-serving.” The league says this information came from Proton and doesn’t match reality.&lt;/p&gt;
-&lt;p&gt;LaLiga stresses that the court orders don’t set any maximum limit for the lists, noting that its requests are backed by the courts. The league also says that Proton repeatedly avoids complying voluntarily with the court rulings against it.&lt;/p&gt;
-&lt;p&gt;Proton’s blog, meanwhile, points to &lt;a href="https://ooni.org/post/2026-laliga-collateral/"&gt;research&lt;/a&gt; from the Open Observatory of Network Interference (OONI), which found that 554,507 of the 9.2 million domains it tested were blocked at some point during LaLiga broadcasts, between January and June.&lt;/p&gt;
-&lt;p&gt;That research covers blocking by Spanish internet providers under a separate court order, not the lists sent to VPNs. It was also partly sponsored by Cloudflare, and LaLiga has &lt;a href="https://torrentfreak.com/spains-constitutional-court-wont-hear-challenge-to-laligas-piracy-ip-blocks/"&gt;questioned&lt;/a&gt; its methodology.&lt;/p&gt;
-&lt;h2&gt;Disputing the Requests&lt;/h2&gt;
-&lt;p&gt;On &lt;a href="https://x.com/ProtonVPN/status/2131069086079578572"&gt;X&lt;/a&gt;, Proton said that it “politely declined” when LaLiga asked it to block more than 200,000 entries minutes before kickoff.&lt;/p&gt;
-&lt;p&gt;“We are actively disputing the requests from LaLiga,” the company tells TorrentFreak.&lt;/p&gt;
-&lt;p&gt;The letter also mentions submissions to the Córdoba court. However, Proton didn’t say whether it has formally challenged the order itself, or whether the order has been suspended.&lt;/p&gt;
-&lt;p&gt;LaLiga previously asked the court to fine NordVPN for not fully implementing the blocks. In May, NordVPN &lt;a href="https://torrentfreak.com/spanish-court-declines-to-fine-nordvpn-over-laliga-piracy-blocking-order/"&gt;said&lt;/a&gt; that the court had declined, while LaLiga stressed that the decision didn’t exempt NordVPN from blocking where piracy can be proven.&lt;/p&gt;
-&lt;p&gt;Whether the league has requested penalties against Proton is unknown. (See the update below for LaLiga’s account of a recent ruling)&lt;/p&gt;
-&lt;p&gt;For now, the lists keep coming. According to Proton, a new one still arrives most weekends, often during or after the matches.&lt;/p&gt;
-&lt;p&gt;—&lt;/p&gt;
-&lt;h2 id="update"&gt;Update&lt;/h2&gt;
-&lt;p&gt;&lt;em&gt;After publication, LaLiga responded to Proton’s claims. The league says that a recent ruling by the Córdoba court requires Proton to comply “effectively and immediately” with the blocking measures, warning of a possible referral to the Public Prosecutor’s Office if it doesn’t. LaLiga further notes that it hasn’t required Proton to apply the measures within a specific timeframe, and accuses the VPN provider of hiding behind technical and operational issues to evade its obligations.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;The full statement is included below.&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;In response to the statements made by Proton, LALIGA reiterates that the fight against piracy is a shared responsibility. To date, LALIGA has not required Proton to apply the measures within a specific timeframe. However, the company itself acknowledges that it has not implemented any of the requested measures at any point in time, hiding behind technical and operational issues to evade its obligations.&lt;/p&gt;
-&lt;p&gt;A recent ruling by the Commercial Section of the Court of First Instance of Córdoba considers the information provided by LALIGA to be sufficiently precise and adequate and requires Proton to comply effectively and immediately with the interim measures ordered against it, warning of a possible referral to the Public Prosecutor’s Office in the event of unjustified non-compliance.&lt;/p&gt;
-&lt;p&gt;The shared responsibility of VPN providers is being reinforced in countries such as France and Italy, where judicial and regulatory authorities have extended anti-piracy measures to VPN providers. Technological neutrality does not exempt these intermediaries from complying with the legally established measures to protect sports broadcasting rights.&lt;/p&gt;
-&lt;p&gt;Likewise, LALIGA reiterates that organisations engaged in piracy resort to increasingly sophisticated techniques, such as disguising illegal broadcasts as seemingly harmless files (.ICO or .PNG). Combating these practices requires technological innovation and cooperation between intermediaries and rights holders.&lt;/p&gt;
-&lt;p&gt;The protection of intellectual property, privacy and internet freedom are fully compatible objectives, and LALIGA reiterates its willingness to cooperate with companies committed to defending them.&lt;/p&gt;&lt;/blockquote&gt;
-&lt;h2 id="update2"&gt;Update December 15&lt;/h2&gt;
-&lt;p&gt;&lt;em&gt;Proton has published the Córdoba court’s December 9 order and says it is appealing it. In a &lt;a href="https://proton.me/blog/laliga-appeal"&gt;blog post&lt;/a&gt;, the VPN provider describes it as a “kafkaesque ruling which defies logic” and says it faces fines and criminal proceedings if it doesn’t comply.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;The order, in Proton’s unofficial English translation, requires Proton to proceed with “effective and immediate compliance.” Unjustified non-compliance will lead to “appropriate measures” and, where applicable, a referral to the Public Prosecutor’s Office. Proton isn’t liable for blocking anything on LaLiga’s lists.&lt;/p&gt;
-&lt;p&gt;The judge also acknowledges that “it appears that those lists may contain errors.” He checked one entry himself, which led to a beIN Sports logo, and notes that others show DAZN logos or flags.&lt;/p&gt;
-&lt;p&gt;That said, the order doesn’t require Proton to check the lists. “[I]f PROTON decides not to block a given request, it must do so by substantiating why it does not,” the judge writes. LaLiga and Telefónica, in turn, are responsible for any incorrect requests that Proton acts on.&lt;/p&gt;
-&lt;p&gt;The judge’s call for immediate compliance also rests on Proton’s own words. According to the order, Proton’s submission gave November 16 as the date its technical blocking measures would be ready.&lt;/p&gt;
-&lt;p&gt;The order can be challenged with a request for reconsideration before the same court, which doesn’t suspend it. Proton’s translation of the order is available &lt;a href="https://torrentfreak.com/images/proton-order.pdf"&gt;here&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;A copy of Proton’s response to the European Commission is available &lt;a href="https://torrentfreak.com/images/Proton-Response-to-Piracy-Watch-List_Redacted.pdf"&gt;here (pdf)&lt;/a&gt;. The letter mentions 217,081 entries for the October 17 list; Proton told us that the correct number is 217,080. Quotes from LaLiga’s rectification were translated by TorrentFreak.&lt;/p&gt;
-&lt;p&gt;Disclosure: TorrentFreak uses VPN affiliate links, but not in a circumvention context.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://torrentfreak.com/proton-vpn-says-it-has-never-blocked-a-site-on-laligas-piracy-blocklists/</guid>
-      <category>tech</category>
-      <category>Law and Politics</category>
-      <category>eu</category>
-      <category>EU Commission</category>
-      <pubDate>Fri, 11 Dec 2026 08:17:44 +0000</pubDate>
-    <media:thumbnail url="https://torrentfreak.com/images/protonvpn-600x337.webp" /><dc:creator>Ernesto Van der Sar</dc:creator></item>
     <item>
       <title>Pirate Bay IP Profiling Study Relies on Third-Party Child Abuse Labels</title>
       <link>https://torrentfreak.com/pirate-bay-ip-profiling-study-relies-on-third-party-child-abuse-labels/</link>
@@ -682,7 +616,7 @@
       <pubDate>Fri, 25 Dec 2026 09:37:09 +0000</pubDate>
     <media:thumbnail url="https://torrentfreak.com/images/homealone-e1671110807774.png" /><dc:creator>Ernesto Van der Sar</dc:creator></item>
     <item>
-      <title>Popular Torrent Site EZTV Hacked, TV Shows Replaced With Windows Malware</title>
+      <title>Popular Torrent Site EZTV Hacked, TV Shows Replaced With Windows Malware (Update)</title>
       <link>https://torrentfreak.com/popular-torrent-site-eztv-hacked-tv-shows-replaced-with-windows-malware/</link>
       <description>EZTV has been a household name among TV torrent fans for roughly two decades. The original group threw in the towel in 2015 after a hostile takeover, but those behind it kept the EZTV brand alive. This week, EZTV was compromised again, and this time its users are the target.</description>
       <content:encoded>&lt;p&gt;&lt;img alt="EZTV" decoding="async" src="https://torrentfreak.com/images/eztvlo.png" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;EZTV has been a household name among TV torrent fans for roughly two decades.&lt;/p&gt;
@@ -711,6 +645,14 @@
 &lt;p&gt;That said, the new magnet links do point to a server that’s listed in the ThreatFox malware database, where it’s tagged with ARTEX, a different AI hacking tool. That listing comes with a 50% confidence level, and doesn’t prove that the tool was used against EZTV.&lt;/p&gt;
 &lt;p&gt;How the attackers breached the site, and whether they accessed user accounts and passwords, is also unclear.&lt;/p&gt;
 &lt;p&gt;For now, the site’s operators haven’t commented publicly, as far as we know, and the malicious links were still online on Saturday evening.&lt;/p&gt;
+&lt;p&gt;—&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;br/&gt;
+Update December 28: &lt;a href="https://torrentfreak.com/malware-torrents-from-eztv-hack-spread-to-the-pirate-bay/"&gt;Malware Torrents From EZTV Hack Spread to The Pirate Bay&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a name="update"&gt;&lt;/a&gt;&lt;em&gt;&lt;strong&gt;Update December 29:&lt;/strong&gt; On Monday, EZTV’s operators responded with a short maintenance notice. “We are aware of the issues and are working to get everything fixed and back to normal,” it read.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;The notice didn’t mention malware or say whether user accounts were accessed.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;At EZTV’s main domain, the listings look normal again. None of the 1,030 listings we checked this morning, going back to late November, show a .zip file anymore, and neither do 100 Game of Thrones listings from 2016 to 2020. We didn’t open the torrents, so we can’t say whether the files are safe.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;EZTV currently lists nothing between Christmas morning and Monday afternoon, and the first listing added on Monday follows directly after the last one from Christmas Day. This suggests that the site restored an older copy. The uploads added since Saturday evening, which were listed as video files, are gone as well.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;At the time of writing, the notice is gone again and the homepage doesn’t mention the hack. The status page still reports that all systems are up and running.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;We reached out to Censys for a comment on a possible link between the attacks and will update this article if we hear back.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://torrentfreak.com/popular-torrent-site-eztv-hacked-tv-shows-replaced-with-windows-malware/</guid>
@@ -749,7 +691,15 @@
 &lt;p&gt;The request itself didn’t mention that FlavaWorks had already contacted John Doe 34 by name. In the &lt;a href="https://torrentfreak.com/judge-allows-google-yahoo-and-microsoft-subpoenas-to-identify-gay-torrents-users/"&gt;related case&lt;/a&gt; against the tracker’s operators, however, the company did tell the court that it had already identified some members, but still wanted to confirm this.&lt;/p&gt;
 &lt;p&gt;The judge signed off a few days later. The order covers names, addresses, phone numbers and recovery emails, as well as billing names and the last IP address used.&lt;/p&gt;
 &lt;p&gt;John Doe 34 argues that the subpoena is unnecessary, as FlavaWorks already claims to know who he is. He wants it quashed, or at least limited to his name, so that details such as his phone number stay private. He also asks to remain anonymous in court. At the time of writing, the court has yet to rule on the request.&lt;/p&gt;
-&lt;p&gt;Other Doe defendants have already settled with FlavaWorks. The company has dropped 14 of the 74 John Does in this case, including at least three who reached a settlement. How many of them received a similar letter is unknown.&lt;/p&gt;
+&lt;p&gt;Other Doe defendants have already settled with FlavaWorks. The company has dropped 14 of the 74 John Does in this case, including at least three who reached a settlement. How many of them received a similar letter is unknown.&lt;br/&gt;
+&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a name="update"&gt;&lt;/a&gt;&lt;strong&gt;Update December 29&lt;/strong&gt;: FlavaWorks has dropped the Google subpoena for John Doe 34’s account, at least for now.&lt;/p&gt;
+&lt;p&gt;The company has informed Google and tells the court that no records for the account were handed over. The subpoena still applies to the other accounts.&lt;/p&gt;
+&lt;p&gt;FlavaWorks says it doesn’t need Google’s data, as it believes it already knows who the account holder is. It had a name before the subpoena went out but wanted to verify it.&lt;/p&gt;
+&lt;p&gt;Since then, the man has come forward as the account holder in his motion. In addition, a public search for the phone number he used to leave a voicemail for FlavaWorks’ lawyer “also returns that same name,” the company writes. John Doe 34, however, disputes any connection to the tracker account and denies liability.&lt;/p&gt;
+&lt;p&gt;Meanwhile, FlavaWorks also dismissed Jason Scull, the only defendant sued by name, and two other John Does. The dismissal is with prejudice but the docket doesn’t say why.&lt;/p&gt;
+&lt;p&gt;The court has yet to rule on John Doe 34’s request to remain anonymous.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;A copy of John Doe 34’s motion, including the exhibits, is available &lt;a href="https://torrentfreak.com/images/flava-scull-doe34-motion.pdf"&gt;here (pdf)&lt;/a&gt;. FlavaWorks’ motion for expedited discovery can be found &lt;a href="https://torrentfreak.com/images/flava-scull-discovery-motion.pdf"&gt;here (pdf)&lt;/a&gt;.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://torrentfreak.com/accused-pirate-refuses-5750-flavaworks-settlement-fights-google-subpoena/</guid>
@@ -857,7 +807,7 @@
       <content:encoded>&lt;p&gt;On Saturday, we reported that the popular TV torrent site EZTV &lt;a href="https://torrentfreak.com/popular-torrent-site-eztv-hacked-tv-shows-replaced-with-windows-malware/"&gt;had been hacked&lt;/a&gt;. Links to TV shows were replaced with a .zip file that included Windows malware.&lt;/p&gt;
 &lt;p&gt;The problem isn’t just limited to EZTV, however. We noticed that many of the same malicious torrents are also listed on The Pirate Bay.&lt;/p&gt;
 &lt;p&gt;Most of these torrents are easy to recognize there. They are 113.06 MiB, regardless of the show, episode or quality. This is the same size as the .zip files we saw at EZTV.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Most are 113.06 MiB&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;img alt="Always 113.06 MiB" decoding="async" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/tpb-eztv-malware.png" srcset="https://torrentfreak.com/images/tpb-eztv-malware.png 1483w, https://torrentfreak.com/images/tpb-eztv-malware-298x120.png 298w, https://torrentfreak.com/images/tpb-eztv-malware-598x241.png 598w, https://torrentfreak.com/images/tpb-eztv-malware-150x60.png 150w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Most are 113.06 MiB&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;img alt="Always 113.06 MiB" decoding="async" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/tpb-eztv-malware.png" srcset="https://torrentfreak.com/images/tpb-eztv-malware.png 1483w, https://torrentfreak.com/images/tpb-eztv-malware-298x120.png 298w, https://torrentfreak.com/images/tpb-eztv-malware-598x241.png 598w, https://torrentfreak.com/images/tpb-eztv-malware-150x60.png 150w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/center&gt;&lt;/p&gt;
 &lt;h2&gt;98 Matching Torrents&lt;/h2&gt;
 &lt;p&gt;The size isn’t the only match. The torrent hashes are also identical. A quick comparison showed that 98 Pirate Bay uploads have the same hash as a malicious torrent on EZTV, which means that they point to the same .zip files.&lt;/p&gt;
 &lt;p&gt;The 98 were posted on Saturday evening by ‘jajaja’, an uploader with VIP status. Some are listed with more than 1,500 seeders, but these numbers should be taken with a grain of salt. For comparison, LimeTorrents showed just 25 seeders for one of the same torrents.&lt;/p&gt;
@@ -872,8 +822,15 @@
 &lt;h2&gt;EZTV Remains Silent&lt;/h2&gt;
 &lt;p&gt;At EZTV, new uploads look normal again. The 278 listings we checked that were added since Saturday evening are all listed as video files. We didn’t open them, so we can’t say whether they are safe. The 622 older listings in our sample still point to a malicious .zip. ShiftDelete.Net &lt;a href="https://shiftdelete.net/en/eztv-hacked-torrent-downloads-replaced-windows-malware-zip"&gt;noticed&lt;/a&gt; the same split yesterday.&lt;/p&gt;
 &lt;p&gt;The listed file size is no guarantee on EZTV’s website either, as it shows the original sizes for replaced torrents. This means that the file size can appear normal while the link still leads to malware.&lt;/p&gt;
-&lt;p&gt;&lt;center&gt;&lt;em&gt;Listed as a regular 651 MB episode&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;img alt="Listed as a regular 651 MB episode" decoding="async" sizes="(max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/eztv-listed-size.png" srcset="https://torrentfreak.com/images/eztv-listed-size.png 1287w, https://torrentfreak.com/images/eztv-listed-size-300x77.png 300w, https://torrentfreak.com/images/eztv-listed-size-600x154.png 600w, https://torrentfreak.com/images/eztv-listed-size-150x38.png 150w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/center&gt;&lt;/p&gt;
-&lt;p&gt;At the time of writing, the homepage doesn’t mention the hack and, as far as we know, the site’s operators haven’t commented publicly.&lt;/p&gt;</content:encoded>
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Listed as a regular 651 MB episode&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;img alt="Listed as a regular 651 MB episode" decoding="async" sizes="auto, (max-width: 600px) 100vw, 600px" src="https://torrentfreak.com/images/eztv-listed-size.png" srcset="https://torrentfreak.com/images/eztv-listed-size.png 1287w, https://torrentfreak.com/images/eztv-listed-size-300x77.png 300w, https://torrentfreak.com/images/eztv-listed-size-600x154.png 600w, https://torrentfreak.com/images/eztv-listed-size-150x38.png 150w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;At the time of writing, the homepage doesn’t mention the hack and, as far as we know, the site’s operators haven’t commented publicly.&lt;/p&gt;
+&lt;p&gt;—&lt;/p&gt;
+&lt;p&gt;&lt;a name="update"&gt;&lt;/a&gt;&lt;em&gt;&lt;strong&gt;Update December 29:&lt;/strong&gt; On Monday, EZTV’s operators responded with a short maintenance notice. “We are aware of the issues and are working to get everything fixed and back to normal,” it read.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;The notice didn’t mention malware or say whether user accounts were accessed.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;At EZTV’s main domain, the listings look normal again. None of the 1,030 listings we checked this morning, going back to late November, show a .zip file anymore, and neither do 100 Game of Thrones listings from 2016 to 2020. We didn’t open the torrents, so we can’t say whether the files are safe.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;EZTV currently lists nothing between Christmas morning and Monday afternoon, and the first listing added on Monday follows directly after the last one from Christmas Day. This suggests that the site restored an older copy. The uploads added since Saturday evening, which were listed as video files, are gone as well.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;The malicious torrents that spread to The Pirate Bay appear to have been removed too. The 113.06 MiB uploads from ‘jajaja’ no longer show up on the site.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;At the time of writing, the notice is gone again and the homepage doesn’t mention the hack. The status page still reports that all systems are up and running.&lt;/em&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://torrentfreak.com/malware-torrents-from-eztv-hack-spread-to-the-pirate-bay/</guid>
       <category>tech</category>
       <category>Piracy</category>
@@ -881,5 +838,134 @@
       <category>malware</category>
       <pubDate>Mon, 28 Dec 2026 08:51:55 +0000</pubDate>
     <media:thumbnail url="https://torrentfreak.com/images/tpb-eztv-malware.png" /><dc:creator>Ernesto Van der Sar</dc:creator></item>
+    <item>
+      <title>‘House of the Dragon’ Is The Most Pirated TV Show of 2026</title>
+      <link>https://torrentfreak.com/house-of-the-dragon-is-the-most-pirated-tv-show-of-2026/</link>
+      <description>At the end of every year, we take a look at the most downloaded TV shows among torrenting pirates. When we started this tradition in the late 2000s, the list was headed by network shows such as Heroes and Lost. Later, Game of Thrones took over, leading the list seven times.</description>
+      <content:encoded>&lt;p&gt;&lt;img alt="dragon" decoding="async" fetchpriority="high" sizes="(max-width: 300px) 100vw, 300px" src="https://torrentfreak.com/images/dragon-hotd.png" srcset="https://torrentfreak.com/images/dragon-hotd.png 877w, https://torrentfreak.com/images/dragon-hotd-300x183.png 300w, https://torrentfreak.com/images/dragon-hotd-600x366.png 600w, https://torrentfreak.com/images/dragon-hotd-150x92.png 150w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;At the end of every year, we take a look at the most downloaded TV shows among torrenting pirates.&lt;/p&gt;
+&lt;p&gt;When we started this tradition in the late 2000s, the list was headed by network shows such as &lt;a href="https://en.wikipedia.org/wiki/Heroes_(American_TV_series)"&gt;Heroes&lt;/a&gt; and &lt;a href="https://en.wikipedia.org/wiki/Lost_(TV_series)"&gt;Lost&lt;/a&gt;. Later, Game of Thrones took over, leading the list seven times.&lt;/p&gt;
+&lt;p&gt;The &lt;a href="https://www.hbo.com/"&gt;HBO&lt;/a&gt; hit series ended in 2019, but its prequel picked up where it left off. House of the Dragon was the most pirated TV show &lt;a href="https://torrentfreak.com/house-of-the-dragon-is-the-most-pirated-tv-show-of-2022/"&gt;in 2022&lt;/a&gt;, and again &lt;a href="https://torrentfreak.com/house-of-the-dragon-is-the-most-pirated-tv-show-of-241225/"&gt;in 2024&lt;/a&gt;.&lt;/p&gt;
+&lt;h2&gt;Three Out of Three&lt;/h2&gt;
+&lt;p&gt;This summer, the show was back for a third season and now it’s leading the list of most pirated shows once again. This means that House of the Dragon has won every year in which it released new episodes.&lt;/p&gt;
+&lt;p&gt;This wasn’t a landslide win, however. The second season of Amazon’s Fallout, which premiered in December last year, follows closely in second place, and A Knight of the Seven Kingdoms, another Game of Thrones prequel, completes the top three.&lt;/p&gt;
+&lt;p&gt;The chart below shows how the rest of the top ten compares to the number one. These are estimates based on a (large) sample, so we leave out the absolute numbers.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;em&gt;Most pirated TV shows of 2026&lt;/em&gt;&lt;/center&gt;&lt;br/&gt;&lt;center&gt;&lt;a href="https://torrentfreak.com/images/most-pirated-tv-2026-index1.png"&gt;&lt;img alt="Most pirated TV shows of 2026" decoding="async" src="https://torrentfreak.com/images/most-pirated-tv-2026-index1.png" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;h2&gt;Netflix Drops Out&lt;/h2&gt;
+&lt;p&gt;Interestingly, Netflix has no show in the top ten this year. In 2025, the streaming service still had the &lt;a href="https://torrentfreak.com/stranger-things-is-the-most-pirated-tv-show-of-2025/"&gt;two most pirated shows&lt;/a&gt;, Stranger Things and Squid Game.&lt;/p&gt;
+&lt;p&gt;Paramount+, meanwhile, moved in the opposite direction. The service didn’t make last year’s list, but now has three shows in the top ten with MobLand, Dexter: Resurrection, and Tulsa King.&lt;/p&gt;
+&lt;p&gt;Amazon Prime also has three titles in the top ten, with The Boys and The Rings of Power joining Fallout. Apple TV’s Silo is the only show that also made the list last year.&lt;/p&gt;
+&lt;p&gt;We changed our counting method this year. Some shows release an episode every week, while others drop a full season at once, which makes downloads per episode hard to compare. Instead, we now count all downloads in the first 60 days after a season premiere. &lt;/p&gt;
+&lt;p&gt;This change has an effect on the ranking, but Netflix shows wouldn’t have made the top ten with a per-episode count either.&lt;/p&gt;
+&lt;h2&gt;Still Counting&lt;/h2&gt;
+&lt;p&gt;The Rings of Power is the only show that hasn’t completed its 60 days yet. The series returned in November and may still move past MobLand into fourth place.&lt;/p&gt;
+&lt;p&gt;In closing, we should note that the list is based on BitTorrent traffic, which represents a small portion of the piracy landscape. Most people use streaming sites and services nowadays, which generally don’t report viewing stats.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;—&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Below is a non-scientific list of the most torrented TV shows of 2026, ranked by estimated downloads in the first 60 days after a season premiere. The estimates are based on sample data from &lt;a href="https://iknowwhatyoudownload.com/"&gt;I Know&lt;/a&gt;. Seasons that premiered between December 1, 2025, and the end of 2026 were considered, except for December 2025 seasons of shows that were already in last year’s list. Shows that mostly got downloads for older seasons were left out. Anime series are not included.&lt;/p&gt;
+&lt;table summary="Most downloaded TV-shows on BitTorrent"&gt;
+&lt;caption&gt;&lt;strong&gt;Most downloaded TV-shows on BitTorrent, 2026&lt;/strong&gt;&lt;/caption&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th width="12%"&gt;&lt;strong&gt;rank&lt;/strong&gt;&lt;/th&gt;
+&lt;th width="12%"&gt;&lt;strong&gt;last year&lt;/strong&gt;&lt;/th&gt;
+&lt;th width="50%"&gt;&lt;strong&gt;show&lt;/strong&gt;&lt;/th&gt;
+&lt;th&gt;&lt;strong&gt;network&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tfoot&gt;
+&lt;tr&gt;
+&lt;td colspan="4"&gt;torrentfreak.com&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tfoot&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;1&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://en.wikipedia.org/wiki/House_of_the_Dragon"&gt;House of the Dragon&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;HBO Max&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;2&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://en.wikipedia.org/wiki/Fallout_(American_TV_series)"&gt;Fallout&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Amazon Prime&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;3&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://en.wikipedia.org/wiki/A_Knight_of_the_Seven_Kingdoms_(TV_series)"&gt;A Knight of the Seven Kingdoms&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;HBO Max&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;4&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://en.wikipedia.org/wiki/MobLand"&gt;MobLand&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Paramount+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;5&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Rings_of_Power"&gt;The Rings of Power&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Amazon Prime&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;6&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://en.wikipedia.org/wiki/VisionQuest"&gt;VisionQuest&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Disney+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;7&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://en.wikipedia.org/wiki/Dexter:_Resurrection"&gt;Dexter: Resurrection&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Paramount+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;8&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://en.wikipedia.org/wiki/The_Boys_(TV_series)"&gt;The Boys&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Amazon Prime&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;9&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(…)&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://en.wikipedia.org/wiki/Tulsa_King"&gt;Tulsa King&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Paramount+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;10&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;(7)&lt;/td&gt;
+&lt;td&gt;&lt;a href="https://en.wikipedia.org/wiki/Silo_(TV_series)"&gt;Silo&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Apple TV&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The full list of all ‘most pirated’ shows is as follows:&lt;/p&gt;
+&lt;p&gt;– 2026: House of the Dragon&lt;br/&gt;
+– 2025: &lt;a href="https://torrentfreak.com/stranger-things-is-the-most-pirated-tv-show-of-2025/"&gt;Stranger Things&lt;/a&gt;&lt;br/&gt;
+– 2024: &lt;a href="https://torrentfreak.com/house-of-the-dragon-is-the-most-pirated-tv-show-of-241225/"&gt;House of the Dragon&lt;/a&gt;&lt;br/&gt;
+– 2023: &lt;a href="https://torrentfreak.com/the-last-of-us-is-the-most-pirated-tv-show-of-2023-231225/"&gt;The Last of Us&lt;/a&gt;&lt;br/&gt;
+– 2022: &lt;a href="https://torrentfreak.com/house-of-the-dragon-is-the-most-pirated-tv-show-of-2022/"&gt;House of the Dragon&lt;/a&gt;&lt;br/&gt;
+– 2021: &lt;a href="https://torrentfreak.com/wandavision-is-the-most-pirated-tv-show-of-2021-211225/"&gt;WandaVision&lt;/a&gt;&lt;br/&gt;
+– 2020: &lt;a href="https://torrentfreak.com/the-mandalorian-is-the-most-pirated-tv-show-of-2020-201226/"&gt;The Mandalorian&lt;/a&gt;&lt;br/&gt;
+– 2019: &lt;a href="https://torrentfreak.com/game-of-thrones-is-the-most-torrented-tv-show-of-2019-191228/"&gt;Game of Thrones&lt;/a&gt;&lt;br/&gt;
+– 2018: &lt;a href="https://torrentfreak.com/the-walking-dead-most-torrented-tv-show-of-2018/"&gt;The Walking Dead&lt;/a&gt;&lt;br/&gt;
+– 2017: &lt;a href="https://torrentfreak.com/game-of-thrones-most-torrented-tv-show-of-2017-171226/"&gt;Game of Thrones&lt;/a&gt;&lt;br/&gt;
+– 2016: &lt;a href="https://torrentfreak.com/game-of-thrones-most-torrented-tv-show-of-2016-161226/"&gt;Game of Thrones&lt;/a&gt;&lt;br/&gt;
+– 2015: &lt;a href="https://torrentfreak.com/game-of-thrones-most-pirated-tv-show-of-2015/"&gt;Game of Thrones&lt;/a&gt;&lt;br/&gt;
+– 2014: &lt;a href="https://torrentfreak.com/most-pirated-tv-show-of-2014-141225/"&gt;Game of Thrones&lt;/a&gt;&lt;br/&gt;
+– 2013: &lt;a href="https://torrentfreak.com/game-of-thrones-most-pirated-tv-show-of-2013-131225/"&gt;Game of Thrones&lt;/a&gt;&lt;br/&gt;
+– 2012: &lt;a href="https://torrentfreak.com/game-of-thrones-most-pirated-tv-show-of-2012-121223/"&gt;Game of Thrones&lt;/a&gt;&lt;br/&gt;
+– 2011: &lt;a href="https://torrentfreak.com/top-10-most-pirated-tv-shows-of-2011-111216/"&gt;Dexter&lt;/a&gt;&lt;br/&gt;
+– 2010: &lt;a href="https://torrentfreak.com/top-10-most-pirated-tv-shows-of-2010-101230/"&gt;Lost&lt;/a&gt;&lt;br/&gt;
+– 2009: &lt;a href="https://torrentfreak.com/top-10-most-pirated-tv-shows-of-2009-091231/"&gt;Heroes&lt;/a&gt;&lt;br/&gt;
+– 2008: &lt;a href="https://torrentfreak.com/top-10-most-pirated-tv-shows-of-2008-081223/"&gt;Lost&lt;/a&gt;&lt;br/&gt;
+– 2007: &lt;a href="https://torrentfreak.com/top-10-most-pirated-movies-and-tv-shows-2007-080101/"&gt;Heroes&lt;/a&gt;&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://torrentfreak.com/house-of-the-dragon-is-the-most-pirated-tv-show-of-2026/</guid>
+      <category>tech</category>
+      <category>Piracy</category>
+      <category>2026</category>
+      <category>HOTD</category>
+      <pubDate>Tue, 29 Dec 2026 07:18:49 +0000</pubDate>
+    <media:thumbnail url="https://torrentfreak.com/images/dragon-hotd.png" /><dc:creator>Ernesto Van der Sar</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
