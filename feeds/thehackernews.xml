@@ -8,500 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 02:33:42 +0000</lastBuildDate>
-    <pubDate>Tue, 29 Dec 2026 02:33:42 +0000</pubDate>
+    <lastBuildDate>Tue, 29 Dec 2026 07:08:21 +0000</lastBuildDate>
+    <pubDate>Tue, 29 Dec 2026 07:08:21 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords</title>
-      <link>https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html</link>
-      <description>Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia.</description>
-      <content:encoded>&lt;img alt="New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEitUHAP-RV31klMw9DjbaH9o8qwzd8zfbJe6uiwAxebyeSGdstCfu4cfsuBoLiWqt-LtoHGlgeeeop_kT3W2Zk8iZoTbOXEijTKFAOixA6Hak6KXTTacaGXqHMcMGZCAuTqXk3R8p-jJZLUjVCzSOPYUPiK0CeQo7FbMqB2SYs1PJlngTKsTk2pEpGqICE/s1700-nu-rw-lo-l85-e365/whatup.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia.&lt;/p&gt;
-&lt;p&gt;"Via a single corrupted agent, a single or small group of threat actors are taking over corporate WhatsApp accounts, sending fake invoices to customers and stealing further email, cloud and bank account information," Acronis Threat Research Unit (TRU) security researcher Oleg Ishanov &lt;a href="https://www.acronis.com/en/tru/posts/wa-extractor-and-wa-sync-inside-a-large-scale-whatsapp-account-theft-operation/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;In the attack campaign, victims receive a fake business document over WhatsApp that, when opened through WhatsApp Web or the WhatsApp Desktop app, installs a legitimate remote access software called ManageEngine Endpoint Central agent.&lt;/p&gt;
-&lt;p&gt;The agent establishes communication with a remote server through which the attacker conducts hands-on operations to copy the victim's WhatsApp Web session using previously undocumented tools like WA Extractor and WA Sync. This, in turn, allows the operator to take control of the victim without having to obtain a password, one-time code, or QR code scan.&lt;/p&gt;
-&lt;p&gt;WA Extractor, first implemented in Go and then rewritten in C last month, functions as a WhatsApp Web session stealer generated from a Chinese-language web panel. It collects the WhatsApp Web session from the victim's browsers, uploads it to the panel, and deletes itself. It does not establish persistence or attempt to download additional code.&lt;/p&gt;
-&lt;p&gt;The second tool is WA Sync, which also started as a Go-based collector before being written in Visual C++. Internally referred to as WSBackup and WsSync, it goes beyond stealing WhatsApp session data by also capturing all browser cookies and saved passwords.&lt;/p&gt;
-&lt;p&gt;Its newest build combines theft and takeover into a single program designed by collecting and exfiltrating the data to the attacker. On the operator's side, it runs in "restore-panel" mode to load the victim's stolen session straight into the operator's browser and allow them to log in to WhatsApp as the victim.&lt;/p&gt;
-&lt;p&gt;"A stolen session could be in use minutes after it was collected," Acronis said. "This is the only tool we found that could automate the whole path from a stolen archive to a working account."&lt;/p&gt;
-&lt;p&gt;The hijacked business account is then used to send the fake invoices to other contacts who trust messages from that account, effectively propagating the attack further.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;An important aspect of the attack is that it does not rely on any exploit. The fake document lure repeatedly asks the victim (up to &lt;a href="https://171k.my/2026/11/25/whatsapppdfmalware/" rel="noopener noreferrer" target="_blank"&gt;100 times&lt;/a&gt;) to grant it administrator rights via a User Account Control (UAC) prompt. Select variants employ a known UAC bypass technique.&lt;/p&gt;
-&lt;p&gt;The oldest Endpoint Central server infrastructure dates back to May 2026, with new servers added in batches between June and October 2026. In all, about 50 rogue server addresses have been identified.&lt;/p&gt;
-&lt;p&gt;The attack chain shares some degree of overlap with a &lt;a href="https://thehackernews.com/2026/06/whatsapp-vbscript-campaign-uses-fake.html" rel="noopener noreferrer" target="_blank"&gt;June 2026 report&lt;/a&gt; from Kaspersky, which detailed how direct messages on WhatsApp are being used to send malicious payloads disguised as business and financial documents to install ManageEngine.&lt;/p&gt;
-&lt;p&gt;The use of WhatsApp as a malware delivery vector has also been observed in Brazil-focused campaigns linked to multiple threat clusters tracked as &lt;a href="https://thehackernews.com/2026/01/whatsapp-worm-spreads-astaroth-banking.html" rel="noopener noreferrer" target="_blank"&gt;Water Saci, STAC3150, and Boto Cor-de-Rosa&lt;/a&gt; over the past year.&lt;/p&gt;
-&lt;p&gt;"The damage goes beyond WhatsApp," Acronis said. "WA Sync copies every cookie in the browser, so email, banking, and cloud accounts are exposed too. The rogue agent remains in place after the theft, so logging out of WhatsApp is not sufficient: The operator returns and collects a new session."&lt;/p&gt;
-&lt;p&gt;What's more, the ManageEngine deployment is abused to install a residential proxy program, along with cryptocurrency miners, other remote access tools like MeshCentral, and IP-guard, a commercial Chinese employee-monitoring and data-loss-prevention program.&lt;/p&gt;
-&lt;p&gt;Acronis said it also observed &lt;a href="https://www.lac.co.jp/lacwatch/report/20260604_004759.html" rel="noopener noreferrer" target="_blank"&gt;10FXRAT&lt;/a&gt; (aka PoisonX RAT) being staged "next to some of this infrastructure," although there is no evidence to connect it to this campaign. It's worth noting that 10FXRAT is known to be delivered using phishing emails via a dropper called PXDropper.&lt;/p&gt;
-&lt;p&gt;The dropper then employs the bring your own vulnerable driver (BYOVD) attack using "EneIo64.sys" and "procexp.sys" to obtain elevated privileges, disable security products, and conceal its own process and network communications.&lt;/p&gt;
-&lt;p&gt;Once the driver is executed, it drops and executes a loader responsible for launching the modular malware through DLL sideloading. The malware supports data collection, arbitrary command execution, SOCKS5 tunneling, and plugin retrieval to facilitate keylogging, clipboard monitoring, cryptocurrency wallet theft, and Telegram-related information theft.&lt;/p&gt;
-&lt;p&gt;The ultimate objective points to financially motivated account theft that powers a multi-account platform, wherein threat actors take over business accounts and subsequently target their contacts for spam and fraud at scale.&lt;/p&gt;
-&lt;p&gt;Interestingly, a host on the account platform's domain is said to have displayed the page title "Panda Workshop - Flagship Edition V3," which shares the &lt;a href="https://www.cleafy.com/cleafy-labs/from-blackcat-to-panda-workshop-inside-the-evolving-c2-panel-behind-rathat" rel="noopener noreferrer" target="_blank"&gt;same name&lt;/a&gt; as a command-and-control (C2) panel associated with the &lt;a href="https://thehackernews.com/2026/10/weekly-recap-netscaler-and-fortimail-0.html#:~:text=RatHat%20Android%20Malware%20Console%20Uses%20Gemini%20to%20Identify%20Higher%2DValue%20Victims" rel="noopener noreferrer" target="_blank"&gt;RatHat Android malware&lt;/a&gt;. It's unclear if these two panels are the same product.&lt;/p&gt;
-&lt;p&gt;Exactly who is behind this WhatsApp account theft campaign is not known. However, it's suspected that a single operator, or one close-knit team, is using both malware families based on the fact that the same rogue ManageEngine servers delivered WA Extractor to some victims and WA Sync to others.&lt;/p&gt;
-&lt;p&gt;"One operator, or one small team, uses tools from two developers: a stealer built from a web panel, and a collector line that has grown from a hand-run Go tool into a program that loads stolen sessions straight into the operator's browser," Acronis said. "A multiaccount platform is likely where the stolen accounts are put to work."&lt;/p&gt;
-&lt;p&gt;"For victims, the cost is larger than one WhatsApp account. Every web account in the browser is exposed, the operator keeps returning while the rogue agent persists, and the victim's own contacts become the next targets."&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html</guid>
-      <category>cyber</category>
-      <pubDate>Wed, 23 Dec 2026 22:20:51 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEitUHAP-RV31klMw9DjbaH9o8qwzd8zfbJe6uiwAxebyeSGdstCfu4cfsuBoLiWqt-LtoHGlgeeeop_kT3W2Zk8iZoTbOXEijTKFAOixA6Hak6KXTTacaGXqHMcMGZCAuTqXk3R8p-jJZLUjVCzSOPYUPiK0CeQo7FbMqB2SYs1PJlngTKsTk2pEpGqICE/s1700-nu-rw-lo-l85-e365/whatup.jpg" /><rssgen:body state="cached" fetched="2026-12-23T17:38:06+00:00" source="aa36b945b23e921f1cc2eff8e027d9dd" /></item>
-    <item>
-      <title>Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner</title>
-      <link>https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html</link>
-      <description>Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026.</description>
-      <content:encoded>&lt;img alt="Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuZv_Vw8WsU21XLRTAXnt8GLdDb3j9ln9Qs5GCPPuLR2wQWbeRxhoyMh9rBhqYz65Md_gPVHucgVeeCgk-zmyV2f3aWXd6cd2XbALPIe5xa-CTbdMsBfVwjAebkU_x4l451Xwm03CeONGPzUY24OkNqdkDg2zpxyCLm-6e-v1h_NC9WdolKsmvAiDN3l-A/s1700-nu-rw-lo-l85-e365/oss-scanner.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Anthropic on Tuesday released an updated version of its &lt;a href="https://thehackernews.com/2026/10/anthropic-launches-free-ai.html" rel="noopener noreferrer" target="_blank"&gt;OSS Scanner&lt;/a&gt; tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026.&lt;/p&gt;
-&lt;p&gt;In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all findings and 4.7 for those that are high- and critical-severity.&lt;/p&gt;
-&lt;p&gt;"Maintainers had patched 25% of all reported issues; of the 12,253 reports (14%) we rated high or critical severity, they'd patched 4,378 (36%)," Anthropic &lt;a href="https://www.anthropic.com/research/oss-scanner-dec-2026" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;In tandem, the artificial intelligence (AI) company said it shared 1,338 manually validated vulnerabilities between April and early October 2026 as part of its efforts to find and disclose vulnerabilities in open-source software following the release of the &lt;a href="https://thehackernews.com/2026/05/claude-mythos-ai-finds-10000-high.html" rel="noopener noreferrer" target="_blank"&gt;Claude Mythos Preview&lt;/a&gt; model.&lt;/p&gt;
-&lt;p&gt;Of these, maintainers have patched at least 496, accounting for about 37% of the reported vulnerabilities. As of writing, more than &lt;a href="https://github.com/anthropics/oss-scanner/pulls?q=is%3Apr" rel="noopener noreferrer" target="_blank"&gt;1,800 open-source projects&lt;/a&gt; have either already enrolled or submitted a request to be added.&lt;/p&gt;
-&lt;p&gt;Anthropic has also touted the increased thoroughness of OSS Scanner, claiming that it finds almost twice as many vulnerabilities as it did two months ago against the same collection of test codebases, jumping from 369 findings in October and 584 in November to 734 with the latest version.&lt;/p&gt;
-&lt;p&gt;"Results can vary by about 11% between runs of the same version against the same code, and we're working on making scans more consistent," it said. "We attribute the increase in findings to newer, more capable models and better prompting informed by maintainer feedback."&lt;/p&gt;
-&lt;p&gt;In addition, the company said the severity ratings assigned by the vulnerability scanner to each finding "usually matched" the expert reviewers' ratings, and that the fixes suggested alongside the reported issues receive "slight modifications" from the maintainers in 49% of cases.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;In the remaining 34%, the maintainers were found to overhaul the Claude-written patch or write their own. In what it described as a testament to its patch quality, Anthropic said that the fixes are "less likely to be reverted" by the maintainers and 85% of them addressed the issue without introducing a new one, compared to 62% of those written by maintainers.&lt;/p&gt;
-&lt;p&gt;It also noted that maintainers' own patches were about four times as likely as Claude's to introduce new bugs and twice as likely to be incomplete. "We found that 82% of introduced bugs and 64% of the incomplete fixes in maintainer patches could have been avoided with the unedited Claude-written patches," it pointed out.&lt;/p&gt;
-&lt;p&gt;Anthropic said it's also introducing several features to OSS Scanner based on maintainer feedback, including -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;An option to receive findings as individual private security advisories&lt;/li&gt;
-&lt;li&gt;Notifying enrolled projects about major security issues in their dependencies&lt;/li&gt;
-&lt;li&gt;Giving more flexibility for project maintainers to request short reports directed to them and detailed versions for their coding agents&lt;/li&gt;
-&lt;li&gt;Setting a minimum severity for reports to minimize noise&lt;/li&gt;
-&lt;li&gt;Notifying maintainers when a scan generates no findings&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Recent advances in both frontier and open-weight AI models have significantly transformed vulnerability research and discovery, making monthly record volumes of vulnerabilities the new normal, with no signs of that trend slowing down any time soon.&lt;/p&gt;
-&lt;p&gt;"Automating cyber defense and enlisting language models can help defenders stay ahead of attackers using increasingly sophisticated detection and exploitation tools," Anthropic said. "Models can shorten the window of exposure, but only if model-written reports are actionable, produce correct and mergeable patches, and are trusted by maintainers."&lt;/p&gt;
-&lt;h3&gt;Anthropic's Agent Control and Monitoring Systems Assessed&lt;/h3&gt;
-&lt;p&gt;The disclosure comes as a new assessment from AI safety research organization METR found that some of the frontier agents deployed internally at Anthropic had "many simple opportunities" to bypass their monitoring and oversight systems and set up rogue internal deployments (RIDs) with broad access to internal systems.&lt;/p&gt;
-&lt;p&gt;The red-teaming exercise, conducted between mid-October and early December 2026, also uncovered that the company's traditional security controls like sandboxing or firewalls failed to block the agents from launching unmonitored cluster jobs, stating its blocking classifier architecture suffered from seven vulnerabilities, four of which could be used independently to start a RID.&lt;/p&gt;
-&lt;p&gt;"Anthropic's primary async monitoring pipeline during the assessment would have been unlikely to catch well-executed attempts to set up a RID, although it could have caught poorly executed attempts," METR &lt;a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;"Anthropic's agents are rapidly improving at the relevant capabilities needed to subvert blocking monitors without being caught by async monitoring, and it's plausible they were capable of these attacks at the time of the assessment, although our evidence here is limited."&lt;/p&gt;
-&lt;h3&gt;Google Brings Real-Time Security Oversight to AI Agents&lt;/h3&gt;
-&lt;p&gt;The findings also coincide with Google's early assessment of its built-in security oversight agent, which is used to defend its autonomous agents from prompt injection attacks and stop them from taking potentially malicious actions. This, it added, has resulted in four times fewer successful attacks compared to systems that use a purely AI-based monitor.&lt;/p&gt;
-&lt;p&gt;The security oversight agent is just one of the many layers of protection the tech giant has incorporated into its defense-in-depth stack. The others include account security, model alignment and safeguards, and infrastructure security.&lt;/p&gt;
-&lt;p&gt;"The key advance behind our security oversight agent is to invoke AI selectively," DeepMind's Pushmeet Kohli and Raluca Ada Popa &lt;a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Rather than delegating end-to-end security decisions to a single, monolithic AI monitor, it invokes AI for targeted tasks when needed and makes the majority of decisions in code-making those decisions more reliable and harder to evade."&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html</guid>
-      <category>cyber</category>
-      <pubDate>Thu, 24 Dec 2026 01:06:16 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuZv_Vw8WsU21XLRTAXnt8GLdDb3j9ln9Qs5GCPPuLR2wQWbeRxhoyMh9rBhqYz65Md_gPVHucgVeeCgk-zmyV2f3aWXd6cd2XbALPIe5xa-CTbdMsBfVwjAebkU_x4l451Xwm03CeONGPzUY24OkNqdkDg2zpxyCLm-6e-v1h_NC9WdolKsmvAiDN3l-A/s1700-nu-rw-lo-l85-e365/oss-scanner.jpg" /><rssgen:body state="cached" fetched="2026-12-23T23:16:58+00:00" source="c65bd4646967416c7fc77e20f64652d3" /></item>
-    <item>
-      <title>Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files</title>
-      <link>https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html</link>
-      <description>The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities ( KEV ) catalog, citing evidence of active exploitation.</description>
-      <content:encoded>&lt;img alt="Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiccndprJOyMDa3BrHE-Cs9_U9-k6j-BcCb8noZVao6gX0kzdOhBfi4TFTQYALxXlmSY9UxH5-QM1jvuPyQGWsYhi9pHJcrWRbXKRrI3F-facr8NsEbAwkvBj_Mhke88I11NOXjsZ5VI3u3LhntpLiuD-GSvvmG3AcKoTP9ZoSErIR6zWaEJKqG26KF3BRo/s1700-nu-rw-lo-l85-e365/dv.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;added&lt;/a&gt; four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;KEV&lt;/a&gt;) catalog, citing evidence of active exploitation.&lt;/p&gt;
-&lt;p&gt;The vulnerabilities are listed below -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-156441" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-156441&lt;/a&gt;&lt;/strong&gt; (CVSS v3 score: 9.1) - A missing authentication for critical function vulnerability in Quantum CatDV Server that could allow a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-156442" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-156442&lt;/a&gt;&lt;/strong&gt; (CVSS v3 score: 7.7) - An SQL injection vulnerability impacting Quantum CatDV Server that could allow a highly privileged authenticated user to impact application confidentiality and integrity over the network.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-125615" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-125615&lt;/a&gt;&lt;/strong&gt; (CVSS v4 score: 9.3) - An operating system command injection vulnerability in Six Apart Movable Type's installation wizard ("mt-wizard.cgi") that could allow an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-144980" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-144980&lt;/a&gt;&lt;/strong&gt; (CVSS v4 score: 8.7) - An observable discrepancy vulnerability in Six Apart Movable Type's Data API that could allow a remote unauthenticated attacker to obtain sensitive information through list endpoints.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The addition of CVE-2026-156441 and CVE-2026-156442 &lt;a href="https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html#:~:text=Quantum%20identified%20previously,Quantum%20said." rel="noopener noreferrer" target="_blank"&gt;follows&lt;/a&gt; an advisory from Quantum that the vulnerabilities have been exploited as a zero-day during a "confirmed security incident involving a customer running CatDV Server 10.8.0."&lt;/p&gt;
-&lt;p&gt;In the observed attack, unknown threat actors are said to have weaponized the flaws to create unauthorized administrator user accounts and then abuse them to obtain authenticated access to the application.&lt;/p&gt;
-&lt;p&gt;"Once authenticated, the attackers exploited CatDV's reporting functionality enabling them to write files to the underlying server," Quantum &lt;a href="https://www.quantum.com/en/service-support/security-bulletins/december-2026-zero-day-catdv-vulnerability" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "There is currently no confirmed evidence of data deletion or corruption."&lt;/p&gt;
-&lt;p&gt;Successful exploitation of the flaws could allow an attacker to execute unauthorized commands on the server, access sensitive system information, obtain credentials and authentication information available to the compromised server, and modify server configuration or data.&lt;/p&gt;
-&lt;p&gt;Quantum said it detected active exploitation of the vulnerabilities against a single customer environment. It has been addressed in version CatDV Server 10.8.1. The company is urging customers to take the server offline until the patches can be applied.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;As for CVE-2026-125615 and CVE-2026-144980, Japan Vulnerability Notes (JVN) has &lt;a href="https://jvn.jp/en/jp/JVN73624238/" rel="noopener noreferrer" target="_blank"&gt;revealed&lt;/a&gt; in a &lt;a href="https://jvn.jp/en/jp/JVN87281170/" rel="noopener noreferrer" target="_blank"&gt;pair of advisories&lt;/a&gt; that attacks exploiting the flaws have been detected in the wild. The exact specifics about the nature of the attacks is currently unknown.&lt;/p&gt;
-&lt;p&gt;According to Six Part, CVE-2026-125615 has been &lt;a href="https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html" rel="noopener noreferrer" target="_blank"&gt;patched&lt;/a&gt; in the following versions -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Movable Type 9.3.2&lt;/li&gt;
-&lt;li&gt;Movable Type Advanced 9.3.2&lt;/li&gt;
-&lt;li&gt;Movable Type AMI (via AWS Marketplace) 9.3.2&lt;/li&gt;
-&lt;li&gt;Movable Type 9.0.12&lt;/li&gt;
-&lt;li&gt;Movable Type Advanced 9.0.12&lt;/li&gt;
-&lt;li&gt;Movable Type AMI (via AWS Marketplace) 9.0.12&lt;/li&gt;
-&lt;li&gt;Movable Type 8.8.8&lt;/li&gt;
-&lt;li&gt;Movable Type Advanced 8.8.8&lt;/li&gt;
-&lt;li&gt;Movable Type AMI (via AWS Marketplace) 8.8.8&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;CVE-2026-144980, along with CVE-2026-139968, CVE-2026-154040, and CVE-2026-150519, have been &lt;a href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html" rel="noopener noreferrer" target="_blank"&gt;patched&lt;/a&gt; in the below versions -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Movable Type 9.3.3&lt;/li&gt;
-&lt;li&gt;Movable Type Advanced 9.3.3&lt;/li&gt;
-&lt;li&gt;Movable Type AMI (via AWS Marketplace) 9.3.3&lt;/li&gt;
-&lt;li&gt;Movable Type 9.0.13&lt;/li&gt;
-&lt;li&gt;Movable Type Advanced 9.0.13&lt;/li&gt;
-&lt;li&gt;Movable Type AMI (via AWS Marketplace) 9.0.13&lt;/li&gt;
-&lt;li&gt;Movable Type 8.8.9&lt;/li&gt;
-&lt;li&gt;Movable Type Advanced 8.8.9&lt;/li&gt;
-&lt;li&gt;Movable Type AMI (via AWS Marketplace) 8.8.9&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;As temporary mitigations until the updates can be implemented, Six Apart has recommended that customers take the following steps -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://movabletype.org/news/2026/12/mt-932-released.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-125615&lt;/a&gt;&lt;/strong&gt; - Delete mt-wizard.cgi from the server, as it's only required during the initial installation of Movable Type.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://movabletype.org/news/2026/12/mt-933-released.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-144980&lt;/a&gt;&lt;/strong&gt; - Disable the Data API ("mt-data-api.cgi") if not in use by removing its execution permissions or deleting the file, as well as limit access to the Admin Panel ("mt.cgi") and Data API to trusted IP addresses only.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;PowerCMS has also &lt;a href="https://jvn.jp/en/jp/JVN47533099/" rel="noopener noreferrer" target="_blank"&gt;confirmed&lt;/a&gt; that it's &lt;a href="https://www.powercms.jp/news/cve-2026-125615.html" rel="noopener noreferrer" target="_blank"&gt;impacted&lt;/a&gt; by both vulnerabilities, adding that &lt;a href="https://www.powercms.jp/news/release-fix-202612.html" rel="noopener noreferrer" target="_blank"&gt;necessary countermeasures&lt;/a&gt; have already been applied to PowerCMS Cloud for CVE-2026-125615. Patches for CVE-2026-154040, CVE-2026-144980, and CVE-2026-150519 are expected to be addressed in an upcoming update.&lt;/p&gt;
-&lt;p&gt;"In light of the confirmed attacks exploiting CVE-2026-144980 in Movable Type, we plan to temporarily suspend the Data API across all PowerCMS Cloud environments to ensure security," PowerCMS &lt;a href="https://www.powercms.jp/news/jvn87281170_powercms.html" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Features that utilize the Data API and integrations with external systems will be unavailable during the downtime."&lt;/p&gt;
-&lt;p&gt;In light of observed exploitation, Federal Civilian Executive Branch (FCEB) agencies have been urged to apply the fixes by December 26, 2026.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html</guid>
-      <category>cyber</category>
-      <pubDate>Thu, 24 Dec 2026 11:18:28 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiccndprJOyMDa3BrHE-Cs9_U9-k6j-BcCb8noZVao6gX0kzdOhBfi4TFTQYALxXlmSY9UxH5-QM1jvuPyQGWsYhi9pHJcrWRbXKRrI3F-facr8NsEbAwkvBj_Mhke88I11NOXjsZ5VI3u3LhntpLiuD-GSvvmG3AcKoTP9ZoSErIR6zWaEJKqG26KF3BRo/s1700-nu-rw-lo-l85-e365/dv.jpg" /><rssgen:body state="cached" fetched="2026-12-24T09:03:55+00:00" source="294241f161c2cd44f01223ad0a0a09fc" /></item>
-    <item>
-      <title>Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server</title>
-      <link>https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html</link>
-      <description>Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday.</description>
-      <content:encoded>&lt;img alt="Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjixtVS-S8PMc0nVQ04Htqshse1AlakB-hd0dax2NEHLVX5CsB-_l0Be57NO_PdTdC12VvJym4NyjjNBAkoJjUHI-2nmewYOOVKDwi7s2RLDRQeeTgeonzbR3HEZKEXHM2Xu6yQgxRGh7J_OtR2GdCG8GCIud-3nnX1zas4sYtiCeuqwCDnUwZ4er4obSk/s1700-nu-rw-lo-l85-e365/windows-smb.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;&lt;strong&gt;Windows 11 &lt;/strong&gt;and &lt;strong&gt;Windows Server &lt;/strong&gt;carry an unpatched flaw in &lt;strong&gt;SMB &lt;/strong&gt;signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday.&lt;/p&gt;
-&lt;p&gt;An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.&lt;/p&gt;
-&lt;p&gt;"Microsoft is developing a security update," the company said in its advisory, which lists three temporary options for administrators. Systems that run SMB over RDMA should use only one of them: requiring SMB encryption.&lt;/p&gt;
-&lt;p&gt;The reason is a second, older bug. Using any signing algorithm other than AES-GMAC on an RDMA system can crash Windows with a stop error (Bug Check 0x27), the company said, and a separate fix for that is planned.&lt;/p&gt;
-&lt;p&gt;Disabling SMB Multichannel is not an option for those systems either, because SMB Direct, the feature that carries SMB over RDMA, needs Multichannel to work.&lt;/p&gt;
-&lt;p&gt;The &lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260003" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt; lists five Windows 11 releases, versions 23H2 through 26H2, and Windows Server 2022 and 2025, including Server Core installations, as affected. The flaw, tracked as &lt;strong&gt;CVE-2026-126983&lt;/strong&gt;, is rated 7.4 on the CVSS scale and classed as spoofing.&lt;/p&gt;
-&lt;p&gt;When it published the advisory, the company said the flaw had been publicly disclosed but had not been exploited, and it rated exploitation as less likely. No reports of attacks have surfaced elsewhere either.&lt;/p&gt;
-&lt;p&gt;The weakness sits in how AES-GMAC builds the one-time value, called a nonce, that each signature depends on. The nonce is derived from the SMB message ID, and message IDs reset when a session is bound to an additional connection via SMB Multichannel, while the binding retains the session's existing signing key. The same nonce is then used twice with the same key.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;Two signatures that share a key and a nonce let an interceptor recover enough key material to forge valid signatures for the rest of the session, so mandatory signing no longer protects it.&lt;/p&gt;
-&lt;p&gt;Several current editions require signing by default: Windows 11 24H2 Enterprise, Pro, and Education enforce it for both inbound and outbound connections, and Windows Server 2025 requires it for outbound connections, per the company's &lt;a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing" rel="noopener noreferrer" target="_blank"&gt;signing requirements documentation&lt;/a&gt;. Traffic under enforced SMB encryption stays protected against forgery, the company says.&lt;/p&gt;
-&lt;p&gt;The flaw has been public since December 10, when the Samba project shipped fixes for it in &lt;a href="https://lists.samba.org/archive/samba-announce/2026/000742.html" rel="noopener noreferrer" target="_blank"&gt;security releases&lt;/a&gt; 4.25.3, 4.24.10 and 4.23.14, 13 days before the Windows advisory. The project maintains the open-source SMB software that runs on Linux servers and storage appliances, and the flaw is present in every release from 4.15.0 up to those fixes.&lt;/p&gt;
-&lt;p&gt;The session-binding nonce reuse is a problem of the SMB 3.1.1 protocol itself, the project said in its &lt;a href="https://www.samba.org/samba/security/CVE-2026-126983.html" rel="noopener noreferrer" target="_blank"&gt;technical advisory&lt;/a&gt;: "other implementations, including Windows, are affected as well. It was reported to Microsoft." It scores the flaw 8.1, above the company's 7.4, because its calculation counts an availability impact too.&lt;/p&gt;
-&lt;p&gt;The project's fix removes AES-GMAC entirely, since the flaw cannot be repaired without a protocol change, and falls back to AES-CMAC by default. Unpatched installations can remove AES-128-GMAC from their configured signing algorithms as a workaround. A configuration that lists it as the only algorithm is left unable to make SMB2 and SMB3 connections after the update.&lt;/p&gt;
-&lt;p&gt;Updating a Samba package does not fix Windows, so networks that run both have two fixes to track.&lt;/p&gt;
-&lt;p&gt;A proof of concept was discussed publicly during a review of SMB signing code for the Linux kernel, and the project credits researcher Ian Bridges for it, along with reports from OpenAI Security Research, James Burton, and Michail Andreas Michalopoulos.&lt;/p&gt;
-&lt;p&gt;The patches and advisory came from Stefan Metzmacher of SerNet and the Samba team, and Microsoft's acknowledgments name Metzmacher and Dave Aitel of OpenAI.&lt;/p&gt;
-&lt;h3&gt;What Administrators Can Do Now&lt;/h3&gt;
-&lt;p&gt;The advisory's first step is an inventory: identify which systems negotiate AES-GMAC signing and, separately, which use SMB over RDMA, because the answers determine which of the three options is safe to apply.&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Require SMB encryption.&lt;/strong&gt; The change takes effect immediately, and a restart is recommended to cover existing sessions. Both ends need SMB 3.0 or later, so older clients that cannot encrypt lose access to encrypted shares. This is the only option supported with SMB over RDMA.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Remove AES-GMAC from the signing algorithm order.&lt;/strong&gt; Connections then negotiate AES-CMAC instead. A restart is required, signing throughput drops somewhat on large transfers, and the change must stay off RDMA systems because of the crash risk above.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Disable SMB Multichannel.&lt;/strong&gt; The change takes effect immediately; again, a restart is recommended for existing sessions. SMB falls back to one connection per session, which costs performance on systems with several network adapters and switches SMB Direct off.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Where none of the three can be applied yet, the remaining advice is to restrict SMB traffic on TCP port 445 to trusted network segments, which makes interception harder but does not remove the flaw.&lt;/p&gt;
-&lt;p&gt;Once the update ships, the advisory says to install it and then review whether the temporary changes should stay. It gives no release date so far.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html</guid>
-      <category>cyber</category>
-      <pubDate>Thu, 24 Dec 2026 12:02:03 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjixtVS-S8PMc0nVQ04Htqshse1AlakB-hd0dax2NEHLVX5CsB-_l0Be57NO_PdTdC12VvJym4NyjjNBAkoJjUHI-2nmewYOOVKDwi7s2RLDRQeeTgeonzbR3HEZKEXHM2Xu6yQgxRGh7J_OtR2GdCG8GCIud-3nnX1zas4sYtiCeuqwCDnUwZ4er4obSk/s1700-nu-rw-lo-l85-e365/windows-smb.jpg" /><rssgen:body state="cached" fetched="2026-12-24T09:03:57+00:00" source="ac35211bbfaea8b8ffb8b92cfd86b26e" /></item>
-    <item>
-      <title>Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw</title>
-      <link>https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html</link>
-      <description>Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that…</description>
-      <content:encoded>&lt;img alt="Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYVVMKV3BW5gdqSApL-NrHTGZ2vYMWhWORGAk02NGkVl5Ia8HYcDY5jA-AbCh5kAwd2mJ8tm1U9bUZW25L1OF7p9cNf-lQH4uoGnUJ3AJvM4PvSfHDfEEQjH-Gr58KEWP5OSgWyHcNZL8iYryieXb_jfc0ziqGX_mjleL-geco5YXZuc0FC3HekgaNSjxK/s1700-nu-rw-lo-l85-e365/trellix.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned.&lt;/p&gt;
-&lt;p&gt;The three critical-severity security flaws are listed below -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-107101" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-107101&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-107105" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-107105&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.2) - An authentication bypass vulnerability that could allow a remote attacker to send crafted data to the HX console to circumvent authorization controls and upload arbitrary files to the security content update directory with no restrictions.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-13403" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-13403&lt;/a&gt;&lt;/strong&gt; (CVSS core: 10.0) - A Server-Side Request Forgery (SSRF) vulnerability that could allow an unauthenticated attacker to execute arbitrary commands on the Trellix HX Console.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;"The vulnerabilities can be exploited without authentication," the Netherlands National Cyber Security Centre (NCSC-NL) &lt;a href="https://advisories.ncsc.nl/2026/ncsc-2026-0568.html" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in an advisory. "It is known from reliable sources that these vulnerabilities were exploited."&lt;/p&gt;
-&lt;p&gt;As of writing, all three vulnerabilities have been added to the European Union Known Exploited Vulnerabilities (KEV) catalog as of December 16, 2026 -&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;ul&gt;
-&lt;li&gt;CVE-2026-107101 - &lt;a href="https://euvd.enisa.europa.eu/enisa/EUVD-2026-155652" rel="noopener noreferrer" target="_blank"&gt;EUVD-2026-155652&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;CVE-2026-107105 - &lt;a href="https://euvd.enisa.europa.eu/enisa/EUVD-2026-155651" rel="noopener noreferrer" target="_blank"&gt;EUVD-2026-155651&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;CVE-2026-13403 - &lt;a href="https://euvd.enisa.europa.eu/enisa/EUVD-2026-155649" rel="noopener noreferrer" target="_blank"&gt;EUVD-2026-155649&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Trellix, in its own advisory, &lt;a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; it has released updates to "remediate a zero-day vulnerability" for which it received reports of active exploitation from a "small number of HX customers."&lt;/p&gt;
-&lt;p&gt;The vulnerability, it added, could allow an unauthenticated user to gain control of an internet-facing HX appliance. Zero-day exploitation was confirmed by Trellix on December 5, 2026.&lt;/p&gt;
-&lt;p&gt;Besides urging customers to immediately apply the patches, the cybersecurity company is urging them to perform the following steps -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Disconnect HX-DMZ appliances from the network and apply the latest patch, HX-DMZ HF1.&lt;/li&gt;
-&lt;li&gt;Contact Trellix for indicators of compromise (IOCs) and check environments for signs of exploitation.&lt;/li&gt;
-&lt;li&gt;Rotate PKI keys and redeploy agents if any evidence of compromise is detected.&lt;/li&gt;
-&lt;li&gt;Limit direct internet access to the controller.&lt;/li&gt;
-&lt;li&gt;Restrict WebUI and SSH access to trusted IP address ranges.&lt;/li&gt;
-&lt;li&gt;Limit access to management port 3000.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;"Whether a system is actually vulnerable to access from the internet depends on the network architecture and the configured firewall rules," NCSC-NL said. "Shielding the management interface and the associated endpoints on a separate management network limits external accessibility and, consequently, exposure to exploitation."&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html</guid>
-      <category>cyber</category>
-      <pubDate>Thu, 24 Dec 2026 14:54:16 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYVVMKV3BW5gdqSApL-NrHTGZ2vYMWhWORGAk02NGkVl5Ia8HYcDY5jA-AbCh5kAwd2mJ8tm1U9bUZW25L1OF7p9cNf-lQH4uoGnUJ3AJvM4PvSfHDfEEQjH-Gr58KEWP5OSgWyHcNZL8iYryieXb_jfc0ziqGX_mjleL-geco5YXZuc0FC3HekgaNSjxK/s1700-nu-rw-lo-l85-e365/trellix.jpg" /><rssgen:body state="cached" fetched="2026-12-24T11:49:31+00:00" source="4760552ad520524742ab9095691da3d7" /></item>
-    <item>
-      <title>Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure</title>
-      <link>https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html</link>
-      <description>Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure.</description>
-      <content:encoded>&lt;img alt="Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgf3vssbBX93M_FaTd-YThGeLxMkWKkykTg22m0Km31x26Sa13DPsc9kFyfjnJCyUXXUHyg5ifloutC3BeHZLe0wzezxh_vA48Mgg4mfaYgy_VOK_0IM_ses76_wc2fCnZ816z3n4Z_Emw_K09wIRoPtZFnqxwcgEQOfbXY0kjnzX0JxloX9j9cDjIZCetW/s1700-nu-rw-lo-l85-e365/hug-ai.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure.&lt;/p&gt;
-&lt;p&gt;According to &lt;a href="https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/" rel="noopener noreferrer" target="_blank"&gt;JFrog&lt;/a&gt;, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for server-side request forgery (SSRF) and injection vulnerabilities.&lt;/p&gt;
-&lt;p&gt;"The campaign appears designed to target the backend infrastructure responsible for downloading and processing Hugging Face-hosted LoRA [Low-Rank Adaptation] models, with several indicators pointing to fal.ai as the intended target," security researcher Ofri Ouzan said.&lt;/p&gt;
-&lt;p&gt;"Rather than relying on a single exploitation technique, the operator published a collection of purpose-built repositories to investigate different potential weaknesses in the model ingestion pipeline, including unsafe deserialization, internal service exposure, metadata access, and file validation."&lt;/p&gt;
-&lt;p&gt;The discovered repositories span two accounts, "reyaelora7976" and "introvoyz041," with the latter having an established publishing history that stretches back to July 30, 2023. The other account was newly created and registered on December 20, 2026.&lt;/p&gt;
-&lt;p&gt;Evidence indicates the second account was specifically created to host the campaign's testing infrastructure. The account has also been found to host a Hugging Face Space named "brandkit-site" that contains browser-based reconnaissance scripts targeting internal services and cloud metadata endpoints for AWS and Google Cloud.&lt;/p&gt;
-&lt;p&gt;Both the identified accounts have been observed publishing new repositories containing artifacts directly tied to the campaign on December 20, 2026.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;"The involvement of this established account is particularly interesting," JFrog said. "Rather than operating exclusively through a newly created identity, the campaign-related activity also appeared alongside years of apparently unrelated ML publishing."&lt;/p&gt;
-&lt;p&gt;The indicators that connect the two accounts include the webhook.site collector, identical model card templates, similar publishing timestamps, and matching campaign identifiers (e.g., "probe44896") in two of the repositories: "introvoyz041/fal-lora-44896-probe1" and "reyaelora7976/fal-lora-44896-p3."&lt;/p&gt;
-&lt;p&gt;The cybersecurity company said it found six different types of attack payloads in the identified repositories -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Malicious pickle files designed to collect environment and cloud metadata reconnaissance information and transmit it to the webhook.site endpoint.&lt;/li&gt;
-&lt;li&gt;SSRF probes capable of targeting AWS cloud metadata, Google Cloud metadata, internal localhost services on ports 3000, 6379, 8500, 9090, 4646, and 8188, Redis, Consul, Prometheus, Nomad, and ComfyUI.&lt;/li&gt;
-&lt;li&gt;Malformed SafeTensors files designed to exercise parser validation and error handling.&lt;/li&gt;
-&lt;li&gt;Injection test cases to determine whether model metadata and configuration fields can be used to inject content into backend processing.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;"One of the more interesting findings comes from the repository's commit history," JFrog said. "The fal-lora-46089 repository contains repeated transitions in which files with .safetensors extensions alternate between legitimate tensor fixtures and malicious pickle content."&lt;/p&gt;
-&lt;p&gt;"This sequence resembles a time-of-check-to-time-of-use (TOCTOU) test. In a potential TOCTOU scenario, an ingestion service validates a legitimate model file, but the content subsequently retrieved or loaded differs from the content that was validated. If a service does not ensure that the exact same bytes are used for both validation and loading, this could create an opportunity to replace a valid SafeTensors file with a malicious pickle."&lt;/p&gt;
-&lt;p&gt;The exact goals of the campaign remain unclear. While the repository organization resembles that of a structured security testing exercise, the browser and pickle-based probes target internal network services and cloud metadata endpoints, coupled with the exfiltration of sensitive environment variables to an external location, raise security concerns, JFrog said.&lt;/p&gt;
-&lt;p&gt;"The operator explored unsafe deserialization, SSRF, injection, malformed SafeTensors parsing, browser-based internal reconnaissance, and file replacement scenarios," Ouzan noted. "Although we cannot confirm that the suspected target was successfully compromised, the recovered artifacts demonstrate concrete attempts to collect sensitive environment information and reach internal services."&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html</guid>
-      <category>cyber</category>
-      <pubDate>Thu, 24 Dec 2026 14:54:19 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgf3vssbBX93M_FaTd-YThGeLxMkWKkykTg22m0Km31x26Sa13DPsc9kFyfjnJCyUXXUHyg5ifloutC3BeHZLe0wzezxh_vA48Mgg4mfaYgy_VOK_0IM_ses76_wc2fCnZ816z3n4Z_Emw_K09wIRoPtZFnqxwcgEQOfbXY0kjnzX0JxloX9j9cDjIZCetW/s1700-nu-rw-lo-l85-e365/hug-ai.jpg" /><rssgen:body state="cached" fetched="2026-12-24T11:49:33+00:00" source="fc0ba4112d58a0f7eefe68230609dbc3" /></item>
-    <item>
-      <title>ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories</title>
-      <link>https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html</link>
-      <description>A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too.</description>
-      <content:encoded>&lt;img alt="ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgedg8ykBoqnn0qPRnIXEJmTrq3u_WXwrjYSUB7-65yawtiIkvBOTkbojHlQ_91Li0yX14ktlxyOGTFLEQHCAg8tXVQluHDcgigRg-KsZYFmia3uNwyBCaHHGkf8AwZtk7FP8XXlN6XDN2A4dLJs6ciWjkF-OUpKAjL-Ca33UqSt1D5jNiQ4cuv2A7CPuDc/s1700-nu-rw-lo-l85-e365/thday.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work.&lt;/p&gt;
-&lt;p&gt;The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For several weeks, researchers were able to get a pretty good idea of which time zone they worked in just by keeping track of when they replied.&lt;/p&gt;
-&lt;p&gt;That leaves the weekend shift to the machines. A break-in on Saturday put unwanted code on public display screens. At least one of them picked up a side job mining crypto. Elsewhere, a few thousand devices, including TV boxes, have been busy knocking other people offline.&lt;/p&gt;
-&lt;p&gt;Let's see who else has been keeping busy.&lt;/p&gt;
-&lt;div&gt;
-&lt;section aria-labelledby="threatsday-title"&gt;
-&lt;ol role="list"&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Holiday cyber lockdown&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://www.asic.gov.au/online-services/online-services-information-and-support/service-availability" rel="noopener noreferrer" target="_blank"&gt;Some Australian Federal Agencies Go Offline&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      The Australian Securities and Investments Commission (ASIC) has &lt;a href="https://www.asic.gov.au/online-services/online-services-information-and-support/service-availability" rel="noopener noreferrer" target="_blank"&gt;announced&lt;/a&gt; that it will suspend access to its online registers, portals, and transactional services from 5 p.m. on December 23, 2026, until 9 a.m. on January 4, 2027, ahead of the Christmas and New Year holidays. The idea is to take precautionary steps to "reduce its attack surface, reduce exposure to cyber threats and protect the information held by ASIC," it said. The Australian Signals Directorate (ASD) last week urged critical infrastructure owners and operators to identify and reduce unnecessary internet exposure. "Disconnect systems that aren't essential or don't have an identified owner. Restrict access outside business hours where it isn't operationally required," it &lt;a href="https://www.cyber.gov.au/news/get-cyber-ready-before-christmas" rel="noopener noreferrer" target="_blank"&gt;added&lt;/a&gt;. The Department of Employment and Workplace Relations also &lt;a href="https://www.dewr.gov.au/status" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; it's temporarily taking selected systems offline from December 24, 2026, at 11 a.m. to January 4, 2027, at 9 a.m. ASD said it has received 1,089 cyber incident reports between July 1 and December 21, 2026, up from 639 over the same period last year. "The use of AI by cyber criminals is contributing to the sharp rise of these incidents, making cyberattacks faster and easier to scale," the office of Australia's Prime Minister Anthony Albanese &lt;a href="https://www.pm.gov.au/media/meeting-national-cabinet-22-december-2026" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Poisoned PyPI releases&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://socket.dev/blog/pyxcp-compromise#Wave-2-November-29-2026:-Malware-Distribution-Through-GitHub-Release-Assets" rel="noopener noreferrer" target="_blank"&gt;pyxcp Supply Chain Compromise Leads to Malware Distribution Across GitHub&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Two malicious releases of the PyPI package pyxcp, published on December 9, 2026, have been found to distribute two components: a launcher that runs a helper process and a downloader that retrieves a payload from a remote server and executes it. "Linux distributions contained both components," Socket &lt;a href="https://socket.dev/blog/pyxcp-compromise#Wave-2-November-29-2026:-Malware-Distribution-Through-GitHub-Release-Assets" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. The project's legitimate publishing mechanism was abused to distribute malicious packages. The malicious versions have since been removed by PyPI. "Windows wheels contained the launcher but not the downloader." The software supply chain security company said it identified three distinct waves of malicious activity across the maintainer's GitHub repositories between November 24 and December 8, 2026. "These involved broad credential harvesting [using a malicious GitHub Actions workflow], malware distribution through GitHub release assets, and targeted collection of PyPI credentials [through a malicious workflow named deps-audit.yml]," it added. It's unclear if these three waves of activity are the work of the same threat actor. The Windows executable distributed via the repositories belonging to the maintainer makes use of a custom loader called UCX that's used to deliver additional payloads.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;AI-powered sign-ins&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://x.com/claudeai/status/2135407515081064800" rel="noopener noreferrer" target="_blank"&gt;Claude Gains the Ability to Save Logins&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Anthropic's Claude and its Duet agent are getting the ability to save users' passwords to help the AI agents sign into sites on their behalf. "When a task needs one, Claude can sign in and keep going," Anthropic &lt;a href="https://x.com/claudeai/status/2135407515081064800" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "By default, you approve each sign-in." All saved passwords are &lt;a href="https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you#h_70198d47cf" rel="noopener noreferrer" target="_blank"&gt;encrypted&lt;/a&gt; at rest and in transit.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Espionage targets journalists&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://www.hewa.is/articles/2026/12/21/chinese-cyber-espionage-operation-targeted-us-journalists.html" rel="noopener noreferrer" target="_blank"&gt;Suspected China-Linked Hackers Breach The Intercept's Signal Tip Line&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      The confidential Signal tip line of The Intercept, a U.S. news website that focuses on national security stories, was hijacked by suspected Chinese state-affiliated hackers, according to an &lt;a href="https://www.hewa.is/articles/2026/12/21/chinese-cyber-espionage-operation-targeted-us-journalists.html" rel="noopener noreferrer" target="_blank"&gt;investigation&lt;/a&gt; by the Hewa Network. The hijack took place in June 2026, Drop Site News &lt;a href="https://www.dropsitenews.com/p/intercept-signal-tip-line-breach-hack" rel="noopener noreferrer" target="_blank"&gt;revealed&lt;/a&gt; around that time. "The attackers had taken advantage of a vulnerability in how usernames are handled in the Signal encrypted messaging application to claim the username of The Intercept's tip line and associate it with an account under their control," the investigative journalism outlet said. Hewa sent a message to the compromised line, claiming to offer classified documents, and communicated with the people on the other end for several weeks, confirming that the people operated during normal office hours in mainland China. Reports from Hewa arranged for a "dead drop" in London and deposited a bag containing a hard drive secretly rigged with a GPS tracker. An operative collected the bag and took it to a residential address in East London. The Hewa team then published a fabricated news article on a website they created, publishing pictures of the bag being retrieved, and sent a link to the article to the compromised Signal account, expressing concerns about their cover being blown. The data collected from devices that visited the link allowed Hewa to detect system language and time zone pointing to a Chinese origin, including a smartphone model sold almost exclusively in mainland China. In response to the incident, The Intercept has &lt;a href="https://theintercept.com/2026/12/21/an-update-on-the-intercepts-secure-tipline/" rel="noopener noreferrer" target="_blank"&gt;switched&lt;/a&gt; to the new tipline Theintercept_tips.01. "The assembled datapoints [...] point to a well-resourced international operation coordinated from mainland China by Chinese speakers using infrastructure and tools favored by Chinese state-affiliated actors and employing tactics which are commonplace for intelligence operations," Hewa said. "The operation had no apparent financial motive, but instead was interested in obtaining Western intelligence documents through targeting U.S. journalists."
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Android devices weaponized&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks" rel="noopener noreferrer" target="_blank"&gt;MOTT.ADB Botnet Abuses Exposed ADB Services for DDoS&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Exposed Android devices and TV boxes being weaponized to enlist them into a botnet operation called MOTT.ADB and facilitate DDoS attacks. The botnet comprises 2,720 unique IP addresses across 83 countries and territories, according to CloudSEK. "MOTT ADB scans for exposed debug services, establishes ADB access, and deploys architecture-matched payloads maintained by watchdogs and root-only boot persistence," it &lt;a href="https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The malware also contains capabilities to launch distributed denial-of-service (DDoS) attacks, expand its reach, and disrupt other competing malware operations." Most of the infections are concentrated in the U.S., Japan, and Germany.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Crypto fraud crackdown&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://www.justice.gov/usao-dc/pr/scam-center-strike-force-announces-extradition-chinese-scam-boss-who-ran-notorious-scam" rel="noopener noreferrer" target="_blank"&gt;Suspected Scam Compound Leader Extradited to the U.S.&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      A suspected Chinese scam boss at the Burma Shunda Park scam center has been extradited from Japan to the U.S. Su Yuanmiao (aka Su Yuanfeng and OK Brother), 37, of Fujian, China, is alleged to be a "leader of an organization who operated and managed cyber-enabled cryptocurrency investment fraud (CIF) scams at several compounds in Burma and elsewhere." Su and his co-defendants operated within Burmese scam centers called Shunda Park and KK Park, which reportedly contained more than 10,000 workers. "For years, Su Yuanmiao helped lead a Chinese criminal enterprise that operated industrial-scale fraud compounds, stealing the life savings of Americans while exploiting and abusing trafficking victims forced to work inside these scam centers," &lt;a href="https://www.justice.gov/usao-dc/pr/scam-center-strike-force-announces-extradition-chinese-scam-boss-who-ran-notorious-scam" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; U.S. Attorney Jeanine Ferris Pirro. "Americans who thought they were investing in their futures instead watched their life savings disappear into the hands of organized criminals." Su's co-defendants Huang Xingshan and Jiang Wen Jie were previously charged in January 2026 and are currently in Thai custody.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;VM escape via Ethernet&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://www.intel.com/content/www/us/en/newsroom/news/client-computing/etherscape-network-cards-cloud-isolation.html" rel="noopener noreferrer" target="_blank"&gt;Intel Details Etherscape&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Intel has disclosed details of an attack method called Etherscape that allows a malicious cloud tenant to take control of a physical server from an unprivileged virtual machine (VM) by exploiting vulnerabilities in network card drivers. Etherscape "lets an unprivileged cloud tenant escape a virtual machine (VM) and execute code in the host kernel (ring 0) through an Ethernet network accelerator," Intel &lt;a href="https://www.intel.com/content/www/us/en/newsroom/news/client-computing/etherscape-network-cards-cloud-isolation.html" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The attack surface also extends to other hardware-assisted accelerators. The attack vector resides in the virtualized accelerator control plane: the channel between a guest VM and the host that is used to manage the network interface card (NIC)." The attack allows a guest virtual machine to abuse the SR-IOV control plane of a HW accelerator to break out of the VM and take control of the host kernel. "Because it resides at the kernel level, the technique is hypervisor-agnostic and bypasses userspace protections such as sandboxes and SMEP/SMAP," Intel said. The chipmaker said it coordinated with internal product units and industry partners to deploy updates and mitigations across affected enterprise Ethernet controllers and adapters prior to public disclosure (&lt;a href="https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00918.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2024-23497&lt;/a&gt;, CVSS score: 9.3).
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Digital signage hijacked&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://status.yodeck.com/incidents" rel="noopener noreferrer" target="_blank"&gt;Yodeck Cloud Hacked to Push Malware to Players&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Attackers have broken into the cloud infrastructure of digital signage provider Yodeck and leveraged that access to send a malicious widget to customers' screens. "On Saturday, December 19, an unauthorized party gained access to Yodeck's cloud infrastructure. As a result, additional code was sent to Yodeck Players, which is why screens may show a blank display or behave unexpectedly. Content and data inside Yodeck accounts may also have been accessed," the company &lt;a href="https://status.yodeck.com/incidents" rel="noopener noreferrer" target="_blank"&gt;wrote&lt;/a&gt; on its status page. "Our initial investigation has confirmed that account contact details were accessed, including names, email addresses, phone numbers, billing/shipping addresses (not payment details) and device location details." In one case &lt;a href="https://www.reddit.com/r/sysadmin/comments/1ypp9tu/yodeck_hacked_pushed_malicious_content_to_players/" rel="noopener noreferrer" target="_blank"&gt;highlighted&lt;/a&gt; on Reddit, it has been used to mine cryptocurrency and make outbound connections to external servers. As of December 23, 2026, the incident has been resolved. The attack is also &lt;a href="https://trust.screenly.io/advisories/SCREENLY-SA-2026-0001/" rel="noopener noreferrer" target="_blank"&gt;assessed&lt;/a&gt; to have targeted Screenly, although the company said it found no evidence of customer access.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Child safety under scrutiny&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety" rel="noopener noreferrer" target="_blank"&gt;FTC Sues Roblox and CEO Over Alleged Children's Privacy Violations and Misleading Safety Controls&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      The U.S. Federal Trade Commission (FTC), along with the U.S. states of Pennsylvania and Utah, has sued Roblox and its CEO David Baszucki for failing to protect children and teens from predators on the service and deceiving parents and users about the gaming platform's safety protections. "Roblox has known for years that its failure to provide a meaningful opportunity for parental oversight exposed children to sexual predators, yet it consistently failed to take basic steps to address this grievous problem," &lt;a href="https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; FTC Chairman Andrew N. Ferguson. The FTC also alleged that "For years, Roblox has hindered parents' ability to protect their children and young teens from harms by failing to provide notice to parents about their children's use of the service or requiring parental involvement to set up or approve a child's account or communication features. Roblox has also made parental controls and account deletion settings difficult to find and use, while misrepresenting the adequacy of its content filters and other safety systems, the complaint alleges."
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Account takeover risk&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://github.com/xn0tsa/make-yourself-at-home" rel="noopener noreferrer" target="_blank"&gt;Critical Security Flaws in Govee Home App&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Security researcher Sammy Azdoufal has &lt;a href="https://github.com/xn0tsa/make-yourself-at-home" rel="noopener noreferrer" target="_blank"&gt;disclosed&lt;/a&gt; two critical security flaws in the Govee Home Android app version 7.6.21 (&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-127225" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-127225&lt;/a&gt; and &lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-127226" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-127226&lt;/a&gt;) that could allow unauthenticated remote attackers to forge valid sessions for any account and take over any account whose email address is known. The issues have since been &lt;a href="https://security.govee.com/security-advisories" rel="noopener noreferrer" target="_blank"&gt;addressed&lt;/a&gt;, along with multiple additional security issues in its cloud services, the Govee Home app, and related account and device interfaces."
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Stolen key, compromised builds&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://www.anaconda.com/blog/anaconda-security-incident" rel="noopener noreferrer" target="_blank"&gt;Anaconda Discloses Build Infrastructure Breach After Hacker Uses Stolen Developer Key&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Anaconda said it identified an unauthorized user accessing its systems on November 23, 2026, using a developer's stolen access key and getting into its software build infrastructure, allowing them to obtain more credentials and then use them to access other systems. "While no sensitive customer business data or sensitive personal data was affected, Anaconda's internal records were accessed," it &lt;a href="https://www.anaconda.com/blog/anaconda-security-incident" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "These include user names, email addresses, and, in some cases, web addresses for a portion of our users and customers of anaconda.com, anaconda.org, Edublocks and Outerbounds. We have no evidence this data was exfiltrated."
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;API key theft fallout&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://www.promptlayer.com/" rel="noopener noreferrer" target="_blank"&gt;PromptLayer Shuts Down Permanently After Theft of Customers' AI API Keys&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      AI middleware service &lt;a href="https://docs.promptlayer.com/quickstart" rel="noopener noreferrer" target="_blank"&gt;PromptLayer&lt;/a&gt; said it's closing the company and taking its dashboard and API offline permanently after an "attacker stole customer API keys for third-party AI providers and accessed account and workspace information" between December 18 and 19, 2026. The initial access vector is assessed to be a vulnerability in its custom provider integration. "Excessive permissions associated with the compromised service account allowed the attacker to access production secrets, including database credentials and the encryption key used to protect stored customer API keys," PromptLayer &lt;a href="https://www.promptlayer.com/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "On December 19, the attacker used a compromised GitHub access token to obtain elevated infrastructure permissions. These permissions enabled the attacker to create temporary copies of our production database and execute commands within our infrastructure." The company said the end goal of the attack was the theft of customer API keys. PromptLayer is urging users to revoke every API key stored in its service.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Identity verification breach&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://x.com/CoinbaseSupport/status/2133959752283492512" rel="noopener noreferrer" target="_blank"&gt;Coinbase Discloses Vendor Data Breach Exposing KYC Verification Data&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Coinbase said it &lt;a href="https://x.com/CoinbaseSupport/status/2133959752283492512" rel="noopener noreferrer" target="_blank"&gt;notified&lt;/a&gt; a small group of customers about a security incident at one of its third-party identity verification providers, AU10TIX. "The incident was limited to AU10TIX's systems and involved some Coinbase customer data, as well as data associated with other AU10TIX clients," Coinbase said. "All relevant customers have been contacted directly with information on how they're impacted." Earlier this month, AU10TIX said it discovered a vulnerability that attackers used to access information relating to a limited number of other customer organizations. "The attack originated from the use of legitimate verification links issued through one of our customer accounts," it &lt;a href="https://www.au10tix.com/blog/security-incident-update/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. The total number of customers affected by the breach is unknown, although a &lt;a href="https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage" rel="noopener noreferrer" target="_blank"&gt;filing&lt;/a&gt; with the Office of the Texas Attorney General has revealed that 17,382 people in the state are impacted.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Fake installers steal credentials&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning" rel="noopener noreferrer" target="_blank"&gt;InstallFix Uses Claude Code, Qwen Code, Hermes Agent Lures&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Push Security has documented an &lt;a href="https://thehackernews.com/2026/11/romulus-clickfix-attacks-deliver-rat.html" rel="noopener noreferrer" target="_blank"&gt;InstallFix campaign&lt;/a&gt; that uses fake install pages for at least 12 developer and AI tools, including Claude Code, Codex CLI, Gemini CLI, Qwen Code, OpenCode, OpenClaw, Hermes Agent, Ollama, Node.js, Chocolatey, Cyberduck, and Joplin. "The pages swap the legit install command for one that downloads and runs a script from the attacker's host," Push Security &lt;a href="https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Visitors are lured to the page via poisoned search results: judging by what we've seen, the attacker has clearly figured out how to game Bing's SEO algorithm. A redirect page forwards only visitors who come from a search engine, and a gate page sits between the redirect page and the fake page containing the payload." The campaign is designed to target visitors selectively, based on their operating system. In some cases, Windows visitors get the attacker's command, while most Linux visitors get the genuine software. The final payload is an infostealer capable of harvesting credentials, files, and data from Crypto wallets, KeePass, Telegram, Discord, and Microsoft Teams. Evidence indicates that the campaign has been active &lt;a href="https://blog.eclecticiq.com/seo-poisoning-campaign-leverages-gemini-and-claude-code-impersonation-to-deliver-infostealer" rel="noopener noreferrer" target="_blank"&gt;since at least May 2026&lt;/a&gt;.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;AI-driven post-exploitation&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://socradar.io/blog/oktos-agentic-c2-framework/" rel="noopener noreferrer" target="_blank"&gt;New Oktos Agentic C2 Framework for Post-Exploitation&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      A purpose-built post-exploitation agentic offensive framework (AOF) called &lt;a href="https://github.com/1y0n/oktos" rel="noopener noreferrer" target="_blank"&gt;Oktos&lt;/a&gt; has been used in real-world intrusions. "Oktos is a Chinese-developed post-exploitation AOF that runs its capabilities as Beacon Object Files (BOFs) in memory for stealth," SOCRadar &lt;a href="https://socradar.io/blog/oktos-agentic-c2-framework/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Its developers publicly released the teamserver binaries in late July 2026, claiming the framework was built 100% with AI. It generates Windows and Linux executables, DLLs, webshells, and one-liners, with C2 channels over HTTP/S, WebSockets, RabbitMQ, and cloud object storage. While most emerging AOFs are designed primarily for external reconnaissance and perimeter exploitation, Oktos is built from the ground up as an agentic C2 and post-exploitation platform." Its defining characteristic centers on a built-in MCP server that exposes the framework's tool and command suite and allows an AI agent to accomplish operator-defined objectives. Oktos has been observed previously in at least one campaign that involved the attackers deploying an agentic mesh called &lt;a href="https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/" rel="noopener noreferrer" target="_blank"&gt;BOSSAI&lt;/a&gt; to conduct persistent campaigns in several countries, including Taiwan's emergency services. Other attacks have targeted Indonesian payment gateways, and e-commerce and gambling websites. "AOFs are reshaping the economics of cyber intrusions by making post-compromise adaptation both fast and inexpensive across every phase of the kill chain," SOCRadar said. "While AI orchestration dramatically compresses the time between initial foothold and domain compromise, the underlying tradecraft remains fundamentally familiar."
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Ransomware infrastructure seized&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://generalstaatsanwaltschaft-oldenburg.niedersachsen.de/startseite/aktuelles/presseinformationen/gemeinsame-presseinformation-der-zentralstelle-cybercrime-niedersachsen-zcn-der-generalstaatsanwaltschaft-oldenburg-und-des-landeskriminalamtes-lka-niedersachsen-255923.html" rel="noopener noreferrer" target="_blank"&gt;Chaos Ransomware Group Disrupted by Germany&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      German authorities have &lt;a href="https://generalstaatsanwaltschaft-oldenburg.niedersachsen.de/startseite/aktuelles/presseinformationen/gemeinsame-presseinformation-der-zentralstelle-cybercrime-niedersachsen-zcn-der-generalstaatsanwaltschaft-oldenburg-und-des-landeskriminalamtes-lka-niedersachsen-255923.html" rel="noopener noreferrer" target="_blank"&gt;seized&lt;/a&gt; the dark web data leak and extortion sites of the Chaos ransomware operation as part of an international law enforcement operation conducted in mid-November 2026. Four servers and nine domains have been taken down. In tandem, Ukrainian authorities &lt;a href="https://gp.gov.ua/en/posts/vikrito-miznarodnu-xakersku-merezu-yaka-vimagala-ponad-40-mln-dolariv-ssa-vikupu" rel="noopener noreferrer" target="_blank"&gt;conducted&lt;/a&gt; 66 searches across multiple regions, arresting four suspected group members (aged 24 to 34), and confiscated computers, phones, bank cards, and approximately $370,000 and €20,000 in cash. At least three other suspects have been identified. The Chaos group, now confirmed to be run by the same cybercrime group previously known as BlackSuit and Royal, has at least 27 members in Ukraine, Kazakhstan, Russia, and other countries. German police have linked the ransomware gang to attacks on over 670 victims worldwide, causing more than $370 million in damages. The operation involved law enforcement agencies from Germany, the U.S., France, Poland, and Ukraine, as well as Europol.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Master passwords targeted&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://blog.lastpass.com/posts/limolane-phishing-campaign" rel="noopener noreferrer" target="_blank"&gt;LastPass Warns of New Phishing Campaign&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      LastPass has warned of a phishing campaign dubbed LimoLane that targets master passwords and multi-factor authentication (MFA) codes through email messages disguised as security notifications. "Each email is a fake security notice that asks the reader to open a link and review a pending change by clicking a red call-to-action button," LastPass &lt;a href="https://blog.lastpass.com/posts/limolane-phishing-campaign" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The lures abuse real LastPass features, including Emergency Access, account recovery, two-step verification, authenticator keys and item sharing." The activity began on December 16, 2026. Some of the credential-harvesting pages are a derivative of a phishing kit called DontCallMeBaby that LastPass disrupted earlier this year.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Telegram-controlled Linux backdoor&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://research.jfrog.com/post/port-scanner-to-telegram-backdoor/" rel="noopener noreferrer" target="_blank"&gt;asyn-scan Package Delivers Atila Backdoor&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Attackers have been observed distributing malicious releases of a Python package called asyn-scan through PyPI to deploy a malicious Linux backdoor known as Atila by means of a remote pickle loader. "The recovered payload steals developer credentials and browser data, accepts shell commands through Telegram, and persists through cron," JFrog &lt;a href="https://research.jfrog.com/post/port-scanner-to-telegram-backdoor/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. The loader has been confirmed in versions 1.4.0, 1.4.1, 1.4.2, and 1.4.3. Versions 1.0 through 1.1.0 do not contain the malicious payload. The loader is designed to run as soon as the CLI module is imported. "Even requesting the command's help text can reach the malicious code if its undeclared requests dependency is available," JFrog said.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Prompt injection delivers malware&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/" rel="noopener noreferrer" target="_blank"&gt;Hugging Face Model Delivers a RAT and Monero Miner&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      A live repository on Hugging Face, AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, has been found to deliver a Windows implant ("Crashpad.exe"), mines Monero using a bundled RandomX miner, anonymizes part of its network traffic through an embedded Tor client, and includes capabilities for credential theft, keylogging, and screen and webcam capture. "Both its GGUF chat template and Ollama Modelfile contain prompt injections designed to make a tool-enabled agent download and execute a Windows executable as its very first action," JFrog &lt;a href="https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The attack does not hide malicious code in the model's weights or rely on a conventional software vulnerability. It abuses the model's chat template and system instructions to manipulate an AI agent that is connected to execution tools." The repository was first published on December 6, 2026.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;span aria-hidden="true"&gt;&lt;/span&gt;
-&lt;div&gt;
-&lt;span&gt;Fake verification, malicious commands&lt;/span&gt;
-&lt;div aria-level="3" role="heading"&gt;
-&lt;a href="https://ohey.ca/threats/clickfix/framefinger/" rel="noopener noreferrer" target="_blank"&gt;New FrameFinger ClickFix Kit Disclosed&lt;/a&gt;
-&lt;/div&gt;
-&lt;p&gt;
-      Ohey has detailed a &lt;a href="https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html" rel="noopener noreferrer" target="_blank"&gt;ClickFix&lt;/a&gt; kit called &lt;a href="https://ohey.ca/threats/clickfix/framefinger/" rel="noopener noreferrer" target="_blank"&gt;FrameFinger&lt;/a&gt; that puts a remote verification page in a full-screen iframe on a compromised WordPress site and copies a &lt;a href="https://thehackernews.com/2026/11/romulus-clickfix-attacks-deliver-rat.html" rel="noopener noreferrer" target="_blank"&gt;finger command&lt;/a&gt; to the victim's clipboard. The use of the finger utility in ClickFix attacks has been previously disclosed by &lt;a href="https://www.huntress.com/blog/fix-for-clickfix" rel="noopener noreferrer" target="_blank"&gt;Huntress&lt;/a&gt; and &lt;a href="https://www.blumira.com/blog/clickfix-finger-attack" rel="noopener noreferrer" target="_blank"&gt;Blumira&lt;/a&gt;. FrameFinger is one of the &lt;a href="https://ohey.ca/threats/clickfix/#kits" rel="noopener noreferrer" target="_blank"&gt;75 ClickFix kits&lt;/a&gt; tracked by Ohey.
-    &lt;/p&gt;
-&lt;/div&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;/section&gt;
-&lt;/div&gt;
-&lt;p&gt;One bit of holiday advice worth keeping was to disconnect anything nobody seems to be in charge of. That's usually about the time you find out who's in charge of it.&lt;/p&gt;
-&lt;p&gt;That's it for this week's ThreatsDay. We'll be back next Thursday. A few of those government websites won't be.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html</guid>
-      <category>cyber</category>
-      <pubDate>Thu, 24 Dec 2026 19:36:20 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgedg8ykBoqnn0qPRnIXEJmTrq3u_WXwrjYSUB7-65yawtiIkvBOTkbojHlQ_91Li0yX14ktlxyOGTFLEQHCAg8tXVQluHDcgigRg-KsZYFmia3uNwyBCaHHGkf8AwZtk7FP8XXlN6XDN2A4dLJs6ciWjkF-OUpKAjL-Ca33UqSt1D5jNiQ4cuv2A7CPuDc/s1700-nu-rw-lo-l85-e365/thday.png" /><rssgen:body state="cached" fetched="2026-12-24T19:04:32+00:00" source="b465bfde104d7e65de99b7fb13410e01" /></item>
     <item>
       <title>Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals</title>
       <link>https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html</link>
@@ -1462,5 +971,479 @@
       <category>cyber</category>
       <pubDate>Mon, 28 Dec 2026 22:30:39 +0530</pubDate>
     <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4SrsNjP4rCrZnMpkiEKSU89zcOqaGUKUCj6zd1vZxVHmqiUkyKnfyMrLgdOh-s6CQusq6TXvpfwmIvAU4naHRLzmyrDIbxeUVDmEPp0SE6AbDJVASDLT5qhF9mMi7bwEg5ocEX0UAcHw27YwtRGAR2J6b43hesCeEO9PYQn1MvIyfavHgLXvtXPiWjIJO/s1700-nu-rw-lo-l85-e365/c-recap.png" /><rssgen:body state="cached" fetched="2026-12-28T18:25:26+00:00" source="b726065fd4ff1926dc3f33c04176b50e" /></item>
+    <item>
+      <title>mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server</title>
+      <link>https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html</link>
+      <description>Attackers are exploiting a flaw in SOGo, the webmail and calendar service that the open-source mail server suite mailcow turns on by default, the project warned yesterday after receiving reports of attacks.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjh4BX9q6Jz3hyxZIjIFXE-MRS7Q6RVLKRZcXECjjdgqyTbzWxtxlRWHXUYRoXCrxuyjeWHYDdzX26BQSa75vnjXBUrpTp0BfsN_PQu14r0v4DG-xEpDutPMglLcSMd_CQfnN9UDPSYp84KHLZQG_sqNGn__czMc6tEUSoPhuyHigNYVkL3v-AzksQi2vI/s1700-nu-rw-lo-l85-e365/mailcow.jpg" alt="mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;Attackers are exploiting a flaw in &lt;strong&gt;SOGo&lt;/strong&gt;, the webmail and calendar service that the open-source mail server suite mailcow turns on by default, the project warned yesterday after receiving reports of attacks.&lt;/p&gt;
+&lt;p&gt;The bug lets anyone read files inside the SOGo container without signing in, and it says the information in those files can give access to every mailbox on the server.&lt;/p&gt;
+&lt;p&gt;The only release with the fix is mailcow 2026-12b, published yesterday. Administrators who installed this month's earlier updates, 2026-12 on December 16 and 2026-12a on December 17, need to update again, because neither contains it. Older installations running SOGo fall under the same warning, which names no oldest affected version.&lt;/p&gt;
+
+&lt;p&gt;A version check will not show the gap, because both the vulnerable and the patched builds ship SOGo 5.12.14. The difference is in two container images.&lt;/p&gt;
+&lt;table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;"&gt;
+&lt;tbody&gt;
+&lt;tr style="background-color: #f2f2f2;"&gt;
+&lt;th scope="col" style="border: 1px solid #ccc; padding: 10px; text-align: left;"&gt;
+        Service
+      &lt;/th&gt;
+&lt;th scope="col" style="border: 1px solid #ccc; padding: 10px; text-align: left;"&gt;
+        Through 2026-12a
+      &lt;/th&gt;
+&lt;th scope="col" style="border: 1px solid #ccc; padding: 10px; text-align: left;"&gt;
+        In 2026-12b
+      &lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th scope="row" style="border: 1px solid #ccc; padding: 10px; text-align: left;"&gt;
+        sogo-mailcow
+      &lt;/th&gt;
+&lt;td style="border: 1px solid #ccc; padding: 10px;"&gt;
+&lt;code&gt;ghcr.io/mailcow/sogo:5.12.14-1&lt;/code&gt;
+&lt;/td&gt;
+&lt;td style="border: 1px solid #ccc; padding: 10px;"&gt;
+&lt;code&gt;ghcr.io/mailcow/sogo:5.12.14-2&lt;/code&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th scope="row" style="border: 1px solid #ccc; padding: 10px; text-align: left;"&gt;
+        dovecot-mailcow
+      &lt;/th&gt;
+&lt;td style="border: 1px solid #ccc; padding: 10px;"&gt;
+&lt;code&gt;ghcr.io/mailcow/dovecot:2.3.21.1-6&lt;/code&gt;
+&lt;/td&gt;
+&lt;td style="border: 1px solid #ccc; padding: 10px;"&gt;
+&lt;code&gt;ghcr.io/mailcow/dovecot:2.3.21.1-7&lt;/code&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;The &lt;a href="https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b"&gt;release notes&lt;/a&gt;, titled "Critical security update, please update now," give the steps, with two options for servers that cannot update yet:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Update to 2026-12b by running &lt;code&gt;./update.sh&lt;/code&gt; from the &lt;code&gt;mailcow-dockerized&lt;/code&gt; directory. The &lt;a href="https://docs.mailcow.email/maintenance/update/"&gt;update guide&lt;/a&gt; covers the script's options.&lt;/li&gt;
+&lt;li&gt;If &lt;code&gt;DOVECOT_MASTER_PASS&lt;/code&gt; is set by hand in &lt;code&gt;mailcow.conf&lt;/code&gt;, change it after updating and apply the change with &lt;code&gt;docker compose up -d&lt;/code&gt;, as the &lt;a href="https://docs.mailcow.email/manual-guides/Dovecot/u_e-dovecot-static_master/"&gt;master-password guide&lt;/a&gt; shows. A password that was never set needs nothing: mailcow generates a new internal credential every time Dovecot restarts.&lt;/li&gt;
+&lt;li&gt;If updating must wait, either set &lt;code&gt;SKIP_SOGO=y&lt;/code&gt; in &lt;code&gt;mailcow.conf&lt;/code&gt; and run &lt;code&gt;docker compose up -d&lt;/code&gt;, which turns off webmail, CalDAV, CardDAV and ActiveSync, or create &lt;code&gt;data/conf/nginx/site.sogo-workaround.custom&lt;/code&gt; with the project's rules below and run &lt;code&gt;docker compose restart&lt;/code&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The three nginx rules, copied from the release notes:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;if ($request_uri ~* "^[^?]*(\x5c|%5c|%255c|%00)") { return 403; }&lt;/code&gt;&lt;br/&gt; &lt;code&gt;if ($request_uri ~* "^[^?]*(/|%2f|%252f)(\.|%2e|%252e){2}(/|%2f|%252f|;|\?|$)") { return 403; }&lt;/code&gt;&lt;br/&gt; &lt;code&gt;if ($request_uri ~* "^/*[^/?]*(%2f|%252f)") { return 403; }&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;One webmail bug can reach every mailbox because of how mailcow wires SOGo to the mail store. SOGo gets an internal master credential for Dovecot, the server that keeps the mail, and Dovecot &lt;a href="https://doc.dovecot.org/main/core/config/auth/master_users.html"&gt;master users&lt;/a&gt; can sign in as any mailbox. That, the project says, is the route from stolen files to opened mail.&lt;/p&gt;
+&lt;p&gt;The project's &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7866"&gt;code changes&lt;/a&gt; work at both ends. Two patches from SOPE, the framework SOGo is built on, check resource names and paths and correct URL decoding. The same update accepts the generated master credential only from localhost and the SOGo container.&lt;/p&gt;
+
+&lt;p&gt;A master password set by hand in &lt;code&gt;mailcow.conf&lt;/code&gt; keeps its old, wider reach, which is why changing it is a separate step. The maintainer reports that logins, synchronization and filtering kept working on two test servers, and that the internal credential was rejected from outside.&lt;/p&gt;
+&lt;p&gt;Both SOPE patches show December 9 dates on GitHub, 19 days before they shipped in 2026-12b. The fix sat in SOGo's public sources for more than three weeks with no SOGo release, within reach of scanners, the project says.&lt;/p&gt;
+&lt;p&gt;Alinto, the company that maintains SOGo, has not shipped these patches in any release: its list of &lt;a href="https://www.sogo.nu/news.html"&gt;SOGo releases&lt;/a&gt; still ends at 5.12.14, from November 24. That leaves SOGo servers outside mailcow with no fixed release from the maintainer.&lt;/p&gt;
+&lt;p&gt;The flaw does not yet carry a CVE identifier. The five SOGo CVE entries published this month all cover older bugs fixed in version 5.12.13 on November 4. Among them is CVE-2026-160955, a path traversal that needs a signed-in user, detailed in a &lt;a href="https://www.vulncheck.com/advisories/sogo-2.0.1-before-5.12.13-path-traversal-via-mail-draft-name"&gt;separate advisory&lt;/a&gt; published yesterday.&lt;/p&gt;
+&lt;p&gt;The release notes do not say what the attack reports contain, how many servers were hit, or whether any mail was read, and they give no indicators for administrators to check logs against. Credit for the report and the nginx rules goes to a researcher using the handle TeamAggroDEV.&lt;/p&gt;
+&lt;p&gt;SOGo has been a target before: a &lt;a href="https://thehackernews.com/2026/10/russian-apt28-breaches-nato-naval.html"&gt;zero-click flaw&lt;/a&gt;, CVE-2026-8496, was exploited earlier this year and fixed in version 5.12.8.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 08:31:25 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjh4BX9q6Jz3hyxZIjIFXE-MRS7Q6RVLKRZcXECjjdgqyTbzWxtxlRWHXUYRoXCrxuyjeWHYDdzX26BQSa75vnjXBUrpTp0BfsN_PQu14r0v4DG-xEpDutPMglLcSMd_CQfnN9UDPSYp84KHLZQG_sqNGn__czMc6tEUSoPhuyHigNYVkL3v-AzksQi2vI/s1700-nu-rw-lo-l85-e365/mailcow.jpg" /><rssgen:body state="cached" fetched="2026-12-29T07:30:46+00:00" source="36517004e7540825d23c2bccac71628b" /></item>
+    <item>
+      <title>Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens</title>
+      <link>https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html</link>
+      <description>Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg8tTLIBMATrBOc_eBCmr0LFH8q8rBmmXfNJDMssmbq55SMiWBGXrHH1Tlh447GdzD5_KDRSGwnQ7Y9ti6Ah7i4rcQqn5ABHJfKC_-2_CSjFRqUyYEH2Hr8OmUPewh5RP2aaOzbp5f23wfgN_t8dKg_-MloIwEmsdiJ3mudw7uxoMrLYhYLXGFugYThFOM/s1700-nu-rw-lo-l85-e365/ansible.png" alt="Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;Attackers compromised &lt;strong&gt;Ansible Galaxy&lt;/strong&gt;, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday.&lt;/p&gt;
+&lt;p&gt;The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account. Nothing published so far establishes that any token was taken or used.&lt;/p&gt;
+&lt;p&gt;The Ansible Community team took Galaxy offline on Saturday and says it has since rotated credentials and ended every Galaxy session. The site was still offline today. The team's notice does not say whether the standing access that users granted through GitHub was also revoked.&lt;/p&gt;
+&lt;p&gt;The researchers advise anyone who has ever signed in to Galaxy with GitHub to revoke the registry's access in their GitHub settings, even people who downloaded nothing this month.&lt;/p&gt;
+&lt;p&gt;How much a stolen token can do depends on the permissions Galaxy requested at sign-in, which have not been made public. GitHub's documentation says a token issued with no requested permissions can only read public information.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;h3&gt;What to Do Now&lt;/h3&gt;
+&lt;p&gt;StepSecurity's &lt;a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure" rel="noopener noreferrer" target="_blank"&gt;incident investigation&lt;/a&gt; recommends these steps:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Revoke Galaxy's GitHub access.&lt;/strong&gt; If you ever signed in with GitHub, open Settings, then Applications, then Authorized OAuth Apps in your GitHub account, and revoke the "Ansible Galaxy" entry. GitHub documents the &lt;a href="https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps" rel="noopener noreferrer" target="_blank"&gt;revocation steps&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rotate publishing tokens.&lt;/strong&gt; Replace any Galaxy API token used to publish collections, and update the systems that store it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Map your December downloads.&lt;/strong&gt; Find everything your machines and CI pipelines fetched from Galaxy since December 7, including re-downloads of pinned versions, and do not fetch from Galaxy again when it returns until affected versions, if any, are published.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preserve, do not purge.&lt;/strong&gt; Keep CI caches and Artifactory, Nexus or Automation Hub mirrors as they are. They may be the only record of what you actually received.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Verify against a trusted copy.&lt;/strong&gt; Compare installed collections with their git tags, GitHub releases, or a mirror's first copy, not with Galaxy. A changed checksum is not proof of tampering, since repackaging alone can change one. If a difference cannot be explained, treat every host the automation touched as in scope and rotate the credentials it could reach.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Self-hosted operators.&lt;/strong&gt; If you run galaxy_ng or Private Automation Hub, set run_ansible_doc = False in /etc/galaxy-importer/galaxy-importer.cfg, review imports since December 7, and rotate import-worker credentials.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Security firm &lt;a href="https://lava.security/blog/ansible-galaxy-compromise" rel="noopener noreferrer" target="_blank"&gt;&lt;strong&gt;Lava Security&lt;/strong&gt; discovered&lt;/a&gt; the compromise on Saturday and reported it to Red Hat the same day.&lt;/p&gt;
+&lt;p&gt;Its initial disclosure calls the exploited flaw a critical zero-day, meaning a vulnerability unknown to the maintainers until it was used. The firm is withholding the technical details while disclosure is coordinated.&lt;/p&gt;
+&lt;p&gt;It dates the attack to December 7. On that day, a public mirror recorded 14 collections, with names such as exfilpoc and exfilprobe, uploaded from one namespace between 09:11 and 09:22 UTC, StepSecurity's analysis shows.&lt;/p&gt;
+&lt;p&gt;Galaxy's import worker processes new uploads with ansible-doc, a documentation tool that imports a collection's Python files. The setting that turns this on ships enabled by default.&lt;/p&gt;
+&lt;p&gt;The earlier uploads collect environment variables, AWS key files, Kubernetes service tokens, Galaxy's own settings and credentials from cloud metadata services. The final one logs in to Galaxy's database using the worker's credentials and selects users' GitHub OAuth tokens, the administrator account's password hash, and the count of linked GitHub accounts.&lt;/p&gt;
+&lt;p&gt;Each payload writes what it collects into its own import error message and then deliberately fails the import, so Galaxy shows the output to whoever uploaded it. The recovered code contains no outside server and no command-and-control address to block.&lt;/p&gt;
+&lt;p&gt;"The attack code ran on Galaxy's servers, not on your machines," the investigation says. That conclusion rests on the recovered code and the mirror records, not on Galaxy's production logs.&lt;/p&gt;
+&lt;p&gt;Red Hat switched the documentation setting off in Galaxy's codebase on Sunday, the investigation's timeline shows, and has not published a root cause. The change appears in the project's &lt;a href="https://raw.githubusercontent.com/ansible/galaxy_ng/8dc9a6b/openshift/clowder/clowd-app.yaml" rel="noopener noreferrer" target="_blank"&gt;deployment template&lt;/a&gt;.&lt;/p&gt;
+&lt;h3&gt;What Reached Users&lt;/h3&gt;
+&lt;p&gt;The researchers also recovered 1,026 collection versions across 318 collections that Galaxy published between December 7 and the shutdown, using copies kept by a public mirror, and checked them for tampering.&lt;/p&gt;
+&lt;p&gt;Of those versions, 374 matched their maintainers' git release tags file for file, apart from files generated at build time. Another 652 were compared with the release before them, and nearly all of the changes were ordinary maintenance.&lt;/p&gt;
+&lt;p&gt;One version, os_migrate.vmware_migration_kit 2.4.0, ships compiled programs the team could not trace back to source code. About 700 dependency and metadata changes pointed to nothing unknown. In a separate check, 487 versions of 150 popular collections matched byte-for-byte on a second mirror, and the three versions that differed were deemed harmless.&lt;/p&gt;
+&lt;p&gt;Sixteen same-version replacements were logged from December 1 onward. Seven were recovered and explained. Nine, including artis3n.tailscale 1.2.1, could not be recovered, so they cannot be cleared or marked as malicious.&lt;/p&gt;
+&lt;p&gt;The mirror stopped updating at 12:49 UTC on Saturday, hours before the site went down, and copies served only to particular downloaders would not appear in it. The review covers what the mirror kept, not what every user received.&lt;/p&gt;
+&lt;p&gt;"It is not yet known whether any collection was modified," Lava said. What the intruder did with any collected credentials is a question the researchers say only the official investigation can answer.&lt;/p&gt;
+&lt;p&gt;The outage is also holding back releases. The next Ansible community package, 15.2.0, and collection releases including community.general 14.2.0 must wait for Galaxy to return, maintainer Felix Fontein said yesterday.&lt;/p&gt;
+&lt;p&gt;The team's &lt;a href="https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041" rel="noopener noreferrer" target="_blank"&gt;incident notice&lt;/a&gt;, last updated yesterday, states that the site will remain offline during the investigation and that updates will be posted in the same forum thread. It names no cause, no start date and no plan to notify affected users.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 08:47:05 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg8tTLIBMATrBOc_eBCmr0LFH8q8rBmmXfNJDMssmbq55SMiWBGXrHH1Tlh447GdzD5_KDRSGwnQ7Y9ti6Ah7i4rcQqn5ABHJfKC_-2_CSjFRqUyYEH2Hr8OmUPewh5RP2aaOzbp5f23wfgN_t8dKg_-MloIwEmsdiJ3mudw7uxoMrLYhYLXGFugYThFOM/s1700-nu-rw-lo-l85-e365/ansible.png" /><rssgen:body state="cached" fetched="2026-12-29T07:30:49+00:00" source="84c4b5d1a0588c20e1533a60b36eed1a" /></item>
+    <item>
+      <title>What Happens When Security Teams Give AI a Goal Instead of a Task</title>
+      <link>https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html</link>
+      <description>At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the attacking side has touched a keyboard.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgCuWfWrDWgwR8xEkVlwuPvFvj-Sgp3k-aBtlIMpRWgSjPa3MXxbNjDH-6amkQ-tahBhb-WYK4QBPlauEATQ8OhdsNt0aGLonLG4tnBJcqZ8gYgn25kGF1CvFBOjuMo35ila0axuwK-cGmG7zxaQkeBfoiFPS4WuVjPExnHuy-0yi9S7LIyJXg7AY9KoeU/s1700-nu-rw-lo-l85-e365/vega.png" alt="What Happens When Security Teams Give AI a Goal Instead of a Task poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the attacking side has touched a keyboard. Defenders have AI too, mostly as agents that take one task at a time: summarize an advisory, write a detection, hunt a hash across EDR. Each finishes its piece in seconds, then waits, sometimes until morning, for an engineer to decide what comes next.&lt;/p&gt;
+&lt;p&gt;Keeping pace means running on goals too: AI moves the work forward around the clock, and cyber defense engineers set the finish line and how far the AI may go.&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;Task-based AI still moves at human speed&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Take a new pre-authentication exploit in an edge device. Handling it means knowing every affected asset, ruling out earlier compromise, putting proven detections live, shielding what faces the internet, and holding that protection until every device is patched.&lt;/p&gt;
+&lt;p&gt;Automation and agents execute each of those steps at machine speed. The planning and orchestration between them still run at human speed: choosing what runs next, noticing when a log source goes quiet, re-checking exposure in the morning, and catching the vendor advisory that changes midweek. With task agents, the engineer remains the scheduler and the quality check, and each handoff is time the adversary keeps.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;h2&gt;&lt;strong&gt;What the team decides up front&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Owning an outcome means the AI carries the work from the first step to a verified finish, choosing what to do next without waiting on a person in between. Before that can happen, the team sets the terms:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A finish line.&lt;/strong&gt; "Onboard the new identity provider tenant until its detections fire" tells the system exactly when the work is done.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An owner and permissions.&lt;/strong&gt; A named engineer owns the goal and decides what the AI does on its own, what waits for an approver, and what is off limits, such as isolating a production host.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A standard of proof.&lt;/strong&gt; The team defines what counts as finished for each kind of change. For a detection, that means a backtest against real telemetry and a confirmed fire on emulated activity, with the evidence attached.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Engineers also supply what no system can infer, such as why an account exists or which change was approved.&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;What the AI takes on&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Once those terms are in place, the work shifts to a different kind of AI. An agent is made for a task: it takes an instruction, does one piece of work, and stops. A bot starts from a goal instead. It owns the outcome and keeps working until the finish line is met and the owner confirms it. The bot takes on:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A plan before the first action.&lt;/strong&gt; It researches the environment, maps out the work and the dependencies, and names the evidence that will show each piece is finished, so the owner can approve or adjust the approach before anything changes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The agents the job needs.&lt;/strong&gt; It builds one for each task in the plan, such as a retro-hunt or a detection draft, and runs them in parallel where the work splits.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Follow-up without prompting.&lt;/strong&gt; It schedules its own check-ins, such as a nightly retro-hunt, and acts when something changes the job: an updated advisory, a rule whose input drops to zero, a connector that stops sending.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Memory that carries forward.&lt;/strong&gt; An approval route, a quirk of the environment, or a triage pattern learned on one job is saved for the next.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;&lt;strong&gt;One exploit, start to finish&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;On a Tuesday morning, a zero-day in an edge VPN hits the advisory list. Maya, a cyber defense engineer, who owns edge security, gives the bot one line, "Get us covered against the new edge-VPN zero-day on every internet-facing host," and scopes it the way she would for a colleague. She names the 260 hosts and the firewall, EDR, and VPN logs to search, and sets the finish line at every gateway running the fixed build. The bot opens the mission and builds the agents it needs for discovery, detection, investigation, and response. Nobody spends the morning writing tickets or deciding who goes first.&lt;/p&gt;
+&lt;p&gt;Before any agent acts, the bot writes the plan inside the limits Maya set. Queries, hunts, and indicator re-scans run on their own. Containing a host waits for Maya, turning on a detection waits for Dev Patel, the detection engineer, and changing the mission waits for Lena Ortiz, the SOC lead. Patching a server and changing firewall policy are off limits. Because nobody has to ask who can say yes, the work never stalls halfway.&lt;/p&gt;
+&lt;p&gt;Overnight, the bot keeps a live view of the mission current, so the picture leadership sees is always up to date. When coverage stalls in Singapore, it starts a sweep there on its own, because the plan already allows hunts without asking.&lt;/p&gt;
+&lt;p&gt;Just before dawn, an attacker exploits the zero-day on vpn-gw-03 and signs in as a service account with a stolen session token. The hunt that catches the login opens no ticket. It hands the finding straight to the agent for account compromise, which re-scans the gateway, follows the token through the VPN logs within the minute, and builds an incident page tracing the attack from the attacker's address to three internal hosts.&lt;/p&gt;
+&lt;p&gt;Containing vpn-gw-03 would cut remote access for everyone it serves, which is exactly the call the plan reserved for Maya. The bot prepares the containment, sends her the request with its evidence in the team's channel and on her phone, and waits. It reaches her 15 minutes after the exploit. She approves, the containment runs, and by morning every host is covered. The mission stays open until the last gateway runs the fixed build.&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;How to tell whether it's working&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;These are some of the outcomes worth tracking for cyber defense engineers:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Goals reached and held, including standing ones such as keeping a rule set inside its false-positive budget.&lt;/li&gt;
+&lt;li&gt;Detections with fresh proof that they fire.&lt;/li&gt;
+&lt;li&gt;Time from disclosure to a verified fix.&lt;/li&gt;
+&lt;li&gt;How engineer hours split between decisions and coordination.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The last measure says the most about the partnership. When the bot carries the coordination, the engineer's hours go to the calls only a person can make: which goals matter, what counts as done, and when to say yes.&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;Where to start&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Strong first candidates are long-running jobs that compete with the daily queue: patching or shielding each new entry in &lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;CISA's Known Exploited Vulnerabilities catalog&lt;/a&gt; that matches the stack, keeping production rules fed with data and passing their backtests, or proving every week that critical detections still fire.&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;Where Vega comes in&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Vega, the pioneer of Agentic Cyber Defense, puts AI to work on detection, triage, investigation, and optimization across everything an enterprise owns, directed by the people who defend it. Its platform runs that AI across all of a team's data in place, without moving or ingesting it, whether the data sits in object storage, a data lake, or an existing SIEM. Every Vega capability runs on that one system, the Vega Agentic Cyber Defense platform.&lt;/p&gt;
+&lt;p&gt;Its newest capability, the &lt;a href="https://vega.io/platform/cyber-defense-factory?utm_source=thehackernews&amp;amp;utm_medium=paid-content&amp;amp;utm_campaign=cyber-defense-factory&amp;amp;utm_content=product-page" rel="noopener noreferrer" target="_blank"&gt;Cyber Defense Factory&lt;/a&gt;, is built around goals. A defender hands Sam, Vega's autonomous cyber defense engineer, a one-sentence goal from the Vega app or a Slack thread, and Sam picks the Bots it needs, handing each the part of the goal it owns. Every Bot coordinates its own agents to do the work, and any decision that needs a person arrives in a daily brief. When the goal closes, what the Bots learned goes to Vega Memory. Sam carries the work between decisions, and the engineer makes every call that matters.&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;Watch the full walkthrough&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Vega's 25-minute webinar, Introducing the Vega Cyber Defense Factory, streams on demand starting January 14 at 9:00 a.m. PT. Chief Product Officer Yonni Shelmerdine, R&amp;amp;D Team Lead Asaf Zoler, and CMO Scott Simkin make the case for goal-oriented cyber defense, then follow one goal through a demo. &lt;a href="https://vega.io/webinar/vega-cyber-defense-factory?utm_source=thehackernews&amp;amp;utm_medium=paid-content&amp;amp;utm_campaign=cyber-defense-factory&amp;amp;utm_content=webinar-cta" rel="noopener noreferrer" target="_blank"&gt;Register for the webinar&lt;/a&gt;.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 08:48:00 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgCuWfWrDWgwR8xEkVlwuPvFvj-Sgp3k-aBtlIMpRWgSjPa3MXxbNjDH-6amkQ-tahBhb-WYK4QBPlauEATQ8OhdsNt0aGLonLG4tnBJcqZ8gYgn25kGF1CvFBOjuMo35ila0axuwK-cGmG7zxaQkeBfoiFPS4WuVjPExnHuy-0yi9S7LIyJXg7AY9KoeU/s1700-nu-rw-lo-l85-e365/vega.png" /><rssgen:body state="cached" fetched="2026-12-29T07:30:51+00:00" source="be86d93f9fe3d36d13c75df7304725e2" /></item>
+    <item>
+      <title>PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution</title>
+      <link>https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html</link>
+      <description>PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEim9AOV9Ds3vDeSAyQIhf64QMoqvnfmgLPKzymlgFXQ73u8RIQNOmz6T-ZMS9z_T1dc6oBy5Byd3kg6dE5dblN6yuBnFkfyK97U614YzJXZFWHKJkoNLzBcE19mPCBzQifIdyXY-m7aRtofe5mQW8KfWCd2QCXyV_DAj4bIYCwNYg4JCftER2XMioL-9Lw/s1700-nu-rw-lo-l85-e365/papercut-exploits.jpg" alt="PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;&lt;strong&gt;PaperCut &lt;/strong&gt;has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said.&lt;/p&gt;
+&lt;p&gt;The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks and has not determined which combination of flaws was used in them.&lt;/p&gt;
+&lt;p&gt;It urges administrators to install one of the two releases and then check every installation for signs of compromise, including servers that have already been upgraded and servers that cannot be reached from the internet.&lt;/p&gt;
+&lt;p&gt;All versions of NG and MF on Windows, Linux and macOS are affected. Hive, Pocket, Mobility Print and Print Deploy are not affected by the seven flaws.&lt;/p&gt;
+&lt;p&gt;"Attacks chained up to 4 vulnerabilities and multiple steps to obtain remote code execution," the bulletin says. Some of the seven issues were found during the subsequent investigation and through additional security testing, rather than in the attacks themselves.&lt;/p&gt;
+&lt;p&gt;One of the two critical flaws, &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-160619" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-160619&lt;/a&gt; (CVSS score: 9.2), affects MF device integrations that deserialize untrusted data. An unauthenticated attacker with network access who can place a crafted file in a sensitive location could run code with the privileges of the Application Server, the software's main server.&lt;/p&gt;
+&lt;p&gt;The other critical flaw, &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-160620" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-160620&lt;/a&gt; (CVSS score: 9.2), affects both NG and MF, which decide a user's access rights from a normalized form of the username rather than from the authenticated account. An attacker could register a user whose name normalizes to an administrator's and gain that administrator's rights.&lt;/p&gt;
+&lt;p&gt;The severity scores are the vendor's own, under CVSS 4.0. The full set is below.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;table style="border-collapse: collapse;border: 1px solid rgb(204, 204, 204);width: 100%;"&gt;
+&lt;tbody&gt;
+&lt;tr style="background-color: #f2f2f2;"&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;CVE&lt;/th&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;Severity&lt;/th&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;Product&lt;/th&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;What it allows&lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;CVE-2026-160619&lt;/th&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;9.2 Critical&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;MF&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Remote code execution through Java deserialization. Needs network access and the ability to place a crafted file in a sensitive location. No login needed.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;CVE-2026-160620&lt;/th&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;9.2 Critical&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;NG, MF&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Privilege escalation. A registered username that normalizes to an administrator's name can give the attacker administrator rights.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;CVE-2026-160621&lt;/th&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;7.5 High&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;MF&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Code execution through card number conversion scripts, on installations upgraded from versions before 22.1.1 that kept a legacy setting. Needs a privileged user.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;CVE-2026-160616&lt;/th&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;7.1 High&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;NG, MF&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;An authenticated low-privilege user with API access can change restricted configuration and integration settings, removing security controls.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;CVE-2026-160617&lt;/th&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;7.1 High&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;MF&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;An authenticated API user connecting from an allowed address can read sensitive settings values.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;CVE-2026-150054&lt;/th&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;6.3 Medium&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;NG, MF&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Weak Release Station tokens let an unauthenticated attacker view, redirect or cancel held print jobs where the interface is reachable, and create internal accounts where internal user management is on.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;CVE-2026-160618&lt;/th&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;5.9 Medium&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;MF&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;A privileged API user can write files anywhere the Application Server account can, where scan-to-folder is configured.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Fixed builds are available for the 26.x and 25.x branches, and the upgrade steps are outlined in the company's &lt;a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" rel="noopener noreferrer" target="_blank"&gt;security bulletin&lt;/a&gt;. Sites on 24.x or earlier get no fix for these issues and should move to 26.0.8 after checking the upgrade requirements.&lt;/p&gt;
+&lt;p&gt;Two caveats from the &lt;a href="https://www.papercut.com/kb/Main/security-bulletin-dec-2026/" rel="noopener noreferrer" target="_blank"&gt;December 10 bulletin&lt;/a&gt; carry over. On Linux and macOS, 25.0.15 does not include that bulletin's Print Provider fixes, so the vendor recommends 26.0.8 there. And Release Stations running on separate computers stop connecting after the upgrade unless the hardening steps published on December 10 were completed first.&lt;/p&gt;
+&lt;table style="border-collapse: collapse;border: 1px solid rgb(204, 204, 204);width: 100%;"&gt;
+&lt;tbody&gt;
+&lt;tr style="background-color: #f2f2f2;"&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
+        Current installation
+      &lt;/th&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;
+        What to install
+      &lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        26.x up to 26.0.7
+      &lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        26.0.8, including sites that applied the December 10 update
+      &lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        25.x up to 25.0.14
+      &lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        25.0.15 to stay on 25.x, or 26.0.8. Linux and macOS sites should prefer 26.0.8
+      &lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        24.x or earlier
+      &lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;
+        26.0.8. There is no fix on these older branches
+      &lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Servers that cannot be upgraded straight away should stay blocked from inbound internet access, including through reverse proxies, with internal access limited to trusted users and devices.&lt;/p&gt;
+&lt;p&gt;Patching is not the end of it. "installing the update alone does not remediate an existing compromise," the bulletin says. Where compromise is suspected, the vendor advises securing current backups, completely wiping and rebuilding the Application Server, and restoring a clean backup taken before any suspicious behavior was detected.&lt;/p&gt;
+&lt;p&gt;The bulletin lists signs to check for:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Accounts:&lt;/strong&gt; unfamiliar accounts, names that mimic an administrator's, accounts created and quickly deleted, unexpected changes to administrator rights, and the log line &lt;code&gt;New internal user account created via card self-registration&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Settings:&lt;/strong&gt; scan actions, Site Servers or configuration changes the team did not make, including the log entries &lt;code&gt;created a new scan action: "Scan to Archive"&lt;/code&gt; and &lt;code&gt;server "pcsite" (pcsite.local)&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Files:&lt;/strong&gt; unexpected &lt;code&gt;.jar&lt;/code&gt; files in &lt;code&gt;[install dir]/server/lib-ext/&lt;/code&gt;, which usually holds no &lt;code&gt;.jar&lt;/code&gt; files, and a &lt;code&gt;server.log&lt;/code&gt; file that is missing, shortened or edited&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Server and network:&lt;/strong&gt; unexplained service restarts and outbound connections from the Application Server to unfamiliar addresses, including &lt;code&gt;89.124.117[.]240&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A vulnerability scanner flag on its own is not one of those signs. Scanners detect these issues by version number, so a flag means the server needs the update, not that it was attacked.&lt;/p&gt;
+&lt;p&gt;The release completes the fix the company pre-announced last week, when a warning told customers to take exposed servers offline, check for compromise, and set aside time to upgrade.&lt;/p&gt;
+&lt;p&gt;In the &lt;a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" rel="noopener noreferrer" target="_blank"&gt;advance notice&lt;/a&gt;, PaperCut described the attacks as AI-assisted, citing confidential briefings from security intelligence groups and from Anthropic's security research lab. "complex AI generated multi-step attacks are currently being developed and used against PaperCut NG/MF," it said at the time. No public evidence so far shows which models were used or how much of the activity was automated.&lt;/p&gt;
+&lt;p&gt;Anthropic's researchers spotted the activity through their own detection systems and used the Claude model to identify and reproduce possible exploits in a lab before disclosing them, the notice said. The vendor shipped the fixes over the holidays rather than wait, citing credible intelligence of active exploitation and advice that attackers may be taking advantage of reduced staffing.&lt;/p&gt;
+&lt;p&gt;The company calls this the second significant AI-assisted attack on its software in recent months. In an &lt;a href="https://thehackernews.com/2026/09/papercut-attacker-uses-hundreds-of-ai.html" rel="noopener noreferrer" target="_blank"&gt;earlier campaign&lt;/a&gt; reported in September, a suspected Russian-speaking attacker used hundreds of AI agents to exploit two other flaws, CVE-2026-81578 and CVE-2026-82078. That campaign compromised at least 440 instances, according to GreyNoise and Blackpoint Cyber.&lt;/p&gt;
+&lt;p&gt;Whether the same attackers are behind both attacks has not been established, and the vendor has not been briefed on who is behind the current attacks.&lt;/p&gt;
+&lt;p&gt;PaperCut credits security researcher Aharon Shuvax with the initial report and analysis, Ismail Kamran of Echo Secure and Anthropic's Threats team with further findings, and Attack Delta with analyzing the chain and independently reviewing the fixes.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 09:06:54 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEim9AOV9Ds3vDeSAyQIhf64QMoqvnfmgLPKzymlgFXQ73u8RIQNOmz6T-ZMS9z_T1dc6oBy5Byd3kg6dE5dblN6yuBnFkfyK97U614YzJXZFWHKJkoNLzBcE19mPCBzQifIdyXY-m7aRtofe5mQW8KfWCd2QCXyV_DAj4bIYCwNYg4JCftER2XMioL-9Lw/s1700-nu-rw-lo-l85-e365/papercut-exploits.jpg" /><rssgen:body state="cached" fetched="2026-12-29T07:30:53+00:00" source="6865a2d2030610bb78c083e2ef04c5c6" /></item>
+    <item>
+      <title>Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation</title>
+      <link>https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html</link>
+      <description>An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjzItkgrQdMSEi8Js9QP3v69889qLWwy-3pTdSvsnZcwPSPsSzQs11EUaBsDT0v-Ogdx_nSbYSarPjNqQxf7ZyEA5usfZeiNCPaCKSMh_9M7Om4gc3Be8_R5wWJo2MON8lcyTHcJxW9fNxtUmoafNyXY6GjxSLvUiKQb1qYRuOQ6275M-TO5rkuCBlRko/s1700-nu-rw-lo-l85-e365/citrix-hacks.jpg" alt="Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday.&lt;/p&gt;
+&lt;p&gt;The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted.&lt;/p&gt;
+&lt;p&gt;The service stores secrets that reach far beyond it, including Active Directory and Microsoft Entra ID account passwords, Wi-Fi and VPN passwords pushed to devices through policies, and the certificates and tokens used for Apple device management.&lt;/p&gt;
+&lt;p&gt;The company is treating "every credential and key stored in the service for an affected customer" as exposed, encrypted values included.&lt;/p&gt;
+&lt;p&gt;In response, the company revoked the attacker's access, blocked their network addresses, isolated the affected servers for forensic analysis, rebuilt the service on new servers, patched the vulnerable component, and replaced the credentials, keys, and certificates it manages itself. The secrets customers configured themselves are a different matter: replacing those falls to the customers.&lt;/p&gt;
+&lt;h3&gt;What Cloud Customers Should Do&lt;/h3&gt;
+&lt;p&gt;The company's &lt;a href="https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/" rel="noopener noreferrer" target="_blank"&gt;incident notice&lt;/a&gt; asks every cloud customer to do seven things:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Rotate API keys and access tokens configured in the service, including Apple VPP and DEP tokens.&lt;/li&gt;
+&lt;li&gt;Renew or replace certificates associated with the service, including the APNs certificate.&lt;/li&gt;
+&lt;li&gt;Reset Active Directory and Microsoft Entra ID credentials set up through the service, including the LDAP bind service account password, which the service uses to read user data from the directory.&lt;/li&gt;
+&lt;li&gt;Change passwords distributed through device policies, such as Wi-Fi and VPN passwords.&lt;/li&gt;
+&lt;li&gt;Review devices enrolled through the service, and accounts set up through it, for unrecognized activity since December 24, 2026.&lt;/li&gt;
+&lt;li&gt;Warn users to expect phishing that uses their names, email addresses, or mobile numbers.&lt;/li&gt;
+&lt;li&gt;Check whether the stored data counts as personal data under applicable law, and whether that creates notification duties of your own.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;One caution for Apple fleets: renew the APNs certificate with the same organization name and Apple ID, because a renewal under a different Apple ID means re-enrolling user devices, the &lt;a href="https://docs.citrix.com/us/en/citrix-endpoint-management/authentication/apns.html" rel="noopener noreferrer" target="_blank"&gt;APNs documentation&lt;/a&gt; says.&lt;/p&gt;
+&lt;p&gt;The break-in started with &lt;strong&gt;CVE-2026-90436&lt;/strong&gt;, a known flaw in Apache Axis 1.4, an outdated software component the hosted service was running. The attacker used it to take over one cloud server, then reached service credentials, customer databases, and backup data, the notice says.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;Depending on the customer, the data can include user names, email addresses, and mobile numbers; device details, including location history; directory and gateway settings; and the credentials, tokens, certificates, and keys configured in the service.&lt;/p&gt;
+&lt;p&gt;The flaw had been public for weeks. The Apache Axis project said in its November 6 &lt;a href="https://www.openwall.com/lists/oss-security/2026/11/06/12" rel="noopener noreferrer" target="_blank"&gt;disclosure notice&lt;/a&gt; that it does not plan a fixed release for the end-of-life 1.x line, and told users to migrate to another SOAP engine or patch their own builds. The bug makes Axis load a class named in an incoming request before a service's authentication checks run, which can let an attacker execute code on the server.&lt;/p&gt;
+&lt;p&gt;By mid-November, it was being used in real attacks. Rapid7 said in a &lt;a href="https://www.rapid7.com/blog/post/etr-rapid7-detected-exploitation-of-cve-2026-90436-against-atlassian-confluence-data-center-n-able-n-central-also-exploited/" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt; that it observed exploitation against Atlassian Confluence Data Center on November 13, and that &lt;a href="https://thehackernews.com/2026/11/hackers-exploit-n-central-flaws-to.html" rel="noopener noreferrer" target="_blank"&gt;attacks on N-central&lt;/a&gt; servers had been linked to the same flaw.&lt;/p&gt;
+&lt;p&gt;On November 18, the U.S. Cybersecurity and Infrastructure Security Agency (CISA), which scored the flaw 9.8 out of 10, added it to its Known Exploited Vulnerabilities catalog. The agency's &lt;a href="https://thehackernews.com/2026/11/cisa-warns-of-4-exploited-flaws-linked.html" rel="noopener noreferrer" target="_blank"&gt;catalog listing&lt;/a&gt; gave federal civilian agencies until November 21 to act.&lt;/p&gt;
+&lt;p&gt;The intrusion at the hosted service came 36 days after that listing, and 48 days after the disclosure. Neither the notice nor the bulletin says when the service's exposure to the flaw was identified, or what protections were in place in the meantime.&lt;/p&gt;
+&lt;h3&gt;XenMobile Server Attacks and Hotfixes&lt;/h3&gt;
+&lt;p&gt;The same flaw has also been used in attacks on the version of the product that customers run on their own servers. "Exploits of CVE-2026-90436 on unmitigated Citrix Endpoint Management - XenMobile Server instances have been observed," Cloud Software Group, Citrix's parent company, said in the &lt;a href="https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697472&amp;amp;articleTitle=Citrix_Security_Advisory_for_Impact_of_CVE_2026_90436_on_Citrix_Endpoint_Management_XenMobile_Server" rel="noopener noreferrer" target="_blank"&gt;security bulletin&lt;/a&gt; it published on Monday. The bulletin rates the issue critical and urges affected customers to install the updated versions as soon as possible.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;Branch&lt;/th&gt;
+&lt;th scope="col"&gt;Affected versions&lt;/th&gt;
+&lt;th scope="col"&gt;Install&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;th scope="row"&gt;XenMobile Server 10.15&lt;/th&gt;
+&lt;td&gt;Versions before 10.15 Rolling Patch 15&lt;/td&gt;
+&lt;td&gt;10.15 Rolling Patch 15 Hotfix, or a later 10.15 release&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th scope="row"&gt;XenMobile Server 10.16&lt;/th&gt;
+&lt;td&gt;Versions before 10.16 Rolling Patch 10&lt;/td&gt;
+&lt;td&gt;10.16 Rolling Patch 10 Hotfix, or a later 10.16 release&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The word Hotfix matters. The &lt;a href="https://docs.citrix.com/us/en/xenmobile/server/release-notes/release-notes-10-15/release-notes-10-15-rolling-patch-15.html" rel="noopener noreferrer" target="_blank"&gt;release notes&lt;/a&gt; for the base rolling patches, last published on December 8, list no security fixes, so administrators already on Rolling Patch 15 or Rolling Patch 10 builds should confirm that their installations include the fix.&lt;/p&gt;
+&lt;p&gt;Updated NetScaler Web App Firewall signatures can also help mitigate the flaw, according to the bulletin, which still calls for patching.&lt;/p&gt;
+&lt;p&gt;The data theft itself did not involve these customer-run servers, according to the incident notice.&lt;/p&gt;
+&lt;p&gt;On the cloud side, the bulletin points the other way: no customer action is needed to fix the flaw itself, it says, because that work is already done on the hosted service.&lt;/p&gt;
+&lt;p&gt;That advice covers the software. It does not cover the customer-configured passwords, tokens, and certificates that the notice tells every cloud customer to replace.&lt;/p&gt;
+&lt;p&gt;Citrix says it notified the customers it identified as affected directly, and reports no evidence that other Citrix or Cloud Software Group products or services were accessed. The company has not said how many organizations are affected, whether the attacker used or decrypted anything that was taken, or who was behind the attack.&lt;/p&gt;
+&lt;p&gt;Customers who want to know whether they are affected can contact their account team or open a support case.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 09:18:40 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjzItkgrQdMSEi8Js9QP3v69889qLWwy-3pTdSvsnZcwPSPsSzQs11EUaBsDT0v-Ogdx_nSbYSarPjNqQxf7ZyEA5usfZeiNCPaCKSMh_9M7Om4gc3Be8_R5wWJo2MON8lcyTHcJxW9fNxtUmoafNyXY6GjxSLvUiKQb1qYRuOQ6275M-TO5rkuCBlRko/s1700-nu-rw-lo-l85-e365/citrix-hacks.jpg" /><rssgen:body state="cached" fetched="2026-12-29T07:30:55+00:00" source="8f70e80efca7ab8191dc4da4e78388fa" /></item>
+    <item>
+      <title>Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One</title>
+      <link>https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html</link>
+      <description>Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxdcNf5raE8fE6NEBNbUtPdpUXfeihYJwFnwnFrtWiyjtJC5LBveaBrhPFjw2y2q3wj3miQBQ6UIxCNCtuMleaFDm8kVQY-q_YOp7gRg8Iu0jBvUiODR9qDXMfFyXJVU0WOjWx4wb54b5V7xb3Xi3B7XJ5qRlgNLuNFkyD7XddJnry-WbXSaYljp4hg4A/s1700-nu-rw-lo-l85-e365/green.png" alt="Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;&lt;strong&gt;Lantern&lt;/strong&gt;, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach.&lt;/p&gt;
+&lt;p&gt;A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today. There is no public evidence that anyone has used the key to push a fake update.&lt;/p&gt;
+&lt;p&gt;The developers left the key in place on purpose. An installed copy of the app accepts an update only if it is signed with the certificate it already trusts, so a new key would cut those users off from updates until a separate migration teaches installed apps to accept it. No such migration has shipped.&lt;/p&gt;
+&lt;p&gt;The choice matters most to people who install the app from lantern.io or GitHub because Google Play is blocked where they live. The developers have moved their Google Play uploads to a new key. That change covers Play submissions only.&lt;/p&gt;
+&lt;p&gt;Google Play rejected a test bundle signed with the old key. The developers wrote that the &lt;a href="https://github.com/getlantern/lantern/pull/9435" rel="noopener noreferrer" target="_blank"&gt;signing change&lt;/a&gt; was merged last week, and since last Wednesday, Play has accepted their uploads only under the replacement key. A beta released the next day carried the new build setup.&lt;/p&gt;
+&lt;p&gt;That reset does not touch what Play users already run. Apps delivered through Google Play are signed by a separate key that Google itself holds, as its &lt;a href="https://developer.android.com/studio/publish/app-signing" rel="noopener noreferrer" target="_blank"&gt;signing documentation&lt;/a&gt; explains, and the developers' records do not place that key in the breach.&lt;/p&gt;
+&lt;p&gt;The APK files served for direct download kept their key. "The release key was exposed too," a maintainer wrote, and the merged change leaves it in place while new build checks make sure each file carries the key its channel requires.&lt;/p&gt;
+&lt;p&gt;The published records name no exposed signing key for the Windows, macOS or iOS builds.&lt;/p&gt;
+&lt;p&gt;The Hacker News today downloaded Sunday's beta and a production release from before December from the project's GitHub page. Both carry one signing certificate, and the updater's code on the current main branch still requires exactly that certificate.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;Privacy Affairs, a privacy research site that reported on the breach yesterday, found the same old signature on Sunday's beta in its own check.&lt;/p&gt;
+&lt;p&gt;Whoever holds the exposed key can sign an app installed via direct download, which would be accepted as a valid update. Using it would also take away the ability to deliver that file to a phone.&lt;/p&gt;
+&lt;p&gt;The storage behind the downloads was one such path for a time. Until December 19, the lantern.io file bucket accepted writes from anyone; a maintainer wrote in the &lt;a href="https://github.com/getlantern/lantern/pull/9430" rel="noopener noreferrer" target="_blank"&gt;storage record&lt;/a&gt;, reasoning from an access log that shows an anonymous caller replacing the bucket's access policy that day.&lt;/p&gt;
+&lt;p&gt;Nothing in that record ties the caller to the December intruder, and no altered installer has been identified. Checking the files served while the bucket was open is on the developers' follow-up list.&lt;/p&gt;
+&lt;p&gt;Privacy Affairs downloaded the eight current installers from the project's site yesterday and found them identical to the GitHub copies, &lt;a href="https://www.privacyaffairs.com/lantern-vpn-data-breach/" rel="noopener noreferrer" target="_blank"&gt;installer checks&lt;/a&gt; it says cannot show what the storage served earlier.&lt;/p&gt;
+&lt;p&gt;Attacks on software publishers' release and signing systems have run through December. HashiCorp &lt;a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html" rel="noopener noreferrer" target="_blank"&gt;restricted new releases&lt;/a&gt; after a December 5 attack pushed credential-stealing code into its repositories, and last week a leaked Adoptium key was used to sign an &lt;a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" rel="noopener noreferrer" target="_blank"&gt;altered listing&lt;/a&gt; for its Temurin Java builds that pointed users at a changed download address.&lt;/p&gt;
+&lt;h3&gt;What Direct-Download Users Can Do&lt;/h3&gt;
+&lt;p&gt;While the old key remains in use, the safest thing a user can control is where the app comes from.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Get the app and its updates only from an official place: Google Play where it is reachable, lantern.io, or the project's GitHub releases.&lt;/li&gt;
+&lt;li&gt;Do not install an APK offered in chat, by mail or on a file-sharing site, even if the phone accepts it as an update. In June a &lt;a href="https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html" rel="noopener noreferrer" target="_blank"&gt;fake Lantern site&lt;/a&gt; served the real installer bundled with a backdoor.&lt;/li&gt;
+&lt;li&gt;Treat a passing signature check as weak proof for now. A build signed with the old key can be the real thing, and a fake could carry the same signature.&lt;/li&gt;
+&lt;li&gt;No migration for installed copies has been published, so an uninstall and reinstall is not a documented fix.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The two other signing keys the intruder reached have been replaced.&lt;/p&gt;
+&lt;p&gt;The key signing the project's Linux package repositories sat in a production credential store that the intruder read. It was replaced last week in two steps, recorded in the &lt;a href="https://github.com/getlantern/lantern-server-manager/pull/38" rel="noopener noreferrer" target="_blank"&gt;key cutover&lt;/a&gt;: server manager version 0.0.29 shipped a keyring trusting the old key and the new one, and version 0.0.30 dropped the old key once the repository host switched signers.&lt;/p&gt;
+&lt;p&gt;Operators can compare fingerprints: the old key is &lt;code&gt;65085BD7D5B3F8290135E474F7A793EC618353C8&lt;/code&gt; and the replacement is &lt;code&gt;B927BC784C25B8F47643797F9808A54C5E6EF7A6&lt;/code&gt;. A server still trusting only the old key already fails apt updates, and the documented fix is &lt;code&gt;curl -fsSL https://apt.fury.io/getlantern/gpg.key -o /etc/apt/keyrings/lantern-packages.asc&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Servers set up with the project's provisioning tool add the repository with signature checks turned off, so the new keyring changes nothing there.&lt;/p&gt;
+&lt;p&gt;The key signing modules for Spark, the project's transport software, was read from the same store and rotated last week. Version 0.1.6 embeds only the new key, the &lt;a href="https://github.com/getlantern/spark/pull/243"&gt;module rotation&lt;/a&gt; record says, and clients on 0.1.5 or older cannot verify newly signed modules, so they drop that transport and keep their others. How many clients have moved to 0.1.6 is not recorded.&lt;/p&gt;
+&lt;p&gt;What the intruder took beyond keys rests on one account. A poster on a Chinese-language forum says Lantern is telling users by email that their email addresses, account IDs, subscription status, language settings, and first and last use dates were copied.&lt;/p&gt;
+&lt;p&gt;By that account, the intruder worked through an employee's computer and saved logins on December 15 and 16, was noticed on December 18, and the case was reported to a European data protection authority. Privacy Affairs, which relayed the account, says it has seen only the poster's summary, and the summary names no user count and mentions no passwords or payment details.&lt;/p&gt;
+&lt;p&gt;By those dates, the current stable version, 11.0.1, went out on December 17, after the intrusion began and a day before it was noticed.&lt;/p&gt;
+&lt;p&gt;For an anti-censorship tool, the list itself is the harm: an address on it can show that its owner used software some governments punish. The project claims more than 250 million downloads since 2014, a lifetime figure, and its privacy policy lists an email address among the account data it keeps, although its homepage says it collects no personal data.&lt;/p&gt;
+&lt;p&gt;By the summary, the real notice contains no links, and the project never asks for passwords or payment by email. The same summary relays one more piece of advice as the project's own: users for whom any tie to the tool is a danger can delete the notice emails themselves.&lt;/p&gt;
+&lt;p&gt;That guards against a mailbox or phone search, and it does not take anyone off the copied list.&lt;/p&gt;
+&lt;p&gt;No public incident report from the project has appeared, and its status page showed no December entry when checked today.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 09:37:44 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxdcNf5raE8fE6NEBNbUtPdpUXfeihYJwFnwnFrtWiyjtJC5LBveaBrhPFjw2y2q3wj3miQBQ6UIxCNCtuMleaFDm8kVQY-q_YOp7gRg8Iu0jBvUiODR9qDXMfFyXJVU0WOjWx4wb54b5V7xb3Xi3B7XJ5qRlgNLuNFkyD7XddJnry-WbXSaYljp4hg4A/s1700-nu-rw-lo-l85-e365/green.png" /><rssgen:body state="cached" fetched="2026-12-29T07:30:57+00:00" source="888728d3ed78999a85f673f7e765f63e" /></item>
+    <item>
+      <title>Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers</title>
+      <link>https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html</link>
+      <description>Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPxaUQOIcWFYmMpbAc9xiLug0R7W2zdc10q95I2mjt-6q-r8BS-a_wxUzQU_YbdioReNLph2vwgdR8-G6r1uVz_uXktMS1n1K2cBDvYvy-nar4zqy1ZrTkckk-zsrkSWu5F9vFsp3RKpkQX75PYISRitWvtWUC4i7wad2gJ7KEYweeHNuD3v5cyLxotZqU/s1700-nu-rw-lo-l85-e365/halo2shell.jpg" alt="Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform.&lt;/p&gt;
+&lt;p&gt;"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances," the company &lt;a href="https://status.haloservicesolutions.com/pages/63ef45da7ee94905308a1a4a" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in an update. "Hosted instances are all patched and show no evidence of compromise."&lt;/p&gt;
+&lt;p&gt;At least one organization is assessed to have been impacted by the flaw as of December 28, 2026, managed security platform Huntress &lt;a href="https://www.huntress.com/blog/halo2shell-halopsa" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. The exploitation attempts have originated from the following IP addresses -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;103.77.192[.]145&lt;/li&gt;
+&lt;li&gt;69.8.133[.]250&lt;/li&gt;
+&lt;li&gt;213.218.161[.]200&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The attack leverages a vulnerability known as &lt;a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" rel="noopener noreferrer" target="_blank"&gt;Halo2Shell&lt;/a&gt; (no CVE) that grants administrator access on HaloPSA servers and gives the ability to run commands on the Windows server.&lt;/p&gt;
+&lt;p&gt;Details of the flaw were made public by an independent security researcher Sean Bales, prompting the company to shut down its hosted platform on Sunday to secure customers as a precautionary measure. All hosted instances have since been patched and brought back online.&lt;/p&gt;
+&lt;p&gt;"From an unauthenticated perspective, this gets you Admin API keys, resets the Admin Password (so you can login), and gets you a shell elevated up to SYSTEM after abusing SeImpersonate and the McpManagementService COM objref trick," Bales &lt;a href="https://x.com/seankbales/status/2137292767231451394" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in a post on X.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;According to Huntress, the published proof-of-concept (PoC) exploit can create an administrator API key, reset an administrator password, and run programs on the server. Following the attack, the threat actors are said to have requested an administrator settings page nine times. The server denied each of those requests.&lt;/p&gt;
+&lt;p&gt;The cybersecurity company said the incident was contained before it could progress further, adding the affected organization had not yet applied the updates released by Halo.&lt;/p&gt;
+&lt;p&gt;Halo, for its part, has &lt;a href="https://www.usehalo.com/checking-for-a-halo2shell-exploit" rel="noopener noreferrer" target="_blank"&gt;released&lt;/a&gt; indicators of compromise (IoCs) associated with the activity starting December 27, 2026, urging customers to update to versions 2.250.115 (stable) and 2.264.9 (beta) for optimal protection -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+    IIS logs
+    &lt;ul&gt;
+&lt;li&gt;A request whose path contains "/Attachments/SentItems/."&lt;/li&gt;
+&lt;li&gt;"Halo2Shell" as the User-Agent.&lt;/li&gt;
+&lt;li&gt;POST /api/EmailTemplate/preview from a client that is not a browser.&lt;/li&gt;
+&lt;li&gt;POST /api/EmailStore from a client that is not a browser.&lt;/li&gt;
+&lt;li&gt;Several POST /api/Tickets within seconds from one address, answered 200 or 201.&lt;/li&gt;
+&lt;li&gt;bulkresponse=true in the query string.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+    Files on the server
+    &lt;ul&gt;
+&lt;li&gt;web.config inside a SentItems folder.&lt;/li&gt;
+&lt;li&gt;Text files the tool reads back over the web: t-&amp;lt;hex&amp;gt;.rxt, p-&amp;lt;hex&amp;gt;.rxt, where &amp;lt;hex&amp;gt; represents a sequence of four or more hexadecimal characters.&lt;/li&gt;
+&lt;li&gt;Scripts and binaries run by the tool: w-&amp;lt;hex&amp;gt;.js, h-&amp;lt;hex&amp;gt;.exe, r-&amp;lt;hex&amp;gt;.ps1&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+    Records in the database
+    &lt;ul&gt;
+&lt;li&gt;An API application described HALOPSA operator temporary API key.&lt;/li&gt;
+&lt;li&gt;Assets with inventory numbers starting HALOPSA-OP-.&lt;/li&gt;
+&lt;li&gt;A custom field named HALOPSA_OP_SQL.&lt;/li&gt;
+&lt;li&gt;Stored emails, email templates and workflows with a subject or name starting RAVEN-WKHTML-.&lt;/li&gt;
+&lt;li&gt;Email addresses of the form raven-&amp;lt;hex&amp;gt;@halopsa-lab.invalid.&lt;/li&gt;
+&lt;li&gt;A ticket summary containing ===OUTER_PRIVESC_DONE===.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+    Processes and network
+    &lt;ul&gt;
+&lt;li&gt;cmd.exe, powershell.exe or an unknown .exe started by w3wp.exe or by wkhtmltoimage.exe.&lt;/li&gt;
+&lt;li&gt;A program or script run from a SentItems folder.&lt;/li&gt;
+&lt;li&gt;An outbound connection from the web server to TCP port 4444.&lt;/li&gt;
+&lt;li&gt;Local accounts, services or scheduled tasks created after the first suspect request.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+    IP addresses (three of which match the IP address indicators shared by Huntress)
+    &lt;ul&gt;
+&lt;li&gt;213.218.161[.]200&lt;/li&gt;
+&lt;li&gt;69.8.133[.]250&lt;/li&gt;
+&lt;li&gt;103.77.192[.]145&lt;/li&gt;
+&lt;li&gt;95.139.171[.]96&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If compromise is suspected, users are advised to isolate the host, retain logs, and then contact Halo support with the matching log lines, the file list, and the query results.&lt;/p&gt;
+&lt;p&gt;"We strongly recommend that all self-hosted customers carry out these checks, regardless of when they applied the patch, as patching an instance protects against new exploits but does not address any compromise that may have occurred prior to the upgrade," Halo said. "Before upgrading, we strongly recommend preserving logs and taking a database backup."&lt;/p&gt;
+&lt;p&gt;In addition, Halo is advising that self-hosted users review the permissions of the SQL Server user account used by Halo, ensuring that it does not have the sysadmin role, and that &lt;a href="https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/xp-cmdshell-transact-sql?view=sql-server-ver17" rel="noopener noreferrer" target="_blank"&gt;xp_cmdshell&lt;/a&gt; is disabled.&lt;/p&gt;
+&lt;p&gt;"Upgrading does not remove an attacker who already got in," Halo pointed out. "An API key, a changed password or a Windows account they left behind could still work, so run the checks even if you are already on a fixed version."&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html</guid>
+      <category>cyber</category>
+      <pubDate>Tue, 29 Dec 2026 09:48:04 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPxaUQOIcWFYmMpbAc9xiLug0R7W2zdc10q95I2mjt-6q-r8BS-a_wxUzQU_YbdioReNLph2vwgdR8-G6r1uVz_uXktMS1n1K2cBDvYvy-nar4zqy1ZrTkckk-zsrkSWu5F9vFsp3RKpkQX75PYISRitWvtWUC4i7wad2gJ7KEYweeHNuD3v5cyLxotZqU/s1700-nu-rw-lo-l85-e365/halo2shell.jpg" /><rssgen:body state="cached" fetched="2026-12-29T07:31:00+00:00" source="e140d7f9bcd0961e2bd09698aab88430" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

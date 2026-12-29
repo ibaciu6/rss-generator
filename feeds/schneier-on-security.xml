@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 02:32:10 +0000</lastBuildDate>
-    <pubDate>Tue, 29 Dec 2026 02:32:10 +0000</pubDate>
+    <lastBuildDate>Tue, 29 Dec 2026 07:04:13 +0000</lastBuildDate>
+    <pubDate>Tue, 29 Dec 2026 07:04:13 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>AI Recovers Typing from Audio</title>
@@ -172,13 +172,14 @@
 &lt;a href="https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb"&gt;https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb&lt;/a&gt;&lt;br/&gt;
 to fix &lt;a href="https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956"&gt;https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956&lt;/a&gt;, a bug&lt;br/&gt;
 reported by the author of the commit. The bug fix adds support for checking the hashes of anacron files, but hides a backdoor in the new code.&lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;That’s one year between when the backdoor was inserted and when it was discovered. One of my hopes for automatic AI vulnerability finding is that it will become a lot harder to slip backdoors into software.&lt;/p&gt;</content:encoded>
+&lt;p&gt;That’s one year between when the backdoor was inserted and when it was discovered. One of my hopes for automatic AI vulnerability finding is that it will become a lot harder to slip backdoors into software.&lt;/p&gt;
+&lt;p&gt;Slashdot &lt;a href="https://it.slashdot.org/story/26/12/27/0626242/debian-anacron-backdoor-discovered-in-recent-security-audit"&gt;thread&lt;/a&gt;.&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/backdoor-in-debian-linux.html</guid>
       <category>cyber</category>
       <category>Uncategorized</category>
       <category>backdoors</category>
       <category>Linux</category>
       <pubDate>Mon, 28 Dec 2026 12:03:41 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-28T18:25:03+00:00" source="c878864b071d0e897f7d1bbfdaeaeef7" /></item>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-29T07:30:38+00:00" source="e3fdcc7fccaf3db92429a549e3c53bf7" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

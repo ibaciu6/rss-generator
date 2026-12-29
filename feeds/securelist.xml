@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 02:32:27 +0000</lastBuildDate>
-    <pubDate>Tue, 29 Dec 2026 02:32:27 +0000</pubDate>
+    <lastBuildDate>Tue, 29 Dec 2026 07:08:02 +0000</lastBuildDate>
+    <pubDate>Tue, 29 Dec 2026 07:08:02 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>The cloud’s External layer: how pentesters cross the first trust boundary</title>
@@ -440,9 +440,9 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
 &lt;/strong&gt;&lt;a href="https://opentip.kaspersky.com/https%3A%2F%2Fgitee.com%2Fstandar%2Fplug-in-2%2Fraw%2Fmaster%2FQQGame.exe/?utm_source=SL&amp;amp;utm_medium=SL&amp;amp;utm_campaign=SL&amp;amp;icid=gl_sl_opentip-lnk_sm-team_dc6980ac7199a9c7" rel="noopener noreferrer" target="_blank"&gt;hxxps://gitee[.]com/standar/plug-in-2/raw/master/QQGame[.]exe&lt;/a&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://securelist.com/tr/valleyrat-targets-belarus/122281/</guid>
       <category>cyber</category>
-      <category>Malware Technologies</category>
-      <category>Instant Messengers</category>
-      <category>Targeted attacks</category>
+      <category>RAT Trojan</category>
+      <category>Backdoor</category>
+      <category>Silver Fox</category>
       <pubDate>Tue, 15 Dec 2026 08:48:06 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15054631/silver-fox_securelist-featured_1200x600-990x400.jpg" /><dc:creator>Kaspersky</dc:creator></item>
     <item>
@@ -705,8 +705,8 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <guid isPermaLink="false">https://securelist.com/industrial-threat-report-q3-2026/122383/</guid>
       <category>cyber</category>
       <category>Industrial threats</category>
-      <category>Malware Statistics</category>
-      <category>Industrial control systems</category>
+      <category>Virus</category>
+      <category>Miner</category>
       <pubDate>Thu, 17 Dec 2026 14:28:47 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17101704/industrial-threat-report_3_securelist-featured_1200x600_x2-990x400.jpg" /><dc:creator>Kaspersky ICS CERT</dc:creator></item>
     <item>
@@ -1227,7 +1227,7 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>cyber</category>
       <category>Spam and phishing</category>
       <category>Research</category>
-      <category>Scam</category>
+      <category>Phishing</category>
       <pubDate>Tue, 22 Dec 2026 08:00:17 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/21083830/fly-connectome-featured-image-990x400.jpg" /><dc:creator>Roman Dedenok</dc:creator></item>
     <item>
@@ -1363,7 +1363,7 @@ if result_A != result_B or result_B != result_C:
       <category>cyber</category>
       <category>SOC, TI and IR posts</category>
       <category>Incidents</category>
-      <category>Web3</category>
+      <category>Proof-of-Concept</category>
       <pubDate>Wed, 23 Dec 2026 10:00:34 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/22101747/verus-ethereum-incident-featured-image-990x400.jpg" /><dc:creator>Elsayed Elrefaei, Kaspersky Security Services</dc:creator></item>
     <item>
@@ -1563,8 +1563,8 @@ Modularity lets you maintain parallel version streams for the same package. For 
       <guid isPermaLink="false">https://securelist.com/operation-system-vulnerability-management/122477/</guid>
       <category>cyber</category>
       <category>Security technologies</category>
-      <category>Vulnerabilities</category>
-      <category>Vulnerability management</category>
+      <category>Linux</category>
+      <category>Microsoft Windows</category>
       <pubDate>Thu, 24 Dec 2026 08:00:08 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/21183015/os-vulnerability-management_1_securelist-featured_1200x600_x2-990x400.jpg" /><dc:creator>Igor Andreev, Ilya Denisenko</dc:creator></item>
     <item>
