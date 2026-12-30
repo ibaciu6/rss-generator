@@ -8,89 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 00:46:09 +0000</lastBuildDate>
-    <pubDate>Wed, 30 Dec 2026 00:46:09 +0000</pubDate>
+    <lastBuildDate>Wed, 30 Dec 2026 05:38:29 +0000</lastBuildDate>
+    <pubDate>Wed, 30 Dec 2026 05:38:29 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds</title>
-      <link>https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html</link>
-      <description>Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss "a small amount" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected.</description>
-      <content:encoded>&lt;img alt="Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinwm3y8LfpqK5yBdVrADlCuclNW6CMaQg_ThVBlHm4eMBPbGTuIcS7RPZGAVA3dGkWgGnYVsfC-u8YnBgorEJaY8enRkAuddQ88W0bdneXefLTA_bXqtevEIM2ira0MwjSK89ksAFxOWJpRSzKWQ2fTJAWuVm7Tav0n2HTSNuX7eW0ZMyoREYJhjqZ8Wk/s1700-nu-rw-lo-l85-e365/COINBASE.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said.&lt;/p&gt;
-&lt;p&gt;It called the loss "a small amount" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected.&lt;/p&gt;
-&lt;p&gt;"Earlier this morning we detected a deposit processing bug that was exploited to take a small amount of our corporate cash," the exchange's chief security officer, Jeff Lunglhofer, said in a post on X.&lt;/p&gt;
-&lt;p&gt;The exchange is pursuing the people responsible. "Thanks to everyone helping out on this on Christmas day, of all days," Lunglhofer added.&lt;/p&gt;
-&lt;p&gt;A deposit service determines when an incoming payment earns a credit to an account, so a flaw there can cost a platform its own money even when no account or system is compromised.&lt;/p&gt;
-&lt;p&gt;The exchange has not explained how the bug was used or released any technical details of the failure.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;On-chain trackers began flagging unusual withdrawals hours before the company spoke. An analyst posting as MLM Onchain wrote in a &lt;a href="https://t.me/s/mlmonchain/1524" rel="noopener noreferrer" target="_blank"&gt;public post&lt;/a&gt; that one entity withdrew about $80 million from Coinbase over a few hours, mostly in the stablecoin USDC, and swapped it for roughly 38,000 ether and 18.7 million DAI, another stablecoin.&lt;/p&gt;
-&lt;p&gt;In an &lt;a href="https://x.com/lookonchain/status/2136407750443966845" rel="noopener noreferrer" target="_blank"&gt;earlier report&lt;/a&gt;, blockchain-tracking service &lt;strong&gt;Lookonchain &lt;/strong&gt;counted more than $86 million withdrawn across 40 wallets it said were possibly owned by the same person, a pattern it called "a bit suspicious" at the time.&lt;/p&gt;
-&lt;p&gt;A &lt;a href="https://lookonchain.com/feeds/87680" rel="noopener noreferrer" target="_blank"&gt;follow-up report&lt;/a&gt; put the theft at about $85.6 million, all of it now swapped into 42,454 ether and 18.68 million DAI.&lt;/p&gt;
-&lt;p&gt;Coinbase has not provided a figure and has not confirmed any connection between the bug and the withdrawals that the trackers flagged.&lt;/p&gt;
-&lt;p&gt;The &lt;a href="https://x.com/CoinbaseSupport/status/2136434487609184487" rel="noopener noreferrer" target="_blank"&gt;company statement&lt;/a&gt; was sent in response to an X post circulating the analyst's figures, and Lunglhofer's &lt;a href="https://x.com/JLunglhofer/status/2136448524996812950" rel="noopener noreferrer" target="_blank"&gt;second statement&lt;/a&gt; followed about an hour later. The exchange referred a &lt;a href="https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe" rel="noopener noreferrer" target="_blank"&gt;Cointelegraph inquiry&lt;/a&gt; about the withdrawals back to those statements.&lt;/p&gt;
-&lt;p&gt;Corporate cash is kept separate from customer money on the exchange's books. Its most recent &lt;a href="https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm" rel="noopener noreferrer" target="_blank"&gt;quarterly filing&lt;/a&gt; listed $8.6 billion in cash and cash equivalents as of September 30, held separately from $4.46 billion in customer custodial funds.&lt;/p&gt;
-&lt;p&gt;The company says it is working to recover the money. It has not reported getting any of it back so far.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html</guid>
-      <category>cyber</category>
-      <pubDate>Fri, 25 Dec 2026 22:49:21 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinwm3y8LfpqK5yBdVrADlCuclNW6CMaQg_ThVBlHm4eMBPbGTuIcS7RPZGAVA3dGkWgGnYVsfC-u8YnBgorEJaY8enRkAuddQ88W0bdneXefLTA_bXqtevEIM2ira0MwjSK89ksAFxOWJpRSzKWQ2fTJAWuVm7Tav0n2HTSNuX7eW0ZMyoREYJhjqZ8Wk/s1700-nu-rw-lo-l85-e365/COINBASE.jpg" /><rssgen:body state="cached" fetched="2026-12-25T20:07:04+00:00" source="a5bee71011e037f4280939fce1735ab7" /></item>
-    <item>
-      <title>Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites</title>
-      <link>https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html</link>
-      <description>Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites.</description>
-      <content:encoded>&lt;img alt="Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAXWFfXP2r9CM4SreXKkXvFunBN8DqblHrS3vnr_PTPAE1XTVu5KhNBmNuF1-s2szW22ejXm9BJ7GqNiNld_6kiXiX_IwKOJiOndlRzxOx1vAQ4aeCTkBbDR5ErJRd8MOxsj2iNEZ5G0omMfc1jN5RC3xJCFVfPmDe0zlW_NFQf43O1AxNeiG4iPR87IZt/s1700-nu-rw-lo-l85-e365/wordpress-exploit.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites.&lt;/p&gt;
-&lt;p&gt;"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall," Censys researchers Andrew Northern and Mark Ellzey &lt;a href="https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "From December 22, 2026, the firewall served the operator's working directory, web shell payloads, and callback listeners."&lt;/p&gt;
-&lt;p&gt;More than 351,000 websites are said to have been scanned in a single operation targeting the Drag and Drop Multiple File Upload for Contact Form 7 plugin for WordPress, followed by 54,029 websites for Forminator and 24,995 websites for File Manager.&lt;/p&gt;
-&lt;p&gt;At a high level, the attack is designed to find WordPress sites running vulnerable plugins, exploit weaknesses in how those plugins handle file uploads, and use them to gain a foothold and deploy a web shell named Alfa Team for persistent remote access.&lt;/p&gt;
-&lt;p&gt;In the final stage, details of the compromised site are sent to the operator through Telegram. According to data from Censys, the attacker managed to successfully establish a web shell on six websites associated with five organizations, including a DNA testing company, a workplace consulting firm, a science communication project, a software company (with two demo sites), and one Ukrainian site.&lt;/p&gt;
-&lt;p&gt;The attacker's toolkit references 14 vulnerabilities disclosed in 2026, as well as attacks targeting plugins without assigned CVEs. Each attack sends unauthenticated requests to a public plugin endpoint. Some of the exploited plugin vulnerabilities are listed below -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;CVE-2026-0740 (Ninja Forms - File Uploads)&lt;/li&gt;
-&lt;li&gt;CVE-2026-5718 (Drag and Drop Multiple File Upload for Contact Form 7)&lt;/li&gt;
-&lt;li&gt;CVE-2026-13001 (Poodle Podcast Publisher)&lt;/li&gt;
-&lt;li&gt;CVE-2026-18351 (Drag and Drop File Upload for Elementor Forms)&lt;/li&gt;
-&lt;li&gt;CVE-2026-15748 (Forminator)&lt;/li&gt;
-&lt;li&gt;CVE-2026-32475 (Elementor Pro)&lt;/li&gt;
-&lt;li&gt;CVE-2026-81780 (Hash Form)&lt;/li&gt;
-&lt;li&gt;CVE-2026-87902 (WordPress Core)&lt;/li&gt;
-&lt;li&gt;CVE-2026-106125 (Sneeit Framework)&lt;/li&gt;
-&lt;li&gt;No CVE (Bricksforge)&lt;/li&gt;
-&lt;li&gt;No CVE (File Manager)&lt;/li&gt;
-&lt;li&gt;No CVE (Locate and Filter)&lt;/li&gt;
-&lt;li&gt;No CVE (Product Input Fields for WooCommerce)&lt;/li&gt;
-&lt;li&gt;No CVE (WP Event Aggregator)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;To establish persistence, the attacker has been observed making copies of the web shell outside the directories the plugins clean so as to prevent losing access to the website. In one site, a second copy of the web shell was placed in the "/wp-content/" directory. In another, the operator took pains to re-upload the web shell after the plugin's hourly cleanup removed it.&lt;/p&gt;
-&lt;p&gt;"On Contact Form 7 sites, the operator uploads an .htaccess file that turns PHP execution back on in the upload folder," Censys said.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The operation surfaced after the attack surface management platform discovered 1,103 publicly accessible files belonging to the attacker, including 424 Python scripts, 50 shell scripts, 15 compiled scanners, web shell payloads, target lists, and records of successful compromises.&lt;/p&gt;
-&lt;p&gt;The tooling, Censys noted, has some hallmarks of an artificial intelligence (AI)-assisted operation, with seven of the attacker's 15 compiled scanners referencing a temporary path associated with OpenCode, an open-source AI coding agent.&lt;/p&gt;
-&lt;p&gt;"The scripts show rapid, repeated revision: 171 of the 474 script names end in a version number. Fifty-six scripts target one non-profit's site to test its form and firewall," the researchers added.&lt;/p&gt;
-&lt;p&gt;The findings suggest that despite the extensive scanning activity, the number of documented successful compromises was relatively small, many of the targeted websites were running patched versions of the affected plugins.&lt;/p&gt;
-&lt;p&gt;Exactly who is behind the campaign is not known. However, build paths name an Apple macOS workstation user "/Users/alireza/anbar/" and a server path "/root/anbar/." An archive created by the operator on December 22, 2026, records a clock offset of UTC+03:30, which overlaps with the Iran Standard Time (IRST).&lt;/p&gt;
-&lt;h3&gt;AI-Assisted Campaigns Galore&lt;/h3&gt;
-&lt;p&gt;The disclosure coincides with the discovery of an AI-augmented intrusion campaign targeting U.S. policy organizations, defense-related research institutions, and organizations involved in cross-strait affairs between July 22 and October 26, 2026.&lt;/p&gt;
-&lt;p&gt;The activity, codenamed &lt;strong&gt;Cinnabar Starling&lt;/strong&gt; by Acronis Threat Research Unit (TRU), is believed to be aligned with Chinese strategic intelligence interests, given the targeting patterns and Chinese-language operational tooling.&lt;/p&gt;
-&lt;p&gt;"The operator's exposed staging server hosted two AI-driven penetration testing platforms: &lt;a href="https://thehackernews.com/2026/10/cyberstrikeai-uses-44-ai-agents-to.html" rel="noopener noreferrer" target="_blank"&gt;CyberStrike AI&lt;/a&gt; (CSAI) and &lt;a href="https://github.com/xalgorix/xalgorix" rel="noopener noreferrer" target="_blank"&gt;Xalgorix&lt;/a&gt;," Acronis &lt;a href="https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. The defining aspect of the operation is the use of AI for reconnaissance, vulnerability assessment, and vulnerability-specific exploitation attempts, while maintaining operational control over target selection, task management, and review of agent output.&lt;/p&gt;
-&lt;p&gt;The AI-focused tasking has been observed shifting from broad reconnaissance to targeting WordPress core and third-party plugins, primarily focusing on authentication bypass, privilege escalation, account takeover, and remote code execution.&lt;/p&gt;
-&lt;p&gt;This is combined with traditional hands-on-keyboard activity, including the use of wp2shell, SQLMap, and attempted exploitation of a critical Next.js vulnerability (&lt;a href="https://thehackernews.com/2026/08/nextjs-patches-critical-avif-and.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-75604&lt;/a&gt;) against multiple targets.&lt;/p&gt;
-&lt;p&gt;"Cinnabar Starling demonstrates how threat actors can integrate publicly available AI-driven security testing platforms into their offensive operations," Acronis said.&lt;/p&gt;
-&lt;p&gt;"The same server also hosted an autonomous vulnerability research pipeline powered by DeepSeek v4-flash, which processed 22 open-source products in Docker containers, analyzing real source code, and attempting to generate working exploits."&lt;/p&gt;
-&lt;p&gt;In recent weeks, threat actors have also been found to use &lt;a href="https://google.com/search?q=thehackernews+AntiFox&amp;amp;oq=thehackernews+AntiFox&amp;amp;ie=UTF-8" rel="noopener noreferrer" target="_blank"&gt;AntiFox&lt;/a&gt;, a fork of the ARTEX agentic offensive framework (AOF), to compromise Microsoft 365 accounts and establish persistence in Entra ID. According to Arctic Wolf, the source of the valid password remains unknown..&lt;/p&gt;
-&lt;p&gt;"The threat actor conducted discovery and collection across Exchange, Planner, and SharePoint, including confirmed file downloads from SharePoint," the cybersecurity company &lt;a href="https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202612-antifox-tencent-entra-id-m365-sharepoint" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Web infrastructure security company Cloudflare, in an analysis published this week, said AOFs are being used to actively target non-production environments that lack robust security controls of their production counterparts for large-scale data exfiltration.&lt;/p&gt;
-&lt;p&gt;"Credentials stolen in bulk are tipping the status quo in the threat actor's favor, while AOFs effortlessly turn routine error messages into detailed attack guides," Cloudflare &lt;a href="https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "Finally, web application attacks are shifting away from SQL injection and towards business logic flaws."&lt;/p&gt;
-&lt;p&gt;AOFs not only can quickly iterate over massive credential lists, but also abuse a valid credential to gain access within seconds. In addition, attackers are using AOFs to increasingly prioritize business logic flaws, cross-site request forgery (CSRF) vulnerabilities, token validation issues, and MFA bypasses.&lt;/p&gt;
-&lt;p&gt;A major advantage offered by AOFs is their ability to empower threat actors of varying technical expertise to mount attacks at a speed and scale never seen before. Unlike human threat actors, these AI-enabled attack frameworks are not constrained by skill barriers and can relentlessly pursue their objectives and adapt their approach, without fatigue or the need for a break.&lt;/p&gt;
-&lt;p&gt;Scan data from Palo Alto Networks Unit 42 has &lt;a href="https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/" rel="noopener noreferrer" target="_blank"&gt;flagged a 113% increase&lt;/a&gt; in detectable AOF platforms like &lt;a href="https://hunt.io/blog/hunting-ai-offensive-frameworks" rel="noopener noreferrer" target="_blank"&gt;ARTEX, HexStrike AI, PentAGI, CyberStrike AI, and CAIRN&lt;/a&gt; across the internet between October and December 2026.&lt;/p&gt;
-&lt;p&gt;A tracker from 7AI has identified &lt;a href="https://7ai.com/research/ai-attack-tracker" rel="noopener noreferrer" target="_blank"&gt;208 publicly reported attacks&lt;/a&gt; since September 2025 where AI has done some of the major heavy lifting. As many as 36 end-to-end AI-run intrusions have been disclosed in December 2026 alone.&lt;/p&gt;
-&lt;p&gt;"AOFs are not simply a replacement for conventional attack platforms like Sliver and Cobalt Strike. They mark a structural shift in the mechanics of intrusion," Unit 42 said.&lt;/p&gt;
-&lt;p&gt;"Attacker velocity also demands defensive decisions before an alert ever fires. When agents can compromise a domain in under three hours, waiting for humans to decide when to escalate is no longer viable. Organizations that match automated attacks with decisive, automated defense will do more than weather today's surge."&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html</guid>
-      <category>cyber</category>
-      <pubDate>Fri, 25 Dec 2026 23:58:52 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAXWFfXP2r9CM4SreXKkXvFunBN8DqblHrS3vnr_PTPAE1XTVu5KhNBmNuF1-s2szW22ejXm9BJ7GqNiNld_6kiXiX_IwKOJiOndlRzxOx1vAQ4aeCTkBbDR5ErJRd8MOxsj2iNEZ5G0omMfc1jN5RC3xJCFVfPmDe0zlW_NFQf43O1AxNeiG4iPR87IZt/s1700-nu-rw-lo-l85-e365/wordpress-exploit.jpg" /><rssgen:body state="cached" fetched="2026-12-25T20:07:07+00:00" source="7c897eef0fda2ddd352941a57cebce84" /></item>
     <item>
       <title>INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects</title>
       <link>https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html</link>
@@ -1390,5 +1310,90 @@
       <category>cyber</category>
       <pubDate>Tue, 29 Dec 2026 21:41:48 +0530</pubDate>
     <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhE9QFtTmjKb5SuLFh7Q7spn_TsGsve0uD5MrPQfQNqhYyzHMxoQfCVGKJw8wm8v99RImL66TwSF2wvLsq1Ag4sKdQwO4bcC4SFz8GJ4tMxlDodX-K695o6XKPvcFXES97q6KGcY57tQoJigaKAplM8w9so7l4dr_-TWFweWD_hwA80S4m3mEbbUyUHdMq5/s1700-nu-rw-lo-l85-e365/gemini-code.jpg" /><rssgen:body state="cached" fetched="2026-12-29T18:17:48+00:00" source="ff5d9e020dbea37cac29a44e4d23c902" /></item>
+    <item>
+      <title>Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials</title>
+      <link>https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html</link>
+      <description>An intruder gained access to some of the Apache Software Foundation' s internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbc4NoscVtF67lvndXEJp3Zn7msKO-1d3Kw4KZPxcLa5iVbPjt1i4lFkZ89HKeail8PkKIEMYonqyH-sluAxTffhs1iCg7saUQr4upebdF-6liJKjXY_MlJb1uCSbvgMUph0FS6op6sXeNpKCUMXQC1EKxNIyJvSiLb3tsmiEIGCQBmc9PyosE7OAZCP4/s1700-nu-rw-lo-l85-e365/apache-hacked.jpg" alt="Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;An intruder gained access to some of the &lt;strong&gt;Apache Software Foundation'&lt;/strong&gt;s internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week.&lt;/p&gt;
+&lt;p&gt;The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was identified on December 8.&lt;/p&gt;
+&lt;p&gt;The demo gave visitors administrator credentials for testing. A connector included by default in affected Syncope versions lets an administrator run commands on the server, a flaw now tracked as &lt;strong&gt;CVE-2026-149407&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;The foundation has taken the demo offline, closed the paths the intruder used, replaced credentials that may have been exposed, and contacted the projects and parties that need to take action.&lt;/p&gt;
+&lt;p&gt;"We do not believe any ASF project's source code or releases were affected," the notice says. The &lt;a href="https://infra.apache.org/blog/security-notice-2026.html" rel="noopener noreferrer" target="_blank"&gt;security notice&lt;/a&gt; does not say whether any data was copied, whether any exposed credentials have been used elsewhere, or who was behind the access.&lt;/p&gt;
+&lt;p&gt;The Syncope project rates the flaw important, and CISA-ADP scored it 7.2 on the CVSS scale in the &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149407" rel="noopener noreferrer" target="_blank"&gt;NVD listing&lt;/a&gt;. That score assumes an attacker who already holds administrator access, which is what the demo handed out.&lt;/p&gt;
+&lt;p&gt;Three release branches are affected, and the two older ones get no fixed release of their own, according to the project's &lt;a href="https://security.apache.org/projects/syncope/" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt;.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;table style="border-collapse: collapse;border: 1px solid rgb(204, 204, 204);width: 100%;"&gt;
+&lt;tbody&gt;
+&lt;tr style="background-color: #f2f2f2;"&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;Branch&lt;/th&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;Affected releases&lt;/th&gt;
+&lt;th scope="col" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;Fix&lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;3.0.x&lt;/th&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;3.0.0-M0 through 3.0.16&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Move to 4.1.5 or 4.2.0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;4.0.x&lt;/th&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;4.0.0-M0 through 4.0.9&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Move to 4.1.5 or 4.2.0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th scope="row" style="border: 1px solid rgb(204, 204, 204);padding: 10px;text-align: left;"&gt;4.1.x&lt;/th&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;4.1.0-M0 through 4.1.4&lt;/td&gt;
+&lt;td style="border: 1px solid rgb(204, 204, 204);padding: 10px;"&gt;Upgrade to 4.1.5 or 4.2.0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Installing the new version is not the last step. The project tells administrators to:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Upgrade to 4.1.5 or 4.2.0, released December 18 and available from the project's &lt;a href="https://syncope.apache.org/downloads"&gt;fixed releases&lt;/a&gt; page.&lt;/li&gt;
+&lt;li&gt;On every version, including after an upgrade, check that the ConnId CMD connector JAR is not in the configured bundles directory, and remove it if it is.&lt;/li&gt;
+&lt;li&gt;Restart all Syncope Core instances.&lt;/li&gt;
+&lt;li&gt;Review the other advisories fixed by the same releases, which close 24 flaws in all. Several need their own follow-up steps, according to the maintainers' &lt;a href="https://seclists.org/oss-sec/2026/q4/1275"&gt;combined announcement&lt;/a&gt; sent last week.&lt;/li&gt;
+&lt;/ol&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html</guid>
+      <category>cyber</category>
+      <pubDate>Wed, 30 Dec 2026 08:08:42 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbc4NoscVtF67lvndXEJp3Zn7msKO-1d3Kw4KZPxcLa5iVbPjt1i4lFkZ89HKeail8PkKIEMYonqyH-sluAxTffhs1iCg7saUQr4upebdF-6liJKjXY_MlJb1uCSbvgMUph0FS6op6sXeNpKCUMXQC1EKxNIyJvSiLb3tsmiEIGCQBmc9PyosE7OAZCP4/s1700-nu-rw-lo-l85-e365/apache-hacked.jpg" /><rssgen:body state="cached" fetched="2026-12-30T05:50:34+00:00" source="501816515957e642aca0fc976a705bbc" /></item>
+    <item>
+      <title>CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach</title>
+      <link>https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html</link>
+      <description>The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities ( KEV ) catalog, citing evidence of active exploitation.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCZZboCFvYOFu6neZitb0zbkVsR8g74jXsUWDbBypUMI1q9QWeYgtrH6tqfUmp23xG8qSuC1jB9yBzw7MDXiDQIxDT4L9cvH8MR69Okbmw0d8v_-MMH6Gaye1rzcwgZ5uiMK14MyXzcAil7qg3bZ7LW8iUPz6boZnA50Fnz_YhlM-COsPxOFJKUWV7VHKj/s1700-nu-rw-lo-l85-e365/cisa-www.jpg" alt="CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;placed&lt;/a&gt; four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"&gt;KEV&lt;/a&gt;) catalog, citing evidence of active exploitation.&lt;/p&gt;
+&lt;p&gt;Details of the flaws are below -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2020-15175" rel="noopener noreferrer" target="_blank"&gt;CVE-2020-15175&lt;/a&gt;&lt;/strong&gt; (CVSS score: 7.4) - A files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint of Teclib GLPI that could allow an unauthenticated remote attacker to submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files, including logs and user sessions, and enabling theft of administrator session credentials. (Fixed in GLPI version 9.5.2 in October 2020)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-52728" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-52728&lt;/a&gt;&lt;/strong&gt; (CVSS score: 8.9) - An improper control of generation of code vulnerability in pluginsGLPI genericobject plugin that could allow an authenticated user with permission to update genericobject object types to inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. (Fixed in genericobject version 2.14.15 in July 2026)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-149358" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-149358&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.3) - A use of weak credentials vulnerability in CAREL boss supervisors that could allow a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account and obtain facilitate administrative access, expose supervision data, and allow changes to settings such as set points, schedules, and alarms, potentially disrupting refrigeration and HVAC supervision. (Fixed in Service Pack 1.15.0 or Service Pack 1.15.0 hotfix 20260501 in December 2026)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-161211" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-161211&lt;/a&gt;&lt;/strong&gt; (CVSS score: 9.8) - An improper control of generation of code vulnerability in Validator Nu.Validator that could allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service and result in arbitrary command execution in the context of the user running the checker service. (Fixed in nu.validator:validator version 26.12.22 and vnu-jar version 26.12.22)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;CVE-2026-52728 and CVE-2026-46422 Can Be Chained&lt;/h3&gt;
+&lt;p&gt;It's currently not known how CVE-2020-15175 or CVE-2026-52728 are being exploited in the wild, or who is behind them. "The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution," CISA said about CVE-2026-52728.&lt;/p&gt;
+&lt;p&gt;Security researcher Carlos Eduardo Zambelli Aloi, who is credited with discovering CVE-2026-52728 alongside Calil Khalil, said GLPI is "still widely used in Brazilian companies - particularly in IT and service desk operations," describing CVE-2026-52728 as an authenticated remote code execution in the genericobject plugin.&lt;/p&gt;
+&lt;p&gt;"Any user with 'UPDATE' permissions for 'genericobject' types can inject arbitrary code by manipulating the type name within a PHP locale file generated by the plugin," Zambelli Aloi &lt;a href="https://www.linkedin.com/posts/carlos-eduardo-zambelli-aloi_de-formul%C3%A1rio-a-shell-como-dois-cves-no-ugcPost-7496011190247014400-FIQF/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in a LinkedIn post.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;What's more, the vulnerability can also be chained with another high-severity stored cross-site scripting (&lt;a href="https://github.com/pluginsGLPI/formcreator/security/advisories/GHSA-vcvr-2r7j-p76h" rel="noopener noreferrer" target="_blank"&gt;XSS&lt;/a&gt;) flaw in the "formcreator" plugin (&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-46422" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-46422&lt;/a&gt;, CVSS score: 7.3) that could allow a user who can edit form metadata to stage JavaScript that executes in the browser session of users who open the wizard, including Self-Service users.&lt;/p&gt;
+&lt;p&gt;"Individually, each vulnerability is significant. When chained together, however, they become something else entirely: the XSS executes within the session of whoever opens the wizard," the researcher said.&lt;/p&gt;
+&lt;p&gt;"If that user happens to be a Super-Admin, the attacker inherits their session, gaining the privileges required to exploit the RCE vulnerability in the 'genericobject' plugin. The attack path leads from writing data into a form all the way to code execution on the host."&lt;/p&gt;
+&lt;h3&gt;CAREL Warns of Exploitation in November 2026&lt;/h3&gt;
+&lt;p&gt;In an advisory released last week, CAREL said it detected active exploitation of CVE-2026-149358 in November 2026 as a zero-day but did not share any further specifics.&lt;/p&gt;
+&lt;p&gt;"CAREL is aware that in some cases this vulnerability has been exploited," it &lt;a href="https://cmslr.carel.com/documents/d/global/202673_security_advisory" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "The risk is significantly reduced if the product is not directly accessible from the Internet and has been configured following the security guidelines already provided by CAREL."&lt;/p&gt;
+&lt;p&gt;CAREL is urging customers to hunt their environments for indicators of compromise (IoCs), such as unexpected privileged logins, specifically from unknown IP addresses.&lt;/p&gt;
+&lt;h3&gt;Breach of W3C&lt;/h3&gt;
+&lt;p&gt;The addition of CVE-2026-161211 follows a &lt;a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html" rel="noopener noreferrer" target="_blank"&gt;security breach&lt;/a&gt; of the World Wide Web Consortium (W3C) that exposed account credentials, internal databases, emails, confidential documents, and source code.&lt;/p&gt;
+&lt;p&gt;The attack, which occurred between December 19 and 20, 2026, involved the threat actors exploiting the flaw in the open-source Nu HTML Checker, which powers W3C's HTML validator, to run commands on servers hosting that service.&lt;/p&gt;
+&lt;p&gt;"From there, over the next 32 hours, they moved to other internal systems," W3C &lt;a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; last week. "They used SSH keys and system passwords they found along the way, including credentials our configuration and backup systems rely on. This gave them read access to many of our servers, our configuration management system and our source code repositories."&lt;/p&gt;
+&lt;p&gt;On December 26, 2026, the consortium said it discovered a secondary intrusion of smaller scope and impact, prompting it to temporarily disable additional public services, including publication tools (automated publication, spec generator, and the pubrules checker), community-maintained tools on labs.w3.org, and our htmldiff service.&lt;/p&gt;
+&lt;p&gt;Access to these tools is expected to be reopened in January 2027. In response to the breach, W3C has also blocked the attacker's network addresses, reset all W3C account passwords, revoked compromised SSH keys, replaced credentials and TLS certificates, and rebuilt affected servers.&lt;/p&gt;
+&lt;p&gt;"The HTML validator will remain offline until the vulnerability is fixed and the service runs in a more isolated environment," it said. "As a precaution we have suspended all the other validators (CSS Validator, Internationalization Checker, Feed validator, RDF Validator, Link Checker) until we have more time to ensure their safe operations moving forward."&lt;/p&gt;
+&lt;p&gt;Federal Civilian Executive Branch (FCEB) agencies have been recommended to apply the necessary patches and mitigations by January 1, 2027, pursuant to Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html</guid>
+      <category>cyber</category>
+      <pubDate>Wed, 30 Dec 2026 10:48:45 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCZZboCFvYOFu6neZitb0zbkVsR8g74jXsUWDbBypUMI1q9QWeYgtrH6tqfUmp23xG8qSuC1jB9yBzw7MDXiDQIxDT4L9cvH8MR69Okbmw0d8v_-MMH6Gaye1rzcwgZ5uiMK14MyXzcAil7qg3bZ7LW8iUPz6boZnA50Fnz_YhlM-COsPxOFJKUWV7VHKj/s1700-nu-rw-lo-l85-e365/cisa-www.jpg" /><rssgen:body state="cached" fetched="2026-12-30T05:50:36+00:00" source="b5fdc1ed5e8235050d23792b26b8ec6a" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
