@@ -8,59 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 16:13:45 +0000</lastBuildDate>
-    <pubDate>Wed, 30 Dec 2026 16:13:45 +0000</pubDate>
+    <lastBuildDate>Wed, 30 Dec 2026 22:12:23 +0000</lastBuildDate>
+    <pubDate>Wed, 30 Dec 2026 22:12:23 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>GPUScope Lets a Web Page Identify the Site or YouTube Video Open in Another Browser Tab</title>
-      <link>https://www.ghacks.net/2026/12/24/gpuscope-gpu-side-channel-browser-tabs/</link>
-      <description>GPUScope is a new browser attack that lets a malicious web page work out which website or YouTube video is open in another tab, by timing small jobs on the graphics card that all tabs share. It works in Chrome, Firefox and Safari, and even across two different browsers.</description>
-      <content:encoded>&lt;p&gt;GPUScope is a new browser attack that lets a malicious web page work out which website or YouTube video is open in another tab, by timing small jobs on the graphics card that all tabs share. It works in Chrome, Firefox and Safari, and even across two different browsers.&lt;/p&gt;&lt;p&gt;Researchers from Ruhr University Bochum and the Max Planck Institute for Security and Privacy published the paper on December 14. Graphics hardware has been a tracking risk for years: in 2017, researchers used graphics card features to &lt;a href="https://www.ghacks.net/2017/02/14/researchers-develop-cross-browser-fingerprinting-technique/" rel="noopener noreferrer" target="_blank"&gt;fingerprint users across browsers&lt;/a&gt;.&lt;/p&gt;&lt;h2&gt;How GPUScope Spies on Other Browser Tabs&lt;/h2&gt;&lt;p&gt;GPUScope keeps sending tiny drawing jobs to the GPU through WebGL and measures how long each one takes, according to &lt;a href="https://arxiv.org/abs/2612.21982" rel="external nofollow noopener noreferrer" target="_blank"&gt;the researchers' paper&lt;/a&gt;. A website or video in another tab keeps the same GPU busy, which delays those jobs, and a machine learning model matches the delay patterns to sites and videos it was trained on.&lt;/p&gt;&lt;p&gt;The attacker does not need to run the website the victim visits. The researchers say the JavaScript only has to be injected into a page the victim opens, and it keeps working from a background tab. The attacker also needs a computer set up like the victim's to train the model, and it can only recognize sites and videos from its training list.&lt;/p&gt;&lt;h2&gt;How Accurate the GPUScope Attack Is&lt;/h2&gt;&lt;p&gt;GPUScope identified websites with 89.0% to 94.6% accuracy and YouTube videos with 63.3% to 94.0% accuracy on four test machines, the paper says. It picked from 100 websites after five seconds of measuring, and from 50 YouTube music videos after 30 seconds:&lt;/p&gt;&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;Test machine&lt;/th&gt;
-&lt;th&gt;Browser&lt;/th&gt;
-&lt;th&gt;100 websites&lt;/th&gt;
-&lt;th&gt;50 YouTube videos&lt;/th&gt;
-&lt;th&gt;Websites, six other tabs open&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;ThinkPad E16, Linux, Radeon 680M&lt;/td&gt;
-&lt;td&gt;Chrome 139&lt;/td&gt;
-&lt;td&gt;89.0%&lt;/td&gt;
-&lt;td&gt;94.0%&lt;/td&gt;
-&lt;td&gt;59.7%&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;MacBook Pro, Apple M1&lt;/td&gt;
-&lt;td&gt;Safari 18&lt;/td&gt;
-&lt;td&gt;92.3%&lt;/td&gt;
-&lt;td&gt;90.0%&lt;/td&gt;
-&lt;td&gt;31.3%&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Windows PC, GeForce GT 710&lt;/td&gt;
-&lt;td&gt;Firefox 128&lt;/td&gt;
-&lt;td&gt;94.6%&lt;/td&gt;
-&lt;td&gt;63.3%&lt;/td&gt;
-&lt;td&gt;70.0%&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Windows PC, GeForce RTX 3060&lt;/td&gt;
-&lt;td&gt;Firefox 128&lt;/td&gt;
-&lt;td&gt;89.0%&lt;/td&gt;
-&lt;td&gt;85.3%&lt;/td&gt;
-&lt;td&gt;41.7%&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;&lt;p&gt;Accuracy dropped with six other tabs open, but it stayed well above guessing. In a cross-browser test, GPUScope ran in Firefox and named the site open in Chrome with 85.7% accuracy.&lt;/p&gt;&lt;figure aria-describedby="caption-attachment-9900402" id="attachment_9900402" style="width: 1200px;"&gt;&lt;img alt="arXiv page of the GPUScope paper on GPU side channels in the browser by Wienand, Chakraborty and Toffalini" decoding="async" sizes="(max-width: 1200px) 100vw, 1200px" src="https://www.ghacks.net/wp-content/uploads/2026/12/gpuscope-arxiv-paper-abstract.webp" srcset="https://www.ghacks.net/wp-content/uploads/2026/12/gpuscope-arxiv-paper-abstract.webp 1200w, https://www.ghacks.net/wp-content/uploads/2026/12/gpuscope-arxiv-paper-abstract-768x422.webp 768w, https://www.ghacks.net/wp-content/uploads/2026/12/gpuscope-arxiv-paper-abstract-480x264.webp 480w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption id="caption-attachment-9900402"&gt;The GPUScope paper names the site or YouTube video in another tab with 63.3% to 94.0% accuracy on videos and 89.0% to 94.6% on websites. Screenshot: arXiv&lt;/figcaption&gt;&lt;/figure&gt;&lt;h2&gt;Why Chrome, Firefox and Safari Have No GPUScope Fix Yet&lt;/h2&gt;&lt;p&gt;Google, Mozilla and Apple acknowledged the risk but decided not to add protections right away, because they currently prioritize other types of vulnerabilities, the researchers write. Browsers made their timers less precise after the &lt;a href="https://www.ghacks.net/2018/01/11/find-out-if-your-browser-is-vulnerable-to-spectre-attacks/" rel="noopener noreferrer" target="_blank"&gt;Spectre flaws of 2018&lt;/a&gt;, and GPUScope still works with those timers: Chrome's reduced precision only lowered video accuracy from 94.0% to 82.7% on the ThinkPad.&lt;/p&gt;&lt;p&gt;Tor Browser's much coarser 100 millisecond timer cut the attack to 2.0% on videos in the researchers' simulation, a level that also breaks sites that need precise timing. Firefox has a long &lt;a href="https://www.ghacks.net/2018/03/01/a-history-of-fingerprinting-protection-in-firefox/" rel="noopener noreferrer" target="_blank"&gt;history of fingerprinting protection&lt;/a&gt;, but none of the tested browsers watches for a page that sends GPU jobs as often as GPUScope does.&lt;/p&gt;&lt;p&gt;The researchers suggest that browsers cap how often a page can send work to the GPU, with a permission prompt for sites that need more, like the prompt for camera access. Until then, closing tabs from sites you do not trust limits how long such a script can run.&lt;/p&gt;&lt;p&gt;The researchers plan to release their code once the paper is accepted, and they are still working with the browser makers on fixes. Would you accept a GPU permission prompt in your browser if it blocked attacks like GPUScope?&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.ghacks.net/2026/12/24/gpuscope-gpu-side-channel-browser-tabs/</guid>
-      <category>tech</category>
-      <category>Cybersecurity and Privacy</category>
-      <pubDate>Thu, 24 Dec 2026 13:16:21 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/gpuscope-arxiv-paper-abstract.webp" /><dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Proton Translate Is a Free, Private Translator for Text, Images and Documents in 75 Languages</title>
       <link>https://www.ghacks.net/2026/12/24/proton-translate-private-translator-75-languages/</link>
@@ -524,5 +474,21 @@
       <category>iOS</category>
       <pubDate>Wed, 30 Dec 2026 15:05:39 +0000</pubDate>
     <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/apple-declared-age-range-states-ios-27-3-scaled.webp" /><dc:creator>Arthur Kay</dc:creator></item>
+    <item>
+      <title>AmcaStealer Malware Breaks Chrome's App-Bound Encryption to Steal Passwords and Cookies on Windows</title>
+      <link>https://www.ghacks.net/2026/12/30/amcastealer-chrome-app-bound-encryption-bypass/</link>
+      <description>AmcaStealer is a new Windows malware that breaks Chrome's App-Bound Encryption to steal saved passwords, cookies and payment cards. Security firm ThreatMon analyzed four builds released between December 4 and December 23, 2026.</description>
+      <content:encoded>&lt;p&gt;AmcaStealer is a new Windows malware that breaks Chrome's App-Bound Encryption to steal saved passwords, cookies and payment cards. Security firm ThreatMon analyzed four builds released between December 4 and December 23, 2026.&lt;/p&gt;&lt;p&gt;Google added App-Bound Encryption in Chrome 127 to tie encrypted browser data to the browser itself, and later added &lt;a href="https://www.ghacks.net/2026/04/10/google-chrome-146-adds-device-bound-session-credentials-to-stop-session-cookie-theft-on-windows/" rel="noopener noreferrer" target="_blank"&gt;device-bound session credentials to stop cookie theft&lt;/a&gt; in Chrome 146. AmcaStealer targets the first layer directly.&lt;/p&gt;&lt;h2&gt;How AmcaStealer Bypasses Chrome Encryption&lt;/h2&gt;&lt;p&gt;AmcaStealer bypasses Chrome's encryption with five different methods, and tries the next one when a method fails. Google said when it introduced the protection that malware would have to "gain system privileges, or inject code into Chrome," and AmcaStealer does both, according to &lt;a href="https://threatmon.io/amcastealer-chrome-app-bound-encryption-bypass/" rel="external nofollow noopener noreferrer" target="_blank"&gt;ThreatMon's analysis&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Its methods include calling Chrome's own decryption service directly, injecting a library into the browser, stealing a SYSTEM token, running a hidden scheduled task as SYSTEM and reading keys from Windows key storage. A last fallback scans the browser files for possible keys.&lt;/p&gt;&lt;p&gt;The malware hides as a fake Windows system service called WindowsSystemService.exe, and later builds are signed with a self-signed certificate that claims to be from Microsoft. It also adds itself to the Microsoft Defender exclusions and starts with Windows through a Run entry.&lt;/p&gt;&lt;h2&gt;What AmcaStealer Steals&lt;/h2&gt;&lt;p&gt;AmcaStealer steals data from Chromium browsers such as Chrome, Edge and Brave, and from Firefox, plus crypto wallets and chat accounts.&lt;/p&gt;&lt;figure aria-describedby="caption-attachment-9900790" id="attachment_9900790" style="width: 1200px;"&gt;&lt;img alt="ThreatMon diagram of the AmcaStealer infection chain, from a fake Windows service to account takeover" decoding="async" sizes="(max-width: 1200px) 100vw, 1200px" src="https://www.ghacks.net/wp-content/uploads/2026/12/amcastealer-infection-chain-threatmon.webp" srcset="https://www.ghacks.net/wp-content/uploads/2026/12/amcastealer-infection-chain-threatmon.webp 1200w, https://www.ghacks.net/wp-content/uploads/2026/12/amcastealer-infection-chain-threatmon-768x330.webp 768w, https://www.ghacks.net/wp-content/uploads/2026/12/amcastealer-infection-chain-threatmon-480x206.webp 480w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption id="caption-attachment-9900790"&gt;AmcaStealer moves from a fake Windows system service to stolen browser data and account takeover. Image: ThreatMon&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;ThreatMon lists these targets:&lt;/p&gt;&lt;ul&gt;
+&lt;li&gt;Saved logins, cookies, payment cards with CVC, IBANs, autofill data, history and bookmarks.&lt;/li&gt;
+&lt;li&gt;Ten crypto wallet extensions, including MetaMask, Phantom and Coinbase Wallet, plus the Exodus wallet.&lt;/li&gt;
+&lt;li&gt;Documents whose names suggest seed phrases or private keys.&lt;/li&gt;
+&lt;li&gt;Discord tokens, Telegram sessions and FTP passwords from FileZilla, WinSCP and Total Commander.&lt;/li&gt;
+&lt;/ul&gt;&lt;p&gt;It also changes the Discord desktop app so it can capture new passwords, two-factor codes and backup codes when a victim tries to secure the account. Stolen data goes to a Discord webhook rather than a server of its own, and large archives go to file-sharing sites.&lt;/p&gt;&lt;p&gt;ThreatMon found Turkish log messages and samples submitted from Turkey, but no code that limits the malware to one country. It did not say how AmcaStealer reaches victims, a gap seen with other Windows malware such as &lt;a href="https://www.ghacks.net/2026/12/17/mailbird-next-4-38-2-malware-windows/" rel="noopener noreferrer" target="_blank"&gt;the fake Mailbird Next installer&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Signs of an infection include a WinSysSvc folder in the Temp directory and a WindowsSystemService entry among startup apps, according to ThreatMon. Crypto theft remains a common goal, as in the &lt;a href="https://www.ghacks.net/2026/07/20/fbi-arrests-florida-man-accused-of-distributing-malware-through-steam-games-in-220000-crypto-theft/" rel="noopener noreferrer" target="_blank"&gt;Steam games malware case the FBI charged&lt;/a&gt; in July.&lt;/p&gt;&lt;p&gt;ThreatMon's report covers four builds up to December 23, and it does not say whether Google plans changes to App-Bound Encryption. Do you keep your passwords in Chrome, or in a separate password manager?&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://www.ghacks.net/2026/12/30/amcastealer-chrome-app-bound-encryption-bypass/</guid>
+      <category>tech</category>
+      <category>Cybersecurity and Privacy</category>
+      <category>Google Chrome</category>
+      <pubDate>Wed, 30 Dec 2026 16:24:21 +0000</pubDate>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/amcastealer-infection-chain-threatmon.webp" /><dc:creator>Arthur Kay</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
