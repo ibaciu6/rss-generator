@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 08:00:55 +0000</lastBuildDate>
-    <pubDate>Wed, 30 Dec 2026 08:00:55 +0000</pubDate>
+    <lastBuildDate>Wed, 30 Dec 2026 16:13:20 +0000</lastBuildDate>
+    <pubDate>Wed, 30 Dec 2026 16:13:20 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>The cloud’s External layer: how pentesters cross the first trust boundary</title>
@@ -224,7 +224,7 @@ The practical takeaway is simple: any field where a customer can supply a URL is
       <category>cyber</category>
       <category>Security technologies</category>
       <category>Publications</category>
-      <category>SSRF</category>
+      <category>Cloud Computing</category>
       <pubDate>Mon, 14 Dec 2026 10:00:49 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/11144001/cloud2-trust-boundary_securelist-featured_1200x600-990x400.jpg" /><dc:creator>Matvey Bukhtoyarov, Kaspersky Security Services</dc:creator></item>
     <item>
@@ -705,8 +705,8 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <guid isPermaLink="false">https://securelist.com/industrial-threat-report-q3-2026/122383/</guid>
       <category>cyber</category>
       <category>Industrial threats</category>
-      <category>Virus</category>
-      <category>Miner</category>
+      <category>Malware Statistics</category>
+      <category>Industrial control systems</category>
       <pubDate>Thu, 17 Dec 2026 14:28:47 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/17101704/industrial-threat-report_3_securelist-featured_1200x600_x2-990x400.jpg" /><dc:creator>Kaspersky ICS CERT</dc:creator></item>
     <item>
