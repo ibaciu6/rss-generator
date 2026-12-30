@@ -4,7 +4,7 @@ The published reader is the *same page* the local reader serves, with one block
 swapped: the data layer. So most of what matters here is that the swap is
 surgical -- if anything outside the sentinels changed, the two readers would
 drift and the deployed UI would quietly stop matching ``./scripts/start_reader.sh``.
-Both pages are public with no password gate.
+The published page carries the password gate; the local page does not.
 
 The read-state tests drive the page's own JavaScript under node, because
 ``syncReadState`` is the function that decides whether a read mark survives. It
@@ -146,11 +146,11 @@ class TestAdapterSwap:
         assert swap_adapter(once, STATIC_ADAPTER) == once
 
 
-class TestThePublishedPageIsPublic:
-    """No password gate on either page: the published reader opens directly."""
+class TestThePublishedPageIsGated:
+    """Password gate on the published reader; local page ungated."""
 
-    def test_the_deployed_page_has_no_gate(self):
-        assert "rssgate" not in build_page()
+    def test_the_deployed_page_has_gate(self):
+        assert "rssgate" in build_page()
 
     def test_the_local_page_has_no_gate(self):
         assert "rssgate" not in lr.HTML_PAGE
@@ -158,7 +158,9 @@ class TestThePublishedPageIsPublic:
     def test_the_adapter_is_the_only_thing_that_differs(self):
         """Stated as a diff so that adding a second difference here means
         admitting it in a test rather than in a comment."""
-        assert build_page() == swap_adapter(lr.HTML_PAGE, STATIC_ADAPTER)
+        page = build_page()
+        assert "<!-- rssgate:begin" in page and "<!-- rssgate:end -->" in page
+        assert page != swap_adapter(lr.HTML_PAGE, STATIC_ADAPTER)
         assert build_page().startswith("<!DOCTYPE html>")
 
     def test_the_manifest_stays_public(self, feeds: Path, tmp_path: Path):

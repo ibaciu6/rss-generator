@@ -1,3 +1,12 @@
+# [2026-12-30] - Password gate re-enabled
+
+- **Password gate back on index and reader.** Restored the client-side
+  gate removed 2026-12-20 (PR #125): `scripts/pages_gate.py` injects
+  the lock screen into the generated `index.html` and published
+  `reader.html` (same verifier in `config/pages-gate.json`, so the
+  previous password works again). Feeds, OPML and manifest stay
+  public, as before; the gate is client-side only.
+
 # [2026-12-29] - PreDB Episodes cap widened
 
 - **PreDB Episodes cap 90 → 200.** After the exact-section fix the

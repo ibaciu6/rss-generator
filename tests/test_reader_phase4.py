@@ -227,8 +227,8 @@ class TestPwaAssets:
         assert "navigator.serviceWorker.register('sw.js')" in page
         assert 'id="pwa-install"' in page
         assert 'id="pwa-update"' in page
-        # No password gate on the published page.
-        assert "rssgate" not in page
+        # Password gate on the published page.
+        assert "rssgate" in page
 
     def test_generate_reader_writes_pwa_assets(self, tmp_path):
         feeds = tmp_path / "feeds"
