@@ -62,3 +62,6 @@ docs/postprocess-plan.md
 # Coverage (report-only; CI uploads coverage.xml as an artifact)
 .coverage
 coverage.xml
+
+# Pages password (never commit; verifier in config/pages-gate.json)
+.pages_pass.txt

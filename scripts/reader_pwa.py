@@ -10,7 +10,9 @@ path, so to control ``reader.html`` at the site root the script itself must
 sit at the root as ``sw.js``. ``generate_reader`` writes it there; the
 publish workflow copies it into the artifact (one ``cp`` line).
 
-The worker caches the exact public bytes of ``reader.html`` plus the
+The worker caches the exact public bytes of ``reader.html`` -- gate script
+included; the unlock flag lives in ``sessionStorage`` and is never cached,
+so an offline launch still asks for the password -- plus the
 public feed metadata/XML, so the page and feeds remain readable offline on
 a device that has visited before. The sync token and GitHub API responses
 are never cached: non-GET and ``api.github.com`` requests bypass the worker.

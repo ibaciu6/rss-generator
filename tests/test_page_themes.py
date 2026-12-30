@@ -157,9 +157,15 @@ class TestThemesInBrowser:
         from playwright.sync_api import sync_playwright
 
         index_file = tmp_path / "index.html"
-        index_file.write_text(index_html, encoding="utf-8")
+        # The gate would hide the pages behind a password prompt; the theme
+        # behaviour under test is the pages' own.
+        def strip(html):
+            return re.sub(
+                r"<!-- rssgate:begin.*?<!-- rssgate:end -->", "", html, flags=re.S
+            )
+        index_file.write_text(strip(index_html), encoding="utf-8")
         reader_file = tmp_path / "reader.html"
-        reader_file.write_text(reader_html, encoding="utf-8")
+        reader_file.write_text(strip(reader_html), encoding="utf-8")
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
             page = browser.new_page()

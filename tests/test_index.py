@@ -750,9 +750,8 @@ class TestShippedLabels:
         )
 
 
-class TestTheIndexIsPublic:
-    """index.html is public with no password gate: the generator must not
-    inject any lock screen into the page or the OPML."""
+class TestTheIndexIsGated:
+    """index.html carries the password gate; the OPML stays public."""
 
     @staticmethod
     def _generate(tmp_path: Path) -> tuple[str, str]:
@@ -789,10 +788,10 @@ class TestTheIndexIsPublic:
             output_opml.read_text(encoding="utf-8"),
         )
 
-    def test_the_generated_page_has_no_password_gate(self, tmp_path: Path):
+    def test_the_generated_page_has_password_gate(self, tmp_path: Path):
         html, _ = self._generate(tmp_path)
 
-        assert "rssgate" not in html
+        assert "rssgate" in html
         assert html.index("</head>") < html.index("<main")
 
     def test_the_opml_is_public(self, tmp_path: Path):
