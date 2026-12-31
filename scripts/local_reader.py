@@ -391,9 +391,6 @@ __THEME_HEAD_SCRIPT__
 __THEME_CSS__
 __THEME_PICKER_CSS__
   :root { --sidebar-w: 260px; --panel-w: 46%; --head-h: 48px; }
-  .sidebar-foot { padding: 10px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
-  .sidebar-foot .theme-picker { font-size: 0.8rem; }
-  .sidebar-foot .theme-picker select { min-height: 36px; padding: 5px 8px; }
   /* Phase 1 shell: icon rail + virtual sections, Inoreader-style layout
      patterns with our own themes/branding. */
   #rail {
@@ -826,8 +823,6 @@ __THEME_PICKER_CSS__
     width: min(640px, 92vw); flex: none; box-shadow: 0 0 60px rgba(0,0,0,0.35); }
   body.layout-card #panel:not(.open) { display: none; }
   body.layout-card #panel-gutter { display: none; }
-  .sidebar-foot .state-btns { display: flex; gap: 6px; }
-  .sidebar-foot .state-btns .btn { flex: 1; }
   #settings-dialog { border: 1px solid var(--line); border-radius: 14px;
     background: var(--panel); color: var(--text); padding: 20px;
     width: min(440px, 94vw); max-height: min(90dvh, 900px); overflow-y: auto;
@@ -937,8 +932,8 @@ __THEME_PICKER_CSS__
     color: var(--muted); }
   .feed-item.active .unread { background: var(--btn-accent); color: var(--btn-text); font-weight: 700; }
   .feed-icon, .feed-tile { border-radius: 6px; }
-  .sidebar-foot { border-top: none; padding: 10px 12px; }
-  .sidebar-foot .btn { border-radius: 10px; padding: 8px 10px; }
+  #feed-filter { margin: 10px 10px 2px; }
+  #feed-filter button { flex: 1; }
   .toolbar { background: var(--bg); border-bottom-color: var(--line); gap: 8px; }
   #section-title { font-size: 0.95rem; }
   .seg { border-radius: 999px; padding: 2px; background: var(--accent-soft); border-color: transparent; }
@@ -1014,11 +1009,12 @@ __THEME_PICKER_CSS__
       <div class="sub" id="aside-sub">loading…</div>
     </div>
   </div>
+  <div class="seg" id="feed-filter" role="group" aria-label="Show all feeds or only updated feeds">
+    <button data-updated="all" aria-pressed="false" title="Show all feeds">All</button>
+    <button data-updated="updated" class="on" aria-pressed="true" title="Show updated feeds only">Updated</button>
+  </div>
   <nav id="sections" aria-label="Sections"></nav>
   <nav id="feed-tree" aria-label="Feeds"></nav>
-  <div class="sidebar-foot">
-    <button class="btn" id="open-settings">⚙ Options</button>
-  </div>
 </aside>
 <div class="gutter" id="sidebar-gutter" role="separator" aria-orientation="vertical"
      aria-label="Resize feed sidebar" tabindex="0" title="Drag to resize · double-click to reset"></div>
@@ -1080,7 +1076,7 @@ __THEME_PICKER_CSS__
   <h2 id="settings-title">Options</h2>
   <div class="set-row">
     __THEME_PICKER_HTML__
-    <label class="unread-only"><input type="checkbox" id="unread-only"> Only feeds with unread</label>
+    <label class="unread-only"><input type="checkbox" id="unread-only" checked> Only feeds with unread</label>
     <label class="unread-only"><input type="checkbox" id="scroll-mark"> Mark read on scroll</label>
     <div class="state-btns" style="display:flex;gap:6px">
       <button class="btn" id="export-state" title="Download read/starred state as JSON">Export state</button>
@@ -1188,7 +1184,7 @@ __THEME_PICKER_CSS__
 <script>
 const STATE = {
   toc: null, mode: 'unread', query: '', current: null, section: 'newsfeed', folder: null, navGen: 0,
-  feeds: {}, art: {}, open: null, limit: 200, unreadOnly: false,
+  feeds: {}, art: {}, open: null, limit: 200, unreadOnly: true,
   entriesByKey: {}, bodyPromises: {}, feedPromises: {},
   layout: 'magazine', density: 'comfort', sort: 'newest', group: 'none',
 };
@@ -1516,6 +1512,30 @@ const MODE_KEY = 'localreader.mode';
 function storedMode() {
   try { return localStorage.getItem(MODE_KEY) === 'all' ? 'all' : 'unread'; }
   catch (e) { return 'unread'; }
+}
+/* Sidebar feed filter: Updated (only feeds with unread) is the default,
+   Inoreader-style; All shows every feed. The choice is sticky/global. */
+const UPDATED_KEY = 'localreader.updatedOnly';
+function storedUpdatedOnly() {
+  try { return localStorage.getItem(UPDATED_KEY) !== '0'; }
+  catch (e) { return true; }
+}
+function applyUpdatedOnly(on) {
+  STATE.unreadOnly = !!on;
+  document.querySelectorAll('#feed-filter button').forEach(b => {
+    const active = (b.dataset.updated === 'updated') === STATE.unreadOnly;
+    b.classList.toggle('on', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
+  const box = document.getElementById('unread-only');
+  if (box) box.checked = STATE.unreadOnly;
+}
+function setUpdatedOnly(on) {
+  applyUpdatedOnly(on);
+  try { localStorage.setItem(UPDATED_KEY, STATE.unreadOnly ? '1' : '0'); }
+  catch (e) {}
+  touchSettings(); scheduleSync();
+  renderTree();
 }
 const SCROLL_KEY = 'localreader.scrollmark';
 function scrollMarkPref() {
@@ -3693,12 +3713,21 @@ function openSettings() {
   const dlg = document.getElementById('settings-dialog');
   if (dlg && !dlg.open) dlg.showModal();
 }
-document.getElementById('open-settings').addEventListener('click', openSettings);
+document.getElementById('feed-filter').addEventListener('click', (e) => {
+  if (e.target.dataset.updated) setUpdatedOnly(e.target.dataset.updated === 'updated');
+});
+/* Clicking the backdrop (outside the dialog box) closes Options. */
+document.getElementById('settings-dialog').addEventListener('click', (e) => {
+  const dlg = e.currentTarget;
+  if (e.target !== dlg) return;
+  const r = dlg.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right ||
+      e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+});
 document.getElementById('close-settings').addEventListener('click', () =>
   document.getElementById('settings-dialog').close());
 document.getElementById('unread-only').addEventListener('change', (e) => {
-  STATE.unreadOnly = e.target.checked;
-  renderTree();
+  setUpdatedOnly(e.target.checked);
 });
 function railAction(id) {
   if (id === 'search') document.getElementById('search').focus();
@@ -4234,6 +4263,7 @@ if (window.matchMedia('(max-width: 640px)').matches) {
   document.body.classList.add('sidebar-hidden');
 }
 applyMode(storedMode());
+applyUpdatedOnly(storedUpdatedOnly());
 refreshSyncUi();
 registerServiceWorker();
 boot(false).then(() => {

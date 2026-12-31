@@ -191,7 +191,7 @@ class TestThemesInBrowser:
         assert page.eval_on_selector("#themeSelect", "el => el.value") == "dark"
 
         # Reader theme picker lives in the Options dialog now.
-        page.click("#open-settings")
+        page.click('#rail [data-rail="settings"]')
         page.select_option("#themeSelect", "slate")
         page.goto(index_file.as_uri())
         assert page.evaluate("document.documentElement.dataset.theme") == "slate"

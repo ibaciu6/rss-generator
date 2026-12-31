@@ -1,3 +1,14 @@
+# [2026-12-31] - Reader updated-feeds toggle
+
+- **Sidebar shows only updated feeds by default.** An All/Updated
+  toggle at the top of the reader sidebar (Inoreader-style) switches
+  between every feed and only feeds with unread; Updated is the
+  default, the choice is sticky, and the Options checkbox stays in
+  sync. The open feed/folder never vanishes from the tree.
+- **Bottom Options button removed** — Options lives on the sidebar
+  rail gear (and the mobile bottom nav). Clicking outside the
+  Options window now closes it.
+
 # [2026-12-31] - start-up full-text retry
 
 - **start-up flipped from `body: excerpt` to `body: article`.** Its
