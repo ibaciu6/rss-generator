@@ -8,112 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 22:12:35 +0000</lastBuildDate>
-    <pubDate>Wed, 30 Dec 2026 22:12:35 +0000</pubDate>
+    <lastBuildDate>Thu, 31 Dec 2026 02:49:53 +0000</lastBuildDate>
+    <pubDate>Thu, 31 Dec 2026 02:49:53 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public</title>
-      <link>https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html</link>
-      <description>Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code, according to the researcher who developed it and the security companies that reviewed his code.</description>
-      <content:encoded>&lt;img alt="Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha06vA6BBasZDCiERvA9os1_nkluJoICzjsEsB7EQMTJZf-jTEhC2h7IA-fozQxon21Jpn5tn4vWpJ6P7Tvm7kRqqZNEFiJTtW_tHDDE6W2ngTaqKKmyKPhVSUAqudsiGSBX2ju5yGmG1apLdtLLXQw4gZOshkN4WgKRCcgwZXprKHH5OXjvqjWa7B5cc/s1700-nu-rw-lo-l85-e365/halo.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Attackers can run code on &lt;strong&gt;HaloPSA &lt;/strong&gt;servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code, according to the researcher who developed it and the security companies that reviewed his code.&lt;/p&gt;
-&lt;p&gt;&lt;b&gt;HaloPSA &lt;/b&gt;is a platform that managed service providers (MSPs) and IT teams use to manage support tickets, billing, and client work, and its servers can store credentials for accessing customers' systems.&lt;/p&gt;
-&lt;p&gt;&lt;b&gt;Halo Service Solution&lt;/b&gt;s, the company behind the product, took all of its hosted instances offline yesterday at 22:37 UTC as a precaution and kept them down overnight while it patched the original flaw and worked through further vulnerabilities it has since confirmed.&lt;/p&gt;
-&lt;p&gt;No attacks had been reported as of the latest checks, which cover the vendor's own firewall logs and one security firm's customer telemetry rather than self-hosted servers at large.&lt;/p&gt;
-&lt;p&gt;The shutdown does not protect customers who run HaloPSA on their own servers. They had no fixed version available as of the vendor's latest update, and the vendor advised them to block the affected endpoints at the firewall or take the server down.&lt;/p&gt;
-&lt;p&gt;Security researcher Sean Bales published the chain, which he calls Halo2Shell. Security firm Huntress puts the release at about 20:35 UTC yesterday, on GitHub, and says no CVE identifier has been assigned.&lt;/p&gt;
-&lt;p&gt;The chain starts at the /api/tickets ticket-creation endpoint, where an unsafe SQL lookup can be reached without a login and used to create an API application with administrator privileges, according to a &lt;a href="https://fieldeffect.com/blog/halo2shell-could-compromise-windows-servers" rel="noopener noreferrer" target="_blank"&gt;security analysis&lt;/a&gt; by Field Effect. Later stages write files to the server and run code through wkhtmltoimage, a bundled tool that converts HTML into images, with the permissions of the application's Windows process.&lt;/p&gt;
-&lt;p&gt;Bales reported reaching SYSTEM privileges in testing against HaloPSA 2.250.112. That last step depends on the server's database permissions, writable attachment storage, and specific Windows privileges and service behavior.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;The vendor has not published a list of affected versions. "Treat all self-hosted deployments as potentially vulnerable until the affected versions are confirmed," Field Effect said. Servers reachable from the internet are exposed directly, while internal or VPN-restricted ones require network access first.&lt;/p&gt;
-&lt;p&gt;Huntress said in its &lt;a href="https://www.huntress.com/blog/halo2shell-halopsa" rel="noopener noreferrer" target="_blank"&gt;technical analysis&lt;/a&gt; yesterday that it had not observed exploitation of Halo2Shell in its partners' environments as of its post.&lt;/p&gt;
-&lt;p&gt;Halo disclosed a security issue in API ticket creation at 21:39 UTC yesterday, after applying firewall rules across its hosted platform, according to its &lt;a href="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306" rel="noopener noreferrer" target="_blank"&gt;incident log&lt;/a&gt;. Putting the rules in place briefly interrupted ticket access for some customers between 21:04 and 21:10 UTC, and creating tickets from Slack was suspended.&lt;/p&gt;
-&lt;p&gt;A first fix was built, tested and rolling out by 22:06 UTC, and a second endpoint with the same vulnerability turned up at 22:19 UTC. At 22:37 UTC the company said it was taking every hosted instance offline as a precaution, saying it had reviewed its firewall logs multiple times and found "no evidence of breach."&lt;/p&gt;
-&lt;p&gt;A researcher published more findings at 22:56 UTC, the log shows. The company validated its fix for the original flaw at 00:03 UTC today, kept instances offline, and confirmed at 00:43 UTC that some of the additional vulnerabilities are valid.&lt;/p&gt;
-&lt;p&gt;By 01:34 UTC it had built patches for all the additional critical flaws and was still assessing and patching remaining high-severity issues. It plans to disable anonymous access and unauthenticated functions when instances come back online, which could affect features some customers use.&lt;/p&gt;
-&lt;p&gt;The last update before publication, at 02:32 UTC, kept a beta release containing the fixes on track for 04:00 UTC, with a stable release to follow. No restoration time was given. The outage covers hosted instances in the UK, the EU, Canada, the US, Asia-Pacific and South Africa, across the core application, email processing, integration syncs, reporting, automations, live chat and trials.&lt;/p&gt;
-&lt;h3&gt;What Self-Hosted Operators Should Do&lt;/h3&gt;
-&lt;p&gt;Halo's guidance for on-premises customers is to add two blocking rules at a web application firewall, for POST requests to /api/tickets and /api/kbarticle/vote, and to take the instance down where no firewall is available, until a fixed version is publicly released.&lt;/p&gt;
-&lt;p&gt;No fixed build for self-hosted servers had been named in the vendor's public updates at the time of writing. Installing one is a manual job: operators download the release from the vendor's support portal, run the upgrader, restart the site in IIS, and confirm the installed build under? &amp;gt; About, as described in the company's &lt;a href="https://www.usehalo.com/guides/732" rel="noopener noreferrer" target="_blank"&gt;upgrade guide&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The public exploit itself is not a safe way to test exposure. Its default mode resets an administrator password and temporarily leaves a privileged API application in place, security company Previdian said in a &lt;a href="https://blog.previdian.com/halo2shell-halopsa/" rel="noopener noreferrer" target="_blank"&gt;mitigation FAQ&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Even where the full chain fails, its early stages can still give an attacker unauthorized access to the application, and a security update does not remove access gained before it, Field Effect said. Unauthorized API applications, compromised credentials, malicious files or persistence on Windows can all survive an upgrade.&lt;/p&gt;
-&lt;p&gt;The places to look, as leads drawn from the published chain rather than from any observed attack:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;API applications&lt;/strong&gt;: unfamiliar applications with administrator privileges&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Accounts&lt;/strong&gt;: unexpected administrator password resets&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Files&lt;/strong&gt;: unusual files in attachment directories&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Processes&lt;/strong&gt;: unexpected programs started by wkhtmltoimage, such as command interpreters&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Operators should preserve IIS, application, database and endpoint logs before cleaning up, isolate servers where compromise is found, rebuild any machine where code execution on Windows is confirmed, and rotate exposed credentials, including those stored in tickets or used by integrations.&lt;/p&gt;
-&lt;p&gt;Hosted customers have less to do: watch the vendor's status page for restoration and for confirmation that the fix has reached their instance.&lt;/p&gt;
-&lt;p&gt;The risk reaches past the server because of what a HaloPSA deployment touches. Support tickets can hold credentials and network documentation, and integrations with remote monitoring and management (RMM) platforms can provide access to client systems, the analysts said, with the reach depending on the permissions each connection carries.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html</guid>
-      <category>cyber</category>
-      <pubDate>Mon, 28 Dec 2026 09:19:24 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha06vA6BBasZDCiERvA9os1_nkluJoICzjsEsB7EQMTJZf-jTEhC2h7IA-fozQxon21Jpn5tn4vWpJ6P7Tvm7kRqqZNEFiJTtW_tHDDE6W2ngTaqKKmyKPhVSUAqudsiGSBX2ju5yGmG1apLdtLLXQw4gZOshkN4WgKRCcgwZXprKHH5OXjvqjWa7B5cc/s1700-nu-rw-lo-l85-e365/halo.jpg" /><rssgen:body state="cached" fetched="2026-12-28T08:31:15+00:00" source="abfefaf1fbaf0a045e4ad8d91ad255cf" /></item>
-    <item>
-      <title>Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled</title>
-      <link>https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html</link>
-      <description>A critical flaw in the Apache ActiveMQ Classic message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable.</description>
-      <content:encoded>&lt;img alt="Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh8mer-0He-iARnEp2YtRHZN9ESmCxTyeaVte-p0r8NKElnDC0FqTJmHAgxKCadvtMOIfKMKMeR_Q3ST8YQoGHPGhiW06QMxSyV6tjVdm-Qk5teh0aBi1TVgX74bp0FXD0_Qop1qlCnK_-PmOZkEwVSZ62NLu215v2j-MKesia5B-zMJWkxwCGaeTADTB0/s1700-nu-rw-lo-l85-e365/activemq.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;A critical flaw in the &lt;strong&gt;Apache ActiveMQ Classic&lt;/strong&gt; message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable.&lt;/p&gt;
-&lt;p&gt;The fixed releases, 5.19.13 and 6.4.1, were already out when Apache disclosed the flaw over the weekend, alongside 11 advisories for Apache Airflow provider packages.&lt;/p&gt;
-&lt;p&gt;The vulnerability, tracked as&lt;strong&gt; CVE-2026-149118&lt;/strong&gt;, affects versions 5.14.0 through 5.19.12 and 6.0.0 through 6.4.0. The project rates it critical, and the CVE record carries no CVSS score yet.&lt;/p&gt;
-&lt;p&gt;A crafted connection request can make the broker load configuration the attacker controls, and the broker processes that request before it checks who is connecting. Passwords and access rules do not stop an attack, and any resulting code would run with the privileges of the broker process.&lt;/p&gt;
-&lt;p&gt;In its &lt;a href="https://lists.apache.org/thread/6lfpmrkq32xy9k93md6k12jyjo7fnltq" rel="noopener noreferrer" target="_blank"&gt;security advisory&lt;/a&gt;, the project said a WS or WSS connector must be enabled and reachable for an attack to work, and that WebSocket transport is "disabled by default in the standard broker configuration." It credits security researcher Kimheng Lim, under the handle scarface, with the find.&lt;/p&gt;
-&lt;p&gt;The shipped defaults have not always had the connector off. The &lt;a href="https://raw.githubusercontent.com/apache/activemq/activemq-5.19.6/assembly/src/release/conf/activemq.xml" rel="noopener noreferrer" target="_blank"&gt;5.19.6 &lt;/a&gt;and &lt;a href="https://raw.githubusercontent.com/apache/activemq/activemq-6.2.5/assembly/src/release/conf/activemq.xml" rel="noopener noreferrer" target="_blank"&gt;6.2.5 configurations&lt;/a&gt; define the connector as active and listening on port 61614 across all interfaces. In 5.19.7 and 6.2.6 the same line is commented out, under a note that the extra transports are off by default to reduce the attack surface, and the files shipped with 5.19.12 and 6.4.0 keep it off.&lt;/p&gt;
-&lt;p&gt;An administrator who kept a configuration file from those releases through later upgrades can still have the connector enabled, regardless of which version the broker runs now. The version number alone does not say whether a broker can be attacked. The effective configuration and who can access the connector's port determine that.&lt;/p&gt;
-&lt;p&gt;A broker on 5.19.13 or 6.4.1 is fixed, whichever configuration it carries, so the check matters most for brokers that are not patched yet and whose operators assume WebSockets are off. Both fixed versions shipped late last week, according to the project's &lt;a href="https://activemq.apache.org/news/" rel="noopener noreferrer" target="_blank"&gt;release announcements&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The advisory names no workaround. But an attack needs a reachable connector, so disabling an unneeded WS or WSS connector, or restricting which clients can reach it, closes that path until the update is in place.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;Searches by The Hacker News found no public reports of attacks exploiting the flaw, and CISA's Known Exploited Vulnerabilities catalog had no entry for it as of today.&lt;/p&gt;
-&lt;p&gt;ActiveMQ has been a target before. An &lt;a href="https://thehackernews.com/2026/04/apache-activemq-cve-2026-34197-added-to.html" rel="noopener noreferrer" target="_blank"&gt;earlier ActiveMQ flaw&lt;/a&gt; was added to that catalog on April 17, amid active exploitation.&lt;/p&gt;
-&lt;p&gt;The flaw is one of 17 CVE records Apache published for ActiveMQ Classic over the same weekend.&lt;/p&gt;
-&lt;p&gt;One of them, CVE-2026-149146, rated important, allows an authenticated subscriber to receive messages from topics it has no permission to read via wildcard durable subscriptions.&lt;/p&gt;
-&lt;p&gt;The new releases check the subscriber's permissions when a newly created topic attaches to its subscription. For reactivated subscriptions, a &lt;a href="https://lists.apache.org/thread/tk177lc5cwg8cd8551fgrcsw9yngwq6l" rel="noopener noreferrer" target="_blank"&gt;separate advisory&lt;/a&gt; calls for enabling the opt-in WildcardAuthorizationPlugin, which the upgrade does not enable by default.&lt;/p&gt;
-&lt;h3&gt;Airflow Provider Fixes&lt;/h3&gt;
-&lt;p&gt;The Apache Airflow project published 11 advisories for nine of its provider packages over the weekend, all listed in its &lt;a href="https://airflow.apache.org/security/providers/" rel="noopener noreferrer" target="_blank"&gt;advisory index&lt;/a&gt;. Providers are separately versioned add-on packages, so a deployment is affected only where it uses one, and each fix is a separate package update.&lt;/p&gt;
-&lt;p&gt;In the Keycloak provider, default roles let a Viewer read the audit log, Variable values and Connection details (CVE-2026-137445). The flaw affects versions 0.7.2 through 0.14.0, and only single-team deployments that set up permissions with the provider's command line tool under its AFFIRMATIVE decision strategy.&lt;/p&gt;
-&lt;p&gt;Version 0.15.0 narrows the roles, and existing realms pick up the change only after the administrator runs &lt;code&gt;airflow keycloak-auth-manager create-permissions&lt;/code&gt; again, according to the &lt;a href="https://airflow.apache.org/security/cve-2026-137445/"&gt;Keycloak advisory&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The Kafka provider treated any broker address containing &lt;code&gt;managedkafka&lt;/code&gt; and &lt;code&gt;cloud.goog&lt;/code&gt; as Google Managed Kafka, without checking that the host belongs to Google, and sent it the OAuth access token from the &lt;code&gt;google_cloud_default&lt;/code&gt; connection (CVE-2026-146890). A user who can edit a Kafka connection, but cannot read that Google connection, could point the broker address at a host they control and collect the token.&lt;/p&gt;
-&lt;p&gt;The token works against Google Cloud APIs with the service account's permissions until it expires. The flaw affects provider versions from 1.8.0 before 3.2.0, which fixes it. Only connections that use SASL_SSL with OAUTHBEARER are affected, according to the &lt;a href="https://airflow.apache.org/security/cve-2026-146890/"&gt;Kafka advisory&lt;/a&gt;.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html</guid>
-      <category>cyber</category>
-      <pubDate>Mon, 28 Dec 2026 09:46:20 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh8mer-0He-iARnEp2YtRHZN9ESmCxTyeaVte-p0r8NKElnDC0FqTJmHAgxKCadvtMOIfKMKMeR_Q3ST8YQoGHPGhiW06QMxSyV6tjVdm-Qk5teh0aBi1TVgX74bp0FXD0_Qop1qlCnK_-PmOZkEwVSZ62NLu215v2j-MKesia5B-zMJWkxwCGaeTADTB0/s1700-nu-rw-lo-l85-e365/activemq.jpg" /><rssgen:body state="cached" fetched="2026-12-28T08:31:18+00:00" source="d088cf8040b5b563d91d046cc3a8d8f4" /></item>
-    <item>
-      <title>Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved</title>
-      <link>https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html</link>
-      <description>An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in an email last week. The sandboxes are temporary cloud workspaces where its Vibe assistant runs coding and office tasks.</description>
-      <content:encoded>&lt;img alt="Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtW8O3HgmtWeY1ndp7d5OYijfB9pWGkghbf_AaklfBARbOzm1NX2FterhcEOM4aOqK_4j77UA5tEst36jpAsQH2uXOM4QrsXyOMTBa_7J875os3ieuK-sX6InddyJYPz_YsyT_MOibgAN6Yz-2BPqOfyYppwiBGniO8LMNtSAG46_PwnYvBmtv3Ij0WLQ/s1700-nu-rw-lo-l85-e365/mistral.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company &lt;strong&gt;Mistral AI &lt;/strong&gt;told affected customers in an email last week.&lt;/p&gt;
-&lt;p&gt;The sandboxes are temporary cloud workspaces where its Vibe assistant runs coding and office tasks. Depending on the task, an affected sandbox may have held a customer's source code from GitHub repositories, files uploaded to Vibe, and the content and history of their Vibe sessions.&lt;/p&gt;
-&lt;p&gt;Only sandboxes created on November 3 and 4 and active during the attack could be reached, and nothing shared with Vibe after November 4 is affected.&lt;/p&gt;
-&lt;p&gt;"We cannot confirm precisely what data was present in each sandbox or what was actually copied," the company wrote. As a precaution, it told affected users to revoke and replace any credentials or secrets that may have been stored in an affected sandbox, and to check their accounts for unusual activity.&lt;/p&gt;
-&lt;p&gt;The company said yesterday that it contained the access within hours, revoked the stolen credentials, and shut down every affected sandbox. It described the credentials as "system credentials," in comments carried in an &lt;a href="https://www.lefigaro.fr/secteur/high-tech/ia-incident-de-securite-en-novembre-chez-mistral-qui-a-depuis-renforce-sa-plateforme-20261227" rel="noopener noreferrer" target="_blank"&gt;AFP report&lt;/a&gt;, translated from French, and did not identify the systems they belonged to.&lt;/p&gt;
-&lt;p&gt;The customer's email does not mention stolen credentials, stating only that the company revoked access that was unauthorized.&lt;/p&gt;
-&lt;p&gt;The company has not published an advisory. Nothing about the incident appeared on its &lt;a href="https://docs.mistral.ai/resources/security-advisories" rel="noopener noreferrer" target="_blank"&gt;security advisories&lt;/a&gt; page or in its trust center updates as of Monday.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;An "independent investigation was conducted with the relevant authorities," the company said in a statement reported by &lt;a href="https://www.business-standard.com/world-news/france-s-mistral-ai-says-it-was-hit-by-security-incident-in-november-126122800106_1.html" rel="noopener noreferrer" target="_blank"&gt;Bloomberg&lt;/a&gt;, without naming them.&lt;/p&gt;
-&lt;p&gt;Certain features of Vibe Code, the coding agent, and Vibe Work, the office assistant, use the sandboxes. The company's &lt;a href="https://docs.mistral.ai/vibe/code/web/sandbox-environment" rel="noopener noreferrer" target="_blank"&gt;sandbox documentation&lt;/a&gt; says that every session has its own isolated environment, which is deleted when the session ends, and that the session has no access to the user's own computer.&lt;/p&gt;
-&lt;p&gt;For coding tasks, the sandbox includes a GitHub token that allows the agent to clone the user-selected repositories, read their files, push commits, and open pull requests in the user's name. The token's reach is capped at the narrower of the user's own repository permissions and the grants given to the Mistral GitHub App, according to the &lt;a href="https://docs.mistral.ai/vibe/code/web/github-repositories-permissions" rel="noopener noreferrer" target="_blank"&gt;permissions guide&lt;/a&gt;, and it cannot bypass branch protections.&lt;/p&gt;
-&lt;p&gt;That cloned copy is the evidence problem. Reading code that is already inside a sandbox needs no new request to GitHub, so no new entry appears in GitHub's logs, and a clean history there cannot rule out that the working copy was read.&lt;/p&gt;
-&lt;h3&gt;What Affected Teams Can Still Check&lt;/h3&gt;
-&lt;p&gt;The most direct records are already gone. GitHub's organization &lt;a href="https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization" rel="noopener noreferrer" target="_blank"&gt;audit log documentation&lt;/a&gt; says Git events, which cover actions such as cloning and pushing, are kept for seven days, so entries from November 3 and 4 were gone from that log by mid-November, weeks before Mistral's email went out.&lt;/p&gt;
-&lt;p&gt;Longer windows remain. Organization audit events other than Git activity are retained for 180 days in the web interface and for up to 7 months via the API. The &lt;a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log" rel="noopener noreferrer" target="_blank"&gt;personal security log&lt;/a&gt; lists account actions from the last 90 days, which still covers early November.&lt;/p&gt;
-&lt;p&gt;Organizations that exported or streamed their logs elsewhere may also still hold November's Git events.&lt;/p&gt;
-&lt;p&gt;Shutting down a sandbox does not take back the keys that were stored in it, because a password or API key issued by another service stays valid until that service revokes it. For teams that ran Vibe tasks in early November, the steps that remain are these:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Map the exposure: list the tasks that ran in sandboxes created on November 3 and 4, and the repositories, uploaded files, and connected services each one touched.&lt;/li&gt;
-&lt;li&gt;Replace, at the issuing service, every credential or secret those tasks could have used or stored, and review that service's logs for activity after November 4. GitHub's &lt;a href="https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret" rel="noopener noreferrer" target="_blank"&gt;remediation guidance&lt;/a&gt; covers secrets tied to repositories.&lt;/li&gt;
-&lt;li&gt;Review the Mistral GitHub App's access in GitHub's account settings, and remove repository grants and authorizations the assistant no longer needs.&lt;/li&gt;
-&lt;li&gt;Save the log history that still exists before its windows close. Mistral's &lt;a href="https://docs.mistral.ai/admin/monitor-comply/audit-logs" rel="noopener noreferrer" target="_blank"&gt;audit log reference&lt;/a&gt; lists what Enterprise customers can see, such as sign-ins and API key changes, though it does not mention records of sandbox file access.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;The company has not said when it discovered the intrusion, how the intruder got in, how many customers are affected, or whether any customer secret or GitHub token was among what the intruder could reach. As of Monday, nothing in the public record shows a stolen token being used or a repository being changed.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html</guid>
-      <category>cyber</category>
-      <pubDate>Mon, 28 Dec 2026 10:04:56 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtW8O3HgmtWeY1ndp7d5OYijfB9pWGkghbf_AaklfBARbOzm1NX2FterhcEOM4aOqK_4j77UA5tEst36jpAsQH2uXOM4QrsXyOMTBa_7J875os3ieuK-sX6InddyJYPz_YsyT_MOibgAN6Yz-2BPqOfyYppwiBGniO8LMNtSAG46_PwnYvBmtv3Ij0WLQ/s1700-nu-rw-lo-l85-e365/mistral.jpg" /><rssgen:body state="cached" fetched="2026-12-28T08:31:20+00:00" source="00c9107fbd19bce60bc9b0b312205179" /></item>
     <item>
       <title>Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups</title>
       <link>https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html</link>
@@ -1396,5 +1293,164 @@
       <category>cyber</category>
       <pubDate>Wed, 30 Dec 2026 20:48:58 +0530</pubDate>
     <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYXEdywW0acKlyCGyiV7fuvLm3tPOBeQ5Qbs6iMzCRHE3Hfa008lspnDIXdzIvYsKV1jHSabL3Fdo5Dn-CNGTGvMNX22ea0Gn8RXgKgPp7KrotH121r-oblCHHbJOdU9H4pOWxHMPzGAEJ5pCVWXObJTZFC2t87uhHmqiBI1v7K64WpDP0epZipHQt-Kd9/s1700-nu-rw-lo-l85-e365/citrix-breach.jpg" /><rssgen:body state="cached" fetched="2026-12-30T16:27:39+00:00" source="a4c4f3dfaafcc4c265e1caa07d5e14f4" /></item>
+    <item>
+      <title>AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure</title>
+      <link>https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html</link>
+      <description>An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuD3MVJO-cMq-uV8_djw_oiQ4tDCUYyXvPVYKi4ovuF9o2pd9rEcrk3qE8bhkb3qOoHKo1YUQTlkZ4MvlXenyMecfi2H-gJopGk6kX489lYLy3AhXKjHRi0J0HT2rNk3fQEPV2aM-zpAC2y356VeKaRjciFBtqastqs6qpe-XZ6QydO2sHfu7vxwVxxXGu/s1700-nu-rw-lo-l85-e365/halo-tickets.jpg" alt="AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of &lt;strong&gt;Halo2Shell&lt;/strong&gt; became public.&lt;/p&gt;
+&lt;p&gt;The &lt;a href="https://www.lupovis.io/blog/halo2shell-numa-anonymous-tickets-24-days-before" rel="noopener noreferrer" target="_blank"&gt;activity&lt;/a&gt; involved &lt;a href="https://andpalmier.com/posts/numa-manual-behind-iocs/" rel="noopener noreferrer" target="_blank"&gt;Numa&lt;/a&gt;, an &lt;a href="https://www.lupovis.io/blog/ai-agent-ukraine-police-network-municipal-platform-breach" rel="noopener noreferrer" target="_blank"&gt;AI agent harness&lt;/a&gt; that's assessed to be used by a Russian-speaking operator to break into websites. It was observed on December 3, 2026, between 6:59 to 7:31 p.m. UTC, when anonymous POST "/api/Tickets" requests created tickets titled "numa pentest probe," "numa spoof probe," and "numa impersonation."&lt;/p&gt;
+&lt;p&gt;Each of these tickets carried the same justification in its body: authorized assessment, according to threat intelligence firm Lupovis.&lt;/p&gt;
+&lt;p&gt;"Each target [of Numa] gets an Operator agent that attacks and an Analyst agent that checks the work, under a rule book that calls every job 'authorized,'" Lupovis told The Hacker News. "We obtained the crew's working files (scripts, logs, and the API replies it saved) from 85.193.68[.]77."&lt;/p&gt;
+&lt;p&gt;Halo2Shell, &lt;a href="https://x.com/seankbales/status/2137292767231451394" rel="noopener noreferrer" target="_blank"&gt;disclosed&lt;/a&gt; by security researcher Sean Bales on December 28, 2026, refers to an &lt;a href="https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html" rel="noopener noreferrer" target="_blank"&gt;unauthenticated exploit chain&lt;/a&gt; against HaloPSA that grants administrator access and the ability to run commands on the Windows server. It's tracked under the CVE identifier &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-160777" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-160777&lt;/a&gt; (CVSS v4 score: 9.3)&lt;/p&gt;
+&lt;table cellpadding="0" cellspacing="0" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;The crew's activity against one hosted Halo tenant&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Halo, in its own advisory, &lt;a href="https://www.usehalo.com/checking-for-a-halo2shell-exploit" rel="noopener noreferrer" target="_blank"&gt;noted&lt;/a&gt; that the public exploit requires no login and works in two stages -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Post tickets to the API without logging in, allowing an attacker to obtain administrator access via an administrator API key through a flaw in how those posts are handled.&lt;/li&gt;
+&lt;li&gt;Use that API key to write files to the server through the stored email feature, and then run them through the email template preview.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Successful exploitation hinges on sending the below three requests, in the same order -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;POST /api/Tickets (several in a row, with no login), to get the administrator API key&lt;/li&gt;
+&lt;li&gt;POST /api/EmailStore (two or more), to write files to the server&lt;/li&gt;
+&lt;li&gt;POST /api/EmailTemplate/preview, to run the files&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;As of December 28, 2026, Halo has identified the class of flaw in the anonymous "/api/kbarticle/vote" endpoint. Tracked as &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-160778" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-160778&lt;/a&gt; (CVSS v4 score: 9.2), the critical vulnerability is a case of &lt;a href="https://threatdefence.com/article/halo2shell-cve-2026-160777-halopsa-haloitsm-patching-hunting" rel="noopener noreferrer" target="_blank"&gt;missing authorization&lt;/a&gt; that could be abused to perform privileged actions without authentication.&lt;/p&gt;
+&lt;p&gt;In the activity documented by Lupovis, the attacker has been observed performing the following steps -&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;Explore a company's hosted HaloPSA tenant by downloading and replaying Halo's publicly accessible OpenAPI documentation, sending 1,506 requests to various endpoints through SOCKS proxies.&lt;/li&gt;
+&lt;li&gt;Of these, 48 returned successful responses answered even without a login, including GET /api/InstanceInfo, the anonymous build check the Halo2Shell PoC runs first.&lt;/li&gt;
+&lt;li&gt;Create tickets anonymously using a Python script ("tickets_vector.py") with names like "numa pentest probe" and "numa massassign probe" and assign them unusual workflow, priority, status, and reporter values.&lt;/li&gt;
+&lt;li&gt;Mint a login token for user "1" without a password and attempt an HS256 secret cracking with a Halo-themed wordlist ("rockyou.txt"). These efforts are blocked.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;"The crew never sent the Slack import flags or the sqllookup field that Halo2Shell uses to reach an admin key," Lupovis told The Hacker News. "We have no evidence it knew about the bug."&lt;/p&gt;
+&lt;table cellpadding="0" cellspacing="0" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;Comparing the early December attack chain with Halo2Shell&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;The discovery raises the possibility that an agentic threat actor independently discovered the entry point and the vulnerable build much before details of the exploit chain became public, just by sweeping the vendor's public API specification. The findings also demonstrate how a threat actor could leverage AI to systematically probe a large API surface instead of manually inspecting each and every endpoint.&lt;/p&gt;
+&lt;p&gt;"The crew fed the vendor's own OpenAPI file to a loop, kept the 48 answers that were not 401, and threw field names at the one write endpoint that accepted anonymous input," the company said. "That is cheap for an agent and it is exhaustive in a way human testers rarely are."&lt;/p&gt;
+&lt;p&gt;Organizations are recommended to patch their systems to the latest version, search ticket summaries and details since December 1, 2026, for references to "numa" or "authorized assessment," block the operator IP address, and audit suspicious artifacts or unexpected changes to email templates and workflow stages.&lt;/p&gt;
+&lt;p&gt;The development comes as Halo has taken the step of temporarily taking trial instances offline as a precautionary measure until January 5, 2026, while it continues to harden anonymous and unauthenticated endpoints.&lt;/p&gt;
+&lt;table cellpadding="0" cellspacing="0" style="float: left;"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style="text-align: center;"&gt;The three routes used to deploy the miner&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;"While this work is ongoing, we recommend keeping unauthenticated functionality disabled as a precaution," Halo &lt;a href="https://status.haloservicesolutions.com/pages/63ef45da7ee94905308a1a4a" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. "We understand that some customers are waiting to re-enable these functions, and we will provide a further update once we are confident it is safe to do so."&lt;/p&gt;
+&lt;h3&gt;Attacker Exploits Flaws in HaloPSA, PaperCut, and ActiveMQ&lt;/h3&gt;
+&lt;p&gt;The company has since confirmed that Halo2Shell has &lt;a href="https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html" rel="noopener noreferrer" target="_blank"&gt;come under limited exploitation&lt;/a&gt; in the wild, with Lupovis also &lt;a href="https://www.lupovis.io/blog/papercut-halo2shell-monero-crew-p2s" rel="noopener noreferrer" target="_blank"&gt;identifying&lt;/a&gt; a hacking crew operating from "164.52.193[.]95" that has been observed targeting exposed HaloPSA, Apache ActiveMQ, and PaperCut NG/MF servers with the goal of deploying a Monero cryptocurrency miner, as well as establishing persistence and maintaining control over the compromised infrastructure.&lt;/p&gt;
+&lt;p&gt;The exploited vulnerabilities are consistent with CVE-2026-160777 aka Halo2Shell and &lt;a href="https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-160621&lt;/a&gt; (CVSS score: 7.5), an insecure default variable vulnerability in PaperCut that allows an attacker who can supply and enable a card number conversion script to execute arbitrary code with the privileges of the Application Server account.&lt;/p&gt;
+&lt;p&gt;The Apache ActiveMQ Classic pathway is notable, as the payload works against two different flaws -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://thehackernews.com/2026/04/apache-activemq-cve-2026-34197-added-to.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-34197&lt;/a&gt;&lt;/strong&gt; (CVSS score: 8.8) - An improper input validation and code injection vulnerability that enables arbitrary command execution via the Jolokia API bridge.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" rel="noopener noreferrer" target="_blank"&gt;CVE-2026-149118&lt;/a&gt;&lt;/strong&gt; (CVSS score: 8.1) - An unsafe reflection vulnerability that allows a remote, unauthenticated attacker with access to an enabled WebSocket connector to submit a crafted HTTP upgrade request and achieve arbitrary code execution with the privileges of the broker process.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The activity has been linked to a threat actor that self-identifies as p2s and kdev (for the miner). Its scripts carry a mix of Japanese and English language comments.&lt;/p&gt;
+&lt;p&gt;Interestingly, another &lt;a href="https://www.lupovis.io/blog/activemq-ai-agent-alfresco-before-cve-2026-149118" rel="noopener noreferrer" target="_blank"&gt;AI-assisted operation&lt;/a&gt; is said to have targeted ActiveMQ brokers using CVE-2026-34197 to open a shell to "103.22.183[.]71" and then map the internal network, access the Alfresco database with the default "alfresco / alfresco" password, and run PostgreSQL's COPY... TO PROGRAM to run commands as the database server.&lt;/p&gt;
+&lt;p&gt;"We have no evidence this crew knew about CVE-2026-149118 in advance," Lupovis told The Hacker News. "They used the older Jolokia flaw, CVE-2026-34197, which has been public since April."&lt;/p&gt;
+&lt;p&gt;"It reaches the same end result the new advisory describes, the broker loading an attacker-hosted Spring XML file through a brokerConfig URL, but through the Jolokia API with the default admin:admin login. The point is that the tooling for this outcome existed before 27 December. The new flaw just removes the login."&lt;/p&gt;
+&lt;p&gt;In light of the activity targeting multiple vulnerabilities in business software, it's essential that organizations apply the latest patches for HaloPSA, PaperCut NG/MF, and ActiveMQ Classic.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html</guid>
+      <category>cyber</category>
+      <pubDate>Thu, 31 Dec 2026 06:44:13 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuD3MVJO-cMq-uV8_djw_oiQ4tDCUYyXvPVYKi4ovuF9o2pd9rEcrk3qE8bhkb3qOoHKo1YUQTlkZ4MvlXenyMecfi2H-gJopGk6kX489lYLy3AhXKjHRi0J0HT2rNk3fQEPV2aM-zpAC2y356VeKaRjciFBtqastqs6qpe-XZ6QydO2sHfu7vxwVxxXGu/s1700-nu-rw-lo-l85-e365/halo-tickets.jpg" /><rssgen:body state="cached" fetched="2026-12-31T03:03:08+00:00" source="a15444eeaa435049eeba05ceb23900eb" /></item>
+    <item>
+      <title>Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts</title>
+      <link>https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html</link>
+      <description>Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to "copy information from the system where we keep our customer records," the business software maker said this week.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjy4zWAON7zNgrhrq5x8BCtWyn1F4KkS7M5O-VPOW7tG1J5JR1VcTWCAILOic8K3LUNi5wvJL5LBtsPqd9W-T3UOGZvitEV2M803rKrLLeu2WDLEfEF-ziDWsSTeiMEyesVb3R2mpiPF2gU35D0l-Xcuw5PZYPAhGnqDkEW96SpAI2eAsZQlr0LGgCFyqI/s1700-nu-rw-lo-l85-e365/zoho-breach.png" alt="Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to "copy information from the system where we keep our customer records," the business software maker said this week.&lt;/p&gt;
+&lt;p&gt;No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications were exposed, the company said. It has shut off the access and secured both employee accounts.&lt;/p&gt;
+&lt;p&gt;The information that may have been exposed includes names, job titles, email addresses, phone numbers, and company names and addresses, as well as details of subscriptions, renewals, invoices, payments, and contracts. Records of customers' interactions with its sales and support teams may also be included.&lt;/p&gt;
+&lt;p&gt;The company's &lt;a href="https://www.zoho.com/blog/general/security-notice.html" rel="noopener noreferrer" target="_blank"&gt;security notice&lt;/a&gt; does not say how many customers are affected. Affected customers are being contacted directly, it says.&lt;/p&gt;
+&lt;p&gt;Billing details make payment fraud easier to disguise. A request that cites a real invoice or a genuine renewal date looks more credible, and the copied information may include both.&lt;/p&gt;
+&lt;p&gt;The company urged customers to ignore any message or call asking them to pay into a different bank account or use a different payment method, to verify payment requests before paying, and to share the warning with finance teams and account managers.&lt;/p&gt;
+&lt;p&gt;The notice also spells out what the company says it will never do:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Ask for passwords, one-time codes, or backup codes over a call or by email&lt;/li&gt;
+&lt;li&gt;Ask customers to approve a sign-in they did not start&lt;/li&gt;
+&lt;li&gt;Ask for payment to a personal account, by gift card, or in cryptocurrency&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The US toll-free number in the notice only accepts incoming calls, so any call that appears to originate from it is not from the company. Questions about the incident can go to breach-notification@zohocorp.com.&lt;/p&gt;
+&lt;p&gt;Zoho says it is checking for other unusual activity and informing authorities where required, without naming which ones. Updates are promised as the investigation continues.&lt;/p&gt;
+&lt;p&gt;It has not said when the attackers got in, which internal system holds the customer records, or what the second compromised account was used for.&lt;/p&gt;
+&lt;p&gt;The FBI offers similar advice in its &lt;a href="https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/business-email-compromise" rel="noopener noreferrer" target="_blank"&gt;fraud guidance&lt;/a&gt; on business email compromise scams: verify any change to a bank account or payment procedure with the person requesting it, using a phone number you look up yourself rather than one provided in the message.&lt;/p&gt;
+&lt;p&gt;If the money has already been sent, contact your financial institution immediately and ask it to contact the institution that received the transfer.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html</guid>
+      <category>cyber</category>
+      <pubDate>Thu, 31 Dec 2026 06:48:44 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjy4zWAON7zNgrhrq5x8BCtWyn1F4KkS7M5O-VPOW7tG1J5JR1VcTWCAILOic8K3LUNi5wvJL5LBtsPqd9W-T3UOGZvitEV2M803rKrLLeu2WDLEfEF-ziDWsSTeiMEyesVb3R2mpiPF2gU35D0l-Xcuw5PZYPAhGnqDkEW96SpAI2eAsZQlr0LGgCFyqI/s1700-nu-rw-lo-l85-e365/zoho-breach.png" /><rssgen:body state="cached" fetched="2026-12-31T03:03:11+00:00" source="9aee70b8e9c9a255566394f6881842de" /></item>
+    <item>
+      <title>NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries</title>
+      <link>https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html</link>
+      <description>The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQbqt77OhwCGxuGimqJlbPN53vt-v2XsTxhqGXnD-Q8VLt0t56h8IKxSKkxucGI9prjoeYzuQR_8t_Hq4JPpihiyiHw9EYHum6yFeMTxHwKAAT44DcgY_CmY9vz-vlBxgzX1PInzRSIKEivj0yyTtczOT_kR3KenR1cFrxGuj6aC0bjGF8vSXSJ9UO2LE/s1700-nu-rw-lo-l85-e365/nsa-2.jpg" alt="NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27.&lt;/p&gt;
+&lt;p&gt;Deprecation means the agency now advises moving off the two curves. Nothing already signed is invalidated: verifying existing signatures and recomputing keys for information that is already protected stays permitted after the cutoff as what the schedule calls legacy use.&lt;/p&gt;
+&lt;p&gt;The dates set what the agency approves under its guidelines, not a blanket legal deadline. In practice, whether they bind a given system depends on the laws, contracts, and compliance frameworks that incorporate the agency's guidance.&lt;/p&gt;
+
+&lt;p&gt;The revised &lt;a href="https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"&gt;transition schedule&lt;/a&gt;, announced yesterday, applies to every elliptic curve smaller than 384 bits. Its statuses and dates supersede the agency's earlier transition guidance.&lt;/p&gt;
+&lt;table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;"&gt;
+&lt;tbody&gt;
+&lt;tr style="background-color: #f2f2f2;"&gt;
+&lt;th scope="col" style="border: 1px solid #ccc; padding: 10px; text-align: left;"&gt;
+        Effective date
+      &lt;/th&gt;
+&lt;th scope="col" style="border: 1px solid #ccc; padding: 10px; text-align: left;"&gt;
+        Status under the schedule
+      &lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid #ccc; padding: 10px;"&gt;
+        Now
+      &lt;/td&gt;
+&lt;td style="border: 1px solid #ccc; padding: 10px;"&gt;
+        Curves under 384 bits, including P-256 and Ed25519, are deprecated. Finite-field Diffie-Hellman and MQV with FIPS 186-type parameters are disallowed.
+      &lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid #ccc; padding: 10px;"&gt;
+        After December 31, 2027
+      &lt;/td&gt;
+&lt;td style="border: 1px solid #ccc; padding: 10px;"&gt;
+        The smaller curves are disallowed for new signatures and new key establishment. Verifying signatures and recomputing keys for protected information continues as legacy use.
+      &lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid #ccc; padding: 10px;"&gt;
+        After December 31, 2028
+      &lt;/td&gt;
+&lt;td style="border: 1px solid #ccc; padding: 10px;"&gt;
+        RSA and curves P-384 and larger are deprecated.
+      &lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="border: 1px solid #ccc; padding: 10px;"&gt;
+        After December 31, 2032
+      &lt;/td&gt;
+&lt;td style="border: 1px solid #ccc; padding: 10px;"&gt;
+        Planned general disallowance of quantum-vulnerable public-key algorithms.
+      &lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Larger keys have more time. Under the &lt;a href="https://csrc.nist.gov/projects/crypto-transitions/timelines"&gt;use-specific timetable&lt;/a&gt;, P-384, P-521, Ed448 and RSA at 2048 bits or more stay acceptable through 2028, become deprecated in 2029, and are disallowed for new signatures and key establishment from 2033.&lt;/p&gt;
+&lt;p&gt;The schedule arrived with a joint statement from five agencies: the NSA, CISA, NIST, the Office of the Director of National Intelligence and the Office of the National Cyber Director. It sorts the cryptography at risk into four groups.&lt;/p&gt;
+&lt;p&gt;Three need work now: the Digital Signature Algorithm (DSA), deprecated Diffie-Hellman groups such as IKE groups 22, 23 and 24, and elliptic-curve pairing-based cryptography. The &lt;a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/"&gt;joint statement&lt;/a&gt; says these should be "mitigated immediately," by moving to approved cryptography, adding compensating controls or adding protective layers. DSA signing is already disallowed under the schedule.&lt;/p&gt;
+&lt;p&gt;The fourth group, prime-field elliptic-curve cryptography other than P-384 and P-521, gets the accelerated transition. The statement's examples are P-256 key exchange, P-256 signatures and Ed25519.&lt;/p&gt;
+&lt;p&gt;The agencies say the U.S. government has determined that mathematical discoveries by U.S. AI labs, which the statement calls frontier SI labs, pose a risk to some traditional public-key cryptography. Neither December statement names the labs or the findings, and neither documents an attack on a deployed system.&lt;/p&gt;
+&lt;p&gt;An &lt;a href="https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html"&gt;earlier warning&lt;/a&gt; on December 2 named no algorithms. In it, three of the same agencies assessed that recent AI advances "do not present an immediate and widespread threat" to the cryptography in use. The new statement says the government's assessment has not changed, and that the call to migrate should be treated with more urgency and priority.&lt;/p&gt;
+&lt;p&gt;NIST's announcement gives two reasons for moving the dates: continued progress toward a cryptanalytically relevant quantum computer, and the disclosed advances. The standards body says it reviewed that research and remains confident in its post-quantum cryptography (PQC) standards, the replacement algorithms designed to withstand quantum computers. Its October &lt;a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"&gt;transition report&lt;/a&gt; had planned to deprecate quantum-vulnerable public-key algorithms, these curves among them, only after 2030 and to disallow them after 2035.&lt;/p&gt;
+&lt;h3&gt;What to Do Now&lt;/h3&gt;
+&lt;p&gt;The statement sets the order of work.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Mitigate the three immediate groups first, by moving to approved algorithms or adding compensating controls and protective layers while replacements are deployed.&lt;/li&gt;
+&lt;li&gt;Separate the systems that create new signatures or establish new keys with P-256, Ed25519 or other small curves, which face the 2027 cutoff, from the systems that only verify existing signatures, which do not.&lt;/li&gt;
+&lt;li&gt;Match replacements to the task: ML-KEM for key establishment, ML-DSA or SLH-DSA for signatures. National security systems have separate direction to CNSA 2.0, with CNSA 1.0 until that is feasible.&lt;/li&gt;
+&lt;li&gt;Prioritize high-value assets, data that must stay confidential for years, keys that anchor trust and authentication, internet-facing systems, and deployments that take longest to change.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;Browser deadlines land sooner. Google plans to stop trusting certificate authority keys that use ECDSA P-256 in Chrome from March 15, 2027, under its &lt;a href="https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html"&gt;distrust plan&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Britain's National Cyber Security Centre is keeping its own dates. Yesterday's U.S. update "does not change the calculus on PQC migration," its chief executive, Richard Horne, said in an &lt;a href="https://www.ncsc.gov.uk/news/statement-on-algorithms-requiring-post-quantum-cryptography-migration"&gt;NCSC statement&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The UK guidance gives organizations with high-value data, critical systems or complex dependencies until January 1, 2031 to complete the highest-priority actions. The two sets of dates measure different things: the UK milestone is a completion deadline for priority work, and the U.S. dates set an approval status for each algorithm, use by use.&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html</guid>
+      <category>cyber</category>
+      <pubDate>Thu, 31 Dec 2026 07:47:50 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQbqt77OhwCGxuGimqJlbPN53vt-v2XsTxhqGXnD-Q8VLt0t56h8IKxSKkxucGI9prjoeYzuQR_8t_Hq4JPpihiyiHw9EYHum6yFeMTxHwKAAT44DcgY_CmY9vz-vlBxgzX1PInzRSIKEivj0yyTtczOT_kR3KenR1cFrxGuj6aC0bjGF8vSXSJ9UO2LE/s1700-nu-rw-lo-l85-e365/nsa-2.jpg" /><rssgen:body state="cached" fetched="2026-12-31T03:03:13+00:00" source="dac5cb30f152d2684cb39dbc4b7e1213" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
