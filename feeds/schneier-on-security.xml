@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 06:43:56 +0000</lastBuildDate>
-    <pubDate>Thu, 31 Dec 2026 06:43:56 +0000</pubDate>
+    <lastBuildDate>Thu, 31 Dec 2026 08:59:00 +0000</lastBuildDate>
+    <pubDate>Thu, 31 Dec 2026 08:59:00 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>Hacking the Law</title>
@@ -154,21 +154,24 @@
       <title>Backdoor in Debian Linux</title>
       <link>https://www.schneier.com/blog/archives/2026/12/backdoor-in-debian-linux.html</link>
       <description>Google just discovered a backdoor in Debian Linux: During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53. This backdoor allows an attacker to run a 4KB payload matching a specific sha256 hash as root.</description>
-      <content:encoded>&lt;p&gt;Google just discovered a &lt;a href="https://www.openwall.com/lists/oss-security/2026/12/24/12"&gt;backdoor&lt;/a&gt; in Debian Linux:&lt;/p&gt;
+      <content:encoded>
+&lt;div&gt;
+&lt;p&gt;Google just discovered a &lt;a href="https://www.openwall.com/lists/oss-security/2026/12/24/12"&gt;backdoor&lt;/a&gt; in Debian Linux:&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53. This backdoor allows an attacker to run a 4KB payload matching a specific sha256 hash as root. The specific payload is unknown, but presumably is a stager that runs additional code.&lt;/p&gt;
 &lt;p&gt;This backdoor was added in&lt;br/&gt;
 &lt;a href="https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb"&gt;https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb&lt;/a&gt;&lt;br/&gt;
 to fix &lt;a href="https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956"&gt;https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956&lt;/a&gt;, a bug&lt;br/&gt;
 reported by the author of the commit. The bug fix adds support for checking the hashes of anacron files, but hides a backdoor in the new code.&lt;/p&gt;&lt;/blockquote&gt;
 &lt;p&gt;That’s one year between when the backdoor was inserted and when it was discovered. One of my hopes for automatic AI vulnerability finding is that it will become a lot harder to slip backdoors into software.&lt;/p&gt;
-&lt;p&gt;Slashdot &lt;a href="https://it.slashdot.org/story/26/12/27/0626242/debian-anacron-backdoor-discovered-in-recent-security-audit"&gt;thread&lt;/a&gt;.&lt;/p&gt;</content:encoded>
+&lt;p&gt;Slashdot &lt;a href="https://it.slashdot.org/story/26/12/27/0626242/debian-anacron-backdoor-discovered-in-recent-security-audit"&gt;thread&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
       <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/backdoor-in-debian-linux.html</guid>
       <category>cyber</category>
       <category>Uncategorized</category>
       <category>backdoors</category>
       <category>Linux</category>
       <pubDate>Mon, 28 Dec 2026 12:03:41 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-30T08:13:15+00:00" source="e3fdcc7fccaf3db92429a549e3c53bf7" /></item>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-31T09:12:01+00:00" source="e3fdcc7fccaf3db92429a549e3c53bf7" /></item>
     <item>
       <title>On the AI Cryptography “Crisis”</title>
       <link>https://www.schneier.com/blog/archives/2026/12/on-the-ai-cryptography-crisis.html</link>
