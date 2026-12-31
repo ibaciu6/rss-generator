@@ -967,6 +967,33 @@ class TestOptionsMenu:
         assert "applyMode(storedMode())" in lr.HTML_PAGE
         assert "=== 'all' ? 'all' : 'unread'" in lr.HTML_PAGE
 
+    def test_updated_feeds_only_by_default_with_top_toggle(self):
+        page = lr.HTML_PAGE
+        # All/Updated toggle at the top of the sidebar, Updated pressed.
+        assert 'id="feed-filter"' in page
+        assert 'data-updated="all"' in page
+        assert 'data-updated="updated" class="on" aria-pressed="true"' in page
+        assert page.index('id="feed-filter"') < page.index('id="feed-tree"')
+        # Default on, sticky/global, synced with the Options checkbox.
+        assert "unreadOnly: true" in page
+        assert "localreader.updatedOnly" in page
+        assert "applyUpdatedOnly(storedUpdatedOnly())" in page
+        assert "!== '0'" in page  # absent key defaults to Updated
+        assert 'id="unread-only" checked' in page
+
+    def test_no_bottom_options_button_rail_gear_remains(self):
+        page = lr.HTML_PAGE
+        assert 'id="open-settings"' not in page
+        assert "sidebar-foot" not in page
+        assert 'data-rail="settings"' in page  # sidebar rail gear
+        assert 'data-rail="settings"><span class="bn-icon"' in page  # mobile nav
+
+    def test_options_dialog_closes_on_outside_click(self):
+        page = lr.HTML_PAGE
+        assert "getElementById('settings-dialog').addEventListener('click'" in page
+        assert "e.target !== dlg" in page
+        assert "getBoundingClientRect" in page
+
 
 class TestPhase3Polish:
     """Phase 3: full keyboard set, help overlay, mobile nav/drawer/swipe,
