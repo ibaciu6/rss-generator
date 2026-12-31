@@ -1,3 +1,15 @@
+# [2026-12-31] - start-up full-text retry
+
+- **start-up flipped from `body: excerpt` to `body: article`.** Its
+  article pages 403'd the CI address on 2026-12-17, so the feed
+  published only the site excerpt (all 20 items excerpt-only). This
+  retests CI egress on the next publish: if the bot wall has lifted,
+  items enrich to full text and `kept_excerpt` in `feed-stats.json`
+  falls to 0; if it has not, enrichment keeps the cleaned excerpt
+  (no worse output) and the remaining options are a proxy
+  (`RSS_GENERATOR_PROXY_URL`), an allowlist request, or flipping
+  back. GUIDs unchanged.
+
 # [2026-12-30] - Password gate re-enabled
 
 - **Password gate back on index and reader.** Restored the client-side
