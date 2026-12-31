@@ -314,7 +314,7 @@ class TestConfigBodyMode:
             "nwradu", "edupedu",
         }
         excerpt = {s.name for s in cfg.sites if s.resolved_body == "excerpt"}
-        assert excerpt == {"start-up"}
+        assert excerpt == set()  # start-up flipped to article 2026-12-31
 
 
 class TestAuthorParsing:

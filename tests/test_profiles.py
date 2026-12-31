@@ -74,7 +74,7 @@ SNAPSHOT = {
     'showrss': ('torrents', 'series', 'Torrents', 'torrents', 'Torrents', 'streaming', 'article', ('air-date', 'poster', 'synopsis', 'play', 'trailer', 'magnet', 'imdb', 'tmdb', 'epguides'), True, True, True),
     'showrss-personal': ('torrents', 'series', 'Torrents', 'torrents', 'Torrents', 'streaming', 'article', ('air-date', 'poster', 'synopsis', 'play', 'trailer', 'magnet', 'imdb', 'tmdb', 'epguides'), True, True, True),
     'snoop': ('news', 'article', 'News', 'news', 'News', 'article', 'syndicated', (), False, False, False),
-    'start-up': ('economy', 'article', 'Economy', 'economy', 'Economy', 'article', 'excerpt', (), False, False, False),
+    'start-up': ('economy', 'article', 'Economy', 'economy', 'Economy', 'article', 'article', (), False, False, False),
     'the-register-security': ('cyber', 'article', 'Cyber', 'cyber', 'Cyber Security', 'article', 'syndicated', (), False, False, False),
     'thehackernews': ('cyber', 'article', 'Cyber', 'cyber', 'Cyber Security', 'article', 'article', (), False, False, False),
     'torrentfreak': ('tech', 'article', 'Tech', 'tech', 'Tech', 'article', 'syndicated', (), False, False, False),

@@ -122,17 +122,20 @@ Conclusions:
 
 ## 4. start-up.ro egress (decision needed; code ready)
 
-`start-up` is `body: excerpt`: its article pages 403 the CI egress
-address, so the feed publishes the site excerpt (cleaned by its
-declared `ad_selectors`/`removals` since Phase D). Three ways out,
-in order of preference:
+`start-up` was `body: excerpt`: its article pages 403'd the CI
+egress address (measured 2026-12-17), so the feed published the
+site excerpt (cleaned by its declared `ad_selectors`/`removals`
+since Phase D). On 2026-12-31 it was flipped to `body: article` to
+retest CI egress on a real publish. If `kept_excerpt` in
+`feed-stats.json` falls to 0, the wall has lifted and this section
+is done; if it stays above 0, enrichment is keeping the cleaned
+excerpt and the ways out below apply, in order of preference:
 
 1. **Allowlist (best, free).** Ask start-up.ro to allowlist the
    pipeline's user agent / GitHub Actions egress, or check whether
-   they offer a full-text feed endpoint. If article pages start
-   answering CI, flip `body: excerpt` to `body: article` in
-   `config/sites.yaml` in one commit and watch `feed-stats.json`
-   (`kept_excerpt` should fall to 0).
+   they offer a full-text feed endpoint. (`body: article` is already
+   set since 2026-12-31; with an allowlist the next publish should
+   show `kept_excerpt` falling to 0.)
 2. **Proxy.** Set the repository secret `RSS_GENERATOR_PROXY_URL`
    (Settings → Secrets and variables → Actions) to an HTTP(S) proxy
    URL you control, e.g. `http://user:pass@host:port`. Since Phase D

@@ -2187,8 +2187,16 @@ These are the things that will silently corrupt output if you get them wrong.
     `doublepulsar` and `ghacks` are `body: syndicated` — their source feeds
     already carry full text, so the fetch is skipped because it is
     unnecessary, not because it is refused, and a proxy does not re-enable
-    it. `start-up` alone is `body: excerpt` (the legacy `excerpt_only: true`
+    it. `start-up` alone was `body: excerpt` (the legacy `excerpt_only: true`
     spelling still loads as that), bypassed by a proxy as before.
+
+    Update (2026-12-31): `start-up` flipped to `body: article` to retest
+    CI egress on a real publish after its feed was found excerpt-only
+    end to end. Unproven until a publish shows `kept_excerpt` at 0 in
+    `feed-stats.json`; if it stays above 0 the wall is still up,
+    enrichment keeps the cleaned excerpt, and the options in
+    `docs/operations.md` §4 (allowlist, proxy, flip back) apply. No site
+    is `body: excerpt` while this test runs.
 
 37. **An item carries one description, never two.** `process_feed` visits
     `description` and `content:encoded` in one loop, and its "item has neither"
