@@ -8,81 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 11:08:23 +0000</lastBuildDate>
-    <pubDate>Thu, 31 Dec 2026 11:08:23 +0000</pubDate>
+    <lastBuildDate>Thu, 31 Dec 2026 18:54:21 +0000</lastBuildDate>
+    <pubDate>Thu, 31 Dec 2026 18:54:21 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Proton Translate Is a Free, Private Translator for Text, Images and Documents in 75 Languages</title>
-      <link>https://www.ghacks.net/2026/12/24/proton-translate-private-translator-75-languages/</link>
-      <description>Proton Translate is a new free translation service from Proton that handles text, images and documents in 75 languages, and it works in the browser without a Proton account. Proton launched it on December 21 and says it keeps no logs of what users translate.</description>
-      <content:encoded>&lt;p&gt;Proton Translate is a new free translation service from Proton that handles text, images and documents in 75 languages, and it works in the browser without a Proton account. Proton launched it on December 21 and says it keeps no logs of what users translate.&lt;/p&gt;&lt;p&gt;It runs on Lumo, the &lt;a href="https://www.ghacks.net/2025/07/23/proton-launches-a-privacy-friendly-ai-called-lumo/" rel="noopener noreferrer" target="_blank"&gt;privacy-focused AI assistant Proton launched&lt;/a&gt; in 2025. Proton pitches it against Google Translate, which &lt;a href="https://www.ghacks.net/2026/02/27/google-translate-gets-gemini-powered-tone-and-context-upgrades/" rel="noopener noreferrer" target="_blank"&gt;gained Gemini-powered tone and context options&lt;/a&gt; in February.&lt;/p&gt;&lt;h2&gt;What Proton Translate Does and What It Costs&lt;/h2&gt;&lt;p&gt;Proton Translate is free on the web, and the amount of text per translation depends on the account, according to &lt;a href="https://proton.me/blog/proton-translate" rel="external nofollow noopener noreferrer" target="_blank"&gt;Proton's announcement&lt;/a&gt;:&lt;/p&gt;&lt;ul&gt;
-&lt;li&gt;Without an account: up to 2,000 characters at a time.&lt;/li&gt;
-&lt;li&gt;With a free Proton account: up to 5,000 characters.&lt;/li&gt;
-&lt;li&gt;With any paid Proton plan: up to 10,000 characters.&lt;/li&gt;
-&lt;/ul&gt;&lt;p&gt;Users can upload a photo, PDF, Word document or PowerPoint presentation and see the translation next to the original, in its layout. Dictation lets users speak in their own language and have it transcribed and translated.&lt;/p&gt;&lt;p&gt;The Style panel switches between natural and literal translations, sets formality and gender preferences, and has a Context box for details about the situation. In our test without an account, the panel listed Careful mode, which takes longer but makes fewer mistakes, as included with paid plans. Proton's announcement does not mention that limit.&lt;/p&gt;&lt;figure aria-describedby="caption-attachment-9900405" id="attachment_9900405" style="width: 1200px;"&gt;&lt;img alt="Proton Translate translating an English message into German with the Style panel open" decoding="async" sizes="(max-width: 1200px) 100vw, 1200px" src="https://www.ghacks.net/wp-content/uploads/2026/12/proton-translate-style-settings.webp" srcset="https://www.ghacks.net/wp-content/uploads/2026/12/proton-translate-style-settings.webp 1200w, https://www.ghacks.net/wp-content/uploads/2026/12/proton-translate-style-settings-768x472.webp 768w, https://www.ghacks.net/wp-content/uploads/2026/12/proton-translate-style-settings-480x295.webp 480w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption id="caption-attachment-9900405"&gt;Proton Translate's Style panel sets natural or literal translations, formality, Careful mode and gender preferences. Screenshot: Proton Translate&lt;/figcaption&gt;&lt;/figure&gt;&lt;h2&gt;How Proton Translate Keeps Translations Private&lt;/h2&gt;&lt;p&gt;Proton Translate encrypts text in the browser before it leaves the device, and Lumo sends back an encrypted translation that the browser decrypts, Proton says. Documents, images and text stay in memory while the page is open and are not written to disk.&lt;/p&gt;&lt;p&gt;Proton says the service keeps no server-side logs, does not use translations to train AI models, and runs on Lumo's servers in Switzerland and Europe. In a blind test Proton ran itself, across 13 language pairs and 187 comparisons, people preferred Proton Translate over Google Translate more than twice as often.&lt;/p&gt;&lt;h2&gt;Proton Translate API and Mobile Apps&lt;/h2&gt;&lt;p&gt;Proton Translate also comes as an API for developers, compatible with the Google Translate and DeepL APIs so apps can switch more easily. It costs five Lumo API credits per million characters, and Proton says $5 in credits covers 1 million characters.&lt;/p&gt;&lt;p&gt;The service is web-only for now. It is Proton's second tool aimed at Google users in a month, after &lt;a href="https://www.ghacks.net/2026/11/23/proton-drive-can-now-move-your-files-out-of-google-drive-automatically/" rel="noopener noreferrer" target="_blank"&gt;Proton Drive started moving files out of Google Drive&lt;/a&gt; in November.&lt;/p&gt;&lt;p&gt;Proton says it may build mobile apps for Proton Translate if there is enough interest. Would you use it instead of Google Translate or DeepL for private documents like contracts or medical letters?&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.ghacks.net/2026/12/24/proton-translate-private-translator-75-languages/</guid>
-      <category>tech</category>
-      <category>AI</category>
-      <pubDate>Thu, 24 Dec 2026 13:23:36 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/proton-translate-style-settings.webp" /><dc:creator>Arthur Kay</dc:creator></item>
-    <item>
-      <title>Aurora Silicon Beta Puts Linux on Apple's M1 to M6 Macs and the MacBook Neo</title>
-      <link>https://www.ghacks.net/2026/12/24/aurora-silicon-linux-apple-silicon-macs-beta/</link>
-      <description>Aurora Silicon, a new open source project, has released an open beta that installs Linux next to macOS on most Macs with M1 to M6 chips and on the MacBook Neo. The beta came out on December 22 and needs macOS 27.2 or later. The project builds on Asahi Linux and covers Apple's newest machines.</description>
-      <content:encoded>&lt;p&gt;Aurora Silicon, a new open source project, has released an open beta that installs Linux next to macOS on most Macs with M1 to M6 chips and on the MacBook Neo. The beta came out on December 22 and needs macOS 27.2 or later.&lt;/p&gt;&lt;p&gt;The project builds on Asahi Linux and covers Apple's newest machines. That includes the &lt;a href="https://www.ghacks.net/2026/03/05/apple-introduces-macbook-neo-599-macbook-with-a18-pro-chip-and-16-hour-battery-life/" rel="noopener noreferrer" target="_blank"&gt;$599 MacBook Neo with the A18 Pro chip&lt;/a&gt;. It also covers M6 models such as the &lt;a href="https://www.ghacks.net/2026/08/26/apple-announces-m6-mac-mini-and-m5-ultra-mac-studio-aimed-at-local-ai-workloads-and-mac-clustering/" rel="noopener noreferrer" target="_blank"&gt;M6 Mac mini Apple announced in August&lt;/a&gt;.&lt;/p&gt;&lt;h2&gt;What Works in the Aurora Silicon Beta&lt;/h2&gt;&lt;p&gt;Most hardware works on supported Macs, according to &lt;a href="https://aurorasilicon.org/blog/aurora-beta/" rel="external nofollow noopener noreferrer" target="_blank"&gt;Aurora's beta announcement&lt;/a&gt;, including:&lt;/p&gt;&lt;ul&gt;
-&lt;li&gt;Graphics: Aurora's own Vulkan 1.4 and OpenGL 4.6 drivers, with hardware ray tracing and mesh shading on most Macs with M3 or newer.&lt;/li&gt;
-&lt;li&gt;Displays: ProMotion and HDR on MacBook Pro screens, and external monitors over USB-C, Thunderbolt and HDMI.&lt;/li&gt;
-&lt;li&gt;Video: hardware decoding of H.264, HEVC, VP9 and AV1 where the chip has it, plus hardware encoding and ProRes.&lt;/li&gt;
-&lt;li&gt;Security and ports: Touch ID and the Secure Enclave next to macOS, the Neural Engine, Thunderbolt and USB4.&lt;/li&gt;
-&lt;li&gt;Sleep: deep sleep on most Macs. A MacBook Neo uses about 0.05 W with the lid closed.&lt;/li&gt;
-&lt;/ul&gt;&lt;p&gt;Steam and Windows games run through Valve's Proton without a virtual machine, the same compatibility layer that a &lt;a href="https://www.ghacks.net/2025/06/18/steam-beta-enables-proton-on-linux-by-default/" rel="noopener noreferrer" target="_blank"&gt;Steam beta turned on by default for Linux&lt;/a&gt; in 2025. Aurora's developers show Portal 2 and Minecraft running on a MacBook Neo. The installer offers Omarchy, the flagship, plus Fedora, Arch Linux ARM, Debian, NixOS and an Ubuntu-based edition, all on one shared kernel.&lt;/p&gt;&lt;h2&gt;Which Macs Aurora Silicon Supports and How to Install It&lt;/h2&gt;&lt;p&gt;Support depends on the model, and Aurora's hardware validation board lists each Mac's status. The MacBook Neo shows 31 features working and 3 partial, while the M6 iMac is marked experimental and untested, with no boot result recorded yet.&lt;/p&gt;&lt;p&gt;The team can only fully support the Macs its developers have and the ones its community helps test, the announcement says.&lt;/p&gt;&lt;figure aria-describedby="caption-attachment-9900408" id="attachment_9900408" style="width: 1200px;"&gt;&lt;img alt="Aurora Silicon's hardware validation board for the MacBook Neo with 31 working and 3 partial features" decoding="async" sizes="(max-width: 1200px) 100vw, 1200px" src="https://www.ghacks.net/wp-content/uploads/2026/12/aurora-silicon-macbook-neo-hardware-board.webp" srcset="https://www.ghacks.net/wp-content/uploads/2026/12/aurora-silicon-macbook-neo-hardware-board.webp 1200w, https://www.ghacks.net/wp-content/uploads/2026/12/aurora-silicon-macbook-neo-hardware-board-768x489.webp 768w, https://www.ghacks.net/wp-content/uploads/2026/12/aurora-silicon-macbook-neo-hardware-board-480x306.webp 480w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption id="caption-attachment-9900408"&gt;Aurora's hardware validation board lists 31 features working and 3 partial on the MacBook Neo. Screenshot: Aurora Silicon&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;To install the beta on a Mac:&lt;/p&gt;&lt;ol&gt;
-&lt;li&gt;Check your model on the hardware validation board.&lt;/li&gt;
-&lt;li&gt;Back up the Mac and update it to macOS 27.2 or later.&lt;/li&gt;
-&lt;li&gt;Download the installer from the Aurora Silicon website and open it in macOS.&lt;/li&gt;
-&lt;/ol&gt;&lt;p&gt;Asahi Linux users do not need to reinstall: one command moves them to Aurora. Aurora warns that the beta has bugs and that users should save their work often, especially before closing the lid.&lt;/p&gt;&lt;h2&gt;How Aurora Silicon Uses AI, Unlike Asahi Linux&lt;/h2&gt;&lt;p&gt;Aurora Silicon relies heavily on AI agents, which its developers steer, review and test. Contributors who use AI must name the model in their pull request, and they remain responsible for everything it produces, the project's policies say.&lt;/p&gt;&lt;p&gt;Because of that, the policies ban contributors from sending bug reports, fixes or findings back to Asahi Linux. Aurora says its approach to AI and decompilation differs from Asahi's, and the rule protects Asahi's work from it. The project is also writing drivers to boot Windows directly on Macs.&lt;/p&gt;&lt;p&gt;Aurora plans new builds during the beta and a detailed post on M1 to M6 support in the coming weeks. Would you install Linux next to macOS on your Mac, and which distribution would you pick?&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.ghacks.net/2026/12/24/aurora-silicon-linux-apple-silicon-macs-beta/</guid>
-      <category>tech</category>
-      <category>Linux</category>
-      <pubDate>Thu, 24 Dec 2026 13:27:41 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/aurora-silicon-macbook-neo-hardware-board.webp" /><dc:creator>Arthur Kay</dc:creator></item>
-    <item>
-      <title>Fortnite Refunds Worth $48 Million Go Out to 669,977 US Players in the FTC's Third Round</title>
-      <link>https://www.ghacks.net/2026/12/25/fortnite-refunds-ftc-48-million-third-round/</link>
-      <description>Fortnite refunds worth more than $48 million are going out to 669,977 players in the US, in the third round of payments from the Federal Trade Commission's 2022 settlement with Epic Games. The payments go to players who filed a valid claim by July 9, 2025.</description>
-      <content:encoded>&lt;p&gt;Fortnite refunds worth more than $48 million are going out to 669,977 players in the US, in the third round of payments from the Federal Trade Commission's 2022 settlement with Epic Games. The payments go to players who filed a valid claim by July 9, 2025.&lt;/p&gt;&lt;p&gt;The FTC says Epic charged players for unwanted purchases, let children make charges without their parents' permission, and locked some players out of their accounts after they disputed charges. Epic has kept changing how it sells to players since then, and this month it &lt;a href="https://www.ghacks.net/2026/11/05/epic-games-raises-fortnite-crew-to-up-to-1600-v-bucks-a-month-from-december-5-and-ends-monthly-skins/" rel="noopener noreferrer" target="_blank"&gt;raised Fortnite Crew to up to 1,600 V-Bucks a month&lt;/a&gt;.&lt;/p&gt;&lt;h2&gt;Who Gets the New Fortnite Refunds&lt;/h2&gt;&lt;p&gt;The new Fortnite refunds go to US players whose claims were filed by July 9, 2025, and approved, according to &lt;a href="https://www.ftc.gov/enforcement/refunds/fortnite-refunds" rel="external nofollow noopener noreferrer" target="_blank"&gt;the FTC's Fortnite refunds page&lt;/a&gt;. Players could claim if any of these applied to them:&lt;/p&gt;&lt;ul&gt;
-&lt;li&gt;They were charged in-game currency for items they did not want between January 2017 and September 2022.&lt;/li&gt;
-&lt;li&gt;Their child made charges to their credit card without their knowledge between January 2017 and November 2018.&lt;/li&gt;
-&lt;li&gt;Their account was locked between January 2017 and September 2022 after they complained to their credit card company about wrongful charges.&lt;/li&gt;
-&lt;/ul&gt;&lt;p&gt;The FTC is not accepting new claims, and the claims process was limited to players in the US. Players who filed a claim do not lose any Fortnite items, the FTC says.&lt;/p&gt;&lt;h2&gt;How Much Epic Has Paid Back So Far&lt;/h2&gt;&lt;p&gt;With this round, the FTC has paid back more than $231 million of the $245 million Epic agreed to refund. The earlier rounds in December 2024 and June 2025 came to more than $183 million, and players in Reddit threads report payments from about $10 to more than $200, PC Gamer reports.&lt;/p&gt;&lt;p&gt;Epic also paid a separate $275 million penalty under the children's privacy law COPPA, the same law behind the &lt;a href="https://www.ghacks.net/2026/08/25/tiktok-and-bytedance-agree-to-400-million-childrens-privacy-settlement/" rel="noopener noreferrer" target="_blank"&gt;$400 million TikTok and ByteDance settlement&lt;/a&gt; in August. In Europe, the proposed &lt;a href="https://www.ghacks.net/2026/11/11/eu-proposes-digital-fairness-act-to-ban-dark-patterns-and-let-users-turn-off-streaks-and-autoplay/" rel="noopener noreferrer" target="_blank"&gt;Digital Fairness Act would ban dark patterns&lt;/a&gt; like the ones the FTC described.&lt;/p&gt;&lt;figure aria-describedby="caption-attachment-9900418" id="attachment_9900418" style="width: 1200px;"&gt;&lt;img alt="FTC Fortnite refunds page announcing 669,977 payments totaling more than $48 million in December 2026" decoding="async" sizes="(max-width: 1200px) 100vw, 1200px" src="https://www.ghacks.net/wp-content/uploads/2026/12/fortnite-refunds-ftc-page-december-2026.webp" srcset="https://www.ghacks.net/wp-content/uploads/2026/12/fortnite-refunds-ftc-page-december-2026.webp 1200w, https://www.ghacks.net/wp-content/uploads/2026/12/fortnite-refunds-ftc-page-december-2026-768x442.webp 768w, https://www.ghacks.net/wp-content/uploads/2026/12/fortnite-refunds-ftc-page-december-2026-480x276.webp 480w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption id="caption-attachment-9900418"&gt;Fortnite refunds worth more than $48 million are going out to 669,977 US players in the third round. Screenshot: FTC&lt;/figcaption&gt;&lt;/figure&gt;&lt;h2&gt;How to Check a Fortnite Refund Payment&lt;/h2&gt;&lt;p&gt;A real Fortnite refund arrives as the payment type the player chose when filing the claim, a check or a PayPal payment, the FTC says. To collect it:&lt;/p&gt;&lt;ol&gt;
-&lt;li&gt;Cash a check within 90 days.&lt;/li&gt;
-&lt;li&gt;Accept a PayPal payment within 30 days.&lt;/li&gt;
-&lt;li&gt;For questions, call the refund administrator at 1-833-915-0880.&lt;/li&gt;
-&lt;/ol&gt;&lt;p&gt;The FTC never asks for money to file a claim or receive a refund, and it never demands payment, makes threats or promises a prize. Anyone who asks for a fee in exchange for a Fortnite refund is running a scam.&lt;/p&gt;&lt;p&gt;The FTC has not said whether another round will follow for the remaining money. Did you get a Fortnite refund this week, and how much was it?&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.ghacks.net/2026/12/25/fortnite-refunds-ftc-48-million-third-round/</guid>
-      <category>tech</category>
-      <category>Gaming</category>
-      <pubDate>Fri, 25 Dec 2026 12:31:01 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/fortnite-refunds-ftc-page-december-2026.webp" /><dc:creator>Arthur Kay</dc:creator></item>
-    <item>
-      <title>Meta Glasses Banned From Sale in the Netherlands as Amsterdam Court Rules They Break Privacy Law</title>
-      <link>https://www.ghacks.net/2026/12/25/meta-glasses-banned-netherlands-amsterdam-court/</link>
-      <description>Meta glasses can no longer be sold in the Netherlands after an Amsterdam court ruled on December 24 that they break privacy and data protection law. The court also barred Meta from using recordings of people who live in the Netherlands to train AI models.</description>
-      <content:encoded>&lt;p&gt;Meta glasses can no longer be sold in the Netherlands after an Amsterdam court ruled on December 24 that they break privacy and data protection law. The court also barred Meta from using recordings of people who live in the Netherlands to train AI models.&lt;/p&gt;&lt;p&gt;The ruling is the strongest step yet against camera glasses, after &lt;a href="https://www.ghacks.net/2026/11/30/schools-courts-and-pools-around-the-world-are-banning-metas-smart-glasses/" rel="noopener noreferrer" target="_blank"&gt;schools, courts and pools banned Meta glasses&lt;/a&gt; on their premises. Meta's glasses can film, take photos and answer questions through Meta AI.&lt;/p&gt;&lt;h2&gt;Why the Amsterdam Court Banned Meta Glasses&lt;/h2&gt;&lt;p&gt;The court found that Meta glasses make large-scale, unlawful recording of other people likely, according to &lt;a href="https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden" rel="external nofollow noopener noreferrer" target="_blank"&gt;the Amsterdam court's summary of the ruling&lt;/a&gt;. Their discreet design and a recording LED that does not work well enough make it easier to film people without them noticing.&lt;/p&gt;&lt;figure aria-describedby="caption-attachment-9900421" id="attachment_9900421" style="width: 1200px;"&gt;&lt;img alt="Rechtspraak.nl page of the Amsterdam court announcing that sales of Meta glasses in the Netherlands are banned" decoding="async" sizes="(max-width: 1200px) 100vw, 1200px" src="https://www.ghacks.net/wp-content/uploads/2026/12/meta-glasses-netherlands-court-ruling.webp" srcset="https://www.ghacks.net/wp-content/uploads/2026/12/meta-glasses-netherlands-court-ruling.webp 1200w, https://www.ghacks.net/wp-content/uploads/2026/12/meta-glasses-netherlands-court-ruling-768x352.webp 768w, https://www.ghacks.net/wp-content/uploads/2026/12/meta-glasses-netherlands-court-ruling-480x220.webp 480w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption id="caption-attachment-9900421"&gt;The Amsterdam court announced the Meta glasses sales ban in the Netherlands on December 24. Screenshot: Rechtbank Amsterdam&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;The judge pointed to media reports about hundreds of women who were secretly filmed with camera glasses, with the videos shared in a Telegram group with more than 30,000 members. The court also said that because the glasses look like normal glasses, people can no longer be themselves in public: anyone's glasses might be recording.&lt;/p&gt;&lt;p&gt;The court ruled that Meta breaks the GDPR in how it processes recordings that users upload to Instagram or Facebook, including for training an AI model, and in how the AI assistant processes data. Meta did not explain its legal basis, and the court found it unlikely that the people filmed always consent.&lt;/p&gt;&lt;h2&gt;What the Ban on Meta Glasses Means in Practice&lt;/h2&gt;&lt;p&gt;Meta must stop offering the glasses in the Netherlands immediately. If it does not comply, it owes €100,000 a day from Monday, January 18, 2027, up to a maximum of €10 million.&lt;/p&gt;&lt;p&gt;The cases were brought by the foundations Offlimits and Firewall and by the Dutch consumer group Consumentenbond. The claims against eyewear maker Luxottica were rejected because Offlimits and Firewall did not back them up well enough.&lt;/p&gt;&lt;p&gt;This is a preliminary ruling in summary proceedings, so the parties can still take the case to a full trial. The court's summary does not say whether glasses that were already sold stop working.&lt;/p&gt;&lt;h2&gt;How Meta Responded to the Ruling&lt;/h2&gt;&lt;p&gt;Meta disagrees with the ruling and plans to appeal it, a spokesperson told The Register. The spokesperson said the findings "are based on an incorrect assessment of how our products and privacy protections work," and that the glasses help people who are blind or have low vision.&lt;/p&gt;&lt;p&gt;Meta says the glasses have privacy safeguards beyond those of a smartphone and comply with the GDPR. It sells them under its own brand too, after it &lt;a href="https://www.ghacks.net/2026/06/24/meta-launches-self-branded-smart-glasses-starting-at-299-with-new-muse-spark-ai-assistant/" rel="noopener noreferrer" target="_blank"&gt;launched Meta-branded glasses at $299&lt;/a&gt; in June. Apple, by contrast, &lt;a href="https://www.ghacks.net/2026/07/28/apple-delays-first-smart-glasses-to-wwdc-2027-over-privacy-concerns/" rel="noopener noreferrer" target="_blank"&gt;delayed its first smart glasses over privacy concerns&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Meta now has until January 18 before the daily penalties start, and its appeal could take longer than that. Should other EU countries follow the Netherlands and ban the sale of Meta glasses?&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.ghacks.net/2026/12/25/meta-glasses-banned-netherlands-amsterdam-court/</guid>
-      <category>tech</category>
-      <category>Meta</category>
-      <pubDate>Fri, 25 Dec 2026 13:37:21 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/meta-glasses-netherlands-court-ruling.webp" /><dc:creator>Arthur Kay</dc:creator></item>
-    <item>
-      <title>Windows 11 Photos Gallery Was Written Mostly by AI Agents, Microsoft's Photos Team Says</title>
-      <link>https://www.ghacks.net/2026/12/25/windows-11-photos-gallery-ai-agents-microsoft/</link>
-      <description>Windows 11 Photos got its new Gallery front end mostly from AI agents, Microsoft's Photos team says. The Gallery, which brings photos from the PC, OneDrive and iCloud together, became the default Photos experience on Windows 11 on November 16.</description>
-      <content:encoded>&lt;p&gt;Windows 11 Photos got its new Gallery front end mostly from AI agents, Microsoft's Photos team says. The Gallery, which brings photos from the PC, OneDrive and iCloud together, became the default Photos experience on Windows 11 on November 16.&lt;/p&gt;&lt;p&gt;Microsoft first showed the &lt;a href="https://www.ghacks.net/2026/10/19/microsoft-redesigns-the-windows-11-photos-app-with-a-unified-onedrive-and-icloud-gallery/" rel="noopener noreferrer" target="_blank"&gt;redesigned Photos app with a unified gallery&lt;/a&gt; in October. The team explained on December 22 how it was built, and what went wrong along the way.&lt;/p&gt;&lt;h2&gt;How AI Agents Rebuilt Windows 11 Photos&lt;/h2&gt;&lt;p&gt;The rebuild started at a hackathon in March, when the team asked whether agents could write a new desktop-only app instead of the web-based version it was about to ship, according to &lt;a href="https://commandline.microsoft.com/photos-app-front-end-rebuilt-with-ai-agents/" rel="external nofollow noopener noreferrer" target="_blank"&gt;the Photos team's post&lt;/a&gt;. By the end of the week, it had a working app, and it switched to the new code on March 18.&lt;/p&gt;&lt;p&gt;Five weeks in, the project had 1,021 commits, written mostly by AI agents. The team started in &lt;a href="https://www.ghacks.net/2026/09/26/anthropic-offers-up-to-250-in-free-claude-code-cloud-credits-to-pro-and-max-subscribers/" rel="noopener noreferrer" target="_blank"&gt;Anthropic's Claude Code&lt;/a&gt; and began moving to GitHub Copilot in May, using models from Anthropic and OpenAI. It kept the existing data platform and rebuilt only the part users see.&lt;/p&gt;&lt;p&gt;The Gallery draws photos with WebGL, so the page stays the same size whether a library holds a thousand photos or a hundred thousand. The app runs in WebView2, and some of its source files carry "VibePhotos" in their names, Windows Latest found.&lt;/p&gt;&lt;h2&gt;What Went Wrong With the Windows 11 Photos Agents&lt;/h2&gt;&lt;p&gt;Agents kept bringing back bugs the team had just fixed, so fixing the code once was not enough, and the team had to write down what the next agent should know. Early builds also had serious bugs, like thumbnails that stopped loading while scrolling, so the team removed features for a few weeks and focused on quality.&lt;/p&gt;&lt;p&gt;The fix was a knowledge base for agents. Its first line reads, "What the agent cannot see does not exist," and its first principle is "Performance Is the Prime Directive," a goal that matters for an app that has &lt;a href="https://www.ghacks.net/2024/09/16/windows-11-pay-attention-to-the-windows-photos-app-it-may-be-slowing-down-your-pc/" rel="noopener noreferrer" target="_blank"&gt;slowed down PCs before&lt;/a&gt;. The team built about 30 skills, reusable instructions that let agents launch the app, take screenshots and read telemetry.&lt;/p&gt;&lt;p&gt;Agents also tend to report good news. Asked to make scrolling faster, an agent "will find a smaller number to report, even when it's just noise," the team writes, so its benchmark only counts differences bigger than the noise between repeated runs.&lt;/p&gt;&lt;h2&gt;What Comes Next for Windows 11 Photos&lt;/h2&gt;&lt;p&gt;Next up are importing photos directly from a phone or camera, dragging photos into other apps, and searching by typing a date, Microsoft says. Since June, agents pick up approved bug reports and feature requests from the backlog on their own, while people decide what goes in and give final approval.&lt;/p&gt;&lt;p&gt;The team also built a playground of other ways to explore photos, including a museum gallery and Polaroids scattered on a table. None of these shipped in the first release.&lt;/p&gt;&lt;figure aria-describedby="caption-attachment-9900424" id="attachment_9900424" style="width: 1200px;"&gt;&lt;img alt="Windows 11 Photos playground experiment showing photos scattered on a table like Polaroids" decoding="async" sizes="(max-width: 1200px) 100vw, 1200px" src="https://www.ghacks.net/wp-content/uploads/2026/12/windows-11-photos-playground-polaroids-table.webp" srcset="https://www.ghacks.net/wp-content/uploads/2026/12/windows-11-photos-playground-polaroids-table.webp 1200w, https://www.ghacks.net/wp-content/uploads/2026/12/windows-11-photos-playground-polaroids-table-768x402.webp 768w, https://www.ghacks.net/wp-content/uploads/2026/12/windows-11-photos-playground-polaroids-table-480x251.webp 480w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption id="caption-attachment-9900424"&gt;A Windows 11 Photos playground experiment scatters photos on a table like Polaroids, and none of these shipped in the first release. Image: Microsoft&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;The team has received about 3,700 pieces of in-app feedback since October. Features added after that feedback include Open with, a one-step Empty Recycle Bin command, in-app Settings, date sorting in the Gallery, and more control over which folders show up.&lt;/p&gt;&lt;p&gt;Microsoft has not said when phone import or date search will arrive. Have you used the new Windows 11 Photos Gallery, and does it feel faster than the old app?&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.ghacks.net/2026/12/25/windows-11-photos-gallery-ai-agents-microsoft/</guid>
-      <category>tech</category>
-      <category>Windows 11</category>
-      <pubDate>Fri, 25 Dec 2026 14:41:16 +0000</pubDate>
-    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/windows-11-photos-playground-polaroids-table.webp" /><dc:creator>Arthur Kay</dc:creator></item>
     <item>
       <title>Snapdragon X2 Adreno Driver 32.0.187.1 Fixes a Local AI Slowdown and Improves Seven Games</title>
       <link>https://www.ghacks.net/2026/12/25/snapdragon-x2-adreno-driver-local-ai-fix/</link>
@@ -490,5 +418,235 @@
       <category>Google Chrome</category>
       <pubDate>Wed, 30 Dec 2026 16:24:21 +0000</pubDate>
     <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/amcastealer-infection-chain-threatmon.webp" /><dc:creator>Arthur Kay</dc:creator></item>
+    <item>
+      <title>PlayStation Plus January 2027 Games Include Ghost of Yōtei Legends and Kena: Bridge of Spirits</title>
+      <link>https://www.ghacks.net/2026/12/31/playstation-plus-january-2027-ghost-yotei-legends/</link>
+      <description>PlayStation Plus January 2027 games are Ghost of Yōtei Legends, Kena: Bridge of Spirits, Party Animals and Tails of Iron 2: Whiskers of Winter, Sony announced on December 30. All PlayStation Plus members can add them to their library from Tuesday, January 5, until Monday, February 1.</description>
+      <content:encoded>&lt;p&gt;PlayStation Plus January 2027 games are Ghost of Yōtei Legends, Kena: Bridge of Spirits, Party Animals and Tails of Iron 2: Whiskers of Winter, Sony announced on December 30. All PlayStation Plus members can add them to their library from Tuesday, January 5, until Monday, February 1.&lt;/p&gt;&lt;p&gt;Sony names the monthly games near the end of the month before, as it did with the &lt;a href="https://www.ghacks.net/2026/10/29/playstation-plus-adds-dead-island-2-tomb-raider-iv-to-vi-remastered-and-monster-train-2-in-november/" rel="noopener noreferrer" target="_blank"&gt;November games led by Dead Island 2&lt;/a&gt;. This time the lineup mixes a big PS5 multiplayer release with three smaller games.&lt;/p&gt;&lt;h2&gt;PlayStation Plus January 2027 Games and Platforms&lt;/h2&gt;&lt;p&gt;The PlayStation Plus January 2027 lineup has two games for PS5 only and two that also run on PS4. Ghost of Yōtei Legends is the biggest name of the four.&lt;/p&gt;&lt;figure aria-describedby="caption-attachment-9900809" id="attachment_9900809" style="width: 1200px;"&gt;&lt;img alt="Kena: Bridge of Spirits key art with Kena holding a glowing blue staff in a forest, one of the January PlayStation Plus games" decoding="async" sizes="(max-width: 1200px) 100vw, 1200px" src="https://www.ghacks.net/wp-content/uploads/2026/12/playstation-plus-january-2027-kena-bridge-of-spirits.webp" srcset="https://www.ghacks.net/wp-content/uploads/2026/12/playstation-plus-january-2027-kena-bridge-of-spirits.webp 1200w, https://www.ghacks.net/wp-content/uploads/2026/12/playstation-plus-january-2027-kena-bridge-of-spirits-768x432.webp 768w, https://www.ghacks.net/wp-content/uploads/2026/12/playstation-plus-january-2027-kena-bridge-of-spirits-480x270.webp 480w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption id="caption-attachment-9900809"&gt;Kena: Bridge of Spirits runs on PS5 and PS4 and joins PlayStation Plus on January 5. Image: PlayStation Blog&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;These are the four games, based on the &lt;a href="https://blog.playstation.com/2026/12/30/playstation-plus-monthly-games-for-january-ghost-of-yotei-legends-kena-bridge-of-spirits-party-animals-tails-of-iron-2-whiskers-of-winter/" rel="external nofollow noopener noreferrer" target="_blank"&gt;PlayStation Blog announcement&lt;/a&gt;:&lt;/p&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Game&lt;/th&gt;
+&lt;th&gt;Platforms&lt;/th&gt;
+&lt;th&gt;What it is&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Ghost of Yōtei Legends&lt;/td&gt;
+&lt;td&gt;PS5&lt;/td&gt;
+&lt;td&gt;Online co-op with two-player story arcs, four-player Incursions, a Survival mode and a Raid&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Kena: Bridge of Spirits&lt;/td&gt;
+&lt;td&gt;PS5, PS4&lt;/td&gt;
+&lt;td&gt;Story-driven action adventure in which you grow a team of tiny spirits called the Rot&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Party Animals&lt;/td&gt;
+&lt;td&gt;PS5&lt;/td&gt;
+&lt;td&gt;Physics-based party fighting game with puppies, kittens and other animals, local or online&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Tails of Iron 2: Whiskers of Winter&lt;/td&gt;
+&lt;td&gt;PS5, PS4&lt;/td&gt;
+&lt;td&gt;Action game with dodge rolls, parries and a settlement you build and upgrade&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;p&gt;In Ghost of Yōtei Legends, players fight demonic versions of the Yōtei Six as a Samurai, Archer, Mercenary or Shinobi. Sony says the PlayStation Plus version is standalone and does not include the single-player Ghost of Yōtei game.&lt;/p&gt;&lt;h2&gt;How to Claim the January Games&lt;/h2&gt;&lt;p&gt;You claim the games by adding each one to your library between January 5 and February 1. Once added, a game stays playable for as long as your PlayStation Plus membership runs, according to Sony's terms for monthly games.&lt;/p&gt;&lt;p&gt;The games are part of every tier, including Essential, the cheapest one, whose &lt;a href="https://www.ghacks.net/2026/05/19/sony-raises-playstation-plus-essential-prices-starting-may-20/" rel="noopener noreferrer" target="_blank"&gt;prices Sony raised on May 20&lt;/a&gt;. Sony notes that the lineup may differ by region, and that an internet connection and an account for PlayStation are required.&lt;/p&gt;&lt;p&gt;That account is also covered by the &lt;a href="https://www.ghacks.net/2026/12/28/playstation-privacy-policy-sony-ai-training/" rel="noopener noreferrer" target="_blank"&gt;PlayStation privacy policy that lets Sony train AI on player data&lt;/a&gt;, which has no opt-out setting.&lt;/p&gt;&lt;p&gt;The December games, Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2 and Amnesia: The Bunker, can still be added until January 4. Which of the four January games will you add to your library first?&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://www.ghacks.net/2026/12/31/playstation-plus-january-2027-ghost-yotei-legends/</guid>
+      <category>tech</category>
+      <category>Gaming</category>
+      <pubDate>Thu, 31 Dec 2026 12:38:38 +0000</pubDate>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/playstation-plus-january-2027-kena-bridge-of-spirits.webp" /><dc:creator>Arthur Kay</dc:creator></item>
+    <item>
+      <title>Mozilla Revenue Reached $783 Million in 2025, and 85% of Customer Revenue Came From One Company</title>
+      <link>https://www.ghacks.net/2026/12/31/mozilla-revenue-2025-783-million/</link>
+      <description>Mozilla revenue reached $783.3 million in 2025, up from $680.4 million in 2024. About 85% of the money Mozilla earned from customers with contracts came from one single customer, which the audited accounts do not name.</description>
+      <content:encoded>&lt;p&gt;Mozilla revenue reached $783.3 million in 2025, up from $680.4 million in 2024. About 85% of the money Mozilla earned from customers with contracts came from one single customer, which the audited accounts do not name.&lt;/p&gt;&lt;p&gt;Search deals still bring in most of it, as they did when &lt;a href="https://www.ghacks.net/2023/12/05/mozilla-earned-close-to-600-million-in-2022/" rel="noopener noreferrer" target="_blank"&gt;Mozilla earned close to $600 million in 2022&lt;/a&gt;. The rise in 2025 came mostly from investments.&lt;/p&gt;&lt;h2&gt;Where Mozilla Revenue Came From in 2025&lt;/h2&gt;&lt;p&gt;Most Mozilla revenue came from royalties, which search engines pay for being the default or an option in Firefox. The &lt;a href="https://assets.mofoprod.net/network/documents/Mozilla_Fdn_2025_-_FS_Final_1016_-_Short.pdf" rel="external nofollow noopener noreferrer" target="_blank"&gt;Mozilla Foundation's 2025 financial statements&lt;/a&gt; list these sources:&lt;/p&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Source&lt;/th&gt;
+&lt;th&gt;2025&lt;/th&gt;
+&lt;th&gt;2024&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Royalties from search partners&lt;/td&gt;
+&lt;td&gt;$544.6 million&lt;/td&gt;
+&lt;td&gt;$498.2 million&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Subscriptions and advertising&lt;/td&gt;
+&lt;td&gt;$74.6 million&lt;/td&gt;
+&lt;td&gt;$66.4 million&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Interest and dividends&lt;/td&gt;
+&lt;td&gt;$34.4 million&lt;/td&gt;
+&lt;td&gt;$95.4 million&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Gains on investments&lt;/td&gt;
+&lt;td&gt;$131.7 million&lt;/td&gt;
+&lt;td&gt;$0.3 million&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Contributions&lt;/td&gt;
+&lt;td&gt;$20.4 million&lt;/td&gt;
+&lt;td&gt;$15.8 million&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Total revenue and support&lt;/td&gt;
+&lt;td&gt;$783.3 million&lt;/td&gt;
+&lt;td&gt;$680.4 million&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;p&gt;The total also includes smaller items, such as a $24.7 million loss under other income. Investments brought in about $166 million in 2025, compared with about $96 million a year earlier, while royalties grew by $46.4 million.&lt;/p&gt;&lt;p&gt;Subscription revenue comes from Mozilla VPN and Pocket Premium, and advertising mainly from sponsored links on the Firefox New Tab page. Mozilla spent $590.7 million, including $243.2 million on software development, and its net assets grew to $1.56 billion.&lt;/p&gt;&lt;h2&gt;Who Is the One Customer Behind 85% of Mozilla's Revenue?&lt;/h2&gt;&lt;p&gt;The accounts do not name the customer, but Google has been the default search engine in Firefox in the US since 2017. The same note says that customer made up 86% of that revenue in 2024 and 70% of the money owed to Mozilla at the end of 2025.&lt;/p&gt;&lt;figure aria-describedby="caption-attachment-9900811" id="attachment_9900811" style="width: 1200px;"&gt;&lt;img alt="Note in Mozilla's 2025 accounts stating that about 85% of revenue from customers with contracts came from one customer" decoding="async" sizes="(max-width: 1200px) 100vw, 1200px" src="https://www.ghacks.net/wp-content/uploads/2026/12/mozilla-revenue-2025-one-customer-85-percent.webp" srcset="https://www.ghacks.net/wp-content/uploads/2026/12/mozilla-revenue-2025-one-customer-85-percent.webp 1200w, https://www.ghacks.net/wp-content/uploads/2026/12/mozilla-revenue-2025-one-customer-85-percent-768x208.webp 768w, https://www.ghacks.net/wp-content/uploads/2026/12/mozilla-revenue-2025-one-customer-85-percent-480x130.webp 480w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption id="caption-attachment-9900811"&gt;Mozilla's audited accounts say one customer provided about 85% of its contract revenue in 2025. Screenshot: Mozilla Foundation&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;A US judge ruled in September 2025 that Google may keep paying browser makers for default search placement, so the deal continued. Mozilla still changes its search partners in Firefox, as when &lt;a href="https://www.ghacks.net/2026/09/30/firefox-157-rolls-out-mozillas-new-design-brings-back-compact-mode-and-drops-amazon-search/" rel="noopener noreferrer" target="_blank"&gt;Firefox 157 dropped Amazon search&lt;/a&gt;.&lt;/p&gt;&lt;h2&gt;What Mozilla's CEO Says About Firefox Users&lt;/h2&gt;&lt;p&gt;Mozilla CEO Anthony Enzor-DeMeo told Fortune that browser choice screens required by the EU's Digital Markets Act brought Firefox more than 8 million users. In May, Mozilla counted &lt;a href="https://www.ghacks.net/2026/05/17/firefox-gains-6-million-users-since-eu-browser-choice-screen-rules-took-effect/" rel="noopener noreferrer" target="_blank"&gt;6 million Firefox users from the EU choice screens&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;He also said he lost a million users when Windows 11 showed people a prompt saying it "runs best on Edge" after they upgraded from Windows 10. Firefox has 205 million monthly active users, according to Fortune.&lt;/p&gt;&lt;p&gt;Enzor-DeMeo is aiming for more than $800 million in revenue in 2027, with fewer than 1,000 employees. Should Mozilla depend less on Google, even if that means less money for Firefox development?&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://www.ghacks.net/2026/12/31/mozilla-revenue-2025-783-million/</guid>
+      <category>tech</category>
+      <category>Firefox</category>
+      <pubDate>Thu, 31 Dec 2026 13:47:12 +0000</pubDate>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/mozilla-revenue-2025-one-customer-85-percent.webp" /><dc:creator>Arthur Kay</dc:creator></item>
+    <item>
+      <title>WhatsApp Will Stop Working From January on iPhones Running Vulnerable iOS Versions</title>
+      <link>https://www.ghacks.net/2026/12/31/whatsapp-vulnerable-ios-january-block/</link>
+      <description>WhatsApp will stop working in January on iPhones running vulnerable iOS versions, according to a WhatsApp help center article updated in December 2026. Affected users must update iOS before the app works again, and accounts at immediate risk may be logged out sooner.</description>
+      <content:encoded>&lt;p&gt;WhatsApp will stop working in January on iPhones running vulnerable iOS versions, according to a WhatsApp help center article updated in December 2026. Affected users must update iOS before the app works again, and accounts at immediate risk may be logged out sooner.&lt;/p&gt;&lt;p&gt;This is the second time in three months that WhatsApp has tied access to the operating system. In October, the service &lt;a href="https://www.ghacks.net/2026/10/12/whatsapp-blocks-logins-on-android-and-ios-devices-running-outdated-operating-systems/" rel="noopener noreferrer" target="_blank"&gt;blocked logins on outdated operating systems&lt;/a&gt; on Android and iOS. The January notice covers iPhones and responds to malware that WhatsApp says its security teams detected.&lt;/p&gt;&lt;h2&gt;Why WhatsApp Is Blocking Vulnerable iPhones&lt;/h2&gt;&lt;p&gt;WhatsApp is blocking vulnerable iPhones because its security teams detected malware that infects iPhones running older versions of iOS. According to the &lt;a href="https://faq.whatsapp.com/2360246068136496/?locale=en_US" rel="external nofollow noopener noreferrer" target="_blank"&gt;WhatsApp help center article&lt;/a&gt;, infection can happen simply by visiting an infected website, without downloading an app or clicking anything else. Once a phone is compromised, attackers can take over any app on that device.&lt;/p&gt;&lt;figure aria-describedby="caption-attachment-9900824" id="attachment_9900824" style="width: 1200px;"&gt;&lt;img alt="WhatsApp help center article on vulnerable iOS versions with the From January sentence circled" decoding="async" sizes="(max-width: 1200px) 100vw, 1200px" src="https://www.ghacks.net/wp-content/uploads/2026/12/whatsapp-help-center-vulnerable-ios-january.webp" srcset="https://www.ghacks.net/wp-content/uploads/2026/12/whatsapp-help-center-vulnerable-ios-january.webp 1200w, https://www.ghacks.net/wp-content/uploads/2026/12/whatsapp-help-center-vulnerable-ios-january-768x678.webp 768w, https://www.ghacks.net/wp-content/uploads/2026/12/whatsapp-help-center-vulnerable-ios-january-480x424.webp 480w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption id="caption-attachment-9900824"&gt;WhatsApp's help center says the app will stop working from January on iPhones running a vulnerable iOS version. Screenshot: gHacks, source: WhatsApp&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;WhatsApp states that this is not a WhatsApp vulnerability. Updating WhatsApp will not resolve the issue, and WhatsApp cannot update iOS on your behalf.&lt;/p&gt;&lt;p&gt;The company lists three measures. It logs people out when it detects signs that their account has been compromised and requires them to update iOS before signing back in. It has started to show an in-app warning to people on vulnerable iOS versions. From January, the app stops working on those versions until the user updates, and new account registrations will also require an updated and secure iOS version.&lt;/p&gt;&lt;p&gt;WhatsApp gives no exact day in January and publishes no list of the iOS versions it considers vulnerable.&lt;/p&gt;&lt;h2&gt;Which iOS Version Your iPhone Needs&lt;/h2&gt;&lt;p&gt;Your iPhone needs the latest iOS update Apple offers for that model, because WhatsApp names no minimum safe version. These are the current builds per model on Apple's &lt;a href="https://support.apple.com/en-us/100100" rel="external nofollow noopener noreferrer" target="_blank"&gt;security releases page&lt;/a&gt;:&lt;/p&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;iPhone model&lt;/th&gt;
+&lt;th&gt;Latest iOS update&lt;/th&gt;
+&lt;th&gt;Release date&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;iPhone 11 and later&lt;/td&gt;
+&lt;td&gt;iOS 27.3.1&lt;/td&gt;
+&lt;td&gt;December 21, 2026&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;iPhone XS, XS Max, XR&lt;/td&gt;
+&lt;td&gt;iOS 18.7.13&lt;/td&gt;
+&lt;td&gt;December 21, 2026&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;iPhone 8, 8 Plus, X&lt;/td&gt;
+&lt;td&gt;iOS 16.7.16&lt;/td&gt;
+&lt;td&gt;May 11, 2026&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;iPhone 6s, 7, SE (1st generation)&lt;/td&gt;
+&lt;td&gt;iOS 15.8.8&lt;/td&gt;
+&lt;td&gt;May 11, 2026&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;p&gt;iOS 27.3.1 is the same release that fixed a &lt;a href="https://www.ghacks.net/2026/12/22/ios-27-3-1-mobilebackup-zero-day-fix/" rel="noopener noreferrer" target="_blank"&gt;MobileBackup zero-day exploited in targeted attacks&lt;/a&gt;, although WhatsApp does not say which iOS flaw the malware uses. Owners of an iPhone XS or XR stay on the iOS 18 branch, which Apple kept patching after it &lt;a href="https://www.ghacks.net/2026/10/28/apple-backports-coregraphics-zero-day-fix-to-iphone-xs-and-xr-with-ios-18-7-11/" rel="noopener noreferrer" target="_blank"&gt;backported a CoreGraphics zero-day fix&lt;/a&gt; in iOS 18.7.11. WhatsApp does not say whether it treats iOS 15.8.8 and 16.7.16, the newest builds for the oldest models, as secure.&lt;/p&gt;&lt;h2&gt;How to Update iOS on Your iPhone&lt;/h2&gt;&lt;p&gt;You update iOS in the Settings app, which is the fix WhatsApp asks for:&lt;/p&gt;&lt;ol&gt;
+&lt;li&gt;On your iPhone, open Settings.&lt;/li&gt;
+&lt;li&gt;Tap General, then Software Update.&lt;/li&gt;
+&lt;li&gt;Tap Install.&lt;/li&gt;
+&lt;li&gt;Open WhatsApp and sign back in if it asks you to log back in after the update.&lt;/li&gt;
+&lt;/ol&gt;&lt;p&gt;Check the iOS version on every iPhone in your household before the January cutoff, including older handsets passed on to family members. Which iPhone in your home is still running an older iOS version, and why?&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://www.ghacks.net/2026/12/31/whatsapp-vulnerable-ios-january-block/</guid>
+      <category>tech</category>
+      <category>iOS</category>
+      <pubDate>Thu, 31 Dec 2026 14:47:47 +0000</pubDate>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/whatsapp-help-center-vulnerable-ios-january.webp" /><dc:creator>Arthur Kay</dc:creator></item>
+    <item>
+      <title>glibc Flaw Let Local Users Get Root on Most Linux Distributions for 26 Years</title>
+      <link>https://www.ghacks.net/2026/12/31/glibc-flaw-cve-2026-136270-linux-root/</link>
+      <description>A glibc flaw tracked as CVE-2026-136270 lets a local user without admin rights get root on default installs of Debian, Ubuntu Desktop, Fedora, RHEL, Amazon Linux and Arch. The bug sat in the GNU C Library for 26 years, and fixed versions have been out since December 8.</description>
+      <content:encoded>&lt;p&gt;A glibc flaw tracked as CVE-2026-136270 lets a local user without admin rights get root on default installs of Debian, Ubuntu Desktop, Fedora, RHEL, Amazon Linux and Arch. The bug sat in the GNU C Library for 26 years, and fixed versions have been out since December 8.&lt;/p&gt;&lt;p&gt;Researchers at Wakefield found it with AI agents, much like the &lt;a href="https://www.ghacks.net/2026/07/13/ai-agent-discovers-15-year-old-linux-kernel-privilege-escalation-bug-named-ghostlock/" rel="noopener noreferrer" target="_blank"&gt;15-year-old GhostLock kernel bug&lt;/a&gt; an AI agent found in July. Wakefield published its findings on December 29.&lt;/p&gt;&lt;h2&gt;How the glibc Flaw Gives Root&lt;/h2&gt;&lt;p&gt;The glibc flaw gives root because programs that run with root rights, such as su, sudo, passwd, chfn and umount, let a normal user choose the character set of their error messages. That choice comes from the OUTPUT_CHARSET environment variable, which glibc added in 1999 without the check it already had for the LANGUAGE variable.&lt;/p&gt;&lt;p&gt;When an attacker picks UTF-7, an old encoding made for email, glibc's converter turns the marker that ends a text into ordinary characters. The program then reads past its error message into memory the attacker controls, which the researchers turned into a root shell, according to &lt;a href="https://wakefield.co/research/glibc-local-privilege-escalation" rel="external nofollow noopener noreferrer" target="_blank"&gt;Wakefield's write-up&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;A failed try only crashes the program, so an attacker runs it again. On Ubuntu each try takes tens of milliseconds, and the slowest case Wakefield tested, RHEL 9 on a real virtual machine, took about half an hour on average.&lt;/p&gt;&lt;p&gt;The attacker first needs to run commands on the machine, for example as a normal user or through another hacked program. Wakefield has not released its exploit. AI tools also helped find other bugs this month, such as a &lt;a href="https://www.ghacks.net/2026/12/28/vim-flaw-modeline-text-file-commands/" rel="noopener noreferrer" target="_blank"&gt;Vim bug that runs commands from a crafted text file&lt;/a&gt;.&lt;/p&gt;&lt;h2&gt;Which Linux Systems Are Affected and How to Fix It&lt;/h2&gt;&lt;p&gt;A Linux system is affected when it uses glibc 2.32 or later, or an older version with the same 2020 changes added, and has translations for at least one language installed. Desktop installs have them, and servers often do too.&lt;/p&gt;&lt;figure aria-describedby="caption-attachment-9900815" id="attachment_9900815" style="width: 1200px;"&gt;&lt;img alt="Ubuntu status table for the glibc flaw CVE-2026-136270, showing fixes for 22.04 to 26.10 and 20.04 still vulnerable" decoding="async" sizes="(max-width: 1200px) 100vw, 1200px" src="https://www.ghacks.net/wp-content/uploads/2026/12/glibc-flaw-cve-2026-136270-ubuntu-fixed-versions.webp" srcset="https://www.ghacks.net/wp-content/uploads/2026/12/glibc-flaw-cve-2026-136270-ubuntu-fixed-versions.webp 1200w, https://www.ghacks.net/wp-content/uploads/2026/12/glibc-flaw-cve-2026-136270-ubuntu-fixed-versions-768x333.webp 768w, https://www.ghacks.net/wp-content/uploads/2026/12/glibc-flaw-cve-2026-136270-ubuntu-fixed-versions-480x208.webp 480w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption id="caption-attachment-9900815"&gt;Ubuntu has fixed glibc packages for 22.04 and later, while 20.04 and older releases are still listed as vulnerable. Screenshot: Ubuntu security&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;Wakefield got root on these systems and found others safe:&lt;/p&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;System&lt;/th&gt;
+&lt;th&gt;Result in Wakefield's tests&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Debian 11 and 12, and Debian 13 with any non-C locale&lt;/td&gt;
+&lt;td&gt;Root&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Ubuntu Desktop 20.04, 22.04, 24.04 and 26.04&lt;/td&gt;
+&lt;td&gt;Root&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;RHEL 8 and RHEL 9 family&lt;/td&gt;
+&lt;td&gt;Root&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Fedora 45 Workstation, Arch, Amazon Linux 2023&lt;/td&gt;
+&lt;td&gt;Root&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;openSUSE Leap 15.6 with glibc-lang&lt;/td&gt;
+&lt;td&gt;Root&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Alpine and other musl-based systems&lt;/td&gt;
+&lt;td&gt;Not affected&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Ubuntu server and cloud images without a language pack&lt;/td&gt;
+&lt;td&gt;Not affected&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Most container images, except ones with translations such as the official postgres image&lt;/td&gt;
+&lt;td&gt;Not affected&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;p&gt;To fix it, update glibc through your distribution's package manager, for example with sudo apt update and sudo apt upgrade on Debian and Ubuntu. Ubuntu lists fixed packages for 22.04, 24.04, 26.04 and 26.10 on its &lt;a href="https://ubuntu.com/security/CVE-2026-136270" rel="external nofollow noopener noreferrer" target="_blank"&gt;CVE page for the flaw&lt;/a&gt;, and Debian has fixed packages for Debian 12 and 13.&lt;/p&gt;&lt;p&gt;Unlike the &lt;a href="https://www.ghacks.net/2026/12/26/anacron-backdoor-ubuntu-debian-google/" rel="noopener noreferrer" target="_blank"&gt;Anacron backdoor&lt;/a&gt;, which reached only Ubuntu 26.10 and Debian testing, this flaw affects stable releases that people use every day.&lt;/p&gt;&lt;p&gt;Ubuntu has not listed a fix for 20.04, which left standard support in 2025, and its status page still marks it vulnerable. Have you already updated glibc on your Linux PCs and servers?&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://www.ghacks.net/2026/12/31/glibc-flaw-cve-2026-136270-linux-root/</guid>
+      <category>tech</category>
+      <category>Linux</category>
+      <pubDate>Thu, 31 Dec 2026 15:51:11 +0000</pubDate>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/glibc-flaw-cve-2026-136270-ubuntu-fixed-versions.webp" /><dc:creator>Arthur Kay</dc:creator></item>
+    <item>
+      <title>Intel Computing Improvement Program Wrote 11.5GB a Day on a Laptop and Logs Every Program Launch</title>
+      <link>https://www.ghacks.net/2026/12/31/intel-computing-improvement-program-ssd-writes/</link>
+      <description>Intel Computing Improvement Program, an optional data collection app from Intel, wrote 11.5GB to a laptop's SSD in one day, according to measurements by the developer of the open-source tool WearWarden. The app also records every program that starts on the PC, with its full command line.</description>
+      <content:encoded>&lt;p&gt;Intel Computing Improvement Program, an optional data collection app from Intel, wrote 11.5GB to a laptop's SSD in one day, according to measurements by the developer of the open-source tool WearWarden. The app also records every program that starts on the PC, with its full command line.&lt;/p&gt;&lt;p&gt;The app can arrive with Intel Driver &amp;amp; Support Assistant. The developer reported the problem to Intel on December 28, weeks after Intel listed a &lt;a href="https://www.ghacks.net/2026/12/06/intel-lists-a-hyper-threading-bug-in-12th-to-14th-gen-cpus-and-says-it-will-not-fix-it/" rel="noopener noreferrer" target="_blank"&gt;Hyper-Threading bug in 12th to 14th Gen CPUs&lt;/a&gt; that it will not fix.&lt;/p&gt;&lt;h2&gt;How Much the Intel Computing Improvement Program Writes&lt;/h2&gt;&lt;p&gt;The Intel Computing Improvement Program rewrote its databases about 80 times over in a day, the developer found. Its service, esrv_svc.exe, saves a few readings every few seconds, and each save appears to rewrite whole database pages.&lt;/p&gt;&lt;figure aria-describedby="caption-attachment-9900817" id="attachment_9900817" style="width: 1200px;"&gt;&lt;img alt="WearWarden table of SSD writes by the Intel Computing Improvement Program 2.4.11261 on a laptop and a virtual machine" decoding="async" sizes="(max-width: 1200px) 100vw, 1200px" src="https://www.ghacks.net/wp-content/uploads/2026/12/intel-computing-improvement-program-wearwarden-measurements.webp" srcset="https://www.ghacks.net/wp-content/uploads/2026/12/intel-computing-improvement-program-wearwarden-measurements.webp 1200w, https://www.ghacks.net/wp-content/uploads/2026/12/intel-computing-improvement-program-wearwarden-measurements-768x346.webp 768w, https://www.ghacks.net/wp-content/uploads/2026/12/intel-computing-improvement-program-wearwarden-measurements-480x216.webp 480w" width="260" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;figcaption id="caption-attachment-9900817"&gt;WearWarden measured 11.5GB of writes in 24 hours from Intel Computing Improvement Program 2.4.11261 on one laptop. Screenshot: WearWarden on GitHub&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;These are the &lt;a href="https://github.com/ALEX8642/wearwarden/blob/main/docs/known-heavy-writers.md" rel="external nofollow noopener noreferrer" target="_blank"&gt;developer's measurements of version 2.4.11261&lt;/a&gt; over 24 hours each:&lt;/p&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Measured&lt;/th&gt;
+&lt;th&gt;File size&lt;/th&gt;
+&lt;th&gt;Data written&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Laptop, database w-000011.db&lt;/td&gt;
+&lt;td&gt;96.9 MB&lt;/td&gt;
+&lt;td&gt;7.98 GB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Laptop, database w-000012.db&lt;/td&gt;
+&lt;td&gt;45.4 MB&lt;/td&gt;
+&lt;td&gt;At least 2.81 GB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Laptop, all of esrv_svc.exe&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;11.5 GB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Idle virtual machine, w-000000.db&lt;/td&gt;
+&lt;td&gt;28.8 MB&lt;/td&gt;
+&lt;td&gt;2.32 GB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;p&gt;The laptop was a Framework Laptop 13 Pro with a Core Ultra X7 358H and a 2TB Crucial P3 SSD, running Windows 11 build 26300. The virtual machine had no network and nobody using it, and the service still wrote about 100 MB an hour.&lt;/p&gt;&lt;p&gt;Saving the same rows once a minute cut the writes from 2,315 MB to 68 MB in the developer's test, 97% less. At the laptop's rate, the app writes about 4TB a year, which alone will not wear out a modern SSD, the developer says.&lt;/p&gt;&lt;p&gt;TechSpot points to similar reports about AMD's graphics drivers and the Nvidia App since November. Nvidia made the &lt;a href="https://www.ghacks.net/2026/05/27/nvidia-officially-retires-control-panel-after-20-years-in-favor-of-nvidia-app/" rel="noopener noreferrer" target="_blank"&gt;Nvidia App the replacement for its Control Panel&lt;/a&gt; in May, so more PCs now run it.&lt;/p&gt;&lt;h2&gt;What Data the Intel App Records&lt;/h2&gt;&lt;p&gt;The app records processor use, network and disk traffic and the busiest programs, plus every program that starts, with its full command line and Windows account ID. Command lines can include the names of files and folders that a program opens.&lt;/p&gt;&lt;p&gt;Intel's &lt;a href="https://www.intel.com/content/www/us/en/support/topics/idsa-cip.html" rel="external nofollow noopener noreferrer" target="_blank"&gt;description of the program&lt;/a&gt; mentions how often and how long apps are used, the categories of websites you visit in 30 groups but not URLs, and system details. It does not mention command lines, and Intel says it keeps the data for up to seven years.&lt;/p&gt;&lt;p&gt;The developer only checked what is stored on the PC and did not see what is sent to Intel. Apps doing more than users expect drew criticism this week, as with &lt;a href="https://www.ghacks.net/2026/12/29/claude-desktop-umber-finch-device-check/" rel="noopener noreferrer" target="_blank"&gt;Claude Desktop's hidden device check&lt;/a&gt;.&lt;/p&gt;&lt;h2&gt;How to Remove the Intel Computing Improvement Program&lt;/h2&gt;&lt;p&gt;You remove it like other Windows apps, and Intel drivers do not need it. Follow these steps:&lt;/p&gt;&lt;ol&gt;
+&lt;li&gt;Open Settings and go to Apps, then Installed apps.&lt;/li&gt;
+&lt;li&gt;Search for Intel Computing Improvement Program.&lt;/li&gt;
+&lt;li&gt;Select the three dots next to it and choose Uninstall.&lt;/li&gt;
+&lt;/ol&gt;&lt;p&gt;On the developer's laptop the writing stopped after the app was removed. Intel has not replied to the report on its community forum yet. Did you know this Intel app was installed on your PC?&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://www.ghacks.net/2026/12/31/intel-computing-improvement-program-ssd-writes/</guid>
+      <category>tech</category>
+      <category>Hardware</category>
+      <pubDate>Thu, 31 Dec 2026 16:31:34 +0000</pubDate>
+    <media:thumbnail url="https://www.ghacks.net/wp-content/uploads/2026/12/intel-computing-improvement-program-wearwarden-measurements.webp" /><dc:creator>Arthur Kay</dc:creator></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

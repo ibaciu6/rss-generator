@@ -8,24 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 11:07:01 +0000</lastBuildDate>
-    <pubDate>Thu, 31 Dec 2026 11:07:01 +0000</pubDate>
+    <lastBuildDate>Thu, 31 Dec 2026 18:59:57 +0000</lastBuildDate>
+    <pubDate>Thu, 31 Dec 2026 18:59:57 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Hacking the Law</title>
-      <link>https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html</link>
-      <description>In 2021 I first wrote about AIs finding loopholes—vulnerabilities and exploits—in the tax code, and in law in general. Someone just compiled a LEAN proof to find loopholes in the US tax code, and then in the tax law of 202 countries. This is all early days for this sort of thing, but really interesting.</description>
-      <content:encoded>&lt;p&gt;In 2021 I first &lt;a href="https://www.schneier.com/academic/archives/2021/04/the-coming-ai-hackers.html"&gt;wrote about&lt;/a&gt; AIs finding loopholes—vulnerabilities and exploits—in the tax code, and in law in general.&lt;/p&gt;
-&lt;p&gt;Someone &lt;a href="https://lexifina.com/blog/searching-the-tax-code-for-loopholes"&gt;just&lt;/a&gt; &lt;a href="https://lexifina.com/blog/formalizing-the-us-tax-code"&gt;compiled&lt;/a&gt; a LEAN proof to find loopholes in the US tax code, and then in the &lt;a href="https://lexifina.com/blog/detecting-novel-tax-loopholes-using-formal-methods"&gt;tax law&lt;/a&gt; of 202 countries.&lt;/p&gt;
-&lt;p&gt;This is all early days for this sort of thing, but really interesting. Don’t think of it as AIs automatically finding tax loopholes and filing returns. Think of them as highlighting candidate loopholes, which get verified by human hackers—attorneys and accountants—before use. I’m sure this kind of thing is happening in the basements of large investment banks right now.&lt;/p&gt;
-&lt;p&gt;Separately, &lt;a href="https://archive.codenewsletter.ai/2130939600399106551"&gt;someone else&lt;/a&gt; formalized the Indian constitution in LEAN.&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html</guid>
-      <category>cyber</category>
-      <category>Uncategorized</category>
-      <category>AI</category>
-      <category>exploits</category>
-      <pubDate>Wed, 16 Dec 2026 12:02:57 +0000</pubDate>
-    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-31T07:05:06+00:00" source="cac93e98a4e083c0ca77f53bfde8ce6f" /></item>
     <item>
       <title>New Cryptanalytic Results Against ECC</title>
       <link>https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html</link>
@@ -188,5 +173,17 @@ reported by the author of the commit. The bug fix adds support for checking the 
       <category>cryptography</category>
       <pubDate>Tue, 29 Dec 2026 12:04:28 +0000</pubDate>
     <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="cached" fetched="2026-12-29T18:17:28+00:00" source="d84fd061ce9a87db1e4afc8f35d2dae0" /></item>
+    <item>
+      <title>Dutch Court Bans Meta Smart Glasses</title>
+      <link>https://www.schneier.com/blog/archives/2026/12/dutch-court-bans-meta-smart-glasses.html</link>
+      <description>A Dutch court banned Meta’s smart glasses in Netherlands on privacy grounds.</description>
+      <content:encoded>A Dutch court banned Meta’s smart glasses in Netherlands on privacy grounds.</content:encoded>
+      <guid isPermaLink="false">https://www.schneier.com/blog/archives/2026/12/dutch-court-bans-meta-smart-glasses.html</guid>
+      <category>cyber</category>
+      <category>Uncategorized</category>
+      <category>courts</category>
+      <category>Meta</category>
+      <pubDate>Thu, 31 Dec 2026 17:03:09 +0000</pubDate>
+    <dc:creator>Bruce Schneier</dc:creator><rssgen:body state="fetch" source="92fb83aec43cb7781aa883d5c9cb1170" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
