@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 01:06:42 +0000</lastBuildDate>
-    <pubDate>Fri, 01 Jan 2027 01:06:42 +0000</pubDate>
+    <lastBuildDate>Fri, 01 Jan 2027 09:54:52 +0000</lastBuildDate>
+    <pubDate>Fri, 01 Jan 2027 09:54:52 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>The cloud’s External layer: how pentesters cross the first trust boundary</title>
@@ -614,7 +614,7 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>cyber</category>
       <category>Malware descriptions</category>
       <category>Security technologies</category>
-      <category>Supply-chain attack</category>
+      <category>Base64</category>
       <pubDate>Wed, 16 Dec 2026 08:00:30 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15205720/pickles1_securelist-featured_1200x600-990x400.jpg" /><dc:creator>Ilya Martynov</dc:creator></item>
     <item>
@@ -1227,7 +1227,7 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>cyber</category>
       <category>Spam and phishing</category>
       <category>Research</category>
-      <category>Phishing</category>
+      <category>Scam</category>
       <pubDate>Tue, 22 Dec 2026 08:00:17 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/21083830/fly-connectome-featured-image-990x400.jpg" /><dc:creator>Roman Dedenok</dc:creator></item>
     <item>
@@ -1401,9 +1401,7 @@ if result_A != result_B or result_B != result_C:
 &lt;p&gt;Tracking down update data gets to the heart of a major vulnerability management problem: even accurate vulnerability data is useless if your inventory doesn’t give you a precise enough picture of the system.&lt;/p&gt;
 &lt;h3 id="a-single-kb-isnt-enough"&gt;A single KB isn’t enough&lt;/h3&gt;
 &lt;p&gt;Cumulative updates were the next hurdle. If a vendor advisory lists a specific KB as the fix, a system missing that KB isn’t necessarily vulnerable. A newer update can incorporate fixes from an earlier one. Therefore, a check like “The system must have KB1234567 installed” would be incorrect.&lt;/p&gt;
-&lt;p&gt;The valid logic is closer to this:&lt;/p&gt;&lt;pre&gt;The system must have KB1234567 installed
-
-or any KB update that includes the fixes from KB1234567&lt;/pre&gt;&lt;p&gt;To make this work, you need to map each update’s chain of superseding and cumulative updates. We used the Microsoft Update Catalog to map the relationships between KB updates. But this data wasn’t perfect either:&lt;/p&gt;
+&lt;p&gt;The valid logic is closer to this:&lt;/p&gt;&lt;pre&gt;&lt;/pre&gt;&lt;p&gt;To make this work, you need to map each update’s chain of superseding and cumulative updates. We used the Microsoft Update Catalog to map the relationships between KB updates. But this data wasn’t perfect either:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Some KB updates, such as KB5121576, had no description page.&lt;/li&gt;
 &lt;li&gt;Some links to related updates were broken.&lt;/li&gt;
@@ -1439,10 +1437,10 @@ or any KB update that includes the fixes from KB1234567&lt;/pre&gt;&lt;p&gt;To m
 &lt;li&gt;Compare the host’s OS version and installed updates against those KB chains&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;Final logic:&lt;/p&gt;
-&lt;pre&gt;The host OS is vulnerable if it's running an affected version and none of the fixing KB updates are installed.&lt;/pre&gt;
+&lt;pre&gt;&lt;/pre&gt;
 &lt;h2 id="detecting-vulnerabilities-in-linux"&gt;Detecting vulnerabilities in Linux&lt;/h2&gt;
 &lt;p&gt;Our original vulnerability detection model stopped working almost as soon as we began developing the detection logic for Linux. With Windows, the mapping is straightforward: a specific OS version is vulnerable, and a specific KB update fixes it. On Linux, an OS vulnerability usually means a kernel vulnerability. The kernel is packaged, and package names and versions vary by distribution, branch, architecture, and vendor update model.&lt;/p&gt;
-&lt;p&gt;So instead of this simple model:&lt;/p&gt;&lt;pre&gt;OS version → update&lt;/pre&gt;&lt;p&gt;we ended up with this:&lt;/p&gt;&lt;pre&gt;distribution → kernel package → package version → affected version range&lt;/pre&gt;
+&lt;p&gt;So instead of this simple model:&lt;/p&gt;&lt;pre&gt;&lt;/pre&gt;&lt;p&gt;we ended up with this:&lt;/p&gt;&lt;pre&gt;&lt;/pre&gt;
 &lt;h3 id="why-we-didnt-use-bdu-data-for-linux"&gt;Why we didn’t use BDU data for Linux&lt;/h3&gt;
 &lt;p&gt;Linux has no single knowledge base or update source, so we needed the most complete Linux vulnerability data source we could find. One obvious option was the Data Security Threats Database (BDU) maintained by Russia’s FSTEC (Federal Service for Technical and Export Control). But its data wasn’t precise enough to automatically detect vulnerable Linux systems.&lt;/p&gt;
 &lt;p&gt;The main problem with the BDU was that it did not accurately specify affected versions. A BDU advisory might list a specific Ubuntu version as vulnerable. But the vendor’s original advisory showed that only certain versions of specific kernel packages were affected.&lt;br/&gt;
@@ -1497,15 +1495,7 @@ Consider &lt;a href="https://bdu.fstec.ru/vul/2015-12128" rel="noopener noreferr
 &lt;p&gt;The situation is a little better when it comes to detecting vulnerabilities in installed packages: vendors use the relevant OVAL elements – definitions (rules), tests (conditions), objects, and states (object states) – as intended, and these elements vary only slightly. Even so, vendors still differ in how they structure rules, specify conditions, and use additional attributes.&lt;/p&gt;
 &lt;p&gt;We ended up with a shared framework and a set of vendor-specific handlers instead of a single universal parser.&lt;/p&gt;
 &lt;h3 id="main-problem-oval-is-designed-to-be-executed"&gt;Main problem: OVAL is designed to be executed&lt;/h3&gt;
-&lt;p&gt;OVAL is a language for describing checks intended to run directly on the target system. Kaspersky VM works differently: it separates data collection from vulnerability detection. A lightweight inventory scanner runs on the host. It quickly collects the system information it needs and sends that relatively small amount of data to the server. The server handles the more complex processing and stores the vulnerability database:&lt;/p&gt;&lt;pre&gt;host inventory
-
-+
-
-normalized vulnerability database
-
-=
-
-detection result&lt;/pre&gt;&lt;p&gt;This approach keeps the load on endpoints low, reduces the amount of data sent, and lets us update the detection logic centrally. Running the full OVAL evaluation on the host would increase its workload and require us to deploy the OVAL processing logic there as well.&lt;/p&gt;
+&lt;p&gt;OVAL is a language for describing checks intended to run directly on the target system. Kaspersky VM works differently: it separates data collection from vulnerability detection. A lightweight inventory scanner runs on the host. It quickly collects the system information it needs and sends that relatively small amount of data to the server. The server handles the more complex processing and stores the vulnerability database:&lt;/p&gt;&lt;pre&gt;&lt;/pre&gt;&lt;p&gt;This approach keeps the load on endpoints low, reduces the amount of data sent, and lets us update the detection logic centrally. Running the full OVAL evaluation on the host would increase its workload and require us to deploy the OVAL processing logic there as well.&lt;/p&gt;
 &lt;p&gt;Building our own OVAL engine would be costly. Integrating OpenSCAP, an existing technology for working with OVAL, into a commercial product from a company that specializes in information security would also bring its own technical, licensing, and certification challenges.&lt;/p&gt;
 &lt;p&gt;That is why we needed static analysis of OVAL data. The challenge is that some Linux vendors define their rules for detecting vulnerable software versions in ways that make it nearly impossible to extract concrete package names through static analysis alone.&lt;/p&gt;
 &lt;h3 id="debian-based-systems-where-things-got-even-more-complicated"&gt;Debian-based systems: where things got even more complicated&lt;/h3&gt;
@@ -1533,7 +1523,7 @@ detection result&lt;/pre&gt;&lt;p&gt;This approach keeps the load on endpoints l
 &lt;p&gt;Detecting vulnerabilities in the RPM-based ecosystem proved easier, but it still presented challenges. One of these challenges was the &lt;code&gt;modularity_label&lt;/code&gt; parameter.&lt;br/&gt;
 Modularity lets you maintain parallel version streams for the same package. For example, a system might not just use &lt;code&gt;curl&lt;/code&gt;, but specifically curl from a particular module stream. This lets you install and update a specific branch independently of the latest release of the package as a whole.&lt;/p&gt;
 &lt;p&gt;For vulnerability detection, this adds another dimension to consider. A non-modular package and a modular package can have similar names and versions, but they must be treated as distinct pieces of software. The version string for a modular RPM package often contains the substring &lt;code&gt;.module&lt;/code&gt;. RPM’s standard version-comparison logic may treat a modular version as newer than its non-modular counterpart.&lt;/p&gt;
-&lt;p&gt;Suppose there’s a security advisory for a non-modular package:&lt;/p&gt;&lt;pre&gt;curl 2.0.0&lt;/pre&gt;&lt;p&gt;But the system has a package from a different stream installed:&lt;/p&gt;&lt;pre&gt;curl 2.0.0.module.1&lt;/pre&gt;&lt;p&gt;If the detection logic compares only the name and version, it may conclude that the advisory applies to the installed package. But these are different streams, and each is maintained independently. A vulnerability in one stream may not exist in the other. We encountered this issue in practice, when it led to false positives. To address this issue, we had to distinguish between:&lt;/p&gt;
+&lt;p&gt;Suppose there’s a security advisory for a non-modular package:&lt;/p&gt;&lt;pre&gt;&lt;/pre&gt;&lt;p&gt;But the system has a package from a different stream installed:&lt;/p&gt;&lt;pre&gt;&lt;/pre&gt;&lt;p&gt;If the detection logic compares only the name and version, it may conclude that the advisory applies to the installed package. But these are different streams, and each is maintained independently. A vulnerability in one stream may not exist in the other. We encountered this issue in practice, when it led to false positives. To address this issue, we had to distinguish between:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Non-modular packages&lt;/li&gt;
 &lt;li&gt;Modular packages&lt;/li&gt;
@@ -1554,7 +1544,7 @@ Modularity lets you maintain parallel version streams for the same package. For 
 &lt;li&gt;Check the main kernel package against the version range&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;Final logic:&lt;/p&gt;
-&lt;pre&gt;If the main kernel package matches the package specified in the detection rule and its version falls within the vulnerable range, the host OS is vulnerable.&lt;/pre&gt;
+&lt;pre&gt;&lt;/pre&gt;
 &lt;h2 id="conclusion"&gt;Conclusion&lt;/h2&gt;
 &lt;p&gt;Detecting vulnerabilities may seem straightforward: get the vendor advisory, collect system data, and compare it with the information in the advisory. In practice, each of these three steps can be tricky.&lt;/p&gt;
 &lt;p&gt;Different sources use different data models. Vendors interpret the same standard differently. Product names aren’t normalized. Update chains are incomplete. Linux package names may be computed dynamically. Important status information sometimes appears in comments. Standard version comparisons can produce incorrect results if they don’t account for package streams.&lt;/p&gt;
