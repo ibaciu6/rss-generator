@@ -250,7 +250,9 @@ def _generate(path: Path, items, **kwargs) -> ET.Element:
 
 def test_first_seen_pubdate_is_stable_and_release_date_is_dc_date(tmp_path):
     out = tmp_path / "movies.xml"
-    release = datetime(2027, 10, 31, tzinfo=UTC)
+    # Relative: a fixed future year becomes the current year on Jan 1
+    # and the first-seen pubDate then contains it (broke 2027-01-01).
+    release = datetime.now(UTC) + timedelta(days=400)
     item = ParsedItem(
         title="Future Film",
         link="https://example.test/film",
@@ -261,8 +263,8 @@ def test_first_seen_pubdate_is_stable_and_release_date_is_dc_date(tmp_path):
     root = _generate(out, [item], pub_date_policy="first-seen", language="ro")
     first = root.find("channel/item")
     pub = first.findtext("pubDate")
-    assert "2027" not in pub  # not the release date
-    assert first.findtext(f"{DC}date") == "2027-10-31"
+    assert str(release.year) not in pub  # not the release date
+    assert first.findtext(f"{DC}date") == release.date().isoformat()
     assert root.findtext("channel/language") == "ro"
     assert [el.text for el in first.findall("category")] == ["movies", "Horror"]
     assert first.findtext("guid") == "https://example.test/film"
