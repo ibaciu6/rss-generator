@@ -31,6 +31,11 @@ CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
 DC_CREATOR = "{http://purl.org/dc/elements/1.1/}creator"
 LONG = "<p>" + ("word " * 400) + "</p>"  # ~2000 visible chars
 EXCERPT = "<p>word word word opening summary of the piece</p>"
+# Relative, not a fixed date: stats tests assert no stale alert, and a
+# hardcoded 2026-12-18 crossed the 14-day stale threshold on
+# 2027-01-01, failing the publish workflow's test step. Computed once
+# so repeated _item() calls share one pub_date (carry-forward hashes it).
+RECENT = datetime.now(UTC) - timedelta(days=1)
 
 
 def _item(title="Title", link="https://example.com/a", description=EXCERPT,
@@ -39,7 +44,7 @@ def _item(title="Title", link="https://example.com/a", description=EXCERPT,
         title=title,
         link=link,
         description=description,
-        pub_date=pub_date or datetime(2026, 12, 18, tzinfo=UTC),
+        pub_date=pub_date or RECENT,
         author=author,
     )
 

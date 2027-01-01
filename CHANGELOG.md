@@ -1,3 +1,13 @@
+# [2027-01-01] - Feed-quality fixture calendar fix
+
+- **Feed-quality test items are now dated relative to now.** The
+  shared fixture hardcoded 2026-12-18; on 2027-01-01 that crossed
+  the 14-day stale threshold, so the stats test saw a `stale` alert
+  where it asserted none and the publish workflow's test step
+  failed twice before generation ran (run 53112989407). Same
+  calendar-bomb class as the first-seen fix below. No production
+  code changed.
+
 # [2027-01-01] - Publish test calendar fix
 
 - **First-seen pubDate test no longer hardcodes the release year.**
