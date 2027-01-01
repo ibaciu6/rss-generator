@@ -8,91 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 08:57:31 +0000</lastBuildDate>
-    <pubDate>Thu, 31 Dec 2026 08:57:31 +0000</pubDate>
+    <lastBuildDate>Fri, 01 Jan 2027 01:06:04 +0000</lastBuildDate>
+    <pubDate>Fri, 01 Jan 2027 01:06:04 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Cryptography Consulting Releases Guide to Help Organizations Migrate to Post-Quantum Cryptography</title>
-      <link>https://hackread.com/cryptography-consulting-releases-guide-to-help-organizations-migrate-to-post-quantum-cryptography/</link>
-      <description>New York, United States, December 27th, 2026, CyberNewswire Cryptography Consulting LLC today released the Post-Quantum Transition Guide, a free resource to help organizations plan their migration to post-quantum cryptography.</description>
-      <content:encoded>&lt;img alt="Cryptography Consulting Releases Guide to Help Organizations Migrate to Post-Quantum Cryptography poster" src="https://hackread.com/wp-content/uploads/2026/12/PQ-Guide-CyberNewswire_1798057158PZMghcX2BM.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;&lt;span&gt;&lt;strong&gt;New York, United States, December 27th, 2026, CyberNewswire&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://cryptography.consulting/" rel="nofollow noopener noreferrer" target="_blank"&gt;Cryptography Consulting LLC&lt;/a&gt; today released the Post-Quantum Transition Guide, a free resource to help organizations plan their migration to post-quantum cryptography. The guide includes a read-only audit prompt and a companion skill for artificial intelligence (AI) coding agents.&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;“What are we sending over the wire today that still needs to be private in ten years?” said Nick Sullivan, founder of Cryptography Consulting. “Once someone has recorded that traffic, you can’t go back and upgrade it.”&lt;/p&gt;&lt;/blockquote&gt;
-&lt;p&gt;Sullivan spent a decade at Cloudflare, where he led cryptography and founded the company’s in-house research team, Cloudflare Research. In 2022, his team helped deploy hybrid post-quantum key exchange across Cloudflare’s global network.&lt;/p&gt;
-&lt;p&gt;&lt;img decoding="async" src="https://hackread.com/wp-content/uploads/2026/12/Nick-Sullivan-Photo-Thomas-Cristofoletti_1798058654zYeSB6xOgE.jpg" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/p&gt;
-&lt;p&gt;Nick Sullivan, founder of Cryptography Consulting. Photo by Thomas Cristofoletti.&lt;/p&gt;
-&lt;p&gt;Security teams can use the audit prompt with an AI agent to inventory cryptography in source code and infrastructure configurations. The prompt asks the agent to cite evidence for each finding and propose a phased migration plan. For each system outside the agent’s view, it asks who owns the system and what that team needs to verify.&lt;/p&gt;
-&lt;p&gt;The companion skill gives coding agents instructions for selecting vetted libraries, checking minimum software versions and verifying configuration changes.&lt;/p&gt;
-&lt;p&gt;The guide lays out migration plans for nine areas of infrastructure, including web services, remote access and identity systems. It covers 118 software packages across 11 categories and explains how to verify which cryptography a system uses in production.&lt;/p&gt;
-&lt;p&gt;A searchable tracker lists published standards alongside 60 Internet-Drafts. Engineers can subscribe to updates as the specifications they depend on change.&lt;/p&gt;
-&lt;p&gt;The guide is available at &lt;a href="https://pq.cryptography.consulting/" rel="nofollow noopener noreferrer" target="_blank"&gt;https://pq.cryptography.consulting/&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;About Cryptography Consulting LLC&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://cryptography.consulting/" rel="nofollow noopener noreferrer" target="_blank"&gt;Cryptography Consulting LLC&lt;/a&gt; provides post-quantum readiness assessments, migration planning and implementation guidance. The firm works with security and engineering teams to inventory their use of cryptography, prioritize upgrades and test changes before a wider rollout.&lt;/p&gt;
-&lt;h5 id="contact"&gt;Contact&lt;/h5&gt;
-&lt;p&gt;&lt;span&gt;&lt;strong&gt;Founder&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;Nick Sullivan&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;Cryptography Consulting LLC&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;span&gt;&lt;strong&gt;&lt;a data-cfemail="533d3a30381330212a23273c342132233b2a7d303c3d20263f273a3d34" href="https://hackread.com/cdn-cgi/l/email-protection"&gt;[email protected]&lt;/a&gt;&lt;/strong&gt;&lt;br/&gt;&lt;/span&gt;&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://hackread.com/cryptography-consulting-releases-guide-to-help-organizations-migrate-to-post-quantum-cryptography/</guid>
-      <category>cyber</category>
-      <category>Press Release</category>
-      <pubDate>Sun, 27 Dec 2026 08:30:53 +0000</pubDate>
-    <dc:creator>CyberNewswire</dc:creator><rssgen:body state="fetch" fetched="2026-12-31T09:07:59+00:00" source="8e16afb0d934db04b0ca7e5630ccefb9" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/PQ-Guide-CyberNewswire_1798057158PZMghcX2BM.jpg" /></item>
-    <item>
-      <title>Hackers Exploit Microsoft IIS Vulnerability to Deploy NukeRAT C2 Framework</title>
-      <link>https://hackread.com/hackers-exploit-microsoft-iis-vulnerability-nukerat/</link>
-      <description>NukeRAT, an open-source command-and-control (C2) framework released on GitHub in November, has already appeared in attacks exploiting a vulnerability in Microsoft IIS servers.</description>
-      <content:encoded>&lt;img alt="Hackers Exploit Microsoft IIS Vulnerability to Deploy NukeRAT C2 Framework poster" src="https://hackread.com/wp-content/uploads/2026/12/hackers-exploit-microsoft-iis-vulnerability-nukerat.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;NukeRAT, an open-source command-and-control (C2) framework &lt;a href="https://github.com/nukeratframework/nukerat" rel="noopener noreferrer" target="_blank"&gt;released on GitHub&lt;/a&gt; in November, has already appeared in attacks exploiting a vulnerability in Microsoft IIS servers. &lt;/p&gt;
-&lt;p&gt;New &lt;a href="https://www.reversinglabs.com/blog/threat-researchers-notebook-nukerat" rel="nofollow noopener noreferrer" target="_blank"&gt;research&lt;/a&gt; from ReversingLabs, shared with Hackread.com, examines how the framework has evolved, including details on modified versions they identified with capabilities not found in its public code.&lt;/p&gt;
-&lt;p&gt;ReversingLabs analyzed 118 files observed between August 29 and December 23, 2026. They then grouped them into 61 distinct builds based on their code. Researchers also identified 43 likely NukeRAT servers across 19 countries and territories. This shows that the framework is being tested and adapted. However, not every sample was linked to an active attack.&lt;/p&gt;
-&lt;h3 id="nukerat-exploits-and-modified-versions"&gt;&lt;strong&gt;NukeRAT Exploits and Modified Versions&lt;/strong&gt;&lt;/h3&gt;
-&lt;p&gt;NukeRAT, published on GitHub on November 6, includes Windows and Linux implants, a Go-based implant for macOS, a Python team server, a graphical console, and 543 adapted post-exploitation tools. It also has an MCP endpoint with which AI agents can issue commands through the framework.&lt;/p&gt;
-&lt;p&gt;On December 8, Microsoft patched the &lt;a href="https://hackread.com/nemesiis-logs-web-shells-servers-us-govt-systems/" rel="noopener noreferrer" target="_blank"&gt;NemesIIS vulnerability&lt;/a&gt; (CVE-2026-142748) that allowed unauthenticated code execution on affected IIS servers. And the next day, cybersecurity firm Huntress &lt;a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" rel="noopener noreferrer" target="_blank"&gt;identified&lt;/a&gt; attackers deploying NukeRAT after exploiting the vulnerability, while ReversingLabs examined a separate case involving a NukeRAT executable found on an affected server. Both cases involved different builds and servers with no evidence linking them to the same operator.&lt;/p&gt;
-&lt;p&gt;Researchers identified three modified versions, named Wess, Insights, and Vikot, with the following capabilities:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Wess adds persistence methods, credential theft, and hidden remote desktop access. It can also install a signed kernel driver with an expired certificate.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;ul&gt;
-&lt;li&gt;Insights adds persistence through DLL sideloading and, in some builds, uses Dropbox for command and control.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;ul&gt;
-&lt;li&gt;Vikot adds methods to bypass Windows User Account Control and compress directories for data theft.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;div&gt;
-&lt;figure&gt;&lt;a href="https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks.png" rel="noopener noreferrer" target="_blank"&gt;&lt;img alt="" decoding="async" height="516" sizes="(max-width: 1024px) 100vw, 1024px" src="https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-1024x516.png" srcset="https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-1024x516.png 1024w, https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-300x151.png 300w, https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-768x387.png 768w, https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-380x192.png 380w, https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-800x403.png 800w, https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-1160x585.png 1160w, https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks.png 1186w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;figcaption&gt;NukeRAT lineage and modified versions (Source: ReversingLabs)&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-&lt;h3 id="fake-screen-sharing-app-delivers-nukerat"&gt;&lt;strong&gt;Fake Screen-Sharing App Delivers NukeRAT&lt;/strong&gt;&lt;/h3&gt;
-&lt;p&gt;Researchers observed that attackers used Headles application to distribute one Wess build. First observed on December 4, Headles is an Electron app presented as a screen-sharing tool. It steals sensitive data like browser passwords, cookies, autofill information, payment card details, and Discord tokens and sends the information through the file-sharing service Gofile and Discord webhooks before launching NukeRAT in a hidden window.&lt;/p&gt;
-&lt;p&gt;ReversingLabs found that Headles and the wess implant use the same internal component name, suggesting they may have been developed or operated by the same party.&lt;/p&gt;
-&lt;h3 id="servers-also-hosted-offensive-and-ai-tools"&gt;&lt;strong&gt;Servers Also Hosted Offensive and AI Tools&lt;/strong&gt;&lt;/h3&gt;
-&lt;p&gt;ReversingLabs found that some NukeRAT servers also hosted other offensive tools, including the Havoc and Sliver C2 frameworks.&lt;/p&gt;
-&lt;p&gt;Also, they observed use of AI-related tools such as &lt;a href="https://hackread.com/fbi-artex-ai-tool-hackers-gain-privileged-access/" rel="noopener noreferrer" target="_blank"&gt;ARTEX&lt;/a&gt; and RedAmon, as three servers combined NukeRAT with &lt;a href="https://hackread.com/security-teams-ai-tools-executives-adopt-control/" rel="noopener noreferrer" target="_blank"&gt;AI tools&lt;/a&gt;. But their presence on the same infrastructure doesn’t establish that attackers used AI agents to control NukeRAT.&lt;/p&gt;
-&lt;div&gt;
-&lt;figure&gt;&lt;a href="https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-1.png" rel="noopener noreferrer" target="_blank"&gt;&lt;img alt="" decoding="async" height="526" sizes="(max-width: 1024px) 100vw, 1024px" src="https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-1-1024x526.png" srcset="https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-1-1024x526.png 1024w, https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-1-300x154.png 300w, https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-1-768x395.png 768w, https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-1-380x195.png 380w, https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-1-800x411.png 800w, https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-1-1160x596.png 1160w, https://hackread.com/wp-content/uploads/2026/12/NukeRAT-Malware-Gains-Stealthier-Variants-After-IIS-Attacks-1.png 1166w" width="1024" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;figcaption&gt;(Source: ReversingLabs)&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;/div&gt;
-&lt;p&gt;This research highlights why file hashes alone aren’t enough to detect the framework. NukeRAT creates a new implant for each listener configuration, producing different hashes even when the underlying code is the same.&lt;/p&gt;
-&lt;p&gt;To counter this new threat, ReversingLabs recommends monitoring network traffic and suspicious host activity instead. Organizations running affected IIS servers should also apply Microsoft’s patch and check for signs of earlier compromise.&lt;/p&gt;
-&lt;div&gt; &lt;div&gt;
-&lt;div&gt;
-&lt;div&gt;
-&lt;h5 id="deeba-ahmed"&gt;
-&lt;a href="https://hackread.com/author/deeba/" rel="author noopener noreferrer" target="_blank"&gt;
-							Deeba Ahmed						&lt;/a&gt;
-&lt;/h5&gt;
-&lt;div&gt;
-&lt;div&gt;
-								Deeba is a veteran cybersecurity reporter at Hackread.com with over a decade of experience covering cybercrime, vulnerabilities, and security events. Her expertise and in-depth analysis make her a key contributor to the platform’s trusted coverage.							&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;</content:encoded>
-      <guid isPermaLink="false">https://hackread.com/hackers-exploit-microsoft-iis-vulnerability-nukerat/</guid>
-      <category>cyber</category>
-      <category>Security</category>
-      <category>Malware</category>
-      <category>Cybersecurity</category>
-      <pubDate>Mon, 28 Dec 2026 09:38:54 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/hackers-exploit-microsoft-iis-vulnerability-nukerat.jpg" /><rssgen:body state="fetch" fetched="2026-12-31T09:08:01+00:00" source="5db7f18098dacddf3412bbc23dc95d62" /></item>
     <item>
       <title>Vodafone Data Breach Affects Up to 25,000 UK Customers</title>
       <link>https://hackread.com/vodafone-data-breach-25000-uk-customers/</link>
@@ -135,6 +53,7 @@
 &lt;a href="https://hackread.com/author/hackread/" rel="author noopener noreferrer" target="_blank"&gt;
 							Waqas						&lt;/a&gt;
 &lt;/h5&gt;
+
 &lt;div&gt;
 &lt;div&gt;
 								I am a UK-based cybersecurity journalist with a passion for covering the latest happenings in cybersecurity and tech world. I am also into gaming, reading and investigative journalism.							&lt;/div&gt;
@@ -149,12 +68,12 @@
       <category>Cyber Attack</category>
       <category>Cybersecurity</category>
       <pubDate>Mon, 28 Dec 2026 10:14:39 +0000</pubDate>
-    <dc:creator>Waqas</dc:creator><rssgen:body state="fetch" fetched="2026-12-31T09:08:04+00:00" source="cc5496331ebc20b321a66b394ad07b49" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/uk-vodafone-data-breach.jpg" /></item>
+    <dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2027-01-01T01:17:12+00:00" source="cc5496331ebc20b321a66b394ad07b49" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/uk-vodafone-data-breach.jpg" /></item>
     <item>
       <title>Passkeys Explained: A Faster, Safer Way to Log Into Your Crypto Account</title>
       <link>https://hackread.com/passkeys-explained-safer-way-log-crypto-account/</link>
       <description>For decades, online security has rested on something you know: a password and, more recently, a one-time code. That model has served the internet well. But as more of our financial lives move online, a simpler and stronger approach is taking its place. Passkeys are quickly becoming the new standard for logging in.</description>
-      <content:encoded>&lt;img alt="Passkeys Explained: A Faster, Safer Way to Log Into Your Crypto Account poster" src="https://hackread.com/wp-content/uploads/2026/12/passkeys-explained-safer-way-log-crypto-account.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/passkeys-explained-safer-way-log-crypto-account.jpg" alt="Passkeys Explained: A Faster, Safer Way to Log Into Your Crypto Account poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;For decades, online security has rested on something you know: a password and, more recently, a one-time code. That model has served the internet well. But as more of our financial lives move online, a simpler and stronger approach is taking its place.&lt;/p&gt;
 &lt;p&gt;Passkeys are quickly becoming the &lt;a data-id="102445" data-type="post" href="https://hackread.com/google-makes-passkeys-default-for-all-users/" rel="noopener noreferrer" target="_blank"&gt;new standard for logging in&lt;/a&gt;. They are faster than typing a password, easier than copying a code, and built to protect accounts even when a fake login page looks exactly like the real one.&lt;/p&gt;
 &lt;h3 id="passkeys-have-gone-mainstream"&gt;&lt;strong&gt;Passkeys have gone mainstream&lt;/strong&gt;&lt;/h3&gt;
@@ -188,7 +107,7 @@
       <category>cyber</category>
       <category>Crypto</category>
       <pubDate>Mon, 28 Dec 2026 14:32:52 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="fetch" fetched="2026-12-31T09:08:07+00:00" source="3ed139326ea3ffdccee8e098712efc06" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/passkeys-explained-safer-way-log-crypto-account.jpg" /></item>
+    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2027-01-01T01:17:14+00:00" source="3ed139326ea3ffdccee8e098712efc06" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/passkeys-explained-safer-way-log-crypto-account.jpg" /></item>
     <item>
       <title>Sompo Japan Warns of Up to 27.57M Records Exposed in Second Vendor Breach</title>
       <link>https://hackread.com/sompo-japan-27m-records-exposed-second-vendor-breach/</link>
@@ -215,6 +134,7 @@
 &lt;a href="https://hackread.com/author/deeba/" rel="author noopener noreferrer" target="_blank"&gt;
 							Deeba Ahmed						&lt;/a&gt;
 &lt;/h5&gt;
+
 &lt;div&gt;
 &lt;div&gt;
 								Deeba is a veteran cybersecurity reporter at Hackread.com with over a decade of experience covering cybercrime, vulnerabilities, and security events. Her expertise and in-depth analysis make her a key contributor to the platform’s trusted coverage.							&lt;/div&gt;
@@ -229,12 +149,12 @@
       <category>Cyber Attacks</category>
       <category>Data Breaches</category>
       <pubDate>Mon, 28 Dec 2026 15:16:14 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="fetch" fetched="2026-12-31T09:08:09+00:00" source="09b4f4a14110d1c8100ae191986f342e" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/sompo-japan-27m-records-exposed-second-vendor-breach.jpg" /></item>
+    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2027-01-01T01:17:17+00:00" source="09b4f4a14110d1c8100ae191986f342e" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/sompo-japan-27m-records-exposed-second-vendor-breach.jpg" /></item>
     <item>
       <title>eCurrency (ECR) Wallets: How to Verify Official Apps and Protect Your Keys</title>
       <link>https://hackread.com/ecurrency-ecr-wallet-verify-official-apps-protect-keys/</link>
       <description>How to protect your eCurrency (ECR) wallet from phishing and fake apps eCurrency is a Layer-1 blockchain built for digital payments, with 10-second blocks and post-quantum security, live since 2018.</description>
-      <content:encoded>&lt;img alt="eCurrency (ECR) Wallets: How to Verify Official Apps and Protect Your Keys poster" src="https://hackread.com/wp-content/uploads/2026/12/ecurrency-ecr-wallet-verify-official-apps-protect-keys.png" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/ecurrency-ecr-wallet-verify-official-apps-protect-keys.png" alt="eCurrency (ECR) Wallets: How to Verify Official Apps and Protect Your Keys poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;h3 id="how-to-protect-your-ecurrency-ecr-wallet-from-phishing-and-fake-apps"&gt;&lt;strong&gt;How to protect your eCurrency (ECR) wallet from phishing and fake apps&lt;/strong&gt;&lt;/h3&gt;
 &lt;p&gt;eCurrency is a Layer-1 blockchain built for digital payments, with 10-second blocks and post-quantum security, live since 2018. Like any cryptocurrency wallet owner, ECR holders need to consider two things: where the wallet application comes from and how the information needed to access it is stored.&lt;/p&gt;
 &lt;p&gt;The eCurrency wallet security comes down to three habits: downloading the wallet only from official sources, keeping the recovery phrase (&lt;a data-id="145416" data-type="post" href="https://hackread.com/scammers-physical-phishing-letters-ledger-wallet-seed/" rel="noopener noreferrer" target="_blank"&gt;&lt;strong&gt;seed phrase&lt;/strong&gt;&lt;/a&gt;) private and recognising fraudulent messages.&lt;/p&gt;
@@ -272,12 +192,12 @@
       <category>Blockchain</category>
       <category>Security</category>
       <pubDate>Mon, 28 Dec 2026 15:26:28 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/ecurrency-ecr-wallet-verify-official-apps-protect-keys.png" /><rssgen:body state="fetch" fetched="2026-12-31T09:08:12+00:00" source="67acbd9d7ee3a30709fde0536824fedf" /></item>
+    <dc:creator>Owais Sultan</dc:creator><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/ecurrency-ecr-wallet-verify-official-apps-protect-keys.png" /><rssgen:body state="cached" fetched="2027-01-01T01:17:19+00:00" source="67acbd9d7ee3a30709fde0536824fedf" /></item>
     <item>
       <title>AI threat detection: how it works and where it falls short for SOC teams</title>
       <link>https://hackread.com/ai-threat-detection-how-it-works-soc-teams/</link>
       <description>In late 2026, security teams worldwide are getting overwhelmed. There are more attacks than before, alerts pile up, and security data comes from many disconnected sources. Attackers leverage AI tools to accelerate intrusions and evade static controls.</description>
-      <content:encoded>&lt;img alt="AI threat detection: how it works and where it falls short for SOC teams poster" src="https://hackread.com/wp-content/uploads/2026/12/ai-threat-detection-how-it-works-soc-teams-1024x576.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/ai-threat-detection-how-it-works-soc-teams-1024x576.jpg" alt="AI threat detection: how it works and where it falls short for SOC teams poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;In late 2026, security teams worldwide are getting overwhelmed. There are more attacks than before, alerts pile up, and security data comes from many disconnected sources. Attackers leverage AI tools to accelerate intrusions and evade static controls. &lt;/p&gt;
 &lt;p&gt;IBM’s &lt;a href="https://www.ibm.com/reports/data-breach" rel="noopener noreferrer" target="_blank"&gt;Cost of a Data Breach Report 2026&lt;/a&gt; puts the global average breach cost at a record $4.99 million: a 12% increase compared to the previous year. AI threat detection helps spot suspicious patterns sooner, although its efficiency depends on data quality, model maintenance, and human oversight.&lt;/p&gt;
 &lt;h3 id="ai-threat-detection-in-security-operations-key-insights-for-soc-teams"&gt;&lt;strong&gt;AI threat detection in security operations: key insights for SOC teams&lt;/strong&gt;&lt;/h3&gt;
@@ -340,12 +260,12 @@
       <category>Security</category>
       <category>Technology</category>
       <pubDate>Mon, 28 Dec 2026 16:24:06 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="fetch" fetched="2026-12-31T09:08:15+00:00" source="826ea78c5933b7f046bd89bb6bd6ca34" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/ai-threat-detection-how-it-works-soc-teams-1024x576.jpg" /></item>
+    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2027-01-01T01:17:23+00:00" source="826ea78c5933b7f046bd89bb6bd6ca34" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/ai-threat-detection-how-it-works-soc-teams-1024x576.jpg" /></item>
     <item>
       <title>The Best Cloud Container Runtime Protection Tools (How Each Responds to Threats)</title>
       <link>https://hackread.com/best-cloud-container-runtime-protection-threats/</link>
       <description>On November 5, 2026, OpenSSH released a fix for the authentication bypass vulnerability known as SSHole, which affects musl-based Linux systems, including Alpine Linux, a common base image for containers.</description>
-      <content:encoded>&lt;img alt="The Best Cloud Container Runtime Protection Tools (How Each Responds to Threats) poster" src="https://hackread.com/wp-content/uploads/2026/12/Best-Cloud-Container-Runtime-Protection-Threats-1024x683.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+      <content:encoded>&lt;img src="https://hackread.com/wp-content/uploads/2026/12/Best-Cloud-Container-Runtime-Protection-Threats-1024x683.jpg" alt="The Best Cloud Container Runtime Protection Tools (How Each Responds to Threats) poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
 &lt;p&gt;On November 5, 2026, OpenSSH released a fix for the authentication bypass vulnerability known as SSHole, which affects musl-based Linux systems, including Alpine Linux, a common base image for containers. Working exploit code surfaced &lt;a href="https://hackread.com/hackers-exploit-old-openssh-bypass-linux-logins/" rel="noopener noreferrer" target="_blank"&gt;within about four hours&lt;/a&gt;, and researchers saw botnets and cryptominers using it the next day.&lt;/p&gt;
 &lt;p&gt;Once inside, attackers looked at running processes and containers, probed cloud metadata services for information and tried to plant their own SSH keys. By the time CISA added the flaw to its Known Exploited Vulnerabilities catalog on November 9, attackers had been using it for three days.&lt;/p&gt;
 &lt;p&gt;Patching container images means finding each affected one, rebuilding it and redeploying it, and that takes longer when old images contain Alpine-based SSH servers that teams have forgotten about. In the meantime, runtime protection tools are built to spot and stop an attacker while a still-vulnerable container keeps running.&lt;/p&gt;
@@ -438,7 +358,7 @@
       <category>cyber</category>
       <category>Security</category>
       <pubDate>Tue, 29 Dec 2026 17:22:11 +0000</pubDate>
-    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="fetch" fetched="2026-12-31T09:08:18+00:00" source="e9adf4f720aeadf29fe835c005421949" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/Best-Cloud-Container-Runtime-Protection-Threats-1024x683.jpg" /></item>
+    <dc:creator>Owais Sultan</dc:creator><rssgen:body state="cached" fetched="2027-01-01T01:17:25+00:00" source="e9adf4f720aeadf29fe835c005421949" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/Best-Cloud-Container-Runtime-Protection-Threats-1024x683.jpg" /></item>
     <item>
       <title>Google Confirms Hackers Stole Code From Two Gemini 4 AI Models</title>
       <link>https://hackread.com/google-hackers-stole-code-gemini-4-ai-models/</link>
@@ -470,6 +390,7 @@
 &lt;a href="https://hackread.com/author/deeba/" rel="author noopener noreferrer" target="_blank"&gt;
 							Deeba Ahmed						&lt;/a&gt;
 &lt;/h5&gt;
+
 &lt;div&gt;
 &lt;div&gt;
 								Deeba is a veteran cybersecurity reporter at Hackread.com with over a decade of experience covering cybercrime, vulnerabilities, and security events. Her expertise and in-depth analysis make her a key contributor to the platform’s trusted coverage.							&lt;/div&gt;
@@ -484,7 +405,7 @@
       <category>Data Breaches</category>
       <category>AI</category>
       <pubDate>Thu, 31 Dec 2026 01:01:38 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="fetch" fetched="2026-12-31T09:08:21+00:00" source="29c51c95493f971ca321bc2dab7bee9b" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/google-hackers-stole-code-gemini-4-ai-models.jpg" /></item>
+    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2027-01-01T01:17:28+00:00" source="29c51c95493f971ca321bc2dab7bee9b" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/google-hackers-stole-code-gemini-4-ai-models.jpg" /></item>
     <item>
       <title>New RPG Stealer Mac Malware Disguises Itself as Google Chrome Updates</title>
       <link>https://hackread.com/new-rpg-stealer-mac-malware-google-chrome-updates/</link>
@@ -517,6 +438,7 @@
 &lt;a href="https://hackread.com/author/deeba/" rel="author noopener noreferrer" target="_blank"&gt;
 							Deeba Ahmed						&lt;/a&gt;
 &lt;/h5&gt;
+
 &lt;div&gt;
 &lt;div&gt;
 								Deeba is a veteran cybersecurity reporter at Hackread.com with over a decade of experience covering cybercrime, vulnerabilities, and security events. Her expertise and in-depth analysis make her a key contributor to the platform’s trusted coverage.							&lt;/div&gt;
@@ -531,6 +453,124 @@
       <category>Malware</category>
       <category>Chrome</category>
       <pubDate>Thu, 31 Dec 2026 01:50:37 +0000</pubDate>
-    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="fetch" fetched="2026-12-31T09:08:24+00:00" source="7eba5c895031c1122a426d292c8fc75e" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/new-rpg-stealer-mac-malware-google-chrome-updates.jpg" /></item>
+    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2027-01-01T01:17:31+00:00" source="7eba5c895031c1122a426d292c8fc75e" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/new-rpg-stealer-mac-malware-google-chrome-updates.jpg" /></item>
+    <item>
+      <title>ARTEX Cyberattack Disrupts IT Systems at 28 Orlando Health Hospitals</title>
+      <link>https://hackread.com/artex-cyberattack-disrupts-orlando-health-network/</link>
+      <description>Orlando Health is working towards restoring hospital IT systems after suffering a cyberattack involving ARTEX, an AI-enabled hacking tool. It is one of Florida’s major healthcare providers operating 28 hospitals across Florida, Alabama and Puerto Rico.</description>
+      <content:encoded>&lt;img alt="ARTEX Cyberattack Disrupts IT Systems at 28 Orlando Health Hospitals poster" src="https://hackread.com/wp-content/uploads/2026/12/artex-cyberattack-disrupts-orlando-health-network-1-1024x683.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;Orlando Health is working towards restoring hospital IT systems after suffering a cyberattack involving ARTEX, an &lt;a href="https://hackread.com/hackers-use-ai-agents-exploit-papercut-zero-days/" rel="noopener noreferrer" target="_blank"&gt;AI-enabled hacking tool&lt;/a&gt;. It is one of Florida’s major healthcare providers operating 28 hospitals across Florida, Alabama and Puerto Rico.&lt;/p&gt;
+&lt;p&gt;Orlando Health took select IT systems offline on December 20, 2026, to protect patients and staff following a cyberattack. The healthcare provider publicly identified ARTEX on December 24 and said two days later that it believed the attack had been contained.&lt;/p&gt;
+&lt;p&gt;Still, the attack caused considerable disruption to electronic health records and some MyChart patient portal services. Hospital staff was forced to work without their usual digital tools. Doctors were allowed to issue paper prescriptions but these needed a special watermark and had to be fully completed to be accepted by pharmacies. &lt;/p&gt;
+&lt;p&gt;Epic, the provider of Orlando Health’s electronic health record system, was also supplying 400 secure Chromebooks to help hospital staff manage their work while the usual IT systems were unavailable.&lt;/p&gt;
+&lt;p&gt;The disruption also affected internal employee systems, prompting multiple password resets and round-the-clock IT assistance. Orlando Health confirmed that staff would receive their scheduled pay on January 4, although payslips would remain unavailable until its employee portal was restored.&lt;/p&gt;
+&lt;h3 id="hospital-systems-resuming-operations-slowly"&gt;&lt;strong&gt;Hospital Systems Resuming Operations Slowly&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;Orlando Health confirmed on December 30 that it had completed patient census reconciliation at all its facilities. The healthcare provider plans to begin restoring its Epic electronic health record system throughout the organisation on December 31, with dedicated teams monitoring the process. Full restoration has yet to be confirmed.&lt;/p&gt;
+&lt;p&gt;All Orlando Health emergency rooms in Florida remained open during the disruption. Medical group offices across Orlando Health and Baptist Health also continued seeing patients. Some MyChart features returned, allowing patients to access parts of their health information, although appointment scheduling, bill payments and prescription refills remained unavailable.&lt;/p&gt;
+&lt;p&gt;Despite the disruption, Orlando Health reported completing 502 surgeries, 92 cardiac catheterisations, 14 electrophysiology procedures and 140 endoscopy procedures on December 29 alone.&lt;/p&gt;
+&lt;p&gt;Dr. Samer Elbabaa also reported no cancellations of pediatric neurosurgery clinic visits or complex surgeries during the week. Fetal surgeries were being scheduled for the following days.&lt;/p&gt;
+&lt;h3 id="artex-adds-to-concerns-over-ai-assisted-attacks"&gt;&lt;strong&gt;ARTEX Adds to Concerns Over AI-Assisted Attacks&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;This incident comes after the &lt;a href="https://hackread.com/fbi-artex-ai-tool-hackers-gain-privileged-access/" rel="noopener noreferrer" target="_blank"&gt;FBI warned about possible malicious use of ARTEX &lt;/a&gt;to target mainstream industries, including healthcare. As Hackread.com previously reported, ARTEX uses AI agents to automate different parts of an attack from identifying vulnerable systems to exploiting them and stealing data, and in some cases, attackers reached privileged access in less than three hours.&lt;/p&gt;
+&lt;p&gt;At this speed, defenders have very little time to respond, especially in attacks involving healthcare where taking systems offline can affect everyday clinical work.&lt;/p&gt;
+&lt;p&gt;Orlando Health hasn’t publicly explained how attackers accessed its systems or confirmed whether patient or employee information was stolen. Its latest recovery updates are available on its &lt;a href="https://www.orlandohealth.com/updates" rel="noopener noreferrer" target="_blank"&gt;official cyber event page&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Orlando Health has also warned patients about scammers impersonating hospital employees through phone calls, text messages and emails requesting money or personal information. Staff have separately been warned against text messages containing password reset requests, which the organisation says its IT department does not send.&lt;/p&gt;
+&lt;h3 id="experts-commentary"&gt;&lt;strong&gt;Experts’ Commentary&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;The Orlando Health incident also raises concerns about how well healthcare providers can maintain patient care when critical IT systems become unavailable. Cybersecurity experts speaking to Hackread.com pointed to the importance of being able to isolate compromised systems without disrupting essential clinical services, as well as having tested procedures for operating and recovering without electronic health records.&lt;/p&gt;
+&lt;p&gt;“One of the more sobering realities of cybersecurity is that an adversary doesn’t necessarily have to take your critical systems offline. They may simply create the conditions under which you have to do it yourself,” said Darin Fredde, Senior Director and Offensive Security Evangelist, Ridge Security.&lt;/p&gt;
+&lt;p&gt;“That is where architectural decisions around segmentation, identity, shared infrastructure, and application dependencies become incredibly important. We need to continuously challenge those architectural assumptions through offensive testing and independently validate our ability to isolate a threat while preserving critical business and clinical functions.”&lt;/p&gt;
+&lt;p&gt;Fredde also noted that AI-assisted attacks leave healthcare organisations less time to make decisions that could have serious consequences for patient care.&lt;/p&gt;
+&lt;p&gt;“While the electronic health record system is offline, healthcare continues. Patients are admitted, medications are administered, prescriptions are written, and clinical decisions are made. All that activity must ultimately be reconciled with the digital environment. Restoring yesterday’s technology does not automatically restore today’s operational reality.”&lt;/p&gt;
+&lt;p&gt;“Orlando Health pulled its own plug, and that was the right call. Taking systems offline on purpose is a hard decision for a hospital. It’s a lot better than letting the attacker make it for you,” said Keenan Skelly, Founder &amp;amp; CEO, Divergent Labs.&lt;/p&gt;
+&lt;p&gt;“ARTEX didn’t invent a new way to break in. It runs the old playbook at machine speed: find the hole, get in, move up, take what you can. If your response plan starts with a meeting, you’ve already lost the first round. Decide today who has the authority to disconnect, and what gets disconnected first.”&lt;/p&gt;
+&lt;p&gt;“Can your people work on paper for a week? Can you reach each other if the phones go down with everything else? Orlando Health is sharing what it learned with other health systems. Every organization should read it, not just hospitals.”&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Photo by &lt;a href="https://www.pexels.com/photo/body-images-on-computer-screen-in-hospital-15277956/" rel="nofollow noopener noreferrer" target="_blank"&gt;Charlss GonzHu/Pexels&lt;/a&gt;)&lt;/em&gt;&lt;/p&gt;
+&lt;div&gt; &lt;div&gt;
+&lt;div&gt;
+&lt;div&gt;
+&lt;h5 id="deeba-ahmed"&gt;
+&lt;a href="https://hackread.com/author/deeba/" rel="author noopener noreferrer" target="_blank"&gt;
+							Deeba Ahmed						&lt;/a&gt;
+&lt;/h5&gt;
+
+&lt;div&gt;
+&lt;div&gt;
+								Deeba is a veteran cybersecurity reporter at Hackread.com with over a decade of experience covering cybercrime, vulnerabilities, and security events. Her expertise and in-depth analysis make her a key contributor to the platform’s trusted coverage.							&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</content:encoded>
+      <guid isPermaLink="false">https://hackread.com/artex-cyberattack-disrupts-orlando-health-network/</guid>
+      <category>cyber</category>
+      <category>Security</category>
+      <category>Cyber Attacks</category>
+      <category>AI</category>
+      <pubDate>Thu, 31 Dec 2026 14:22:43 +0000</pubDate>
+    <dc:creator>Deeba Ahmed</dc:creator><rssgen:body state="cached" fetched="2027-01-01T01:17:34+00:00" source="842465f01ded439c95d0ae538b07e9dd" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/artex-cyberattack-disrupts-orlando-health-network-1-1024x683.jpg" /></item>
+    <item>
+      <title>Hackers Use Fake Microsoft Updates to Install Data-Stealing Browser Extensions</title>
+      <link>https://hackread.com/hackers-fake-microsoft-updates-data-browser-extensions/</link>
+      <description>Cybercriminals are impersonating Microsoft software updates to infect Windows computers with malicious browser extensions designed to steal banking credentials, cryptocurrency account information and other sensitive data.</description>
+      <content:encoded>&lt;img alt="Hackers Use Fake Microsoft Updates to Install Data-Stealing Browser Extensions poster" src="https://hackread.com/wp-content/uploads/2026/12/hackers-fake-microsoft-updates-data-browsers-extensions.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;Cybercriminals are impersonating &lt;a href="https://hackread.com/microsoft-december-2026-patch-tuesday-critical-flaws/" rel="noopener noreferrer" target="_blank"&gt;Microsoft software updates&lt;/a&gt; to infect Windows computers with malicious browser extensions designed to steal banking credentials, cryptocurrency account information and other sensitive data. The malware also installs a remote access component that appears capable of allowing attackers to control victims’ browsers.&lt;/p&gt;
+&lt;p&gt;Researchers at Fortinet’s FortiGuard Labs documented the campaign in a December 29 report, identifying Portuguese-language error messages and Microsoft-branded files used to disguise malicious activity.&lt;/p&gt;
+&lt;h3 id="fake-microsoft-updates-hide-malware-installation"&gt;&lt;strong&gt;Fake Microsoft Updates Hide Malware Installation&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;The infection begins when a victim runs a malicious JScript file disguised as a Microsoft update. A fake Windows error message in Portuguese then tells the user that the application is corrupted or incompatible with their operating system.&lt;/p&gt;
+&lt;div&gt;
+&lt;figure&gt;&lt;a href="https://hackread.com/wp-content/uploads/2026/12/hackers-fake-microsoft-updates-data-browser-extensions.png" rel="noopener noreferrer" target="_blank"&gt;&lt;img alt="Hackers Use Fake Microsoft Updates to Install Data-Stealing Browser Extensions" decoding="async" height="250" sizes="(max-width: 552px) 100vw, 552px" src="https://hackread.com/wp-content/uploads/2026/12/hackers-fake-microsoft-updates-data-browser-extensions.png" srcset="https://hackread.com/wp-content/uploads/2026/12/hackers-fake-microsoft-updates-data-browser-extensions.png 552w, https://hackread.com/wp-content/uploads/2026/12/hackers-fake-microsoft-updates-data-browser-extensions-300x136.png 300w, https://hackread.com/wp-content/uploads/2026/12/hackers-fake-microsoft-updates-data-browser-extensions-380x172.png 380w" width="552" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;figcaption&gt;Fake Windows error message in Portuguese displayed while the malware continues its installation in the background. (Image: Fortinet)&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;p&gt;While the error appears on screen, the malware continues running. It uses DLL sideloading and PowerShell to install a malicious software package containing Python components and an executable disguised as &lt;code&gt;ChromeUpdate.exe&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;During installation, the malware forcibly closes the victim’s browser to add a malicious extension presented as a generic viewer. The campaign targets six browsers:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Arc&lt;/li&gt;
+&lt;li&gt;Opera&lt;/li&gt;
+&lt;li&gt;Brave&lt;/li&gt;
+&lt;li&gt;Google Chrome&lt;/li&gt;
+&lt;li&gt;Microsoft Edge&lt;/li&gt;
+&lt;li&gt;Mozilla Firefox&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The malware establishes persistence through scheduled Windows tasks and startup scripts. It can also suppress Microsoft Edge’s warning about extensions running in developer mode.&lt;/p&gt;
+&lt;h3 id="banking-credentials-and-authentication-codes-targeted"&gt;&lt;strong&gt;Banking Credentials and Authentication Codes Targeted&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;Once installed, the extension communicates with an attacker-controlled server that supplies instructions on which websites and information to monitor. These instructions can be changed remotely without reinstalling the malware.&lt;/p&gt;
+&lt;p&gt;Researchers identified targets including domestic and international banks, investment companies, credit unions, cryptocurrency exchanges and payment services. The configuration also covers Brazilian commercial and government domains, webmail, e-commerce and corporate collaboration platforms.&lt;/p&gt;
+&lt;p&gt;According to the company’s &lt;a href="https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data" rel="nofollow noopener noreferrer" target="_blank"&gt;blog post&lt;/a&gt; shared with Hackread.com ahead of publication, the malicious extension is capable of collecting:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Screenshots of webpages&lt;/li&gt;
+&lt;li&gt;Keystrokes and form entries&lt;/li&gt;
+&lt;li&gt;Data entered through virtual keyboards&lt;/li&gt;
+&lt;li&gt;Browser cookies and session information&lt;/li&gt;
+&lt;li&gt;Banking PINs and one-time passwords (OTPs)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Stolen session cookies could allow criminals to access accounts without requesting the victim’s password again, while intercepted authentication codes could be used to authorise fraudulent transactions.&lt;/p&gt;
+&lt;div&gt;
+&lt;figure&gt;&lt;a href="https://hackread.com/wp-content/uploads/2026/12/hackers-fake-microsoft-updates-data-browser-extension.png" rel="noopener noreferrer" target="_blank"&gt;&lt;img alt="Hackers Use Fake Microsoft Updates to Install Data-Stealing Browser Extensions" decoding="async" height="384" sizes="(max-width: 690px) 100vw, 690px" src="https://hackread.com/wp-content/uploads/2026/12/hackers-fake-microsoft-updates-data-browser-extension.png" srcset="https://hackread.com/wp-content/uploads/2026/12/hackers-fake-microsoft-updates-data-browser-extension.png 690w, https://hackread.com/wp-content/uploads/2026/12/hackers-fake-microsoft-updates-data-browser-extension-300x167.png 300w, https://hackread.com/wp-content/uploads/2026/12/hackers-fake-microsoft-updates-data-browser-extension-379x211.png 379w" width="690" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;&lt;/a&gt;&lt;figcaption&gt;Configuration retrieved from the attackers’ server showing instructions for collecting screenshots and browser cookies. (Image: Fortinet)&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;h3 id="attackers-could-remotely-control-browsers"&gt;&lt;strong&gt;Attackers Could Remotely Control Browsers&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;Fortinet also identified a remote access module called &lt;code&gt;Serena.pyd&lt;/code&gt;. Analysis suggests it can operate a hidden Chrome instance, transmit live images of browser activity through WebSocket connections and receive remote commands. However, researchers did not observe the module operating during their investigation.&lt;/p&gt;
+&lt;p&gt;Fortinet classified the campaign as a high-severity threat but did not disclose the number of infected computers or identify the attackers.&lt;/p&gt;
+&lt;p&gt;Windows users should avoid installing updates from unsolicited downloads, regularly review their browser extensions and remove unfamiliar software. Anyone who suspects an infection should change passwords, revoke active sessions from a separate, trusted device and contact their bank if financial accounts have been accessed.&lt;/p&gt;
+&lt;div&gt; &lt;div&gt;
+&lt;div&gt;
+&lt;div&gt;
+&lt;h5 id="waqas"&gt;
+&lt;a href="https://hackread.com/author/hackread/" rel="author noopener noreferrer" target="_blank"&gt;
+							Waqas						&lt;/a&gt;
+&lt;/h5&gt;
+
+&lt;div&gt;
+&lt;div&gt;
+								I am a UK-based cybersecurity journalist with a passion for covering the latest happenings in cybersecurity and tech world. I am also into gaming, reading and investigative journalism.							&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</content:encoded>
+      <guid isPermaLink="false">https://hackread.com/hackers-fake-microsoft-updates-data-browser-extensions/</guid>
+      <category>cyber</category>
+      <category>Security</category>
+      <category>Malware</category>
+      <category>Microsoft</category>
+      <pubDate>Thu, 31 Dec 2026 17:19:54 +0000</pubDate>
+    <dc:creator>Waqas</dc:creator><rssgen:body state="cached" fetched="2027-01-01T01:17:37+00:00" source="8a5b57e69e52775090f2398d6aff581c" /><media:thumbnail url="https://hackread.com/wp-content/uploads/2026/12/hackers-fake-microsoft-updates-data-browsers-extensions.jpg" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>

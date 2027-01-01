@@ -8,8 +8,8 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 11:06:32 +0000</lastBuildDate>
-    <pubDate>Thu, 31 Dec 2026 11:06:32 +0000</pubDate>
+    <lastBuildDate>Fri, 01 Jan 2027 01:06:42 +0000</lastBuildDate>
+    <pubDate>Fri, 01 Jan 2027 01:06:42 +0000</pubDate>
     <ttl>60</ttl>
     <item>
       <title>The cloud’s External layer: how pentesters cross the first trust boundary</title>
@@ -29,6 +29,7 @@
 &lt;p&gt;As usual, before we dive in, here are a few complex terms used in this article.&lt;/p&gt;
 &lt;details&gt;
 &lt;summary&gt;&lt;strong&gt;Show definitions&lt;/strong&gt;&lt;/summary&gt;
+
 &lt;p&gt;&lt;strong&gt;Management ingress&lt;/strong&gt; is customer input that changes the configuration or state of cloud resources throughout their lifecycle, from YAML manifests and JSON parameters in API requests to settings for extensions, network bindings, node types, and backups.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Public data ingress&lt;/strong&gt; is the name for the interfaces customers use to interact with a deployed, running cloud service: a PostgreSQL connection port, the S3 API, message brokers, an SQL console, a serverless function’s HTTP endpoint, or a Kubernetes Ingress controller. What users send here isn’t resource configuration but the data the product handles in normal operation.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Provider-mediated processing&lt;/strong&gt; is the scenario when a customer submits a URL, archive, backup, image, or other artifact, and the platform’s own components download, unpack, convert, scan, restore, or run it, even before the guest OS starts.&lt;/p&gt;
@@ -223,7 +224,7 @@ The practical takeaway is simple: any field where a customer can supply a URL is
       <category>cyber</category>
       <category>Security technologies</category>
       <category>Publications</category>
-      <category>Cloud Computing</category>
+      <category>SSRF</category>
       <pubDate>Mon, 14 Dec 2026 10:00:49 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/11144001/cloud2-trust-boundary_securelist-featured_1200x600-990x400.jpg" /><dc:creator>Matvey Bukhtoyarov, Kaspersky Security Services</dc:creator></item>
     <item>
@@ -439,9 +440,9 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
 &lt;/strong&gt;&lt;a href="https://opentip.kaspersky.com/https%3A%2F%2Fgitee.com%2Fstandar%2Fplug-in-2%2Fraw%2Fmaster%2FQQGame.exe/?utm_source=SL&amp;amp;utm_medium=SL&amp;amp;utm_campaign=SL&amp;amp;icid=gl_sl_opentip-lnk_sm-team_dc6980ac7199a9c7" rel="noopener noreferrer" target="_blank"&gt;hxxps://gitee[.]com/standar/plug-in-2/raw/master/QQGame[.]exe&lt;/a&gt;&lt;/p&gt;</content:encoded>
       <guid isPermaLink="false">https://securelist.com/tr/valleyrat-targets-belarus/122281/</guid>
       <category>cyber</category>
-      <category>Malware Technologies</category>
-      <category>Instant Messengers</category>
-      <category>Targeted attacks</category>
+      <category>RAT Trojan</category>
+      <category>Backdoor</category>
+      <category>Silver Fox</category>
       <pubDate>Tue, 15 Dec 2026 08:48:06 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15054631/silver-fox_securelist-featured_1200x600-990x400.jpg" /><dc:creator>Kaspersky</dc:creator></item>
     <item>
@@ -613,7 +614,7 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>cyber</category>
       <category>Malware descriptions</category>
       <category>Security technologies</category>
-      <category>Microsoft Windows</category>
+      <category>Supply-chain attack</category>
       <pubDate>Wed, 16 Dec 2026 08:00:30 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15205720/pickles1_securelist-featured_1200x600-990x400.jpg" /><dc:creator>Ilya Martynov</dc:creator></item>
     <item>
@@ -1170,9 +1171,11 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
 &lt;p&gt;The first question is a practical one: does a connectome-based classifier produce more accurate results than the classical approach? As a baseline for comparing the outputs, I used TF-IDF (term frequency–inverse document frequency) with logistic regression. TF-IDF is a statistical measure of how significant a particular word is relative to all words in a text.&lt;/p&gt;
 &lt;p&gt;The second question is far more interesting: do we really need a fly’s brain, or is a random graph with the same characteristics enough to solve our task? To answer this question, I added a control model: the same network, but with the connection targets randomly shuffled. It retains all the parameters of the connectome-based model: the number of neurons and synapses, the weight distribution, and the share of inhibitory connections. The only change is what’s connected to what.&lt;/p&gt;
 &lt;p&gt;Initial results were disappointing.&lt;/p&gt;
+
 &lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Accuracy comparison of three models, first stage (&lt;a href="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195432/01-en-fly-charts.png" rel="noopener noreferrer" target="_blank"&gt;download&lt;/a&gt;)&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;The classifier’s accuracy didn’t even reach 0.7, while TF-IDF scored above 0.9. More interestingly still, the randomly rewired graph performed better than the connectome model.&lt;/p&gt;
 &lt;p&gt;Now let’s compare the time it takes to check a single message: the connectome is hundreds of times slower than TF-IDF.&lt;/p&gt;
+
 &lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Time needed to check one email, three models, ms, first stage (&lt;a href="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20195629/02-en-fly-charts.png" rel="noopener noreferrer" target="_blank"&gt;download&lt;/a&gt;)&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;A dismal result. But is it really all that bad?&lt;/p&gt;
 &lt;h2 id="whats-the-problem"&gt;What’s the problem?&lt;/h2&gt;
@@ -1210,9 +1213,12 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
 &lt;p&gt;This way, we get twice as many results, which answer two different questions: “What’s the overall nature of the text?” and “Does it contain signs of vishing?”&lt;/p&gt;
 &lt;h2 id="final-result"&gt;Final result&lt;/h2&gt;
 &lt;p&gt;After all the changes and experiments, it finally paid off: the model’s accuracy reached 0.94! That’s on par with the TF-IDF approach and better than the control model with shuffled “wiring”.&lt;/p&gt;
+
 &lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Accuracy comparison of three models, second stageе (&lt;a href="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20200108/03-en-fly-charts.png" rel="noopener noreferrer" target="_blank"&gt;download&lt;/a&gt;)&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;However, accuracy alone isn’t enough to judge how effective an algorithm is. The optimized model did start producing good results, but we should also consider criteria such as model training time and the time needed to check one email.&lt;/p&gt;
+
 &lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Time needed to train three models, s, second stage (&lt;a href="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20200306/04-en-fly-charts.png" rel="noopener noreferrer" target="_blank"&gt;download&lt;/a&gt;)&lt;/em&gt;&lt;/p&gt;
+
 &lt;p style="text-align: center;font-style: italic;font-weight: normal;margin-top: -10px;"&gt;&lt;em&gt;Time needed to check one email, three models, ms, second stage (&lt;a href="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/20200416/05-en-fly-charts.png" rel="noopener noreferrer" target="_blank"&gt;download&lt;/a&gt;)&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Given the unconventional nature of our experiment, training time isn’t that critical and it can lag behind that of the traditional TF-IDF approach. Check time, however, is crucial when it comes to detecting TOAD attacks, and this is where our model underperforms. In practice, at a scale of hundreds of thousands of emails, a scanning speed orders of magnitude slower than modern methods falls short of what’s required for email threat detection. We could keep experimenting and fine-tuning the algorithm. But we’ve already achieved what we set out to do in this experiment. Given how difficult the model is to implement and the fact that it can’t be used in production, there’s little point in optimizing it further.&lt;/p&gt;
 &lt;h2 id="conclusion"&gt;Conclusion&lt;/h2&gt;
@@ -1221,7 +1227,7 @@ cmd.exe /c rmdir /s /q “%userprofile%\AppData\Roaming\360se6\User Data\Default
       <category>cyber</category>
       <category>Spam and phishing</category>
       <category>Research</category>
-      <category>Scam</category>
+      <category>Phishing</category>
       <pubDate>Tue, 22 Dec 2026 08:00:17 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/21083830/fly-connectome-featured-image-990x400.jpg" /><dc:creator>Roman Dedenok</dc:creator></item>
     <item>
@@ -1357,7 +1363,7 @@ if result_A != result_B or result_B != result_C:
       <category>cyber</category>
       <category>SOC, TI and IR posts</category>
       <category>Incidents</category>
-      <category>Web3</category>
+      <category>Proof-of-Concept</category>
       <pubDate>Wed, 23 Dec 2026 10:00:34 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/22101747/verus-ethereum-incident-featured-image-990x400.jpg" /><dc:creator>Elsayed Elrefaei, Kaspersky Security Services</dc:creator></item>
     <item>
@@ -1557,8 +1563,8 @@ Modularity lets you maintain parallel version streams for the same package. For 
       <guid isPermaLink="false">https://securelist.com/operation-system-vulnerability-management/122477/</guid>
       <category>cyber</category>
       <category>Security technologies</category>
-      <category>Vulnerabilities</category>
       <category>Vulnerability management</category>
+      <category>Vulnerabilities</category>
       <pubDate>Thu, 24 Dec 2026 08:00:08 +0000</pubDate>
     <media:thumbnail url="https://securelist-media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/21183015/os-vulnerability-management_1_securelist-featured_1200x600_x2-990x400.jpg" /><dc:creator>Igor Andreev, Ilya Denisenko</dc:creator></item>
     <item>
