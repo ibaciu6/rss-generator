@@ -1,3 +1,13 @@
+# [2027-01-01] - Publish test calendar fix
+
+- **First-seen pubDate test no longer hardcodes the release year.**
+  The fixture used a fixed 2027-10-31 release date and asserted
+  "2027" was absent from the first-seen pubDate; on 2027-01-01 the
+  first-seen stamp itself fell in 2027, so the publish workflow's
+  test step failed twice and generation never ran (run
+  53064067580). The release date is now relative (now + 400 days),
+  like the other age-dependent fixtures. No production code changed.
+
 # [2026-12-31] - Reader updated-feeds toggle
 
 - **Sidebar shows only updated feeds by default.** An All/Updated
