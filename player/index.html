@@ -151,10 +151,11 @@
             min-height: 100dvh;
         }
         /* Title first: the top bar names what is playing (H1 + meta), with
-           episode stepping and Setup as the actions on the right (theme
-           picker inside Setup). The video is the hero below it; the server
-           controls live in the deck under the stage, and the manual lookup
-           collapses away. */
+           episode stepping as the action on the right. Setup is a
+           once-only job (theme picker, userscript links), so it lives in
+           the page footer, out of the playback controls' way. The video
+           is the hero below the bar; the server controls live in the deck
+           under the stage, and the manual lookup collapses away. */
         .topbar {
             background: var(--panel-bg);
             border-bottom: 1px solid var(--control-border);
@@ -356,6 +357,26 @@
         }
         .episode-nav { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; }
         .topactions .episode-nav .server-btn { padding: 0 14px; }
+        /* Episode stepping is the top bar's main action, so it is coloured
+           to stand out from the quiet server chips: Catppuccin blue for
+           Previous, green for Next, crust text on both (readable in every
+           theme, since the fills do not change with the palette). */
+        #prevEpisode, #nextEpisode {
+            color: #11111b;
+            font-weight: 700;
+        }
+        #prevEpisode { background: #89b4fa; border-color: #89b4fa; }
+        #nextEpisode { background: #a6e3a1; border-color: #a6e3a1; }
+        #prevEpisode:hover, #nextEpisode:hover { filter: brightness(1.08); }
+        /* A disabled step (season start/end) must not keep the colour:
+           the id rules above would otherwise outrank .server-btn:disabled. */
+        #prevEpisode:disabled, #nextEpisode:disabled,
+        #prevEpisode:disabled:hover, #nextEpisode:disabled:hover {
+            background: var(--panel-bg);
+            border-color: var(--control-border);
+            color: var(--muted);
+            filter: none;
+        }
         /* `display: flex` above would otherwise win over [hidden]. */
         .episode-nav[hidden] { display: none; }
         .ep-now { font-size: 16px; font-weight: 600; padding: 0 4px; white-space: nowrap; }
@@ -512,8 +533,25 @@
             flex: 1;
         }
         .manual input[name="pageurl"] { width: 26em; max-width: 100%; }
-        /* Setup box for userscript installation, in the top bar's actions. */
+        /* Setup box for userscript installation and the theme picker.
+           Used once, so it sits in the page footer as a quiet button;
+           the panel opens upward from there. */
+        .page-foot {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px 28px;
+            display: flex;
+            justify-content: flex-end;
+        }
         .setup-box { position: relative; }
+        #setupToggle {
+            background: transparent;
+            border-color: transparent;
+            color: var(--muted);
+            font-size: 13px;
+            padding: 0 12px;
+        }
+        #setupToggle:hover { background: var(--control-bg); color: var(--chrome-text); }
         .manual-link {
             background: var(--panel-bg);
             color: var(--control-text);
@@ -530,11 +568,13 @@
         }
         .manual-hint { color: var(--error-text); font-weight: 600; align-self: center; }
         .manual-hint:empty { display: none; }
-        /* Opening Setup never reflows the bar: the links drop as a panel. */
+        /* Opening Setup never reflows the page: the links rise as a panel
+           above the footer button. */
         .setup-panel {
             position: absolute;
-            top: calc(100% + 6px);
+            bottom: calc(100% + 6px);
             right: 0;
+            width: min(360px, calc(100vw - 24px));
             display: flex;
             gap: 8px;
             align-items: center;
@@ -550,8 +590,8 @@
             * { transition: none !important; }
         }
         /* Phones: the stage leads, chips fill their rows, and episode
-           stepping stays in the top bar beside Setup with short labels,
-           so Previous/Next never cover the video or the deck. */
+           stepping stays in the top bar with short labels, so
+           Previous/Next never cover the video or the deck. */
         @media (max-width: 640px) {
             .topbar { padding: 8px 12px; gap: 8px; }
             h1 { font-size: 17px; white-space: normal; }
@@ -572,8 +612,8 @@
             .manual-page-fields label { flex: 1 1 100%; }
             .topactions { gap: 6px; }
             .topactions .episode-nav { gap: 6px; }
-            .topactions .episode-nav .server-btn,
-            #setupToggle { padding: 0 10px; font-size: 14px; }
+            .topactions .episode-nav .server-btn { padding: 0 10px; font-size: 14px; }
+            .page-foot { padding: 0 12px 28px; }
             .episode-nav .ep-word, .episode-nav .ep-now { display: none; }
         }
     </style>
@@ -591,31 +631,14 @@
                 <span class="ep-now" id="episodeNow"></span>
                 <button type="button" class="server-btn" id="nextEpisode">Next <span class="ep-word">episode</span> &#8250;</button>
             </nav>
-            <div class="setup-box">
-                <button type="button" class="server-btn" id="setupToggle" aria-expanded="false" aria-controls="setupPanel" title="Show setup options">Setup</button>
-                <div class="setup-panel" id="setupPanel" hidden>
-                    <label class="theme-picker" for="themeSelect">Theme
-                        <select id="themeSelect" title="Player colour theme; remembered on this device">
-                            <option value="catppuccin" selected>Catppuccin</option>
-                            <option value="dark">Dark</option>
-                            <option value="midnight">Midnight</option>
-                            <option value="slate">Slate</option>
-                            <option value="light">Light</option>
-                        </select>
-                    </label>
-                    <a class="manual-link" href="https://www.greasemonkey.com/" target="_blank" rel="noopener noreferrer" title="Userscript manager (Firefox) needed to install the Open-in-player script.">Greasemonkey &#8599;</a>
-                    <a class="manual-link" href="https://github.com/uBlockOrigin/uBOL-home#ubo-lite" target="_blank" rel="noopener noreferrer" title="uBO Lite content blocker to filter ads on embed players.">uBO Lite &#8599;</a>
-                    <a class="manual-link" id="openInPlayerScriptLink" href="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-open-in-player.user.js" target="_blank" rel="noopener noreferrer" title="Install this userscript to add an 'Open in RSS Player' button on TMDb movie/TV pages.">Userscript &#8599;</a>
-                </div>
-            </div>
         </div>
     </header>
     <main>
         <!-- DOM order is deck, stage, lookup; flex order paints stage,
              deck, lookup. A D-pad/tab walk therefore reaches episode nav,
-             Setup, servers, try-next and open-in-new-window before entering
+             servers, try-next and open-in-new-window before entering
              the embed iframe (which can hold focus), with the lookup
-             summary as a landing spot after it. -->
+             summary and the footer Setup as landing spots after it. -->
         <section class="deck" aria-label="Playback controls">
             <div class="deck-row">
                 <span class="deck-label" id="serverLabel">Server &mdash; switch if playback fails</span>
@@ -678,6 +701,25 @@
             </form>
         </details>
     </main>
+    <footer class="page-foot">
+        <div class="setup-box">
+            <button type="button" class="server-btn" id="setupToggle" aria-expanded="false" aria-controls="setupPanel" title="Show setup options">Setup</button>
+            <div class="setup-panel" id="setupPanel" hidden>
+                <label class="theme-picker" for="themeSelect">Theme
+                    <select id="themeSelect" title="Player colour theme; remembered on this device">
+                        <option value="catppuccin" selected>Catppuccin</option>
+                        <option value="dark">Dark</option>
+                        <option value="midnight">Midnight</option>
+                        <option value="slate">Slate</option>
+                        <option value="light">Light</option>
+                    </select>
+                </label>
+                <a class="manual-link" href="https://www.greasemonkey.com/" target="_blank" rel="noopener noreferrer" title="Userscript manager (Firefox) needed to install the Open-in-player script.">Greasemonkey &#8599;</a>
+                <a class="manual-link" href="https://github.com/uBlockOrigin/uBOL-home#ubo-lite" target="_blank" rel="noopener noreferrer" title="uBO Lite content blocker to filter ads on embed players.">uBO Lite &#8599;</a>
+                <a class="manual-link" id="openInPlayerScriptLink" href="https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-open-in-player.user.js" target="_blank" rel="noopener noreferrer" title="Install this userscript to add an 'Open in RSS Player' button on TMDb movie/TV pages.">Userscript &#8599;</a>
+            </div>
+        </div>
+    </footer>
 
     <script>
         /* GENERATED:BEGIN player-servers (scripts/generate_player.py) */
@@ -1164,7 +1206,7 @@
             if (grabButton) grabButton.addEventListener('click', grab);
         }
 
-        // The Setup button in the top bar expands to reveal the theme
+        // The Setup button in the page footer expands to reveal the theme
         // picker, the userscript manager (Greasemonkey) and the
         // Open-in-player userscript; clicking again folds it back.
         function initSetupToggle() {

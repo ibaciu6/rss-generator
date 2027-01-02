@@ -426,7 +426,7 @@ EPISODE = (
 @requires_chromium
 class TestEpisodeStepper:
     """A TV episode has neighbours, so the top bar carries
-    Previous/Next beside Setup, on the same line.
+    Previous/Next, coloured to stand out.
     A step is a plain navigation of
     the player's own URL: it changes only the season/episode pair and keeps
     every parameter that still names the same title. A movie, or a series page
@@ -442,26 +442,43 @@ class TestEpisodeStepper:
             "Next episode \u203a",
         ]
 
-    def test_the_stepper_sits_in_the_topbar_beside_setup(self, page):
+    def test_the_stepper_sits_in_the_topbar(self, page):
         """Episode stepping is a playback control, not part of the manual
-        lookup: it sits in the top bar on the same line as Setup, names the
-        current episode between the buttons, and the lookup stays
-        collapsed."""
+        lookup: it sits in the top bar, names the current episode between
+        the buttons, and the lookup stays collapsed. Setup, a once-only
+        job, is not in the top bar any more."""
         _open(page, EPISODE)
 
         assert page.locator(".topactions #episodeNav").count() == 1
         assert page.locator(".deck #episodeNav").count() == 0
         assert page.locator("#manual #episodeNav").count() == 0
+        assert page.locator(".topbar #setupToggle").count() == 0
         assert page.inner_text("#episodeNow") == "S1 · E8"
         stage = page.locator(".stage").bounding_box()
         nav = page.locator("#episodeNav").bounding_box()
-        setup = page.locator("#setupToggle").bounding_box()
         assert nav["y"] + nav["height"] <= stage["y"] + 1
-        # Same line as Setup: vertical ranges overlap, nav left of it.
-        assert nav["y"] < setup["y"] + setup["height"]
-        assert setup["y"] < nav["y"] + nav["height"]
-        assert nav["x"] + nav["width"] <= setup["x"] + 1
         assert not page.evaluate("document.getElementById('lookup').open")
+
+    def test_the_stepper_buttons_are_coloured_to_stand_out(self, page):
+        """Previous is Catppuccin blue, Next green, both bold with crust
+        text; a disabled step drops the colour so the season end reads
+        as an end."""
+        _open(page, EPISODE)
+
+        def style(selector):
+            return page.eval_on_selector(
+                selector,
+                "e => { const c = getComputedStyle(e);"
+                " return [c.backgroundColor, c.color, c.fontWeight]; }",
+            )
+
+        assert style("#prevEpisode") == ["rgb(137, 180, 250)", "rgb(17, 17, 27)", "700"]
+        assert style("#nextEpisode") == ["rgb(166, 227, 161)", "rgb(17, 17, 27)", "700"]
+
+        _open(page, "tmdb=156933&type=tv&season=1&episode=1")
+        assert page.is_disabled("#prevEpisode")
+        assert style("#prevEpisode")[0] != "rgb(137, 180, 250)"
+        assert style("#nextEpisode")[0] == "rgb(166, 227, 161)"
 
     def test_a_late_frame_load_retracts_the_error_overlay(self, page):
         """An embed can be playing while its document is still loading
@@ -1350,15 +1367,18 @@ class TestOpenInPlayerUserscriptLink:
             "https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-open-in-player.user.js"
         )
 
-    def test_the_setup_toggle_sits_in_the_top_bar_actions(self, page):
-        """Setup is the quiet top-bar action, clear of the title; the
-        theme picker lives inside its panel, hidden until opened."""
+    def test_the_setup_toggle_sits_in_the_page_footer(self, page):
+        """Setup is used once, so it is a quiet footer button below the
+        lookup, not a top-bar action; the theme picker lives inside its
+        panel, hidden until opened, and the panel rises above the
+        button instead of pushing past the page end."""
         _manual(page, "")
 
-        heading = page.locator("#titleHeading").bounding_box()
+        assert page.locator(".topbar #setupToggle").count() == 0
+        assert page.locator(".page-foot #setupToggle").count() == 1
+        lookup = page.locator("#lookup").bounding_box()
         toggle = page.locator("#setupToggle").bounding_box()
-
-        assert toggle["x"] > heading["x"] + heading["width"]
+        assert toggle["y"] >= lookup["y"] + lookup["height"]
         assert toggle["height"] >= 44
         assert not page.is_visible("#themeSelect")
 
@@ -1368,6 +1388,7 @@ class TestOpenInPlayerUserscriptLink:
         theme = page.locator("#themeSelect").bounding_box()
         assert panel["x"] <= theme["x"] < panel["x"] + panel["width"]
         assert panel["y"] <= theme["y"] < panel["y"] + panel["height"]
+        assert panel["y"] + panel["height"] <= toggle["y"] + 1
 
     def test_the_userscript_file_exists_and_targets_tmdb_pages(self):
         script = Path(__file__).resolve().parents[1] / "player" / "tmdb-open-in-player.user.js"
@@ -1666,16 +1687,13 @@ class TestPlayerRedesign:
         page.set_viewport_size({"width": 390, "height": 844})
         _open(page, EPISODE)
         nav = page.locator("#episodeNav").bounding_box()
-        setup = page.locator("#setupToggle").bounding_box()
         assert page.eval_on_selector(
             "#episodeNav", "e => getComputedStyle(e).position"
         ) != "fixed"
         assert nav["y"] < 120
-        assert nav["y"] < setup["y"] + setup["height"]
-        assert setup["y"] < nav["y"] + nav["height"]
+        assert page.locator(".topbar #setupToggle").count() == 0
         assert page.is_visible("#prevEpisode")
         assert page.is_visible("#nextEpisode")
-        assert page.is_visible("#setupToggle")
 
         page.set_viewport_size({"width": 1280, "height": 800})
         assert page.eval_on_selector(
@@ -1697,13 +1715,16 @@ class TestPlayerRedesign:
         # The theme picker is inside the closed Setup panel, so a D-pad
         # walk does not land on it until Setup is opened.
         assert "themeSelect" not in order
-        keys = ["prevEpisode", "nextEpisode", "setupToggle",
+        keys = ["prevEpisode", "nextEpisode",
                 "nextServer", "openInNewWindow", "player"]
         positions = [order.index(k) for k in keys]
         assert positions == sorted(positions), order
         # Server chips precede try-next; lookup summary follows the frame.
         assert order.index("VidLink") < order.index("nextServer")
         assert order.index("player") < order.index("Load another title")
+        # Setup is a once-only footer control: last in the walk, after
+        # the lookup, never between the playback controls and the frame.
+        assert order.index("Load another title") < order.index("setupToggle")
         stage = page.locator(".stage").bounding_box()
         deck = page.locator(".deck").bounding_box()
         assert stage["y"] < deck["y"]
