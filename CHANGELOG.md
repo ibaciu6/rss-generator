@@ -1,3 +1,13 @@
+# [2027-01-02] - Player episode buttons coloured, Setup to footer
+
+- **Previous/Next episode buttons now stand out.** Previous is
+  Catppuccin blue and Next green, both bold with dark text, in the
+  top bar; a disabled step at a season start/end drops the colour.
+- **Setup moved out of the top bar** to a quiet button in the page
+  footer (it is used once: theme picker and userscript links); its
+  panel opens upward from there. Episode stepping is now the
+  top bar's only action.
+
 # [2027-01-01] - Feed-quality fixture calendar fix
 
 - **Feed-quality test items are now dated relative to now.** The
