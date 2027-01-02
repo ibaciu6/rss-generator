@@ -8,87 +8,9 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 23:47:34 +0000</lastBuildDate>
-    <pubDate>Fri, 01 Jan 2027 23:47:34 +0000</pubDate>
+    <lastBuildDate>Sat, 02 Jan 2027 05:17:36 +0000</lastBuildDate>
+    <pubDate>Sat, 02 Jan 2027 05:17:36 +0000</pubDate>
     <ttl>60</ttl>
-    <item>
-      <title>Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers</title>
-      <link>https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html</link>
-      <description>Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform.</description>
-      <content:encoded>&lt;img alt="Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers poster" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPxaUQOIcWFYmMpbAc9xiLug0R7W2zdc10q95I2mjt-6q-r8BS-a_wxUzQU_YbdioReNLph2vwgdR8-G6r1uVz_uXktMS1n1K2cBDvYvy-nar4zqy1ZrTkckk-zsrkSWu5F9vFsp3RKpkQX75PYISRitWvtWUC4i7wad2gJ7KEYweeHNuD3v5cyLxotZqU/s1700-nu-rw-lo-l85-e365/halo2shell.jpg" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
-&lt;p&gt;Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform.&lt;/p&gt;
-&lt;p&gt;"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances," the company &lt;a href="https://status.haloservicesolutions.com/pages/63ef45da7ee94905308a1a4a" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in an update. "Hosted instances are all patched and show no evidence of compromise."&lt;/p&gt;
-&lt;p&gt;At least one organization is assessed to have been impacted by the flaw as of December 28, 2026, managed security platform Huntress &lt;a href="https://www.huntress.com/blog/halo2shell-halopsa" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt;. The exploitation attempts have originated from the following IP addresses -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;103.77.192[.]145&lt;/li&gt;
-&lt;li&gt;69.8.133[.]250&lt;/li&gt;
-&lt;li&gt;213.218.161[.]200&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The attack leverages a vulnerability known as &lt;a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" rel="noopener noreferrer" target="_blank"&gt;Halo2Shell&lt;/a&gt; (no CVE) that grants administrator access on HaloPSA servers and gives the ability to run commands on the Windows server.&lt;/p&gt;
-&lt;p&gt;Details of the flaw were made public by an independent security researcher Sean Bales, prompting the company to shut down its hosted platform on Sunday to secure customers as a precautionary measure. All hosted instances have since been patched and brought back online.&lt;/p&gt;
-&lt;p&gt;"From an unauthenticated perspective, this gets you Admin API keys, resets the Admin Password (so you can login), and gets you a shell elevated up to SYSTEM after abusing SeImpersonate and the McpManagementService COM objref trick," Bales &lt;a href="https://x.com/seankbales/status/2137292767231451394" rel="noopener noreferrer" target="_blank"&gt;said&lt;/a&gt; in a post on X.&lt;/p&gt;
-&lt;a name="more"&gt;&lt;/a&gt;
-&lt;p&gt;According to Huntress, the published proof-of-concept (PoC) exploit can create an administrator API key, reset an administrator password, and run programs on the server. Following the attack, the threat actors are said to have requested an administrator settings page nine times. The server denied each of those requests.&lt;/p&gt;
-&lt;p&gt;The cybersecurity company said the incident was contained before it could progress further, adding the affected organization had not yet applied the updates released by Halo.&lt;/p&gt;
-&lt;p&gt;Halo, for its part, has &lt;a href="https://www.usehalo.com/checking-for-a-halo2shell-exploit" rel="noopener noreferrer" target="_blank"&gt;released&lt;/a&gt; indicators of compromise (IoCs) associated with the activity starting December 27, 2026, urging customers to update to versions 2.250.115 (stable) and 2.264.9 (beta) for optimal protection -&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;
-    IIS logs
-    &lt;ul&gt;
-&lt;li&gt;A request whose path contains "/Attachments/SentItems/."&lt;/li&gt;
-&lt;li&gt;"Halo2Shell" as the User-Agent.&lt;/li&gt;
-&lt;li&gt;POST /api/EmailTemplate/preview from a client that is not a browser.&lt;/li&gt;
-&lt;li&gt;POST /api/EmailStore from a client that is not a browser.&lt;/li&gt;
-&lt;li&gt;Several POST /api/Tickets within seconds from one address, answered 200 or 201.&lt;/li&gt;
-&lt;li&gt;bulkresponse=true in the query string.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;
-    Files on the server
-    &lt;ul&gt;
-&lt;li&gt;web.config inside a SentItems folder.&lt;/li&gt;
-&lt;li&gt;Text files the tool reads back over the web: t-&amp;lt;hex&amp;gt;.rxt, p-&amp;lt;hex&amp;gt;.rxt, where &amp;lt;hex&amp;gt; represents a sequence of four or more hexadecimal characters.&lt;/li&gt;
-&lt;li&gt;Scripts and binaries run by the tool: w-&amp;lt;hex&amp;gt;.js, h-&amp;lt;hex&amp;gt;.exe, r-&amp;lt;hex&amp;gt;.ps1&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;
-    Records in the database
-    &lt;ul&gt;
-&lt;li&gt;An API application described HALOPSA operator temporary API key.&lt;/li&gt;
-&lt;li&gt;Assets with inventory numbers starting HALOPSA-OP-.&lt;/li&gt;
-&lt;li&gt;A custom field named HALOPSA_OP_SQL.&lt;/li&gt;
-&lt;li&gt;Stored emails, email templates and workflows with a subject or name starting RAVEN-WKHTML-.&lt;/li&gt;
-&lt;li&gt;Email addresses of the form raven-&amp;lt;hex&amp;gt;@halopsa-lab.invalid.&lt;/li&gt;
-&lt;li&gt;A ticket summary containing ===OUTER_PRIVESC_DONE===.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;
-    Processes and network
-    &lt;ul&gt;
-&lt;li&gt;cmd.exe, powershell.exe or an unknown .exe started by w3wp.exe or by wkhtmltoimage.exe.&lt;/li&gt;
-&lt;li&gt;A program or script run from a SentItems folder.&lt;/li&gt;
-&lt;li&gt;An outbound connection from the web server to TCP port 4444.&lt;/li&gt;
-&lt;li&gt;Local accounts, services or scheduled tasks created after the first suspect request.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;
-    IP addresses (three of which match the IP address indicators shared by Huntress)
-    &lt;ul&gt;
-&lt;li&gt;213.218.161[.]200&lt;/li&gt;
-&lt;li&gt;69.8.133[.]250&lt;/li&gt;
-&lt;li&gt;103.77.192[.]145&lt;/li&gt;
-&lt;li&gt;95.139.171[.]96&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;If compromise is suspected, users are advised to isolate the host, retain logs, and then contact Halo support with the matching log lines, the file list, and the query results.&lt;/p&gt;
-&lt;p&gt;"We strongly recommend that all self-hosted customers carry out these checks, regardless of when they applied the patch, as patching an instance protects against new exploits but does not address any compromise that may have occurred prior to the upgrade," Halo said. "Before upgrading, we strongly recommend preserving logs and taking a database backup."&lt;/p&gt;
-&lt;p&gt;In addition, Halo is advising that self-hosted users review the permissions of the SQL Server user account used by Halo, ensuring that it does not have the sysadmin role, and that &lt;a href="https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/xp-cmdshell-transact-sql?view=sql-server-ver17" rel="noopener noreferrer" target="_blank"&gt;xp_cmdshell&lt;/a&gt; is disabled.&lt;/p&gt;
-&lt;p&gt;"Upgrading does not remove an attacker who already got in," Halo pointed out. "An API key, a changed password or a Windows account they left behind could still work, so run the checks even if you are already on a fixed version."&lt;/p&gt;</content:encoded>
-      <guid isPermaLink="false">https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html</guid>
-      <category>cyber</category>
-      <pubDate>Tue, 29 Dec 2026 09:48:04 +0530</pubDate>
-    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPxaUQOIcWFYmMpbAc9xiLug0R7W2zdc10q95I2mjt-6q-r8BS-a_wxUzQU_YbdioReNLph2vwgdR8-G6r1uVz_uXktMS1n1K2cBDvYvy-nar4zqy1ZrTkckk-zsrkSWu5F9vFsp3RKpkQX75PYISRitWvtWUC4i7wad2gJ7KEYweeHNuD3v5cyLxotZqU/s1700-nu-rw-lo-l85-e365/halo2shell.jpg" /><rssgen:body state="cached" fetched="2026-12-29T07:31:00+00:00" source="e140d7f9bcd0961e2bd09698aab88430" /></item>
     <item>
       <title>Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages</title>
       <link>https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html</link>
@@ -1441,5 +1363,71 @@
       <category>cyber</category>
       <pubDate>Fri, 01 Jan 2027 17:00:00 +0530</pubDate>
     <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIw9b-L8QkocMTgsIrUYkcz1tBTZu4jhNIeT34U3Qipjdhm7tKFTAxzyM5D4dxLSdwojvQqAW4bnA1e5ShcyDwaAsjbpWKkiEyiJmG6nHuZdUhrRg_YiXcUkLFe6PuqCJlhBL4rD-aonmjQ0oLB-CkxyvcQw0PEyFZq2Lgyg-GNRSD2c5M-xzzcLMDwSo/s1700-nu-rw-lo-l85-e365/breachlocks.jpg" /><rssgen:body state="cached" fetched="2027-01-01T17:44:14+00:00" source="aaf2bc9a63b8b1f8351b78f9204a4a36" /></item>
+    <item>
+      <title>New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction</title>
+      <link>https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html</link>
+      <description>The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based.</description>
+      <content:encoded>&lt;img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEienoTZqoDvHNMTJBl2YUTBByM-WUgs8Bz8XG4m_kJRg1_u2TWpQeOj3HNiwV9WBiV9cgBBoOYnfbUdTE7vHE2usj31TlLhnphMYfNO1zgPmtsdzVCnOJ4poXbPYiJLV-n09hy1IelhtgEnKe9dYc7i67gkYApIyWauriqGKRrkFaY6FOaox62X2UFMFpgm/s1700-nu-rw-lo-l85-e365/1000136613.jpg" alt="New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction poster" width="300" style="width:auto;height:auto;max-width:100%;max-height:450px;object-fit:contain;display:block;border-radius:4px;" loading="lazy" /&gt;
+&lt;p&gt;The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from &lt;a href="https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit"&gt;iVerify&lt;/a&gt; and &lt;a href="https://blog.report-uri.com/discovering-d0wnp0ur-a-new-ios-27-exploit-kit-in-the-wild/"&gt;Report URI&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The exploit code has been codenamed &lt;a href="https://d0wnp0ur.com/"&gt;d0wnp0ur&lt;/a&gt;, a reference to an exploit chain called &lt;a href="https://github.com/3j27/sl0pra1n"&gt;sl0pra1n&lt;/a&gt; on which it's based.&lt;/p&gt;
+&lt;p&gt;Specifically, it leverages a working exploit for &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132519"&gt;CVE-2026-132519&lt;/a&gt; that was published on December 27, 2026. The vulnerability relates to an out-of-bounds write flaw in WebKit that could result in memory corruption when processing maliciously crafted web content. It was &lt;a href="https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html"&gt;patched&lt;/a&gt; by Apple in iOS 27.3 and iPadOS 27.3 last month.&lt;/p&gt;
+&lt;p&gt;About 14 hours after the public release, threat actors are said to have weaponized it in real-world attacks and tweaked it at least 449 times over the next two days. That said, the exploit is unreliable in its current form, although it's unlikely to stay that way for long.&lt;/p&gt;
+&lt;p&gt;"The attackers did not wait for a finished exploit," iVerify said. "They are building it on live infrastructure, testing unfinished code on real visitors and using reports from their phones to learn what works."&lt;/p&gt;
+&lt;p&gt;Attacks like this play out when unsuspecting users visit a normal-but-hacked website from a device running a vulnerable version of iOS or iPadOS, triggering the exploit depending on the version of the operating system without the need for downloading a payload or interacting with it.&lt;/p&gt;
+
+&lt;p&gt;While prior exploit kits like &lt;a href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"&gt;Coruna and DarkSword&lt;/a&gt; rely on older flaws (and yet manage to &lt;a href="https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"&gt;infect thousands of devices&lt;/a&gt;), the latest findings suggest threat actors' attempts to target iPhones running iOS 27.0, 27.0.1, 27.2, and 27.2.1, and try to steal data.&lt;/p&gt;
+&lt;a name="more"&gt;&lt;/a&gt;
+&lt;p&gt;In the attack chain documented by Report URI, the kit is served from a domain registered on September 1, 2026, that uses Cloudflare. Some of the sites that serve the kit include Turkish-language streaming sites and a popular Arabic-language adult video site, with some of them suspected to be compromised.&lt;/p&gt;
+&lt;p&gt;"We're only seeing a handful of compromised websites at the moment but we think that's on purpose because they are still in the testing phase," Austin Larsen, head of threat intelligence at iVerify, told The Hacker News.&lt;/p&gt;
+&lt;p&gt;"We anticipate they have hundreds they'll bring into play once development concludes and they're ready to deploy at scale. They probably won't do this with social engineering, we'll likely see an &lt;a href="https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html"&gt;Optimizely-style incident&lt;/a&gt; with enormous impact."&lt;/p&gt;
+&lt;p&gt;Once users land on one of these sites, a script fetches the d0wnp0ur kit from attacker-controlled infrastructure and checks the iOS version to determine the next course of action. What makes the exploit kit notable is that it stitches together three different components -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;An existing DarkSword kit&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;The public exploit for CVE-2026-132519&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;A second public iOS 27 project that has been adapted to call iOS functions and ask for access to files outside Safari's sandbox&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;In particular, the exploit has been found to chain two security flaws, namely, CVE-2026-132519 and &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-113897"&gt;CVE-2026-113897&lt;/a&gt;, to break into Safari and read files outside it. The latter, &lt;a href="https://support.apple.com/en-us/149230"&gt;patched&lt;/a&gt; by Apple in October 2026 with iOS 27.2 and iPadOS 27.2, is a vulnerability in the WebKit Process Model that could enable a remote attacker to escape the Web Content sandbox.&lt;/p&gt;
+&lt;p&gt;"First CVE is a code execution bug in JavaScriptCore (JavaScript engine for WebKit). It allows the attacker to obtain an arbitrary memory read and write primitive in the Web Content process," Larsen explained.&lt;/p&gt;
+&lt;p&gt;"Attackers then use PAC bypass. With limited arbitrary function calls in the Web Content process, attackers target CoreIPC (one of the processes outside of webcontent sandbox) and &lt;a href="https://x.com/XBToshi/status/2136627775221940290"&gt;PropagateDragAndDrop&lt;/a&gt; to read data outside of the Web Content sandbox (second CVE)."&lt;/p&gt;
+&lt;p&gt;The end goal of these attacks is to facilitate data theft, as different versions try to read Safari cookies and browsing history, query the iCloud Keychain, read copied text, record the screen, and list the contents of folders that contain messages, contacts, mail, and notes.&lt;/p&gt;
+&lt;p&gt;While the infection does not quite succeed, iVerify said it was able to make a minor modification to the code to obtain Safari cookies from a virtual iPhone, suggesting that the attackers are close to attaining that goal.&lt;/p&gt;
+&lt;p&gt;The activity has been attributed with moderate confidence to Turkish-speaking attackers based on Turkish language comments and the websites used to load the kit.&lt;/p&gt;
+&lt;p&gt;"One period of testing that began on 29 December was particularly noteworthy," security researcher Scott Helme said. "For nearly 11 hours, experimental code was being delivered in hidden frames, with results reported back to the attackers. The evidence suggests that the attackers were using traffic to compromised websites to test their work on real devices."&lt;/p&gt;
+&lt;p&gt;The findings once again demonstrate how capabilities that used to be previously confined to nation-state threat actors are becoming increasingly democratized, while significantly narrowing the window between public disclosure and getting users to adopt fixes.&lt;/p&gt;
+&lt;p&gt;"Developing these kits used to take real time and expertise," Larsen said. "Now, exploits for these bugs coming from knowledgeable researchers are becoming publicly available so less skilled developers already have a starting point vs. having to come up with everything on their own. Combined with AI advancements, the barrier to entry for exploit development is much lower."&lt;/p&gt;
+&lt;p&gt;To counter the threat, iPhone and iPad users are advised to update to the latest version. Organizations are recommended to use mobile device management to list devices on iOS 27.0 through 27.2.1, and restrict their access until they update.&lt;/p&gt;
+&lt;p&gt;Website owners are advised to enforce a Content Security Policy (CSP), review third-party scripts on their sites, and check for any unrecognized scripts or iframe elements.&lt;/p&gt;
+&lt;h3&gt;From d0wnp0ur to QuietFrame&lt;/h3&gt;
+&lt;p&gt;The development comes as Ohey's Matt Kirkland &lt;a href="https://ohey.ca/research/ios-27-exploits-coming-for-2027/"&gt;revealed&lt;/a&gt; that d0wnp0ur is one of the two distinct iOS 27 exploit kits that are live on the web. The second kit, referred to as QuietFrame, also leverages a separate sl0pra1n-based exploit chain that servers iOS 27.0 and 27.0.1 stages from a withheld server ("contextworld[.]net").&lt;/p&gt;
+&lt;p&gt;Also delivered via compromised sites, QuietFrame chains three different late-October 2026 vulnerabilities -&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112615"&gt;CVE-2026-112615&lt;/a&gt;, a WebKit use-after-free flaw fixed in Safari 27.2, iOS 26.7.2, and iOS 27.2&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-111497"&gt;CVE-2026-111497&lt;/a&gt;, a Google Brotli decoder buffer overflow flaw in versions 1.0.3 through 1.2.0&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-113897"&gt;CVE-2026-113897&lt;/a&gt;, a WebKit Web Content sandbox escape fixed in Safari 27.2 and iOS 27.2 (same as d0wnp0ur)&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;"The two kits use different ways into Safari: d0wnp0ur targets iOS 27.0 to 27.2.1 through CVE-2026-132519 (a WebKit JIT out-of-bounds write bug triggered through WebAssembly global aliasing and fixed in Safari 27.3, iOS 27.3, iPadOS 27.3, and iPadOS 26.7.4), aiming at Safari's Cookies.binarycookies store while reusing some shared files and the CVE-2026-113897 file-access path from sl0pra1n," Kirkland said.&lt;/p&gt;
+&lt;p&gt;"QuietFrame chains sl0pra1n's CVE-2026-112615 use-after-free. Captured multi-chain servers can host both kits beside DarkSword and &lt;a href="https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html"&gt;GhostWave&lt;/a&gt;."&lt;/p&gt;
+&lt;p&gt;Like in the case of d0wnp0ur, these attacks are also designed to deliver a custom file-collection wrapper capable of harvesting the iCloud Keychain, photos, and app containers. However, implementation flaws identified in the kit prevent the harvester from realizing its goals.&lt;/p&gt;
+
+&lt;p&gt;The same server has been found to distribute a live iOS 18.x exploit chain alongside post-stage modules responsible for forensics file retrieval, iCloud Drive dumping, keychain and keybag copying, and Wi-Fi password extraction.&lt;/p&gt;
+&lt;p&gt;According to data &lt;a href="https://ohey.ca/research/ios-exploits-overtaking-clickfix-2027/"&gt;shared&lt;/a&gt; by Ohey, iOS exploit kits are closing the gap with ClickFix as the initial access vector. As of December 30, 2025, 54,088 active ClickFix hosts and 50,139 active iOS exploit hosts have been identified, with the latter adding 3.25 times as many hosts a day as ClickFix. In comparison, only 27 iOS exploit hosts were recorded in August 2026.&lt;/p&gt;
+&lt;p&gt;"Entering 2027, operators have two separate live iOS 27 kits on the web: d0wnp0ur exploiting the CVE-2026-132519 JIT flaw and QuietFrame wrapping the public sl0pra1n chain across iOS 27.0 and 27.0.1," Kirkland said.&lt;/p&gt;
+&lt;p&gt;"Turning a deployed browser exploit stack into an active harvester is a far shorter jump than finding new browser zero-days, and QuietFrame's same-day move to iOS 27.0.1 shows how quickly these builds adapt."&lt;/p&gt;</content:encoded>
+      <guid isPermaLink="false">https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html</guid>
+      <category>cyber</category>
+      <pubDate>Sat, 02 Jan 2027 07:22:58 +0530</pubDate>
+    <media:thumbnail url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEienoTZqoDvHNMTJBl2YUTBByM-WUgs8Bz8XG4m_kJRg1_u2TWpQeOj3HNiwV9WBiV9cgBBoOYnfbUdTE7vHE2usj31TlLhnphMYfNO1zgPmtsdzVCnOJ4poXbPYiJLV-n09hy1IelhtgEnKe9dYc7i67gkYApIyWauriqGKRrkFaY6FOaox62X2UFMFpgm/s1700-nu-rw-lo-l85-e365/1000136613.jpg" /><rssgen:body state="cached" fetched="2027-01-02T05:31:07+00:00" source="d383fc3ec0a14a654ab053fe38be1154" /></item>
   <sy:updatePeriod>hourly</sy:updatePeriod><sy:updateFrequency>1</sy:updateFrequency><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" /></channel>
 </rss>
