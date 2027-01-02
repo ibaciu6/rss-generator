@@ -5,8 +5,8 @@
   top bar; a disabled step at a season start/end drops the colour.
 - **Setup moved out of the top bar** to a quiet button in the page
   footer (it is used once: theme picker and userscript links); its
-  panel opens upward from there. Episode stepping is now the top
-  bar's only action.
+  panel opens upward from there. Episode stepping is now the
+  top bar's only action.
 
 # [2027-01-01] - Feed-quality fixture calendar fix
 
