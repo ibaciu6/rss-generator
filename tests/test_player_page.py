@@ -1367,19 +1367,29 @@ class TestOpenInPlayerUserscriptLink:
             "https://raw.githubusercontent.com/ibaciu6/rss-generator/main/player/tmdb-open-in-player.user.js"
         )
 
-    def test_the_setup_toggle_sits_in_the_page_footer(self, page):
-        """Setup is used once, so it is a quiet footer button below the
-        lookup, not a top-bar action; the theme picker lives inside its
-        panel, hidden until opened, and the panel rises above the
-        button instead of pushing past the page end."""
-        _manual(page, "")
+    def test_the_setup_toggle_sits_on_the_epguides_line(self, page):
+        """Setup is used once, so it ends the metadata row -- the same
+        line as EpGuides -- not the top bar; a peach fill, slightly
+        different from the quiet title links beside it, says it is a
+        control of this page. The theme picker lives inside its panel,
+        hidden until opened, and the panel rises above the button."""
+        _open(page, TV)
 
         assert page.locator(".topbar #setupToggle").count() == 0
-        assert page.locator(".page-foot #setupToggle").count() == 1
-        lookup = page.locator("#lookup").bounding_box()
+        assert page.locator(".deck #setupToggle").count() == 1
+        epguides = page.locator("#externalLinks > button:text-is('EpGuides')").bounding_box()
         toggle = page.locator("#setupToggle").bounding_box()
-        assert toggle["y"] >= lookup["y"] + lookup["height"]
+        # Same line: their vertical spans overlap, Setup after EpGuides.
+        assert toggle["y"] < epguides["y"] + epguides["height"]
+        assert epguides["y"] < toggle["y"] + toggle["height"]
+        assert toggle["x"] > epguides["x"]
         assert toggle["height"] >= 44
+        style = page.eval_on_selector(
+            "#setupToggle",
+            "e => { const c = getComputedStyle(e);"
+            " return [c.backgroundColor, c.color]; }",
+        )
+        assert style == ["rgb(250, 179, 135)", "rgb(17, 17, 27)"]
         assert not page.is_visible("#themeSelect")
 
         page.locator("#setupToggle").click()
@@ -1722,9 +1732,10 @@ class TestPlayerRedesign:
         # Server chips precede try-next; lookup summary follows the frame.
         assert order.index("VidLink") < order.index("nextServer")
         assert order.index("player") < order.index("Load another title")
-        # Setup is a once-only footer control: last in the walk, after
-        # the lookup, never between the playback controls and the frame.
-        assert order.index("Load another title") < order.index("setupToggle")
+        # Setup ends the metadata row: the walk reaches it with the
+        # title links, after EpGuides and before the frame.
+        assert order.index("EpGuides") < order.index("setupToggle")
+        assert order.index("setupToggle") < order.index("player")
         stage = page.locator(".stage").bounding_box()
         deck = page.locator(".deck").bounding_box()
         assert stage["y"] < deck["y"]

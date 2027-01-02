@@ -1,3 +1,16 @@
+# [2027-01-02] - Player Setup on the EpGuides line
+
+- **Setup now ends the metadata row**, on the same line as EpGuides
+  and the title links, with a peach fill slightly different from the
+  quiet links beside it; its panel still opens upward. In the player
+  app it stays hidden, as before.
+- **IMDb and Trailer stay new-tab links.** Re-tested for framing:
+  IMDb's bot challenge cannot complete inside a frame and the
+  Trailer button is a YouTube search page, which YouTube refuses to
+  frame (`x-frame-options: SAMEORIGIN`); only a specific video's
+  `/embed/` address frames, and the player has no video id to build
+  one from.
+
 # [2027-01-02] - Player episode buttons coloured, Setup to footer
 
 - **Previous/Next episode buttons now stand out.** Previous is
